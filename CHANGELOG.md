@@ -4,6 +4,47 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.55.1] - 2026-11-28
+
+### 自查（不是新功能）：声称的状态 ≠ 真实状态
+
+用户说「继续」时，按 Kun 的做法做的不是找活干，而是**验证已声称完成的东西真的完成**。
+抓到两处真欠账，都是「声称的状态与真实状态不一致」。
+
+#### ① `modular` 的 `na` 是假的（实测 Kaw 1/11 · Mae 5/11）
+
+根因是**语义冲突**：
+- `fixArtificialBoundaryEdges` 的假设「内部 B 边 = 人造」对**官方语料**成立
+  （语料裁剪时把内部折痕换成 `'B'`）
+- 但我们**自己的生成器**用 `'B'` 表示明确语义（`modular` 的组装示意线、`unit` 的外轮廓）
+  → 把它改成 M/V 是**语义错误**
+- 实测：`modular` 的 30 条 B 全被改成 M/V → 凭空多出 **11 个内部顶点**
+  → 从「na」变成「partial（1/11 · 5/11）」—— **标签与实测错位**
+
+**修法**：`generatePattern` 调 `normalizeCreasePattern` 时传
+`fixArtificialBoundary: false`（生成自己的图时不启用该步骤）
+
+**效果**：8 个生成器**声明与实测全部一致**
+
+| pattern | 声明 | 实测 |
+|---|---|---|
+| star | 31/31 · 31/31 | 31/31 · 31/31 ✅ |
+| radial | 21/21 · 21/21 | 21/21 · 21/21 ✅ |
+| miura | 28/28 · 28/28 | 28/28 · 28/28 ✅ |
+| crane | 5/5 · 5/5 | 5/5 · 5/5 ✅ |
+| tiger | 1/1 · 1/1 | 1/1 · 1/1 ✅ |
+| fish | 1/1 · 1/1 | 1/1 · 1/1 ✅ |
+| unit | 0/0 · 0/0 | 0/0 · 0/0 ✅ |
+| modular | 0/0 · 0/0 | 0/0 · 0/0 ✅ |
+
+#### ② benchmarks 22M 生成物仍在版本库
+
+`.gitignore` 加了两行，但 `.gitignore` 只影响**未跟踪**文件 ——
+已 commit 的 **155 个文件**仍在索引里，22M 生成物一直跟着仓库走。
+
+**修法**：`git update-index --force-remove` 逐个移出索引（**只动索引，磁盘不动**）
+→ 跟踪文件 **155 → 0**，磁盘 78 个文件仍在，`git check-ignore` 确认生效。
+
 ## [2.55.0] - 2026-11-28
 
 按 **Kun 视角的判断**（2026-11-28）处置四条未决项。四条里**只有两条要改代码**，

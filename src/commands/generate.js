@@ -235,7 +235,15 @@ function generatePattern(patternName, options = {}) {
 
   // ── generate + normalize ─────────────────────────────────────────
   const raw = withMutedConsole(() => generateRaw(patternName, params));
+  // **不启用 fixArtificialBoundary**（2026-11-28 自查发现）：
+  //   那个步骤是给**外部语料**用的 —— 官方语料裁剪时把内部折痕换成 'B'，
+  //   所以「内部 B 边 = 人造」这个假设在语料上成立。
+  //   但我们**自己的生成器**用 'B' 表示明确的语义（例：modular 的
+  //   「组装示意图示线」、unit 的外轮廓），把它改成 M/V 是**语义错误**
+  //   → 实测：modular 的 30 条 B 全被改成 M/V，于是它凭空多出 11 个内部顶点，
+  //     从「na（单片/组装示意）」变成「partial（1/11 · 5/11）」—— 标签与实测错位。
   const { foldData, report: normalizeReport } = normalizeCreasePattern(raw, {
+    fixArtificialBoundary: false,
     thickness,
     seed,
     pattern: patternName,
