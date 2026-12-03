@@ -125,7 +125,12 @@ function main() {
 
     let fixed = raw;
     try {
-      const res = normalizeCreasePattern(JSON.parse(JSON.stringify(raw)));
+      // **语料侧的语义声明**：官方语料的 'B' 可能是「裁剪时把内部折痕换成 B」造成的
+      // → 这里**启用** fixArtificialBoundary（针对外部语料的假设）。
+      // （生成器自己的图走 generatePattern，那里传 fixArtificialBoundary: false ——
+      //   因为我们的生成器用 'B' 表示明确语义。见 v2.55.1。）
+      const res = normalizeCreasePattern(JSON.parse(JSON.stringify(raw)),
+                                       { fixArtificialBoundary: true });
       if (res && res.foldData) fixed = res.foldData;
     } catch (e) {
       fixed = raw;

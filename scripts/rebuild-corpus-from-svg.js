@@ -137,7 +137,9 @@ function main() {
     let normalized = null;
     try {
       const raw = JSON.parse(fs.readFileSync(folds.get(n), 'utf8'));
-      const res = normalizeCreasePattern(JSON.parse(JSON.stringify(raw)));
+      // 同 normalize-corpus.js：这是**外部语料** → 启用 fixArtificialBoundary
+      const res = normalizeCreasePattern(JSON.parse(JSON.stringify(raw)),
+                                       { fixArtificialBoundary: true });
       normalized = res.foldData;
     } catch (e) { /* 读不了 → 无兜底 */ }
 

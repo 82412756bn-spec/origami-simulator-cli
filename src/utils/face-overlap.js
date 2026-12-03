@@ -195,9 +195,14 @@ function detectFaceOverlaps(foldData, options = {}) {
       }
     }
     connectedComponents = C;
-    // Euler 公式要求图**每个顶点度 ≥ 2**（无悬挂顶点）—— 折痕图有大量度 1 的悬挂顶点
-    // → 公式不成立（实测纯半边 birdBase 期望 1 / 实际 9）。且无 edges 时无从计算。
-    // → 只在**给出了 edges_vertices** 且图无悬挂顶点时作为判据，否则仅作诊断输出。
+    // Euler 特征的正确用法（大副复核 D6 更正）：
+    //   欧拉公式**不要求**每顶点度 ≥ 2 —— 树也满足 V − E + F = 2。
+    //   真正的障碍是：① 折痕图若含**未打断的 X 交叉** → 它不是平面图，
+    //   欧拉公式不适用；② 半边提取的 F 本身可能算错。
+    //   实测信号仍有效：纯半边 birdBase 期望 1 / 实际 9（纸面是圆盘 χ = 1）。
+    //   → 保留为**诊断指标**；其「不适用」的判断理由已更正为上面两条。
+    //   **注意（大副 D7）**：同一判据不能既判「不适用」又用来「证明」——
+    //   所以下面 ok 判定里，Euler 只在**已确认适用**时参与，其余仅输出。
     const hasHanging = [...usedV].some((v) => (adj.get(v) || []).length < 2);
     if (rawEdges.length && !hasHanging) {
       eulerExpected = rawEdges.length - usedV.size + 1 + C;   // 含外平面
