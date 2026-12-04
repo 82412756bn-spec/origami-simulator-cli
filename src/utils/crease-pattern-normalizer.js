@@ -601,7 +601,12 @@ function normalizeCreasePattern(foldData, options = {}) {
   //   把 **98.8%** 的 B 边误判成人造（实测全量语料）；用包围盒判据也误判 94.3%
   //   （非凸纸的凹口边两端点都在 bbox 内）。
   //   而**原始图**上 B 边就是完整的纸边 → 判据才准（1304 条里 24.5%）。
-  if (options.fixArtificialBoundary !== false) {
+  // **默认关 + 显式 opt-in**（2026-11-28，大副复核 D1 第二次：
+  //   之前是 `!== false` → **默认开** → 「把默认变成显式」是**零变化**，
+  //   任何新调用点都会静默吃到改写 → 语义没分开、风险没降。
+  //   现在：**默认关**，只有明确声明「这是外部语料」的地方才 opt-in。
+  //   → 两种语义真正分开：新调用点默认**不会**被改写。
+  if (options.fixArtificialBoundary === true) {
     const fix = fixArtificialBoundaryEdges(foldData);
     report.artificialBoundary = fix.report;
     // 注意：fix 直接改的是 foldData 的 edges_assignment 数组，

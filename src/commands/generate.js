@@ -243,6 +243,8 @@ function generatePattern(patternName, options = {}) {
   //   → 实测：modular 的 30 条 B 全被改成 M/V，于是它凭空多出 11 个内部顶点，
   //     从「na（单片/组装示意）」变成「partial（1/11 · 5/11）」—— 标签与实测错位。
   const { foldData, report: normalizeReport } = normalizeCreasePattern(raw, {
+    // **显式 false**：我们自己生成的图里 'B' 有明确语义 → 不做「人造边界」改写。
+    // （库默认已是关；这里写出来是为了让**两种语义在代码里显式可见**。）
     fixArtificialBoundary: false,
     thickness,
     seed,

@@ -1,47 +1,5 @@
 {
-  "frozen_at": "2026-11-28",
-  "why": "「声明 vs 实测全部一致」若是同一个 agent 测自己写的声明 → **自证**（改声明即可让审计恒过）。这份快照在**声明写完之后**冻结，内容哈希与当时测的产物绑定；后续任何改动都应与快照对照，而不是与声明对照。",
-  "scope": "默认参数、单个实例、8 个内置生成器",
-  "patterns": {
-    "star": {
-      "kawasaki": "31/31",
-      "maekawa": "31/31",
-      "geometry": "verified"
-    },
-    "radial": {
-      "kawasaki": "21/21",
-      "maekawa": "21/21",
-      "geometry": "verified"
-    },
-    "miura": {
-      "kawasaki": "28/28",
-      "maekawa": "28/28",
-      "geometry": "verified"
-    },
-    "crane": {
-      "kawasaki": "5/5",
-      "maekawa": "5/5",
-      "geometry": "verified"
-    },
-    "tiger": {
-      "kawasaki": "1/1",
-      "maekawa": "1/1",
-      "geometry": "verified"
-    },
-    "fish": {
-      "kawasaki": "1/1",
-      "maekawa": "1/1",
-      "geometry": "verified"
-    },
-    "unit": {
-      "kawasaki": "0/0",
-      "maekawa": "0/0",
-      "geometry": "na"
-    },
-    "modular": {
-      "kawasaki": "0/0",
-      "maekawa": "0/0",
-      "geometry": "na"
-    }
-  }
+  "pointer": "冻结基准在仓库外（大副 inbox）：/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261128-generator-baseline-frozen.json",
+  "why": "「声明 vs 实测全部一致」若是同一个 agent 测自己写的声明 → **自证**（改声明即可让审计恒过）。\n本快照**放在仓库外**（大副的数据边界外也读不到 → 已同步到它的 inbox），\n内容哈希与当时测的产物绑定；后续任何改动都应与**快照**对照，而不是与声明对照。",
+  "repo_copy_is_not_authoritative": true
 }
