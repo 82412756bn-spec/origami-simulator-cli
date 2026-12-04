@@ -4,6 +4,42 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.58.1] - 2026-11-28
+
+### D5 ground truth：**「内部 B 边 = 裁剪人造边」这个假设被证伪** → 语料侧也撤
+
+大副判定（v2.56.0 第三轮）：这个功能保留的**唯一正当性来源**是 D5 ——
+「必须在 D5 上给出 ground truth，否则语料侧也撤」。**D5 做了，结论是撤。**
+
+#### ground truth 怎么来的
+
+官方语料**没有未裁剪的对照版本** → 假设无法用它验证。
+但**我们的生成器能提供**：它们的 `'B'` 边由**构造**给出（外轮廓 / 组装示意线 / 预折痕）
+→ 哪些是真纸边、哪些是人造边，**我们知道**。
+
+两组样本（`scripts/d5-ground-truth.js`）：
+
+| | 结果 |
+|---|---|
+| **正样本**（把内部折痕改成 `'B'`，模拟官方裁剪） | **抓到 8/8，漏 0** —— 检出能力好 |
+| **正样本的误伤** | miura **26** / tiger 8 / fish 4 / unit 5 / crane 4 / star 1 |
+| **负样本**（未裁剪的我们的图，期望 0 改写） | **tiger 8 / unit 5 / modular 30 被改写** ❌ |
+| 几何是否逐位未改 | ✅ 是（fix 只改标签 B→M） |
+
+→ **它把 unit 的外轮廓、modular 的示意线都当成「裁剪人造边」改成了折痕**
+→ 假设在我们的数据上**就不成立** → 语料侧那两个 `fixArtificialBoundary: true` **已撤**
+（改为显式 `false`）。
+
+#### 处置
+
+- `scripts/normalize-corpus.js` / `scripts/rebuild-corpus-from-svg.js`
+  → **显式 `fixArtificialBoundary: false`**
+- `fixArtificialBoundaryEdges` 函数保留但**不再被任何调用点启用**（默认关 + 无 opt-in）
+- 新增 `scripts/d5-ground-truth.js` + `tests/unit/d5-ground-truth.test.js`
+  → **锁住这些误伤数字**：若有人再打开它，误伤会立刻被测试看到
+  （测试**不要求**它变准 —— 要求的是「别在不知情的情况下打开它」）
+- 官方语料那一侧仍**只报应用后结果，不报误伤率**（无 ground truth）
+
 ## [2.58.0] - 2026-11-28
 
 大副第三次复核 v2.57.0：判定仍「不成立」，但大部分项已成立，剩三样收口 + 五条新问题。

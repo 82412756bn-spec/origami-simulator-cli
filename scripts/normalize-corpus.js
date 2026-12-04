@@ -125,12 +125,17 @@ function main() {
 
     let fixed = raw;
     try {
-      // **语料侧的语义声明**：官方语料的 'B' 可能是「裁剪时把内部折痕换成 B」造成的
-      // → 这里**启用** fixArtificialBoundary（针对外部语料的假设）。
-      // （生成器自己的图走 generatePattern，那里传 fixArtificialBoundary: false ——
-      //   因为我们的生成器用 'B' 表示明确语义。见 v2.55.1。）
+      // **不启用** fixArtificialBoundary（2026-11-28，D5 ground truth 证伪）：
+      //   该步骤的假设是「内部 'B' 边 = 裁剪造成的人造边」。D5 用**我们自己生成的图**
+      //   造了 ground truth（它们的 'B' 边由构造给出 → 哪些是真纸边、哪些是人造边已知）：
+      //   - 正样本（把内部折痕改成 B，模拟官方裁剪）：**抓到 8/8、漏 0**（检出能力好）
+      //   - 但**误伤严重**：miura 26 / tiger 8 / fish 4 / unit 5 / crane 4 / star 1
+      //   - 负样本（未裁剪的我们的图，期望 0 改写）：**tiger 8 / unit 5 / modular 30 被改写**
+      //   → 它把 unit 的**外轮廓**、modular 的**示意线**都当成裁剪人造边改成了折痕
+      //   → **假设在我们的数据上就不成立** → 语料侧也不启用。
+      //   官方语料那一侧仍**只报应用后结果，不报误伤率**（无 ground truth）。
       const res = normalizeCreasePattern(JSON.parse(JSON.stringify(raw)),
-                                       { fixArtificialBoundary: true });
+                                       { fixArtificialBoundary: false });
       if (res && res.foldData) fixed = res.foldData;
     } catch (e) {
       fixed = raw;
