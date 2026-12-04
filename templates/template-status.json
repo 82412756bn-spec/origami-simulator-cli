@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-11-27",
+  "measured_at": "2026-11-28",
   "criteria": {
     "kawasaki": "扇区角交替和误差 < 5°（偶数价内部顶点；容差用真实作品校准：官方 78 件误差分布双峰，83.05% 恰为 0°、17% 恰为 180°，中间带仅 0.2% 且全是手绘精度噪声 → 5° 只放过噪声、不放过退化）",
     "maekawa": "|M − V| = 2（内部顶点，排除含 B/U 边的）",
@@ -9,51 +9,69 @@
   "templates": {
     "birdBase": {
       "kawasaki": "5/5",
-      "maekawa": "5/5"
+      "maekawa": "5/5",
+      "geometry": "verified"
     },
     "openSinkBase": {
       "kawasaki": "5/5",
-      "maekawa": "5/5"
+      "maekawa": "5/5",
+      "geometry": "verified"
     },
     "pinwheelBase": {
       "kawasaki": "4/4",
-      "maekawa": "4/4"
+      "maekawa": "4/4",
+      "geometry": "verified"
     },
     "flat_crane": {
       "kawasaki": "42/42",
-      "maekawa": "42/42"
+      "maekawa": "42/42",
+      "geometry": "verified"
     },
     "miura-ori": {
       "kawasaki": "132/132",
-      "maekawa": "132/132"
+      "maekawa": "132/132",
+      "geometry": "verified"
     },
     "squaretwistManyAngles": {
       "kawasaki": "36/36",
-      "maekawa": "36/36"
+      "maekawa": "36/36",
+      "geometry": "verified"
     },
     "singlesquaretwist": {
       "kawasaki": "4/4",
-      "maekawa": "4/4"
+      "maekawa": "4/4",
+      "geometry": "verified"
     },
     "simpleVertex": {
       "kawasaki": "1/1",
-      "maekawa": "1/1"
+      "maekawa": "1/1",
+      "geometry": "verified"
     },
     "squareBase": {
       "kawasaki": "1/1",
-      "maekawa": "1/1"
+      "maekawa": "1/1",
+      "geometry": "verified"
     },
     "waterbombBase": {
       "kawasaki": "1/1",
-      "maekawa": "1/1"
+      "maekawa": "1/1",
+      "geometry": "verified"
     },
     "flappingBird": {
       "kawasaki": "8/14",
-      "maekawa": "14/14"
+      "maekawa": "14/14",
+      "geometry": "partial"
     },
     "scale": {
       "kawasaki": "0/114",
-      "maekawa": "114/114"
+      "maekawa": "114/114",
+      "geometry": "partial"
     }
+  },
+  "measurement_scope": "**适用范围**：默认参数（copies=1, rotate=0）、单个实例。模板模式另有「对称变换保持折平性」的实测支撑（copies×rotate 组合下全过），但**未覆盖所有参数组合**。",
+  "na_reason_codes": {
+    "na": "不适用 —— 无内部折痕顶点（单片 / 无折痕）",
+    "unevaluated": "未评估",
+    "failed": "评估失败"
   }
 }

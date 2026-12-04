@@ -1,5 +1,5 @@
 {
-  "pointer": "冻结基准在仓库外（大副 inbox）：/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261128-generator-baseline-frozen.json",
-  "why": "「声明 vs 实测全部一致」若是同一个 agent 测自己写的声明 → **自证**（改声明即可让审计恒过）。\n本快照**放在仓库外**（大副的数据边界外也读不到 → 已同步到它的 inbox），\n内容哈希与当时测的产物绑定；后续任何改动都应与**快照**对照，而不是与声明对照。",
-  "repo_copy_is_not_authoritative": true
+  "pointer": "冻结基准在仓库外（agent inbox）：/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261128-generator-baseline-frozen.json",
+  "repo_copy_is_not_authoritative": true,
+  "why": "「声明 vs 实测全部一致」若是同一个 agent 测自己写的声明 → **自证**（改声明即可让审计恒过）。\n**独立性由「有没有一个不可随测量改写的 sha256 锚」决定，不由位置决定**（大副 D9）。\n→ 所以本文件记录：① 每个被测文件的 sha256 ② fix 开关状态 ③ 覆盖范围。\n→ 任何改动都与**本文件的哈希**对照，而不是与仓库里的声明对照。"
 }

@@ -225,11 +225,19 @@ class FoldAnalyzer {
         else if (a === 'V') vCount++;
       }
       const mvDiff = mCount - vCount;
-      const maekawaValid = Math.abs(mvDiff) === 2;
 
-      // Kawasaki 只适用于偶数价顶点（奇数项交替和不可能相消）
-      const kawasakiValid = incidentEdges.length % 2 === 0
-        && altSum < KAWASAKI_TOLERANCE_DEG;
+      // **奇偶价分两种处理**（2026-11-28，大副复核 D7 要求落地证据）：
+      //   偶数价（无折痕终止）：Kawasaki 适用（|evenSum-oddSum| < 5°）
+      //                Maekawa 期望 |M−V| = 2
+      //   奇数价（有折痕终止）：Kawasaki **不适用**（定理前提不满足）→ 不参与否决
+      //                Maekawa 用**推广形式** |M−V| = 2 − c = 1
+      // 此前此处与 `analyzeMaekawa()` / `origami kawasaki` 命令**口径不一致**
+      // → 同一个图在 analyze 与独立命令下会给出互相矛盾的结论。
+      const oddValence = incidentEdges.length % 2 === 1;
+      const maekawaValid = Math.abs(mvDiff) === (oddValence ? 1 : 2);
+      const kawasakiValid = oddValence
+        ? true                                    // 不适用 → 不否决（另记 kawasakiApplicable=false）
+        : altSum < KAWASAKI_TOLERANCE_DEG;
       const passes = kawasakiValid && maekawaValid;
 
       if (passes) passCount++;
@@ -238,8 +246,10 @@ class FoldAnalyzer {
       if (!passes) {
         vertexResults.push({
           vertex: vIdx,
-          kawasaki: { valid: kawasakiValid, sum: altSum.toFixed(2) },
-          maekawa: { valid: maekawaValid, m: mCount, v: vCount, diff: mvDiff },
+          kawasaki: { valid: kawasakiValid, sum: altSum.toFixed(2),
+                       applicable: !oddValence },   // 奇数价 → 定理不适用（不是「通过」也不是「失败」）
+          maekawa: { valid: maekawaValid, m: mCount, v: vCount, diff: mvDiff,
+                     expected: oddValence ? 1 : 2 },
         });
       }
     }

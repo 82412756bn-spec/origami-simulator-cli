@@ -607,6 +607,15 @@ function normalizeCreasePattern(foldData, options = {}) {
   //   现在：**默认关**，只有明确声明「这是外部语料」的地方才 opt-in。
   //   → 两种语义真正分开：新调用点默认**不会**被改写。
   if (options.fixArtificialBoundary === true) {
+    // fail-closed：只有严格布尔 true 才启用；1 / "true" / "yes" 等真值**静默失效**太危险
+    // → 显式 warn（2026-11-28，大副复核 D1 残留③）
+    if (options.fixArtificialBoundary !== true
+      && ['1', 'true', 'yes', 'on'].includes(String(options.fixArtificialBoundary).toLowerCase())) {
+      console.warn(`[normalize] fixArtificialBoundary=${JSON.stringify(options.fixArtificialBoundary)} `
+        + '不是布尔 true → 本次**不启用**（要启用请传 true）');
+    }
+  }
+  if (options.fixArtificialBoundary === true) {
     const fix = fixArtificialBoundaryEdges(foldData);
     report.artificialBoundary = fix.report;
     // 注意：fix 直接改的是 foldData 的 edges_assignment 数组，
@@ -712,6 +721,9 @@ module.exports = {
   balanceMountainValley,
   normalizeCreasePattern,
   extractPlanarFaces,
-  fixArtificialBoundaryEdges,
+  // ⚠️ `fixArtificialBoundaryEdges` **不再直接导出**（2026-11-28，大副复核 D1 残留②）：
+  //   它能被外部直接调用 → **绕过** `:604` 的「默认关」开关 → 风险重新散开。
+  //   现在只经 `normalizeCreasePattern({fixArtificialBoundary: true})` 这条**唯一受控入口**。
+  //   如需诊断，请用 `normalizeCreasePattern` 并显式 opt-in。
   convexHullIndices,
 };
