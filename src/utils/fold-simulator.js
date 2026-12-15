@@ -297,8 +297,9 @@ function rotationAroundEdge4x4(parentFace, childFace, vertices, edgeIdx, angle, 
     [0, 0, 0, 1],
   ];
 
-  // rotT = T2 * R * T1
-  const rotT = matMul(matMul(rot, T1), T2);
+  // rotT = T2 * R * T1  (2026-12-15 fix: previously R*T1*T2 == R because
+  // T1*T2 = I → rotation about the ORIGIN instead of the edge midpoint)
+  const rotT = matMul(matMul(T2, rot), T1);
   // The child's transform in world space = rotT * parentTransform
   return matMul(parentTransform, rotT);
 }

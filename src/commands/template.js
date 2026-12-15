@@ -365,9 +365,13 @@ function buildTemplatePreviewHtml(info) {
     edgeCounts ? `B ${edgeCounts.B || 0} · M ${edgeCounts.M || 0} · V ${edgeCounts.V || 0}` : null,
   ].filter(Boolean).map((t) => `<span class="pill">${escHtml(t)}</span>`).join('\n      ');
 
-  const imgSection = artifacts.render
-    ? `<section class="card wide"><h2>渲染图 <span class="hint">${escHtml(path.basename(artifacts.render))}</span></h2><img class="art" src="${escHtml(path.basename(artifacts.render))}" alt="mockup render"></section>`
-    : '';
+  const imgSection =
+    (artifacts.render
+      ? `<section class="card wide"><h2>平铺刀模渲染 <span class="hint">${escHtml(path.basename(artifacts.render))}</span></h2><img class="art" src="${escHtml(path.basename(artifacts.render))}" alt="dieline render"></section>`
+      : '') +
+    (artifacts.foldedRender
+      ? `<section class="card wide"><h2>3D 折起 mockup <span class="hint">${escHtml(path.basename(artifacts.foldedRender))}</span></h2><img class="art" src="${escHtml(path.basename(artifacts.foldedRender))}" alt="folded box mockup"></section>`
+      : '');
   const list = Object.entries(artifacts)
     .filter(([, f]) => Boolean(f))
     .map(([k, f]) => `<li><span class="k">${escHtml(k)}</span><a href="${escHtml(path.basename(f))}">${escHtml(path.basename(f))}</a><span class="sz">${bytes && bytes[k] ? `${bytes[k]} B` : ''}</span></li>`)
@@ -438,7 +442,7 @@ async function deliverTemplate(name, options) {
     const base = name;
     const out = (suffix) => path.join(outDir, `${base}${suffix}`);
 
-    const artifacts = { fold: null, svg: null, dxf: null, pdf: null, render: null, preview: null };
+    const artifacts = { fold: null, svg: null, dxf: null, pdf: null, render: null, folded: null, foldedRender: null, preview: null };
     const bytes = {};
 
     // 1) FOLD dieline
@@ -501,6 +505,43 @@ async function deliverTemplate(name, options) {
       }
     }
 
+    // 5b) 3D folded box mockup (winding-normalized + all-crease-up → closed box)
+    let foldedError = null;
+    if (options.render !== false) {
+      try {
+        const { foldBoxTo3D, supports3DBox } = require('../utils/box-fold');
+        if (supports3DBox(dieline)) {
+          const folded = foldBoxTo3D(dieline, { angle: 90 });
+          const foldedPath = out('.folded.fold');
+          fs.writeFileSync(foldedPath, JSON.stringify(folded, null, 2), 'utf8');
+          artifacts.folded = foldedPath;
+          bytes.folded = fs.statSync(foldedPath).size;
+
+          const { CommercialRenderer } = require('../utils/commercial-renderer');
+          const foldedRenderPath = out('.folded.render.png');
+          const r2 = new CommercialRenderer({
+            width: parseInt(options.renderWidth, 10) || 1200,
+            height: parseInt(options.renderHeight, 10) || 900,
+            material: renderMaterialFor(options.material),
+            hdri: 'studio',
+            angle: '45',
+            format: 'png',
+            outputPath: foldedRenderPath,
+            debug: !!options.debug,
+          });
+          const res2 = await r2.render(folded);
+          if (res2 && res2.success) {
+            artifacts.foldedRender = foldedRenderPath;
+            bytes.foldedRender = fs.statSync(foldedRenderPath).size;
+          } else {
+            foldedError = (res2 && res2.error) || 'unknown folded render error';
+          }
+        }
+      } catch (e) {
+        foldedError = e.message;
+      }
+    }
+
     // 6) preview.html
     const edgeCounts = { B: 0, M: 0, V: 0 };
     for (const a of dieline.edges_assignment || []) edgeCounts[a] = (edgeCounts[a] || 0) + 1;
@@ -529,12 +570,13 @@ async function deliverTemplate(name, options) {
       artifacts,
       bytes,
       ...(renderError ? { renderError } : {}),
+      ...(foldedError ? { foldedError } : {}),
     };
 
     if (options.json) {
       console.log(JSON.stringify(report, null, 2));
     } else if (options.quiet) {
-      const order = ['fold', 'svg', 'dxf', 'pdf', 'render', 'preview'];
+      const order = ['fold', 'svg', 'dxf', 'pdf', 'render', 'folded', 'foldedRender', 'preview'];
       for (const k of order) if (artifacts[k]) console.log(artifacts[k]);
     } else {
       console.log(`📦 template deliver — ${name} (${dims.width}×${dims.height}×${dims.depth}mm, t=${thickness}mm${material ? ' ' + options.material : ''})`);
@@ -545,6 +587,9 @@ async function deliverTemplate(name, options) {
       console.log(`   📘 pdf:         ${artifacts.pdf}  (${bytes.pdf} B)`);
       if (artifacts.render) console.log(`   🎬 render:      ${artifacts.render}  (${bytes.render} B)`);
       else if (renderError) console.error(`   ⚠️  render failed: ${renderError}`);
+      if (artifacts.folded) console.log(`   📦 folded:      ${artifacts.folded}  (${bytes.folded} B)`);
+      if (artifacts.foldedRender) console.log(`   🧊 folded png:  ${artifacts.foldedRender}  (${bytes.foldedRender} B)`);
+      else if (foldedError) console.error(`   ⚠️  folded mockup failed: ${foldedError}`);
       console.log(`   🖼️  preview:     ${artifacts.preview}  (${bytes.preview} B)`);
     }
     if (renderError) process.exitCode = 1;

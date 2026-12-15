@@ -345,3 +345,31 @@ describe('fold CLI end-to-end', () => {
     }
   });
 });
+
+
+describe('FoldSimulator — pivot regression (2026-12-15)', () => {
+  test('rotates about the shared-edge MIDPOINT, not the origin', () => {
+    // L-shaped net to the right of the shared vertical edge x=10.
+    // The shared edge is the y-axis line x=10 (not through the origin):
+    // rotating about the origin bug would move [20,0,0] to [0,0,±20].
+    const F = {
+      file_spec: 1.1,
+      vertices_coords: [[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0], [20, 0, 0], [20, 10, 0]],
+      edges_vertices: [[0, 1], [1, 2], [2, 3], [3, 0], [1, 4], [4, 5], [5, 2]],
+      edges_assignment: ['B', 'M', 'B', 'B', 'B', 'B', 'B'],
+      faces_vertices: [[0, 1, 2, 3], [1, 4, 5, 2]],
+    };
+    const r = new FoldSimulator(F, { angle: 90 }).simulate(1.0);
+    const v = r.vertices_coords;
+    // shared edge vertices stay put
+    expect(v[1][0]).toBeCloseTo(10, 5);
+    expect(v[1][2]).toBeCloseTo(0, 5);
+    expect(v[2][0]).toBeCloseTo(10, 5);
+    expect(v[2][2]).toBeCloseTo(0, 5);
+    // outer vertices rotate to x=10, z=10 (edge length preserved, hinge at x=10)
+    expect(v[4][0]).toBeCloseTo(10, 5);
+    expect(Math.abs(v[4][2])).toBeCloseTo(10, 5);
+    expect(v[5][0]).toBeCloseTo(10, 5);
+    expect(Math.abs(v[5][2])).toBeCloseTo(10, 5);
+  });
+});

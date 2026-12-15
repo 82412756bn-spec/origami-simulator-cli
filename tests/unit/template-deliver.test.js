@@ -101,6 +101,28 @@ describe('template deliver', () => {
     expect(report.artifacts.render).toBeTruthy();
     expect(fs.existsSync(report.artifacts.render)).toBe(true);
     expect(report.bytes.render).toBeGreaterThan(1000);
+
+    // 3D folded mockup (2026-12-15)
+    expect(report.artifacts.folded).toBeTruthy();
+    expect(report.artifacts.foldedRender).toBeTruthy();
+    expect(fs.existsSync(report.artifacts.folded)).toBe(true);
+    expect(fs.existsSync(report.artifacts.foldedRender)).toBe(true);
+
+    const folded = JSON.parse(fs.readFileSync(report.artifacts.folded, 'utf8'));
+    const zs = folded.vertices_coords.map((v) => v[2]);
+    expect(Math.max(...zs) - Math.min(...zs)).toBeGreaterThan(5); // has depth in Z
+  });
+
+  test('tube skips the 2D-folded mockup (curved body unsupported)', () => {
+    const dir = tmpDir('tube-nofold');
+    dirs.push(dir);
+    const res = runCli(['template', 'deliver', 'tube', '--output-dir', dir, '--json']);
+    expect(res.status).toBe(0);
+    const report = parseJson(res.stdout);
+    expect(report.artifacts.folded).toBeNull();
+    expect(report.artifacts.foldedRender).toBeNull();
+    expect(report.foldedError).toBeUndefined();
+    expect(fs.existsSync(report.artifacts.render)).toBe(true);
   });
 
   test('all 5 box templates produce the deliverable set (--no-render)', () => {

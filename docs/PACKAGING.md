@@ -51,12 +51,28 @@ origami dieline export <file> -f dxf -o out.dxf
 ```
 
 `template deliver` 产物：`<name>.fold` · `<name>.dieline.svg` · `<name>.dieline.dxf` ·
-`<name>.dieline.pdf` · `<name>.render.png`（`--no-render` 可关）· `<name>.preview.html`。
+`<name>.dieline.pdf` · `<name>.render.png`（平铺刀模渲染）·
+`<name>.folded.fold` + `<name>.folded.render.png`（**3D 折起盒型 mockup**）·
+`<name>.preview.html`。
+
+## 3D 折起盒型 mockup（v2.67.0）
+
+`template deliver` 默认还会把刀模**折成 3D 盒型**再渲染一张图：
+
+- `src/utils/box-fold.js` 的 `foldBoxTo3D(dieline)`：面绕向归一（正面积）→ 折线统一同向（M）→
+  `FoldSimulator` 折 90°。
+- 实测折起 bbox（等于盒子三维尺寸）：
+  - folding-carton 100×60×30 → 100×60×30
+  - mailer 120×80×40 → 120×40×80
+  - pizza 300×300×40 → 300×40×300
+  - aircraft 200×100×60 → 200×100×60
+- `tube` 不支持（圆柱曲面，`foldBoxTo3D` 会跳过；只有平铺渲染）。
+- `--no-render` 时 folded 也跳过。
 
 ## 已知限制（诚实边界）
 
 - 这些模板是**常见盒型的几何近似**，不是经压痕/压切验证的量产刀模；投产前须按印刷厂要求校对。
-- `render.png` 是**平铺刀模**的 PBR 渲染（不是折起后的 3D 盒型 mockup）。
+- `render.png` 是**平铺刀模**的 PBR 渲染；3D 折起版是 `folded.render.png`（`tube` 无 3D）。
 - `dieline parse` 的 `--scale` 默认 100（坐标除以 100）；语义未统一，文档里暂不作为推荐参数。
 - 把 `dieline.svg` 再 `dieline parse` 回去会带进图例/文本框的线（未过滤），仅用于测试往返。
 - `tube` 的 body 用直线近似周长（πD）；折入翼为 12 片梯形，非行业标准的具体牙数。

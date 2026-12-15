@@ -4,6 +4,33 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.67.0] - 2026-12-15
+
+### feat(template): 3D 折起盒型 mockup（`<name>.folded.fold` + `<name>.folded.render.png`）
+
+`template deliver` 现在不仅渲染**平铺刀模**，还给出**折起 3D 盒型**：
+
+- 新增 `src/utils/box-fold.js`：`foldBoxTo3D(dieline)` — 先把所有面多边形统一成同一
+  绕向（正面积），把折线（M/V）统一当作同向折，再用 `FoldSimulator` 折 90°；
+  对凸盒展开图得到闭合盒子：
+  - folding-carton 100×60×30 → 100×60×30
+  - mailer 120×80×40 → 120×40×80
+  - pizza 300×300×40 → 300×40×300
+  - aircraft 200×100×60 → 200×100×60
+  - `tube` 不支持（曲面体）→ 跳过
+- `template deliver` 渲染开时额外写 `<name>.folded.fold` + `<name>.folded.render.png`；
+  preview.html 新增「3D 折起 mockup」区块，平铺渲染改名「平铺刀模渲染」。
+- `--json` / artifacts 新增 `folded` · `foldedRender`；`--no-render` 两者都跳过。
+
+### fix(fold-simulator): 旋转绕点错误（绕原点而非共享边中点）
+
+`FoldSimulator` 的 `rotationAroundEdge4x4` 写了 `R * T(-mid) * T(mid)`（= `R`，绕原点），
+应为 `T(mid) * R * T(-mid)`。修后折线不在原点附近的折线图才能正确折叠（原来的 LFOLD
+夹具边恰好过原点，所以测试没抓到）。新增 1 条回归测试（共享边 x=10，外顶点折到 x=10,z=10）。
+
+测试：新增 `tests/unit/box-fold.test.js`（6 个：绕向归一 + 4 盒型 bbox + tube 拒绝）；
+`template-deliver` 增加 folded 与 tube-skip 断言；全量 **38 suites / 797 tests**。
+
 ## [2.66.0] - 2026-12-15
 
 ### feat(template): `tube` 重建为**真实圆柱管盒**刀模（5/5 盒型全部真实）
