@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.61.0] - 2026-12-15
+
+### feat(template): `folding-carton` 重建为**真实 tuck-end 折叠纸盒**刀模
+
+旧版是占位（8 顶点 / 10 边 / 1 面：一矩形 + 两片 flap）。新版是标准牙膏盒式
+straight tuck-end 展开图（**13 面 / 28 顶点 / 40 边**）：
+
+- 4 壁：back(W) · left(D) · front(W) · right(D)，高 H
+- 糊口 glue：`G = clamp(D*0.5, 8, 20)`（右缘折线为唯一的 V）
+- 上盖：front 上的 tuck 板（长 D）+ 带斜角舌（`TL = max(6, D*0.5)`，`TC = min(W*0.08, D*0.3)`）
+- 下盖：back 上的 tuck 板 + 舌
+- 4 片防尘翼 dust：两侧面板上下各一（`F = max(8, D*0.55)`）
+- 边分配：多边形共享边 → 折线（M；glue 边 V），外轮廓 → 切割 B；
+  `edges_foldAngle` 仍由 `calculateFoldAngle(thickness, …)` 得出
+- 包围盒（默认 100×60×30）：**275 × 150 mm**（2W+2D+G × H+2D+2TL），所有坐标 ≥ 0
+- 新增 `dieline_parts` 字段（13 个部件名，便于检查）
+
+**验证**：`template generate folding-carton --validate` 通过；SVG 截图显示完整展开图
+（4 壁 + 糊口 + 上下盖 + 舌 + 4 防尘翼）。新增 1 条测试
+（13 面 / 275×150 bbox / M·V·B 均有 / 坐标非负）；box-templates 33 tests 全过。
+
 ## [2.60.1] - 2026-12-15
 
 ### fix(render): `render single` / `render batch` 之前输出**全白空图**（包装线审计发现）

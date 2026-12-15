@@ -66,6 +66,32 @@ describe('Box Templates - Generators', () => {
       expect(folds).toBeGreaterThan(0);
     });
 
+    test('should be a real tuck-end carton dieline (v3, 2026-12-15)', () => {
+      const d = generateFoldingCarton({ width: 100, height: 60, depth: 30 });
+      expect(d.vertices_coords.length).toBeGreaterThan(20);
+      expect(d.faces_vertices.length).toBe(13);
+      expect(d.dieline_parts).toContain('glue');
+      expect(d.dieline_parts).toContain('top-tongue');
+      expect(d.dieline_parts).toContain('bottom-tongue');
+
+      const asg = new Set(d.edges_assignment);
+      expect(asg.has('M')).toBe(true);
+      expect(asg.has('V')).toBe(true);
+      expect(asg.has('B')).toBe(true);
+
+      // All coordinates non-negative (the SVG exporter doesn't subtract min).
+      for (const v of d.vertices_coords) {
+        expect(v[0]).toBeGreaterThanOrEqual(0);
+        expect(v[1]).toBeGreaterThanOrEqual(0);
+      }
+
+      // Bounding box: (2W + 2D + G) x (H + 2D + 2TL); G=15, TL=15 for D=30
+      const xs = d.vertices_coords.map((v) => v[0]);
+      const ys = d.vertices_coords.map((v) => v[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(275, 3);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(150, 3);
+    });
+
     test('should calculate fold angles based on thickness', () => {
       const thin = generateFoldingCarton({ thickness: 0 });
       const normal = generateFoldingCarton({ thickness: 1 });

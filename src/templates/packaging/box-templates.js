@@ -37,104 +37,129 @@ function calculateFoldAngle(thickness, type = 'M') {
 }
 
 /**
- * Generate a simple folding carton dieline (FLAT layout)
- * All vertices on z=0, with correct fold angles
+ * Generate a real tuck-end folding carton dieline (rebuilt 2026-12-15, v3)
+ *
+ * Previously this was a placeholder: one rectangle + two side flaps
+ * (8 vertices / 10 edges / 1 face). The layout below is a real straight
+ * tuck-end carton (牙膏盒式):
+ *
+ *           [dustL][  top tuck + tongue  ][dustR]
+ *   +-------+-------+-------+-------+--------+
+ *   | back  | left  | front | right | glue   |
+ *   +-------+-------+-------+-------+--------+
+ *           [dustL][bottom tuck+tongue][dustR]
+ *
+ *   - 4 wall panels: back(W) · left(D) · front(W) · right(D), height H
+ *   - glue tab G  = clamp(D*0.5, 8, 20)  (on the right edge, fold = V)
+ *   - dust flaps F = max(8, D*0.55)  (on the side panels, top & bottom)
+ *   - tuck lid panel D + tongue TL = max(6, D*0.5) (top: front panel; bottom: back panel)
+ *   - tongue corners chamfered by TC = min(W*0.08, D*0.3)
+ *
+ * All polygons are closed faces in the flat sheet. Shared edges become
+ * creases (M, except the glue tab fold = V); outer edges are cuts (B).
+ * Coordinates in mm, y grows downward; all coordinates are >= 0.
  *
  * @param {Object} options - { width, height, depth, thickness } in mm
  * @returns {Object} FOLD format dieline
  */
 function generateFoldingCarton({ width = 100, height = 60, depth = 30, thickness = DEFAULT_THICKNESS }) {
-  // Flat dieline: vertices arranged in 2D (z=0)
-  // The dieline shows where to cut and where to fold
-  const scale = 1;
+  const W = width;
+  const H = height;
+  const D = depth;
 
-  const w = width * scale;
-  const h = height * scale;
-  const d = depth * scale;
+  const G = Math.max(8, Math.min(20, D * 0.5)); // glue tab width
+  const F = Math.max(8, D * 0.55);              // dust flap height
+  const TL = Math.max(6, D * 0.5);              // tuck tongue length
+  const TC = Math.min(W * 0.08, D * 0.3);       // tongue corner chamfer
 
-  // Flap dimensions
-  const flapWidth = d * 0.4;
-  const glueFlap = w * 0.3;
+  // x positions of the wall strip
+  const X0 = 0;
+  const X1 = W;
+  const X2 = W + D;
+  const X3 = 2 * W + D;
+  const X4 = 2 * W + 2 * D;
+  const X5 = X4 + G;
 
-  // Layout vertices in a flat dieline pattern
-  // 布局：底部 + 侧面折叠 + 顶部
-  // For a simple 4-face box dieline:
-  const vertices = [
-    // Bottom face (0-3)
-    [0, 0, 0],
-    [w, 0, 0],
-    [w, h, 0],
-    [0, h, 0],
+  // y positions (non-negative): top edge of walls = YT, bottom edge = YB
+  const YT = D + TL;
+  const YB = YT + H;
 
-    // Left flap (4-7)
-    [-flapWidth, 0, 0],  // 4: left flap bottom-left
-    [0, 0, 0],            // 5: already defined as 0
-    [0, h, 0],            // 6: already defined as 3
-    [-flapWidth, h, 0],    // 7: left flap top-left
+  // Every entry is a closed polygon (face) on the flat sheet.
+  const parts = [
+    // walls + glue tab
+    { name: 'back',  poly: [[X0, YT], [X1, YT], [X1, YB], [X0, YB]] },
+    { name: 'left',  poly: [[X1, YT], [X2, YT], [X2, YB], [X1, YB]] },
+    { name: 'front', poly: [[X2, YT], [X3, YT], [X3, YB], [X2, YB]] },
+    { name: 'right', poly: [[X3, YT], [X4, YT], [X4, YB], [X3, YB]] },
+    { name: 'glue',  poly: [[X4, YT], [X5, YT], [X5, YB], [X4, YB]] },
 
-    // Right flap with glue (8-11)
-    [w, 0, 0],            // 8: already defined as 1
-    [w + glueFlap, 0, 0],  // 9: glue flap bottom-right
-    [w + glueFlap, h, 0],  // 10: glue flap top-right
-    [w, h, 0],            // 11: already defined as 2
+    // top flaps (y < YT)
+    { name: 'top-dust-l', poly: [[X1, YT], [X2, YT], [X2, YT - F], [X1, YT - F]] },
+    { name: 'top-tuck',   poly: [[X2, YT], [X3, YT], [X3, YT - D], [X2, YT - D]] },
+    { name: 'top-tongue', poly: [[X2, YT - D], [X3, YT - D], [X3 - TC, YT - D - TL], [X2 + TC, YT - D - TL]] },
+    { name: 'top-dust-r', poly: [[X3, YT], [X4, YT], [X4, YT - F], [X3, YT - F]] },
+
+    // bottom flaps (y > YB)
+    { name: 'bottom-dust-l', poly: [[X1, YB], [X2, YB], [X2, YB + F], [X1, YB + F]] },
+    { name: 'bottom-tuck',   poly: [[X0, YB], [X1, YB], [X1, YB + D], [X0, YB + D]] },
+    { name: 'bottom-tongue', poly: [[X0, YB + D], [X1, YB + D], [X1 - TC, YB + D + TL], [X0 + TC, YB + D + TL]] },
+    { name: 'bottom-dust-r', poly: [[X3, YB], [X4, YB], [X4, YB + F], [X3, YB + F]] },
   ];
 
-  // Use unique vertices only
-  const uniqueVertices = [];
+  // Deduplicate vertices
   const vertexMap = new Map();
-
-  function getVertexIndex(x, y, z) {
-    const key = `${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`;
-    if (!vertexMap.has(key)) {
-      vertexMap.set(key, uniqueVertices.length);
-      uniqueVertices.push([x, y, z]);
+  const vertices = [];
+  const vid = (x, y) => {
+    const rx = Math.round(x * 1000) / 1000;
+    const ry = Math.round(y * 1000) / 1000;
+    const k = `${rx},${ry}`;
+    if (!vertexMap.has(k)) {
+      vertexMap.set(k, vertices.length);
+      vertices.push([rx, ry, 0]);
     }
-    return vertexMap.get(key);
+    return vertexMap.get(k);
+  };
+
+  const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edgeMap = new Map(); // key -> {a, b, count}
+  const faces_vertices = [];
+
+  for (const part of parts) {
+    const idx = part.poly.map(([x, y]) => vid(x, y));
+    faces_vertices.push(idx);
+    for (let i = 0; i < idx.length; i++) {
+      const a = idx[i];
+      const b = idx[(i + 1) % idx.length];
+      if (a === b) continue;
+      const k = edgeKey(a, b);
+      if (!edgeMap.has(k)) {
+        edgeMap.set(k, { a: Math.min(a, b), b: Math.max(a, b), count: 0 });
+      }
+      edgeMap.get(k).count += 1;
+    }
   }
 
-  // Rebuild vertices with deduplication
-  const v = [
-    [0, 0, 0],           // 0
-    [w, 0, 0],           // 1
-    [w, h, 0],           // 2
-    [0, h, 0],           // 3
-    [-flapWidth, 0, 0],   // 4
-    [-flapWidth, h, 0],   // 5
-    [w + glueFlap, 0, 0], // 6
-    [w + glueFlap, h, 0], // 7
-  ];
+  // Glue tab fold line (x = X4, from YT to YB) is the one V crease.
+  const glueFoldKey = edgeKey(vid(X4, YT), vid(X4, YB));
 
-  // Define edges with fold assignments
-  // B = Boundary (cut), M = Mountain (fold up), V = Valley (fold down)
-  const edgeData = [
-    // Bottom perimeter - all boundary cuts
-    [[0, 1], 'B'], [[1, 2], 'B'], [[2, 3], 'B'], [[3, 0], 'B'],
+  const edges_vertices = [];
+  const edges_assignment = [];
+  const edges_foldAngle = [];
 
-    // Left flap fold (mountain - folds up)
-    [[0, 4], 'M'], [[3, 5], 'M'], [[4, 5], 'B'],
-
-    // Right glue flap fold (valley - folds down)
-    [[1, 6], 'V'], [[2, 7], 'V'], [[6, 7], 'B'],
-  ];
-
-  // Calculate fold angles
-  const edges_vertices = edgeData.map(([e]) => e);
-  const edges_assignment = edgeData.map(([, a]) => a);
-  const edges_foldAngle = edgeData.map(([, a]) => {
-    if (a === 'B') return 0;
-    return calculateFoldAngle(thickness, a);
-  });
-
-  // Build faces
-  // For flat dieline, we have one main face (the bottom)
-  const faces_vertices = [[0, 1, 2, 3]];
+  for (const [k, e] of edgeMap) {
+    const isCrease = e.count >= 2;
+    const assignment = isCrease ? (k === glueFoldKey ? 'V' : 'M') : 'B';
+    edges_vertices.push([e.a, e.b]);
+    edges_assignment.push(assignment);
+    edges_foldAngle.push(assignment === 'B' ? 0 : calculateFoldAngle(thickness, assignment));
+  }
 
   return {
     file_spec: 1.1,
-    file_creator: 'OrigamiSimulator CLI Box Template Generator v2',
+    file_creator: 'OrigamiSimulator CLI Box Template Generator v3',
     file_classes: ['singleModel'],
     frame_title: `Folding Carton ${width}×${height}×${depth}mm (t=${thickness}mm)`,
-    vertices_coords: v,
+    vertices_coords: vertices,
     edges_vertices,
     faces_vertices,
     edges_assignment,
@@ -142,6 +167,7 @@ function generateFoldingCarton({ width = 100, height = 60, depth = 30, thickness
     box_dimensions: { width, height, depth },
     thickness,
     box_type: 'folding-carton',
+    dieline_parts: parts.map((p) => p.name),
   };
 }
 
