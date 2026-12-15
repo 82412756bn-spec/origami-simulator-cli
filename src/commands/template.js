@@ -77,6 +77,27 @@ function registerTemplateCommand(program) {
       await batchGenerate(name, options);
     });
 
+  // template deliver command (2026-12-15)
+  template
+    .command('deliver <name>')
+    .description('One-shot packaging deliverable: fold + dieline SVG/DXF/PDF + render + preview.html')
+    .option('-o, --output-dir <dir>', 'Output directory', './box-deliver')
+    .option('-w, --width <mm>', 'Box width in mm', '100')
+    .option('-h, --height <mm>', 'Box height in mm', '60')
+    .option('-d, --depth <mm>', 'Box depth in mm', '30')
+    .option('-t, --thickness <mm>', 'Material thickness in mm (default: 1.0)', '1.0')
+    .option('-m, --material <name>', 'Use material preset (overrides thickness)')
+    .option('--title <text>', 'Title (default: template name + dimensions)')
+    .option('--render-width <px>', 'Render width in px', '1200')
+    .option('--render-height <px>', 'Render height in px', '900')
+    .option('--no-render', 'Skip the PNG mockup render')
+    .option('--json', 'Print machine-readable report as JSON')
+    .option('-q, --quiet', 'Print only the output paths')
+    .option('--debug', 'Enable debug output')
+    .action(async (name, options) => {
+      await deliverTemplate(name, options);
+    });
+
   // template info command
   template
     .command('info <name>')
@@ -313,5 +334,227 @@ async function templateInfo(name, options) {
   console.log(`  origami template generate ${template.id} --width 100 --height 60 --depth 30 --export-svg output.svg`);
 }
 
+
+/**
+ * Render material preset mapping: template-material id → CommercialRenderer id
+ */
+function renderMaterialFor(materialId) {
+  const map = {
+    'copy-paper': 'coated-paper',
+    'cardboard-1mm': 'cardboard',
+    'cardboard-2mm': 'cardboard',
+    'cardboard-3mm': 'cardboard',
+    'kraft-paper': 'kraft-paper',
+    'corrugated': 'corrugated',
+    'folding-cart': 'matte-cardboard',
+    'tissue-paper': 'coated-paper',
+  };
+  return map[materialId] || 'cardboard';
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildTemplatePreviewHtml(info) {
+  const { title, dims, parts, edgeCounts, artifacts, bytes, material, thickness } = info;
+  const meta = [
+    `${dims.width}×${dims.height}×${dims.depth} mm`,
+    `t=${thickness}mm` + (material ? ` (${material})` : ''),
+    parts && parts.length ? `${parts.length} parts` : null,
+    edgeCounts ? `B ${edgeCounts.B || 0} · M ${edgeCounts.M || 0} · V ${edgeCounts.V || 0}` : null,
+  ].filter(Boolean).map((t) => `<span class="pill">${escHtml(t)}</span>`).join('\n      ');
+
+  const imgSection = artifacts.render
+    ? `<section class="card wide"><h2>渲染图 <span class="hint">${escHtml(path.basename(artifacts.render))}</span></h2><img class="art" src="${escHtml(path.basename(artifacts.render))}" alt="mockup render"></section>`
+    : '';
+  const list = Object.entries(artifacts)
+    .filter(([, f]) => Boolean(f))
+    .map(([k, f]) => `<li><span class="k">${escHtml(k)}</span><a href="${escHtml(path.basename(f))}">${escHtml(path.basename(f))}</a><span class="sz">${bytes && bytes[k] ? `${bytes[k]} B` : ''}</span></li>`)
+    .join('\n      ');
+
+  return `<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(title)} — origami template deliver</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 48px; background: #f5f7fa; color: #1b2430;
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif; }
+  header { max-width: 1040px; margin: 0 auto 20px; }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { background: #e8eef6; border: 1px solid #d5dfea; color: #3b4656; border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+  main { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; }
+  .card { background: #fff; border: 1px solid #dfe5ec; border-radius: 12px; padding: 14px 16px 16px; }
+  h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+  .hint { font-weight: 400; color: #8491a4; font-size: 12px; font-family: ui-monospace, monospace; }
+  .art { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #eef1f5; background: #fff; }
+  ul.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  ul.files li { display: flex; gap: 10px; align-items: baseline; font-size: 13px; }
+  .k { width: 72px; color: #6b7684; }
+  .sz { color: #8b96a6; font-variant-numeric: tabular-nums; font-size: 12px; }
+  a { color: #1f4f9a; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>${escHtml(title)}</h1>
+  <div class="meta">
+      ${meta}
+  </div>
+</header>
+<main>
+  <section class="card"><h2>刀模图 <span class="hint">${escHtml(path.basename(artifacts.svg))}</span></h2><img class="art" src="${escHtml(path.basename(artifacts.svg))}" alt="dieline"></section>
+  ${imgSection}
+  <section class="card wide"><h2>文件</h2><ul class="files">
+      ${list}
+  </ul></section>
+</main>
+</body>
+</html>
+`;
+}
+
+async function deliverTemplate(name, options) {
+  try {
+    let material = null;
+    let thickness = parseFloat(options.thickness) || 1.0;
+    if (options.material) {
+      material = getMaterial(options.material);
+      thickness = material.thickness;
+    }
+    const dims = {
+      width: parseFloat(options.width) || 100,
+      height: parseFloat(options.height) || 60,
+      depth: parseFloat(options.depth) || 30,
+    };
+    const dieline = generateTemplate(name, { ...dims, thickness });
+
+    const outDir = path.resolve(options.outputDir || './box-deliver');
+    fs.mkdirSync(outDir, { recursive: true });
+    const base = name;
+    const out = (suffix) => path.join(outDir, `${base}${suffix}`);
+
+    const artifacts = { fold: null, svg: null, dxf: null, pdf: null, render: null, preview: null };
+    const bytes = {};
+
+    // 1) FOLD dieline
+    const foldPath = out('.fold');
+    const foldText = JSON.stringify(dieline, null, 2);
+    fs.writeFileSync(foldPath, foldText, 'utf8');
+    artifacts.fold = foldPath;
+    bytes.fold = Buffer.byteLength(foldText, 'utf8');
+
+    // 2) Printable dieline SVG
+    const { DielineSVGExporter } = require('../utils/dieline-svg-exporter');
+    const svgText = new DielineSVGExporter({ debug: options.debug }).export(dieline);
+    const svgPath = out('.dieline.svg');
+    fs.writeFileSync(svgPath, svgText, 'utf8');
+    artifacts.svg = svgPath;
+    bytes.svg = Buffer.byteLength(svgText, 'utf8');
+
+    // 3) DXF (laser / CNC)
+    const { DielineDXFExporter } = require('../utils/dieline-dxf-exporter');
+    const dxfText = new DielineDXFExporter({ debug: options.debug }).export(dieline);
+    const dxfPath = out('.dieline.dxf');
+    fs.writeFileSync(dxfPath, dxfText, 'utf8');
+    artifacts.dxf = dxfPath;
+    bytes.dxf = Buffer.byteLength(dxfText, 'utf8');
+
+    // 4) PDF cut sheet
+    const { DielinePDFExporter } = require('../utils/dieline-pdf-exporter');
+    const pdfExporter = new DielinePDFExporter({ title: dieline.frame_title || name, debug: options.debug });
+    const pdfBytes = await pdfExporter.export(dieline);
+    const pdfPath = out('.dieline.pdf');
+    fs.writeFileSync(pdfPath, Buffer.from(pdfBytes));
+    artifacts.pdf = pdfPath;
+    bytes.pdf = fs.statSync(pdfPath).size;
+
+    // 5) optional PNG mockup render
+    let renderError = null;
+    if (options.render !== false) {
+      try {
+        const { CommercialRenderer } = require('../utils/commercial-renderer');
+        const renderPath = out('.render.png');
+        const r = new CommercialRenderer({
+          width: parseInt(options.renderWidth, 10) || 1200,
+          height: parseInt(options.renderHeight, 10) || 900,
+          material: renderMaterialFor(options.material),
+          hdri: 'studio',
+          angle: '45',
+          format: 'png',
+          outputPath: renderPath,
+          debug: !!options.debug,
+        });
+        const res = await r.render(dieline);
+        if (res && res.success) {
+          artifacts.render = renderPath;
+          bytes.render = fs.statSync(renderPath).size;
+        } else {
+          renderError = (res && res.error) || 'unknown render error';
+        }
+      } catch (e) {
+        renderError = e.message;
+      }
+    }
+
+    // 6) preview.html
+    const edgeCounts = { B: 0, M: 0, V: 0 };
+    for (const a of dieline.edges_assignment || []) edgeCounts[a] = (edgeCounts[a] || 0) + 1;
+    const title = options.title || `${name} ${dims.width}×${dims.height}×${dims.depth}mm`;
+    const previewPath = out('.preview.html');
+    const previewHtml = buildTemplatePreviewHtml({
+      title, dims, parts: dieline.dieline_parts || null, edgeCounts,
+      artifacts: { ...artifacts, preview: previewPath },
+      bytes: { ...bytes },
+      material: options.material || null,
+      thickness,
+    });
+    fs.writeFileSync(previewPath, previewHtml, 'utf8');
+    artifacts.preview = previewPath;
+    bytes.preview = Buffer.byteLength(previewHtml, 'utf8');
+
+    const report = {
+      command: 'template-deliver',
+      template: name,
+      title,
+      dimensions: dims,
+      material: options.material || null,
+      thickness,
+      parts: dieline.dieline_parts || null,
+      edgeCounts,
+      artifacts,
+      bytes,
+      ...(renderError ? { renderError } : {}),
+    };
+
+    if (options.json) {
+      console.log(JSON.stringify(report, null, 2));
+    } else if (options.quiet) {
+      const order = ['fold', 'svg', 'dxf', 'pdf', 'render', 'preview'];
+      for (const k of order) if (artifacts[k]) console.log(artifacts[k]);
+    } else {
+      console.log(`📦 template deliver — ${name} (${dims.width}×${dims.height}×${dims.depth}mm, t=${thickness}mm${material ? ' ' + options.material : ''})`);
+      console.log(`   parts: ${(dieline.dieline_parts || []).length} · edges: B ${edgeCounts.B} / M ${edgeCounts.M} / V ${edgeCounts.V}`);
+      console.log(`   📄 fold:        ${artifacts.fold}  (${bytes.fold} B)`);
+      console.log(`   🖼️  dieline svg: ${artifacts.svg}  (${bytes.svg} B)`);
+      console.log(`   ✂️  dxf:         ${artifacts.dxf}  (${bytes.dxf} B)`);
+      console.log(`   📘 pdf:         ${artifacts.pdf}  (${bytes.pdf} B)`);
+      if (artifacts.render) console.log(`   🎬 render:      ${artifacts.render}  (${bytes.render} B)`);
+      else if (renderError) console.error(`   ⚠️  render failed: ${renderError}`);
+      console.log(`   🖼️  preview:     ${artifacts.preview}  (${bytes.preview} B)`);
+    }
+    if (renderError) process.exitCode = 1;
+  } catch (error) {
+    console.error(`❌ Error in template deliver: ${error.message}`);
+    if (options.debug) console.error(error.stack);
+    process.exit(1);
+  }
+}
+
 module.exports = { registerTemplateCommand };
+
 module.exports.registerTemplateCommand = registerTemplateCommand;

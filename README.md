@@ -200,9 +200,10 @@ origami serve                        # REST API（默认 127.0.0.1:3000）
 
 仓库自带 `.claude/skills/SKILL.md`（中英双语触发条件），agent 可直接按 SKILL 描述调用。
 
-> 另外还带有包装刀模相关的命令（`dieline` 刀模→FOLD/DXF、`template` 5 种盒型 + 8 种材料、
-> `bind` 版面绑定、`render` Three.js PBR 渲染）。**不主推但也不删**，细节见
-> [`docs/COMMAND-REFERENCE.md`](docs/COMMAND-REFERENCE.md)。
+> **包装线**（2026-12-15 起按方向 A 主推）：`template generate|deliver`（5 种盒型 + 8 种材料；
+> `template deliver` 一条命令出 fold + dieline SVG/DXF/PDF + PNG 渲染 + preview.html）、
+> `dieline`（刀模 → FOLD/DXF/PDF/STL）、`bind` 版面绑定、`render` Three.js PBR 渲染。
+> 细节见 [`docs/COMMAND-REFERENCE.md`](docs/COMMAND-REFERENCE.md)。
 
 ---
 

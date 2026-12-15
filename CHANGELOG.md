@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.63.0] - 2026-12-15
+
+### feat(template): `origami template deliver <name>` —— 一条命令出全套包装交付物
+
+```bash
+origami template deliver mailer --output-dir ./out
+origami template deliver folding-carton --material cardboard-2mm --output-dir ./out
+```
+
+产出（同一输出目录）：
+
+| 文件 | 说明 |
+|---|---|
+| `<name>.fold` | 刀模 FOLD |
+| `<name>.dieline.svg` | 可打印刀模图（实线切/红 M/蓝 V） |
+| `<name>.dieline.dxf` | AutoCAD R12 DXF（激光/CNC） |
+| `<name>.dieline.pdf` | PDF 切割图 |
+| `<name>.render.png` | Three.js PBR 渲染（`--no-render` 可关） |
+| `<name>.preview.html` | 本地预览页（刀模图 + 渲染 + 文件清单） |
+
+选项：`-w/-h/-d` 尺寸、`-m/--material` 材料预设（覆盖 thickness）、`-t/--thickness`、
+`--title`、`--render-width/--render-height`、`--no-render`、`--json`、`-q`。
+
+新增 `tests/unit/template-deliver.test.js`（4 个：--no-render 四类产物/预览引用、
+--material 厚度、渲染 PNG、未知盒型报错）。`npm test` 37 suites / 783 tests 全过。
+
 ## [2.62.0] - 2026-12-15
 
 ### feat(template): `mailer` 重建为**真实 tuck-top 邮寄盒**刀模
