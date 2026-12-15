@@ -172,61 +172,117 @@ function generateFoldingCarton({ width = 100, height = 60, depth = 30, thickness
 }
 
 /**
- * Generate a mailer box dieline (自锁底)
+ * Generate a real tuck-top mailer box dieline (rebuilt 2026-12-15, v3)
+ *
+ * Previously a placeholder: 12 vertices / 14 edges / 1 face (a rectangle with
+ * two skewed flaps). The layout below is a standard tuck-top mailer box
+ * (邮寄盒 / e-commerce mailer):
+ *
+ *                      +----------------------+
+ *                      |   lid tuck (chamfer) |
+ *        +------------------------------+----+------+
+ *        | dust |        lid (W x D)     | dust      |
+ *        +------------------------------+-----------+
+ *        | left |    back wall (H)      | right     |
+ *        +------+------------------------------+-----+
+ *        | left |       base (W x D)       | right   |
+ *        | wall |                          | wall    |
+ *        +------+------------------------------+-----+
+ *               |     front wall (H)        |
+ *               +---------------------------+
+ *
+ *   - base W x D, four walls of height H (left/right attached to base sides)
+ *   - back wall continues into the lid (W x D), then a tuck flap (tuckLen + chamfer)
+ *   - the lid has 2 dust flaps on its left/right edges (fold = V)
+ *
+ * All polygons are closed faces on the flat sheet. Shared edges become
+ * creases (M, except the two lid-dust folds = V); outer edges are cuts (B).
+ * Coordinates in mm, y grows downward, all coordinates >= 0.
  */
 function generateMailerBox({ width = 120, height = 80, depth = 40, thickness = DEFAULT_THICKNESS }) {
-  const scale = 1;
-  const w = width * scale;
-  const h = height * scale;
-  const d = depth * scale;
+  const W = width;
+  const H = height;
+  const D = depth;
 
-  // Flap dimensions
-  const bottomFlap = d * 0.5;
-  const sideFlap = h * 0.4;
+  const TL = Math.max(10, H * 0.65);                 // lid tuck flap length
+  const TC = Math.min(W * 0.06, TL * 0.3);            // tuck chamfer
+  const FD = Math.max(8, Math.min(D, H * 0.6));       // lid dust flap width
 
-  // Vertices for mailer box flat dieline
-  const vertices = [
-    // Main body (0-3)
-    [0, 0, 0],          // 0: bottom-left
-    [w, 0, 0],          // 1: bottom-right
-    [w, h, 0],          // 2: top-right
-    [0, h, 0],          // 3: top-left
+  // x coordinates (offset by H so the left wall starts at x = 0)
+  const X0 = H;             // base left / wall attach
+  const X1 = H + W;         // base right
+  const X2 = H + W + H;     // right wall outer edge
 
-    // Bottom flaps (4-11)
-    [d * 0.3, -bottomFlap, 0],   // 4: bottom-center-left
-    [w - d * 0.3, -bottomFlap, 0], // 5: bottom-center-right
-    [w + d * 0.3, -bottomFlap, 0], // 6: right-flap-bottom
-    [w + d * 0.3, bottomFlap, 0],  // 7: right-flap-top
-    [w, d * 0.3, 0],                 // 8: right-center-bottom
-    [w, h - d * 0.3, 0],             // 9: right-center-top
-    [w + d * 0.3, h - d * 0.3, 0],  // 10: right-top-corner
-    [w + d * 0.3, h + d * 0.3, 0],  // 11: right-flap-top-right
+  // y coordinates
+  const YT = H + D + TL;    // top edge of the base (= bottom edge of back wall)
+  const YB = YT + D;        // bottom edge of the base (= top edge of front wall)
+  const YF = YB + H;        // bottom of front wall
+  const YLID = TL;          // top edge of the lid (below tuck)
+  const YD = YLID + D;      // bottom edge of the lid (= top edge of back wall)
+
+  const parts = [
+    { name: 'base',          poly: [[X0, YT], [X1, YT], [X1, YB], [X0, YB]] },
+    { name: 'back',          poly: [[X0, YD], [X1, YD], [X1, YT], [X0, YT]] },
+    { name: 'front',         poly: [[X0, YB], [X1, YB], [X1, YF], [X0, YF]] },
+    { name: 'left',          poly: [[X0 - H, YT], [X0, YT], [X0, YB], [X0 - H, YB]] },
+    { name: 'right',         poly: [[X1, YT], [X2, YT], [X2, YB], [X1, YB]] },
+    { name: 'lid',           poly: [[X0, YLID], [X1, YLID], [X1, YD], [X0, YD]] },
+    { name: 'lid-tuck',      poly: [[X0, YLID], [X1, YLID], [X1 - TC, 0], [X0 + TC, 0]] },
+    { name: 'lid-dust-left', poly: [[X0 - FD, YLID], [X0, YLID], [X0, YD], [X0 - FD, YD]] },
+    { name: 'lid-dust-right', poly: [[X1, YLID], [X1 + FD, YLID], [X1 + FD, YD], [X1, YD]] },
   ];
 
-  // Edge assignments: B=boundary, M=mountain, V=valley
-  const edgeData = [
-    // Main box boundary
-    [[0, 1], 'B'], [[1, 2], 'B'], [[2, 3], 'B'], [[3, 0], 'B'],
+  // Dedupe vertices
+  const vertexMap = new Map();
+  const vertices = [];
+  const vid = (x, y) => {
+    const rx = Math.round(x * 1000) / 1000;
+    const ry = Math.round(y * 1000) / 1000;
+    const k = `${rx},${ry}`;
+    if (!vertexMap.has(k)) {
+      vertexMap.set(k, vertices.length);
+      vertices.push([rx, ry, 0]);
+    }
+    return vertexMap.get(k);
+  };
 
-    // Bottom center flap fold (mountain - folds UP)
-    [[0, 4], 'M'], [[4, 5], 'M'], [[5, 1], 'M'],
+  const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edgeMap = new Map();
+  const faces_vertices = [];
 
-    // Side flap folds (valley - folds DOWN)
-    [[1, 6], 'V'], [[6, 7], 'V'], [[7, 8], 'V'], [[8, 9], 'V'], [[9, 10], 'V'], [[10, 11], 'V'], [[11, 2], 'V'],
-  ];
+  for (const part of parts) {
+    const idx = part.poly.map(([x, y]) => vid(x, y));
+    faces_vertices.push(idx);
+    for (let i = 0; i < idx.length; i++) {
+      const a = idx[i];
+      const b = idx[(i + 1) % idx.length];
+      if (a === b) continue;
+      const k = edgeKey(a, b);
+      if (!edgeMap.has(k)) edgeMap.set(k, { a: Math.min(a, b), b: Math.max(a, b), count: 0 });
+      edgeMap.get(k).count += 1;
+    }
+  }
 
-  const edges_vertices = edgeData.map(([e]) => e);
-  const edges_assignment = edgeData.map(([, a]) => a);
-  const edges_foldAngle = edgeData.map(([, a]) => {
-    if (a === 'B') return 0;
-    return calculateFoldAngle(thickness, a);
-  });
+  // Lid dust flaps fold = V (fold inward); everything else shared = M
+  const dustLeftKey = edgeKey(vid(X0, YLID), vid(X0, YD));
+  const dustRightKey = edgeKey(vid(X1, YLID), vid(X1, YD));
 
-  const faces_vertices = [[0, 1, 2, 3]];
+  const edges_vertices = [];
+  const edges_assignment = [];
+  const edges_foldAngle = [];
+  for (const [k, e] of edgeMap) {
+    const isCrease = e.count >= 2;
+    const assignment = isCrease
+      ? ((k === dustLeftKey || k === dustRightKey) ? 'V' : 'M')
+      : 'B';
+    edges_vertices.push([e.a, e.b]);
+    edges_assignment.push(assignment);
+    edges_foldAngle.push(assignment === 'B' ? 0 : calculateFoldAngle(thickness, assignment));
+  }
 
   return {
     file_spec: 1.1,
-    file_creator: 'OrigamiSimulator CLI Box Template Generator v2',
+    file_creator: 'OrigamiSimulator CLI Box Template Generator v3',
     file_classes: ['singleModel'],
     frame_title: `Mailer Box ${width}×${height}×${depth}mm (t=${thickness}mm)`,
     vertices_coords: vertices,
@@ -237,6 +293,7 @@ function generateMailerBox({ width = 120, height = 80, depth = 40, thickness = D
     box_dimensions: { width, height, depth },
     thickness,
     box_type: 'mailer',
+    dieline_parts: parts.map((p) => p.name),
   };
 }
 

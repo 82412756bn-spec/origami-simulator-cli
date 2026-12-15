@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.62.0] - 2026-12-15
+
+### feat(template): `mailer` 重建为**真实 tuck-top 邮寄盒**刀模
+
+旧版占位（12 顶点 / 14 边 / 1 面：一矩形 + 两片歪 flap）。新版是标准 tuck-top
+mailer box 展开图（**9 面 / 20 顶点 / 28 边**）：
+
+- 底板 `base`：W×D，四周接 4 面壁（left/right 接在底板左右侧，`back`/`front` 接上下）
+- `back` 壁上行连着盒盖 `lid`（W×D），盖前缘接 tuck 舌（`TL = max(10, H*0.65)`，斜角 TC）
+- 盖子左右各一片防尘翼 `lid-dust-left/right`（`FD = max(8, min(D, H*0.6))`），折线 = V
+- 边分配：共享边→折线（M；两个 dust 折线为 V），外轮廓→B；`edges_foldAngle` 仍由 `calculateFoldAngle` 给出
+- 包围盒：`(W + 2H) × (2H + 2D + TL)`（默认输入 120×80×40 → 280 × 292 mm），坐标全部 ≥ 0
+- 新增 `dieline_parts` 字段（9 个部件名）
+
+**验证**：`template generate mailer --validate` 通过；SVG 截图确认展开图结构
+（底/四壁/盖/舌/两防尘翼）。新增 1 条测试（9 面 / 20 顶点 / 28 边 / bbox 280×292 / M·V·B / 坐标非负）；box-templates 34 tests 全过。
+
 ## [2.61.0] - 2026-12-15
 
 ### feat(template): `folding-carton` 重建为**真实 tuck-end 折叠纸盒**刀模

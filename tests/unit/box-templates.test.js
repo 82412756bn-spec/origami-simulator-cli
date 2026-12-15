@@ -111,6 +111,33 @@ describe('Box Templates - Generators', () => {
       expect(dieline.box_type).toBe('mailer');
       expect(dieline.vertices_coords.length).toBeGreaterThan(0);
     });
+
+    test('should be a real tuck-top mailer dieline (v3, 2026-12-15)', () => {
+      const d = generateMailerBox({ width: 120, height: 80, depth: 40 });
+
+      expect(d.faces_vertices.length).toBe(9);
+      expect(d.vertices_coords.length).toBe(20);
+      expect(d.edges_vertices.length).toBe(28);
+      expect(d.dieline_parts).toEqual(
+        expect.arrayContaining(['base', 'back', 'front', 'left', 'right', 'lid', 'lid-tuck', 'lid-dust-left', 'lid-dust-right'])
+      );
+
+      const asg = new Set(d.edges_assignment);
+      expect(asg.has('M')).toBe(true);
+      expect(asg.has('V')).toBe(true);
+      expect(asg.has('B')).toBe(true);
+
+      for (const v of d.vertices_coords) {
+        expect(v[0]).toBeGreaterThanOrEqual(0);
+        expect(v[1]).toBeGreaterThanOrEqual(0);
+      }
+
+      // bbox: (W + 2H) x (2H + 2D + TL), TL = max(10, H*0.65) = 52
+      const xs = d.vertices_coords.map((v) => v[0]);
+      const ys = d.vertices_coords.map((v) => v[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(280, 3);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(292, 3);
+    });
   });
 
   describe('generatePizzaBox', () => {
