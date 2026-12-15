@@ -431,6 +431,22 @@ function generateInput(options, outputDir) {
     format: 'both',
     seed: options.seed !== undefined ? options.seed : undefined,
     thickness: options.thickness !== undefined ? options.thickness : undefined,
+    // pattern-specific params (same names as `origami generate`)
+    arms: options.arms,
+    rings: options.rings,
+    radius: options.radius,
+    grid: options.grid,
+    rows: options.rows,
+    cols: options.cols,
+    layers: options.layers,
+    spikeHeight: options.spikeHeight,
+    spikeCount: options.spikeCount,
+    unitLength: options.unitLength,
+    paperSize: options.paperSize,
+    // generate's --width/--height are pattern dims; in deliver those names are
+    // the canvas size — use --pattern-width/--pattern-height for generator dims.
+    width: options.patternWidth,
+    height: options.patternHeight,
   };
 
   if (options.pattern) {
@@ -632,6 +648,20 @@ function registerDeliverCommand(program) {
     .option('--scale <s>', 'Template mode: overall scale factor')
     .option('--seed <n>', 'Generate: random seed (default 42)')
     .option('--thickness <mm>', 'Generate: paper thickness in mm (default 1.0)')
+    // pattern-specific generator params (mirror `origami generate`)
+    .option('--arms <n>', 'Pattern option: star/radial arms')
+    .option('--rings <n>', 'Pattern option: star concentric rings')
+    .option('--radius <n>', 'Pattern option: star/radial/modular outer radius')
+    .option('--grid <n>', 'Pattern option: crane/fish/tiger crease grid resolution')
+    .option('--rows <n>', 'Pattern option: miura rows')
+    .option('--cols <n>', 'Pattern option: miura columns')
+    .option('--layers <n>', 'Pattern option: radial spike rings')
+    .option('--spike-height <n>', 'Pattern option: radial spike height')
+    .option('--spike-count <n>', 'Pattern option: modular spikes')
+    .option('--unit-length <n>', 'Pattern option: modular unit length')
+    .option('--paper-size <n>', 'Pattern option: unit paper edge length')
+    .option('--pattern-width <n>', 'Pattern option: generator width (maps to the pattern size param)')
+    .option('--pattern-height <n>', 'Pattern option: generator height (maps to the pattern size param)')
     .option('--video', 'Also render an mp4 (Playwright screenshots + FFmpeg)')
     .option('--json', 'Print machine-readable report as JSON')
     .option('-q, --quiet', 'Print only the output paths')

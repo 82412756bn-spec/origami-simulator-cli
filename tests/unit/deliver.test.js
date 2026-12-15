@@ -184,6 +184,31 @@ describe('deliver command (v2.59.0)', () => {
     expect(report.frames).toBe(3);
   });
 
+  test('one-shot: pattern params (--arms) are forwarded to the generator', () => {
+    const dirA = tmpDir('arms6');
+    const dirB = tmpDir('armsdef');
+    dirs.push(dirA, dirB);
+
+    const a = runCli([
+      'deliver', '--pattern', 'star', '--arms', '6', '--rings', '3', '--radius', '8',
+      '--frames', '2', '--steps', '1', '--output-dir', dirA, '--json',
+    ]);
+    const b = runCli([
+      'deliver', '--pattern', 'star',
+      '--frames', '2', '--steps', '1', '--output-dir', dirB, '--json',
+    ]);
+    expect(a.status).toBe(0);
+    expect(b.status).toBe(0);
+
+    const ra = parseJsonReport(a.stdout);
+    const rb = parseJsonReport(b.stdout);
+    const fa = JSON.parse(fs.readFileSync(ra.source.artifacts.fold, 'utf8'));
+    const fb = JSON.parse(fs.readFileSync(rb.source.artifacts.fold, 'utf8'));
+
+    // Different arms → different crease pattern geometry
+    expect(fa.vertices_coords.length).not.toBe(fb.vertices_coords.length);
+  });
+
   test('one-shot: rejects mixing <file> with --pattern', () => {
     const dir = tmpDir('mix');
     dirs.push(dir);

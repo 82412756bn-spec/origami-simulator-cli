@@ -25,7 +25,10 @@ origami deliver --template birdBase --copies 3 --rotate 120 --output-dir ./deliv
 - 走与 `origami generate` 同一套生成器与 A–F 验证；标准文件
   `<name>.fold` + `<name>.svg` 与动画/步骤图写进同一个输出目录。
 - 支持 `--seed` / `--thickness` / `--copies` / `--rotate` / `--scale` /
-  `--motif` / `--symmetry`。
+  `--motif` / `--symmetry`；内置 pattern 的细粒度参数也透传：
+  `--arms/--rings/--radius/--grid/--rows/--cols/--layers/--spike-height/
+  --spike-count/--unit-length/--paper-size`，尺寸用 `--pattern-width/--pattern-height`
+  （`--width/--height` 仍是画布尺寸）。
 
 - `<base>.animation.svg` — **单文件 SVG 动画**：每帧一个 `<g class="frame">`，
   共享全局包围盒做投影（帧间不抖动），CSS `@keyframes` 轮播（`steps(1,end)`），

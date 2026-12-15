@@ -181,7 +181,9 @@ origami deliver --intent tessellation --symmetry 6 --output-dir ./delivered
 origami deliver --template birdBase --copies 3 --rotate 120 --output-dir ./delivered
 ```
 
-- 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可）。
+- 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可），或一次性给 `--pattern/--intent/--template`。
+- 一次性模式的 pattern 参数与 `generate` 同名（`--arms/--rings/--radius/--grid/--rows/--cols/...`）；
+  `--width/--height` 是画布尺寸，折痕图尺寸用 `--pattern-width/--pattern-height`。
 - 边界：**不做**「视频 / 步骤图 → 折痕图」解析；几何正确性仍只认
   `analyze` / `kawasaki` / `maekawa` —— `deliver` 只把 `validateFlatFoldability()`
   的数字放进报告（不通过不阻断）。
