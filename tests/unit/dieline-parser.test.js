@@ -172,4 +172,22 @@ describe('DielineParser', () => {
       expect(parser.options.debug).toBe(true);
     });
   });
+
+
+  describe('parseSVG — line/polygon/transform support (2026-12-15)', () => {
+    test('parses sample-dieline.svg (line elements + g transform + class strokes)', async () => {
+      const parser = new DielineParser();
+      const samplePath = path.join(__dirname, '../../sample-dieline.svg');
+      const result = await parser.parse(samplePath);
+
+      expect(result.vertices_coords.length).toBeGreaterThan(10);
+      expect(result.edges_vertices.length).toBeGreaterThan(10);
+      const counts = {};
+      for (const a of result.edges_assignment) counts[a] = (counts[a] || 0) + 1;
+      expect(counts.M).toBeGreaterThan(0);
+      expect(counts.V).toBeGreaterThan(0);
+      expect(counts.B).toBeGreaterThan(0);
+    });
+  });
+
 });

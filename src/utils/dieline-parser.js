@@ -158,11 +158,20 @@ class DielineParser {
       if (heightMatch) height = parseFloat(heightMatch[1]);
     }
 
-    // Extract paths from SVG
+    // Extract drawing primitives with transforms + colour→assignment (2026-12-15)
+    const segments = this.extractSvgSegments(content);
+    if (segments.length > 0) {
+      if (this.options.debug) {
+        console.log(`Parsed SVG: ${width}x${height}, ${segments.length} segments`);
+      }
+      return this.segmentsToFold(segments, width, height);
+    }
+
+    // Fallback: legacy `<path d>`-only extractor
     const paths = this.extractSVGPaths(content);
 
     if (this.options.debug) {
-      console.log(`Parsed SVG: ${width}x${height}, ${paths.length} paths`);
+      console.log(`Parsed SVG: ${width}x${height}, ${paths.length} paths (legacy fallback)`);
     }
 
     // Convert SVG paths to FOLD
@@ -257,6 +266,200 @@ class DielineParser {
     }
 
     return paths;
+  }
+
+  /**
+   * Extract SVG drawing primitives with their fold assignment (2026-12-15).
+   *
+   * The original extractSVGPaths() only read `<path d="…">` and ignored
+   * `<line>` / `<polyline>` / `<polygon>` / `<rect>`, CSS class strokes and
+   * `<g transform>` — so our own generated `sample-dieline.svg` parsed to
+   * 0 vertices. This walks the SVG tags with a transform stack and maps
+   * stroke colour / class name to B / M / V.
+   *
+   * @param {string} content - SVG content
+   * @returns {Array} segments [{x1,y1,x2,y2,assignment}]
+   */
+  extractSvgSegments(content) {
+    // 1) CSS class -> stroke colour
+    const classColors = {};
+    const styleBlock = content.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    if (styleBlock) {
+      const re = /\.([A-Za-z0-9_-]+)\s*\{([^}]*)\}/g;
+      let m;
+      while ((m = re.exec(styleBlock[1])) !== null) {
+        const sm = m[2].match(/stroke\s*:\s*([^;]+)/i);
+        if (sm) classColors[m[1]] = sm[1].trim().toLowerCase();
+      }
+    }
+
+    const classify = (color, cls) => {
+      const s = `${color || ''} ${cls || ''}`.toLowerCase();
+      if (s.includes('mountain') || s.includes('#ff0000') || s.includes('#cc0000') || /\bred\b/.test(s)) return 'M';
+      if (s.includes('valley') || s.includes('#0066cc') || s.includes('#0000ff') || /\bblue\b/.test(s)) return 'V';
+      return 'B';
+    };
+
+    // matrix [a,b,c,d,e,f]
+    const mul = (m1, m2) => {
+      const [a1, b1, c1, d1, e1, f1] = m1;
+      const [a2, b2, c2, d2, e2, f2] = m2;
+      return [
+        a1 * a2 + c1 * b2, b1 * a2 + d1 * b2,
+        a1 * c2 + c1 * d2, b1 * c2 + d1 * d2,
+        a1 * e2 + c1 * f2 + e1, b1 * e2 + d1 * f2 + f1,
+      ];
+    };
+    const parseTransform = (str) => {
+      let m = [1, 0, 0, 1, 0, 0];
+      if (!str) return m;
+      const re = /(translate|scale|matrix)\s*\(([^)]*)\)/g;
+      let t;
+      while ((t = re.exec(str)) !== null) {
+        const args = t[2].split(/[\s,]+/).filter(Boolean).map(Number);
+        let n;
+        if (t[1] === 'translate') {
+          n = [1, 0, 0, 1, args[0] || 0, args[1] || 0];
+        } else if (t[1] === 'scale') {
+          const sx = args[0] === undefined ? 1 : args[0];
+          const sy = args[1] === undefined ? sx : args[1];
+          n = [sx, 0, 0, sy, 0, 0];
+        } else {
+          n = [args[0] || 1, args[1] || 0, args[2] || 0, args[3] || 1, args[4] || 0, args[5] || 0];
+        }
+        m = mul(m, n);
+      }
+      return m;
+    };
+
+    const segments = [];
+    const stack = [[1, 0, 0, 1, 0, 0]];
+    const tagRe = /<(\/)?(g|line|polyline|polygon|path|rect)\b([^>]*)>/gi;
+    const getAttr = (attrs, name) => {
+      const r = attrs.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*["']([^"']*)["']`, 'i'));
+      return r ? r[1] : null;
+    };
+    const apply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+
+    let tm;
+    while ((tm = tagRe.exec(content)) !== null) {
+      const closing = !!tm[1];
+      const tag = tm[2].toLowerCase();
+      const attrs = tm[3] || '';
+
+      if (tag === 'g') {
+        if (closing) {
+          if (stack.length > 1) stack.pop();
+        } else {
+          stack.push(mul(stack[stack.length - 1], parseTransform(getAttr(attrs, 'transform'))));
+        }
+        continue;
+      }
+      if (closing) continue;
+
+      const mat = stack[stack.length - 1];
+      const cls = getAttr(attrs, 'class');
+      let stroke = getAttr(attrs, 'stroke');
+      const styleAttr = getAttr(attrs, 'style');
+      if (!stroke && styleAttr) {
+        const sm = styleAttr.match(/stroke\s*:\s*([^;]+)/i);
+        if (sm) stroke = sm[1].trim();
+      }
+      if (!stroke && cls) stroke = classColors[cls] || null;
+      const color = (stroke || '').toLowerCase();
+
+      // Invisible / un-stroked shapes (backgrounds, fills) are not dieline edges.
+      if (color === 'none' || (!color && !cls)) continue;
+      const as = classify(color, cls);
+
+      if (tag === 'line') {
+        const p1 = apply(mat, Number(getAttr(attrs, 'x1') || 0), Number(getAttr(attrs, 'y1') || 0));
+        const p2 = apply(mat, Number(getAttr(attrs, 'x2') || 0), Number(getAttr(attrs, 'y2') || 0));
+        segments.push({ x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], assignment: as });
+      } else if (tag === 'polyline' || tag === 'polygon') {
+        const nums = (getAttr(attrs, 'points') || '').trim().split(/[\s,]+/).filter(Boolean).map(Number);
+        const P = [];
+        for (let i = 0; i + 1 < nums.length; i += 2) P.push(apply(mat, nums[i], nums[i + 1]));
+        for (let i = 0; i + 1 < P.length; i++) {
+          segments.push({ x1: P[i][0], y1: P[i][1], x2: P[i + 1][0], y2: P[i + 1][1], assignment: as });
+        }
+        if (tag === 'polygon' && P.length > 2) {
+          const a = P[P.length - 1], b = P[0];
+          segments.push({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], assignment: as });
+        }
+      } else if (tag === 'rect') {
+        const rawW = getAttr(attrs, 'width');
+        const rawH = getAttr(attrs, 'height');
+        if (!rawW || !rawH || /%$/.test(rawW) || /%$/.test(rawH)) continue;
+        const rx = Number(getAttr(attrs, 'x') || 0), ry = Number(getAttr(attrs, 'y') || 0);
+        const rw = Number(rawW), rh = Number(rawH);
+        const P = [[rx, ry], [rx + rw, ry], [rx + rw, ry + rh], [rx, ry + rh]]
+          .map(([x, y]) => apply(mat, x, y));
+        for (let i = 0; i < 4; i++) {
+          const a = P[i], b = P[(i + 1) % 4];
+          segments.push({ x1: a[0], y1: a[1], x2: b[0], y2: b[1], assignment: as });
+        }
+      } else if (tag === 'path') {
+        const d = getAttr(attrs, 'd');
+        if (!d) continue;
+        const cmds = this.parseSVGPath(d);
+        let prev = null;
+        for (const c of cmds) {
+          if (c.type === 'Z' || c.x === undefined) continue;
+          const p = apply(mat, c.x, c.y);
+          if (prev) segments.push({ x1: prev[0], y1: prev[1], x2: p[0], y2: p[1], assignment: as });
+          prev = p;
+        }
+      }
+    }
+
+    return segments;
+  }
+
+  /**
+   * Convert extracted segments to FOLD (dedupe vertices + edges + assignments)
+   */
+  segmentsToFold(segments, width, height) {
+    const scale = this.options.scale || 100;
+    const vertexMap = new Map();
+    const vertices = [];
+    const edges = [];
+    const assignments = [];
+    const seen = new Set();
+
+    const idxOf = (x, y) => {
+      const k = `${Math.round(x * 1000) / 1000},${Math.round(y * 1000) / 1000}`;
+      if (!vertexMap.has(k)) {
+        vertexMap.set(k, vertices.length);
+        vertices.push([x / scale, y / scale, 0]);
+      }
+      return vertexMap.get(k);
+    };
+
+    for (const s of segments) {
+      const a = idxOf(s.x1, s.y1);
+      const b = idxOf(s.x2, s.y2);
+      if (a === b) continue;
+      const ek = a < b ? `${a}-${b}` : `${b}-${a}`;
+      if (seen.has(ek)) continue;
+      seen.add(ek);
+      edges.push([a, b]);
+      assignments.push(s.assignment || 'B');
+    }
+
+    const faces = this.edgesToFaces(edges);
+
+    return {
+      file_spec: 1.1,
+      file_creator: 'OrigamiSimulator CLI Dieline Parser',
+      file_classes: ['singleModel'],
+      frame_title: 'SVG Dieline',
+      vertices_coords: vertices,
+      edges_vertices: edges,
+      faces_vertices: faces,
+      edges_assignment: assignments,
+      edges_foldAngle: edges.map(() => 0),
+    };
   }
 
   /**

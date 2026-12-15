@@ -174,3 +174,39 @@ describe('Commercial Renderer - Box Detection', () => {
     expect(renderer.isBoxGeometry(triangleFOLD)).toBe(false);
   });
 });
+
+describe('Commercial Renderer - Mesh fit (regression 2026-12-15)', () => {
+  // The 2026-12-15 audit found `origami render single/batch` writing a blank
+  // (single-color) PNG for every model: the mesh was translated by the
+  // UNSCALED center before mesh.scale was applied, which pushed it far out
+  // of the camera view. These assertions pin the buildHtml snippet down.
+  const fs = require('fs');
+  const path = require('path');
+  const fold = JSON.parse(fs.readFileSync(path.join(__dirname, '../../templates/birdBase.fold'), 'utf8'));
+
+  test('buildHtml translates the center in scaled units (no blank render)', () => {
+    const renderer = new CommercialRenderer({ width: 640, height: 480 });
+    const html = renderer.buildHtml(fold);
+    expect(html).toContain('mesh.position.set(-center.x * scale');
+    expect(html).not.toContain('mesh.position.sub(center)');
+    expect(html).toContain('mesh.scale.setScalar(scale)');
+  });
+
+  test('material is DoubleSide (paper is a thin sheet)', () => {
+    const renderer = new CommercialRenderer({ width: 640, height: 480 });
+    const html = renderer.buildHtml(fold);
+    expect(html).toContain('side: THREE.DoubleSide');
+  });
+
+  test('fit math centers a 2016-unit-wide model on the origin', () => {
+    // Replicates the formula in buildHtml for a birdBase-sized bbox.
+    const size = 2016;
+    const center = { x: 1440, y: 1296, z: 0 };
+    const scale = 1.5 / size;
+    const posX = -center.x * scale;
+    const posY = -center.y * scale - 0.3;
+    // half extent after scaling is ~0.75 → model spans around the origin
+    expect(Math.abs(posX)).toBeLessThan(1.5);
+    expect(Math.abs(posY)).toBeLessThan(1.5);
+  });
+});

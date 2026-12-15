@@ -155,7 +155,10 @@ class CommercialRenderer {
       map: diffuseMap,
       normalMap: normalMap,
       roughnessMap: roughnessMap,
-      normalScale: new THREE.Vector2(1.0, 1.0)
+      normalScale: new THREE.Vector2(1.0, 1.0),
+      // Paper is a thin sheet — both sides must be visible regardless of the
+      // triangulation winding order (flat FOLDs can face either way).
+      side: THREE.DoubleSide
     });
 
     // Geometry from FOLD
@@ -191,19 +194,19 @@ class CommercialRenderer {
     scene.add(plane);
 
     // Center & scale - ensure model is in camera view
+    // NOTE: scale is applied around the mesh origin, so the center has to be
+    // translated in SCALED units too (2026-12-15 fix: previously position was
+    // offset by the unscaled center, pushing the mesh far off-screen → blank
+    // white renders).
     const box = new THREE.Box3().setFromObject(mesh);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
-    mesh.position.sub(center);
 
     // Scale to fit comfortably in view
     const maxDim = Math.max(size.x, size.y, size.z);
-    if (maxDim > 0) {
-      const targetSize = 1.5;
-      const scale = targetSize / maxDim;
-      mesh.scale.setScalar(scale);
-    }
-    mesh.position.y = -0.3;
+    const scale = maxDim > 0 ? 1.5 / maxDim : 1;
+    mesh.scale.setScalar(scale);
+    mesh.position.set(-center.x * scale, -center.y * scale - 0.3, -center.z * scale);
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);

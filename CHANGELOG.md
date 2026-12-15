@@ -4,6 +4,54 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.60.1] - 2026-12-15
+
+### fix(render): `render single` / `render batch` 之前输出**全白空图**（包装线审计发现）
+
+**症状**：`origami render single <any.fold>` 打印「✅ Render complete!」，但 PNG 43KB、
+整张图**只有一个背景色**（1920×1080 全 (245,245,245)）。
+
+**根因**（在 `src/utils/commercial-renderer.js` 的 buildHtml 里）：
+
+```js
+const box = new THREE.Box3().setFromObject(mesh);
+const center = box.getCenter(...);
+mesh.position.sub(center);            // ← 用「未缩放」的 center 平移
+...
+mesh.scale.setScalar(scale);          // ← 但 scale 是按 mesh 原点缩放几何
+```
+
+`mesh.scale` 是绕 mesh 原点缩放顶点，所以 `position = -center`（未缩放）与
+`scale*v` 不匹配：birdBase 的 center=(1440,1296) × scale=0.000744 → 网格实际落在
+x≈-1440（远在相机视锥外）→ 空白。
+
+**修复**：
+```js
+mesh.scale.setScalar(scale);
+mesh.position.set(-center.x * scale, -center.y * scale - 0.3, -center.z * scale);
+```
+并把材质改成 `side: THREE.DoubleSide`（纸是薄片，平 FOLD 三角绕序可能背向相机）。
+
+**验证**：`render single templates/birdBase.fold` 43.1 KB 白图 → **406.1 KB 有内容**
+（2213 种颜色）；`mailer.fold` → 285.2 KB。新增 3 个回归断言
+（buildHtml 含 scaled 平移公式、DoubleSide、fit 数学中心）。
+
+### fix(dieline): `dieline parse` 之前读不了 SVG 刀模里的 `<line>` / `<polygon>` / `<g transform>`
+
+**症状**：`origami dieline parse sample-dieline.svg`（本仓库自带的示例）返回
+**0 顶点 / 0 边**（空 FOLD）——因为它只认 `<path d="…">`，而我们自己的
+`DielineSVGExporter` 输出的是 `<line class="...">` + `<g transform>`。
+
+**修复**（`src/utils/dieline-parser.js`）：
+- 新的 `extractSvgSegments()`：解析 `<line>` / `<polyline>` / `<polygon>` / `<rect>` / `<path>`，
+  维护 `<g transform>`（translate/scale/matrix）栈，CSS class stroke 颜色映射
+  （mountain/red→M、valley/blue→V、其余→B）。
+- 新增 `segmentsToFold()`：顶点去重 + 边 + `edges_assignment`（按颜色）。
+- 旧 `extractSVGPaths()` 保留为无 segments 时的 fallback。
+
+**验证**：`sample-dieline.svg` 解析 → 22 顶点 / 21 边，赋值 B 9 · M 4 · V 8（原 0/0/0）。
+新增测试 1 条（parseSVG 断言 M/V/B 均 >0、顶点边数 >10）。
+
 ## [2.60.0] - 2026-12-15
 
 ### `deliver` 新增本地预览页 `<base>.preview.html`
