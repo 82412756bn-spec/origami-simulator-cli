@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.67.1] - 2026-12-15
+
+### fix(dieline): SVG 导出图例加 `id="legend"`，`dieline parse` 跳过它 → 往返一致
+
+- `DielineSVGExporter.renderLegend()` 的 `<g>` 加 `id="legend"`；
+  `DielineParser.extractSvgSegments()` 扫描前先剥掉该块（图例是注释，不是刀模几何）。
+- 实测往返：mailer 120×80×40 → 导出 SVG → parse 回来 **20 顶点 / 28 边 /
+  assignment M6 B20 V2**，与原始 `.fold` 完全一致（修复前多出 7 边、10 顶点，全来自图例）。
+- 仍不能还原 faces_vertices（parse 只重建 1 个大面）——限制已写进 docs/PACKAGING.md。
+- 测试 +1（往返断言）。
+
 ## [2.67.0] - 2026-12-15
 
 ### feat(template): 3D 折起盒型 mockup（`<name>.folded.fold` + `<name>.folded.render.png`）

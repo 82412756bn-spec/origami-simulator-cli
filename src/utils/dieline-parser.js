@@ -281,6 +281,10 @@ class DielineParser {
    * @returns {Array} segments [{x1,y1,x2,y2,assignment}]
    */
   extractSvgSegments(content) {
+    // Skip the exporter's own legend block (id="legend") — it is annotation,
+    // not part of the dieline geometry (2026-12-15 round-trip fix).
+    content = content.replace(/<g\b[^>]*\bid=["']legend["'][^>]*>[\s\S]*?<\/g>/gi, '');
+
     // 1) CSS class -> stroke colour
     const classColors = {};
     const styleBlock = content.match(/<style[^>]*>([\s\S]*?)<\/style>/i);

@@ -163,7 +163,7 @@ class DielineSVGExporter {
     const x = this.options.width - 130;
     const y = padding + 30;
 
-    return `  <g>
+    return `  <g id="legend">
     <rect x="${x}" y="${y - 15}" width="120" height="80" fill="white" stroke="#ccc"/>
     <text class="label" x="${x + 5}" y="${y}">Legend:</text>
     <line class="cut-line" x1="${x + 5}" y1="${y + 12}" x2="${x + 30}" y2="${y + 12}"/>

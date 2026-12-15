@@ -190,4 +190,27 @@ describe('DielineParser', () => {
     });
   });
 
+
+
+  describe('roundtrip: template → SVG export → parse back (2026-12-15)', () => {
+    test('mailer edges/vertices/assignments survive export→parse (legend skipped)', async () => {
+      const os = require('os');
+      const { generateMailerBox } = require('../../src/templates/packaging/box-templates');
+      const { DielineSVGExporter } = require('../../src/utils/dieline-svg-exporter');
+
+      const d = generateMailerBox({ width: 120, height: 80, depth: 40 });
+      const svg = new DielineSVGExporter().export(d);
+      const f = path.join(os.tmpdir(), 'origami-rt-mailer-20261215.svg');
+      fs.writeFileSync(f, svg);
+
+      const parsed = await new DielineParser({ scale: 1 }).parse(f);
+      expect(parsed.vertices_coords.length).toBe(d.vertices_coords.length);
+      expect(parsed.edges_vertices.length).toBe(d.edges_vertices.length);
+
+      const count = (arr) => arr.reduce((m, a) => { m[a] = (m[a] || 0) + 1; return m; }, {});
+      expect(count(parsed.edges_assignment)).toEqual(count(d.edges_assignment));
+      try { fs.unlinkSync(f); } catch (_) {}
+    });
+  });
+
 });

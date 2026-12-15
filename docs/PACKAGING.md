@@ -74,7 +74,8 @@ origami dieline export <file> -f dxf -o out.dxf
 - 这些模板是**常见盒型的几何近似**，不是经压痕/压切验证的量产刀模；投产前须按印刷厂要求校对。
 - `render.png` 是**平铺刀模**的 PBR 渲染；3D 折起版是 `folded.render.png`（`tube` 无 3D）。
 - `dieline parse` 的 `--scale` 默认 100（坐标除以 100）；语义未统一，文档里暂不作为推荐参数。
-- 把 `dieline.svg` 再 `dieline parse` 回去会带进图例/文本框的线（未过滤），仅用于测试往返。
+- 往返 `dieline.svg` → `dieline parse`：顶点/边/赋值（M/V/B）已可一致还原（图例块 `id="legend"` 会跳过）；
+  但 `faces_vertices` 不还原（parse 只重建 1 个大面），需要面请用原 `.fold`。
 - `tube` 的 body 用直线近似周长（πD）；折入翼为 12 片梯形，非行业标准的具体牙数。
 
 ## 相关源码
