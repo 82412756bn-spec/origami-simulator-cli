@@ -475,4 +475,31 @@ origami analyze --all
 
 ---
 
-**最后更新**: 2026-04-16
+---
+
+## deliver - 交付折叠动画 / 教学图（v2.59.0）
+
+把 `.fold` 转成可交付物：单文件 SVG 动画 + 步骤教学图（+ 可选 mp4）。本地、无网络。
+
+```bash
+origami deliver <file.fold> [options]
+```
+
+| 选项 | 默认 | 说明 |
+|---|---|---|
+| `-o, --output-dir <path>` | `./delivered` | 输出目录 |
+| `--frames <n>` | 48 | 动画帧数 |
+| `--steps <n>` | 5 | 教学图步数 |
+| `--duration <seconds>` | 4 | 动画时长 |
+| `--solver <solver>` | kinematic | kinematic / spring-mass / spring-mass-cyclic |
+| `--width/--height <px>` | 640 | 画布尺寸 |
+| `--angle <degrees>` | 90 | 折叠角度 |
+| `--title <text>` | 文件名 | 标题 |
+| `--video` | 关 | 用 Playwright + FFmpeg 额外输出 mp4 |
+| `--json` | 关 | 机器可读报告 |
+
+产物：`<base>.animation.svg`、`<base>.steps.svg`、（可选）`<base>.mp4`。
+
+---
+
+**最后更新**: 2026-12-15

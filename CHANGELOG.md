@@ -4,6 +4,39 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.59.0] - 2026-12-15
+
+### 新命令：`origami deliver <file.fold>`
+
+把可折叠的 `.fold` 变成**交付物**（本地、无网络）：
+
+```bash
+origami deliver out/crane.fold --output-dir ./delivered
+```
+
+- `<base>.animation.svg` — **单文件 SVG 动画**：每帧一个 `<g class="frame">`，
+  共享全局包围盒做投影（帧间不抖动），CSS `@keyframes` 轮播（`steps(1,end)`），
+  含标题、进度百分比、M/V/B 图例、`prefers-reduced-motion` 回退（显示最后帧）。
+- `<base>.steps.svg` — **教学图**：等距取 `--steps` 帧（默认 5）网格排列，
+  每格「步骤 N · X%」。
+- `--video` 可选：Playwright 逐帧截图 + FFmpeg → `<base>.mp4`；
+  失败时保留上面两个 SVG 并 exit code=1（不静默吞掉）。
+
+选项：`--frames`(48) · `--steps`(5) · `--duration`(4s) · `--solver`
+(kinematic | spring-mass | spring-mass-cyclic) · `--width/--height`(640) ·
+`--angle`(90) · `--title` · `--json` · `-q/--quiet`。
+
+**边界（明确不说无的话）**：
+
+- 不做「视频/步骤图 → 折痕图」的自动解析（无 CV/图像解析）。
+- 几何正确性仍只认 `analyze` / `kawasaki` / `maekawa`；
+  `deliver` 只把 `FoldAnalyzer.validateFlatFoldability()` 的数字放进报告，不做门禁。
+- 单文件 SVG 动画的形态参考 Qwen-SVG（arXiv:2612.15631，CodeVideo: CSS keyframes /
+  CodeLanguage: `<text>`），但**不依赖该模型**（2026-12-15 时无权重无代码）。
+
+新增测试 `tests/unit/deliver.test.js`（6 个）：CLI help 列出、结构断言、良构 XML、
+确定性（重复运行逐字节一致）、单帧边界、非 `.fold` 拒绝、`pickStepIndices`。
+
 ## [2.58.1] - 2026-11-28
 
 ### D5 ground truth：**「内部 B 边 = 裁剪人造边」这个假设被证伪** → 语料侧也撤

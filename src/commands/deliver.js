@@ -1,0 +1,603 @@
+/**
+ * Deliver Command (v2.59.0)
+ *
+ * `origami deliver <file.fold>` turns a FOLD file into **deliverables**:
+ *
+ *   <base>.animation.svg   single-file animated SVG (CSS @keyframes frame cycle)
+ *   <base>.steps.svg       teaching step grid (N snapshots + labels)
+ *   <base>.mp4             optional (--video): Playwright screenshots + FFmpeg
+ *
+ * Design notes / boundaries
+ * -------------------------
+ *   - Geometry correctness stays with `analyze` / `kawasaki` / `maekawa`.
+ *     This command does NOT claim a pattern folds flat: it only runs
+ *     FoldAnalyzer.validateFlatFoldability() and puts the numbers in the report.
+ *   - The "single SVG code document" idea (CSS keyframes for motion, <text>
+ *     for captions) is borrowed from Qwen-SVG's CodeVideo/CodeLanguage format
+ *     (arXiv:2612.15631, 2026-12-09) — without the model: as of 2026-12-15
+ *     QwenLM/Qwen-SVG released only a README + tech report, no weights/code.
+ *   - Projection: isometric-ish (x, y - z*0.5), one shared bounding box across
+ *     all frames so the sheet does not jitter between frames.
+ *   - No network. `--video` is the only path touching Playwright + FFmpeg.
+ *
+ * Usage:
+ *   origami deliver templates/birdBase.fold --output-dir ./out
+ *   origami deliver out/crane.fold --frames 48 --steps 5 --duration 4
+ *   origami deliver out/crane.fold --video --json
+ */
+
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const { spawnSync } = require('child_process');
+
+const { FoldAnalyzer } = require('../utils/fold-analyzer');
+
+const DEFAULTS = {
+  frames: 48,
+  steps: 5,
+  duration: 4,
+  solver: 'kinematic',
+  width: 640,
+  height: 640,
+  angle: 90,
+};
+
+const COLORS = { M: '#cc0000', V: '#0033cc', B: '#111111' };
+const OTHER_COLOR = '#555555';
+
+// ────────────────────────────────────────────────────────────────────────
+// small helpers
+// ────────────────────────────────────────────────────────────────────────
+
+function fmt(n) {
+  const v = Math.round(n * 100) / 100;
+  return Object.is(v, -0) ? '0' : String(v);
+}
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Isometric-ish projection: y shifts by -z * 0.5 (same as fold --animate). */
+function projectVertex(v) {
+  return [v[0] || 0, (v[1] || 0) - (v[2] || 0) * 0.5];
+}
+
+function boundsOfFrames(frames) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const f of frames) {
+    for (const v of f.vertices_coords || []) {
+      const [x, y] = projectVertex(v);
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (!isFinite(minX)) return { minX: 0, maxX: 1, minY: 0, maxY: 1 };
+  return { minX, maxX, minY, maxY };
+}
+
+/** Fit projected bounds into a rect {x,y,w,h}, preserving aspect ratio (centered). */
+function makeTransform(bounds, rect) {
+  const bw = Math.max(bounds.maxX - bounds.minX, 1e-6);
+  const bh = Math.max(bounds.maxY - bounds.minY, 1e-6);
+  const s = Math.min(rect.w / bw, rect.h / bh);
+  const offX = rect.x + (rect.w - bw * s) / 2 - bounds.minX * s;
+  const offY = rect.y + (rect.h - bh * s) / 2 - bounds.minY * s;
+  return {
+    scale: s,
+    sx: (x) => offX + x * s,
+    sy: (y) => offY + y * s,
+  };
+}
+
+/** Draw one frame (faces → edges → vertices) with a given transform. */
+function drawFrame(frame, tf, opts = {}) {
+  const strokeW = opts.strokeWidth || 1.2;
+  const faceFill = opts.faceFill || '#f2f4f7';
+  const faceStroke = opts.faceStroke || '#cfd6df';
+  const vertexRadius = opts.vertexRadius === undefined ? 1.6 : opts.vertexRadius;
+  const verts = frame.vertices_coords || [];
+  const proj = verts.map((v) => {
+    const [x, y] = projectVertex(v);
+    return [tf.sx(x), tf.sy(y)];
+  });
+
+  let out = '';
+
+  for (const face of frame.faces_vertices || []) {
+    if (!face || face.length < 3) continue;
+    const pts = face
+      .filter((i) => proj[i])
+      .map((i) => `${fmt(proj[i][0])},${fmt(proj[i][1])}`)
+      .join(' ');
+    if (!pts) continue;
+    out += `<polygon points="${pts}" fill="${faceFill}" fill-opacity="0.9" stroke="${faceStroke}" stroke-width="${fmt(strokeW * 0.5)}"/>\n`;
+  }
+
+  const ev = frame.edges_vertices || [];
+  const ea = frame.edges_assignment || [];
+  for (let i = 0; i < ev.length; i++) {
+    const e = ev[i] || [];
+    const a = proj[e[0]];
+    const b = proj[e[1]];
+    if (!a || !b) continue;
+    const as = ea[i] || 'B';
+    const color = COLORS[as] || OTHER_COLOR;
+    const sw = as === 'B' ? strokeW * 0.8 : strokeW;
+    out += `<line x1="${fmt(a[0])}" y1="${fmt(a[1])}" x2="${fmt(b[0])}" y2="${fmt(b[1])}" stroke="${color}" stroke-width="${fmt(sw)}" stroke-linecap="round"/>\n`;
+  }
+
+  if (vertexRadius > 0) {
+    for (const p of proj) {
+      out += `<circle cx="${fmt(p[0])}" cy="${fmt(p[1])}" r="${fmt(vertexRadius)}" fill="#222222"/>\n`;
+    }
+  }
+
+  return out;
+}
+
+/** Sample `steps` frame indices (evenly) out of N frames. Dedupes when N < steps. */
+function pickStepIndices(frameCount, steps) {
+  const n = Math.max(1, frameCount);
+  const k = Math.max(1, steps);
+  if (k === 1) return [n - 1];
+  const seen = new Set();
+  const idx = [];
+  for (let j = 0; j < k; j++) {
+    const i = Math.round((j * (n - 1)) / (k - 1));
+    if (!seen.has(i)) {
+      seen.add(i);
+      idx.push(i);
+    }
+  }
+  return idx;
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// animation SVG
+// ────────────────────────────────────────────────────────────────────────
+
+function buildAnimationSvg(frames, options = {}) {
+  const width = options.width || DEFAULTS.width;
+  const height = options.height || DEFAULTS.height;
+  const duration = options.duration || DEFAULTS.duration;
+  const title = options.title || 'origami fold animation';
+  const n = frames.length;
+  const headerH = 56;
+  const footerH = 38;
+  const padX = 20;
+
+  const bounds = options.bounds || boundsOfFrames(frames);
+  const rect = { x: padX, y: headerH, w: width - padX * 2, h: Math.max(40, height - headerH - footerH) };
+  const tf = makeTransform(bounds, rect);
+
+  // One cycle per frame: opacity=1 during [0, 1/N), 0 afterwards.
+  const visiblePct = (100 / Math.max(n, 1)).toFixed(4);
+  const keyframes = n > 1
+    ? `@keyframes deliver-cycle { 0% { opacity: 1; } ${visiblePct}% { opacity: 0; } 100% { opacity: 0; } }`
+    : '';
+  const animRule = n > 1
+    ? `.frame { opacity: 0; animation: deliver-cycle ${duration}s steps(1, end) infinite; }`
+    : `.frame { opacity: 1; }`;
+
+  const frameGroups = frames.map((frame, i) => {
+    const pct = n > 1 ? Math.round((i * 100) / (n - 1)) : 100;
+    const delay = n > 1 ? (i * duration / n).toFixed(4) : '0';
+    const cls = `frame${i === n - 1 ? ' is-last' : ''}`;
+    return (
+      `<g class="${cls}" data-frame="${i}" data-percent="${pct}" style="animation-delay:${delay}s">\n` +
+      drawFrame(frame, tf, { strokeWidth: 1.2 }) +
+      `<text class="pct" x="${width - padX}" y="${height - footerH + 24}" text-anchor="end">${pct}%</text>\n` +
+      `</g>`
+    );
+  }).join('\n');
+
+  const legendY = height - footerH + 24;
+  const legend =
+    `<g class="legend">` +
+    `<line x1="${padX}" y1="${legendY - 4}" x2="${padX + 22}" y2="${legendY - 4}" stroke="${COLORS.M}" stroke-width="2"/>` +
+    `<text x="${padX + 28}" y="${legendY}" class="lg">M</text>` +
+    `<line x1="${padX + 58}" y1="${legendY - 4}" x2="${padX + 80}" y2="${legendY - 4}" stroke="${COLORS.V}" stroke-width="2"/>` +
+    `<text x="${padX + 86}" y="${legendY}" class="lg">V</text>` +
+    `<line x1="${padX + 116}" y1="${legendY - 4}" x2="${padX + 138}" y2="${legendY - 4}" stroke="${COLORS.B}" stroke-width="2"/>` +
+    `<text x="${padX + 144}" y="${legendY}" class="lg">B</text>` +
+    `</g>`;
+
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="deliver-title deliver-desc">`,
+    `<title id="deliver-title">${esc(title)}</title>`,
+    `<desc id="deliver-desc">Animated folding sequence: ${n} frames, ${duration}s loop, generated by origami deliver.</desc>`,
+    `<style>`,
+    `.bg { fill: #ffffff; }`,
+    `.t { font: 600 18px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1b2430; }`,
+    `.sub { font: 12px system-ui, sans-serif; fill: #6b7684; }`,
+    `.pct { font: 600 13px system-ui, sans-serif; fill: #4a5568; font-variant-numeric: tabular-nums; }`,
+    `.lg { font: 12px system-ui, sans-serif; fill: #4a5568; }`,
+    keyframes,
+    animRule,
+    `@media (prefers-reduced-motion: reduce) { .frame { animation: none; } .frame.is-last { opacity: 1; } }`,
+    `</style>`,
+    `<rect class="bg" x="0" y="0" width="${width}" height="${height}"/>`,
+    `<text class="t" x="${padX}" y="34">${esc(title)}</text>`,
+    `<text class="sub" x="${padX}" y="50">${n} frames · ${duration}s loop</text>`,
+    legend,
+    frameGroups,
+    `</svg>`,
+    '',
+  ].join('\n');
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// teaching steps SVG
+// ────────────────────────────────────────────────────────────────────────
+
+function buildStepsSvg(frames, options = {}) {
+  const steps = options.steps || DEFAULTS.steps;
+  const title = options.title || '折叠步骤';
+  const indices = options.stepIndices || pickStepIndices(frames.length, steps);
+  const n = frames.length;
+
+  const cols = Math.min(indices.length, indices.length <= 4 ? indices.length : 3);
+  const rows = Math.ceil(indices.length / cols);
+  const CELL = 280;
+  const GAP = 16;
+  const CAPTION = 26;
+  const PAD = 20;
+  const HEADER = 56;
+  const width = PAD * 2 + cols * CELL + (cols - 1) * GAP;
+  const height = HEADER + rows * (CELL + CAPTION) + (rows - 1) * GAP + PAD;
+
+  const bounds = options.bounds || boundsOfFrames(frames);
+
+  const cells = indices.map((frameIdx, j) => {
+    const c = j % cols;
+    const r = Math.floor(j / cols);
+    const cx = PAD + c * (CELL + GAP);
+    const cy = HEADER + r * (CELL + CAPTION + GAP);
+    const tf = makeTransform(bounds, { x: cx + 10, y: cy + 10, w: CELL - 20, h: CELL - 20 });
+    const pct = n > 1 ? Math.round((frameIdx * 100) / (n - 1)) : 100;
+    return (
+      `<g data-step="${j + 1}" data-frame="${frameIdx}">` +
+      `<rect x="${cx}" y="${cy}" width="${CELL}" height="${CELL}" rx="10" fill="#ffffff" stroke="#d9dee6" stroke-width="1"/>` +
+      drawFrame(frames[frameIdx], tf, { strokeWidth: 1.0, vertexRadius: 1.2 }) +
+      `<text class="cap" x="${cx + CELL / 2}" y="${cy + CELL + 18}" text-anchor="middle">步骤 ${j + 1} · ${pct}%</text>` +
+      `</g>`
+    );
+  }).join('\n');
+
+  return {
+    svg: [
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="steps-title">`,
+      `<title id="steps-title">${esc(title)} — 折叠步骤</title>`,
+      `<desc>${indices.length} teaching steps sampled from ${n} frames, generated by origami deliver.</desc>`,
+      `<style>`,
+      `.t { font: 600 18px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1b2430; }`,
+      `.cap { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3b4656; }`,
+      `</style>`,
+      `<rect x="0" y="0" width="${width}" height="${height}" fill="#f6f8fa"/>`,
+      `<text class="t" x="${PAD}" y="34">${esc(title)} — 折叠步骤</text>`,
+      cells,
+      `</svg>`,
+      '',
+    ].join('\n'),
+    stepIndices: indices,
+    width,
+    height,
+  };
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// folding frames (reuse the repo's simulators)
+// ────────────────────────────────────────────────────────────────────────
+
+function makeFrameFn(foldData, options = {}) {
+  const solver = options.solver || DEFAULTS.solver;
+  const angle = options.angle === undefined ? DEFAULTS.angle : options.angle;
+
+  if (solver === 'spring-mass' || solver === 'spring-mass-cyclic') {
+    const { SpringMassSolver } = require('../utils/spring-mass-solver');
+    const sim = new SpringMassSolver(foldData, {
+      foldAngle: angle,
+      mountainUp: true,
+      rootFace: 0,
+      cyclic: solver === 'spring-mass-cyclic',
+    });
+    return (pct) => sim.simulate(pct);
+  }
+
+  if (solver !== 'kinematic') {
+    throw new Error(`Invalid solver: ${solver} (valid: kinematic, spring-mass, spring-mass-cyclic)`);
+  }
+
+  const { FoldSimulator } = require('../utils/fold-simulator');
+  const sim = new FoldSimulator(foldData, { angle, mountainUp: true, rootFace: 0 });
+  return (pct) => sim.simulate(pct);
+}
+
+function buildFrames(foldData, options = {}) {
+  const count = Math.max(1, options.frames || DEFAULTS.frames);
+  const frameFn = makeFrameFn(foldData, options);
+  const frames = [];
+  for (let i = 0; i < count; i++) {
+    const pct = count === 1 ? 1.0 : i / (count - 1);
+    frames.push(frameFn(pct));
+  }
+  return frames;
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// optional mp4 (Playwright screenshots → FFmpeg)
+// ────────────────────────────────────────────────────────────────────────
+
+function buildVideoHtml(frames, options = {}) {
+  const width = options.width || DEFAULTS.width;
+  const height = options.height || DEFAULTS.height;
+  const bounds = options.bounds || boundsOfFrames(frames);
+  const tf = makeTransform(bounds, { x: 20, y: 56, w: width - 40, h: height - 96 });
+
+  const groups = frames.map((frame, i) =>
+    `<g class="vframe" id="vf-${i}" style="display:${i === 0 ? 'inline' : 'none'}">\n` +
+    drawFrame(frame, tf, { strokeWidth: 1.2 }) +
+    `\n</g>`
+  ).join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>origami deliver</title>
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden;}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+<rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>
+${groups}
+</svg>
+<script>
+window.showFrame = function (i) {
+  var els = document.querySelectorAll('.vframe');
+  for (var k = 0; k < els.length; k++) els[k].style.display = (k === i) ? 'inline' : 'none';
+};
+</script>
+</body>
+</html>`;
+}
+
+async function renderVideo(frames, options, outPath) {
+  const { chromium } = require('playwright');
+  const { spawnSync: run } = require('child_process');
+  const width = options.width || DEFAULTS.width;
+  const height = options.height || DEFAULTS.height;
+  const duration = options.duration || DEFAULTS.duration;
+  const html = buildVideoHtml(frames, options);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'origami-deliver-video-'));
+
+  try {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+      await page.setContent(html, { waitUntil: 'load' });
+      for (let i = 0; i < frames.length; i++) {
+        await page.evaluate((idx) => window.showFrame(idx), i);
+        await page.screenshot({ path: path.join(tmp, `f_${String(i).padStart(4, '0')}.png`) });
+      }
+    } finally {
+      await browser.close();
+    }
+
+    const fps = Math.max(1, Math.round(frames.length / duration));
+    const args = [
+      '-y', '-hide_banner', '-loglevel', 'error',
+      '-framerate', String(fps),
+      '-i', path.join(tmp, 'f_%04d.png'),
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+      '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2',
+      outPath,
+    ];
+    const r = run('ffmpeg', args, { encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`ffmpeg failed: ${(r.stderr || '').slice(0, 300)}`);
+    return { path: outPath, fps, frames: frames.length };
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// orchestration
+// ────────────────────────────────────────────────────────────────────────
+
+/**
+ * Build all deliverables from foldData.
+ * @param {Object} foldData  parsed FOLD JSON
+ * @param {string} fullPath  absolute input path (for report + default title)
+ * @param {Object} options   CLI options
+ * @returns {Promise<Object>} report
+ */
+async function deliverFold(foldData, fullPath, options = {}) {
+  const outputDir = path.resolve(options.outputDir || './delivered');
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  const base = path.basename(fullPath).replace(/\.fold$/i, '');
+  const title = options.title || base;
+  const frames = buildFrames(foldData, options);
+  const bounds = boundsOfFrames(frames);
+
+  // Validation report (informational — NOT a gate; see module header).
+  let validation = null;
+  try {
+    const analyzer = new FoldAnalyzer(foldData);
+    validation = analyzer.validateFlatFoldability();
+  } catch (e) {
+    validation = { error: e.message };
+  }
+
+  const animPath = path.join(outputDir, `${base}.animation.svg`);
+  const animSvg = buildAnimationSvg(frames, {
+    width: options.width,
+    height: options.height,
+    duration: options.duration,
+    title,
+    bounds,
+  });
+  fs.writeFileSync(animPath, animSvg, 'utf8');
+
+  const stepsSvgRes = buildStepsSvg(frames, {
+    steps: options.steps,
+    title,
+    bounds,
+  });
+  const stepsPath = path.join(outputDir, `${base}.steps.svg`);
+  fs.writeFileSync(stepsPath, stepsSvgRes.svg, 'utf8');
+
+  let videoPath = null;
+  let videoInfo = null;
+  let videoError = null;
+  if (options.video) {
+    videoPath = path.join(outputDir, `${base}.mp4`);
+    try {
+      videoInfo = await renderVideo(frames, options, videoPath);
+    } catch (e) {
+      videoError = e.message;
+      videoPath = null;
+      videoInfo = null;
+    }
+  }
+
+  const report = {
+    command: 'deliver',
+    input: fullPath,
+    outputDir,
+    title,
+    solver: options.solver || DEFAULTS.solver,
+    frames: frames.length,
+    steps: stepsSvgRes.stepIndices.length,
+    stepIndices: stepsSvgRes.stepIndices,
+    durationSeconds: options.duration || DEFAULTS.duration,
+    validation: validation ? {
+      totalVertices: validation.totalVertices,
+      checkedVertices: validation.checkedVertices,
+      skipped: validation.skipped,
+      passCount: validation.passCount,
+      failCount: validation.failCount,
+      passRate: validation.passRate,
+      ...(validation.error ? { error: validation.error } : {}),
+    } : null,
+    artifacts: {
+      animation: animPath,
+      steps: stepsPath,
+      video: videoPath,
+    },
+    bytes: {
+      animation: Buffer.byteLength(animSvg, 'utf8'),
+      steps: Buffer.byteLength(stepsSvgRes.svg, 'utf8'),
+      video: videoPath ? fs.statSync(videoPath).size : null,
+    },
+    ...(videoInfo ? { video: videoInfo } : {}),
+    ...(videoError ? { videoError } : {}),
+  };
+
+  return report;
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// CLI registration
+// ────────────────────────────────────────────────────────────────────────
+
+function registerDeliverCommand(program) {
+  program
+    .command('deliver <file>')
+    .description('Turn a .fold file into deliverables: animated SVG + teaching step grid (+ optional mp4)')
+    .option('-o, --output-dir <path>', 'Output directory (default: ./delivered)')
+    .option('--frames <n>', 'Animation frames (default: 48)', (v) => parseInt(v, 10), DEFAULTS.frames)
+    .option('--steps <n>', 'Teaching steps (default: 5)', (v) => parseInt(v, 10), DEFAULTS.steps)
+    .option('--duration <seconds>', 'Animation duration in seconds (default: 4)', (v) => parseFloat(v), DEFAULTS.duration)
+    .option('--solver <solver>', 'Fold solver: kinematic | spring-mass | spring-mass-cyclic', DEFAULTS.solver)
+    .option('--width <px>', 'Canvas width (default: 640)', (v) => parseInt(v, 10), DEFAULTS.width)
+    .option('--height <px>', 'Canvas height (default: 640)', (v) => parseInt(v, 10), DEFAULTS.height)
+    .option('--angle <degrees>', 'Fold angle in degrees (default: 90)', (v) => parseFloat(v), DEFAULTS.angle)
+    .option('--title <text>', 'Title (default: input file basename)')
+    .option('--video', 'Also render an mp4 (Playwright screenshots + FFmpeg)')
+    .option('--json', 'Print machine-readable report as JSON')
+    .option('-q, --quiet', 'Print only the output paths')
+    .action(async (file, options) => {
+      const fullPath = path.resolve(file);
+
+      if (!fs.existsSync(fullPath)) {
+        console.error(`❌ File not found: ${file}`);
+        process.exit(1);
+      }
+      if (path.extname(fullPath).toLowerCase() !== '.fold') {
+        console.error(`❌ Unsupported file format: ${path.extname(fullPath) || '(none)'}`);
+        console.error('   Supported: .fold');
+        process.exit(1);
+      }
+
+      let foldData;
+      try {
+        foldData = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      } catch (e) {
+        console.error(`❌ Failed to parse FOLD JSON: ${e.message}`);
+        if (options.debug) console.error(e.stack);
+        process.exit(1);
+      }
+      if (!Array.isArray(foldData.vertices_coords) || !Array.isArray(foldData.edges_vertices)) {
+        console.error('❌ Not a FOLD file: missing vertices_coords / edges_vertices');
+        process.exit(1);
+      }
+
+      let report;
+      try {
+        report = await deliverFold(foldData, fullPath, options);
+      } catch (e) {
+        console.error(`❌ ${e.message}`);
+        if (options.debug) console.error(e.stack);
+        process.exit(1);
+      }
+
+      if (options.json) {
+        console.log(JSON.stringify(report, null, 2));
+      } else if (options.quiet) {
+        console.log(report.artifacts.animation);
+        console.log(report.artifacts.steps);
+        if (report.artifacts.video) console.log(report.artifacts.video);
+      } else {
+        const v = report.validation;
+        console.log(`📦 deliver — ${path.basename(report.input)}`);
+        if (v && !v.error) {
+          console.log(`   可平折必要条件: ${v.passCount}/${v.checkedVertices} 个顶点通过 (${v.passRate})`);
+        }
+        console.log(`   ${report.frames} frames · ${report.steps} steps · ${report.solver} · ${report.durationSeconds}s`);
+        console.log(`   🎬 animation SVG: ${report.artifacts.animation}  (${report.bytes.animation} B)`);
+        console.log(`   🧭 steps SVG:     ${report.artifacts.steps}  (${report.bytes.steps} B)`);
+        if (report.artifacts.video) {
+          console.log(`   🎞️  video MP4:     ${report.artifacts.video}  (${report.bytes.video} B, ${report.video.fps} fps)`);
+        } else if (report.videoError) {
+          console.error(`   ⚠️  video failed: ${report.videoError}`);
+        }
+      }
+
+      if (report.videoError) process.exitCode = 1;
+    });
+}
+
+module.exports = {
+  registerDeliverCommand,
+  deliverFold,
+  buildAnimationSvg,
+  buildStepsSvg,
+  buildFrames,
+  buildVideoHtml,
+  pickStepIndices,
+  boundsOfFrames,
+  makeTransform,
+  DEFAULTS,
+};

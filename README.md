@@ -163,7 +163,27 @@ origami generate --intent base --motif birdbase --output-dir ./out
 求最近邻后按族归拢（见 `templates/families.json`）。**无候选的族会明确报「暂不支持」
 并列出支持的族**，不静默换模板。
 
-### 五、给 agent 用的接口
+### 五、交付：折叠动画 SVG + 步骤教学图（`deliver`，v2.59.0）
+
+把一个 `.fold` 文件变成可交付的内容（本地、无网络）：
+
+```bash
+origami deliver out/crane.fold --output-dir ./delivered
+#   delivered/crane.animation.svg  单文件 SVG 动画（CSS @keyframes）
+#   delivered/crane.steps.svg      步骤教学图（网格 + 「步骤 N · X%」）
+
+origami deliver out/crane.fold --frames 48 --steps 5 --duration 4 --video
+#   + delivered/crane.mp4          Playwright 逐帧截图 + FFmpeg（失败时保留 SVG，exit=1）
+```
+
+- 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可）。
+- 边界：**不做**「视频 / 步骤图 → 折痕图」解析；几何正确性仍只认
+  `analyze` / `kawasaki` / `maekawa` —— `deliver` 只把 `validateFlatFoldability()`
+  的数字放进报告（不通过不阻断）。
+- 形态参考 Qwen-SVG 的 CodeVideo（CSS keyframes）/ CodeLanguage（`<text>`）
+  —— 只借格式，不依赖模型（2026-12-15 无权重无代码）。
+
+### 六、给 agent 用的接口
 
 ```bash
 origami mcp                          # MCP server（JSON-RPC over stdio）

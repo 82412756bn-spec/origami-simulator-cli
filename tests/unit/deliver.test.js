@@ -1,0 +1,173 @@
+/**
+ * Unit tests for the `origami deliver` command (v2.59.0)
+ * =========================================================================
+ *
+ * WHAT IS UNDER TEST
+ * ------------------
+ * `src/commands/deliver.js` turns a `.fold` file into deliverables:
+ *
+ *     <base>.animation.svg   single-file CSS-keyframes folding animation
+ *     <base>.steps.svg       teaching step grid (N snapshots + labels)
+ *     <base>.mp4             optional (--video) — not covered here (spawns
+ *                            Playwright + FFmpeg; verified manually)
+ *
+ * The tests exercise the command as a black box (spawn the real CLI) and
+ * validate the outputs with the repository's own xml-lite parser plus
+ * independent structural checks (counts / colours / labels).
+ *
+ * NO NETWORK / NO BROWSER.
+ */
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const { parseXml } = require('../../src/utils/xml-lite');
+const { pickStepIndices } = require('../../src/commands/deliver');
+
+const CLI = path.resolve(__dirname, '../../src/index.js');
+const TEMPLATE = path.resolve(__dirname, '../../templates/birdBase.fold');
+
+function tmpDir(tag) {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `origami-deliver-${tag}-`));
+}
+
+function runCli(args) {
+  const res = spawnSync('node', [CLI, ...args], {
+    encoding: 'utf8',
+    env: Object.assign({}, process.env, { ORIGAMI_INTERNAL_TEST: '1' }),
+  });
+  return {
+    status: res.status,
+    stdout: res.stdout || '',
+    stderr: res.stderr || '',
+  };
+}
+
+function parseJsonReport(stdout) {
+  const start = stdout.indexOf('{');
+  const end = stdout.lastIndexOf('}');
+  if (start === -1 || end === -1) {
+    throw new Error(`no JSON payload in CLI stdout: ${JSON.stringify(stdout.slice(0, 400))}`);
+  }
+  return JSON.parse(stdout.slice(start, end + 1));
+}
+
+describe('deliver command (v2.59.0)', () => {
+  const dirs = [];
+  afterAll(() => {
+    for (const d of dirs) {
+      try { fs.rmSync(d, { recursive: true, force: true }); } catch (_) { /* ignore */ }
+    }
+  });
+
+  test('`origami --help` lists the deliver command', () => {
+    const res = runCli(['--help']);
+    expect(res.status).toBe(0);
+    expect(res.stdout).toMatch(/\bdeliver\b/);
+  });
+
+  test('produces well-formed animation + steps SVG with expected structure', () => {
+    const dir = tmpDir('smoke');
+    dirs.push(dir);
+
+    const res = runCli([
+      'deliver', TEMPLATE,
+      '--output-dir', dir,
+      '--frames', '4',
+      '--steps', '2',
+      '--json',
+    ]);
+    expect(res.status).toBe(0);
+    const report = parseJsonReport(res.stdout);
+
+    expect(report.command).toBe('deliver');
+    expect(report.frames).toBe(4);
+    expect(report.steps).toBe(2);
+    expect(report.stepIndices).toEqual([0, 3]);
+    expect(report.validation.passCount).toBeGreaterThan(0);
+
+    // Both artifacts exist on disk and report bytes match actual sizes.
+    const animPath = report.artifacts.animation;
+    const stepsPath = report.artifacts.steps;
+    expect(fs.existsSync(animPath)).toBe(true);
+    expect(fs.existsSync(stepsPath)).toBe(true);
+    expect(fs.statSync(animPath).size).toBe(report.bytes.animation);
+    expect(fs.statSync(stepsPath).size).toBe(report.bytes.steps);
+
+    const anim = fs.readFileSync(animPath, 'utf8');
+    const steps = fs.readFileSync(stepsPath, 'utf8');
+
+    // Well-formed XML (repository's own parser)
+    expect(parseXml(anim).ok).toBe(true);
+    expect(parseXml(steps).ok).toBe(true);
+
+    // Animation: 4 frame groups + CSS keyframes + delays + M/V colours
+    expect((anim.match(/<g class="frame\b/g) || []).length).toBe(4);
+    expect(anim).toContain('@keyframes deliver-cycle');
+    expect((anim.match(/animation-delay:/g) || []).length).toBe(4);
+    expect(anim).toContain('stroke="#cc0000"'); // M
+    expect(anim).toContain('stroke="#0033cc"'); // V
+    expect(anim).toContain('prefers-reduced-motion');
+
+    // Steps SVG: 2 caption labels
+    expect((steps.match(/步骤 \d+/g) || []).length).toBe(2);
+    expect(steps).toContain('步骤 1');
+    expect(steps).toContain('步骤 2');
+  });
+
+  test('is deterministic: same input + options → byte-identical SVGs', () => {
+    const dirA = tmpDir('det-a');
+    const dirB = tmpDir('det-b');
+    dirs.push(dirA, dirB);
+
+    const args = ['deliver', TEMPLATE, '--frames', '3', '--steps', '2', '--json'];
+    const a = runCli([...args, '--output-dir', dirA]);
+    const b = runCli([...args, '--output-dir', dirB]);
+    expect(a.status).toBe(0);
+    expect(b.status).toBe(0);
+
+    const ra = parseJsonReport(a.stdout);
+    const rb = parseJsonReport(b.stdout);
+    expect(fs.readFileSync(ra.artifacts.animation, 'utf8'))
+      .toEqual(fs.readFileSync(rb.artifacts.animation, 'utf8'));
+    expect(fs.readFileSync(ra.artifacts.steps, 'utf8'))
+      .toEqual(fs.readFileSync(rb.artifacts.steps, 'utf8'));
+  });
+
+  test('single frame (--frames 1) is a valid static SVG', () => {
+    const dir = tmpDir('one');
+    dirs.push(dir);
+    const res = runCli(['deliver', TEMPLATE, '--output-dir', dir, '--frames', '1', '--steps', '1', '--json']);
+    expect(res.status).toBe(0);
+    const report = parseJsonReport(res.stdout);
+    expect(report.frames).toBe(1);
+    const anim = fs.readFileSync(report.artifacts.animation, 'utf8');
+    expect(parseXml(anim).ok).toBe(true);
+    expect((anim.match(/<g class="frame\b/g) || []).length).toBe(1);
+  });
+
+  test('rejects non-.fold input with a clear error', () => {
+    const dir = tmpDir('bad');
+    dirs.push(dir);
+    const badFile = path.join(dir, 'not-a-fold.svg');
+    fs.writeFileSync(badFile, '<svg></svg>');
+    const res = runCli(['deliver', badFile, '--output-dir', dir]);
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toMatch(/Unsupported file format/);
+  });
+
+  test('pickStepIndices: evenly sampled, deduped when frames < steps', () => {
+    const five = pickStepIndices(10, 5);
+    expect(five.length).toBe(5);
+    expect(five[0]).toBe(0);
+    expect(five[five.length - 1]).toBe(9);
+    // strictly increasing
+    for (let i = 1; i < five.length; i++) expect(five[i]).toBeGreaterThan(five[i - 1]);
+
+    const dedup = pickStepIndices(3, 5);
+    expect(dedup.length).toBe(3);
+    expect(new Set(dedup).size).toBe(3);
+  });
+});

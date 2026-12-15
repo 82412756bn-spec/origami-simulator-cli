@@ -1070,6 +1070,11 @@ const { registerWebGLCommand } = require('./commands/fold-webgl');
 const { registerServeCommand } = require('./commands/serve');
 const { registerMcpCommand } = require('./commands/mcp');
 
+// ============================================================================
+// Deliver Command (v2.59.0) — .fold → animated SVG + teaching steps (+ mp4)
+// ============================================================================
+const { registerDeliverCommand } = require('./commands/deliver');
+
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
 registerValidateCommand(program);
@@ -1088,6 +1093,7 @@ registerCraneWebGLCommand(program);
 registerWebGLCommand(program);
 registerServeCommand(program);
 registerMcpCommand(program);
+registerDeliverCommand(program);
 
 
 // Only parse when run directly (not when imported as module for testing)
