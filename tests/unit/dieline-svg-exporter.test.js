@@ -150,3 +150,15 @@ describe('DielineSVGExporter', () => {
     });
   });
 });
+
+
+describe('DielineSVGExporter · vertical fit (2026-12-15 regression)', () => {
+  test('calculateScale leaves room for the translate(padding+50) offset', () => {
+    const exp = new DielineSVGExporter();
+    const padding = 20;
+    const bounds = { minX: 0, minY: 0, maxX: 100, maxY: 500, width: 100, height: 500 };
+    const scale = exp.calculateScale(bounds, padding);
+    // translate y = padding + 50 = 70; content must end <= height
+    expect(70 + 500 * scale).toBeLessThanOrEqual(600);
+  });
+});

@@ -414,51 +414,113 @@ function generatePizzaBox({ width = 300, height = 300, depth = 40, thickness = D
 }
 
 /**
- * Generate a tube/cylinder dieline
+ * Generate a real cylindrical tube box dieline (rebuilt 2026-12-15, v3)
+ *
+ * Previously a placeholder: a 12-gon ring (12 vertices / 12 edges) that could
+ * not actually be folded into a tube. New layout = flattened cylinder body
+ * (circumference = π·diameter) + glue tab + 12 top/bottom fold-in flaps:
+ *
+ *        [12 top trapezoid flaps]
+ *        +------------------------+----+
+ *        |   body  (C x H)        |glue|
+ *        +------------------------+----+
+ *        [12 bottom trapezoid flaps]
+ *
+ *   - width = circumference C = π*D (approx), height = H
+ *   - glue tab G = clamp(D*0.5, 8, 20), fold = V
+ *   - 12 top + 12 bottom flaps (trapezoids, fold = M) — fold inward to close
+ *   - body polygon carries collinear vertices at each flap boundary so the
+ *     per-segment fold edges are shared exactly
+ *
+ * Coordinates mm, y grows downward, all coordinates >= 0.
  */
 function generateTube({ width = 50, height = 120, diameter = 30, thickness = DEFAULT_THICKNESS }) {
-  const scale = 1;
-  const r = (diameter / 2) * scale;
-  const h = height * scale;
-  const segments = 12;
+  const D = diameter;
+  const H = height;
+  const N = 12;
+  const C = Math.PI * D;      // flattened circumference
+  const segW = C / N;
+  const G = Math.max(8, Math.min(20, D * 0.5));
+  const FH = D * 0.5;         // flap height
+  const taper = segW * 0.18;
+  const YT = FH;
+  const YB = YT + H;
 
-  const vertices = [];
-  const edgeData = [];
+  const parts = [];
 
-  // Generate tube as a polygon with seam
-  for (let i = 0; i < segments; i++) {
-    const angle = (i / segments) * Math.PI * 2;
-    const x = r + Math.cos(angle) * r;
-    const y = r + Math.sin(angle) * r;
-    vertices.push([x, y, 0]);
+  // body polygon (N+1 top pts + right bottom + N bottom pts → 2N+2 edges)
+  const bodyPoly = [];
+  for (let i = 0; i <= N; i++) bodyPoly.push([i * segW, YT]);
+  bodyPoly.push([C, YB]);
+  for (let i = N - 1; i >= 0; i--) bodyPoly.push([i * segW, YB]);
+  parts.push({ name: 'body', poly: bodyPoly });
+
+  // glue tab on the right edge
+  parts.push({ name: 'glue', poly: [[C, YT], [C + G, YT], [C + G, YB], [C, YB]] });
+
+  // top and bottom flaps
+  for (let i = 0; i < N; i++) {
+    const x0 = i * segW;
+    const x1 = (i + 1) * segW;
+    parts.push({
+      name: `top-flap-${String(i + 1).padStart(2, '0')}`,
+      poly: [[x0, YT], [x1, YT], [x1 - taper, YT - FH], [x0 + taper, YT - FH]],
+    });
+  }
+  for (let i = 0; i < N; i++) {
+    const x0 = i * segW;
+    const x1 = (i + 1) * segW;
+    parts.push({
+      name: `bottom-flap-${String(i + 1).padStart(2, '0')}`,
+      poly: [[x0, YB], [x1, YB], [x1 - taper, YB + FH], [x0 + taper, YB + FH]],
+    });
   }
 
-  // Bottom circle edges (valley folds to form bottom)
-  for (let i = 0; i < segments; i++) {
-    const next = (i + 1) % segments;
-    // Seam is a cut, others are folds
-    if (i === 0) {
-      edgeData.push([[i, next], 'B']); // Seam cut
-    } else {
-      edgeData.push([[i, next], 'V']); // Fold
+  const vertexMap = new Map();
+  const vertices = [];
+  const vid = (x, y) => {
+    const rx = Math.round(x * 1000) / 1000;
+    const ry = Math.round(y * 1000) / 1000;
+    const k = `${rx},${ry}`;
+    if (!vertexMap.has(k)) {
+      vertexMap.set(k, vertices.length);
+      vertices.push([rx, ry, 0]);
+    }
+    return vertexMap.get(k);
+  };
+  const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edgeMap = new Map();
+  const faces_vertices = [];
+
+  for (const part of parts) {
+    const idx = part.poly.map(([x, y]) => vid(x, y));
+    faces_vertices.push(idx);
+    for (let i = 0; i < idx.length; i++) {
+      const a = idx[i];
+      const b = idx[(i + 1) % idx.length];
+      if (a === b) continue;
+      const k = edgeKey(a, b);
+      if (!edgeMap.has(k)) edgeMap.set(k, { a: Math.min(a, b), b: Math.max(a, b), count: 0 });
+      edgeMap.get(k).count += 1;
     }
   }
 
-  // Top edges (mountain folds to form top)
-  // Tube is a single face for dieline purposes
-  const edges_vertices = edgeData.map(([e]) => e);
-  const edges_assignment = edgeData.map(([, a]) => a);
-  const edges_foldAngle = edgeData.map(([, a]) => {
-    if (a === 'B') return 0;
-    return calculateFoldAngle(thickness, a);
-  });
+  const glueFoldKey = edgeKey(vid(C, YT), vid(C, YB));
 
-  // Single face for the tube wall
-  const faces_vertices = [Array.from({ length: segments }, (_, i) => i)];
+  const edges_vertices = [];
+  const edges_assignment = [];
+  const edges_foldAngle = [];
+  for (const [k, e] of edgeMap) {
+    const isCrease = e.count >= 2;
+    const assignment = isCrease ? (k === glueFoldKey ? 'V' : 'M') : 'B';
+    edges_vertices.push([e.a, e.b]);
+    edges_assignment.push(assignment);
+    edges_foldAngle.push(assignment === 'B' ? 0 : calculateFoldAngle(thickness, assignment));
+  }
 
   return {
     file_spec: 1.1,
-    file_creator: 'OrigamiSimulator CLI Box Template Generator v2',
+    file_creator: 'OrigamiSimulator CLI Box Template Generator v3',
     file_classes: ['singleModel'],
     frame_title: `Tube ${diameter}×${height}mm (t=${thickness}mm)`,
     vertices_coords: vertices,
@@ -469,6 +531,7 @@ function generateTube({ width = 50, height = 120, diameter = 30, thickness = DEF
     box_dimensions: { width, height, depth: diameter, diameter },
     thickness,
     box_type: 'tube',
+    dieline_parts: parts.map((p) => p.name),
   };
 }
 

@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.66.0] - 2026-12-15
+
+### feat(template): `tube` 重建为**真实圆柱管盒**刀模（5/5 盒型全部真实）
+
+旧版占位：12 边形圆环（12 顶点 / 12 边）——折不成管。新版是展开的圆柱管身
++ 糊口 + 上下各 12 片折入翼（**26 面 / 76 顶点 / 101 边**）：
+
+- `diameter`=D、`height`=H；`width` 仍保留（兼容）
+- 管身 `body`：周长 `C = π·D`（多边形近似）× H；body 多边形带共线顶点，
+  与每片 flap 的折边精确共享
+- 糊口 `glue`：`G = clamp(D*0.5, 8, 20)`（折线 V）
+- 上/下 12 片梯形翼：高 `FH = D/2`，底边收 `taper = segW*0.18`（折线 M），折入封口
+- 分配：M 24 · V 1 · B 76；包围盒 `(πD+G) × (H + D)`；默认 D=30/H=120 → **109.25×150 mm**
+- 新增 `dieline_parts`（26 个部件）
+
+**验证**：`template generate tube --validate` 通过；SVG 截图确认。测试更新+新增 →
+76 顶点 / 101 边 / 26 面 / bbox πD+G × 150。
+
+### fix(dieline): `DielineSVGExporter` 垂直适配（高图形被裁底）
+
+`calculateScale()` 的 `availableHeight` 只减了 `2*padding`，但绘图分组被
+`translate(padding+50, padding+50)` 平移了 → 高的刀模（如 tube、mailer）底部被
+viewBox 裁掉。改为 `height - 2*padding - 50 - 20`（20 留给底部 dimension 文字行）。
+新增 1 条回归断言（`70 + 500*scale <= 600`）。
+
 ## [2.65.0] - 2026-12-15
 
 ### feat(template): `aircraft` 重建为**真实飞机盒**刀模（占位盒型剩 `tube`）

@@ -145,7 +145,10 @@ class DielineSVGExporter {
    */
   calculateScale(bounds, padding) {
     const availableWidth = this.options.width - 2 * padding - 100; // 100 for legend
-    const availableHeight = this.options.height - 2 * padding;
+    // The group is translated by (padding + 50) in both axes, so the vertical
+    // room is height - padding - (padding + 50) (2026-12-15 fix: previously
+    // 2*padding only → tall dielines like the tube clipped at the bottom).
+    const availableHeight = this.options.height - 2 * padding - 50 - 20; // 20 = room for the dimension text line
 
     const scaleX = availableWidth / bounds.width;
     const scaleY = availableHeight / bounds.height;

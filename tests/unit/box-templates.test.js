@@ -185,8 +185,31 @@ describe('Box Templates - Generators', () => {
       const dieline = generateTube({ width: 50, height: 120, diameter: 30 });
 
       expect(dieline.box_type).toBe('tube');
-      expect(dieline.vertices_coords.length).toBe(12); // 12 segments
-      expect(dieline.edges_vertices.length).toBe(12); // 12 edges
+      expect(dieline.vertices_coords.length).toBe(76);
+      expect(dieline.edges_vertices.length).toBe(101);
+      expect(dieline.faces_vertices.length).toBe(26);
+    });
+
+    test('should be a real cylindrical tube dieline (v3, 2026-12-15)', () => {
+      const d = generateTube({ width: 50, height: 120, diameter: 30 });
+      expect(d.dieline_parts.length).toBe(26);
+      expect(d.dieline_parts).toEqual(expect.arrayContaining(['body', 'glue', 'top-flap-01', 'bottom-flap-12']));
+
+      const asg = new Set(d.edges_assignment);
+      expect(asg.has('M')).toBe(true);
+      expect(asg.has('V')).toBe(true);
+      expect(asg.has('B')).toBe(true);
+
+      for (const v of d.vertices_coords) {
+        expect(v[0]).toBeGreaterThanOrEqual(0);
+        expect(v[1]).toBeGreaterThanOrEqual(0);
+      }
+
+      // bbox: (π*D + G) x (H + 2*(D/2)); D=30,G=15,H=120 → 109.248 x 150
+      const xs = d.vertices_coords.map((v) => v[0]);
+      const ys = d.vertices_coords.map((v) => v[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(Math.PI * 30 + 15, 3);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(150, 3);
     });
 
     test('should have fold angles', () => {
