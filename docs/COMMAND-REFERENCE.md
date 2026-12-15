@@ -502,7 +502,7 @@ origami deliver <file.fold> [options]
 | `--intent <family>` | — | 一次性：意图模式（配合 `--motif/--symmetry`） |
 | `--seed <n>` / `--thickness <mm>` | 42 / 1.0 | 一次性生成用 |
 
-产物：`<base>.animation.svg`、`<base>.steps.svg`、（可选）`<base>.mp4`；
+产物：`<base>.animation.svg`、`<base>.steps.svg`、`<base>.preview.html`（本地预览页）、（可选）`<base>.mp4`；
 一次性模式还会同时写出标准文件 `<name>.fold` + `<name>.svg`（同一输出目录）。
 
 ---

@@ -171,6 +171,7 @@ origami generate --intent base --motif birdbase --output-dir ./out
 origami deliver out/crane.fold --output-dir ./delivered
 #   delivered/crane.animation.svg  单文件 SVG 动画（CSS @keyframes）
 #   delivered/crane.steps.svg      步骤教学图（网格 + 「步骤 N · X%」）
+#   delivered/crane.preview.html   本地预览页（动画/步骤/视频/折痕图/文件清单，一页交付）
 
 origami deliver out/crane.fold --frames 48 --steps 5 --duration 4 --video
 #   + delivered/crane.mp4          Playwright 逐帧截图 + FFmpeg（失败时保留 SVG，exit=1）

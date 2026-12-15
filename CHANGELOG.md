@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.60.0] - 2026-12-15
+
+### `deliver` 新增本地预览页 `<base>.preview.html`
+
+每次 `origami deliver` 都会多写一个**纯本地预览页**（`<base>.preview.html`），
+把同目录的产物串成一页交付：
+
+- 折叠动画（`<object>` 嵌入 `.animation.svg`）
+- 步骤教学图（`<img>` 嵌入 `.steps.svg`）
+- 折叠视频（`--video` 时 `<video>` 嵌入 `.mp4`）
+- 折痕图（当同目录有 `<base>.svg`，例如一次性 `--pattern/--intent/--template` 模式）
+- 文件清单 + 大小 + 顶部元信息（可平折必要条件通过数 / 帧数 / 步数 / 时长 / solver）
+
+零外部资源、相对路径引用，`file://` 直接打开即可。`--quiet` 与 `--json` 报告新增
+`artifacts.preview` / `bytes.preview`。
+
+测试：新增预览页断言（存在、字节数一致、引用 animation/steps、无水印 video 时不出现 `<video>`、
+一次性模式预览含 `crane.svg`）。
+
 ## [2.59.0] - 2026-12-15
 
 ### 新命令：`origami deliver <file.fold>`

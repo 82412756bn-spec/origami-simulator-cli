@@ -54,7 +54,7 @@ function parseJsonReport(stdout) {
   return JSON.parse(stdout.slice(start, end + 1));
 }
 
-describe('deliver command (v2.59.0)', () => {
+describe('deliver command (v2.60.0)', () => {
   const dirs = [];
   afterAll(() => {
     for (const d of dirs) {
@@ -115,6 +115,16 @@ describe('deliver command (v2.59.0)', () => {
     expect((steps.match(/步骤 \d+/g) || []).length).toBe(2);
     expect(steps).toContain('步骤 1');
     expect(steps).toContain('步骤 2');
+
+    // Preview page exists, matches reported bytes, and links the sibling files
+    expect(report.artifacts.preview).toBe(path.join(dir, 'birdBase.preview.html'));
+    expect(fs.existsSync(report.artifacts.preview)).toBe(true);
+    expect(fs.statSync(report.artifacts.preview).size).toBe(report.bytes.preview);
+    const preview = fs.readFileSync(report.artifacts.preview, 'utf8');
+    expect(preview).toContain('birdBase.animation.svg');
+    expect(preview).toContain('birdBase.steps.svg');
+    expect(preview).toContain('<object');
+    expect(preview).not.toContain('<video');
   });
 
   test('is deterministic: same input + options → byte-identical SVGs', () => {
@@ -182,6 +192,10 @@ describe('deliver command (v2.59.0)', () => {
     expect(fs.existsSync(path.join(dir, 'crane.animation.svg'))).toBe(true);
     expect(fs.existsSync(path.join(dir, 'crane.steps.svg'))).toBe(true);
     expect(report.frames).toBe(3);
+
+    // One-shot mode also writes the crease-pattern SVG -> preview lists it
+    const preview = fs.readFileSync(report.artifacts.preview, 'utf8');
+    expect(preview).toContain('crane.svg');
   });
 
   test('one-shot: pattern params (--arms) are forwarded to the generator', () => {
