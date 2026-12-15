@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.65.0] - 2026-12-15
+
+### feat(template): `aircraft` 重建为**真实飞机盒**刀模（占位盒型剩 `tube`）
+
+旧版占位（12 顶点 / 20 边 / 1 面）。新版是「四壁管式 + 上下 tuck 盖 + 机翼」飞机盒
+展开图（**13 面 / 28 顶点 / 40 边**）：
+
+- 参数：`width`=W、`height`=H、`depth`=D
+- 4 壁 strip：back(W) · left(D) · front(W) · right(D)，高 H；糊口 `G = clamp(D*0.5, 8, 20)`（V）
+- 上盖（在 front 上）：lid D + tuck 舌 `TL = max(10, D*0.5)`（带斜角 `TC`）+ 左右 **机翼** `WW = max(8, H*0.45)`（V）
+- 下盖（在 back 上）：lid D + 舌 + 左右机翼（V）
+- 边分配：共享边 → M（glue 与 4 个 wing 折线 = V），外轮廓 → B
+- 包围盒：`(WW + 2W + 2D + G) × (H + 2D + 2TL)`；200×100×60 输入 → **585×280 mm**；坐标 ≥ 0
+- 新增 `dieline_parts` 字段（13 个部件）
+
+**验证**：`template generate aircraft --validate` 通过；SVG 截图确认展开图。
+测试更新+新增：13 面 / 28 顶点 / 40 边 / bbox 585×280 / M·V·B / 坐标非负。
+
 ## [2.64.0] - 2026-12-15
 
 ### feat(template): `pizza` 重建为**真实 one-piece 披萨盒**刀模

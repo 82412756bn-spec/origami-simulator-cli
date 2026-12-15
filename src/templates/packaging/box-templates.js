@@ -473,59 +473,124 @@ function generateTube({ width = 50, height = 120, diameter = 30, thickness = DEF
 }
 
 /**
- * Generate an aircraft box dieline
+ * Generate a real aircraft box (飞机盒 / tube with top & bottom tuck + wing tabs)
+ * dieline (rebuilt 2026-12-15, v3)
+ *
+ * Previously a placeholder: 12 vertices / 20 edges / 1 face.
+ * New layout = 4-wall tube strip with a glue tab, top tuck lid on the front
+ * panel, bottom tuck lid on the back panel, and "airplane wings" on both
+ * lids' left/right edges (fold inward, lock the lid):
+ *
+ *                 [top wing-l][ top lid + tongue ][top wing-r]
+ *   +------+------+------+------+--------+
+ *   | back | left | front| right|  glue  |
+ *   +------+------+------+------+--------+
+ *      [bot wing-l][ bottom lid + tongue ][bot wing-r]
+ *
+ *   - 4 walls: back(W) · left(D) · front(W) · right(D), height H
+ *   - glue tab G = clamp(D*0.5, 8, 20)        (fold = V)
+ *   - top lid + tongue: TL = max(10, D*0.5), corner chamfer TC = min(W*0.06, TL*0.3)
+ *   - bottom lid + tongue: same, attached to back panel
+ *   - 4 wing tabs: WW = max(8, H*0.45) on both lids' left/right edges (fold = V)
+ *
+ * All polygons are closed faces on the flat sheet; shared edges become creases
+ * (M except glue + wings = V); outer edges are cuts (B). Coordinates mm, y
+ * grows downward, all coordinates >= 0.
  */
 function generateAircraftBox({ width = 200, height = 100, depth = 60, thickness = DEFAULT_THICKNESS }) {
-  const scale = 0.5;
-  const w = width * scale;
-  const h = height * scale;
-  const d = depth * scale;
+  const W = width;
+  const H = height;
+  const D = depth;
 
-  // Aircraft box has a specific folding pattern
-  const vertices = [
-    // Main bottom (0-3)
-    [0, 0, 0],
-    [w, 0, 0],
-    [w, h, 0],
-    [0, h, 0],
+  const G = Math.max(8, Math.min(20, D * 0.5));    // glue tab
+  const TL = Math.max(10, D * 0.5);                 // tongue length (top & bottom)
+  const TC = Math.min(W * 0.06, TL * 0.3);          // tongue corner chamfer
+  const WW = Math.max(8, H * 0.45);                 // wing tab width
 
-    // Left side flaps (4-7)
-    [-d * 0.5, 0, 0],   // 4
-    [0, d * 0.3, 0],     // 5
-    [-d * 0.5, h, 0],    // 6
-    [0, h - d * 0.3, 0], // 7
+  const XOFF = WW;
+  const X0 = XOFF;
+  const X1 = X0 + W;
+  const X2 = X1 + D;
+  const X3 = X2 + W;
+  const X4 = X3 + D;
+  const X5 = X4 + G;
 
-    // Right side flaps (8-11)
-    [w + d * 0.5, 0, 0],    // 8
-    [w, d * 0.3, 0],          // 9
-    [w + d * 0.5, h, 0],      // 10
-    [w, h - d * 0.3, 0],     // 11
+  const YT = D + TL;    // top edge of wall strip
+  const YB = YT + H;    // bottom edge of wall strip
+
+  const parts = [
+    // wall strip + glue tab
+    { name: 'back',  poly: [[X0, YT], [X1, YT], [X1, YB], [X0, YB]] },
+    { name: 'left',  poly: [[X1, YT], [X2, YT], [X2, YB], [X1, YB]] },
+    { name: 'front', poly: [[X2, YT], [X3, YT], [X3, YB], [X2, YB]] },
+    { name: 'right', poly: [[X3, YT], [X4, YT], [X4, YB], [X3, YB]] },
+    { name: 'glue',  poly: [[X4, YT], [X5, YT], [X5, YB], [X4, YB]] },
+
+    // top lid on front panel
+    { name: 'top-lid', poly: [[X2, YT], [X3, YT], [X3, YT - D], [X2, YT - D]] },
+    { name: 'top-tongue', poly: [[X2, YT - D], [X3, YT - D], [X3 - TC, YT - D - TL], [X2 + TC, YT - D - TL]] },
+    { name: 'top-wing-left',  poly: [[X2 - WW, YT - D], [X2, YT - D], [X2, YT], [X2 - WW, YT]] },
+    { name: 'top-wing-right', poly: [[X3, YT - D], [X3 + WW, YT - D], [X3 + WW, YT], [X3, YT]] },
+
+    // bottom lid on back panel
+    { name: 'bottom-lid', poly: [[X0, YB], [X1, YB], [X1, YB + D], [X0, YB + D]] },
+    { name: 'bottom-tongue', poly: [[X0, YB + D], [X1, YB + D], [X1 - TC, YB + D + TL], [X0 + TC, YB + D + TL]] },
+    { name: 'bottom-wing-left',  poly: [[X0 - WW, YB], [X0, YB], [X0, YB + D], [X0 - WW, YB + D]] },
+    { name: 'bottom-wing-right', poly: [[X1, YB], [X1 + WW, YB], [X1 + WW, YB + D], [X1, YB + D]] },
   ];
 
-  // Edge assignments
-  const edgeData = [
-    // Main box boundary
-    [[0, 1], 'B'], [[1, 2], 'B'], [[2, 3], 'B'], [[3, 0], 'B'],
+  const vertexMap = new Map();
+  const vertices = [];
+  const vid = (x, y) => {
+    const rx = Math.round(x * 1000) / 1000;
+    const ry = Math.round(y * 1000) / 1000;
+    const k = `${rx},${ry}`;
+    if (!vertexMap.has(k)) {
+      vertexMap.set(k, vertices.length);
+      vertices.push([rx, ry, 0]);
+    }
+    return vertexMap.get(k);
+  };
+  const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edgeMap = new Map();
+  const faces_vertices = [];
 
-    // Left flaps (mountain - fold up)
-    [[0, 4], 'M'], [[4, 5], 'M'], [[5, 3], 'M'], [[0, 5], 'B'], [[4, 7], 'B'], [[7, 5], 'B'], [[7, 6], 'M'], [[6, 4], 'B'],
+  for (const part of parts) {
+    const idx = part.poly.map(([x, y]) => vid(x, y));
+    faces_vertices.push(idx);
+    for (let i = 0; i < idx.length; i++) {
+      const a = idx[i];
+      const b = idx[(i + 1) % idx.length];
+      if (a === b) continue;
+      const k = edgeKey(a, b);
+      if (!edgeMap.has(k)) edgeMap.set(k, { a: Math.min(a, b), b: Math.max(a, b), count: 0 });
+      edgeMap.get(k).count += 1;
+    }
+  }
 
-    // Right flaps (valley - fold down)
-    [[1, 8], 'V'], [[8, 9], 'V'], [[9, 2], 'V'], [[1, 9], 'B'], [[8, 11], 'B'], [[11, 9], 'B'], [[11, 10], 'V'], [[10, 8], 'B'],
-  ];
+  // V creases: glue tab fold + 4 wing folds
+  const vKeys = new Set([
+    edgeKey(vid(X4, YT), vid(X4, YB)),
+    edgeKey(vid(X2, YT - D), vid(X2, YT)),      // top-wing-left fold
+    edgeKey(vid(X3, YT - D), vid(X3, YT)),      // top-wing-right fold
+    edgeKey(vid(X0, YB), vid(X0, YB + D)),      // bottom-wing-left fold
+    edgeKey(vid(X1, YB), vid(X1, YB + D)),      // bottom-wing-right fold
+  ]);
 
-  const edges_vertices = edgeData.map(([e]) => e);
-  const edges_assignment = edgeData.map(([, a]) => a);
-  const edges_foldAngle = edgeData.map(([, a]) => {
-    if (a === 'B') return 0;
-    return calculateFoldAngle(thickness, a);
-  });
-
-  const faces_vertices = [[0, 1, 2, 3]];
+  const edges_vertices = [];
+  const edges_assignment = [];
+  const edges_foldAngle = [];
+  for (const [k, e] of edgeMap) {
+    const isCrease = e.count >= 2;
+    const assignment = isCrease ? (vKeys.has(k) ? 'V' : 'M') : 'B';
+    edges_vertices.push([e.a, e.b]);
+    edges_assignment.push(assignment);
+    edges_foldAngle.push(assignment === 'B' ? 0 : calculateFoldAngle(thickness, assignment));
+  }
 
   return {
     file_spec: 1.1,
-    file_creator: 'OrigamiSimulator CLI Box Template Generator v2',
+    file_creator: 'OrigamiSimulator CLI Box Template Generator v3',
     file_classes: ['singleModel'],
     frame_title: `Aircraft Box ${width}×${height}×${depth}mm (t=${thickness}mm)`,
     vertices_coords: vertices,
@@ -536,6 +601,7 @@ function generateAircraftBox({ width = 200, height = 100, depth = 60, thickness 
     box_dimensions: { width, height, depth },
     thickness,
     box_type: 'aircraft',
+    dieline_parts: parts.map((p) => p.name),
   };
 }
 

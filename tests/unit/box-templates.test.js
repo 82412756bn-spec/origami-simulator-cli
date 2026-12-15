@@ -206,8 +206,8 @@ describe('Box Templates - Generators', () => {
       const dieline = generateAircraftBox({ width: 200, height: 100, depth: 60 });
 
       expect(dieline.box_type).toBe('aircraft');
-      expect(dieline.vertices_coords.length).toBe(12);
-      expect(dieline.faces_vertices.length).toBe(1); // Flat dieline has 1 face
+      expect(dieline.vertices_coords.length).toBe(28);
+      expect(dieline.faces_vertices.length).toBe(13);
     });
 
     test('should have mountain and valley folds', () => {
@@ -216,6 +216,36 @@ describe('Box Templates - Generators', () => {
       const valleyCount = dieline.edges_assignment.filter(a => a === 'V').length;
       expect(mountainCount).toBeGreaterThan(0);
       expect(valleyCount).toBeGreaterThan(0);
+    });
+
+    test('should be a real tube+wing aircraft box dieline (v3, 2026-12-15)', () => {
+      const d = generateAircraftBox({ width: 200, height: 100, depth: 60 });
+
+      expect(d.faces_vertices.length).toBe(13);
+      expect(d.vertices_coords.length).toBe(28);
+      expect(d.edges_vertices.length).toBe(40);
+      expect(d.dieline_parts).toEqual(expect.arrayContaining([
+        'back', 'left', 'front', 'right', 'glue',
+        'top-lid', 'top-tongue', 'top-wing-left', 'top-wing-right',
+        'bottom-lid', 'bottom-tongue', 'bottom-wing-left', 'bottom-wing-right',
+      ]));
+
+      const asg = new Set(d.edges_assignment);
+      expect(asg.has('M')).toBe(true);
+      expect(asg.has('V')).toBe(true);
+      expect(asg.has('B')).toBe(true);
+
+      for (const v of d.vertices_coords) {
+        expect(v[0]).toBeGreaterThanOrEqual(0);
+        expect(v[1]).toBeGreaterThanOrEqual(0);
+      }
+
+      // bbox: (WW + 2W + 2D + G) x (H + 2D + 2TL)
+      // WW=45, TL=30, G=20 → 585 x 280
+      const xs = d.vertices_coords.map((v) => v[0]);
+      const ys = d.vertices_coords.map((v) => v[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(585, 3);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(280, 3);
     });
   });
 
