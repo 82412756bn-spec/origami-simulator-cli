@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <style>
+    .cut-line { stroke: #000000; stroke-width: 0.5; fill: none; stroke-linecap: round; }
+    .mountain-line { stroke: #ff0000; stroke-width: 0.3; fill: none; stroke-dasharray: 4,2; stroke-linecap: round; }
+    .valley-line { stroke: #0066cc; stroke-width: 0.3; fill: none; stroke-dasharray: 2,2; stroke-linecap: round; }
+    .label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+    .title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000; }
+    .dimension { font-family: Arial, sans-serif; font-size: 9px; fill: #666; font-style: italic; }
+  </style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text class="title" x="20" y="20">Folding Carton 100×60×30mm (t=1mm)</text>
+  <text class="label" x="20" y="35">Dieline: Cut solid black, Fold dashed (M=red M, V=blue V)</text>
+  <g transform="translate(70,70) scale(2.4, 2.4)">
+    <polygon points="0,45 100,45 100,105 0,105" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="100,45 130,45 130,105 100,105" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="130,45 230,45 230,105 130,105" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="230,45 260,45 260,105 230,105" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="260,45 275,45 275,105 260,105" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="100,45 130,45 130,28.5 100,28.5" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="130,45 230,45 230,15 130,15" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="130,15 230,15 222,0 138,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="230,45 260,45 260,28.5 230,28.5" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="100,105 130,105 130,121.5 100,121.5" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="0,105 100,105 100,135 0,135" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="0,135 100,135 92,150 8,150" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="230,105 260,105 260,121.5 230,121.5" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <line class="cut-line" x1="0" y1="45" x2="100" y2="45" />
+    <line class="mountain-line" x1="100" y1="45" x2="100" y2="105" />
+    <line class="mountain-line" x1="100" y1="105" x2="0" y2="105" />
+    <line class="cut-line" x1="0" y1="45" x2="0" y2="105" />
+    <line class="mountain-line" x1="100" y1="45" x2="130" y2="45" />
+    <line class="mountain-line" x1="130" y1="45" x2="130" y2="105" />
+    <line class="mountain-line" x1="100" y1="105" x2="130" y2="105" />
+    <line class="mountain-line" x1="130" y1="45" x2="230" y2="45" />
+    <line class="mountain-line" x1="230" y1="45" x2="230" y2="105" />
+    <line class="cut-line" x1="130" y1="105" x2="230" y2="105" />
+    <line class="mountain-line" x1="230" y1="45" x2="260" y2="45" />
+    <line class="valley-line" x1="260" y1="45" x2="260" y2="105" />
+    <line class="mountain-line" x1="230" y1="105" x2="260" y2="105" />
+    <line class="cut-line" x1="260" y1="45" x2="275" y2="45" />
+    <line class="cut-line" x1="275" y1="45" x2="275" y2="105" />
+    <line class="cut-line" x1="260" y1="105" x2="275" y2="105" />
+    <line class="cut-line" x1="130" y1="45" x2="130" y2="28.5" />
+    <line class="cut-line" x1="130" y1="28.5" x2="100" y2="28.5" />
+    <line class="cut-line" x1="100" y1="45" x2="100" y2="28.5" />
+    <line class="cut-line" x1="230" y1="45" x2="230" y2="15" />
+    <line class="mountain-line" x1="230" y1="15" x2="130" y2="15" />
+    <line class="cut-line" x1="130" y1="45" x2="130" y2="15" />
+    <line class="cut-line" x1="230" y1="15" x2="222" y2="0" />
+    <line class="cut-line" x1="222" y1="0" x2="138" y2="0" />
+    <line class="cut-line" x1="130" y1="15" x2="138" y2="0" />
+    <line class="cut-line" x1="260" y1="45" x2="260" y2="28.5" />
+    <line class="cut-line" x1="260" y1="28.5" x2="230" y2="28.5" />
+    <line class="cut-line" x1="230" y1="45" x2="230" y2="28.5" />
+    <line class="cut-line" x1="130" y1="105" x2="130" y2="121.5" />
+    <line class="cut-line" x1="130" y1="121.5" x2="100" y2="121.5" />
+    <line class="cut-line" x1="100" y1="105" x2="100" y2="121.5" />
+    <line class="cut-line" x1="100" y1="105" x2="100" y2="135" />
+    <line class="mountain-line" x1="100" y1="135" x2="0" y2="135" />
+    <line class="cut-line" x1="0" y1="105" x2="0" y2="135" />
+    <line class="cut-line" x1="100" y1="135" x2="92" y2="150" />
+    <line class="cut-line" x1="92" y1="150" x2="8" y2="150" />
+    <line class="cut-line" x1="0" y1="135" x2="8" y2="150" />
+    <line class="cut-line" x1="260" y1="105" x2="260" y2="121.5" />
+    <line class="cut-line" x1="260" y1="121.5" x2="230" y2="121.5" />
+    <line class="cut-line" x1="230" y1="105" x2="230" y2="121.5" />
+  </g>
+  <g id="legend">
+    <rect x="670" y="35" width="120" height="80" fill="white" stroke="#ccc"/>
+    <text class="label" x="675" y="50">Legend:</text>
+    <line class="cut-line" x1="675" y1="62" x2="700" y2="62"/>
+    <text class="label" x="705" y="65">Cut line (B)</text>
+    <line class="mountain-line" x1="675" y1="77" x2="700" y2="77"/>
+    <text class="label" x="705" y="80">Mountain (M)</text>
+    <line class="valley-line" x1="675" y1="92" x2="700" y2="92"/>
+    <text class="label" x="705" y="95">Valley (V)</text>
+  </g>
+  <text class="dimension" x="20" y="580">Width: 100mm</text>
+  <text class="dimension" x="120" y="580">Height: 60mm</text>
+  <text class="dimension" x="240" y="580">Depth/⌀: 30mm</text>
+</svg>

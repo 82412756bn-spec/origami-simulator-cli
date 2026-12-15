@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <style>
+    .cut-line { stroke: #000000; stroke-width: 0.5; fill: none; stroke-linecap: round; }
+    .mountain-line { stroke: #ff0000; stroke-width: 0.3; fill: none; stroke-dasharray: 4,2; stroke-linecap: round; }
+    .valley-line { stroke: #0066cc; stroke-width: 0.3; fill: none; stroke-dasharray: 2,2; stroke-linecap: round; }
+    .label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+    .title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000; }
+    .dimension { font-family: Arial, sans-serif; font-size: 9px; fill: #666; font-style: italic; }
+  </style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text class="title" x="20" y="20">Mailer Box 100×60×30mm (t=1mm)</text>
+  <text class="label" x="20" y="35">Dieline: Cut solid black, Fold dashed (M=red M, V=blue V)</text>
+  <g transform="translate(70,70) scale(2.2374429223744294, 2.2374429223744294)">
+    <polygon points="60,129 160,129 160,159 60,159" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="60,69 160,69 160,129 60,129" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="60,159 160,159 160,219 60,219" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="0,129 60,129 60,159 0,159" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="160,129 220,129 220,159 160,159" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="60,39 160,39 160,69 60,69" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="60,39 160,39 154,0 66,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="30,39 60,39 60,69 30,69" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="160,39 190,39 190,69 160,69" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <line class="mountain-line" x1="60" y1="129" x2="160" y2="129" />
+    <line class="mountain-line" x1="160" y1="129" x2="160" y2="159" />
+    <line class="mountain-line" x1="160" y1="159" x2="60" y2="159" />
+    <line class="mountain-line" x1="60" y1="129" x2="60" y2="159" />
+    <line class="mountain-line" x1="60" y1="69" x2="160" y2="69" />
+    <line class="cut-line" x1="160" y1="129" x2="160" y2="69" />
+    <line class="cut-line" x1="60" y1="129" x2="60" y2="69" />
+    <line class="cut-line" x1="160" y1="159" x2="160" y2="219" />
+    <line class="cut-line" x1="160" y1="219" x2="60" y2="219" />
+    <line class="cut-line" x1="60" y1="159" x2="60" y2="219" />
+    <line class="cut-line" x1="60" y1="129" x2="0" y2="129" />
+    <line class="cut-line" x1="60" y1="159" x2="0" y2="159" />
+    <line class="cut-line" x1="0" y1="129" x2="0" y2="159" />
+    <line class="cut-line" x1="160" y1="129" x2="220" y2="129" />
+    <line class="cut-line" x1="220" y1="129" x2="220" y2="159" />
+    <line class="cut-line" x1="160" y1="159" x2="220" y2="159" />
+    <line class="mountain-line" x1="60" y1="39" x2="160" y2="39" />
+    <line class="valley-line" x1="160" y1="69" x2="160" y2="39" />
+    <line class="valley-line" x1="60" y1="69" x2="60" y2="39" />
+    <line class="cut-line" x1="160" y1="39" x2="154" y2="0" />
+    <line class="cut-line" x1="154" y1="0" x2="66" y2="0" />
+    <line class="cut-line" x1="60" y1="39" x2="66" y2="0" />
+    <line class="cut-line" x1="60" y1="39" x2="30" y2="39" />
+    <line class="cut-line" x1="60" y1="69" x2="30" y2="69" />
+    <line class="cut-line" x1="30" y1="39" x2="30" y2="69" />
+    <line class="cut-line" x1="160" y1="39" x2="190" y2="39" />
+    <line class="cut-line" x1="190" y1="39" x2="190" y2="69" />
+    <line class="cut-line" x1="160" y1="69" x2="190" y2="69" />
+  </g>
+  <g id="legend">
+    <rect x="670" y="35" width="120" height="80" fill="white" stroke="#ccc"/>
+    <text class="label" x="675" y="50">Legend:</text>
+    <line class="cut-line" x1="675" y1="62" x2="700" y2="62"/>
+    <text class="label" x="705" y="65">Cut line (B)</text>
+    <line class="mountain-line" x1="675" y1="77" x2="700" y2="77"/>
+    <text class="label" x="705" y="80">Mountain (M)</text>
+    <line class="valley-line" x1="675" y1="92" x2="700" y2="92"/>
+    <text class="label" x="705" y="95">Valley (V)</text>
+  </g>
+  <text class="dimension" x="20" y="580">Width: 100mm</text>
+  <text class="dimension" x="120" y="580">Height: 60mm</text>
+  <text class="dimension" x="240" y="580">Depth/⌀: 30mm</text>
+</svg>

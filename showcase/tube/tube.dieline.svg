@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <style>
+    .cut-line { stroke: #000000; stroke-width: 0.5; fill: none; stroke-linecap: round; }
+    .mountain-line { stroke: #ff0000; stroke-width: 0.3; fill: none; stroke-dasharray: 4,2; stroke-linecap: round; }
+    .valley-line { stroke: #0066cc; stroke-width: 0.3; fill: none; stroke-dasharray: 2,2; stroke-linecap: round; }
+    .label { font-family: Arial, sans-serif; font-size: 10px; fill: #333; }
+    .title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000; }
+    .dimension { font-family: Arial, sans-serif; font-size: 9px; fill: #666; font-style: italic; }
+  </style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text class="title" x="20" y="20">Tube 30×60mm (t=1mm)</text>
+  <text class="label" x="20" y="35">Dieline: Cut solid black, Fold dashed (M=red M, V=blue V)</text>
+  <g transform="translate(70,70) scale(5.444444444444445, 5.444444444444445)">
+    <polygon points="0,15 7.854,15 15.708,15 23.562,15 31.416,15 39.27,15 47.124,15 54.978,15 62.832,15 70.686,15 78.54,15 86.394,15 94.248,15 94.248,75 86.394,75 78.54,75 70.686,75 62.832,75 54.978,75 47.124,75 39.27,75 31.416,75 23.562,75 15.708,75 7.854,75 0,75" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="94.248,15 109.248,15 109.248,75 94.248,75" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="0,15 7.854,15 6.44,0 1.414,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="7.854,15 15.708,15 14.294,0 9.268,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="15.708,15 23.562,15 22.148,0 17.122,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="23.562,15 31.416,15 30.002,0 24.976,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="31.416,15 39.27,15 37.856,0 32.83,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="39.27,15 47.124,15 45.71,0 40.684,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="47.124,15 54.978,15 53.564,0 48.538,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="54.978,15 62.832,15 61.418,0 56.392,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="62.832,15 70.686,15 69.272,0 64.246,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="70.686,15 78.54,15 77.126,0 72.1,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="78.54,15 86.394,15 84.98,0 79.954,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="86.394,15 94.248,15 92.834,0 87.808,0" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="0,75 7.854,75 6.44,90 1.414,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="7.854,75 15.708,75 14.294,90 9.268,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="15.708,75 23.562,75 22.148,90 17.122,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="23.562,75 31.416,75 30.002,90 24.976,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="31.416,75 39.27,75 37.856,90 32.83,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="39.27,75 47.124,75 45.71,90 40.684,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="47.124,75 54.978,75 53.564,90 48.538,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="54.978,75 62.832,75 61.418,90 56.392,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="62.832,75 70.686,75 69.272,90 64.246,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="70.686,75 78.54,75 77.126,90 72.1,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="78.54,75 86.394,75 84.98,90 79.954,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <polygon points="86.394,75 94.248,75 92.834,90 87.808,90" fill="#f0f0f0" stroke="none" opacity="0.5"/>
+    <line class="mountain-line" x1="0" y1="15" x2="7.854" y2="15" />
+    <line class="mountain-line" x1="7.854" y1="15" x2="15.708" y2="15" />
+    <line class="mountain-line" x1="15.708" y1="15" x2="23.562" y2="15" />
+    <line class="mountain-line" x1="23.562" y1="15" x2="31.416" y2="15" />
+    <line class="mountain-line" x1="31.416" y1="15" x2="39.27" y2="15" />
+    <line class="mountain-line" x1="39.27" y1="15" x2="47.124" y2="15" />
+    <line class="mountain-line" x1="47.124" y1="15" x2="54.978" y2="15" />
+    <line class="mountain-line" x1="54.978" y1="15" x2="62.832" y2="15" />
+    <line class="mountain-line" x1="62.832" y1="15" x2="70.686" y2="15" />
+    <line class="mountain-line" x1="70.686" y1="15" x2="78.54" y2="15" />
+    <line class="mountain-line" x1="78.54" y1="15" x2="86.394" y2="15" />
+    <line class="mountain-line" x1="86.394" y1="15" x2="94.248" y2="15" />
+    <line class="valley-line" x1="94.248" y1="15" x2="94.248" y2="75" />
+    <line class="mountain-line" x1="94.248" y1="75" x2="86.394" y2="75" />
+    <line class="mountain-line" x1="86.394" y1="75" x2="78.54" y2="75" />
+    <line class="mountain-line" x1="78.54" y1="75" x2="70.686" y2="75" />
+    <line class="mountain-line" x1="70.686" y1="75" x2="62.832" y2="75" />
+    <line class="mountain-line" x1="62.832" y1="75" x2="54.978" y2="75" />
+    <line class="mountain-line" x1="54.978" y1="75" x2="47.124" y2="75" />
+    <line class="mountain-line" x1="47.124" y1="75" x2="39.27" y2="75" />
+    <line class="mountain-line" x1="39.27" y1="75" x2="31.416" y2="75" />
+    <line class="mountain-line" x1="31.416" y1="75" x2="23.562" y2="75" />
+    <line class="mountain-line" x1="23.562" y1="75" x2="15.708" y2="75" />
+    <line class="mountain-line" x1="15.708" y1="75" x2="7.854" y2="75" />
+    <line class="mountain-line" x1="7.854" y1="75" x2="0" y2="75" />
+    <line class="cut-line" x1="0" y1="15" x2="0" y2="75" />
+    <line class="cut-line" x1="94.248" y1="15" x2="109.248" y2="15" />
+    <line class="cut-line" x1="109.248" y1="15" x2="109.248" y2="75" />
+    <line class="cut-line" x1="94.248" y1="75" x2="109.248" y2="75" />
+    <line class="cut-line" x1="7.854" y1="15" x2="6.44" y2="0" />
+    <line class="cut-line" x1="6.44" y1="0" x2="1.414" y2="0" />
+    <line class="cut-line" x1="0" y1="15" x2="1.414" y2="0" />
+    <line class="cut-line" x1="15.708" y1="15" x2="14.294" y2="0" />
+    <line class="cut-line" x1="14.294" y1="0" x2="9.268" y2="0" />
+    <line class="cut-line" x1="7.854" y1="15" x2="9.268" y2="0" />
+    <line class="cut-line" x1="23.562" y1="15" x2="22.148" y2="0" />
+    <line class="cut-line" x1="22.148" y1="0" x2="17.122" y2="0" />
+    <line class="cut-line" x1="15.708" y1="15" x2="17.122" y2="0" />
+    <line class="cut-line" x1="31.416" y1="15" x2="30.002" y2="0" />
+    <line class="cut-line" x1="30.002" y1="0" x2="24.976" y2="0" />
+    <line class="cut-line" x1="23.562" y1="15" x2="24.976" y2="0" />
+    <line class="cut-line" x1="39.27" y1="15" x2="37.856" y2="0" />
+    <line class="cut-line" x1="37.856" y1="0" x2="32.83" y2="0" />
+    <line class="cut-line" x1="31.416" y1="15" x2="32.83" y2="0" />
+    <line class="cut-line" x1="47.124" y1="15" x2="45.71" y2="0" />
+    <line class="cut-line" x1="45.71" y1="0" x2="40.684" y2="0" />
+    <line class="cut-line" x1="39.27" y1="15" x2="40.684" y2="0" />
+    <line class="cut-line" x1="54.978" y1="15" x2="53.564" y2="0" />
+    <line class="cut-line" x1="53.564" y1="0" x2="48.538" y2="0" />
+    <line class="cut-line" x1="47.124" y1="15" x2="48.538" y2="0" />
+    <line class="cut-line" x1="62.832" y1="15" x2="61.418" y2="0" />
+    <line class="cut-line" x1="61.418" y1="0" x2="56.392" y2="0" />
+    <line class="cut-line" x1="54.978" y1="15" x2="56.392" y2="0" />
+    <line class="cut-line" x1="70.686" y1="15" x2="69.272" y2="0" />
+    <line class="cut-line" x1="69.272" y1="0" x2="64.246" y2="0" />
+    <line class="cut-line" x1="62.832" y1="15" x2="64.246" y2="0" />
+    <line class="cut-line" x1="78.54" y1="15" x2="77.126" y2="0" />
+    <line class="cut-line" x1="77.126" y1="0" x2="72.1" y2="0" />
+    <line class="cut-line" x1="70.686" y1="15" x2="72.1" y2="0" />
+    <line class="cut-line" x1="86.394" y1="15" x2="84.98" y2="0" />
+    <line class="cut-line" x1="84.98" y1="0" x2="79.954" y2="0" />
+    <line class="cut-line" x1="78.54" y1="15" x2="79.954" y2="0" />
+    <line class="cut-line" x1="94.248" y1="15" x2="92.834" y2="0" />
+    <line class="cut-line" x1="92.834" y1="0" x2="87.808" y2="0" />
+    <line class="cut-line" x1="86.394" y1="15" x2="87.808" y2="0" />
+    <line class="cut-line" x1="7.854" y1="75" x2="6.44" y2="90" />
+    <line class="cut-line" x1="6.44" y1="90" x2="1.414" y2="90" />
+    <line class="cut-line" x1="0" y1="75" x2="1.414" y2="90" />
+    <line class="cut-line" x1="15.708" y1="75" x2="14.294" y2="90" />
+    <line class="cut-line" x1="14.294" y1="90" x2="9.268" y2="90" />
+    <line class="cut-line" x1="7.854" y1="75" x2="9.268" y2="90" />
+    <line class="cut-line" x1="23.562" y1="75" x2="22.148" y2="90" />
+    <line class="cut-line" x1="22.148" y1="90" x2="17.122" y2="90" />
+    <line class="cut-line" x1="15.708" y1="75" x2="17.122" y2="90" />
+    <line class="cut-line" x1="31.416" y1="75" x2="30.002" y2="90" />
+    <line class="cut-line" x1="30.002" y1="90" x2="24.976" y2="90" />
+    <line class="cut-line" x1="23.562" y1="75" x2="24.976" y2="90" />
+    <line class="cut-line" x1="39.27" y1="75" x2="37.856" y2="90" />
+    <line class="cut-line" x1="37.856" y1="90" x2="32.83" y2="90" />
+    <line class="cut-line" x1="31.416" y1="75" x2="32.83" y2="90" />
+    <line class="cut-line" x1="47.124" y1="75" x2="45.71" y2="90" />
+    <line class="cut-line" x1="45.71" y1="90" x2="40.684" y2="90" />
+    <line class="cut-line" x1="39.27" y1="75" x2="40.684" y2="90" />
+    <line class="cut-line" x1="54.978" y1="75" x2="53.564" y2="90" />
+    <line class="cut-line" x1="53.564" y1="90" x2="48.538" y2="90" />
+    <line class="cut-line" x1="47.124" y1="75" x2="48.538" y2="90" />
+    <line class="cut-line" x1="62.832" y1="75" x2="61.418" y2="90" />
+    <line class="cut-line" x1="61.418" y1="90" x2="56.392" y2="90" />
+    <line class="cut-line" x1="54.978" y1="75" x2="56.392" y2="90" />
+    <line class="cut-line" x1="70.686" y1="75" x2="69.272" y2="90" />
+    <line class="cut-line" x1="69.272" y1="90" x2="64.246" y2="90" />
+    <line class="cut-line" x1="62.832" y1="75" x2="64.246" y2="90" />
+    <line class="cut-line" x1="78.54" y1="75" x2="77.126" y2="90" />
+    <line class="cut-line" x1="77.126" y1="90" x2="72.1" y2="90" />
+    <line class="cut-line" x1="70.686" y1="75" x2="72.1" y2="90" />
+    <line class="cut-line" x1="86.394" y1="75" x2="84.98" y2="90" />
+    <line class="cut-line" x1="84.98" y1="90" x2="79.954" y2="90" />
+    <line class="cut-line" x1="78.54" y1="75" x2="79.954" y2="90" />
+    <line class="cut-line" x1="94.248" y1="75" x2="92.834" y2="90" />
+    <line class="cut-line" x1="92.834" y1="90" x2="87.808" y2="90" />
+    <line class="cut-line" x1="86.394" y1="75" x2="87.808" y2="90" />
+  </g>
+  <g id="legend">
+    <rect x="670" y="35" width="120" height="80" fill="white" stroke="#ccc"/>
+    <text class="label" x="675" y="50">Legend:</text>
+    <line class="cut-line" x1="675" y1="62" x2="700" y2="62"/>
+    <text class="label" x="705" y="65">Cut line (B)</text>
+    <line class="mountain-line" x1="675" y1="77" x2="700" y2="77"/>
+    <text class="label" x="705" y="80">Mountain (M)</text>
+    <line class="valley-line" x1="675" y1="92" x2="700" y2="92"/>
+    <text class="label" x="705" y="95">Valley (V)</text>
+  </g>
+  <text class="dimension" x="20" y="580">Width: 100mm</text>
+  <text class="dimension" x="120" y="580">Height: 60mm</text>
+  <text class="dimension" x="240" y="580">Depth/⌀: 30mm</text>
+</svg>
