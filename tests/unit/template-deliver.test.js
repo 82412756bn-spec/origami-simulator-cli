@@ -103,6 +103,22 @@ describe('template deliver', () => {
     expect(report.bytes.render).toBeGreaterThan(1000);
   });
 
+  test('all 5 box templates produce the deliverable set (--no-render)', () => {
+    const dirs = [];
+    for (const t of ['folding-carton', 'mailer', 'pizza', 'aircraft', 'tube']) {
+      const d = tmpDir('all5-' + t);
+      dirs.push(d);
+      const res = runCli(['template', 'deliver', t, '--output-dir', d, '--no-render', '--json']);
+      expect(res.status).toBe(0);
+      const r = parseJson(res.stdout);
+      expect(r.template).toBe(t);
+      for (const k of ['fold', 'svg', 'dxf', 'pdf', 'preview']) {
+        expect(fs.existsSync(r.artifacts[k])).toBe(true);
+      }
+    }
+    dirs.forEach((d) => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (_) {} });
+  });
+
   test('rejects an unknown template', () => {
     const dir = tmpDir('bad');
     dirs.push(dir);

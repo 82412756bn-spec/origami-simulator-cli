@@ -203,7 +203,8 @@ origami serve                        # REST API（默认 127.0.0.1:3000）
 > **包装线**（2026-12-15 起按方向 A 主推）：`template generate|deliver`（5 种盒型 + 8 种材料；
 > `template deliver` 一条命令出 fold + dieline SVG/DXF/PDF + PNG 渲染 + preview.html）、
 > `dieline`（刀模 → FOLD/DXF/PDF/STL）、`bind` 版面绑定、`render` Three.js PBR 渲染。
-> 细节见 [`docs/COMMAND-REFERENCE.md`](docs/COMMAND-REFERENCE.md)。
+> 细节见 [`docs/PACKAGING.md`](docs/PACKAGING.md)
+> （5 盒型的结构/公式/实测数字）与 [`docs/COMMAND-REFERENCE.md`](docs/COMMAND-REFERENCE.md)。
 
 ---
 
