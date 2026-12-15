@@ -298,55 +298,107 @@ function generateMailerBox({ width = 120, height = 80, depth = 40, thickness = D
 }
 
 /**
- * Generate a pizza box dieline
+ * Generate a real one-piece pizza box dieline (rebuilt 2026-12-15, v3)
+ *
+ * Previously a placeholder: 2 nested squares (8 vertices / 12 edges / 2 faces).
+ * The layout below is a one-piece clamshell pizza box (hinge at the back wall):
+ *
+ *        +------------------------+
+ *        |   lid tuck flap (TL)   |
+ *        +------------------------+
+ *        |   lid (W x D)          |
+ *   +----+------------------------+----+
+ *   | L  |   back wall (H)        | R  |   <- lid dust tabs attach to lid sides
+ *   |    +------------------------+    |
+ *   |    |   base (W x D)         |    |
+ *   |    +------------------------+    |
+ *   |    |   front wall (H)       |    |
+ *   +----+------------------------+----+
+ *
+ *   - parameters: width W, height D (base depth), depth H (wall height)
+ *   - lid has 2 side dust tabs (fold = V), everything else shared = M
+ *   - coordinates in mm, y grows downward, all coordinates >= 0
  */
 function generatePizzaBox({ width = 300, height = 300, depth = 40, thickness = DEFAULT_THICKNESS }) {
-  const scale = 0.5; // Smaller scale for large boxes
-  const w = width * scale;
-  const h = height * scale;
-  const d = depth * scale;
-  const lip = d * 0.3;
+  const W = width;
+  const D = height;  // base depth
+  const H = depth;   // wall height (kept as "depth" for backwards compatibility)
 
-  // Square pizza box flat dieline
-  const vertices = [
-    // Outer perimeter (0-3)
-    [0, 0, 0],
-    [w, 0, 0],
-    [w, h, 0],
-    [0, h, 0],
+  const TL = Math.max(10, H);            // lid tuck flap height
+  const ST = Math.max(8, Math.min(D, H * 0.6)); // lid side dust tab width
 
-    // Inner lid line (4-7)
-    [lip, lip, 0],
-    [w - lip, lip, 0],
-    [w - lip, h - lip, 0],
-    [lip, h - lip, 0],
+  const X0 = H;        // base left
+  const X1 = H + W;    // base right
+
+  const YTUCK = TL;
+  const YLID0 = TL;
+  const YLID1 = TL + D;
+  const YBACK1 = YLID1 + H;
+  const YB0 = YBACK1;
+  const YB1 = YB0 + D;
+  const YF0 = YB1;
+  const YF1 = YF0 + H;
+
+  const parts = [
+    { name: 'lid-tuck', poly: [[X0, 0], [X1, 0], [X1, YTUCK], [X0, YTUCK]] },
+    { name: 'lid', poly: [[X0, YLID0], [X1, YLID0], [X1, YLID1], [X0, YLID1]] },
+    { name: 'back', poly: [[X0, YLID1], [X1, YLID1], [X1, YBACK1], [X0, YBACK1]] },
+    { name: 'base', poly: [[X0, YB0], [X1, YB0], [X1, YB1], [X0, YB1]] },
+    { name: 'front', poly: [[X0, YF0], [X1, YF0], [X1, YF1], [X0, YF1]] },
+    { name: 'left', poly: [[X0 - H, YB0], [X0, YB0], [X0, YB1], [X0 - H, YB1]] },
+    { name: 'right', poly: [[X1, YB0], [X1 + H, YB0], [X1 + H, YB1], [X1, YB1]] },
+    { name: 'lid-dust-left', poly: [[X0 - ST, YLID0], [X0, YLID0], [X0, YLID1], [X0 - ST, YLID1]] },
+    { name: 'lid-dust-right', poly: [[X1, YLID0], [X1 + ST, YLID0], [X1 + ST, YLID1], [X1, YLID1]] },
   ];
 
-  // Edge assignments
-  const edgeData = [
-    // Outer boundary - all cuts
-    [[0, 1], 'B'], [[1, 2], 'B'], [[2, 3], 'B'], [[3, 0], 'B'],
+  const vertexMap = new Map();
+  const vertices = [];
+  const vid = (x, y) => {
+    const rx = Math.round(x * 1000) / 1000;
+    const ry = Math.round(y * 1000) / 1000;
+    const k = `${rx},${ry}`;
+    if (!vertexMap.has(k)) {
+      vertexMap.set(k, vertices.length);
+      vertices.push([rx, ry, 0]);
+    }
+    return vertexMap.get(k);
+  };
+  const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const edgeMap = new Map();
+  const faces_vertices = [];
 
-    // Inner lid fold (mountain - lid folds up)
-    [[4, 5], 'M'], [[5, 6], 'M'], [[6, 7], 'M'], [[7, 4], 'M'],
+  for (const part of parts) {
+    const idx = part.poly.map(([x, y]) => vid(x, y));
+    faces_vertices.push(idx);
+    for (let i = 0; i < idx.length; i++) {
+      const a = idx[i];
+      const b = idx[(i + 1) % idx.length];
+      if (a === b) continue;
+      const k = edgeKey(a, b);
+      if (!edgeMap.has(k)) edgeMap.set(k, { a: Math.min(a, b), b: Math.max(a, b), count: 0 });
+      edgeMap.get(k).count += 1;
+    }
+  }
 
-    // Corner cuts to allow folding
-    [[0, 4], 'B'], [[1, 5], 'B'], [[2, 6], 'B'], [[3, 7], 'B'],
-  ];
+  const dustLeftKey = edgeKey(vid(X0, YLID0), vid(X0, YLID1));
+  const dustRightKey = edgeKey(vid(X1, YLID0), vid(X1, YLID1));
 
-  const edges_vertices = edgeData.map(([e]) => e);
-  const edges_assignment = edgeData.map(([, a]) => a);
-  const edges_foldAngle = edgeData.map(([, a]) => {
-    if (a === 'B') return 0;
-    return calculateFoldAngle(thickness, a);
-  });
-
-  // Two faces: outer and inner lid
-  const faces_vertices = [[0, 1, 2, 3], [4, 5, 6, 7]];
+  const edges_vertices = [];
+  const edges_assignment = [];
+  const edges_foldAngle = [];
+  for (const [k, e] of edgeMap) {
+    const isCrease = e.count >= 2;
+    const assignment = isCrease
+      ? ((k === dustLeftKey || k === dustRightKey) ? 'V' : 'M')
+      : 'B';
+    edges_vertices.push([e.a, e.b]);
+    edges_assignment.push(assignment);
+    edges_foldAngle.push(assignment === 'B' ? 0 : calculateFoldAngle(thickness, assignment));
+  }
 
   return {
     file_spec: 1.1,
-    file_creator: 'OrigamiSimulator CLI Box Template Generator v2',
+    file_creator: 'OrigamiSimulator CLI Box Template Generator v3',
     file_classes: ['singleModel'],
     frame_title: `Pizza Box ${width}×${height}×${depth}mm (t=${thickness}mm)`,
     vertices_coords: vertices,
@@ -357,6 +409,7 @@ function generatePizzaBox({ width = 300, height = 300, depth = 40, thickness = D
     box_dimensions: { width, height, depth },
     thickness,
     box_type: 'pizza',
+    dieline_parts: parts.map((p) => p.name),
   };
 }
 
@@ -413,7 +466,7 @@ function generateTube({ width = 50, height = 120, diameter = 30, thickness = DEF
     faces_vertices,
     edges_assignment,
     edges_foldAngle,
-    box_dimensions: { width, height, diameter },
+    box_dimensions: { width, height, depth: diameter, diameter },
     thickness,
     box_type: 'tube',
   };

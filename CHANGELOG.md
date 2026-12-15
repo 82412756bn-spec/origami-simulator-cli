@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.64.0] - 2026-12-15
+
+### feat(template): `pizza` 重建为**真实 one-piece 披萨盒**刀模
+
+旧版占位（8 顶点 / 12 边 / 2 面：两个嵌套正方形）。新版是铰链在后壁的一体式
+clamshell 披萨盒展开图（**9 面 / 20 顶点 / 28 边**）：
+
+- 参数沿用旧语义：`width`=W（底宽）、`height`=D（底深）、`depth`=H（墙高）
+- 部件：`base` W×D · `left/right` 侧壁 H · `front/back` 前后壁 H · `lid` W×D（接 back 壁）·
+  `lid-tuck`（前缘舌，`TL = max(10, H)`）· `lid-dust-left/right`（盖两侧防尘翼，
+  `ST = max(8, min(D, H*0.6))`，折线 V）
+- 边分配：共享边→M（两条 dust 折线 V），外轮廓→B；`edges_foldAngle` 由 `calculateFoldAngle` 给出
+- 包围盒：`(W+2H) × (2D+2H+TL)`；输入 300×300×40 → **380×720 mm**；坐标全部 ≥ 0
+- 新增 `dieline_parts` 字段
+
+**验证**：`template generate pizza --validate` 通过；SVG 截图确认完整展开图。
+测试更新+新增：9 面 / 20 顶点 / 28 边 / bbox 380×720 / M·V·B / 坐标非负。
+
+### fix(template): `tube` 的 `box_dimensions.depth` 用 diameter 填充（显示修复）
+
+之前 `template generate tube` 打印 `Dimensions: 100×60×undefinedmm`。现在
+`box_dimensions = { width, height, depth: diameter, diameter }`，并加 1 条断言。
+
 ## [2.63.0] - 2026-12-15
 
 ### feat(template): `origami template deliver <name>` —— 一条命令出全套包装交付物

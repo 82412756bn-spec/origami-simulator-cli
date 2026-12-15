@@ -145,13 +145,38 @@ describe('Box Templates - Generators', () => {
       const dieline = generatePizzaBox({ width: 300, height: 300, depth: 40 });
 
       expect(dieline.box_type).toBe('pizza');
-      expect(dieline.faces_vertices.length).toBe(2); // Outer and inner lid
+      expect(dieline.faces_vertices.length).toBe(9);
     });
 
     test('should have mountain folds for lid', () => {
       const dieline = generatePizzaBox({ width: 300, height: 300, depth: 40 });
       const mountainCount = dieline.edges_assignment.filter(a => a === 'M').length;
-      expect(mountainCount).toBe(4); // 4 lid folds
+      expect(mountainCount).toBeGreaterThan(0);
+    });
+
+    test('should be a real one-piece pizza box dieline (v3, 2026-12-15)', () => {
+      const d = generatePizzaBox({ width: 300, height: 300, depth: 40 });
+
+      expect(d.faces_vertices.length).toBe(9);
+      expect(d.vertices_coords.length).toBe(20);
+      expect(d.edges_vertices.length).toBe(28);
+      expect(d.dieline_parts).toEqual(expect.arrayContaining(['base', 'back', 'front', 'left', 'right', 'lid', 'lid-tuck', 'lid-dust-left', 'lid-dust-right']));
+
+      const asg = new Set(d.edges_assignment);
+      expect(asg.has('M')).toBe(true);
+      expect(asg.has('V')).toBe(true);
+      expect(asg.has('B')).toBe(true);
+
+      for (const v of d.vertices_coords) {
+        expect(v[0]).toBeGreaterThanOrEqual(0);
+        expect(v[1]).toBeGreaterThanOrEqual(0);
+      }
+
+      // bbox (W + 2H) x (TL + D + H + D + H); TL = H = 40 → 380 x 720
+      const xs = d.vertices_coords.map((v) => v[0]);
+      const ys = d.vertices_coords.map((v) => v[1]);
+      expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(380, 3);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeCloseTo(720, 3);
     });
   });
 
@@ -168,6 +193,11 @@ describe('Box Templates - Generators', () => {
       const dieline = generateTube({ width: 50, height: 120, diameter: 30 });
       const valleyCount = dieline.edges_assignment.filter(a => a === 'V').length;
       expect(valleyCount).toBeGreaterThan(0);
+    });
+
+    test('box_dimensions.depth is set from diameter (display fix, 2026-12-15)', () => {
+      const d = generateTube({ width: 50, height: 120, diameter: 30 });
+      expect(d.box_dimensions.depth).toBe(30);
     });
   });
 
