@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.67.2] - 2026-12-15
+
+### fix(dieline): `--scale` 默认改回 1（保留输入单位）
+
+`dieline parse` / `dieline export` 的 `--scale` 默认值此前是 `100`（所有坐标被除 100），
+与文档「Scale factor」语义模糊且让 `dieline parse sample-dieline.svg` 的坐标变成 0.7 而不是 70。
+现在默认 **1**（不缩放），帮助文本写明「Coordinate divisor (default 1 = keep input units; 100 divides coords by 100)」。
+新增 1 条 CLI 断言（默认 parse sample-dieline.svg 第一点 x≈70）。
+
 ## [2.67.1] - 2026-12-15
 
 ### fix(dieline): SVG 导出图例加 `id="legend"`，`dieline parse` 跳过它 → 往返一致

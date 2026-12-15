@@ -22,7 +22,7 @@ function registerDielineCommand(program) {
     .description('Parse a dieline file (PDF/EPS/AI/SVG/FOLD) and output as FOLD JSON')
     .option('-o, --output <file>', 'Output file path (default: stdout)')
     .option('-f, --format <format>', 'Output format: fold, svg, dxf, pdf (default: fold)')
-    .option('--scale <number>', 'Scale factor for coordinates', '100')
+    .option('--scale <number>', 'Coordinate divisor (default 1 = keep input units; 100 divides coords by 100)', '1')
     .option('--debug', 'Enable debug output')
     .action(async (file, options) => {
       await parseDieline(file, options);
@@ -34,7 +34,7 @@ function registerDielineCommand(program) {
     .description('Export parsed dieline to different format (fold, svg, dxf, pdf, stl)')
     .option('-o, --output <file>', 'Output file path (required)')
     .option('-f, --format <format>', 'Output format: fold, svg, dxf, pdf, stl (required)')
-    .option('--scale <number>', 'Scale factor for coordinates', '100')
+    .option('--scale <number>', 'Coordinate divisor (default 1 = keep input units; 100 divides coords by 100)', '1')
     .option('--thickness <mm>', 'Sheet thickness for STL extrusion (default: 1.0mm)', (v) => parseFloat(v), 1.0)
     .option('--ascii', 'Output ASCII STL (only for -f stl; default is binary)')
     .option('--debug', 'Enable debug output')

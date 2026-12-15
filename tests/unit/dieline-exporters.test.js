@@ -220,6 +220,16 @@ describe('dieline command supports dxf and pdf formats', () => {
     }
   });
 
+  test('dieline parse --scale default is 1 (keeps SVG input units)', async () => {
+    const SAMPLE = path.join(PROJECT_ROOT, 'sample-dieline.svg');
+    const r = await cli(['dieline', 'parse', SAMPLE, '-f', 'fold']);
+    expect(r.exitCode).toBe(0);
+    const d = JSON.parse(r.stdout.slice(r.stdout.indexOf('{')));
+    // sample-dieline.svg group transform places geometry at x=70; with the old
+    // default (scale=100) this came out as 0.7.
+    expect(d.vertices_coords[0][0]).toBeCloseTo(70, 0);
+  });
+
   test('dieline export with -f jpg should error gracefully', async () => {
     const r = await cli(['dieline', 'export', HYPAR, '-o', '/tmp/x.jpg', '-f', 'jpg']);
     expect(r.exitCode).not.toBe(0);
