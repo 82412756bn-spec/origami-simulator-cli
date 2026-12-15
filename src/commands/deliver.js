@@ -341,14 +341,19 @@ function buildFrames(foldData, options = {}) {
 function buildVideoHtml(frames, options = {}) {
   const width = options.width || DEFAULTS.width;
   const height = options.height || DEFAULTS.height;
+  const title = options.title || 'origami deliver';
   const bounds = options.bounds || boundsOfFrames(frames);
   const tf = makeTransform(bounds, { x: 20, y: 56, w: width - 40, h: height - 96 });
 
-  const groups = frames.map((frame, i) =>
-    `<g class="vframe" id="vf-${i}" style="display:${i === 0 ? 'inline' : 'none'}">\n` +
-    drawFrame(frame, tf, { strokeWidth: 1.2 }) +
-    `\n</g>`
-  ).join('\n');
+  const groups = frames.map((frame, i) => {
+    const pct = frames.length > 1 ? Math.round((i * 100) / (frames.length - 1)) : 100;
+    return (
+      `<g class="vframe" id="vf-${i}" style="display:${i === 0 ? 'inline' : 'none'}">\n` +
+      drawFrame(frame, tf, { strokeWidth: 1.2 }) +
+      `\n<text x="${width - 20}" y="${height - 24}" text-anchor="end" font-family="system-ui,sans-serif" font-size="20" fill="#4a5568">${pct}%</text>\n` +
+      `</g>`
+    );
+  }).join('\n');
 
   return `<!DOCTYPE html>
 <html lang="zh">
@@ -360,6 +365,7 @@ function buildVideoHtml(frames, options = {}) {
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>
+<text x="20" y="34" font-family="system-ui,sans-serif" font-size="18" font-weight="600" fill="#1b2430">${esc(title)}</text>
 ${groups}
 </svg>
 <script>
@@ -409,6 +415,96 @@ async function renderVideo(frames, options, outPath) {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+// ────────────────────────────────────────────────────────────────────────
+// one-shot input: intent / template / pattern → standard .fold + .svg
+// (reuses the same generators as `origami generate`, so verification A–F runs)
+// ────────────────────────────────────────────────────────────────────────
+
+function generateInput(options, outputDir) {
+  const { generatePattern, generateFromFoldData } = require('./generate');
+  const { findTemplate, loadTemplateFold, transformTemplate } = require('../utils/template-transform');
+
+  const genOpts = {
+    outputDir,
+    format: 'both',
+    seed: options.seed !== undefined ? options.seed : undefined,
+    thickness: options.thickness !== undefined ? options.thickness : undefined,
+  };
+
+  if (options.pattern) {
+    const res = generatePattern(options.pattern, genOpts);
+    return {
+      kind: 'pattern',
+      name: res.pattern,
+      foldData: res.foldData,
+      foldPath: res.artifacts.fold,
+      svgPath: res.artifacts.svg,
+      verification: res.verification,
+    };
+  }
+
+  if (options.intent) {
+    const { loadFamilies, mapIntent } = require('../utils/intent-map');
+    const families = loadFamilies();
+    const mapped = mapIntent({
+      family: options.intent,
+      motif: options.motif,
+      symmetry: options.symmetry !== undefined ? Number(options.symmetry) : undefined,
+      rotation: options.rotation !== undefined ? Number(options.rotation) : undefined,
+      scale: options.scale !== undefined ? Number(options.scale) : undefined,
+    }, families);
+    if (!mapped.ok) {
+      throw new Error(`意图无法映射：${mapped.reason}（支持：${mapped.supported.join(', ')}）`);
+    }
+    const plan = mapped.plan;
+    const loaded = loadTemplateFold({ id: plan.template, file: `${plan.template}.fold` });
+    const base = loaded.foldData || loaded;
+    const transformed = transformTemplate(base, {
+      copies: plan.copies,
+      rotate: plan.rotate,
+      scale: plan.scale,
+    });
+    const res = generateFromFoldData(plan.template, transformed, genOpts);
+    return {
+      kind: 'intent',
+      name: plan.template,
+      plan,
+      foldData: res.foldData,
+      foldPath: res.artifacts.fold,
+      svgPath: res.artifacts.svg,
+      verification: res.verification,
+    };
+  }
+
+  if (options.template) {
+    const found = findTemplate(options.template);
+    if (!found.template) {
+      throw new Error(
+        found.candidates.length > 1
+          ? `模板名 "${options.template}" 匹配到多个：${found.candidates.join(', ')}`
+          : `未知模板 "${options.template}"`
+      );
+    }
+    const copies = options.copies !== undefined ? Number(options.copies) : 1;
+    const rotate = options.rotate !== undefined ? Number(options.rotate) : 0;
+    const scale = options.scale !== undefined ? Number(options.scale) : 1;
+    const loaded = loadTemplateFold(found.template);
+    const base = loaded.foldData || loaded;
+    const transformed = transformTemplate(base, { copies, rotate, scale });
+    const res = generateFromFoldData(found.template.id, transformed, genOpts);
+    return {
+      kind: 'template',
+      name: found.template.id,
+      foldData: res.foldData,
+      foldPath: res.artifacts.fold,
+      svgPath: res.artifacts.svg,
+      verification: res.verification,
+    };
+  }
+
+  return null;
 }
 
 // ────────────────────────────────────────────────────────────────────────
@@ -464,7 +560,7 @@ async function deliverFold(foldData, fullPath, options = {}) {
   if (options.video) {
     videoPath = path.join(outputDir, `${base}.mp4`);
     try {
-      videoInfo = await renderVideo(frames, options, videoPath);
+      videoInfo = await renderVideo(frames, Object.assign({}, options, { title }), videoPath);
     } catch (e) {
       videoError = e.message;
       videoPath = null;
@@ -514,8 +610,8 @@ async function deliverFold(foldData, fullPath, options = {}) {
 
 function registerDeliverCommand(program) {
   program
-    .command('deliver <file>')
-    .description('Turn a .fold file into deliverables: animated SVG + teaching step grid (+ optional mp4)')
+    .command('deliver [file]')
+    .description('Turn a .fold (or an intent/template/pattern) into deliverables: animated SVG + teaching step grid (+ optional mp4)')
     .option('-o, --output-dir <path>', 'Output directory (default: ./delivered)')
     .option('--frames <n>', 'Animation frames (default: 48)', (v) => parseInt(v, 10), DEFAULTS.frames)
     .option('--steps <n>', 'Teaching steps (default: 5)', (v) => parseInt(v, 10), DEFAULTS.steps)
@@ -525,33 +621,86 @@ function registerDeliverCommand(program) {
     .option('--height <px>', 'Canvas height (default: 640)', (v) => parseInt(v, 10), DEFAULTS.height)
     .option('--angle <degrees>', 'Fold angle in degrees (default: 90)', (v) => parseFloat(v), DEFAULTS.angle)
     .option('--title <text>', 'Title (default: input file basename)')
+    // one-shot generation inputs — same generators as `origami generate`
+    .option('--pattern <name>', 'Generate from a built-in pattern (same names as `origami generate`)')
+    .option('--template <id>', 'Generate from a template in templates/')
+    .option('--intent <family>', 'Generate from an intent family (base|origami|tessellation|pleat|kirigami|popup|...)')
+    .option('--motif <name>', 'Intent mode: pick a specific motif within the family')
+    .option('--symmetry <n>', 'Intent mode: symmetry order')
+    .option('--copies <n>', 'Template mode: rotated copies (1-64)')
+    .option('--rotate <deg>', 'Template mode: rotation step in degrees')
+    .option('--scale <s>', 'Template mode: overall scale factor')
+    .option('--seed <n>', 'Generate: random seed (default 42)')
+    .option('--thickness <mm>', 'Generate: paper thickness in mm (default 1.0)')
     .option('--video', 'Also render an mp4 (Playwright screenshots + FFmpeg)')
     .option('--json', 'Print machine-readable report as JSON')
     .option('-q, --quiet', 'Print only the output paths')
+    .addHelpText('after', `
+Inputs (pick one):
+  <file.fold>                      deliver an existing FOLD file
+  --pattern <name>                 built-in generator (star|crane|fish|miura|tiger|radial|modular|unit)
+  --template <id>                  template mode (--copies/--rotate/--scale)
+  --intent <family>                intent mode (--motif/--symmetry)
+
+Examples:
+  origami deliver out/crane.fold --output-dir ./delivered
+  origami deliver --pattern crane --video --output-dir ./delivered
+  origami deliver --intent tessellation --symmetry 6 --output-dir ./delivered
+`)
     .action(async (file, options) => {
-      const fullPath = path.resolve(file);
-
-      if (!fs.existsSync(fullPath)) {
-        console.error(`❌ File not found: ${file}`);
+      const genFlags = ['pattern', 'intent', 'template'].filter((k) => options[k] !== undefined);
+      if (file && genFlags.length > 0) {
+        console.error('❌ 同时给了 <file> 和 --pattern/--intent/--template —— 二选一');
         process.exit(1);
       }
-      if (path.extname(fullPath).toLowerCase() !== '.fold') {
-        console.error(`❌ Unsupported file format: ${path.extname(fullPath) || '(none)'}`);
-        console.error('   Supported: .fold');
+      if (!file && genFlags.length === 0) {
+        console.error('❌ 缺少输入：给一个 .fold 文件，或 --pattern / --intent / --template');
+        process.exit(1);
+      }
+      if (genFlags.length > 1) {
+        console.error(`❌ --${genFlags.join(' --')} 互斥 —— 一次只给一种生成输入`);
         process.exit(1);
       }
 
+      const outputDir = path.resolve(options.outputDir || './delivered');
+      let fullPath;
       let foldData;
-      try {
-        foldData = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
-      } catch (e) {
-        console.error(`❌ Failed to parse FOLD JSON: ${e.message}`);
-        if (options.debug) console.error(e.stack);
-        process.exit(1);
-      }
-      if (!Array.isArray(foldData.vertices_coords) || !Array.isArray(foldData.edges_vertices)) {
-        console.error('❌ Not a FOLD file: missing vertices_coords / edges_vertices');
-        process.exit(1);
+      let source = null;
+
+      if (genFlags.length === 1) {
+        try {
+          source = generateInput(options, outputDir);
+        } catch (e) {
+          console.error(`❌ ${e.message}`);
+          if (options.debug) console.error(e.stack);
+          process.exit(1);
+        }
+        foldData = source.foldData;
+        fullPath = source.foldPath;
+      } else {
+        fullPath = path.resolve(file);
+
+        if (!fs.existsSync(fullPath)) {
+          console.error(`❌ File not found: ${file}`);
+          process.exit(1);
+        }
+        if (path.extname(fullPath).toLowerCase() !== '.fold') {
+          console.error(`❌ Unsupported file format: ${path.extname(fullPath) || '(none)'}`);
+          console.error('   Supported: .fold');
+          process.exit(1);
+        }
+
+        try {
+          foldData = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+        } catch (e) {
+          console.error(`❌ Failed to parse FOLD JSON: ${e.message}`);
+          if (options.debug) console.error(e.stack);
+          process.exit(1);
+        }
+        if (!Array.isArray(foldData.vertices_coords) || !Array.isArray(foldData.edges_vertices)) {
+          console.error('❌ Not a FOLD file: missing vertices_coords / edges_vertices');
+          process.exit(1);
+        }
       }
 
       let report;
@@ -563,15 +712,34 @@ function registerDeliverCommand(program) {
         process.exit(1);
       }
 
+      if (source) {
+        report.source = {
+          kind: source.kind,
+          name: source.name,
+          artifacts: { fold: source.foldPath, svg: source.svgPath },
+          verification: source.verification,
+          ...(source.plan ? { plan: source.plan } : {}),
+        };
+      }
+
       if (options.json) {
         console.log(JSON.stringify(report, null, 2));
       } else if (options.quiet) {
+        if (report.source) {
+          console.log(report.source.artifacts.fold);
+          console.log(report.source.artifacts.svg);
+        }
         console.log(report.artifacts.animation);
         console.log(report.artifacts.steps);
         if (report.artifacts.video) console.log(report.artifacts.video);
       } else {
         const v = report.validation;
         console.log(`📦 deliver — ${path.basename(report.input)}`);
+        if (report.source) {
+          console.log(`   来源: ${report.source.kind} · ${report.source.name}`);
+          console.log(`   标准文件: fold=${report.source.artifacts.fold}`);
+          console.log(`             svg=${report.source.artifacts.svg}`);
+        }
         if (v && !v.error) {
           console.log(`   可平折必要条件: ${v.passCount}/${v.checkedVertices} 个顶点通过 (${v.passRate})`);
         }
@@ -592,6 +760,7 @@ function registerDeliverCommand(program) {
 module.exports = {
   registerDeliverCommand,
   deliverFold,
+  generateInput,
   buildAnimationSvg,
   buildStepsSvg,
   buildFrames,

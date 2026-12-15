@@ -174,6 +174,11 @@ origami deliver out/crane.fold --output-dir ./delivered
 
 origami deliver out/crane.fold --frames 48 --steps 5 --duration 4 --video
 #   + delivered/crane.mp4          Playwright 逐帧截图 + FFmpeg（失败时保留 SVG，exit=1）
+
+# 一次性：意图 / 模板 / 内置 pattern → 标准文件 + 交付（走 generate 同一套生成器与 A–F 验证）
+origami deliver --pattern crane --video --output-dir ./delivered
+origami deliver --intent tessellation --symmetry 6 --output-dir ./delivered
+origami deliver --template birdBase --copies 3 --rotate 120 --output-dir ./delivered
 ```
 
 - 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可）。

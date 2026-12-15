@@ -751,6 +751,7 @@ Notes:
 module.exports = {
   registerGenerateCommand,
   generatePattern,
+  generateFromFoldData,
   verifyArtifacts,
   printReport,
   FORMATS,

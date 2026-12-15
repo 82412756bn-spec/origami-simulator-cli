@@ -158,6 +158,40 @@ describe('deliver command (v2.59.0)', () => {
     expect(res.stderr).toMatch(/Unsupported file format/);
   });
 
+  test('one-shot: --pattern generates the standard pair + deliverables', () => {
+    const dir = tmpDir('pattern');
+    dirs.push(dir);
+    const res = runCli([
+      'deliver', '--pattern', 'crane',
+      '--output-dir', dir,
+      '--frames', '3',
+      '--steps', '2',
+      '--json',
+    ]);
+    expect(res.status).toBe(0);
+    const report = parseJsonReport(res.stdout);
+
+    expect(report.source.kind).toBe('pattern');
+    expect(report.source.name).toBe('crane');
+    expect(fs.existsSync(report.source.artifacts.fold)).toBe(true);
+    expect(fs.existsSync(report.source.artifacts.svg)).toBe(true);
+    expect(report.source.verification).toBeDefined();
+
+    // Standard pair + deliverables live in the same directory
+    expect(path.dirname(report.source.artifacts.fold)).toBe(dir);
+    expect(fs.existsSync(path.join(dir, 'crane.animation.svg'))).toBe(true);
+    expect(fs.existsSync(path.join(dir, 'crane.steps.svg'))).toBe(true);
+    expect(report.frames).toBe(3);
+  });
+
+  test('one-shot: rejects mixing <file> with --pattern', () => {
+    const dir = tmpDir('mix');
+    dirs.push(dir);
+    const res = runCli(['deliver', TEMPLATE, '--pattern', 'crane', '--output-dir', dir]);
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toMatch(/二选一|互斥/);
+  });
+
   test('pickStepIndices: evenly sampled, deduped when frames < steps', () => {
     const five = pickStepIndices(10, 5);
     expect(five.length).toBe(5);
