@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.68.0] - 2026-12-16
+
+### feat(cli): `origami remote-verify <file>` —— 把 origamisimulator.org 变成一条命令可验证的环节
+
+```bash
+origami remote-verify path/to/file.fold        # 或 .svg
+origami remote-verify file.svg --screenshot shot.png --json
+```
+
+- 无头 Chromium 打开 https://origamisimulator.org/ → 上传文件 → 若出现
+  「SVG IMPORT SETTINGS」弹窗自动点 Import SVG（默认 tolerance 3、curves 不勾）→
+  读页面文本/弹窗判断是否被接受
+- 能识别的拒绝文案：`Some objects found with the following stroke colors…`、
+  `No valid geometry found in SVG`、`Invalid FOLD file`、`ungroup all and remove all clipping masks`、
+  弹窗卡住 → exit 1；接受 → exit 0
+- `--screenshot` 用 CDP `Page.captureScreenshot`（绕开 Playwright 的字体等待）
+- 实测：`for-origamisim/crane.svg` → ok=true（importClicked=true，截图 174,448 B）；
+  `crane.animation.svg` → 正确拒绝，reason = "Some objects found with the following stroke colors"
+
+### fix(load): `origami load --file x.svg` 会自动点 SVG 导入弹窗
+
+之前 setInputFiles 后停在「SVG IMPORT SETTINGS」弹窗；现在检测到 `Import SVG` 按钮就点默认值。
+
 ## [2.67.2] - 2026-12-15
 
 ### fix(dieline): `--scale` 默认改回 1（保留输入单位）

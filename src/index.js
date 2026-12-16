@@ -193,6 +193,12 @@ program
         const fileInput = await page.locator('input#fileSelector');
         await fileInput.setInputFiles(filePath);
 
+        // If the SVG import settings dialog appears, accept defaults (tolerance 3, curves off)
+        const importBtn = page.locator('button:has-text("Import SVG")');
+        if (await importBtn.count() > 0) {
+          await importBtn.first().click();
+        }
+
         // Wait for file to be processed
         await page.waitForTimeout(2000);
         await waitForPageReady(page);
@@ -1074,6 +1080,7 @@ const { registerMcpCommand } = require('./commands/mcp');
 // Deliver Command (v2.59.0) — .fold → animated SVG + teaching steps (+ mp4)
 // ============================================================================
 const { registerDeliverCommand } = require('./commands/deliver');
+const { registerRemoteVerifyCommand } = require('./commands/remote-verify');
 
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
@@ -1094,6 +1101,7 @@ registerWebGLCommand(program);
 registerServeCommand(program);
 registerMcpCommand(program);
 registerDeliverCommand(program);
+registerRemoteVerifyCommand(program);
 
 
 // Only parse when run directly (not when imported as module for testing)
