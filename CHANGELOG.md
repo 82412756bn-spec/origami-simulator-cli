@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.69.0] - 2026-12-16
+
+### feat(cli): `origami likeness` —— 落地「像不像」验收
+
+```bash
+origami likeness path/to/model.fold -r reference.png --json
+origami likeness rendered.png -r reference.png
+```
+
+流程：`.fold` 先用本地 FoldSimulator 折到 `--percent`（默认 1.0）→ CommercialRenderer 渲染 PNG；
+两张图各自：边缘估背景 → 二值化 → 最大连通域 → 裁 bbox → 归一 48×48 →
+在 8 种旋转/镜像里取最大 Dice → 乘 **长宽比惩罚** `sqrt(min(aspect)/max(aspect))` = similarity。
+`similarity ≥ --min-score`（默认 0.55）→ PASS，否则 FAIL（exit 1）。
+
+实测（恐龙）：
+- `dinosaur.fold`（仅步骤 1–5 的 8 三角扇面） vs 参考图（步骤图右上角的成品恐龙，裁剪 `designed-for-refs/ref-dinosaur.png`）
+- silhouetteDice 0.6663 × aspectPenalty 0.755 = **similarity 0.5031 → FAIL**（threshold 0.55）✅ 正确判「不像」
+- 纯图-图自比：1.0
+
+⚠️ 边界：这是**剪影相似**代理指标（Dice + 长宽比），只看轮廓不看内部细节/颜色；不是人眼审美；
+默认阈值 0.55 需要校准（最初只用 Dice 0.666 会把 8 三角扇面判成 PASS → 加长宽比惩罚后才 FAIL）。
+
+测试：新增 `tests/unit/likeness.test.js` 10 条（mask 化 / 连通域 / 归一化 / 变换 / dice / aspect）。
+
 ## [2.68.0] - 2026-12-16
 
 ### feat(cli): `origami remote-verify <file>` —— 把 origamisimulator.org 变成一条命令可验证的环节
