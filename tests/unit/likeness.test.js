@@ -93,3 +93,24 @@ describe('likeness · aspectPenalty', () => {
     expect(compositeSimilarity(0.8, 1, 4)).toBeCloseTo(0.4, 5);
   });
 });
+
+describe('likeness · flood fill / chamfer', () => {
+  const { floodBackground, silhouetteMask, boundaryOf, chamferDistance } = require('../../src/utils/likeness');
+  test('floodBackground finds border-connected background', () => {
+    const w = 10, h = 10;
+    const rgba = new Uint8Array(w * h * 4).fill(255);
+    for (let y = 4; y < 6; y++) for (let x = 4; x < 6; x++) {
+      const i = (y * w + x) * 4; rgba[i] = rgba[i + 1] = rgba[i + 2] = 0;
+    }
+    const bg = floodBackground(rgba, w, h, 30);
+    expect(bg.reduce((a, b) => a + b, 0)).toBe(96);
+    const sm = silhouetteMask(rgba, w, h, { tol: 30 });
+    expect(sm.reduce((a, b) => a + b, 0)).toBe(4);
+  });
+  test('chamferDistance 0 for identical, >0 for different', () => {
+    const a = rectMask(16, 16, 2, 2, 8, 8);
+    const b = rectMask(16, 16, 8, 8, 14, 14);
+    expect(chamferDistance(a, a, 16)).toBe(0);
+    expect(chamferDistance(a, b, 16)).toBeGreaterThan(0);
+  });
+});

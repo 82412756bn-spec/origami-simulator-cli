@@ -21,7 +21,7 @@ const os = require('os');
 const { FoldSimulator } = require('../utils/fold-simulator');
 const { CommercialRenderer } = require('../utils/commercial-renderer');
 const {
-  rgbaToMask, largestComponent, normalizeMask, bestDice, aspectPenalty,
+  rgbaToMask, silhouetteMask, largestComponent, normalizeMask, bestDice, chamferDistance, aspectPenalty,
 } = require('../utils/likeness');
 
 const SIZE = 48;
@@ -56,7 +56,7 @@ async function loadImageRGBA(page, imgPath, maxDim = 120) {
 
 function toGrid(rgbaInfo) {
   const { w, h, data } = rgbaInfo;
-  let mask = rgbaToMask(data, w, h);
+  let mask = silhouetteMask(data, w, h);
   mask = largestComponent(mask, w, h);
   return normalizeMask(mask, w, h, SIZE);
 }
@@ -117,6 +117,7 @@ async function computeLikeness(modelPath, referencePath, options = {}) {
         modelImage,
         similarity: Number(similarity.toFixed(4)),
         silhouetteDice: Number(best.score.toFixed(4)),
+        chamferDistance: Number((chamferDistance(mg.grid, rg.grid, SIZE) || 0).toFixed(2)),
         aspectPenalty: Number(ap.toFixed(3)),
         rotation: best.rotation,
         mirrored: best.mirrored,

@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.70.0] - 2026-12-16
+
+### improve(likeness): flood-fill 背景分割 + chamfer 距离（「像不像」v2）
+
+- 新增 `floodBackground()` / `silhouetteMask()`（从边缘 flood-fill，本地容差 30）替代 border-mean 阈值
+  → 照片灰底/白页不再被算进剪影（tiger 参考的剪影面积 1493→751）
+- 新增 `boundaryOf()` / `chamferDistance()`，写入 `--json` 报告的 `chamferDistance` 字段
+- 重跑 4 动物（percent 0.6）：
+  - crane **0.3899 FAIL** · tiger **0.6051 PASS** · flat_crane **0.5425 FAIL** · dinosaur **0.5136 FAIL**
+- 结论：分割改善，但**仍不能当最终验收**（tiger 仍误 PASS；flat_crane 0.542 与 0.55 只差一点）
+- 测试 +2（flood / chamfer）
+
 ## [2.69.0] - 2026-12-16
 
 ### feat(cli): `origami likeness` —— 落地「像不像」验收

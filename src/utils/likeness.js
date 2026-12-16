@@ -35,6 +35,41 @@ function rgbaToMask(rgba, w, h, opts = {}) {
   return m;
 }
 
+
+/** Flood-fill background from image borders (local tolerance) — better than global mean for photos. */
+function floodBackground(rgba, w, h, tol = 30) {
+  const bg = new Uint8Array(w * h);
+  const stack = [];
+  const push = (i) => { if (!bg[i]) { bg[i] = 1; stack.push(i); } };
+  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  while (stack.length) {
+    const p = stack.pop();
+    const x = p % w, y = (p / w) | 0, i = p * 4;
+    const nb = [];
+    if (x > 0) nb.push(p - 1);
+    if (x < w - 1) nb.push(p + 1);
+    if (y > 0) nb.push(p - w);
+    if (y < h - 1) nb.push(p + w);
+    for (const q of nb) {
+      if (bg[q]) continue;
+      const j = q * 4;
+      const d = Math.abs(rgba[i] - rgba[j]) + Math.abs(rgba[i + 1] - rgba[j + 1]) + Math.abs(rgba[i + 2] - rgba[j + 2]);
+      if (d < tol) { bg[q] = 1; stack.push(q); }
+    }
+  }
+  return bg;
+}
+
+/** Foreground mask = not-flooded background. */
+function silhouetteMask(rgba, w, h, opts = {}) {
+  const tol = opts.tol === undefined ? 30 : opts.tol;
+  const bg = floodBackground(rgba, w, h, tol);
+  const m = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) m[i] = bg[i] ? 0 : 1;
+  return m;
+}
+
 /** Keep only the largest 4-connected component. */
 function largestComponent(mask, w, h) {
   const seen = new Uint8Array(w * h);
@@ -129,6 +164,35 @@ function bestDice(a, b, size) {
   return { score: best, rotation: bestK * 90, mirrored: bestFlip };
 }
 
+
+/** boundary points of a binary grid. */
+function boundaryOf(grid, size) {
+  const out = [];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (!grid[y * size + x]) continue;
+    const inside = x > 0 && y > 0 && x < size - 1 && y < size - 1 &&
+      grid[(y - 1) * size + x] && grid[(y + 1) * size + x] && grid[y * size + x - 1] && grid[y * size + x + 1];
+    if (!inside) out.push([x, y]);
+  }
+  return out;
+}
+function meanNearest(a, b) {
+  if (!a.length || !b.length) return Infinity;
+  let s = 0;
+  for (const [x, y] of a) {
+    let m = Infinity;
+    for (const [u, v] of b) { const d = (x - u) * (x - u) + (y - v) * (y - v); if (d < m) m = d; }
+    s += Math.sqrt(m);
+  }
+  return s / a.length;
+}
+/** symmetric chamfer distance between two grids' boundaries (grid units). */
+function chamferDistance(a, b, size) {
+  const ba = boundaryOf(a, size), bb = boundaryOf(b, size);
+  const d = (meanNearest(ba, bb) + meanNearest(bb, ba)) / 2;
+  return Number.isFinite(d) ? d : null;
+}
+
 function aspectPenalty(a1, a2) {
   if (!a1 || !a2) return 0;
   return Math.sqrt(Math.min(a1, a2) / Math.max(a1, a2));
@@ -137,4 +201,4 @@ function compositeSimilarity(silhouetteDice, aspectA, aspectB) {
   return silhouetteDice * aspectPenalty(aspectA, aspectB);
 }
 
-module.exports = { rgbaToMask, largestComponent, bboxOf, normalizeMask, dice, rot90, flipH, bestDice, aspectPenalty, compositeSimilarity };
+module.exports = { rgbaToMask, floodBackground, silhouetteMask, largestComponent, bboxOf, normalizeMask, dice, rot90, flipH, bestDice, boundaryOf, chamferDistance, aspectPenalty, compositeSimilarity };
