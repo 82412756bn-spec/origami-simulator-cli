@@ -2,6 +2,7 @@
 
 > 每个目录都是 `origami template deliver <name> --output-dir showcase/<name> --render-width 480 --render-height 360`
 > 的真实产物（fold · dieline SVG/DXF/PDF · 平铺渲染 · 3D 折起渲染 · preview.html）。
+> 尺寸用的是 CLI 默认值（100×60×30 mm；tube = diameter 30 × height 60）。
 > 结构/公式/实测数字见 [`docs/PACKAGING.md`](../docs/PACKAGING.md)。
 
 | 盒型 | 中文 | 刀模图（SVG） | 3D 折起 mockup | 平铺渲染 | preview |

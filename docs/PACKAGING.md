@@ -61,7 +61,7 @@ origami dieline export <file> -f dxf -o out.dxf
 
 - `src/utils/box-fold.js` 的 `foldBoxTo3D(dieline)`：面绕向归一（正面积）→ 折线统一同向（M）→
   `FoldSimulator` 折 90°。
-- 实测折起 bbox（等于盒子三维尺寸）：
+- 实测折起 bbox（X×Y×Z；**轴的语义随模板 root face 不同**：folding-carton / aircraft / mailer 的 base 在 XY 平面（Z=折起高），pizza 的 base 在 XZ 平面（Y=墙高、Z=底深））：
   - folding-carton 100×60×30 → 100×60×30
   - mailer 120×80×40 → 120×40×80
   - pizza 300×300×40 → 300×40×300
