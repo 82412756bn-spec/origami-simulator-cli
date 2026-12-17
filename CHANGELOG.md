@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.0] - 2026-12-16
+
+### feat(cli): `origami intent <text>` —— 意图识别（参考资料标题/描述 → family+motif → 模板）
+
+- 新增 `src/utils/intent-recognize.js`：中英文词表（千纸鹤/crane→flat_crane、天鹅/swan→flappingBird、
+  三浦/miura→miura-ori、水弹/waterbomb、鸟基、方形基、风车、恐龙、虎…）+ 官方 example 名兜底
+- `recognizeIntent()`：未命中 → ok:false「no keyword matched」；命中但该族无此模板 → ok:false
+  「motif 不在该族候选模板里 + 列出候选」
+- `origami intent <text> [--json]`：命中打印 family/motif/template/candidates；未命中 exit 1
+- 对 4 个参考实测：千纸鹤→flat_crane ✅ · 白天鹅→flappingBird ✅ · 恐龙❌(无模板) · 虎❌(无模板)
+  （flappingBird 模板此前验过 Kawasaki 8/14 —— 意图命中≠模板可折）
+- 测试 +5（intent-recognize）
+
 ## [2.70.0] - 2026-12-16
 
 ### improve(likeness): flood-fill 背景分割 + chamfer 距离（「像不像」v2）

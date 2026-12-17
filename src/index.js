@@ -1082,6 +1082,7 @@ const { registerMcpCommand } = require('./commands/mcp');
 const { registerDeliverCommand } = require('./commands/deliver');
 const { registerRemoteVerifyCommand } = require('./commands/remote-verify');
 const { registerLikenessCommand } = require('./commands/likeness');
+const { registerIntentCommand } = require('./commands/intent');
 
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
@@ -1104,6 +1105,7 @@ registerMcpCommand(program);
 registerDeliverCommand(program);
 registerRemoteVerifyCommand(program);
 registerLikenessCommand(program);
+registerIntentCommand(program);
 
 
 // Only parse when run directly (not when imported as module for testing)
