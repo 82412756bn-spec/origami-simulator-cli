@@ -77,17 +77,17 @@ describe('getPresetFile', () => {
 describe('buildPresetUrl', () => {
   test('should build correct URL for miura-ori', () => {
     const url = buildPresetUrl('miura-ori');
-    expect(url).toBe('https://origamisimulator.org/?demo=Tessellations%2Fmiura-ori.svg');
+    expect(url).toBe('https://origamisimulator.org/?model=Tessellations/miura-ori.svg');
   });
 
   test('should build correct URL for cranes', () => {
     const url = buildPresetUrl('cranes');
-    expect(url).toBe('https://origamisimulator.org/?demo=Origami%2FtraditionalCrane.svg');
+    expect(url).toBe('https://origamisimulator.org/?model=Origami/traditionalCrane.svg');
   });
 
   test('should encode special characters in file paths', () => {
     const url = buildPresetUrl('miura-ori');
-    expect(url).toContain('%2F'); // encoded forward slash
+    expect(url).toContain('?model=Tessellations/miura-ori.svg'); // site does not URL-decode the ?model= value
   });
 
   test('should return null for unknown preset', () => {

@@ -91,9 +91,9 @@ function buildPresetUrl(id) {
   // Get preset file path
   const presetFile = getPresetFile(id);
   if (!presetFile) return null;
-  // Use ?demo= with URL-encoded path (the origami simulator server
-  // expects this format for loading preset SVG files)
-  return `${BASE_URL}?demo=${encodeURIComponent(presetFile)}`;
+  // OrigamiSimulator reads ?model=<data-url> (NOT ?demo=; verified 2026-12-17:
+  // ?demo left the default Tessellations/huffmanWaterbomb.svg loaded).
+  return `${BASE_URL}?model=${presetFile}`;
 }
 
 async function launchBrowser(timeout = 60000) {
@@ -320,7 +320,11 @@ program
         if (presetCache.hasCache(resolvedId, presetFile)) {
           const fileInput = await page.locator('input#fileSelector');
           await fileInput.setInputFiles(presetCache.cachePath(resolvedId, presetFile));
-          await page.waitForTimeout(2000);
+          await page.waitForTimeout(1500);
+          // SVG import dialog -> accept defaults
+          const importBtn = page.locator('button:has-text("Import SVG")');
+          if (await importBtn.count() > 0) await importBtn.first().click();
+          await page.waitForTimeout(1500);
           await waitForPageReady(page);
           console.log(`   （preset 来自本地缓存）`);
         } else {

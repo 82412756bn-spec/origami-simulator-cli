@@ -70,7 +70,7 @@ function getPresetFile(id) {
 function buildPresetUrl(id) {
   const presetFile = getPresetFile(id);
   if (!presetFile) return null;
-  return `${BASE_URL}?demo=${encodeURIComponent(presetFile)}`;
+  return `${BASE_URL}?model=${presetFile}`;
 }
 
 /**

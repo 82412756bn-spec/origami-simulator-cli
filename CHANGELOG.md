@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.1] - 2026-12-17
+
+### fix(presets): `buildPresetUrl` 用 `?model=`（不是 `?demo=`）；`screenshot -p` 自动点 SVG 导入弹窗
+
+- OrigamiSimulator 的 `main.js` 读的是 **`?model=<data-url>`**（`.demo[data-url='...']`），
+  且**不做 URL-decode** → 值不能 encode（`%2F` 会匹配不上）
+- 之前 `?demo=...` 一直被静默忽略 → 页面停在默认 `Tessellations/huffmanWaterbomb.svg`（洋红 tessellation）
+- 修：`?model=${presetFile}`（不 encode）；`screenshot -p` 走本地缓存时遇到 `Import SVG` 按钮自动点默认值
+- 验证：`?model=Bases/frogBase.svg` 加载出 frog-base；`screenshot -p frog-base` 正常
+- 测试更新（presets/index 的 URL 断言）
+
 ## [2.71.0] - 2026-12-16
 
 ### feat(cli): `origami intent <text>` —— 意图识别（参考资料标题/描述 → family+motif → 模板）
