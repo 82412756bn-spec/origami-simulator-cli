@@ -205,6 +205,7 @@ origami serve                        # REST API（默认 127.0.0.1:3000）
 > `dieline`（刀模 → FOLD/DXF/PDF/STL）、`bind` 版面绑定、`render` Three.js PBR 渲染。
 > 细节见 [`docs/PACKAGING.md`](docs/PACKAGING.md)
 > （5 盒型的结构/公式/实测数字）与 [`docs/COMMAND-REFERENCE.md`](docs/COMMAND-REFERENCE.md)。
+> 验证边界（必要条件 ≠ 验收、本地 fold 不作验收、likeness 仅前置筛查）：[`docs/VERIFICATION-BOUNDARIES.md`](docs/VERIFICATION-BOUNDARIES.md)。
 > **Showcase**（5 盒型的刀模图 + 3D 折起 mockup）：[`showcase/README.md`](showcase/README.md)
 >
 > ![mailer 3D mockup](showcase/mailer/mailer.folded.render.png)

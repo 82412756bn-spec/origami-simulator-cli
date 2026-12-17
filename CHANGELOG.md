@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.2] - 2026-12-18
+
+### docs: `docs/VERIFICATION-BOUNDARIES.md` —— 写死验证边界（船长 / 梯度0 ④）
+
+- 必要条件 ≠ 验收（判据全绿只说明不是废纸；反例：恐龙 v6 49/49 全过但 rubric 0/6）
+- 「像不像」验收 = rubric + 官方 Origami Simulator 截图；`likeness` 仅前置筛查（已知误判）
+- 本地 FoldSimulator ≠ 官方 simulator（120% 实锤：flat_crane 60% 官方鸟形 / 本地皱纸·瘪盒）
+- faces ↔ edges 一致性（D2）现状数字：templates 20/20 bad（去重后 14/20）、builtin fish/tiger missing 2
+- README 链接加入
+
 ## [2.71.1] - 2026-12-17
 
 ### fix(presets): `buildPresetUrl` 用 `?model=`（不是 `?demo=`）；`screenshot -p` 自动点 SVG 导入弹窗
