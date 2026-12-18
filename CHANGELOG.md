@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.77.0] - 2026-12-18
+
+### feat(boxpleat): solving 第 2 步——pleats 候选分割 + F.1.1 前 3 步过滤（严格读法）
+
+- `src/boxpleat/pleats.js`：
+  - `splitGridLines()`：单位正交网格线在每个 CP 交点处切段（vLines/hLines）
+  - `candidateSegments()`：由切点生成候选线段
+  - `filterPleatCandidates()`：F.1.1 step3 ——「严格垂直穿过 hinge」或「经过 X 形顶点（≥4 ridge 汇点）」
+  - `buildPleats()`：入口
+- 恐龙连通 packing CP 实测：180 候选 → **保留 4**（all X-vertex，0 by hinge），丢弃 176
+  - 严格「内点相交」读法：hinge 端点接触不算 → byHinge=0
+  - merge 试算（临时脚本）：合并后顶点度数最高 34、Kawasaki 大量违例 → 说明此读法/合并实现不完整，**结论：F.1.1 文本无伪代码，读法待校准**
+- 测试 +2：`tests/unit/boxpleat-pleats.test.js`
+- 下一步：校准 pleat 构造（F.1.1 step 3–5 语义 / 或对照 BP Studio 实现），再做 M/V
+
 ## [2.76.0] - 2026-12-18
 
 ### feat(boxpleat): solving 第 1 步——packing CP（ridge=矩形直骨架 + hinge + border）
