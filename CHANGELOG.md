@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.74.0] - 2026-12-18
+
+### feat(boxpleat): packing（回溯矩形放置 + 矩形扩张满铺）
+
+- `src/boxpleat/packing.js`：
+  - `flapRects()`：叶 flap → 2×L 矩形
+  - `packRectangles()`：回溯非重叠放置（按面积降序、两种朝向）
+  - `expandPacking()`：矩形扩张（flap expansion）——保持矩形逐格生长，回溯填满整张纸
+  - `packingToString()`：ASCII 布局
+- 恐龙实测（12×12）：48/144 初始覆盖 → 扩张后 6 块 2×12 满铺 144
+- 测试 +4：`tests/unit/boxpleat-packing.test.js`
+- 已知缺口：hinge 连通分量 ↔ 树节点 的 COrigami 约束未实现（下一步）
+
 ## [2.73.0] - 2026-12-18
 
 ### feat(boxpleat): T-066 设计能力起步——COrigami 式 stick figure 输入 + E.1 网格尺寸启发式
