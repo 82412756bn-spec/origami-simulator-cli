@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.1] - 2026-12-18
+
+### feat(pipeline): 加 G5 faces 一致性 gate + G2 N/A 放行（自举验证第一步）
+
+- pipeline 门序：G1 input → G2 analyze → G3 kawasaki → G4 maekawa → **G5 faces** → G6 deliver
+- G5 faces：每个 face 相邻边须在 edges 中 + 无 <3 顶点退化面（= D2 那个债的自动化门）
+- G2 analyze：checkedVertices=0（无内部折痕顶点，如 modular/unit）不再判 fail（detail 里写 N/A）
+- 自举跑 8 builtin：6 PASS；**fish / tiger FAIL**（faces 2 · missing 2） → 抓到 D2
+- 测试更新：crane→6 gate PASS；删 faces→G5 FAIL
 ## [2.72.0] - 2026-12-18
 
 ### feat(cli): `origami pipeline` —— 完整验证管线一条命令（5 道 gate，PASS/FAIL）

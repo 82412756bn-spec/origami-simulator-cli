@@ -34,7 +34,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
   const analyzer = new FoldAnalyzer(foldData);
 
   const v = analyzer.validateFlatFoldability();
-  const vOk = v && v.failCount === 0 && (v.checkedVertices > 0 || v.passRate === 'N/A (flat dieline)');
+  const vOk = v && v.failCount === 0; // checkedVertices 0 → detail 里写 N/A（无内部折痕顶点，不判 fail）
 
   const k = analyzer.strictKawasaki(5);
   const kOk = k && k.outOfTolerance === 0;
@@ -54,6 +54,20 @@ async function runPipeline(foldData, inputPath, options = {}) {
     deliverError = e.message;
   }
 
+  // G5 faces↔edges 一致性（D2）：每个 face 的边须在 edges_vertices 中，且无 <3 顶点的退化面
+  const fVs = (foldData.vertices_coords || []).length;
+  const eset = new Set((foldData.edges_vertices || []).map(([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`)));
+  let fMissing = 0, fDegenerate = 0;
+  for (const f of foldData.faces_vertices || []) {
+    if (!f || f.length < 3) { fDegenerate++; continue; }
+    for (let i = 0; i < f.length; i++) {
+      const a = f[i], b = f[(i + 1) % f.length];
+      if (!(a < fVs && b < fVs)) { fMissing++; continue; }
+      if (!eset.has(a < b ? `${a}-${b}` : `${b}-${a}`)) fMissing++;
+    }
+  }
+  const facesOk = (foldData.faces_vertices || []).length > 0 && fMissing === 0 && fDegenerate === 0;
+
   const deliverOk = !!deliver && !!deliver.artifacts &&
     fs.existsSync(deliver.artifacts.animation) && fs.statSync(deliver.artifacts.animation).size > 0 &&
     fs.existsSync(deliver.artifacts.steps) && fs.statSync(deliver.artifacts.steps).size > 0;
@@ -63,7 +77,8 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G2 analyze', vOk, v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result'),
     gate('G3 kawasaki', kOk, k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result'),
     gate('G4 maekawa', mOk, m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result'),
-    gate('G5 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
+    gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
+    gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 
   const passed = gates.every((g) => g.ok);
