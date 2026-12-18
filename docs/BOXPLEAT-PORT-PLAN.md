@@ -54,10 +54,10 @@ with a stick length (`length: radius`).
 
 **Status**: P0 + P1 done (v2.78.0) — `src/boxpleat/bp/{fraction,geometry,tree,junction}.js`,
 oracle two-flap junction verified.
-P2 partial (v2.79.0) — `gops.js` + `gadget.js` (Piece/Gadget/universalGPS):
-two-flap oracle's 2 pieces + slack 0.25 reproduced. Still missing:
-Configuration / Partition / Device / Quadrant / Pattern positioning
-(1 config / 2 patterns / 1 device counts).
+P2 done (v2.79.0 + v2.80.0) — `gops.js`, `gadget.js`, `configuration.js`:
+two-flap oracle fully reproduced (1 configuration / 2 patterns / 1 device,
+2 pieces, slack 0.25). Not ported yet: multi-junction jointPositioner,
+joiners, contour tracing, addOns, device.$init. Next: P3 / 3-flap & 4-flap oracles.
 
 ## 3. Risks / open questions
 

@@ -10,7 +10,7 @@
  * (no RationalPath / detour substitution / contour boolean ops yet).
  */
 
-const { generate } = require('./gops');
+const { generate, rank } = require('./gops');
 
 /** Direction enum ordering in BP Studio: UR=0, UL=1, LL=2, LR=3 */
 const Direction = { UR: 0, UL: 1, LL: 2, LR: 3 };
@@ -107,6 +107,16 @@ class Gadget {
     return out;
   }
 
+  get widthSpan() {
+    const m = this.$anchorMap;
+    return Math.ceil(m[2][0].x) - Math.floor(m[0][0].x);
+  }
+
+  get heightSpan() {
+    const m = this.$anchorMap;
+    return Math.ceil(m[2][0].y) - Math.floor(m[0][0].y);
+  }
+
   _getSlack(q) {
     return (this.anchors && this.anchors[q] && this.anchors[q].slack) || 0;
   }
@@ -179,4 +189,58 @@ function* universalGPS(o, sx) {
   }
 }
 
-module.exports = { Piece, Gadget, universalGPS, Direction };
+/**
+ * BP Studio's "kamiya half-integral" strategy (both sides Kamiya patterns).
+ * Source: src/core/math/kamiya.ts
+ */
+const KAMIYA_SLOPE = 3;
+const KAMIYA_SLACK = 0.5;
+
+function* kamiyaHalfIntegral(o, sx) {
+  if (o.ox % 2 === 0 || o.oy % 2 === 0) return;
+  const doubleO = { ox: o.ox * 2, oy: o.oy * 2 };
+  for (const p of generate(doubleO.ox, doubleO.oy, sx * 2)) {
+    if (rank(p) > KAMIYA_SLOPE) continue;
+    const p1 = new Piece(p);
+    const vEven = p1.v % 2 === 0;
+    if (p1.ox === p1.oy && vEven) continue;
+
+    p1.$shrink(2);
+    const { ox, oy, u, v } = p1;
+    const diff = Math.abs(ox - oy) / 2;
+    const sm = Math.min(ox, oy);
+    const corner = sm + u + v - diff;
+    let p2;
+
+    if (vEven && ox >= oy) {
+      p1.detours = [[
+        { x: diff, y: KAMIYA_SLOPE * diff },
+        { x: oy + u + v, y: ox + u + v },
+      ]];
+      p2 = {
+        ox: sm, oy: sm, u: v, v: u - diff,
+        detours: [[{ x: corner, y: corner }, { x: 0, y: 0 }]],
+        shift: { x: diff, y: KAMIYA_SLOPE * diff },
+      };
+    } else if (!vEven && oy >= ox) {
+      p1.detours = [[
+        { x: oy + u + v, y: ox + u + v },
+        { x: diff * KAMIYA_SLOPE, y: diff },
+      ]];
+      p2 = {
+        ox: sm, oy: sm, u: v - diff, v: u,
+        detours: [[{ x: 0, y: 0 }, { x: corner, y: corner }]],
+        shift: { x: diff * KAMIYA_SLOPE, y: diff },
+      };
+    } else {
+      continue;
+    }
+
+    const g = new Gadget({ pieces: [p1, p2] });
+    const gr = g.$reverseGPS();
+    yield g.$addSlack(Direction.LL, KAMIYA_SLACK);
+    yield gr.$addSlack(Direction.UR, KAMIYA_SLACK);
+  }
+}
+
+module.exports = { Piece, Gadget, universalGPS, kamiyaHalfIntegral, Direction };

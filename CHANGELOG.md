@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.80.0] - 2026-12-18
+
+### feat(boxpleat/bp): P2 完成——single-junction Configuration/Partition/Device/Pattern 管线
+
+- `src/boxpleat/bp/configuration.js`：
+  - `Store` / `Partition` / `Device` / `Pattern` / `Configuration` / `Repository`
+  - `junctionToJSON`（ValidJunction → JJunction：c[4] / f / ox / oy / sx / tip，CornerType 枚举）
+  - `deviceGenerator`（单 overlap：默认 GPS → halfIntegral → universal）
+  - `singleJunctionPositioner`（1-device：offset = floor((sx - widthSpan)/2)）
+  - `singleConfigGenerator`（`GeneratorUtil.$first` 顺序：singleGadget → doubleRelay → halfIntegral → universal）
+- `gadget.js` 补 `widthSpan`/`heightSpan` + `kamiyaHalfIntegral`（port src/core/math/kamiya.ts）
+- **twoFlap oracle 完全命中**：1 configuration / 2 patterns / 1 device；每个 gadget 2 pieces、slack 含 0.25 ✓
+- 测试 +2（P2 文件 8 条）
+- 未移植：多 junction（jointPositioner）、joiner、contour tracing、addOns、device.$init
+
 ## [2.79.0] - 2026-12-18
 
 ### feat(boxpleat/bp): BP Studio 移植 P2（部分）——GOPS 生成器 + universal GPS gadget
