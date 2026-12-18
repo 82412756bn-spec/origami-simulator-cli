@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.3] - 2026-12-18
+
+### fix(dieline): parse 的颜色分类加 hue-based 兜底（真实刀模颜色）
+
+- 从行业免费模板站下载真实刀模（triapackaging mailer 6x4x2、TruePack folding carton 4x4x4，SVG+PDF）
+  喂 `dieline parse` 时发现颜色不认（#0077cc / #1F6FEB 的蓝色折线全被当 B；#11A34A 的 safe-zone 也算边）
+- 修：classify 增加「按 hex 的 RGB 关系」兜底：蓝(B>R)→V · 红→M · 绿(安全线)→SKIP（跳过）
+- 复查：TruePack 4x4x4 → 67V/76E，M30/V13/B33（原全 B）；tria mailer → 34V/45E V2
+- 全量测试仍 41 suites / 812 tests（待跑）
+
 ## [2.71.2] - 2026-12-18
 
 ### docs: `docs/VERIFICATION-BOUNDARIES.md` —— 写死验证边界（船长 / 梯度0 ④）

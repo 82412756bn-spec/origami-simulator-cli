@@ -301,6 +301,15 @@ class DielineParser {
       const s = `${color || ''} ${cls || ''}`.toLowerCase();
       if (s.includes('mountain') || s.includes('#ff0000') || s.includes('#cc0000') || /\bred\b/.test(s)) return 'M';
       if (s.includes('valley') || s.includes('#0066cc') || s.includes('#0000ff') || /\bblue\b/.test(s)) return 'V';
+      // hue-based fallback for real-world dielines (2026-12-18):
+      // e.g. triapackaging fold #0077cc (blue→V), truepack fold #1F6FEB, safe #11A34A (green→skip)
+      const m = /#([0-9a-f]{6})/i.exec(s);
+      if (m) {
+        const r = parseInt(m[1].slice(0, 2), 16), g = parseInt(m[1].slice(2, 4), 16), b = parseInt(m[1].slice(4, 6), 16);
+        if (b > r + 30 && b >= g) return 'V';
+        if (r > b + 30 && r >= g) return 'M';
+        if (g > r + 30 && g > b) return 'SKIP';
+      }
       return 'B';
     };
 
@@ -375,6 +384,7 @@ class DielineParser {
       // Invisible / un-stroked shapes (backgrounds, fills) are not dieline edges.
       if (color === 'none' || (!color && !cls)) continue;
       const as = classify(color, cls);
+      if (as === 'SKIP') continue; // safe-zone / non-crease line (green)
 
       if (tag === 'line') {
         const p1 = apply(mat, Number(getAttr(attrs, 'x1') || 0), Number(getAttr(attrs, 'y1') || 0));
