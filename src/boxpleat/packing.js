@@ -168,6 +168,93 @@ function expandPacking(gridSize, placements) {
   return { labels, fill, grown: rects };
 }
 
+/**
+ * Hinge segments: unit boundary segments between two different flap regions
+ * (COrigami §3.2: "hinges—fold lines where adjacent regions meet").
+ * Returns [{x1,y1,x2,y2}] in grid coordinates.
+ */
+function hingeSegments(labels) {
+  const G = labels.length;
+  const segs = [];
+  for (let y = 0; y < G; y++) {
+    for (let x = 0; x < G; x++) {
+      const l = labels[y][x];
+      if (x + 1 < G) {
+        const l2 = labels[y][x + 1];
+        if (l && l2 && l !== l2) segs.push({ x1: x + 1, y1: y, x2: x + 1, y2: y + 1 });
+      }
+      if (y + 1 < G) {
+        const l2 = labels[y + 1][x];
+        if (l && l2 && l !== l2) segs.push({ x1: x, y1: y + 1, x2: x + 1, y2: y + 1 });
+      }
+    }
+  }
+  return segs;
+}
+
+/**
+ * Connected components of hinges (segments connected through shared vertices).
+ * COrigami: each connected component of hinges corresponds to a joint (node)
+ * of the uniaxial stick-figure tree (arXiv:2606.26299 Appendix F: "hinges are
+ * grouped together if they are connected through shared vertices").
+ * @returns {{count:number, segments:number}}
+ */
+function hingeComponents(labels) {
+  const segs = hingeSegments(labels);
+  const parent = new Map();
+  const find = (a) => {
+    while (parent.get(a) !== a) {
+      parent.set(a, parent.get(parent.get(a)));
+      a = parent.get(a);
+    }
+    return a;
+  };
+  const union = (a, b) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent.set(ra, rb);
+  };
+  const add = (x, y) => {
+    const k = `${x},${y}`;
+    if (!parent.has(k)) parent.set(k, k);
+    return k;
+  };
+  for (const s of segs) union(add(s.x1, s.y1), add(s.x2, s.y2));
+  const roots = new Set();
+  for (const s of segs) roots.add(find(`${s.x1},${s.y1}`));
+  return { count: roots.size, segments: segs.length };
+}
+
+/**
+ * Find a packing whose hinge graph has a single connected component
+ * (matching a star stick figure with one joint -> 1 hinge component).
+ * Randomised over flap orientations (w<->h); deterministic LCG seeded.
+ * Returns {placements, expansion, hinge, trialsUsed} or null.
+ */
+function findConnectedPacking(gridSize, rects, opts = {}) {
+  const trials = opts.trials || 200;
+  let seed = (opts.seed || 1) >>> 0;
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let t = 0; t < trials; t++) {
+    const rs = rects.map((r) => {
+      if (r.w !== r.h && rand() < 0.5) return { ...r, w: r.h, h: r.w };
+      return { ...r };
+    });
+    const placements = packRectangles(gridSize, rs);
+    if (!placements) continue;
+    const expansion = expandPacking(gridSize, placements);
+    if (!expansion) continue;
+    const hinge = hingeComponents(expansion.labels);
+    if (hinge.count === 1) {
+      return { placements, expansion, hinge, trialsUsed: t + 1 };
+    }
+  }
+  return null;
+}
+
 /** ASCII rendering: one char per flap id (first letter, digits differ by case) */
 function packingToString(labels) {
   const sym = new Map();
@@ -190,5 +277,8 @@ module.exports = {
   flapRects,
   packRectangles,
   expandPacking,
+  hingeSegments,
+  hingeComponents,
+  findConnectedPacking,
   packingToString,
 };

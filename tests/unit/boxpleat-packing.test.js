@@ -79,6 +79,25 @@ describe('boxpleat packing', () => {
     expect(total).toBe(144);
   });
 
+  test('hingeComponents: default strip packing has 5 disconnected hinge lines', () => {
+    const pl = P.packRectangles(G, P.flapRects(fig));
+    const ex = P.expandPacking(G, pl);
+    const h = P.hingeComponents(ex.labels);
+    expect(h.count).toBe(5);
+    expect(h.segments).toBeGreaterThan(0);
+  });
+
+  test('findConnectedPacking: finds a single-hinge-component packing (deterministic seed)', () => {
+    const f = P.findConnectedPacking(G, P.flapRects(fig), { trials: 200, seed: 1 });
+    expect(f).not.toBeNull();
+    expect(f.hinge.count).toBe(1);
+    expect(f.trialsUsed).toBeLessThanOrEqual(200);
+    // full tiling preserved
+    let covered = 0;
+    for (const row of f.expansion.labels) for (const c of row) if (c) covered++;
+    expect(covered).toBe(G * G);
+  });
+
   test('packingToString renders 12 rows of 12 chars', () => {
     const pl = P.packRectangles(G, P.flapRects(fig));
     const ex = P.expandPacking(G, pl);

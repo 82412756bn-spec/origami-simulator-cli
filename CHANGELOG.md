@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.75.0] - 2026-12-18
+
+### feat(boxpleat): hinge 连通分量校验 + 连通 packing 搜索
+
+- `hingeSegments()` / `hingeComponents()`：从 packing 标签网格提取相邻 flap 间的 hinge 线段，并求「共享顶点」连通分量数（COrigami Appendix F：每个 hinge 连通分量 ↔ stick-figure 树的一个 joint）
+- `findConnectedPacking()`：随机化 flap 朝向重试，找 hinge 分量 = 1 的 packing（确定性 LCG seed）
+- 恐龙实测（12×12）：
+  - 默认竖条 packing → hinge count **5**（不符 1 joint → invalid）
+  - `seed=1` 第 4 次 trial 找到 hinge count **1** 的 packing（44 段 hinge）
+- 测试 +2
+- 已知限制：expansion 把 flap 矩形尺寸拉大（tail 2×5→2×12，leg 2×4→4×10），flap 长度语义待确认
+
 ## [2.74.0] - 2026-12-18
 
 ### feat(boxpleat): packing（回溯矩形放置 + 矩形扩张满铺）
