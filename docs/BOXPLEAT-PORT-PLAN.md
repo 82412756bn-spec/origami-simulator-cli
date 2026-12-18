@@ -1,0 +1,62 @@
+# BP Studio port plan (T-066, option b)
+
+Goal: reuse BP Studio's box-pleating algorithm (MIT) instead of guessing
+COrigami F.1.1. Source cloned at `/tmp/bps`
+(`https://github.com/bp-studio/box-pleating-studio`, v0.8.8, MIT).
+
+## 1. Source size and shape
+
+`src/core/design/layout/` alone: **~9,400 lines across 40 TypeScript files**
+(layout + junction + contour + trace + pattern), on top of shared geometry
+(`src/core/math/geometry/*`: Point/Vector/Line/RationalPath/polyBool/sweepLine)
+and a global `State` singleton.
+
+Key files (line counts):
+
+| Module | Lines | Role |
+|---|---|---|
+| `configuration.ts` | 242 | set of Partitions cut from overlapping junctions |
+| `partition.ts` | 316 | per-overlap split + displacement reference |
+| `repository.ts` | 292 | search over configurations/patterns |
+| `junction/validJunction.ts` | 250 | valid overlap junction between flaps |
+| `pattern/device.ts` | 363 | smallest movable unit (gadgets + addOns) |
+| `pattern/gadget.ts` | 255 | corresponds to a single JOverlap; 4 anchors; pieces |
+| `pattern/piece.ts` | 268 | region in a gadget (`ox,oy,u,v` + detours/shift) |
+| `pattern/quadrant.ts` | 320 | one quadrant of a flap, tracing start/end |
+| `pattern/pattern.ts` | 122 | devices + positioning (`singleJunctionPositioner`/`jointPositioner`) |
+| `pattern/positioners/*` | ~500 | positioning |
+| `contour/*` | ~1,700 | rough contours, carving, bands, combine, regularization |
+| `trace/*` | ~1,000 | hinge contour tracing |
+| `generators/*` | ~1,000 | configuration/pattern enumeration |
+
+Tests that act as an oracle (`test/specs/pattern/`):
+
+- `twoFlap.spec.ts`: two flaps radius 6 at (0,0) and (11,5) →
+  **1 configuration, 2 patterns, 1 device; "universal GPS" gadget has 2 pieces, slack 0.25**
+- `threeFlap.spec.ts`, `fourFlap.spec.ts`, `bridge.spec.ts`, `fanRelay.spec.ts`,
+  `searching.spec.ts` (315 lines), `positioning.spec.ts`
+- `cp/axisParallel.spec.ts`, `cp/genericCP.spec.ts` (CP export)
+
+Test helpers (`test/specs/pattern/util.ts`) build a tree via
+`createTree(edges, flaps)` where each flap is `{ id, x, y, width, height }`
+with a stick length (`length: radius`).
+
+## 2. Port phases (proposed)
+
+| Phase | Scope | Deliverable |
+|---|---|---|
+| P0 | geometry primitives needed by layout: Point/Vector/Line/RationalPath + tiny polyBool subset | `src/boxpleat/bp/geom.js` + tests |
+| P1 | tree node heights + AABB + `ValidJunction` (overlap of two flap boxes) | junction for 2 flaps |
+| P2 | `Configuration`/`Partition`/`Device`/`Gadget`/`Piece`/`Quadrant` for the **two-flap** case → reproduce `twoFlap.spec.ts` expectations (1 config, 2 patterns, 1 device, 2 pieces) | first BP-valid stretch pattern |
+| P3 | `Pattern` positioning (singleJunctionPositioner) + 3/4-flap cases | more oracle tests |
+| P4 | contour tracing (`trace/`) + contour combine → **CP output** (axis-parallel) | FOLD file |
+| P5 | run our `origami kawasaki/maekawa/pipeline` on the BP CP; wire into `src/boxpleat/solving.js` | end-to-end dinosaur attempt |
+
+## 3. Risks / open questions
+
+- BP Studio code depends heavily on its own geometry library and on the
+  `State` singleton; a port needs a thin adapter layer rather than a copy.
+- Their model has **flap + river tree with explicit positions/sizes**, unlike
+  our stick-figure star + rectangle packing. We may need to map our packing
+  to their "flap positions and sizes" input.
+- Time estimate: P0–P2 is a few sessions; P3–P5 larger. Not attempted yet.
