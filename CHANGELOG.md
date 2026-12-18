@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.78.0] - 2026-12-18
+
+### feat(boxpleat/bp): BP Studio 移植 P0+P1（Fraction/Point/Vector + tree/AABB/junction）
+
+- `src/boxpleat/bp/fraction.js`：Fraction 精确有理数（a/s/m/d/n/i + 比较 + toFraction），port 自 BP Studio MIT
+- `src/boxpleat/bp/geometry.js`：Couple / Point / Vector（精确 Fraction 坐标）
+- `src/boxpleat/bp/tree.js`：buildTree(edges, flaps)（root/children/$dist/$height/leaf AABB）、dist、getLCA
+- `src/boxpleat/bp/junction.js`：createJunction → ValidJunction / InvalidJunction（sx/sy、s/o/f/dir/tip、q1/q2）
+- oracle 验证（BP Studio test/specs/pattern/twoFlap.spec.ts）：radius 6 两 flap @ (0,0)、(11,5) → ValidJunction s={11,5}、o={1,7}、f={1,1}、dir=0、tip=(0,0) ✓
+- 重合 flap → InvalidJunction（sx=0）✓
+- 测试 +7：`tests/unit/boxpleat-bp-p0-p1.test.js`
+- 下一阶段 P2：Configuration / Partition / Device / Gadget / Piece / Quadrant（two-flap）
+
 ## [2.77.0] - 2026-12-18
 
 ### feat(boxpleat): solving 第 2 步——pleats 候选分割 + F.1.1 前 3 步过滤（严格读法）

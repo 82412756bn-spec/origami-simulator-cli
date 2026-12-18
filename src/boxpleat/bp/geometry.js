@@ -1,0 +1,105 @@
+'use strict';
+
+/**
+ * Port of BP Studio's 2D geometry primitives: Couple / Point / Vector.
+ * Source: https://github.com/bp-studio/box-pleating-studio
+ *         src/core/math/geometry/{couple,point,vector}.ts (MIT)
+ *
+ * Coordinates are exact Fractions (see fraction.js). Line is not ported yet.
+ */
+
+const { Fraction } = require('./fraction');
+
+class Couple {
+  constructor(x, y) {
+    this._x = x instanceof Fraction ? x : new Fraction(x);
+    this._y = y instanceof Fraction ? y : new Fraction(y);
+  }
+
+  get x() { return this._x.value; }
+  get y() { return this._y.value; }
+
+  eq(c) {
+    if (!c) return false;
+    return this._x.eq(c._x) && this._y.eq(c._y);
+  }
+
+  toString() { return '(' + this._x.toString() + ', ' + this._y.toString() + ')'; }
+
+  $add(v) {
+    return new this.constructor(this._x.add(v._x), this._y.add(v._y));
+  }
+
+  $toIPoint() { return { x: this.x, y: this.y }; }
+}
+
+class Point extends Couple {
+  constructor(a, b) {
+    if (a instanceof Couple) super(a._x, a._y);
+    else if (a && typeof a === 'object' && b === undefined) super(a.x, a.y);
+    else super(a, b);
+  }
+
+  $dist(p) { return this.$sub(p).$length; }
+
+  $sub(c) {
+    if (c instanceof Vector) return new Point(this._x.sub(c._x), this._y.sub(c._y));
+    return new Vector(this._x.sub(c._x), this._y.sub(c._y));
+  }
+
+  get $isIntegral() { return this._x.isIntegral && this._y.isIntegral; }
+
+  $transform(fx, fy) { return new Point(this._x.fac(fx), this._y.fac(fy)); }
+}
+Point.ZERO = new Point(0, 0);
+
+class Vector extends Couple {
+  constructor(a, b) {
+    if (a instanceof Couple) super(a._x, a._y);
+    else if (a && typeof a === 'object' && b === undefined) super(a.x, a.y);
+    else if (a === undefined && b === undefined) super(0, 0);
+    else super(a, b);
+  }
+
+  get $length() { return Math.sqrt(this.$dot(this)); }
+
+  get $slope() { return this._y.div(this._x); }
+
+  $rotate90() { return new Vector(this._y.neg, this._x); }
+
+  $normalize() { return this.$scale(new Fraction(this.$length).inv); }
+
+  $scale(r) { return new Vector(this._x.mul(r), this._y.mul(r)); }
+
+  $dot(v) { return this.$exactDot(v).value; }
+  $exactDot(v) { return this._x.mul(v._x).a(this._y.mul(v._y)); }
+
+  $cross(v) { return this._x.mul(v._y).s(this._y.mul(v._x)); }
+
+  get $neg() { return new Vector(this._x.neg, this._y.neg); }
+
+  get $angle() { return Math.atan2(this.y, this.x); }
+
+  $reduce() { return new Vector(...this._x.$reduceWith(this._y)); }
+  $reduceToInt() { return new Vector(...this._x.$reduceToIntWith(this._y)); }
+
+  $doubleAngle() {
+    const { _x, _y } = this.$reduce();
+    return new Vector(_x.mul(_x).s(_y.mul(_y)), Fraction.TWO.mul(_x).m(_y));
+  }
+
+  $compareAngle(v) {
+    return this._half - v._half || -Math.sign(this.$cross(v).numerator);
+  }
+
+  get _half() {
+    const x = this._x.numerator;
+    const y = this._y.numerator;
+    return y > 0 || (y === 0 && x > 0) ? 0 : 1;
+  }
+
+  $parallel(v) { return this._x.mul(v._y).eq(this._y.mul(v._x)); }
+}
+Vector.ZERO = new Vector(0, 0);
+
+module.exports = { Couple, Point, Vector };

@@ -52,6 +52,9 @@ with a stick length (`length: radius`).
 | P4 | contour tracing (`trace/`) + contour combine → **CP output** (axis-parallel) | FOLD file |
 | P5 | run our `origami kawasaki/maekawa/pipeline` on the BP CP; wire into `src/boxpleat/solving.js` | end-to-end dinosaur attempt |
 
+**Status**: P0 + P1 done (v2.78.0) — `src/boxpleat/bp/{fraction,geometry,tree,junction}.js`,
+oracle two-flap junction verified. Next: P2.
+
 ## 3. Risks / open questions
 
 - BP Studio code depends heavily on its own geometry library and on the

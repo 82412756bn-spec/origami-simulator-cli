@@ -1,0 +1,88 @@
+'use strict';
+
+/**
+ * Port of BP Studio's junction creation (ValidJunction / InvalidJunction).
+ * Source: https://github.com/bp-studio/box-pleating-studio
+ *         src/core/design/layout/junction/{junction,validJunction,invalidJunction}.ts (MIT)
+ *
+ * Given two leaf flap nodes a, b (with flap rectangles as AABB) and their LCA,
+ * decide whether the two flaps overlap in a valid "junction":
+ *   d  = structural distance between the two flaps
+ *   sx = max(l1 - r2, l2 - r1)   (x overlap / span)
+ *   sy = max(b1 - t2, b2 - t1)   (y overlap / span)
+ *   valid iff sx > 0, sy > 0 and sx^2 + sy^2 >= d^2
+ * Then s = {x:sx, y:sy}, o = {x:d-sx, y:d-sy} (overlap dimension).
+ */
+
+const { dist } = require('./tree');
+
+class InvalidJunction {
+  constructor(a, b, d) {
+    this.$a = a;
+    this.$b = b;
+    this.$valid = false;
+    this._dist = d;
+  }
+}
+
+class ValidJunction {
+  constructor(a, b, data) {
+    this.$a = a;
+    this.$b = b;
+    this.$valid = true;
+    this.$lca = data.lca;
+    this.$s = data.s;
+    this.$o = data.o;
+    this.$f = data.f;
+    this.$dir = data.dir;
+    this.$tip = data.tip;
+    // quadrant code: [nodeId, quadrantDirection]
+    this.$q1 = { id: a.id, q: data.dir };
+    this.$q2 = { id: b.id, q: oppDir(data.dir) };
+  }
+
+  toJSON() {
+    return {
+      a: this.$a.id,
+      b: this.$b.id,
+      q1: this.$q1.q,
+      q2: this.$q2.q,
+      s: this.$s,
+      o: this.$o,
+      f: this.$f,
+      dir: this.$dir,
+      tip: this.$tip,
+    };
+  }
+}
+
+/** opposite quadrant direction: 0<->2, 1<->3 */
+function oppDir(q) {
+  return (q + 2) % 4;
+}
+
+function createJunction(a, b, lca) {
+  if (a.id > b.id) [a, b] = [b, a];
+  const d = dist(a, b, lca);
+
+  const [t1, r1, b1, l1] = a.$AABB.$toValues();
+  const [t2, r2, b2, l2] = b.$AABB.$toValues();
+
+  const x = l2 - r1;
+  const y = b2 - t1;
+  const sx = Math.max(l1 - r2, x);
+  const sy = Math.max(b1 - t2, y);
+  if (sx <= 0 || sy <= 0 || sx * sx + sy * sy < d * d) {
+    return new InvalidJunction(a, b, d);
+  }
+
+  const s = { x: sx, y: sy };
+  const o = { x: d - sx, y: d - sy };
+  const f = { x: Math.sign(x), y: Math.sign(y) };
+  const dir = (f.x === f.y ? 0 : 1) + (y > 0 ? 0 : 2);
+  const tip = a.$AABB.$points[dir];
+
+  return new ValidJunction(a, b, { lca, s, o, f, dir, tip });
+}
+
+module.exports = { ValidJunction, InvalidJunction, createJunction, oppDir };
