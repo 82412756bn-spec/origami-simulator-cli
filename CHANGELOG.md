@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.0] - 2026-12-18
+
+### feat(cli): `origami pipeline` —— 完整验证管线一条命令（5 道 gate，PASS/FAIL）
+
+```bash
+origami pipeline <file.fold> --output-dir ./out
+origami pipeline --pattern crane --output-dir ./out --json
+```
+
+Gate 序列（全过 = PASS exit 0；任一 FAIL = exit 1）：
+- G1 input（读/生成 FOLD）
+- G2 analyze（validateFlatFoldability(): failCount=0）
+- G3 kawasaki（strictKawasaki(): outOfTolerance=0）
+- G4 maekawa（analyzeMaekawa(): outOfTolerance=0）
+- G5 deliver（animation.svg / steps.svg / preview.html 非空）
+
+（注：gate 是必要条件门，不等于「像不像」验收 —— 见 docs/VERIFICATION-BOUNDARIES.md）
+
+测试：`tests/unit/pipeline.test.js` 2 条（birdBase→PASS；去 faces→G5 FAIL）。
 ## [2.71.5] - 2026-12-18
 
 ### fix(dieline): exportToSVG 的 viewBox 用真实 bbox（原来硬编码 0 0 100 100 → 大坐标全被裁）
