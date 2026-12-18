@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.2] - 2026-12-18
+
+### fix(generator): fish / tiger 的 faces 不再是外框 2 三角（自举验证 → 修到 8/8 PASS）
+
+- 自举跑 8 builtin：6 PASS、fish/tiger FAIL（G5 faces: faces 2 · missing 2）
+- 根因：`computeFaces` 的 grid 分支不适用 → 回退 earcut 只把外框 4 角剖成 2 个三角，只用了边界没算内部折痕
+- 修：在 earcut 之前先「剪掉 dangling(deg1) 边 → `extractPlanarFaces` 平面面片枚举」
+- 结果：fish/tiger faces 4 · missing 0 · degenerate 0 → 8/8 builtin 全 PASS；npm test 823 passed
 ## [2.72.1] - 2026-12-18
 
 ### feat(pipeline): 加 G5 faces 一致性 gate + G2 N/A 放行（自举验证第一步）

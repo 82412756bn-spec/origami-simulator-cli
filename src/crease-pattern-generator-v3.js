@@ -910,6 +910,21 @@ class CreasePatternGeneratorV3 {
       return gridFaces;
     }
 
+    // 2026-12-18: 先剪掉 dangling(deg1) 边，再用平面面片枚举（fish/tiger 的 22.5° 线是悬空的）
+    try {
+      const { extractPlanarFaces } = require('./utils/crease-pattern-2d');
+      let pruned = edges.map((e) => e.slice());
+      for (;;) {
+        const deg = {};
+        for (const [a, b] of pruned) { deg[a] = (deg[a] || 0) + 1; deg[b] = (deg[b] || 0) + 1; }
+        const next = pruned.filter(([a, b]) => (deg[a] || 0) > 1 && (deg[b] || 0) > 1);
+        if (next.length === pruned.length) break;
+        pruned = next;
+      }
+      const planar = extractPlanarFaces({ vertices_coords: vertices, edges_vertices: pruned });
+      if (planar && planar.length > 0) return planar;
+    } catch (_) { /* fall through to earcut */ }
+
     // 回退：使用 earcut 进行三角剖分（需要 earcut 库）
     if (!earcut) {
       console.warn('⚠️  earcut 未安装且无法使用网格计算');
