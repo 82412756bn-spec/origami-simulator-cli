@@ -214,3 +214,34 @@ describe('DielineParser', () => {
   });
 
 });
+
+describe('dieline-parser · real-world hue colors + exportToSVG viewBox (2026-12-18)', () => {
+  const os = require('os');
+  test('hue-based classify: blue#0077cc/#1F6FEB → V, green#11A34A → skipped, black → B', async () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#0077cc"/>
+      <line x1="0" y1="50" x2="100" y2="50" stroke="#1F6FEB"/>
+      <line x1="0" y1="100" x2="100" y2="100" stroke="#000000"/>
+      <line x1="10" y1="10" x2="90" y2="90" stroke="#11A34A"/>
+    </svg>`;
+    const f = path.join(os.tmpdir(), 'hue-test-20261218.svg');
+    fs.writeFileSync(f, svg);
+    const parsed = await new DielineParser({ scale: 1 }).parse(f);
+    const cnt = parsed.edges_assignment.reduce((m, a) => { m[a] = (m[a] || 0) + 1; return m; }, {});
+    expect(cnt.V).toBe(2);   // both blue hues
+    expect(cnt.B).toBe(1);   // black
+    expect(parsed.edges_vertices.length).toBe(3); // green line skipped
+  });
+
+  test('exportToSVG uses the real bounding box (not hard-coded 100x100)', () => {
+    const parser = new DielineParser();
+    const out = path.join(os.tmpdir(), 'viewbox-test-20261218.svg');
+    parser.exportToSVG(out, {
+      vertices_coords: [[0, 0, 0], [1224, 0, 0], [1224, 1057, 0], [0, 1057, 0]],
+      edges_vertices: [[0, 1], [1, 2], [2, 3], [3, 0]],
+    });
+    const svg = fs.readFileSync(out, 'utf8');
+    expect(svg).not.toContain('viewBox="0 0 100 100"');
+    expect(svg).toMatch(/viewBox="-\d+(\.\d+)? -\d+(\.\d+)? 12\d\d(\.\d+)? 10\d\d(\.\d+)?"/);
+  });
+});
