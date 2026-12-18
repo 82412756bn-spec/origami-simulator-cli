@@ -33,3 +33,20 @@ describe('pipeline · runPipeline (v2.72.0)', () => {
     expect(r.gates.find((g) => g.name === 'G5 faces').ok).toBe(false);
   });
 });
+
+describe('pipeline · detectCurved (geometry-derived, 2026-12-18 fix)', () => {
+  const { detectCurved } = require('../../src/commands/pipeline');
+  test('birdBase is straight → curved:false', () => {
+    const f = JSON.parse(fs.readFileSync(TEMPLATE, 'utf8'));
+    expect(detectCurved(f).curved).toBe(false);
+  });
+  test('flag-only cannot fake curved (moved vertex does not make deg2 turns)', () => {
+    const f = JSON.parse(fs.readFileSync(TEMPLATE, 'utf8'));
+    f.metadata = { curved: true };
+    expect(detectCurved(f).curved).toBe(false);
+  });
+  test('a polyline with turns → curved:true', () => {
+    const f = { vertices_coords: [[0,0],[1,1],[2,0],[3,1],[4,0]], edges_vertices: [[0,1],[1,2],[2,3],[3,4]] };
+    expect(detectCurved(f).curved).toBe(true);
+  });
+});

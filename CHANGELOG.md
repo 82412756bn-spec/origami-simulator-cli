@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.5] - 2026-12-18
+
+### fix(pipeline): 大副复核响应（v2.72.0–2.72.4 判「不成立」）
+
+- **A 更正**：v2.72.0 的 pipeline 实际 **5 门**（faces/G6 是 2.72.1 才加）；并补上 G6 deliver 也查 `preview.html` 非空（原来只查 animation+steps）
+- **E 修正**：curved 豁免改为 **几何判定 `detectCurved()`**（deg2 顶点转角 >5° 的个数 ≥3）而非 `metadata.curved` 布尔；
+  - 堵住「birdBase 挪点 + metadata.curved=true → PASS」的不可证伪绕过
+  - G2 detail 明确写「引擎用直线近似，未做真实曲线折叠验证」
+  - scale 实测 514 个 deg2 turn>5° → curved: true（N/A）
+- 测试 +3（detectCurved: birdBase false / 仅有 flag 不能伪造 / 折线 true）
+- 顺带记大副复核中的数字更正：562 个度2 顶点 13 种转角，{0.7,15.8,36.5} 仅覆盖 184/562=32.7%
+
 ## [2.72.4] - 2026-12-18
 
 ### fix(templates): scale 标为 curved（非平折）→ 20/20 templates PASS

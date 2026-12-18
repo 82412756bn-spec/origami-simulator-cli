@@ -23,6 +23,29 @@ const { FoldAnalyzer } = require('../utils/fold-analyzer');
 const { generatePattern } = require('./generate');
 const { deliverFold } = require('./deliver');
 
+
+/** derive "curved crease pattern" from geometry (not from a flag):
+ *  count degree-2 vertices whose turn angle > 5° — a straight polyline has 0 such turns */
+function detectCurved(foldData, minTurns = 3, turnDegThresh = 5) {
+  const V = foldData.vertices_coords || [];
+  const E = foldData.edges_vertices || [];
+  const adj = new Map();
+  for (let i = 0; i < V.length; i++) adj.set(i, []);
+  for (const [a, b] of E) { if (!adj.has(a) || !adj.has(b)) continue; adj.get(a).push(b); adj.get(b).push(a); }
+  let turns = 0;
+  for (const [v, nb] of adj.entries()) {
+    if (nb.length !== 2) continue;
+    const [a, b] = nb;
+    const va = [V[a][0] - V[v][0], V[a][1] - V[v][1]];
+    const vb = [V[b][0] - V[v][0], V[b][1] - V[v][1]];
+    const la = Math.hypot(va[0], va[1]) || 1e-12, lb = Math.hypot(vb[0], vb[1]) || 1e-12;
+    const cos = Math.max(-1, Math.min(1, (va[0] * vb[0] + va[1] * vb[1]) / (la * lb)));
+    const turn = 180 - Math.acos(cos) * 180 / Math.PI;
+    if (turn > turnDegThresh) turns++;
+  }
+  return { curved: turns >= minTurns, turns };
+}
+
 function gate(name, ok, detail) {
   return { name, ok: !!ok, detail };
 }
@@ -32,7 +55,8 @@ async function runPipeline(foldData, inputPath, options = {}) {
   fs.mkdirSync(outputDir, { recursive: true });
 
   const analyzer = new FoldAnalyzer(foldData);
-  const curved = !!(foldData.metadata && foldData.metadata.curved);
+  const curveInfo = detectCurved(foldData);
+  const curved = curveInfo.curved;
 
   const v = analyzer.validateFlatFoldability();
   const vOk = curved ? true : (v && v.failCount === 0); // checkedVertices 0 → detail 里写 N/A；curved 不适用
@@ -69,13 +93,13 @@ async function runPipeline(foldData, inputPath, options = {}) {
   }
   const facesOk = (foldData.faces_vertices || []).length > 0 && fMissing === 0 && fDegenerate === 0;
 
+  const nonEmpty = (p) => !!p && fs.existsSync(p) && fs.statSync(p).size > 0;
   const deliverOk = !!deliver && !!deliver.artifacts &&
-    fs.existsSync(deliver.artifacts.animation) && fs.statSync(deliver.artifacts.animation).size > 0 &&
-    fs.existsSync(deliver.artifacts.steps) && fs.statSync(deliver.artifacts.steps).size > 0;
+    nonEmpty(deliver.artifacts.animation) && nonEmpty(deliver.artifacts.steps) && nonEmpty(deliver.artifacts.preview);
 
   const gates = [
     gate('G1 input', true, `${inputPath} (${(foldData.vertices_coords || []).length}V / ${(foldData.edges_vertices || []).length}E)`),
-    gate('G2 analyze', vOk, curved ? 'N/A (curved crease pattern — flat-foldability not applicable)' : (v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result')),
+    gate('G2 analyze', vOk, curved ? `N/A (curved: ${curveInfo.turns} deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)` : (v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result')),
     gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
@@ -149,4 +173,4 @@ function registerPipelineCommand(program) {
     });
 }
 
-module.exports = { registerPipelineCommand, runPipeline };
+module.exports = { registerPipelineCommand, runPipeline, detectCurved };
