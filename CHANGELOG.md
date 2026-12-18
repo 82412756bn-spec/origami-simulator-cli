@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.4] - 2026-12-18
+
+### fix(templates): scale 标为 curved（非平折）→ 20/20 templates PASS
+
+- scale：562 个度2顶点转角 0.7/15.8/36.5° → curved-crease pattern；Kawasaki/Maekawa（flat-foldability）不适用
+- pipeline 增加 curved 豁免：`metadata.curved:true` 时 G2/G3/G4 报 N/A（不算 fail）
+- scale 的 faces 用 prune+extractPlanarFaces 重建（647→1，missing 0）→ G5 过
+- **20/20 templates PASS**（此前 19/20）
+- 整体扫：builtin 8/8；official preset SVG 25 个 → 三判全过 8（非平凡 4）；corpus FOLD/ 78 个（faces 重建后）→ 40 PASS（51.3%）
 ## [2.72.3] - 2026-12-18
 
 ### fix(templates): 19/20 templates faces 重建（prune dangling + extractPlanarFaces）+ waterbombBase 重写

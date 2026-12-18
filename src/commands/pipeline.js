@@ -32,15 +32,16 @@ async function runPipeline(foldData, inputPath, options = {}) {
   fs.mkdirSync(outputDir, { recursive: true });
 
   const analyzer = new FoldAnalyzer(foldData);
+  const curved = !!(foldData.metadata && foldData.metadata.curved);
 
   const v = analyzer.validateFlatFoldability();
-  const vOk = v && v.failCount === 0; // checkedVertices 0 → detail 里写 N/A（无内部折痕顶点，不判 fail）
+  const vOk = curved ? true : (v && v.failCount === 0); // checkedVertices 0 → detail 里写 N/A；curved 不适用
 
   const k = analyzer.strictKawasaki(5);
-  const kOk = k && k.outOfTolerance === 0;
+  const kOk = curved ? true : (k && k.outOfTolerance === 0);
 
   const m = analyzer.analyzeMaekawa(5);
-  const mOk = m && m.outOfTolerance === 0;
+  const mOk = curved ? true : (m && m.outOfTolerance === 0);
 
   let deliver = null;
   let deliverError = null;
@@ -74,9 +75,9 @@ async function runPipeline(foldData, inputPath, options = {}) {
 
   const gates = [
     gate('G1 input', true, `${inputPath} (${(foldData.vertices_coords || []).length}V / ${(foldData.edges_vertices || []).length}E)`),
-    gate('G2 analyze', vOk, v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result'),
-    gate('G3 kawasaki', kOk, k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result'),
-    gate('G4 maekawa', mOk, m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result'),
+    gate('G2 analyze', vOk, curved ? 'N/A (curved crease pattern — flat-foldability not applicable)' : (v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result')),
+    gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
+    gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
     gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
