@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.73.0] - 2026-12-18
+
+### feat(boxpleat): T-066 设计能力起步——COrigami 式 stick figure 输入 + E.1 网格尺寸启发式
+
+- `src/boxpleat/stickfigure.js`：语义 stick figure（树：节点=joint，边=stick：length/azimuth/elevation）
+  - `validate()` 树合法性（节点引用 / 无环 / 连通 / 边数=nodes-1）
+  - `classify()` 叶边=flap、内部边=river；`stats()`；`diameter()` 加权直径
+- `src/boxpleat/grid-size.js`：COrigami Appendix E.1 网格尺寸启发式
+  - 四大 flap: l²；river（邻居全 flap）: max(k·m, k²)；river 其他: k²；其余 flap: 2l²
+  - G = max(ceil(√Σa), D)；对称且为奇 → +1
+- `src/boxpleat/dinosaur.json`：T-066 盲测目标 stick figure（4 腿 + 长尾 + 小头，6 叶 flap）
+  - 实算：area 123 → ceil(√123)=12，diameter 9 → **G_init = 12**（偶）
+- 测试 +6：`tests/unit/boxpleat-grid-size.test.js`
+- 参考：COrigami, arXiv:2606.26299 §3.1 + Appendix E.1（仅取算法；无公开代码）
+- 下一步：packing（回溯矩形装箱）→ pleats/ridges + M/V solving
+
 ## [2.72.5] - 2026-12-18
 
 ### fix(pipeline): 大副复核响应（v2.72.0–2.72.4 判「不成立」）

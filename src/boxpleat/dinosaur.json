@@ -1,0 +1,24 @@
+{
+  "name": "dinosaur",
+  "unit": "grid",
+  "symmetry": true,
+  "root": "body",
+  "note": "Blind-test target T-066: 4 legs + long tail + small head. 6 leaf flaps off a single body node. Lengths are grid units (COrigami stick-figure parameterisation: length + azimuth + elevation).",
+  "nodes": [
+    "body",
+    "head",
+    "tail",
+    "leg_fl",
+    "leg_fr",
+    "leg_bl",
+    "leg_br"
+  ],
+  "sticks": [
+    { "id": "head", "from": "body", "to": "head", "length": 3, "azimuth": 90, "elevation": 25 },
+    { "id": "tail", "from": "body", "to": "tail", "length": 5, "azimuth": 270, "elevation": 10 },
+    { "id": "leg_fl", "from": "body", "to": "leg_fl", "length": 4, "azimuth": 135, "elevation": -55 },
+    { "id": "leg_fr", "from": "body", "to": "leg_fr", "length": 4, "azimuth": 45, "elevation": -55 },
+    { "id": "leg_bl", "from": "body", "to": "leg_bl", "length": 4, "azimuth": 225, "elevation": -55 },
+    { "id": "leg_br", "from": "body", "to": "leg_br", "length": 4, "azimuth": 315, "elevation": -55 }
+  ]
+}
