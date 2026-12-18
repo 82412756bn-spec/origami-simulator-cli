@@ -757,8 +757,17 @@ class DielineParser {
       paths += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="black" stroke-width="0.5"/>`;
     }
 
+    // viewBox from the real bounding box (was hard-coded 0 0 100 100 → large coords clipped)
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const [x, y] of vertices_coords) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    if (!isFinite(minX)) { minX = 0; minY = 0; maxX = 100; maxY = 100; }
+    const pad = Math.max(1, Math.round(Math.max(maxX - minX, maxY - minY) * 0.01));
+    const vbW = Math.max(1, maxX - minX + 2 * pad), vbH = Math.max(1, maxY - minY + 2 * pad);
     const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX - pad} ${minY - pad} ${vbW} ${vbH}">
   ${paths}
 </svg>`;
 

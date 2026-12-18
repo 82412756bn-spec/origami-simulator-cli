@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.5] - 2026-12-18
+
+### fix(dieline): exportToSVG 的 viewBox 用真实 bbox（原来硬编码 0 0 100 100 → 大坐标全被裁）
+
+- 真实刀模（TruePack 1224×1057）解析后 `dieline export -f svg` 只剩中间一条小线（viewBox 100×100）
+- 修：由顶点包围盒算 viewBox（+1% padding）
+- 复查：truepack.svg 导出截图 → 完整展开图（4 壁+盖+插舌）；npm test 819 passed
 ## [2.71.4] - 2026-12-18
 
 ### fix(dieline): SVG parse 的 faces 改用 extractPlanarFaces（原来 edgesToFaces 只给 1 个大面）
