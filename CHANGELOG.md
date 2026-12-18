@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.76.0] - 2026-12-18
+
+### feat(boxpleat): solving 第 1 步——packing CP（ridge=矩形直骨架 + hinge + border）
+
+- `src/boxpleat/solving.js`：
+  - `rectangleStraightSkeleton()`：轴对齐矩形直骨架（4 角 45° 斜线 + 中脊线；正方形 4 斜线汇中心；宽>高 横脊）
+  - `regionsFromLabels()`：从标签网格恢复 region 包围盒
+  - `buildPackingCP()`：ridge 边 + hinge 边（区域边界单位段）+ paper border → FOLD-like（assignments 全 `U`）
+- 恐龙连通 packing 实测：61 顶点 / 78 边（ridge 30、hinge 44、border 4）；度数分布 deg2:36、deg3:22、deg5:2、deg8:1
+- 用 `origami kawasaki/maekawa` 试跑未赋值 CP：→ 提示「Flat dieline — 无内部折痕顶点」（`U` 不算折痕）；全 `M` 试跑 → maekawa 25 顶点超差（预期：未做 M/V）
+- 测试 +6：`tests/unit/boxpleat-solving.test.js`
+- 下一步：pleats（F.1.1 五步过滤）+ M/V 赋值
+
 ## [2.75.0] - 2026-12-18
 
 ### feat(boxpleat): hinge 连通分量校验 + 连通 packing 搜索
