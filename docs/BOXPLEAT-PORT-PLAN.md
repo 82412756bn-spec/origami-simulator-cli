@@ -53,7 +53,11 @@ with a stick length (`length: radius`).
 | P5 | run our `origami kawasaki/maekawa/pipeline` on the BP CP; wire into `src/boxpleat/solving.js` | end-to-end dinosaur attempt |
 
 **Status**: P0 + P1 done (v2.78.0) — `src/boxpleat/bp/{fraction,geometry,tree,junction}.js`,
-oracle two-flap junction verified. Next: P2.
+oracle two-flap junction verified.
+P2 partial (v2.79.0) — `gops.js` + `gadget.js` (Piece/Gadget/universalGPS):
+two-flap oracle's 2 pieces + slack 0.25 reproduced. Still missing:
+Configuration / Partition / Device / Quadrant / Pattern positioning
+(1 config / 2 patterns / 1 device counts).
 
 ## 3. Risks / open questions
 

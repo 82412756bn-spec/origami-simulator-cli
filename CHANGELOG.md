@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.79.0] - 2026-12-18
+
+### feat(boxpleat/bp): BP Studio 移植 P2（部分）——GOPS 生成器 + universal GPS gadget
+
+- `src/boxpleat/bp/gops.js`：`generate(ox, oy, sx)`（Generalized Offset Pythagorean Stretch，u·v=ox·oy/2，按效率排序）
+- `src/boxpleat/bp/gadget.js`：`Piece`（sx/sy/points/anchors/shrink/reverse）、`Gadget`（anchorMap/slack/addSlack/reverseGPS）、`universalGPS(o, sx)`（重叠奇偶不能解时用 d=2,4,... 放大再 shrink）
+- twoFlap oracle 命中：
+  - junction o=(1,7), s.x=11 → universalGPS 首个 gadget **2 pieces**（ox 1, oy 7, u 1.75, v 2），slack `[0,0,0.25,0]` ✓
+  - 第二个 gadget = reverseGPS，slack `[0.25,0,0,0]` ✓
+- 测试 +6：`tests/unit/boxpleat-bp-p2.test.js`
+- **尚未完成**：Configuration / Partition / Device / Quadrant / Pattern 定位（1 config / 2 patterns / 1 device 的计数还没复现）
+
 ## [2.78.0] - 2026-12-18
 
 ### feat(boxpleat/bp): BP Studio 移植 P0+P1（Fraction/Point/Vector + tree/AABB/junction）

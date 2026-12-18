@@ -1,0 +1,182 @@
+'use strict';
+
+/**
+ * Port of BP Studio's Piece / Gadget + the "universal GPS" fallback gadget.
+ * Source: https://github.com/bp-studio/box-pleating-studio
+ *         src/core/design/layout/pattern/{piece,gadget}.ts
+ *         src/core/design/layout/generators/universalGPS.ts (MIT)
+ *
+ * Only the parts needed for the two-flap oracle are ported
+ * (no RationalPath / detour substitution / contour boolean ops yet).
+ */
+
+const { generate } = require('./gops');
+
+/** Direction enum ordering in BP Studio: UR=0, UL=1, LL=2, LR=3 */
+const Direction = { UR: 0, UL: 1, LL: 2, LR: 3 };
+
+class Piece {
+  constructor(data) {
+    this.ox = data.ox;
+    this.oy = data.oy;
+    this.u = data.u;
+    this.v = data.v;
+    this.detours = data.detours;
+    this.shift = data.shift;
+  }
+
+  get sx() { return this.oy + this.u + this.v; }
+  get sy() { return this.ox + this.u + this.v; }
+
+  /** 4 contour points (BP Piece._points) */
+  get $points() {
+    const { ox, oy, u, v } = this;
+    const sh = this.shift || { x: 0, y: 0 };
+    const add = (p) => ({ x: p.x + sh.x, y: p.y + sh.y });
+    return [
+      add({ x: 0, y: 0 }),
+      add({ x: u, y: ox + u }),
+      add({ x: oy + u + v, y: ox + u + v }),
+      add({ x: oy + v, y: v }),
+    ];
+  }
+
+  get $anchors() {
+    // anchors 1 and 3 exist only if the contour still contains those points;
+    // without detour substitution in this port, all 4 are present.
+    const p = this.$points;
+    return [p[0], p[1], p[2], p[3]];
+  }
+
+  $shrink(by) {
+    this.ox /= by;
+    this.oy /= by;
+    this.u /= by;
+    this.v /= by;
+    return this;
+  }
+
+  /** BP Piece.$reverse(tx, ty) */
+  $reverse(tx, ty) {
+    const { detours, sx, sy } = this;
+    const shift = this.shift || { x: 0, y: 0 };
+    this.shift = { x: tx - sx - shift.x, y: ty - sy - shift.y };
+    if (detours) {
+      this.detours = detours.map((c) =>
+        c.map((p) => ({ x: sx - p.x, y: sy - p.y }))
+      );
+    }
+  }
+
+  toJSON() {
+    const r = { ox: this.ox, oy: this.oy, u: this.u, v: this.v };
+    if (this.detours) r.detours = this.detours;
+    if (this.shift) r.shift = this.shift;
+    return r;
+  }
+}
+
+class Gadget {
+  constructor(data) {
+    this.pieces = data.pieces.map((p) => (p instanceof Piece ? p : new Piece(p)));
+    this.offset = data.offset;
+    this.anchors = data.anchors
+      ? data.anchors.map((a) => (a ? { ...a } : a))
+      : undefined;
+  }
+
+  /** anchor per quadrant; from anchors override or from the pieces */
+  get $anchorMap() {
+    const out = [null, null, null, null];
+    for (let q = 0; q < 4; q++) {
+      if (this.anchors && this.anchors[q] && this.anchors[q].location) {
+        let p = { ...this.anchors[q].location };
+        if (this.offset) p = { x: p.x + this.offset.x, y: p.y + this.offset.y };
+        out[q] = [p, null];
+      } else if (this.pieces.length === 1) {
+        out[q] = [this.pieces[0].$anchors[q], 0];
+      } else {
+        for (let i = 0; i < this.pieces.length; i++) {
+          if (this.pieces[i].$anchors[q]) {
+            out[q] = [this.pieces[i].$anchors[q], i];
+            break;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  _getSlack(q) {
+    return (this.anchors && this.anchors[q] && this.anchors[q].slack) || 0;
+  }
+
+  /** BP Gadget.$slack: [0,0,0,0] when no explicit anchors */
+  get $slack() {
+    if (!this.anchors) return [0, 0, 0, 0];
+    const out = [0, 0, 0, 0];
+    for (let q = 0; q < 4; q++) out[q] = this._getSlack(q);
+    return out;
+  }
+
+  $addSlack(q, slack) {
+    if (slack !== 0) {
+      if (!this.anchors) this.anchors = [];
+      if (!this.anchors[q]) this.anchors[q] = {};
+      this.anchors[q].slack = (this.anchors[q].slack || 0) + slack;
+    }
+    return this;
+  }
+
+  /** BP Gadget.$reverseGPS */
+  $reverseGPS() {
+    const g = new Gadget(this);
+    const [p1, p2] = g.pieces;
+    const sx = Math.ceil(Math.max(p1.sx, p2.sx));
+    const sy = Math.ceil(Math.max(p1.sy, p2.sy));
+    p1.$reverse(sx, sy);
+    p2.$reverse(sx, sy);
+    return g;
+  }
+
+  toJSON() {
+    const r = { pieces: this.pieces.map((p) => p.toJSON()) };
+    if (this.offset) r.offset = this.offset;
+    if (this.anchors) r.anchors = this.anchors;
+    return r;
+  }
+}
+
+/**
+ * BP Studio's "universal GPS" strategy: guaranteed to find a pattern
+ * in a single overlap (yields a pair: gadget + its reverse).
+ * @param {{ox:number, oy:number}} o overlap
+ * @param {number} sx  the junction's sx bound
+ */
+function* universalGPS(o, sx) {
+  let d = 2;
+  let found = false;
+  while (!found) {
+    const bigO = { ox: o.ox * d, oy: o.oy * d };
+    for (const p of generate(bigO.ox, bigO.oy, sx * d)) {
+      const p1 = new Piece(p).$shrink(d);
+      if (!Number.isInteger(p1.v)) continue;
+      const { ox, oy, u, v } = p1;
+      const p2 = { ox, oy, u: v, v: u };
+      const pt1 = { x: 0, y: 0 };
+      const pt2 = { x: oy + u + v, y: ox + u + v };
+      p1.detours = [[pt1, pt2]];
+      p2.detours = [[pt2, pt1]];
+      const x = p1.oy + p1.u + p1.v;
+      const s = Math.ceil(x) - x;
+      const g = new Gadget({ pieces: [p1, p2] });
+      const gr = g.$reverseGPS();
+      yield g.$addSlack(Direction.LL, s);
+      yield gr.$addSlack(Direction.UR, s);
+      found = true;
+    }
+    d += 2;
+  }
+}
+
+module.exports = { Piece, Gadget, universalGPS, Direction };
