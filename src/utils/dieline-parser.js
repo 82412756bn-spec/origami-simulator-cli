@@ -461,7 +461,14 @@ class DielineParser {
       assignments.push(s.assignment || 'B');
     }
 
-    const faces = this.edgesToFaces(edges);
+    let faces;
+    try {
+      const { extractPlanarFaces } = require('./crease-pattern-normalizer');
+      const planar = extractPlanarFaces({ vertices_coords: vertices, edges_vertices: edges });
+      faces = (planar && planar.length) ? planar : this.edgesToFaces(edges);
+    } catch (_) {
+      faces = this.edgesToFaces(edges);
+    }
 
     return {
       file_spec: 1.1,

@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.71.4] - 2026-12-18
+
+### fix(dieline): SVG parse 的 faces 改用 extractPlanarFaces（原来 edgesToFaces 只给 1 个大面）
+
+- 真实刀模（TruePack 4×4×4 / tria mailer）parse 后 faces_vertices 只有 **1** 个巨大的面（edgesToFaces 的旧行为）
+- 改：segmentsToFold 优先 `extractPlanarFaces`（失败才回退 edgesToFaces）
+- 实测：TruePack **F 1→10**；tria mailer **F 1→14**；`npm test` 819 passed
 ## [2.71.3] - 2026-12-18
 
 ### fix(dieline): parse 的颜色分类加 hue-based 兜底（真实刀模颜色）
