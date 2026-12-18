@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.72.3] - 2026-12-18
+
+### fix(templates): 19/20 templates faces 重建（prune dangling + extractPlanarFaces）+ waterbombBase 重写
+
+- 自举 sweep：templates 20 → 原本 0 PASS → **19 PASS**（faces 用 prune+extractPlanarFaces 重建；`waterbombBase` 数据坏 → 按官方 waterbomb base 重写：方框+2 对角(M)+2 中线(3V1M) 9V/16E/8F）
+- 唯一剩：`scale` — 42 个度4顶点 Kawasaki 全超差（扇区不匀），且 562 个度2顶点的转角 0.7°/15.8°/36.5° → **curved-crease pattern（非平折 CP）**，不在 flat 判据范围 → 保留原样，未改
+- 顺带：官方 presets 27 个 .fold 实为 3D foldedForm（不可当 CP 扫）；对 25 个 preset SVG 走 dieline parse+normalize 后：g2 12 / g3 10 / g4 10，三条全过 8/25（非平凡 4）
+- 77 corpus（goods/origami-examples 147 .fold）：全门 PASS 3/147（其中 140 个没有 faces_vertices，G5 faces 不过）
+- npm test 823 passed
 ## [2.72.2] - 2026-12-18
 
 ### fix(generator): fish / tiger 的 faces 不再是外框 2 三角（自举验证 → 修到 8/8 PASS）
