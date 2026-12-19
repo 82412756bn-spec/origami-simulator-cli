@@ -1,0 +1,100 @@
+'use strict';
+
+/**
+ * Port of BP Studio's rationalPath / path helpers + a simplified polygon
+ * overlap test (BP uses a sweep-line Overlap class; here we use O(n^2)
+ * segment intersection / point-in-polygon instead).
+ * Source: https://github.com/bp-studio/box-pleating-studio
+ *         src/core/math/geometry/{rationalPath,path}.ts + sweepLine/clip/overlap.ts (MIT)
+ */
+
+const { Line } = require('./geometry');
+
+/** BP toLines(path): lines from each point to the next (closing the loop) */
+function toLines(path) {
+  return path.map((p, i) => new Line(p, path[i + 1] || path[0]));
+}
+
+/** BP shift(path, v) */
+function shift(path, v) {
+  return path.map((p) => p.$add(v));
+}
+
+/** BP rotate(array, n): in-place rotation by n */
+function rotate(arr, n) {
+  const k = n % arr.length;
+  const tail = arr.splice(0, k);
+  arr.push(...tail);
+  return arr;
+}
+
+/** BP join(p1, p2): merge two paths sharing exactly one edge (same orientation) */
+function join(p1, p2) {
+  p1 = p1.concat();
+  p2 = p2.concat();
+  for (let i = 0; i < p1.length; i++) {
+    for (let j = 0; j < p2.length; j++) {
+      if (p1[i].eq(p2[j])) {
+        rotate(p2, j);
+        p1.splice(i, 2, ...p2);
+        return p1;
+      }
+    }
+  }
+  return p1;
+}
+
+// ---------- simplified polygon overlap (float, O(n^2)) ----------
+
+function orient(ax, ay, bx, by, cx, cy) {
+  const v = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  if (Math.abs(v) < 1e-9) return 0;
+  return v > 0 ? 1 : -1;
+}
+
+function onSegment(ax, ay, bx, by, cx, cy) {
+  return cx >= Math.min(ax, bx) - 1e-9 && cx <= Math.max(ax, bx) + 1e-9 &&
+    cy >= Math.min(ay, by) - 1e-9 && cy <= Math.max(ay, by) + 1e-9;
+}
+
+function segIntersect(a1, a2, b1, b2) {
+  const o1 = orient(a1.x, a1.y, a2.x, a2.y, b1.x, b1.y);
+  const o2 = orient(a1.x, a1.y, a2.x, a2.y, b2.x, b2.y);
+  const o3 = orient(b1.x, b1.y, b2.x, b2.y, a1.x, a1.y);
+  const o4 = orient(b1.x, b1.y, b2.x, b2.y, a2.x, a2.y);
+  if (o1 !== o2 && o3 !== o4) return true;
+  if (o1 === 0 && onSegment(a1.x, a1.y, a2.x, a2.y, b1.x, b1.y)) return true;
+  if (o2 === 0 && onSegment(a1.x, a1.y, a2.x, a2.y, b2.x, b2.y)) return true;
+  if (o3 === 0 && onSegment(b1.x, b1.y, b2.x, b2.y, a1.x, a1.y)) return true;
+  if (o4 === 0 && onSegment(b1.x, b1.y, b2.x, b2.y, a2.x, a2.y)) return true;
+  return false;
+}
+
+function pointInPolygon(p, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const pi = poly[i], pj = poly[j];
+    const cond = (pi.y > p.y) !== (pj.y > p.y);
+    if (cond) {
+      const xint = (pj.x - pi.x) * (p.y - pi.y) / (pj.y - pi.y) + pi.x;
+      if (p.x < xint) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+/** Whether two simple polygons overlap (share any point of interior/boundary) */
+function pathsOverlap(p1, p2) {
+  for (let i = 0; i < p1.length; i++) {
+    const a1 = p1[i], a2 = p1[(i + 1) % p1.length];
+    for (let j = 0; j < p2.length; j++) {
+      const b1 = p2[j], b2 = p2[(j + 1) % p2.length];
+      if (segIntersect(a1, a2, b1, b2)) return true;
+    }
+  }
+  if (pointInPolygon(p1[0], p2)) return true;
+  if (pointInPolygon(p2[0], p1)) return true;
+  return false;
+}
+
+module.exports = { toLines, shift, rotate, join, pathsOverlap, pointInPolygon };

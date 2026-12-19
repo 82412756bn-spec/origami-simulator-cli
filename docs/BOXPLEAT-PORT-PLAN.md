@@ -59,6 +59,13 @@ two-flap oracle fully reproduced (1 configuration / 2 patterns / 1 device,
 2 pieces, slack 0.25). Not ported yet: multi-junction jointPositioner,
 joiners, contour tracing, addOns, device.$init. Next: P3 / 3-flap & 4-flap oracles.
 
+P3 prep (v2.81.0) — `geometry.js` got `Matrix` / `Line` / `getIntersection`,
+new `path.js` (toLines/shift/join + simplified `pathsOverlap`).
+**Limitation found**: BP Studio's `generalConfigGenerator.$checkPreconditions`
+only accepts ≤2 joints, each joint 2 or 3 junctions (`FAN_SIZE=3`);
+a single 6-flap star is rejected. Our dinosaur star needs rivers/joints
+(or extending BP's supported cases).
+
 ## 3. Risks / open questions
 
 - BP Studio code depends heavily on its own geometry library and on the

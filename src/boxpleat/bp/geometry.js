@@ -102,4 +102,101 @@ class Vector extends Couple {
 }
 Vector.ZERO = new Vector(0, 0);
 
-module.exports = { Couple, Point, Vector };
+/** 2x2 matrix over Fractions (BP geometry/matrix.ts) */
+class Matrix {
+  constructor(a, b, c, d, det) {
+    this.a = a; this.b = b; this.c = c; this.d = d;
+    this._det = det || this.a.mul(this.d).s(this.b.mul(this.c));
+  }
+
+  get $inverse() {
+    if (this._det.eq(Fraction.ZERO)) return null;
+    return new Matrix(
+      this.d.div(this._det), this.b.neg.div(this._det),
+      this.c.neg.div(this._det), this.a.div(this._det),
+      this._det.inv
+    );
+  }
+
+  $multiply(that) {
+    return new that.constructor(
+      this.a.mul(that._x).a(this.b.mul(that._y)),
+      this.c.mul(that._x).a(this.d.mul(that._y))
+    );
+  }
+}
+
+/** BP Line: two Points (segment by default) */
+class Line {
+  constructor(p, c) {
+    if (c instanceof Vector) c = p.$add(c);
+    this.p1 = p;
+    this.p2 = c;
+  }
+
+  get $isDegenerated() { return this.p1.eq(this.p2); }
+
+  get $vector() { return this.p2.$sub(this.p1); }
+
+  get $slope() {
+    const dx = this.p1._x.sub(this.p2._x);
+    if (dx.numerator === 0) return Number.POSITIVE_INFINITY;
+    return this.p1._y.sub(this.p2._y).div(dx).value;
+  }
+
+  eq(l) {
+    return (this.p1.eq(l.p1) && this.p2.eq(l.p2)) ||
+      (this.p1.eq(l.p2) && this.p2.eq(l.p1));
+  }
+
+  $reverse() { return new Line(this.p2, this.p1); }
+
+  $contains(p, includeEndpoints = false) {
+    if (includeEndpoints && (p.eq(this.p1) || p.eq(this.p2))) return true;
+    const v1 = p.$sub(this.p1);
+    const v2 = p.$sub(this.p2);
+    return v1._x.mul(v2._y).eq(v2._x.mul(v1._y)) && v1.$dot(v2) < 0;
+  }
+
+  $lineContains(p) { return this.$vector.$parallel(p.$sub(this.p1)); }
+
+  $intersectLine(l, asSegment = true) {
+    const r = getIntersection(this, l.p1, l.$vector, asSegment, asSegment);
+    return r ? r.point : null;
+  }
+
+  $intersection(p, v, headless, tailless) {
+    const r = getIntersection(this, p, v, headless, tailless);
+    return r ? r.point : null;
+  }
+
+  $perpendicular(v) { return this.$vector.$dot(v) === 0; }
+
+  $transform(fx, fy) { return new Line(this.p1.$transform(fx, fy), this.p2.$transform(fx, fy)); }
+
+  $add(v) { return new Line(this.p1.$add(v), this.p2.$add(v)); }
+
+  toString() {
+    const arr = [this.p1, this.p2].sort();
+    return arr.toString();
+  }
+}
+
+/** BP getIntersection (line.ts): intersect line with point+direction */
+function getIntersection(line, p, v, headless = false, tailless = false, targetAsRay = false) {
+  const v1 = line.p2.$sub(line.p1);
+  const m = new Matrix(v1._x, v._x, v1._y, v._y);
+  const inv = m.$inverse;
+  if (inv === null) return null;
+
+  const r = inv.$multiply(new Point(p.$sub(line.p1)));
+  const a = r._x;
+  const b = r._y.neg;
+  if (a.lt(Fraction.ZERO) || (!targetAsRay && a.gt(Fraction.ONE))) return null;
+  if (headless && b.lt(Fraction.ZERO)) return null;
+  if (tailless && b.gt(Fraction.ONE)) return null;
+
+  return { line, point: p.$add(v.$scale(b)), dist: b };
+}
+
+module.exports = { Couple, Point, Vector, Matrix, Line, getIntersection };

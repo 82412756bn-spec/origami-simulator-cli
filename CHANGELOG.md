@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.81.0] - 2026-12-18
+
+### feat(boxpleat/bp): P3 前置——Line/Matrix + rationalPath 工具 + 简化多边形重叠检测
+
+- `src/boxpleat/bp/geometry.js` 增：`Matrix`(2×2 Fraction)、`Line`（$vector/$slope/eq/$contains/$lineContains/$intersectLine/$perpendicular/$transform/$add）、`getIntersection`
+- `src/boxpleat/bp/path.js`：`toLines` / `shift` / `join` / `rotate` + `pathsOverlap`（O(n²) 线段相交 + 点内测试，替代 BP 的 sweep-line Overlap 类）
+- 测试 +10：`tests/unit/boxpleat-bp-p3-prep.test.js`
+- **发现（限制）**：BP Studio generalConfigGenerator 的 `$checkPreconditions` 只支持 **≤2 joints，每个 joint 2 或 3 个 junction**（`_joints.length > 2` → false；每个 joint 的大小必须 2 或 FAN_SIZE=3）。单个 6-flap star（6 个 flap 都有多个 junction）会被拒绝 —— 我们的恐龙 star 需要改 tree 结构（加 river/joint）或扩 BP 支持范围。
+
 ## [2.80.0] - 2026-12-18
 
 ### feat(boxpleat/bp): P2 完成——single-junction Configuration/Partition/Device/Pattern 管线
