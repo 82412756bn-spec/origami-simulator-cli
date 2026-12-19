@@ -94,3 +94,9 @@ Health check (BP `checkHealth`, boundary [-16,16]^2) on dinosaur v3 layout:
 grouping). A random search restricted to `invalidJunctions == 0` (400k samples)
 only reached coverage 4/6 flaps (2 valid junctions), so v3 (6/6 covered with 2
 invalid junctions) was kept.
+
+Maekawa violations (4 vertices on v3 CP, M=V at deg 8–10): a hill-climbing
+search over the 157 M/V edge variables (44 Maekawa constraints) reaches
+0 violations by flipping 12 edges — so the geometry is Maekawa-consistent
+(Kawasaki 44/44 already); the 4 violations most likely stem from BP's CP
+export assignment when hinges are exported as auxiliary.
