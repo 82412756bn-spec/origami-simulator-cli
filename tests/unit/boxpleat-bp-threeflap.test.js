@@ -13,6 +13,7 @@
 const { buildTree } = require('../../src/boxpleat/bp/tree');
 const JT = require('../../src/boxpleat/bp/junctionTask');
 const C = require('../../src/boxpleat/bp/configuration');
+const S = require('../../src/boxpleat/bp/stretch');
 
 function threeFlapRepo() {
   const t = buildTree(
@@ -78,5 +79,46 @@ describe('BP threeFlap oracle (stretch 1,2,3)', () => {
         anchors: [null, { location: { x: 1.5, y: 4.5 }, slack: 0.5 }],
       },
     ]);
+  });
+});
+
+describe('BP threeFlap: stretch grouping + both stretches (live oracle)', () => {
+  function threeFlapTree() {
+    return buildTree(
+      [{ n1: 0, n2: 1, length: 2 }, { n1: 0, n2: 2, length: 8 }, { n1: 0, n2: 3, length: 2 }],
+      [
+        { id: 1, x: 9, y: 5, width: 0, height: 0 },
+        { id: 2, x: 0, y: 0, width: 0, height: 0 },
+        { id: 3, x: 6, y: 8, width: 0, height: 0 },
+      ]
+    );
+  }
+
+  test('buildStretches: 1,2,3 (2 junctions, oriented) + 1,3 (1 junction)', () => {
+    const t = threeFlapTree();
+    const js = JT.computeJunctions(t).filter((j) => j.$valid);
+    const st = S.buildStretches(js);
+    expect(st.map((s) => s.id)).toEqual(['1,2,3', '1,3']);
+    expect(st[0].junctions.length).toBe(2);
+    // oriented: junction (2,3) swapped by $toOrientedJSON
+    expect(st[0].junctions[1].c[0].e).toBe(3);
+    expect(st[0].junctions[1].c[2].e).toBe(2);
+    expect(st[1].junctions.length).toBe(1);
+  });
+
+  test('stretch 1,3: 1 config / 2 patterns / 1 device / 1 gadget', () => {
+    const t = threeFlapTree();
+    const js = JT.computeJunctions(t).filter((j) => j.$valid);
+    const st = S.buildStretches(js).find((s) => s.id === '1,3');
+    const repo = new C.Repository(st.junctions, t);
+    repo.$complete();
+    expect(repo.$configurations.length).toBe(1);
+    const cfg = repo.$configurations[0];
+    expect(cfg.$patterns.length).toBe(2);
+    for (const p of cfg.$patterns) {
+      expect(p.$valid).toBe(true);
+      expect(p.$devices.length).toBe(1);
+      expect(p.$devices[0].$gadgets.length).toBe(1);
+    }
   });
 });

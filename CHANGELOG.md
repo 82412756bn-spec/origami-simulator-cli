@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.91.0] - 2026-12-19
+
+### feat(boxpleat/bp): stretch 分组移植（tasks/stretch.ts）
+
+- 新增 `src/boxpleat/bp/stretch.js`：
+  - `grouping()`：按 quadrant code 做并查集分组（同一 junction 的 $q1/$q2 union），按 flap 对顺序输出 junctions
+  - `checkGeometricalCovering()` / `getUncoveredJunctions()`：矩形覆盖检查（getBaseRectangle / $isCloserThan / $orientedIds / $isCovered 递归判定）
+  - `buildStretches()`：分组 + covering 过滤 + junctionToJSON 后按首个 junction 的 f 做 `$toOrientedJSON` 互换
+- threeFlap live oracle 对照：
+  - stretches = **`['1,2,3', '1,3']`**（2 junctions / 1 junction）✓
+  - stretch 1,2,3 → 1 config / 1 pattern(valid) / 1 device / 2 gadgets ✓
+  - stretch 1,3 → 1 config / **2 patterns**(valid) / 1 device / 1 gadget ✓
+- 测试 +2 → boxpleat 15 suites / 74 tests passed
+
 ## [2.90.0] - 2026-12-19
 
 ### feat(boxpleat/bp): GeneralConfigGeneratorContext 单 joint 路径 + threeFlap oracle 全中
