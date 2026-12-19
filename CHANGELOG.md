@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.88.0] - 2026-12-18
+
+### feat(boxpleat/bp): Joiner 部分移植（joinee/joineeBuilder/joinLogic/simpleJoinLogic/joinCandidate）
+
+- `src/boxpleat/bp/joiner.js`：
+  - `isInside`（winding 算法）、`QV`
+  - `getJoinCandidates` / `toCandidate` / `toUniversalCandidate` / `restoreCandidates` / `mergeAnchors`
+  - `Joinee` / `JoineeBuilder` / `JoinLogic` / `SimpleJoinLogic`（simple + perfect join）
+  - `Joiner`（构造：oriented/q/s1/s2/cw/q1/q2/candidates/intersectionDist；`$simpleJoin` / `$getRelayJoinIntersection`）
+  - `baseJoin` / `standardJoin` 暂未移植（直接 yield 空）
+- `gadget.js` Piece 补：`$offset` / `$direction` / `$clearDetour` / `$addDetour` / `$isDetourValid` / `$originalContour`（`$points` 含 shift+offset）
+- `configuration.js`：`deviceGenerator` 加 overlaps.length==2 走 Joiner；`Repository.$getJoiner` 缓存
+- **集成状态**：threeFlap 的 kept[0,1] 计划：
+  - PERFECT → 两 gadget 方向不平行 → 被 precondition 拒绝
+  - SIMPLE → Joiner 建好（g1=1, g2=1），但 `SimpleJoinLogic` 的 onJoinLine 条件失败（int−pt 不平行 bv）→ device 0 → 仍 0 config
+  - 说明某处几何/参数与 BP 有偏差，待调试（下一步）
+- 测试 +4 → boxpleat 14 suites / 69 tests passed
+
 ## [2.87.0] - 2026-12-18
 
 ### feat(boxpleat/bp): jointPositioner + QV/distTriple/rx/$intersects + convertIndex 对齐

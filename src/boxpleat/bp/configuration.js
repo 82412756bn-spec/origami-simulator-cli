@@ -20,6 +20,7 @@ const { Gadget, universalGPS, kamiyaHalfIntegral } = require('./gadget');
 const { Point } = require('./geometry');
 const { distTriple } = require('./tree');
 const { jointPositioner } = require('./jointPositioner');
+const { Joiner } = require('./joiner');
 
 /** BP CornerType enum */
 const CornerType = {
@@ -155,10 +156,17 @@ class ConfigGeneratorContext {
   }
 }
 
-/** BP deviceGenerator (single overlap only) */
+/** BP deviceGenerator (single overlap, and 2-overlap join via Joiner) */
 function* deviceGenerator(data, config) {
   const junctions = config.repo.junctions;
   const overlaps = data.overlaps;
+  if (overlaps.length === 2) {
+    const joiner = config.repo.$getJoiner(overlaps);
+    const joined = overlaps.find((o) => o.join);
+    if (!joined) return;
+    yield* joiner.$join(joined.join);
+    return;
+  }
   if (overlaps.length !== 1) return; // other cases not ported
   const overlap = overlaps[0];
   const { ox, oy } = overlap;
@@ -459,7 +467,19 @@ class Repository {
     this.tree = tree || null;
     this.f = junctions[0].f;
     this.origin = { x: junctions[0].tip.x, y: junctions[0].tip.y };
+    this._joinerCache = new Map();
     this._configurations = new Store(configGenerator(this));
+  }
+
+  /** BP Repository.$getJoiner */
+  $getJoiner(overlaps) {
+    const key = JSON.stringify(overlaps, (k, v) => (k === 'join' ? undefined : v));
+    let j = this._joinerCache.get(key);
+    if (!j) {
+      j = new Joiner(overlaps, this);
+      this._joinerCache.set(key, j);
+    }
+    return j;
   }
   get $configurations() { return this._configurations.entries; }
   get $configuration() {

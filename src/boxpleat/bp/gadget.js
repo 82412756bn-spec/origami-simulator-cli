@@ -11,7 +11,7 @@
  */
 
 const { generate, rank } = require('./gops');
-const { Point, Line, getIntersection } = require('./geometry');
+const { Point, Vector, Line, getIntersection } = require('./geometry');
 const { toLines, join } = require('./path');
 
 /** Direction enum ordering in BP Studio: UR=0, UL=1, LL=2, LR=3 */
@@ -25,16 +25,58 @@ class Piece {
     this.v = data.v;
     this.detours = data.detours;
     this.shift = data.shift;
+    this._offset = { x: 0, y: 0 };
   }
 
   get sx() { return this.oy + this.u + this.v; }
   get sy() { return this.ox + this.u + this.v; }
 
-  /** 4 contour points (BP Piece._points) */
+  /** BP Piece.$offset(o): the gadget-level offset (mutable) */
+  $offset(o) {
+    this._offset = o || { x: 0, y: 0 };
+  }
+
+  /** BP Piece.$direction: direction vector of axis-parallel creases */
+  get $direction() {
+    const { ox, oy, u, v } = this;
+    return new Vector(oy * (ox + u), ox * (oy + v));
+  }
+
+  $clearDetour() {
+    this.detours = undefined;
+  }
+
+  $addDetour(detour) {
+    if (!this.detours) this.detours = [];
+    this.detours.push(detour);
+  }
+
+  get $isDetourValid() {
+    const contour = this.$points.concat();
+    const ridges = toLines(contour);
+    return (this.detours || []).every((d) => this._processDetour(ridges, contour, d));
+  }
+
+  /** BP Piece.$originalContour: points without the gadget offset (shift kept) */
+  get $originalContour() {
+    const { ox, oy, u, v } = this;
+    const sh = this.shift || { x: 0, y: 0 };
+    return [
+      new Point(0 + sh.x, 0 + sh.y),
+      new Point(u + sh.x, ox + u + sh.y),
+      new Point(oy + u + v + sh.x, ox + u + v + sh.y),
+      new Point(oy + v + sh.x, v + sh.y),
+    ];
+  }
+
+  /** 4 contour points (BP Piece._points: shift + gadget offset) */
   get $points() {
     const { ox, oy, u, v } = this;
     const sh = this.shift || { x: 0, y: 0 };
-    const add = (p) => new Point(p.x + sh.x, p.y + sh.y);
+    const off = this._offset || { x: 0, y: 0 };
+    const dx = sh.x + off.x;
+    const dy = sh.y + off.y;
+    const add = (p) => new Point(p.x + dx, p.y + dy);
     return [
       add({ x: 0, y: 0 }),
       add({ x: u, y: ox + u }),
