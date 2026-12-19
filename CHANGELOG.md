@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.114.0] - 2026-12-19
+
+### feat(boxpleat/bp): contour/bands.ts 移植
+
+- 新增 `src/boxpleat/bp/bands.js`：`Bands`（fromRects/fromPaths/union/subtract/intersect/transpose/erode/toRects/zip）
+- 测试 +4 → boxpleat 29 suites / 120 tests passed
 ## [2.113.0] - 2026-12-19
 
 ### feat(boxpleat/bp): contour/glue.ts 移植
