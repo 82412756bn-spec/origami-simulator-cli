@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.101.0] - 2026-12-19
+
+### feat(boxpleat/bp): 恐龙 layout v3 —— 6 个 flap 全覆盖
+
+- 随机搜索（60k 采样，按「覆盖 flap 数 → junction 数」打分）找到全覆盖布局：
+  `pos = [(0,0),(-6,-9),(11,1),(1,-3),(5,-5),(4,8)]`, radii `[3,5,4,4,4,4]`
+  - junctions `1-5, 2-4, 3-5, 3-6` → stretches `1,5 / 2,4 / 3,5 / 3,6`
+  - 6 个 flap 全部参与 junction；每个 stretch 1 config / 2 patterns（BP live oracle 一致）
+- 重新生成恐龙 CP：`dinosaur-cp.fold`
+  - **213 V / 385 E**，M 100 / V 90 / B 4 / U 191，**174 faces**
+  - `origami pipeline` **PASS**
+- 测试 92 passed（22 suites）
+
 ## [2.100.0] - 2026-12-19
 
 ### feat(boxpleat/bp): spanBound 剪枝 + hasOverlappingDevices 边界语义 + 恐龙 layout 升级（4 junctions）
