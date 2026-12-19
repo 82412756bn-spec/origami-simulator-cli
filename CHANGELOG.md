@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.82.0] - 2026-12-18
+
+### feat(boxpleat/bp): junction 枚举（AABB 碰撞 + createJunction）+ joint 分组 + 前置条件检查
+
+- `src/boxpleat/bp/junctionTask.js`：
+  - `computeAABB(tree)`：节点 AABB $base/$key（internal = 子节点 key 的并）
+  - `computeJunctions(tree)`：叶对 AABB 碰撞（gap=dist）→ `createJunction`
+  - `jointsFromJunctions()`：按 quadrant code (nodeId,q) 分组，>1 junction 的为 joint
+  - `checkPreconditions()`：≤2 joints、每个 2 或 3 junctions（findBridge 未移植，2-joint 返回 false）
+- threeFlap oracle：3 个 valid junction（1-2,1-3,2-3）/ 1 个 joint（node 2, q0, 2 items）/ preconditions true ✓
+- twoFlap：1 junction、0 joint ✓
+- 恐龙 12×12 COrigami packing 布局试跑：14 个 junction **全 invalid**、8 joints、preconditions false
+  - 原因：COrigami packing 的相邻矩形紧贴（l2 == r1 → sx=0），不满足 BP 的 junction 几何；BP 的 layout 需要 **circle-packing 式的位置**（点 flap 时 valid ⇔ dx²+dy²≥(r1+r2)²）
+- 测试 +4
+
 ## [2.81.0] - 2026-12-18
 
 ### feat(boxpleat/bp): P3 前置——Line/Matrix + rationalPath 工具 + 简化多边形重叠检测
