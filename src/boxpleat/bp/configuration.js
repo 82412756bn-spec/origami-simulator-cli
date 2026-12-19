@@ -222,6 +222,38 @@ class Partition {
   }
 }
 
+
+/** BP Region.$axisParallels (region.ts): grid lines across a region */
+function computeAxisParallels(shape, direction) {
+  const { Fraction } = require('./fraction');
+  const { Line } = require('./geometry');
+  const ref = shape.contour.find((p) => p.$isIntegral);
+  if (!ref) return [];
+  const dir = direction;
+  const step = dir.$rotate90().$normalize();
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  for (const p of shape.contour) {
+    const units = p.$sub(ref).$dot(step);
+    if (units > max) max = units;
+    if (units < min) min = units;
+  }
+  const ap = [];
+  for (let i = Math.ceil(min); i <= Math.floor(max); i++) {
+    const p = ref.$add(step.$scale(new Fraction(i)));
+    const intersections = [];
+    for (const r of shape.ridges) {
+      const j = r.$intersection(p, dir);
+      if (j && !(intersections[0] && j.eq(intersections[0]))) intersections.push(j);
+      if (intersections.length === 2) {
+        ap.push(new Line(intersections[0], intersections[1]));
+        break;
+      }
+    }
+  }
+  return ap;
+}
+
 class Device {
   constructor(pattern, partition, data) {
     this.$pattern = pattern;
@@ -283,6 +315,23 @@ class Device {
   get $regionPaths() {
     const regions = this.$gadgets.flatMap((g) => g.pieces).concat(this.$addOns);
     return regions.map((r) => r.$shape.contour.map((p) => this._transform(p)));
+  }
+
+  /** BP Device.$axisParallelLines */
+  get $axisParallelLines() {
+    const result = [];
+    const regions = this.$gadgets.flatMap((g) => g.pieces).concat(this.$addOns);
+    for (const r of regions) {
+      for (const l of computeAxisParallels(r.$shape, r.$direction)) {
+        result.push(this._transform(l));
+      }
+    }
+    return result;
+  }
+
+  /** BP Device.$axisParallels */
+  get $axisParallels() {
+    return this.$axisParallelLines.map((l) => l.$toILine());
   }
 
   get $contour() {

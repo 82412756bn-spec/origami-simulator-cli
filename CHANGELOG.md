@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.102.0] - 2026-12-19
+
+### feat(boxpleat/bp): Region.$axisParallels / Device.$axisParallelLines 移植
+
+- `configuration.js`：`computeAxisParallels(shape, direction)`（region.ts 逻辑：找整点参考点 → step 向量 →
+  网格线 → 与 ridges 求交 → 得 2 交点 = 一条 pleat 线）
+- `Device.$axisParallelLines` / `$axisParallels`（对 gadget pieces + addOns 计算并 `_transform`）
+- **BP live oracle 对照**（恐龙 v3 布局）：每 stretch 的 device axisParallels 数
+  `1,5:2 / 2,4:3 / 3,5:2 / 3,6:0` — 完全一致
+- 测试 92 passed（22 suites），dinosaur-layout 测试加了 axisParallels oracle 断言
+
 ## [2.101.0] - 2026-12-19
 
 ### feat(boxpleat/bp): 恐龙 layout v3 —— 6 个 flap 全覆盖

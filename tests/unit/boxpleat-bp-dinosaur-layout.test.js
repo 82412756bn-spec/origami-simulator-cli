@@ -37,6 +37,7 @@ describe('BP dinosaur layout (T-066)', () => {
     const js = JT.computeJunctions(t).filter((j) => j.$valid);
     const sts = S.buildStretches(js);
     expect(sts.map((s) => s.id).sort()).toEqual(['1,5', '2,4', '3,5', '3,6']);
+    const axis = {};
     for (const st of sts) {
       const repo = new C.Repository(st.junctions, t);
       repo.$complete();
@@ -44,6 +45,9 @@ describe('BP dinosaur layout (T-066)', () => {
       const cfg = repo.$configurations[0];
       expect(cfg.$partitions.length).toBe(1);
       expect(cfg.$patterns.length).toBe(2);
+      axis[st.id] = cfg.$patterns[0].$devices[0].$axisParallels.length;
     }
+    // BP live oracle: axisParallels per stretch = 2,4:3 / 3,6:0 / 1,5:2 / 3,5:2
+    expect(axis).toEqual({ '1,5': 2, '2,4': 3, '3,5': 2, '3,6': 0 });
   });
 });
