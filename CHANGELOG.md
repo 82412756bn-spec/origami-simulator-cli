@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.87.0] - 2026-12-18
+
+### feat(boxpleat/bp): jointPositioner + QV/distTriple/rx/$intersects + convertIndex 对齐
+
+- `src/boxpleat/bp/jointPositioner.js`：移植 jointPositioner（getRootCorners / pushTowardsJoint / measure / pushOutwards / checkDeltaRay）+ QV 向量表 + getJointCodes
+- `tree.js`：`distTriple(tree,i1,i2,i3)`（NodeSet.$distTriple 等价）
+- `configuration.js`：
+  - `convertIndex`（-i-1）——修 cleanUp 把 overlap id 映射成负码（原来映射成正下标）、`_getNextIndex` 恢复 convertIndex
+  - `PositioningContext` 补 `$getSpan` / `$getJunctions` / `$getRelativeDelta`
+  - `Repository` 加 `tree` 参数与 `$getMaxIntersectionDistance`
+  - `Pattern._position` 接上 jointPositioner
+- `gadget.js`：`Gadget.rx(q1,q2)`、`Gadget.$intersects(p,v)`
+- 集成尝试（threeFlap）：relay 计划可产出 2-partition config，但 Pattern 校验 `checkJunction(2)` 失败（widthSpan 6 + span 1 = 7 > sx 6）→ 说明需要 **kept[0,1] 的 join 计划 → 必须移植 joiner**
+- 测试 +4 → boxpleat 13 suites / 65 tests passed
+
 ## [2.86.0] - 2026-12-18
 
 ### feat(boxpleat/bp): Piece.$shape（detour 处理）+ $anchors + Gadget.$contour

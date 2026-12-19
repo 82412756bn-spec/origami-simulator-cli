@@ -143,4 +143,23 @@ function getLCA(n1, n2) {
   return n1;
 }
 
-module.exports = { AABB, BPNode, buildTree, dist, getLCA };
+/**
+ * BP NodeSet.$distTriple: given three leaf ids, distances from each to their
+ * branching node (derived from pairwise tree distances).
+ */
+function distTriple(tree, i1, i2, i3) {
+  const n1 = tree.nodes.get(i1);
+  const n2 = tree.nodes.get(i2);
+  const n3 = tree.nodes.get(i3);
+  const d12 = dist(n1, n2, getLCA(n1, n2));
+  const d13 = dist(n1, n3, getLCA(n1, n3));
+  const d23 = dist(n2, n3, getLCA(n2, n3));
+  const total = (d12 + d13 + d23) / 2;
+  return {
+    d1: total - d23,
+    d2: total - d13,
+    d3: total - d12,
+  };
+}
+
+module.exports = { AABB, BPNode, buildTree, dist, getLCA, distTriple };

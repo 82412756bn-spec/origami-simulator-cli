@@ -11,7 +11,7 @@
  */
 
 const { generate, rank } = require('./gops');
-const { Point, Line } = require('./geometry');
+const { Point, Line, getIntersection } = require('./geometry');
 const { toLines, join } = require('./path');
 
 /** Direction enum ordering in BP Studio: UR=0, UL=1, LL=2, LR=3 */
@@ -169,6 +169,12 @@ class Gadget {
     return contour;
   }
 
+  /** BP Gadget.rx(q1, q2): remaining x-component between two anchors */
+  rx(q1, q2) {
+    const map = this.$anchorMap;
+    return Math.ceil(Math.abs(map[q1][0].x - map[q2][0].x));
+  }
+
   get widthSpan() {
     const m = this.$anchorMap;
     return Math.ceil(m[2][0].x) - Math.floor(m[0][0].x);
@@ -209,6 +215,16 @@ class Gadget {
     p1.$reverse(sx, sy);
     p2.$reverse(sx, sy);
     return g;
+  }
+
+  /** BP Gadget.$intersects(p, v): does the ray from p in direction v hit contour */
+  $intersects(p, v) {
+    const lines = toLines(this.$contour);
+    for (const line of lines) {
+      const r = getIntersection(line, p, v, true);
+      if (r && !r.point.eq(p)) return true;
+    }
+    return false;
   }
 
   toJSON() {

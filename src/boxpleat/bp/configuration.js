@@ -17,6 +17,9 @@
 
 const { generate } = require('./gops');
 const { Gadget, universalGPS, kamiyaHalfIntegral } = require('./gadget');
+const { Point } = require('./geometry');
+const { distTriple } = require('./tree');
+const { jointPositioner } = require('./jointPositioner');
 
 /** BP CornerType enum */
 const CornerType = {
@@ -73,13 +76,18 @@ function junctionToJSON(j) {
   };
 }
 
-/** BP cleanUp(partitions): replace negative temporary overlap ids by indices */
+/** BP convertIndex: overlap index <-> negative temporary code */
+function convertIndex(code) {
+  return -code - 1;
+}
+
+/** BP cleanUp(partitions): replace negative temporary overlap ids by codes */
 function cleanUp(partitions) {
   const idMap = new Map();
   const overlaps = partitions.flatMap((p) => p.overlaps);
   for (let i = 0; i < overlaps.length; i++) {
     if (overlaps[i].id !== undefined) {
-      idMap.set(overlaps[i].id, i);
+      idMap.set(overlaps[i].id, convertIndex(i));
       delete overlaps[i].id;
     }
   }
@@ -270,8 +278,34 @@ class PositioningContext {
   _getNextIndex(index, q) {
     const corner = this.overlaps[index].c[q];
     if (corner.type === CornerType.flap) return null;
-    // convertIndex for negative temp ids is not needed in our single-overlap port
-    return corner.e;
+    return convertIndex(corner.e);
+  }
+
+  /** BP $getSpan(gadget, q, withSlack) */
+  $getSpan(g, q, withSlack = false) {
+    const index = this.gadgets.indexOf(g);
+    const span = this._getSpan(index, q);
+    if (withSlack) return span;
+    return span - this._getSlack(index, q);
+  }
+
+  /** BP $getJunctions(device) */
+  $getJunctions(device) {
+    return device.$partition.$overlaps.map((o) => this.junctions[o.parent]);
+  }
+
+  /** BP $getRelativeDelta(j1, j2, g) */
+  $getRelativeDelta(j1, j2, g) {
+    const oriented = j1.c[0].e === j2.c[0].e;
+    const r = this.repo.$getMaxIntersectionDistance
+      ? this.repo.$getMaxIntersectionDistance(j1, j2, oriented)
+      : 0;
+    if (j2.ox > j1.ox) [j1, j2] = [j2, j1];
+    let p = { x: r - j2.ox, y: r - j1.oy };
+    if (!oriented) {
+      p = { x: g.widthSpan - p.x, y: g.heightSpan - p.y };
+    }
+    return new Point(p.x, p.y);
   }
 }
 
@@ -306,7 +340,7 @@ class Pattern {
     if (!context.$checkJunctions(this.$config.$singleMode)) return false;
     const isJoint = !this.$config.$singleMode && this.$config.repo.junctions.length > 1;
     if (!isJoint) return singleJunctionPositioner(context);
-    return false; // jointPositioner not ported
+    return jointPositioner(context);
   }
 }
 
@@ -420,8 +454,9 @@ function* configGenerator(repo) {
 }
 
 class Repository {
-  constructor(junctions) {
+  constructor(junctions, tree) {
     this.junctions = junctions;
+    this.tree = tree || null;
     this.f = junctions[0].f;
     this.origin = { x: junctions[0].tip.x, y: junctions[0].tip.y };
     this._configurations = new Store(configGenerator(this));
@@ -435,6 +470,16 @@ class Repository {
   $complete() {
     this._configurations.rest();
     for (const c of this.$configurations) c.$complete();
+  }
+
+  /** BP Repository.$getMaxIntersectionDistance (via NodeSet.$distTriple) */
+  $getMaxIntersectionDistance(r1, r2, oriented) {
+    if (!this.tree) return 0;
+    const q = oriented ? 2 : 0;
+    const n1 = r1.c[q].e;
+    const n2 = r2.c[q].e;
+    const n3 = r1.c[2 - q].e;
+    return distTriple(this.tree, n1, n2, n3).d3;
   }
 }
 
