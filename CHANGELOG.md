@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.105.0] - 2026-12-19
+
+### feat(boxpleat/bp): Quadrant + Partition 外部连接 + Device.$drawRidges 移植
+
+- `configuration.js`：
+  - `makeQuadrant(code, tree)`（`$getOverlapCorner` / `$point` / x,y）
+  - `Repository.quadrants` map（由 junction 的 c[0]/c[2] 生成 quadrant code）
+  - `Partition`：`$externalCornerMaps`、`_getExposedOverlap`、`$getExternalConnectionTargets`、`$getExternalConnectionTarget`、`$resolveDivision`、`_findOverlapForFlap`、`_getParent`
+  - `Device`：`_innerRidges` / `_neighbors` / `$getConnectionRidges` / `_getOuterRidges` / `_rawRidges` / `_ridges` / `$ridgeLines` / `$drawRidges`
+- **BP live oracle 对照**（恐龙 v3 布局）：drawRidges 数 `1,5:8 / 2,4:8 / 3,5:8 / 3,6:9` ✓，且 stretch 1,5 的 8 条线 JSON **逐字一致**
+- 测试 95 passed（22 suites）
+
 ## [2.104.0] - 2026-12-19
 
 ### feat(boxpleat/bp): Line.$distinct / $subtract 移植（drawRidges 前置）

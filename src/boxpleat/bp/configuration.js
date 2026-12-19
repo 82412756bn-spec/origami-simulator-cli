@@ -17,7 +17,7 @@
 
 const { generate } = require('./gops');
 const { Gadget, AddOn, universalGPS, kamiyaHalfIntegral } = require('./gadget');
-const { Point, Vector } = require('./geometry');
+const { Point, Vector, Line } = require('./geometry');
 const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
 const { jointPositioner } = require('./jointPositioner');
@@ -35,6 +35,44 @@ const CornerType = {
 
 /** BP GadgetStrategy enum values */
 const GadgetStrategy = { halfIntegral: 'HALFINTEGRAL', universal: 'UNIVERSAL' };
+
+/** Minimal Quadrant (BP pattern/quadrant.ts): a quadrant of a flap */
+function makeQuadrant(code, tree) {
+  const id = code >>> 2;
+  const q = code & 3;
+  const flap = tree.nodes.get(id);
+  const f = { x: q === 0 || q === 3 ? 1 : -1, y: q === 0 || q === 1 ? 1 : -1 };
+  const point = flap ? flap.$AABB.$points[q] : { x: 0, y: 0 };
+  const x = (d) => point.x + f.x * d;
+  const y = (d) => point.y + f.y * d;
+  return {
+    code,
+    q,
+    f,
+    $flap: flap,
+    $point: point,
+    x,
+    y,
+    $getOverlapCorner(ov, junction, qq, d) {
+      const r = flap.$length + d;
+      let sx = ov.shift ? ov.shift.x : 0;
+      let sy = ov.shift ? ov.shift.y : 0;
+      if (flap.id !== junction.c[0].e) {
+        sx = junction.ox - (ov.ox + sx);
+        sy = junction.oy - (ov.oy + sy);
+      }
+      return new Point(
+        x(r - (qq === 3 ? 0 : ov.ox) - sx),
+        y(r - (qq === 1 ? 0 : ov.oy) - sy)
+      );
+    },
+  };
+}
+
+function distToFlap(p, flap) {
+  const [t, r, b, l] = flap.$AABB.$toValues();
+  return Math.max(l - p.x, p.x - r, b - p.y, p.y - t, 0);
+}
 
 class Store {
   constructor(generator) {
@@ -220,6 +258,129 @@ class Partition {
     const connection = this.$displacementReference;
     return pattern.$getConnectionTarget(connection).$sub(new Point(pattern.$config.repo.origin));
   }
+
+  get $externalCornerMaps() {
+    return this.$cornerMap.filter(
+      (m) => m.corner.type === CornerType.side || m.corner.type === CornerType.intersection
+    );
+  }
+
+  _getParent(ov) { return this.$configuration.repo.junctions[ov.parent]; }
+
+  _findOverlapForFlap(id) {
+    for (const ov of this.$overlaps) {
+      for (const corner of ov.c) {
+        if (corner.type === CornerType.flap && corner.e === id) return ov;
+      }
+    }
+    return undefined;
+  }
+
+  _getExposedOverlap(ov, overlaps) {
+    if (overlaps.length === 1) return ov;
+    const result = JSON.parse(JSON.stringify(ov));
+    const parent = this._getParent(ov);
+    let shift = result.shift || { x: 0, y: 0 };
+    for (const o of overlaps) {
+      if (o !== ov) {
+        const p = this._getParent(o);
+        const w = result.ox + shift.x;
+        const h = result.oy + shift.y;
+        if (p.c[0].e === parent.c[0].e) {
+          if (p.ox < parent.ox) {
+            const x = Math.max(shift.x, p.ox);
+            shift = { x, y: shift.y };
+            result.ox = w - x;
+          }
+          if (p.oy < parent.oy) {
+            const y = Math.max(shift.y, p.oy);
+            shift = { x: shift.x, y };
+            result.oy = h - y;
+          }
+        }
+        if (p.c[2].e === parent.c[2].e) {
+          if (p.ox < parent.ox) {
+            result.ox = parent.ox - Math.max(p.ox, parent.ox - w) - shift.x;
+          }
+          if (p.oy < parent.oy) {
+            result.oy = parent.oy - Math.max(p.oy, parent.oy - h) - shift.y;
+          }
+        }
+      }
+    }
+    result.shift = shift;
+    return result;
+  }
+
+  $getExternalConnectionTargets(map) {
+    const repo = this.$configuration.repo;
+    const tree = repo.tree;
+
+    let ov = this.$overlaps[map.overlapIndex];
+    const parent = this._getParent(ov);
+    const c1 = parent.c[0];
+    const c2 = parent.c[2];
+    const n1 = c1.e;
+    const n2 = c2.e;
+    const f1 = tree.nodes.get(n1);
+    const f2 = tree.nodes.get(n2);
+
+    const quad1 = repo.quadrants.get((n1 << 2) | c1.q);
+    const quad2 = repo.quadrants.get((n2 << 2) | c2.q);
+    let d1 = 0;
+    let d2 = 0;
+
+    const overlaps = this.$overlaps.concat();
+    if (map.corner.type === CornerType.intersection) {
+      const oriented = ov.c[0].e < 0;
+      const n3 = map.corner.e;
+      const t = distTriple(tree, n1, n2, n3);
+      if (oriented) d2 = t.d2 - f2.$length;
+      else d1 = t.d1 - f1.$length;
+
+      if (!this._findOverlapForFlap(n3)) {
+        for (const p of this.$configuration.$partitions) {
+          if (p === this) continue;
+          const find = p._findOverlapForFlap(n3);
+          if (find) overlaps.push(find);
+        }
+      }
+    }
+
+    ov = this._getExposedOverlap(ov, overlaps);
+    const p1 = quad1.$getOverlapCorner(ov, parent, map.anchorIndex, d1);
+    const p2 = quad2.$getOverlapCorner(ov, parent, (map.anchorIndex + 2) % 4, d2);
+    return [p1, p2];
+  }
+
+  $getExternalConnectionTarget(point, map, tracing = false) {
+    let [p1, p2] = this.$getExternalConnectionTargets(map);
+    if (p1._x.gt(p2._x)) [p1, p2] = [p2, p1];
+    if (tracing && map.corner.type === CornerType.intersection) {
+      const flap = this.$configuration.repo.tree.nodes.get(map.corner.e);
+      return distToFlap(p1, flap) <= distToFlap(p2, flap) ? p1 : p2;
+    }
+    if (point._x.le(p1._x)) return p1;
+    if (point._x.ge(p2._x)) return p2;
+    return null;
+  }
+
+  $resolveDivision(map) {
+    const ov = this.$overlaps[map.overlapIndex];
+    const parent = this.$configuration.repo.junctions[ov.parent];
+    const n1 = parent.c[0].e;
+    const n2 = parent.c[2].e;
+    const n3 = map.corner.e;
+
+    let [a, b] = [n1, n3];
+    if (a > b) [a, b] = [b, a];
+    const fromN1 = this.$configuration.repo.junctions.some(
+      (j) => j.c[0].e === a && j.c[2].e === b
+    );
+    [a, b] = [fromN1 ? n2 : n1, n3];
+    if (a > b) [a, b] = [b, a];
+    return [a, b];
+  }
 }
 
 
@@ -296,6 +457,10 @@ class Device {
       result.push(g.$anchorMap.map((m) => this._transform(m[0])));
     }
     this.$anchors = result;
+    this._ridgeCache = undefined;
+    this._rawRidgeCache = undefined;
+    this._innerRidgesCache = undefined;
+    this._neighborsCache = undefined;
   }
 
   _transform(obj) {
@@ -332,6 +497,104 @@ class Device {
   /** BP Device.$axisParallels */
   get $axisParallels() {
     return this.$axisParallelLines.map((l) => l.$toILine());
+  }
+
+  get _regions() {
+    return this.$gadgets.flatMap((g) => g.pieces).concat(this.$addOns);
+  }
+
+  get _innerRidges() {
+    if (this._innerRidgesCache) return this._innerRidgesCache;
+    const result = [];
+    const regions = this._regions;
+    for (const region of regions) {
+      const parallelRegions = regions.filter(
+        (q) => q !== region && q.$direction.$parallel(region.$direction)
+      );
+      const lines = parallelRegions.flatMap((q) =>
+        q.$shape.ridges.filter((l) => !l.$perpendicular(q.$direction))
+      );
+      result.push(...Line.$subtract(region.$shape.ridges, lines));
+    }
+    this._innerRidgesCache = Line.$distinct(result);
+    return this._innerRidgesCache;
+  }
+
+  get _neighbors() {
+    if (this._neighborsCache) return this._neighborsCache;
+    const result = new Set();
+    for (const o of this.$partition.$overlaps) {
+      for (const corner of o.c) {
+        const type = corner.type;
+        if (type === CornerType.socket || type === CornerType.internal) {
+          const map = this.$partition.$configuration.overlapMap;
+          const [i] = map.get(corner.e);
+          result.add(this.$pattern.$devices[i]);
+        }
+      }
+    }
+    this._neighborsCache = [...result];
+    return this._neighborsCache;
+  }
+
+  $getConnectionRidges(internalOnly) {
+    const result = [];
+    for (const [i, ov] of this.$partition.$overlaps.entries()) {
+      for (const [q, c] of ov.c.entries()) {
+        const includeFlap = c.type === CornerType.flap && !internalOnly;
+        if (includeFlap || c.type === CornerType.internal) {
+          result.push(new Line(this.$anchors[i][q], this.$pattern.$getConnectionTarget(c)));
+        }
+      }
+    }
+    return result;
+  }
+
+  _getOuterRidges() {
+    const result = this.$getConnectionRidges(false);
+    for (const map of this.$partition.$externalCornerMaps) {
+      const from = this.$resolveCornerMap(map);
+      const to = this.$partition.$getExternalConnectionTarget(from, map, true);
+      if (to) {
+        const ridge = new Line(from, to);
+        ridge.$type = map.corner.type;
+        if (map.corner.type === CornerType.intersection) {
+          ridge.$division = this.$partition.$resolveDivision(map);
+        }
+        result.push(ridge);
+      }
+    }
+    return result;
+  }
+
+  get _rawRidges() {
+    if (this._rawRidgeCache) return this._rawRidgeCache;
+    const selfRidges = this._innerRidges.map((l) => this._transform(l));
+    const outerRidges = this._getOuterRidges();
+    this._rawRidgeCache = selfRidges.concat(outerRidges);
+    return this._rawRidgeCache;
+  }
+
+  get _ridges() {
+    if (this._ridgeCache) return this._ridgeCache;
+    const neighborRidges = this._neighbors.flatMap((g) => g._rawRidges);
+    this._ridgeCache = Line.$subtract(this._rawRidges, neighborRidges);
+    return this._ridgeCache;
+  }
+
+  get $ridgeLines() {
+    const ridges = this._ridges.filter((r) => r.$type !== CornerType.intersection);
+    for (const map of this.$partition.$externalCornerMaps) {
+      if (map.corner.type !== CornerType.intersection) continue;
+      const from = this.$resolveCornerMap(map);
+      const to = this.$partition.$getExternalConnectionTarget(from, map);
+      if (to) ridges.push(new Line(from, to));
+    }
+    return ridges;
+  }
+
+  get $drawRidges() {
+    return this.$ridgeLines.map((l) => l.$toILine());
   }
 
   get $contour() {
@@ -749,6 +1012,15 @@ class Repository {
     this.f = junctions[0].f;
     this.origin = { x: junctions[0].tip.x, y: junctions[0].tip.y };
     this._joinerCache = new Map();
+    this.quadrants = new Map();
+    if (tree) {
+      for (const j of junctions) {
+        for (const c of [j.c[0], j.c[2]]) {
+          const code = (c.e << 2) | c.q;
+          if (!this.quadrants.has(code)) this.quadrants.set(code, makeQuadrant(code, tree));
+        }
+      }
+    }
     this._configurations = new Store(configGenerator(this));
   }
 
