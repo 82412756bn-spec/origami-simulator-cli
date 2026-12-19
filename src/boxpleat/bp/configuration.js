@@ -16,7 +16,7 @@
  */
 
 const { generate } = require('./gops');
-const { Gadget, universalGPS, kamiyaHalfIntegral } = require('./gadget');
+const { Gadget, AddOn, universalGPS, kamiyaHalfIntegral } = require('./gadget');
 const { Point, Vector } = require('./geometry');
 const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
@@ -227,7 +227,7 @@ class Device {
     this.$pattern = pattern;
     this.$partition = partition;
     this.$gadgets = data.gadgets.map((g) => (g instanceof Gadget ? g : new Gadget(g)));
-    this.$addOns = [];
+    this.$addOns = (data.addOns || []).map((a) => new AddOn(a));
     this.$location = { x: 0, y: 0 };
     this.$anchors = null;
     this._delta = null;
@@ -281,7 +281,7 @@ class Device {
   }
 
   get $regionPaths() {
-    const regions = this.$gadgets.flatMap((g) => g.pieces);
+    const regions = this.$gadgets.flatMap((g) => g.pieces).concat(this.$addOns);
     return regions.map((r) => r.$shape.contour.map((p) => this._transform(p)));
   }
 

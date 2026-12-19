@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.96.0] - 2026-12-19
+
+### feat(boxpleat/bp): baseJoin / standardJoin 移植
+
+- `geometry.js`：`Matrix.$getTransformMatrix`、`Line.$xIntersection/$yIntersection/$gridPoints/$reflect/$xOrient/$toILine`、`triangleTransform`
+- `gadget.js`：`AddOn` 类（standard join 产物：contour + dir）
+- `configuration.js`：Device `$addOns` 从 data 构造；`$regionPaths` 含 addOns
+- `joiner.js`：
+  - JoinLogic：`_isSimple` / `_isPointingInwards`
+  - `BaseJoinLogic`（`_baseJoinIntersections` / `_tryJoin`）
+  - `StandardJoinLogic`（`_convexStandardJoin` / `_concaveStandardJoin` / `_tryConvexTransform` / `_substituteEnd` / `closestGridPoints`）
+  - Joiner：`$baseJoin` / `$standardJoin`，`$join` 分派补齐
+- **oracle 对照（live BP）**：
+  - base join（r11@(0,0), r4@(7,14), r6@(15,8)）：1 config / 1 pattern / 1 device / addOns 0 / `BASE_JOIN` ✓
+  - standard join（r11@(0,0), r2@(5,12), r6@(15,8)）：1 config / **2 patterns** / 1 device / addOns 1 / `STANDARD_JOIN` ✓
+- 测试 +2 → boxpleat 19 suites / 85 tests passed
+
 ## [2.95.0] - 2026-12-19
 
 ### feat(boxpleat/bp): fan（3-item joint）移植 — fanJoin / mergeFanJoins / _applyPlan fan 分支

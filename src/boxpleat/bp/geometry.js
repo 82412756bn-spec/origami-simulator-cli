@@ -124,6 +124,12 @@ class Matrix {
       this.c.mul(that._x).a(this.d.mul(that._y))
     );
   }
+
+  static $getTransformMatrix(from, to) {
+    const M = new Matrix(from._x, from._y.neg, from._y, from._x);
+    const r = M.$inverse.$multiply(to);
+    return new Matrix(r._x, r._y.neg, r._y, r._x);
+  }
 }
 
 /** BP Line: two Points (segment by default) */
@@ -172,6 +178,59 @@ class Line {
 
   $perpendicular(v) { return this.$vector.$dot(v) === 0; }
 
+  /** BP Line.$toILine */
+  $toILine() { return [this.p1.$toIPoint(), this.p2.$toIPoint()]; }
+
+  $xIntersection(x) {
+    const v = this.p2.$sub(this.p1);
+    const f = x instanceof Fraction ? x : new Fraction(x);
+    return new Point(f, this.p1._y.sub(v.$slope.m(this.p1._x.sub(f))));
+  }
+
+  $yIntersection(y) {
+    const v = this.p2.$sub(this.p1);
+    const f = y instanceof Fraction ? y : new Fraction(y);
+    return new Point(this.p1._x.sub(this.p1._y.sub(f).d(v.$slope)), f);
+  }
+
+  $gridPoints() {
+    const result = [];
+    const { p1, p2 } = this;
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const int = (x, f) => (f > 0 ? Math.ceil(x) : Math.floor(x));
+    if (Math.abs(dx) < Math.abs(dy)) {
+      const f = Math.sign(dx);
+      for (let x = int(p1.x, f); x * f <= p2.x * f; x += f) {
+        const p = this.$xIntersection(x);
+        if (p.$isIntegral) result.push(p);
+      }
+    } else {
+      const f = Math.sign(dy);
+      for (let y = int(p1.y, f); y * f <= p2.y * f; y += f) {
+        const p = this.$yIntersection(y);
+        if (p.$isIntegral) result.push(p);
+      }
+    }
+    return result;
+  }
+
+  /** BP Line.$reflect(v) */
+  $reflect(v) {
+    const m = new Matrix(v._x.neg, v._y.c(), v._y.neg, v._x.neg);
+    const mi = m.$inverse;
+    const lineVector = this.p2.$sub(this.p1);
+    const rotated = mi.$multiply(lineVector);
+    const doubled = rotated.$doubleAngle();
+    return m.$multiply(doubled).$reduce();
+  }
+
+  /** BP Line.$xOrient */
+  $xOrient() {
+    if (this.p1._x.gt(this.p2._x)) return [this.p2, this.p1];
+    return [this.p1, this.p2];
+  }
+
   $transform(fx, fy) { return new Line(this.p1.$transform(fx, fy), this.p2.$transform(fx, fy)); }
 
   $add(v) { return new Line(this.p1.$add(v), this.p2.$add(v)); }
@@ -199,4 +258,12 @@ function getIntersection(line, p, v, headless = false, tailless = false, targetA
   return { line, point: p.$add(v.$scale(b)), dist: b };
 }
 
-module.exports = { Couple, Point, Vector, Matrix, Line, getIntersection };
+/** BP rationalPath.triangleTransform */
+function triangleTransform(triangle, to) {
+  const [p1, p2, p3] = triangle;
+  const [v1, v2, v3] = [to, p2, p3].map((p) => p.$sub(p1));
+  const m = Matrix.$getTransformMatrix(v2, v1);
+  return p1.$add(m.$multiply(v3));
+}
+
+module.exports = { Couple, Point, Vector, Matrix, Line, getIntersection, triangleTransform };

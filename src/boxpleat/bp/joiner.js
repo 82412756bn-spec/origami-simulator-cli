@@ -10,7 +10,8 @@
  * standardJoin, no relay joins with shifts).
  */
 
-const { Point, Vector } = require('./geometry');
+const { Point, Vector, Line, triangleTransform } = require('./geometry');
+const { Fraction } = require('./fraction');
 const { Piece, Gadget, universalGPS, kamiyaHalfIntegral, Direction } = require('./gadget');
 const { generate } = require('./gops');
 const { JoinStrategy } = require('./plan');
@@ -280,6 +281,18 @@ class JoinLogic {
     );
   }
 
+  _isSimple() {
+    const int = this.j1.e.$intersectLine(this.j2.e, false);
+    if (!int) return false;
+    return new Line(this._deltaPt, QV[0]).$lineContains(int);
+  }
+
+  _isPointingInwards() {
+    const { j1, j2 } = this;
+    if (j1.p.$direction.$parallel(j2.p.$direction)) return false;
+    return this.joiner.$isClockwise !== j1.$isSteeperThan(j2);
+  }
+
   _setupDetour(dt1, dt2) {
     const { j1, j2 } = this;
     const shouldReverse = this.joiner.$isClockwise;
@@ -328,6 +341,132 @@ class SimpleJoinLogic extends JoinLogic {
   }
 }
 
+// ---------- BaseJoinLogic / StandardJoinLogic ----------
+
+class BaseJoinLogic extends JoinLogic {
+  *$join() {
+    if (!this.data) return;
+    const { D1, D2, B1, B2 } = this._baseJoinIntersections();
+    const try1 = this._tryJoin(B1, D2, true, true);
+    if (try1) yield try1;
+    const try2 = this._tryJoin(B2, D1, false, false);
+    if (try2) yield try2;
+  }
+
+  _baseJoinIntersections() {
+    const { bv, pt } = this.data;
+    const { j1, j2 } = this;
+    const deltaPt = this._deltaPt;
+    const delta = new Line(deltaPt, QV[0]);
+    const D1 = j1.e.$intersection(deltaPt, QV[0]);
+    const D2 = j2.e.$intersection(deltaPt, QV[0]);
+    const B1 = j1.e.$intersection(pt, bv);
+    const B2 = j2.e.$intersection(pt, bv);
+    return { D1, D2, B1, B2, delta };
+  }
+
+  _tryJoin(B, D, Din2, shouldClone) {
+    const { f } = this;
+    if (!B || !D) return undefined;
+    if (B.$isIntegral && D.$isIntegral && !B.eq(D)) {
+      const convex = D.x * f > B.x * f;
+      if (convex && this._isPointingInwards()) return undefined;
+      if (!this._setupAnchor(D)) return undefined;
+      if (Din2) this._setupDetour([B], [D, B]);
+      else this._setupDetour([D, B], [B]);
+      return this._result(shouldClone);
+    }
+    return undefined;
+  }
+}
+
+class StandardJoinLogic extends BaseJoinLogic {
+  *$join() {
+    if (!this.data || this._isSimple()) return;
+    const { D1, D2, B1, B2, delta } = this._baseJoinIntersections();
+    const { f } = this;
+
+    if (B1 && D2 && !B1.eq(D2)) {
+      if (D2.x * f > B1.x * f) yield* this._convexStandardJoin(B1, D2, 0);
+      else yield* this._concaveStandardJoin(B1, D2, 1, delta);
+    }
+    if (B2 && D1 && !B2.eq(D1)) {
+      if (D1.x * f > B2.x * f) yield* this._convexStandardJoin(B2, D1, 1);
+      else yield* this._concaveStandardJoin(B2, D1, 0, delta);
+    }
+  }
+
+  *_convexStandardJoin(B, D, i) {
+    if (B.$isIntegral) return;
+    const { j1, j2 } = this;
+    const e = i ? j2.e : j1.e;
+    const p = i ? j2.p : j1.p;
+
+    if (this._isPointingInwards()) return;
+    if (!this._setupAnchor(D)) return;
+
+    const tryResult = this._tryConvexTransform(e, B, D, i);
+    if (!tryResult) return;
+    const [T, R] = tryResult;
+
+    this.data.addOns = [{
+      contour: [D, T, R].map((point) => point.$toIPoint()),
+      dir: new Line(T, R).$reflect(p.$direction).$toIPoint(),
+    }];
+    this._setupDetour([i ? D : T, R], [i ? T : D, R]);
+    yield this._result(true, R.$dist(T));
+  }
+
+  _tryConvexTransform(e, B, D, i) {
+    const { pt } = this.data;
+    const { j1, j2, f } = this;
+
+    const P = D.$sub(B).$slope.gt(Fraction.ONE)
+      ? e.$xIntersection(D._x) : e.$yIntersection(D._y);
+    const gridPoints = closestGridPoints(this._substituteEnd(e, B), D);
+
+    for (const T of gridPoints) {
+      const R = triangleTransform([D, P, B], T);
+      if (R.x * f < pt.x * f) continue;
+      if (!(i ? j1 : j2).$contains(R)) continue;
+      return [T, R];
+    }
+    return null;
+  }
+
+  *_concaveStandardJoin(B, D, i, delta) {
+    if (D.$isIntegral) return;
+    const { j1, j2 } = this;
+    const e = i ? j2.e : j1.e;
+    const p = i ? j2.p : j1.p;
+    const T = closestGridPoints(this._substituteEnd(e, D), B)[0];
+    if (!T) return;
+
+    const P = D.$sub(B).$slope.gt(Fraction.ONE)
+      ? delta.$yIntersection(T._y) : delta.$xIntersection(T._x);
+    if (T.eq(B)) return;
+    const R = triangleTransform([T, D, P], B);
+    if (!this._setupAnchor(R)) return;
+    this.data.addOns = [{
+      contour: [B, T, R].map((point) => point.$toIPoint()),
+      dir: new Line(T, B).$reflect(p.$direction).$toIPoint(),
+    }];
+    this._setupDetour(i ? [B] : [T, B], i ? [T, B] : [B]);
+    yield this._result(true, B.$dist(T));
+  }
+
+  _substituteEnd(e, p) {
+    const [p1, p2] = e.$xOrient();
+    return new Line(p, this.joiner.$oriented ? p2 : p1);
+  }
+}
+
+function closestGridPoints(e, p) {
+  const gridPoints = e.$gridPoints().map((q) => [q, q.$dist(p)]);
+  gridPoints.sort((a, b) => a[1] - b[1]);
+  return gridPoints.map((t) => t[0]);
+}
+
 // ---------- Joiner ----------
 
 class Joiner {
@@ -368,12 +507,23 @@ class Joiner {
 
   *$join(strategy, first) {
     if (strategy === JoinStrategy.standardJoin) {
-      return; // not ported yet
+      yield* this.$standardJoin(first);
     } else if (strategy === JoinStrategy.baseJoin) {
-      return; // not ported yet
+      yield* this.$baseJoin(first);
     } else {
       yield* this.$simpleJoin(strategy, first);
     }
+  }
+
+  *$baseJoin(first) {
+    yield* this._join(BaseJoinLogic, undefined, first);
+  }
+
+  *$standardJoin(first) {
+    const { s1, s2 } = this;
+    const shift = Boolean(s1) || Boolean(s2);
+    let counter = 0;
+    yield* this._join(StandardJoinLogic, (P1, P2) => shift || counter++ === 0, first);
   }
 
   *$simpleJoin(strategy, first) {

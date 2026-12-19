@@ -411,4 +411,25 @@ function* kamiyaHalfIntegral(o, sx) {
   }
 }
 
-module.exports = { Piece, Gadget, universalGPS, kamiyaHalfIntegral, Direction };
+/** BP AddOn: a Region in a Device produced by standard joins */
+class AddOn {
+  constructor(data) {
+    this.contour = (data.contour || []).map((p) => ({ x: p.x, y: p.y }));
+    this.dir = { x: data.dir.x, y: data.dir.y };
+  }
+  get $shape() {
+    const contour = this.contour.map((p) => new Point(p.x, p.y));
+    return { contour, ridges: toLines(contour) };
+  }
+  get $direction() {
+    return new Vector(this.dir).$reduceToInt();
+  }
+  toJSON() {
+    return {
+      contour: this.contour.map((p) => ({ x: p.x, y: p.y })),
+      dir: { x: this.dir.x, y: this.dir.y },
+    };
+  }
+}
+
+module.exports = { Piece, Gadget, AddOn, universalGPS, kamiyaHalfIntegral, Direction };
