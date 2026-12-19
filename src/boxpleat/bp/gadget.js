@@ -202,6 +202,7 @@ class Gadget {
     this.anchors = data.anchors
       ? data.anchors.map((a) => (a ? { ...a } : a))
       : undefined;
+    this._contourCache = null;
   }
 
   /** anchor per quadrant; from anchors override or from the pieces */
@@ -226,13 +227,15 @@ class Gadget {
     return out;
   }
 
-  /** BP Gadget.$contour: join the piece contours (no cache: pieces mutate) */
+  /** BP Gadget.$contour: join the piece contours (cached, like BP Cache) */
   get $contour() {
+    if (this._contourCache) return this._contourCache;
     const p = this.pieces;
     let contour = p[0].$shape.contour;
     for (let i = 1; i < p.length; i++) {
       contour = join(contour, p[i].$shape.contour);
     }
+    this._contourCache = contour;
     return contour;
   }
 

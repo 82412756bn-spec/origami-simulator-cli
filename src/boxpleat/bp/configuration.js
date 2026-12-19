@@ -548,7 +548,7 @@ function hasOverlappingDevices(devices) {
     for (let j = i + 1; j < contours.length; j++) {
       for (const p1 of contours[i]) {
         for (const p2 of contours[j]) {
-          if (pathsOverlap(p1, p2)) return true;
+          if (pathsOverlap(p1, p2, { edgeContact: true })) return true;
         }
       }
     }
@@ -557,12 +557,15 @@ function hasOverlappingDevices(devices) {
 }
 
 function* patternGenerator(config, proto) {
+  const { createSpanBounds, checkSpanBounds } = require('./spanBound');
   const buffer = new Array(config.$partitions.length);
+  const bounds = createSpanBounds(config);
   yield* recGen(config.$partitions, 0, buffer);
   function* recGen(partitions, depth, buf) {
     const partition = partitions[depth];
     for (const device of partition.$devices.values()) {
       buf[depth] = device;
+      if (!checkSpanBounds(bounds, depth, buf)) continue;
       if (depth + 1 < partitions.length) {
         yield* recGen(partitions, depth + 1, buf);
       } else {

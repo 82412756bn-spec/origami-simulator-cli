@@ -17,21 +17,21 @@ describe('BP dinosaur CP artifact (dinosaur-cp.fold)', () => {
     fs.readFileSync(path.join(__dirname, '../../src/boxpleat/bp/dinosaur-cp.fold'), 'utf8')
   );
 
-  test('213 vertices / 378 edges; assignments M 87 / V 86 / B 4 / U 201', () => {
-    expect(cp.vertices_coords.length).toBe(213);
-    expect(cp.edges_vertices.length).toBe(378);
+  test('203 vertices / 370 edges; assignments M 93 / V 80 / B 11 / U 186', () => {
+    expect(cp.vertices_coords.length).toBe(203);
+    expect(cp.edges_vertices.length).toBe(370);
     const counts = {};
     for (const a of cp.edges_assignment) counts[a] = (counts[a] || 0) + 1;
-    expect(counts).toEqual({ M: 87, V: 86, B: 4, U: 201 });
+    expect(counts).toEqual({ M: 93, V: 80, B: 11, U: 186 });
   });
 
-  test('faces_vertices present (168 planar faces) — pipeline PASS', () => {
-    expect(cp.faces_vertices.length).toBe(168);
+  test('faces_vertices present (169 planar faces) — pipeline PASS', () => {
+    expect(cp.faces_vertices.length).toBe(169);
   });
 
-  test('border edges form the square [-16,16]^2', () => {
+  test('border edges (split by border-touching lines) span the square [-16,16]^2', () => {
     const borders = cp.edges_vertices.filter((_, i) => cp.edges_assignment[i] === 'B');
-    expect(borders.length).toBe(4);
+    expect(borders.length).toBe(11);
     const xs = cp.vertices_coords.map((p) => p[0]);
     const ys = cp.vertices_coords.map((p) => p[1]);
     expect(Math.min(...xs)).toBe(-16);

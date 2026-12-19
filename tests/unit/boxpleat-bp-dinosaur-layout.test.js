@@ -32,18 +32,27 @@ describe('BP dinosaur layout (T-066)', () => {
     for (const f of flaps) expect(f.width).toBe(0);
   });
 
-  test('stretches: 1,2 / 2,4 / 4,5 (BP live oracle); each 1 config / 2 patterns', () => {
+  test('stretches: 1,2 / 1,3,4 / 2,5 (BP live oracle)', () => {
     const t = DL.buildDinosaurTree();
     const js = JT.computeJunctions(t).filter((j) => j.$valid);
     const sts = S.buildStretches(js);
-    expect(sts.map((s) => s.id).sort()).toEqual(['1,2', '2,4', '4,5']);
+    expect(sts.map((s) => s.id).sort()).toEqual(['1,2', '1,3,4', '2,5']);
+    const out = {};
     for (const st of sts) {
       const repo = new C.Repository(st.junctions, t);
       repo.$complete();
-      expect(repo.$configurations.length).toBe(1);
-      const cfg = repo.$configurations[0];
-      expect(cfg.$partitions.length).toBe(1);
-      expect(cfg.$patterns.length).toBe(2);
+      out[st.id] = repo.$configurations.map((c) => ({
+        parts: c.$partitions.length,
+        pats: c.$patterns.length,
+      }));
     }
+    expect(out['1,2']).toEqual([{ parts: 1, pats: 1 }]);
+    expect(out['2,5']).toEqual([{ parts: 1, pats: 2 }]);
+    // 2-junction stretch (bridge): BP oracle patterns 1 / 2 / 1
+    expect(out['1,3,4']).toEqual([
+      { parts: 2, pats: 1 },
+      { parts: 2, pats: 2 },
+      { parts: 1, pats: 1 },
+    ]);
   });
 });

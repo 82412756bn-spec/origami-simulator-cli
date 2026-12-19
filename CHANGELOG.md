@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.100.0] - 2026-12-19
+
+### feat(boxpleat/bp): spanBound 剪枝 + hasOverlappingDevices 边界语义 + 恐龙 layout 升级（4 junctions）
+
+- 新增 `src/boxpleat/bp/spanBound.js`（`createSpanBounds` / `checkSpanBounds`，移植 generators/spanBound.ts）并接入 `patternGenerator`
+- `Gadget.$contour` 改为缓存（对齐 BP 的 `Cache`；spanBound 的 companions 过滤依赖引用相等）
+- `pathsOverlap(p1,p2,{edgeContact})`：`hasOverlappingDevices` 额外把**共线共享边**视为 overlap
+  → stretch 1,3,4 的 config patterns 变为 **1 / 2 / 1**，与 BP live oracle 一致
+- `dinosaur-layout.json` 升级为 4-junction 布局：
+  - `pos = [(0,0),(-7,-6),(-3,-1),(4,-6),(-2,-14),(-9,9)]`, radii `[3,5,4,4,4,4]`
+  - junctions `1-2, 1-4, 2-5, 3-4` → stretches `1,2` / `1,3,4`(2-junction) / `2,5`
+- 重新用 BP oracle 生成恐龙 CP → FOLD：**203 V / 370 E**，M 93 / V 80 / B 11 / U 186，**169 faces**；`origami pipeline` **PASS**
+- 测试 92 passed（22 suites）
+
 ## [2.99.0] - 2026-12-19
 
 ### fix(boxpleat/bp): `_processDetour` 补上 piece shift/offset（BP 行为）
