@@ -26,6 +26,13 @@ class Piece {
     this.detours = data.detours;
     this.shift = data.shift;
     this._offset = { x: 0, y: 0 };
+    this._pointsCache = null;
+    this._shapeCache = null;
+  }
+
+  _clearCaches() {
+    this._pointsCache = null;
+    this._shapeCache = null;
   }
 
   get sx() { return this.oy + this.u + this.v; }
@@ -34,6 +41,7 @@ class Piece {
   /** BP Piece.$offset(o): the gadget-level offset (mutable) */
   $offset(o) {
     this._offset = o || { x: 0, y: 0 };
+    this._clearCaches();
   }
 
   /** BP Piece.$direction: direction vector of axis-parallel creases */
@@ -44,11 +52,13 @@ class Piece {
 
   $clearDetour() {
     this.detours = undefined;
+    this._clearCaches();
   }
 
   $addDetour(detour) {
     if (!this.detours) this.detours = [];
     this.detours.push(detour);
+    this._clearCaches();
   }
 
   get $isDetourValid() {
@@ -69,38 +79,46 @@ class Piece {
     ];
   }
 
-  /** 4 contour points (BP Piece._points: shift + gadget offset) */
+  /** 4 contour points (BP Piece._points: cached, same Point objects) */
   get $points() {
+    if (this._pointsCache) return this._pointsCache;
     const { ox, oy, u, v } = this;
     const sh = this.shift || { x: 0, y: 0 };
     const off = this._offset || { x: 0, y: 0 };
     const dx = sh.x + off.x;
     const dy = sh.y + off.y;
     const add = (p) => new Point(p.x + dx, p.y + dy);
-    return [
+    this._pointsCache = [
       add({ x: 0, y: 0 }),
       add({ x: u, y: ox + u }),
       add({ x: oy + u + v, y: ox + u + v }),
       add({ x: oy + v, y: v }),
     ];
+    return this._pointsCache;
   }
 
-  /** BP Piece.$shape: contour + ridges after applying detours */
+  /** BP Piece.$shape: contour + ridges after applying detours (cached) */
   get $shape() {
+    if (this._shapeCache) return this._shapeCache;
     const contour = this.$points.concat();
     const ridges = toLines(contour);
     if (this.detours) {
       for (const detour of this.detours) this._processDetour(ridges, contour, detour);
     }
-    return { contour, ridges };
+    this._shapeCache = { contour, ridges };
+    return this._shapeCache;
   }
 
-  /** anchors: 1 and 3 exist only if the contour still contains those points */
+  /** anchors: 1 and 3 exist only if the contour still contains those points (reference, as BP) */
   get $anchors() {
     const p = this.$points;
     const { contour } = this.$shape;
-    const has = (pt) => contour.some((c) => c.eq(pt));
-    return [p[0], has(p[1]) ? p[1] : null, p[2], has(p[3]) ? p[3] : null];
+    return [
+      p[0],
+      contour.includes(p[1]) ? p[1] : null,
+      p[2],
+      contour.includes(p[3]) ? p[3] : null,
+    ];
   }
 
   /** BP Piece._processDetour */
@@ -146,6 +164,7 @@ class Piece {
     this.oy /= by;
     this.u /= by;
     this.v /= by;
+    this._clearCaches();
     return this;
   }
 
@@ -159,6 +178,7 @@ class Piece {
         c.map((p) => ({ x: sx - p.x, y: sy - p.y }))
       );
     }
+    this._clearCaches();
   }
 
   toJSON() {

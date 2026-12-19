@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.89.0] - 2026-12-18
+
+### fix(boxpleat/bp): Piece.$points/$shape 缓存 + $anchors 改回引用相等（对齐 BP）
+
+- 发现偏差：BP `getIdentical(contour, p)` 用 `contour.includes(p)`（**引用相等**），而我们的 `$points` 每次返回新 Point 对象，所以之前用了 `.eq` 等值比较
+- 修正：
+  - `Piece.$points` / `Piece.$shape` 改为实例级缓存（同一批 Point 引用），`$shrink/$reverse/$offset/$addDetour/$clearDetour` 时清缓存
+  - `Piece.$anchors` 改回 `contour.includes(p[1])` / `includes(p[3])`
+- 结果：kamiya gadget 的 anchor 现在按 BP 语义为 `[null...]`（anchor1 由 eq 命中变 false）
+- 但 threeFlap 集成仍 0 pattern：
+  - SIMPLE join 条件仍失败（int=(4.625,1.875), pt=(9,5), bv=(10,10)，int−pt 不平行 bv）
+  - PERFECT 仍被 precondition 拒（方向不平行）
+  - 所有 rank 8/9 计划都试过 → 0 config
+- 测试 69 passed（boxpleat 14 suites）
+
 ## [2.88.0] - 2026-12-18
 
 ### feat(boxpleat/bp): Joiner 部分移植（joinee/joineeBuilder/joinLogic/simpleJoinLogic/joinCandidate）
