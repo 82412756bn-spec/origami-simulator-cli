@@ -1,0 +1,13 @@
+{
+  "name": "dinosaur-bp-layout",
+  "note": "First BP-style layout for the dinosaur stick figure (T-066). Point flaps (width=0,height=0) at integer positions; radius = stick length from src/boxpleat/dinosaur.json. Verified with BP Studio live oracle: stretches 1,2 / 2,4 / 4,5, each 1 config / 2 patterns.",
+  "root": 0,
+  "flaps": [
+    { "id": 1, "name": "head", "x": 7, "y": 3, "radius": 3 },
+    { "id": 2, "name": "tail", "x": 0, "y": 8, "radius": 5 },
+    { "id": 3, "name": "leg_fl", "x": -5, "y": 7, "radius": 4 },
+    { "id": 4, "name": "leg_fr", "x": -8, "y": 0, "radius": 4 },
+    { "id": 5, "name": "leg_bl", "x": -4, "y": -7, "radius": 4 },
+    { "id": 6, "name": "leg_br", "x": 6, "y": -5, "radius": 4 }
+  ]
+}

@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.97.0] - 2026-12-19
+
+### feat(boxpleat/bp): 恐龙 BP 风格 layout（flap 位置/尺寸，对接 BP flap 模型）
+
+- 新增 `src/boxpleat/bp/dinosaur-layout.json`：
+  - 6 个 point flap（width=0,height=0），radius = dinosaur.json 的 stick 长度（head 3, tail 5, legs 4×4）
+  - 位置：head(7,3), tail(0,8), leg_fl(-5,7), leg_fr(-8,0), leg_bl(-4,-7), leg_br(6,-5)
+- 新增 `src/boxpleat/bp/dinosaurLayout.js`：`toBPInput()`（edges+flaps）/ `buildDinosaurTree()`
+- **BP live oracle 验证**：stretches = `['1,2','2,4','4,5']`（各 1 junction），每个 1 config / 1 partition / 2 patterns ✓
+  - 随机环形布局搜索（20k/60k 采样）得到的最新 BP-valid 布局（最多 3 个 valid junction）
+- 测试 +3 → boxpleat 20 suites / 88 tests passed
+
 ## [2.96.0] - 2026-12-19
 
 ### feat(boxpleat/bp): baseJoin / standardJoin 移植
