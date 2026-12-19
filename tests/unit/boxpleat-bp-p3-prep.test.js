@@ -33,6 +33,21 @@ describe('BP geometry: Line', () => {
   });
 });
 
+describe('BP Line.$subtract / $distinct', () => {
+  test('subtract a sub-segment splits the line', () => {
+    const l1 = new Line(new Point(0, 0), new Point(4, 0));
+    const l2 = new Line(new Point(1, 0), new Point(2, 0));
+    const res = Line.$subtract([l1], [l2]).map((l) => l.toString());
+    expect(res).toEqual(['(0, 0),(1, 0)', '(2, 0),(4, 0)']);
+  });
+
+  test('$distinct removes duplicate lines', () => {
+    const a = new Line(new Point(0, 0), new Point(1, 1));
+    const b = new Line(new Point(1, 1), new Point(0, 0));
+    expect(Line.$distinct([a, b]).length).toBe(1);
+  });
+});
+
 describe('BP rationalPath helpers', () => {
   test('toLines closes the loop', () => {
     const path = [new Point(0, 0), new Point(1, 0), new Point(1, 1)];

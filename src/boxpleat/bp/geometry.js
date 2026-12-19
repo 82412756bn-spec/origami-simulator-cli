@@ -231,6 +231,72 @@ class Line {
     return [this.p1, this.p2];
   }
 
+  /** Remove duplicates from an array of lines (BP Line.$distinct) */
+  static $distinct(lines) {
+    const signatures = new Set();
+    return lines.filter((l) => {
+      const signature = l.toString();
+      if (signatures.has(signature)) return false;
+      signatures.add(signature);
+      return true;
+    });
+  }
+
+  /** Remove all overlapping parts with line set l2 from line set l1 (BP Line.$subtract) */
+  static $subtract(l1, l2) {
+    const result = [];
+    const slopeMap = new Map();
+    for (const l of l2) {
+      const slope = l.$slope;
+      if (!slopeMap.has(slope)) slopeMap.set(slope, []);
+      slopeMap.get(slope).push(l);
+    }
+    for (const l of l1) {
+      const slope = l.$slope;
+      if (!slopeMap.has(slope)) result.push(l);
+      else result.push(...l._cancel(slopeMap.get(slope)));
+    }
+    return result;
+  }
+
+  _cancel(set) {
+    let result = [this];
+    for (const l2 of set) {
+      const next = [];
+      for (const l1 of result) next.push(...l1._cancelCore(l2));
+      result = next;
+    }
+    return result;
+  }
+
+  *_cancelCore(l) {
+    const a = this.$contains(l.p1, true);
+    const b = this.$contains(l.p2, true);
+    const c = l.$contains(this.p1, true);
+    const d = l.$contains(this.p2, true);
+
+    if (c && d) return;
+
+    if (!a && !b) {
+      yield this;
+    } else if (a && b) {
+      const l11 = new Line(this.p1, l.p1);
+      const l12 = new Line(this.p1, l.p2);
+      const l21 = new Line(this.p2, l.p1);
+      const l22 = new Line(this.p2, l.p2);
+      if (l11.$isDegenerated) yield l22;
+      else if (l12.$isDegenerated) yield l21;
+      else if (l21.$isDegenerated) yield l12;
+      else if (l22.$isDegenerated) yield l11;
+      else if (l11.$contains(l.p2)) { yield l12; yield l21; }
+      else { yield l11; yield l22; }
+    } else {
+      const p1 = a ? l.p1 : l.p2;
+      const p2 = d ? this.p1 : this.p2;
+      if (!p1.eq(p2)) yield new Line(p1, p2);
+    }
+  }
+
   $transform(fx, fy) { return new Line(this.p1.$transform(fx, fy), this.p2.$transform(fx, fy)); }
 
   $add(v) { return new Line(this.p1.$add(v), this.p2.$add(v)); }

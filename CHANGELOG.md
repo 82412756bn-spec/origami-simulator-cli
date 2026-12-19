@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.104.0] - 2026-12-19
+
+### feat(boxpleat/bp): Line.$distinct / $subtract 移植（drawRidges 前置）
+
+- `geometry.js`：`Line.$distinct`、`Line.$subtract`（+ `_cancel` / `_cancelCore`）
+  - 对同斜率线做线段减法（拆段/去包含）
+- 测试 +2（0-4 线段减去 1-2 → (0,1)+(2,4)；distinct 去重）
+- boxpleat 22 suites / 95 tests passed
 ## [2.103.0] - 2026-12-19
 
 ### feat(boxpleat/bp): 恐龙 CP 的 maekawa-fixed 变体（12 边翻转）
