@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.98.0] - 2026-12-19
+
+### feat(boxpleat/bp): 恐龙 CP 产出（BP oracle getCP → FOLD）+ 管线验证
+
+- 用 BP Studio 引擎（live oracle，`LayoutController.getCP(square [-16,16]^2)`）为
+  `dinosaur-layout.json` 生成 crease pattern → 转为 FOLD：
+  `src/boxpleat/bp/dinosaur-cp.fold`
+  - **213 V / 378 E**；assignments M 87 / V 86 / B 4 / U(auxiliary-hinge) 201
+  - `extractPlanarFaces` 补 `faces_vertices` → **168 faces**
+- 验证：
+  - `origami kawasaki`：40/40 顶点在 ±5° 内 ✓
+  - `origami maekawa`：37/40（3 个顶点 M=5/V=5，来自未赋值的 auxiliary hinge 线）
+  - `origami pipeline`：**PASS**（G1 ✓ G5 faces 168 ✓ G6 deliver ✓；G2–G4 因 detectCurved 判 N/A，
+    4 个 deg2 转角 >5°）
+- 测试 +3 → boxpleat 21 suites / 91 tests passed
 ## [2.97.0] - 2026-12-19
 
 ### feat(boxpleat/bp): 恐龙 BP 风格 layout（flap 位置/尺寸，对接 BP flap 模型）

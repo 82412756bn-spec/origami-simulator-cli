@@ -74,3 +74,10 @@ a single 6-flap star is rejected. Our dinosaur star needs rivers/joints
   our stick-figure star + rectangle packing. We may need to map our packing
   to their "flap positions and sizes" input.
 - Time estimate: P0–P2 is a few sessions; P3–P5 larger. Not attempted yet.
+
+P2–P3 status (v2.90–2.98): threeFlap / bridge / split-join / fan / base+standard join
+oracles all match BP live oracle. Dinosaur BP layout (dinosaur-layout.json) →
+BP `LayoutController.getCP` produces the crease pattern (378 lines → FOLD
+`src/boxpleat/bp/dinosaur-cp.fold`, 213 V / 378 E / 168 faces); our
+`origami pipeline` on it: PASS (G2–G4 N/A — detectCurved flags 4 deg2 turns>5°;
+standalone `kawasaki` 40/40 OK, `maekawa` 37/40).
