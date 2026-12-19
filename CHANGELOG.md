@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.84.0] - 2026-12-18
+
+### feat(boxpleat/bp): joint plans / rank 移植（searchUtils/plan.ts + rank.ts）
+
+- `src/boxpleat/bp/plan.js`：
+  - `JoinStrategy` / `GadgetStrategy` 枚举、`RELAY_RANK` / `JOIN_RANKS` / `HALF_INTEGRAL_CONNECTION_RANK`(8) / `UNIVERSAL_CONNECTION_RANK`(9) / `MAX_CONNECTION_RANK`
+  - `resolveJoinRank` / `STRUCTURES` / `getRelays` / `isOddArea` / `product` / `getRank` / `createPlans` / `sortByWidth` / `createJointPlans`
+- threeFlap joint（sizes (1,5)、(4,2)）实测：**14 plans**，min rank **8**（HALFINTEGRAL），最高级 plan：kept[0,1] + PERFECT join + gadgets [HALFINTEGRAL, undefined]
+- 测试 +4 → boxpleat 10 suites / 56 tests passed
+- 下一步：joiner（simpleJoinLogic/joinLogic/joinCandidate/joinee）才能真正合并 overlap 产出 1 config / 1 pattern
+
 ## [2.83.0] - 2026-12-18
 
 ### feat(boxpleat/bp): ConfigGeneratorContext 重构 + PositioningContext 链检查（singleMode）
