@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.90.0] - 2026-12-19
+
+### feat(boxpleat/bp): GeneralConfigGeneratorContext 单 joint 路径 + threeFlap oracle 全中
+
+- 用 `npx tsx --tsconfig test/tsconfig.json` 直接跑 BP Studio 源码当**活 oracle**（不用装全量依赖）
+  - BP 输出：stretch "1,2,3"（2 junctions，oriented JSON：junction(2,3) 经 `$toOrientedJSON(f)` 互换 c[0]/c[2]）
+  - 结果：1 config / 1 partition（SIMPLE join、overlap oy 5→4）/ 1 pattern valid / 1 device / 2 gadgets
+- 关键发现：该 config 不是来自 plan（rank 8/9），而是 **rank 3 的 `_searchRelayJoin`**（strategy=SIMPLE，`o.oy -= n`）：
+  - `$search` 的顺序：plans → splitCount==0 → rank>RELAY_RANK 时 `_searchRelayJoin(overlaps, rank-1)`
+- 新增 `src/boxpleat/bp/generalContext.js`：
+  - `GeneralConfigGeneratorContext`（joints 分组、maxRank、`$rankCombination`、`$search`、`_makePlan/_applyPlan/_joinOverlaps/_searchRelayJoin`）
+  - `generalConfigGenerator`（rank 0..maxRank，$first 语义）
+  - `configuration.js` 的 `configGenerator` 在 junctions>1 时走 general
+- **threeFlap oracle 验证**：1 config / 1 pattern(valid) / 1 device / 2 gadgets；overlaps 与 gadget JSON 与 BP 输出**逐字节一致**
+- 测试 +3 → boxpleat 15 suites / 72 tests passed
+- 未移植：stretch 分组（多 stretch）、2-joint bridge、split join、fan、base/standard join
+
 ## [2.89.0] - 2026-12-18
 
 ### fix(boxpleat/bp): Piece.$points/$shape 缓存 + $anchors 改回引用相等（对齐 BP）

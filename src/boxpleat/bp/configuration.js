@@ -457,7 +457,8 @@ function* configGenerator(repo) {
     const context = new ConfigGeneratorContext(repo);
     yield* singleConfigGenerator(context, 0);
   } else {
-    throw new Error('general (multi-junction) config generator not ported');
+    const { generalConfigGenerator } = require('./generalContext');
+    yield* generalConfigGenerator(repo);
   }
 }
 
