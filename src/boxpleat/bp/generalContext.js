@@ -89,7 +89,7 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
     if (this._joints.length > 2) return false;
     const sizes = this._joints.map((j) => j.items.length);
     if (sizes.some((n) => n !== 2 && n !== FAN_SIZE)) return false;
-    return this._joints.length === 1; // 2-joint bridge case not ported
+    return this._joints.length === 1 || findBridge(this._joints) !== undefined;
   }
 
   *$rankCombination(targetRank, ranks = []) {
@@ -106,7 +106,10 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
   }
 
   *$search(ranks) {
-    if (this._joints.length > 1) return; // bridged case not ported
+    if (this._joints.length > 1) {
+      yield* this._searchBridged(ranks);
+      return;
+    }
     const joint = this._joints[0];
     const rank = ranks[0];
 
@@ -128,6 +131,32 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
       }
     } else if (rank >= splitCount) {
       // _searchSplitJoin not ported
+    }
+  }
+
+  *_searchBridged(ranks) {
+    const bridge = findBridge(this._joints);
+    if (bridge === undefined) return;
+    const choices = this._joints.map((joint, k) => {
+      if (!joint.plans) joint.plans = PL.createJointPlans(sortItems(joint.items, joint));
+      const sortedItems = sortItems(joint.items, joint);
+      const i = sortedItems.findIndex((item) => item.index === bridge);
+      return filterBridgePlans(joint.plans, i, ranks[k]);
+    });
+    for (const plans of PL.product(choices)) {
+      const overlaps = this.repo.junctions.map((j, i) => this.$toOverlap(j, i));
+      const partitions = [];
+      let ok = true;
+      for (const [k, joint] of this._joints.entries()) {
+        const list = joint.items.map((item) => overlaps[item.index]);
+        const applied = this._applyPlan(joint, plans[k], list);
+        if (!applied) { ok = false; break; }
+        partitions.push(...applied);
+      }
+      if (!ok) continue;
+      const rest = overlaps[bridge];
+      if (rest.ox <= 0 || rest.oy <= 0 || PL.isOddArea(rest)) continue;
+      yield this.$make(mergePartitions(overlaps, partitions));
     }
   }
 
@@ -216,6 +245,31 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
   }
 }
 
+/** BP findBridge: the single junction index shared by two joints */
+function findBridge(joints) {
+  const [j1, j2] = joints;
+  const indices = j1.items
+    .map((item) => item.index)
+    .filter((i) => j2.items.some((item) => item.index === i));
+  return indices.length === 1 ? indices[0] : undefined;
+}
+
+/** BP mergePartitions */
+function mergePartitions(overlaps, partitions) {
+  const result = partitions.filter((p) => p.length > 1).map((p) => p.slice());
+  for (const o of overlaps) {
+    if (!result.some((p) => p.includes(o))) result.push([o]);
+  }
+  return result.map((p) => ({ overlaps: p }));
+}
+
+/** BP filterBridgePlans */
+function filterBridgePlans(plans, index, rank) {
+  return plans.filter((plan) =>
+    plan.rank === rank && !plan.relayedJoin &&
+    !plan.kept.includes(index) && plan.gadgets[index] === undefined);
+}
+
 function getJointCorner(joint) {
   const j = joint.items[0].junction;
   return j.c[0].e === joint.nodeId ? Direction.UR : Direction.LL;
@@ -250,4 +304,7 @@ module.exports = {
   getJointCorner,
   sortItems,
   convertIndex,
+  findBridge,
+  mergePartitions,
+  filterBridgePlans,
 };

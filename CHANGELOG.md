@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.92.0] - 2026-12-19
+
+### feat(boxpleat/bp): 2-joint bridge 移植（findBridge / _searchBridged / mergePartitions / filterBridgePlans）
+
+- `generalContext.js`：
+  - `findBridge` / `mergePartitions` / `filterBridgePlans`
+  - `_searchBridged(ranks)`（两组 joint plans 的笛卡尔积、`$applyPlan` 两处、bridge rest 检查 ox/oy>0 且非奇面积）
+  - `$checkPreconditions` 放宽为 `_joints.length==1 || findBridge(...) !== undefined`
+- bridge oracle（bridge.spec.ts 第一例）：
+  - `(0,1,10),(0,2,10),(0,3,1)` + flaps (0,0),(16,16),(9,7)
+  - 命中 **1 config**，partitions = `0:2x2`、`1:2x4`、`2:4x2` ✓（与 BP 输出一致）
+- **遗留差异**： BP 输出 6 patterns，我们 12；
+  - 我们的 config 第三个 partition 带 UNIVERSAL gadget（BP 该 config 无 gadget）
+  - 推测原因：未移植 `Pattern` 的 device `$init` + `hasOverlappingDevices` + span bounds 剪枝 → Pattern 校验过宽
+- 测试 +2 → boxpleat 16 suites / 76 tests passed
+- 尚未移植：split join、fan、baseJoin/standardJoin、恐龙 BP layout
+
 ## [2.91.0] - 2026-12-19
 
 ### feat(boxpleat/bp): stretch 分组移植（tasks/stretch.ts）
