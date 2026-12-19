@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.112.0] - 2026-12-19
+
+### feat(boxpleat/bp): invasion.ts 移植 + ValidJunction.$invasion
+
+- `junction.js`：`$invasion`（`_computeInvasion` / `_isSmall` / `_makeInvasion`）
+- `invasion.js`：`updateInvasions` / `getInvasions` / `fitsAt` / `carveLeaf` / `expandOuter` / `span`
+- 测试 +3 → boxpleat 26 suites / 114 tests passed
 ## [2.111.0] - 2026-12-19
 
 ### feat(boxpleat/bp): contour/expand.ts + carve.ts 移植（tracing 前置）

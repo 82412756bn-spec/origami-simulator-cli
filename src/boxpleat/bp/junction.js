@@ -41,6 +41,32 @@ class ValidJunction {
     this.$q2 = { id: b.id, q: oppDir(data.dir) };
   }
 
+  /** BP ValidJunction.$invasion (a small flap inside a large flap's territory) */
+  get $invasion() {
+    if (this._invasion === undefined) this._invasion = this._computeInvasion();
+    return this._invasion || undefined;
+  }
+
+  _computeInvasion() {
+    const [a, b] = [this.$a, this.$b];
+    const rA = a.$dist - this.$lca.$dist;
+    const rB = b.$dist - this.$lca.$dist;
+    if (this._isSmall(a, rA)) return this._makeInvasion(b, -1);
+    if (this._isSmall(b, rB)) return this._makeInvasion(a, 1);
+    return null;
+  }
+
+  _isSmall(flap, r) {
+    const [t, right, bottom, l] = flap.$AABB.$toValues();
+    return right - l + 2 * r < this.$o.x || t - bottom + 2 * r < this.$o.y;
+  }
+
+  _makeInvasion(flap, sign) {
+    const q = sign === 1 ? this.$q1.q : this.$q2.q;
+    const invader = sign === 1 ? this.$b : this.$a;
+    return { flap, invader, q, o: this.$o };
+  }
+
   toJSON() {
     return {
       a: this.$a.id,
