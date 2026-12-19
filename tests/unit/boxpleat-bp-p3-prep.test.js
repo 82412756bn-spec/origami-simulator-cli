@@ -71,8 +71,15 @@ describe('simplified polygon overlap test', () => {
     expect(pathsOverlap(square(0, 0, 2), square(5, 5, 2))).toBe(false);
   });
 
-  test('adjacent (touching edge) squares -> true (share boundary)', () => {
-    expect(pathsOverlap(square(0, 0, 2), square(2, 0, 2))).toBe(true);
+  test('adjacent (touching edge) squares -> false (BP Overlap semantics: boundary-only contact is NOT overlap)', () => {
+    expect(pathsOverlap(square(0, 0, 2), square(2, 0, 2))).toBe(false);
+  });
+
+  test('shared vertex only -> false; positive-area intersection -> true', () => {
+    const a = [new Point(0, 0), new Point(2, 0), new Point(2, 2), new Point(0, 2)];
+    const b = [new Point(2, 2), new Point(4, 2), new Point(4, 4), new Point(2, 4)];
+    expect(pathsOverlap(a, b)).toBe(false);
+    expect(pathsOverlap(square(0, 0, 2), square(1.5, 1.5, 2))).toBe(true);
   });
 
   test('contained square -> true', () => {

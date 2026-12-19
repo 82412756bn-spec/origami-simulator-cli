@@ -21,6 +21,7 @@ const {
 } = require('./configuration');
 const PL = require('./plan');
 const { relayOntoKept } = require('./relay');
+const SJ = require('./splitJoin');
 
 const MAX_CONNECTION_RANK = PL.MAX_CONNECTION_RANK;
 const RELAY_RANK = PL.RELAY_RANK;
@@ -130,7 +131,7 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
         yield this.$make([partition]);
       }
     } else if (rank >= splitCount) {
-      // _searchSplitJoin not ported
+      yield* this._searchSplitJoin(joint, rank - splitCount);
     }
   }
 
@@ -201,6 +202,46 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
       return sorted.map((o) => [o]);
     }
     return null; // fan ordering not ported
+  }
+
+  *_searchJoinPartitions(factory, rank) {
+    yield* this._searchJoin(factory(), rank);
+    if (rank > 2) yield* this._searchRelayJoin(factory(), rank - 1);
+  }
+
+  *_searchJoin(overlaps, rank) {
+    const strategy = PL.resolveJoinRank(rank);
+    if (!strategy) return;
+    const [o1, o2] = overlaps;
+    this._joinOverlaps(o1, o2, strategy);
+    yield { overlaps };
+  }
+
+  *_searchSplitJoin(joint, rank) {
+    if (!joint.splitItems) {
+      joint.splitItems = joint.items.map((i) => SJ.toSplitItems(i, joint.nodeId));
+    }
+    for (const item1 of joint.splitItems[0]) {
+      for (const item2 of joint.splitItems[1]) {
+        if (item1.split && item1.split.isHorizontal === (item2.split && item2.split.isHorizontal)) {
+          continue;
+        }
+        if (!item1.split && !item2.split) continue;
+        const o1 = item1.overlap;
+        const o2 = item2.overlap;
+        if (SJ.cover(o1, o2) || SJ.cover(o2, o1)) continue;
+        if (SJ.isRelayedOntoJoin(item1, item2) && SJ.isRelayedOntoJoin(item2, item1)) continue;
+        const joins = this._searchJoinPartitions(() => clone([o1, o2]), rank);
+        for (const join of joins) {
+          const partitions = [join];
+          const remain1 = SJ.getExposedPart(item1, item2, join);
+          const remain2 = SJ.getExposedPart(item2, item1, join);
+          if (remain1) partitions.push(remain1);
+          if (remain2) partitions.push(remain2);
+          yield this.$make(partitions);
+        }
+      }
+    }
   }
 
   * _searchRelayJoin(overlaps, rank) {

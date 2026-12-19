@@ -279,6 +279,34 @@ class Gadget {
     return g;
   }
 
+  /** BP Gadget.$setupConnectionSlack */
+  $setupConnectionSlack(g, q1, q2, obstacles, companions = []) {
+    this.$addSlack(q1, this.$getConnectionSlack(g, q1, q2, obstacles, companions));
+  }
+
+  /** BP Gadget.$getConnectionSlack */
+  $getConnectionSlack(g, q1, q2, obstacles, companions = []) {
+    const { pathsOverlap } = require('./path');
+    const { Fraction } = require('./fraction');
+    const f = q1 === 0 ? 1 : -1;
+    const step = new Vector(f, f);
+    const slackF = new Fraction(this._getSlack(q1) + g._getSlack(q2));
+    const v = g.$anchorMap[q2][0].$sub(Point.ZERO).$add(step.$scale(slackF));
+    const c0_shift = v.$add(Point.ZERO.$sub(this.$anchorMap[q1][0]));
+    const shiftPath = (path, vec) => path.map((p) => p.$add(vec));
+    let c1 = shiftPath(this.$contour, c0_shift);
+    let others = companions.map((c) => shiftPath(c, c0_shift));
+    const collides = (c) => obstacles.some((o) => pathsOverlap(c, o));
+    let s = 0;
+    while (collides(c1) || others.some(collides)) {
+      c1 = shiftPath(c1, step);
+      others = others.map((c) => shiftPath(c, step));
+      s++;
+      if (s > 1000) break;
+    }
+    return s;
+  }
+
   /** BP Gadget.$intersects(p, v): does the ray from p in direction v hit contour */
   $intersects(p, v) {
     const lines = toLines(this.$contour);

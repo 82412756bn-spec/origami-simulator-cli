@@ -84,16 +84,59 @@ function pointInPolygon(p, poly) {
 }
 
 /** Whether two simple polygons overlap (share any point of interior/boundary) */
+/** proper crossing: segments intersect at an interior point of both */
+function properCross(a1, a2, b1, b2) {
+  const o1 = orient(a1.x, a1.y, a2.x, a2.y, b1.x, b1.y);
+  const o2 = orient(a1.x, a1.y, a2.x, a2.y, b2.x, b2.y);
+  const o3 = orient(b1.x, b1.y, b2.x, b2.y, a1.x, a1.y);
+  const o4 = orient(b1.x, b1.y, b2.x, b2.y, a2.x, a2.y);
+  return o1 * o2 < 0 && o3 * o4 < 0;
+}
+
+function onBoundary(p, poly) {
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const o = orient(a.x, a.y, b.x, b.y, p.x, p.y);
+    if (o === 0 && onSegment(a.x, a.y, b.x, b.y, p.x, p.y)) return true;
+  }
+  return false;
+}
+
+function strictlyInside(p, poly) {
+  return pointInPolygon(p, poly) && !onBoundary(p, poly);
+}
+
+function centroid(poly) {
+  let x = 0, y = 0;
+  for (const p of poly) { x += p.x; y += p.y; }
+  return { x: x / poly.length, y: y / poly.length };
+}
+
+/**
+ * Whether two simple polygons overlap with positive interior area.
+ * Boundary-only contact (shared vertex/edge) is NOT counted as overlap
+ * (matches BP Studio's sweep-line Overlap.$test semantics).
+ */
 function pathsOverlap(p1, p2) {
   for (let i = 0; i < p1.length; i++) {
     const a1 = p1[i], a2 = p1[(i + 1) % p1.length];
     for (let j = 0; j < p2.length; j++) {
       const b1 = p2[j], b2 = p2[(j + 1) % p2.length];
-      if (segIntersect(a1, a2, b1, b2)) return true;
+      if (properCross(a1, a2, b1, b2)) return true;
     }
   }
-  if (pointInPolygon(p1[0], p2)) return true;
-  if (pointInPolygon(p2[0], p1)) return true;
+  for (const v of p1) if (strictlyInside(v, p2)) return true;
+  for (const v of p2) if (strictlyInside(v, p1)) return true;
+  if (strictlyInside(centroid(p1), p2)) return true;
+  if (strictlyInside(centroid(p2), p1)) return true;
+  for (let i = 0; i < p1.length; i++) {
+    const a = p1[i], b = p1[(i + 1) % p1.length];
+    if (strictlyInside({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, p2)) return true;
+  }
+  for (let i = 0; i < p2.length; i++) {
+    const a = p2[i], b = p2[(i + 1) % p2.length];
+    if (strictlyInside({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, p1)) return true;
+  }
   return false;
 }
 

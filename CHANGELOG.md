@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.94.0] - 2026-12-19
+
+### feat(boxpleat/bp): split join 全通（_searchSplitJoin / doubleRelay / 2-device 定位 / overlap 语义修正）
+
+- 新增 `src/boxpleat/bp/splitJoin.js`（`cover / toSplitItems / forJoining / isRelayedOntoJoin / getExposedPart / replaceIntersectionCorner`）
+- `generalContext.js`：`_searchSplitJoin` + `_searchJoinPartitions` + `_searchJoin`；relayedJoin 守卫
+- `configuration.js`：
+  - `doubleRelay` 切割循环（原只保留奇面积返回路径）
+  - `singleJunctionPositioner` 补 **2-device** case（`devices[1].$offset = sx - g2.widthSpan - g1.rx(o2.c[0].q, 0)`）
+  - `PositioningContext._setupSlackForOverlap`（内部角 → slack）
+  - `Gadget.$setupConnectionSlack / $getConnectionSlack`
+- **`pathsOverlap` 语义修正**：BP 的 `Overlap.$test` 只算**正面积交叠**，边界相切/公共边不算；我们原来 `segIntersect` 把顶点相切也算 → slack 多推 3 格（4 而不是 1）
+  - 改为：proper crossing / 严格内部点 / centroid / 边中点 判定
+  - 影响：split 配置的 `checkJunction(0)` 由 false → true
+- **split oracle（BP live）全中**：flaps r15@(0,0)、r6@(7,20)、r5@(16,12)
+  - stretches `['1,2,3', '2,3']`
+  - stretch 1,2,3 → **1 config / 2 partitions / 1 pattern / 2 devices** ✓
+  - stretch 2,3 → **1 config / 1 partition / 2 patterns / 1 device each** ✓
+- 测试 +3（splitjoin 文件）+ 更新 overlap 语义测试 → boxpleat 17 suites / 80 tests passed
+
 ## [2.93.0] - 2026-12-19
 
 ### fix(boxpleat/bp): 补全 Pattern 校验（Device init/定位/contour + hasOverlappingDevices）+ gops memo key 修正

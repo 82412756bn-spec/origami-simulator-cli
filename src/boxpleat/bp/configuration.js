@@ -326,8 +326,41 @@ class PositioningContext {
     this.gadgets = pattern.$gadgets;
     this._slackMap = new Map();
     this._spanCache = { 0: new Map(), 2: new Map() };
-    // _setupSlackForOverlap: only corners of type `internal` matter (cuts);
-    // single-overlap configs have flap/side corners only -> no-op.
+    for (let i = 0; i < this.overlaps.length; i++) {
+      this._setupSlackForOverlap(i);
+    }
+  }
+
+  /** BP PositioningContext._setupSlackForOverlap */
+  _setupSlackForOverlap(index) {
+    const overlap = this.overlaps[index];
+    const id = convertIndex(index);
+    for (let q = 0; q < 4; q++) {
+      const corner = overlap.c[q];
+      if (corner.type !== CornerType.internal) continue;
+      const targetIndex = convertIndex(corner.e);
+      const targetOverlap = this.overlaps[targetIndex];
+      const oppositeCorner = targetOverlap.c[2 - q];
+      const mutual = oppositeCorner.type === CornerType.internal && oppositeCorner.e === id;
+
+      const g1 = this.gadgets[index];
+      const g2 = this.gadgets[targetIndex];
+      const device = this.devices.find((d) => d.$gadgets.includes(g2));
+      const obstacles = device.$gadgets.map((g) => g.$contour);
+
+      if (!mutual) {
+        const own = this.devices.find((d) => d.$gadgets.includes(g1));
+        const companions = own.$gadgets.filter((g) => g !== g1).map((g) => g.$contour);
+        g1.$setupConnectionSlack(g2, q, corner.q, obstacles, companions);
+      } else {
+        const tx1 = g1.widthSpan + g2.rx(q, corner.q);
+        const tx2 = g2.widthSpan + g1.rx(2 - q, (corner.q + 2) % 4);
+        if (tx2 > tx1) this._slackMap.set(corner, tx2 - tx1);
+        if (device.$gadgets.length > 1) {
+          g1.$setupConnectionSlack(g2, q, corner.q, obstacles);
+        }
+      }
+    }
   }
 
   /** BP PositioningContext.$checkJunctions(singleMode) */
@@ -434,7 +467,15 @@ function singleJunctionPositioner(context) {
     devices[0].$offset = Math.floor((sx - width) / 2);
     return true;
   }
-  // the 2-device single-junction case and >=4 are not ported yet
+
+  if (devices.length === 2) {
+    const [g1, g2] = devices.map((d) => d.$gadgets[0]);
+    const o2 = devices[1].$partition.$overlaps[0];
+    const tx = g2.widthSpan + g1.rx(o2.c[0].q, 0);
+    devices[1].$offset = sx - tx;
+    return true;
+  }
+  // >=4 devices at a single junction not ported
   return false;
 }
 
@@ -600,10 +641,27 @@ function* singleGadget(context, index, gadget) {
 }
 
 function* doubleRelay(context, index) {
-  // (only the odd-area early-return path is needed for the single-junction oracle)
   const j = context.repo.junctions[index];
-  if ((j.ox * j.oy) % 2) return;
-  // even-area double relay not ported yet
+  const make = (overlaps) => context.$make(overlaps.map((o) => ({ overlaps: [o] })), true);
+
+  if ((j.ox * j.oy) % 2) return; // Odd area won't work
+  if (j.ox < j.oy) {
+    for (let y = 1; y <= j.oy / 2; y++) {
+      const c = make(context.$cut(j, index, 0, y));
+      if (c.$pattern) {
+        yield c;
+        yield make(context.$cut(j, index, 0, j.oy - y));
+      }
+    }
+  } else {
+    for (let x = 1; x <= j.ox / 2; x++) {
+      const c = make(context.$cut(j, index, x, 0));
+      if (c.$pattern) {
+        yield c;
+        yield make(context.$cut(j, index, j.ox - x, 0));
+      }
+    }
+  }
 }
 
 function* singleConfigGenerator(context, index) {
