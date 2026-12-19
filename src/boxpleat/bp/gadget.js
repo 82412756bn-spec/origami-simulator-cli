@@ -11,6 +11,8 @@
  */
 
 const { generate, rank } = require('./gops');
+const { Point, Line } = require('./geometry');
+const { toLines, join } = require('./path');
 
 /** Direction enum ordering in BP Studio: UR=0, UL=1, LL=2, LR=3 */
 const Direction = { UR: 0, UL: 1, LL: 2, LR: 3 };
@@ -32,7 +34,7 @@ class Piece {
   get $points() {
     const { ox, oy, u, v } = this;
     const sh = this.shift || { x: 0, y: 0 };
-    const add = (p) => ({ x: p.x + sh.x, y: p.y + sh.y });
+    const add = (p) => new Point(p.x + sh.x, p.y + sh.y);
     return [
       add({ x: 0, y: 0 }),
       add({ x: u, y: ox + u }),
@@ -41,11 +43,60 @@ class Piece {
     ];
   }
 
+  /** BP Piece.$shape: contour + ridges after applying detours */
+  get $shape() {
+    const contour = this.$points.concat();
+    const ridges = toLines(contour);
+    if (this.detours) {
+      for (const detour of this.detours) this._processDetour(ridges, contour, detour);
+    }
+    return { contour, ridges };
+  }
+
+  /** anchors: 1 and 3 exist only if the contour still contains those points */
   get $anchors() {
-    // anchors 1 and 3 exist only if the contour still contains those points;
-    // without detour substitution in this port, all 4 are present.
     const p = this.$points;
-    return [p[0], p[1], p[2], p[3]];
+    const { contour } = this.$shape;
+    const has = (pt) => contour.some((c) => c.eq(pt));
+    return [p[0], has(p[1]) ? p[1] : null, p[2], has(p[3]) ? p[3] : null];
+  }
+
+  /** BP Piece._processDetour */
+  _processDetour(ridges, contour, _detour) {
+    const detour = _detour.map((p) => (p instanceof Point ? p : new Point(p.x, p.y)));
+    const start = detour[0];
+    const end = detour[detour.length - 1];
+
+    const lines = [];
+    for (let i = 0; i < detour.length - 1; i++) {
+      lines.push(new Line(detour[i], detour[i + 1]));
+    }
+
+    const l = ridges.length;
+    for (let i = 0; i < l; i++) {
+      const eq = ridges[i].p1.eq(start);
+      if (!eq && !ridges[i].$contains(start)) continue;
+
+      for (let j = 1; j < l; j++) {
+        const k = (j + i) % l;
+        if (!ridges[k].p1.eq(end) && !ridges[k].$contains(end)) continue;
+
+        const tail = k < i ? l - i : j + 1;
+        const head = j + 1 - tail;
+        const pts = detour.concat();
+        lines.push(new Line(end, ridges[k].p2));
+        if (!eq) {
+          pts.unshift(ridges[i].p1);
+          lines.unshift(new Line(ridges[i].p1, start));
+        }
+        contour.splice(i, tail, ...pts);
+        ridges.splice(i, tail, ...lines);
+        contour.splice(0, head);
+        ridges.splice(0, head);
+        return true;
+      }
+    }
+    return false;
   }
 
   $shrink(by) {
@@ -78,7 +129,8 @@ class Piece {
 
 class Gadget {
   constructor(data) {
-    this.pieces = data.pieces.map((p) => (p instanceof Piece ? p : new Piece(p)));
+    // always copy (BP: data.pieces.map(p => new Piece(p))) — pieces carry mutable state
+    this.pieces = data.pieces.map((p) => new Piece(p));
     this.offset = data.offset;
     this.anchors = data.anchors
       ? data.anchors.map((a) => (a ? { ...a } : a))
@@ -105,6 +157,16 @@ class Gadget {
       }
     }
     return out;
+  }
+
+  /** BP Gadget.$contour: join the piece contours (no cache: pieces mutate) */
+  get $contour() {
+    const p = this.pieces;
+    let contour = p[0].$shape.contour;
+    for (let i = 1; i < p.length; i++) {
+      contour = join(contour, p[i].$shape.contour);
+    }
+    return contour;
   }
 
   get widthSpan() {

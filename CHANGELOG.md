@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.86.0] - 2026-12-18
+
+### feat(boxpleat/bp): Piece.$shape（detour 处理）+ $anchors + Gadget.$contour
+
+- `gadget.js`：
+  - `Piece.$points` 改为 Point 实例
+  - `Piece.$shape`：contour + ridges，按 `_processDetour` 应用 detour（移植自 piece.ts）
+  - `Piece.$anchors`：anchors 1/3 仅当 contour 仍包含该点时存在（detour 后可能为 null）
+  - `Gadget.$contour`：join 各 piece 的 contour（不缓存，因为 piece 会变动）
+  - **修 bug**：Gadget 构造改为总是 `new Piece(p)` copy（原来对 Piece 实例直接复用 → `$reverseGPS` 会改到原 gadget 的 pieces）
+- 实测 universalGPS gadget（o=(1,7), sx=11）：
+  - p1 detour 后 contour = (0,0),(10.75,4.75),(9,2)，anchors[1] = null
+  - gadget contour = (0,0),(2,3),(10.75,4.75),(9,2)
+- 测试 +3 → boxpleat 12 suites / 61 tests passed
+
 ## [2.85.0] - 2026-12-18
 
 ### feat(boxpleat/bp): relayOntoKept 移植（searchUtils/relay.ts）
