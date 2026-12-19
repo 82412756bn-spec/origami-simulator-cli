@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.108.0] - 2026-12-19
+
+### feat(boxpleat/bp): FaceMap + resolveAxes 移植（axisParallel.ts 前置）
+
+- 新增 `src/boxpleat/bp/faces.js`（BP cp/faces.ts）：
+  - `FaceMap`：半边结构、面枚举、`$faceBeside`、`resolveAxes`、`parity`
+- 测试 +4（parity、方形内外面、hinge 方向决定 axis/phase）→ boxpleat 24 suites / 104 tests passed
 ## [2.107.0] - 2026-12-19
 
 ### feat(boxpleat/bp): subdivide 移植（faces.ts 前置）
