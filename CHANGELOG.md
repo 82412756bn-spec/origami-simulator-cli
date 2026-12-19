@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.83.0] - 2026-12-18
+
+### feat(boxpleat/bp): ConfigGeneratorContext 重构 + PositioningContext 链检查（singleMode）
+
+- `configuration.js`：
+  - 新增 `cleanUp()`（负 id → overlap 下标）、`ConfigGeneratorContext`（`$toOverlap` / `$cut` / `$make`，含 raw/singleMode 语义）
+  - `singleGadget` / `doubleRelay` / `singleConfigGenerator` 改为接收 context
+  - `Configuration` 接收 `singleMode` 参数（raw 处理）
+  - `PositioningContext` 补齐 `$checkJunctions(singleMode)` / `_checkJunction` / `_getSpan` / `_getSlack` / `_getNextIndex`
+  - `Pattern._position` 传 `$singleMode` 并修正 `isJoint = !singleMode && junctions>1`
+- threeFlap per-junction（singleMode 上下文）：
+  - j0 (ox1,oy5,sx9) → kamiya 2 pieces，1 config ✓
+  - j1 (ox1,oy1,sx3) → kamiya 2 pieces，1 config ✓
+  - j2 (ox4,oy2,sx6) → plain GOPS 1 piece，1 config ✓
+- 测试 +3（configcontext 文件）；boxpleat 9 suites / 52 tests passed
+- 尚未移植：GeneralConfigGeneratorContext / joiner（把 3 个 junction 合成 1 config 1 pattern）
+
 ## [2.82.0] - 2026-12-18
 
 ### feat(boxpleat/bp): junction 枚举（AABB 碰撞 + createJunction）+ joint 分组 + 前置条件检查

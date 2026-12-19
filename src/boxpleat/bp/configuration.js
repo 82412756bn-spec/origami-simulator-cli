@@ -73,15 +73,78 @@ function junctionToJSON(j) {
   };
 }
 
-/** BP ConfigGeneratorContext.$toOverlap (single overlap, id -> 0) */
-function toOverlap(j, parentIndex, id = 0) {
-  return {
-    id,
-    c: j.c.map((c) => ({ ...c })),
-    ox: j.ox,
-    oy: j.oy,
-    parent: parentIndex,
-  };
+/** BP cleanUp(partitions): replace negative temporary overlap ids by indices */
+function cleanUp(partitions) {
+  const idMap = new Map();
+  const overlaps = partitions.flatMap((p) => p.overlaps);
+  for (let i = 0; i < overlaps.length; i++) {
+    if (overlaps[i].id !== undefined) {
+      idMap.set(overlaps[i].id, i);
+      delete overlaps[i].id;
+    }
+  }
+  const corners = overlaps.flatMap((o) => o.c);
+  for (const corner of corners) {
+    if (corner.e !== undefined && corner.e < 0) {
+      corner.e = idMap.get(corner.e);
+    }
+  }
+  return partitions;
+}
+
+/** BP ConfigGeneratorContext (overlap creation + cut + make) */
+class ConfigGeneratorContext {
+  constructor(repo) {
+    this.repo = repo;
+    this.singleMode = false;
+    this._junctions = repo.junctions;
+    this._nextId = -1;
+  }
+
+  /** BP $cut: cut a junction into two overlaps, vertically (x>0) or horizontally (y>0) */
+  $cut(j, index, x, y) {
+    const o1 = this.$toOverlap(j, index);
+    const o2 = this.$toOverlap(j, index);
+
+    if (x > 0) {
+      o1.c[2] = { type: CornerType.internal, e: o2.id, q: 3 };
+      o1.c[1] = { type: CornerType.socket, e: o2.id, q: 0 };
+      o1.ox = x;
+      o2.c[3] = { type: CornerType.socket, e: o1.id, q: 2 };
+      o2.c[0] = { type: CornerType.internal, e: o1.id, q: 1 };
+      o2.ox = j.ox - x;
+      o2.shift = { x, y: 0 };
+    } else {
+      o1.c[2] = { type: CornerType.internal, e: o2.id, q: 1 };
+      o1.c[3] = { type: CornerType.socket, e: o2.id, q: 0 };
+      o1.oy = y;
+      o2.c[1] = { type: CornerType.socket, e: o1.id, q: 2 };
+      o2.c[0] = { type: CornerType.internal, e: o1.id, q: 3 };
+      o2.oy = j.oy - y;
+      o2.shift = { x: 0, y };
+    }
+    return [o1, o2];
+  }
+
+  /** BP $toOverlap */
+  $toOverlap(j, parentIndex) {
+    return {
+      id: this._nextId--,
+      c: j.c.map((c) => ({ ...c })),
+      ox: j.ox,
+      oy: j.oy,
+      parent: parentIndex,
+    };
+  }
+
+  /** BP $make(partitions, single): clean up ids and build a Configuration */
+  $make(partitions, single) {
+    if (single && this.singleMode) {
+      return new Configuration(this.repo, { partitions, raw: true }, true);
+    }
+    cleanUp(partitions);
+    return new Configuration(this.repo, { partitions });
+  }
 }
 
 /** BP deviceGenerator (single overlap only) */
@@ -140,12 +203,75 @@ class PositioningContext {
     this.devices = pattern.$devices;
     this.overlaps = pattern.$config.$overlaps;
     this.gadgets = pattern.$gadgets;
+    this._slackMap = new Map();
+    this._spanCache = { 0: new Map(), 2: new Map() };
+    // _setupSlackForOverlap: only corners of type `internal` matter (cuts);
+    // single-overlap configs have flap/side corners only -> no-op.
   }
 
-  /** BP PositioningContext.$checkJunctions (trivial single-junction case only) */
-  $checkJunctions() {
+  /** BP PositioningContext.$checkJunctions(singleMode) */
+  $checkJunctions(singleMode) {
     if (this.junctions.length === 1 && this.gadgets.length === 1) return true;
-    return false; // general chains not ported
+    if (singleMode) {
+      const index = this.overlaps[0].parent;
+      return this._checkJunction(index);
+    }
+    let ok = true;
+    for (let i = 0; i < this.junctions.length; i++) {
+      if (!this._checkJunction(i)) ok = false;
+    }
+    return ok;
+  }
+
+  /** BP _checkJunction: every gadget chain of the junction must fit in sx */
+  _checkJunction(index) {
+    const junction = this.junctions[index];
+    const overlapIndices = new Set();
+    for (let i = 0; i < this.overlaps.length; i++) {
+      if (this.overlaps[i].parent === index) overlapIndices.add(i);
+    }
+    let maxSpan = 0;
+    while (overlapIndices.size > 0) {
+      const first = overlapIndices.values().next().value;
+      overlapIndices.delete(first);
+      const result = this.gadgets[first].widthSpan +
+        this._getSpan(first, 0, (i) => overlapIndices.delete(i)) +
+        this._getSpan(first, 2, (i) => overlapIndices.delete(i));
+      if (result > maxSpan) maxSpan = result;
+    }
+    return junction.sx >= maxSpan;
+  }
+
+  _getSpan(index, q, callback) {
+    if (this._spanCache[q].has(index)) return this._spanCache[q].get(index);
+    let result = 0;
+    const next = this._getNextIndex(index, q);
+    if (next !== null) {
+      if (callback) callback(next);
+      const corner = this.overlaps[index].c[q];
+      if (corner.type === CornerType.internal) {
+        const nextGadget = this.gadgets[next];
+        const slack = this._getSlack(index, q);
+        result += nextGadget.rx(q, corner.q) + slack;
+      }
+      result += this._getSpan(next, q, callback);
+    }
+    this._spanCache[q].set(index, result);
+    return result;
+  }
+
+  _getSlack(index, q) {
+    const corner = this.overlaps[index].c[q];
+    const gadget = this.gadgets[index];
+    const slack = Math.floor(gadget.$slack[q]);
+    return Math.max(this._slackMap.get(corner) || 0, slack);
+  }
+
+  _getNextIndex(index, q) {
+    const corner = this.overlaps[index].c[q];
+    if (corner.type === CornerType.flap) return null;
+    // convertIndex for negative temp ids is not needed in our single-overlap port
+    return corner.e;
   }
 }
 
@@ -177,8 +303,8 @@ class Pattern {
 
   _position() {
     const context = new PositioningContext(this);
-    if (!context.$checkJunctions()) return false;
-    const isJoint = this.$config.repo.junctions.length > 1;
+    if (!context.$checkJunctions(this.$config.$singleMode)) return false;
+    const isJoint = !this.$config.$singleMode && this.$config.repo.junctions.length > 1;
     if (!isJoint) return singleJunctionPositioner(context);
     return false; // jointPositioner not ported
   }
@@ -202,9 +328,16 @@ function* patternGenerator(config, proto) {
 }
 
 class Configuration {
-  constructor(repo, config) {
+  constructor(repo, config, singleMode = false) {
     this.repo = repo;
-    this.$partitions = config.partitions.map((p) => new Partition(this, p));
+    this.$singleMode = singleMode;
+    let parts = config.partitions;
+    if (config.raw) {
+      this._rawPartitions = parts;
+      // shallow clone + cleanUp like BP (avoid mutating the raw array)
+      parts = cleanUp(parts.map((p) => ({ overlaps: p.overlaps.map((o) => ({ ...o, c: o.c.map((c) => ({ ...c })) })) })));
+    }
+    this.$partitions = parts.map((p) => new Partition(this, p));
     const overlaps = [];
     for (const p of this.$partitions) overlaps.push(...p.$overlaps);
     this.$overlaps = overlaps;
@@ -251,27 +384,27 @@ function configFilter() {
   return (config) => config.$pattern != null;
 }
 
-function* singleGadget(repo, index, gadget) {
-  const j = repo.junctions[index];
-  const overlap = toOverlap(j, index, 0);
+function* singleGadget(context, index, gadget) {
+  const j = context.repo.junctions[index];
+  const overlap = context.$toOverlap(j, index);
   if (gadget) overlap.gadget = gadget;
-  yield new Configuration(repo, { partitions: [{ overlaps: [overlap] }] });
+  yield context.$make([{ overlaps: [overlap] }], true);
 }
 
-function* doubleRelay(repo, index) {
-  // (only the odd-area early-return path is needed for the two-flap oracle)
-  const j = repo.junctions[index];
+function* doubleRelay(context, index) {
+  // (only the odd-area early-return path is needed for the single-junction oracle)
+  const j = context.repo.junctions[index];
   if ((j.ox * j.oy) % 2) return;
   // even-area double relay not ported yet
 }
 
-function* singleConfigGenerator(repo, index) {
+function* singleConfigGenerator(context, index) {
   yield* firstGen(
     [
-      singleGadget(repo, index),
-      doubleRelay(repo, index),
-      singleGadget(repo, index, GadgetStrategy.halfIntegral),
-      singleGadget(repo, index, GadgetStrategy.universal),
+      singleGadget(context, index),
+      doubleRelay(context, index),
+      singleGadget(context, index, GadgetStrategy.halfIntegral),
+      singleGadget(context, index, GadgetStrategy.universal),
     ],
     configFilter()
   );
@@ -279,7 +412,8 @@ function* singleConfigGenerator(repo, index) {
 
 function* configGenerator(repo) {
   if (repo.junctions.length === 1) {
-    yield* singleConfigGenerator(repo, 0);
+    const context = new ConfigGeneratorContext(repo);
+    yield* singleConfigGenerator(context, 0);
   } else {
     throw new Error('general (multi-junction) config generator not ported');
   }
@@ -308,6 +442,8 @@ module.exports = {
   CornerType,
   GadgetStrategy,
   Store,
+  cleanUp,
+  ConfigGeneratorContext,
   junctionToJSON,
   Partition,
   Device,
@@ -316,5 +452,6 @@ module.exports = {
   Configuration,
   Repository,
   singleJunctionPositioner,
+  singleConfigGenerator,
   deviceGenerator,
 };
