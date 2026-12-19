@@ -87,3 +87,10 @@ device axisParallels 2/3/2/0 match BP oracle. CP (BP oracle getCP, 213 V / 385 E
 - `origami kawasaki` 44/44 OK
 - `origami maekawa` 40/44 (4 vertices M=V: vertex 17/53/64/88, even degrees 8–10, no U edges)
 - `origami pipeline` PASS (G2–G4 N/A: curved 4 deg2 turns>5°)
+
+Health check (BP `checkHealth`, boundary [-16,16]^2) on dinosaur v3 layout:
+`{ invalidJunctions: 2, unsolvedStretches: 0 }` — 2 invalid junctions exist
+(pairs whose AABB collides but validity formula fails; they are ignored by stretch
+grouping). A random search restricted to `invalidJunctions == 0` (400k samples)
+only reached coverage 4/6 flaps (2 valid junctions), so v3 (6/6 covered with 2
+invalid junctions) was kept.
