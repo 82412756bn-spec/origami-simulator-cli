@@ -161,6 +161,10 @@ class ConfigGeneratorContext {
 function* deviceGenerator(data, config) {
   const junctions = config.repo.junctions;
   const overlaps = data.overlaps;
+  if (overlaps.length === 3) {
+    yield* require('./joiner').fanJoin(overlaps, config.repo);
+    return;
+  }
   if (overlaps.length === 2) {
     const joiner = config.repo.$getJoiner(overlaps);
     const joined = overlaps.find((o) => o.join);

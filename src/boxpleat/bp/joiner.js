@@ -434,6 +434,59 @@ function getReverseShift(o, j) {
   return { x: x - j.ox, y: y - j.oy };
 }
 
+// ---------- fan join (joiner/fanJoin.ts) ----------
+
+function toJSONGadgets(gadgets) {
+  return JSON.parse(JSON.stringify(gadgets));
+}
+
+function hasOverlappingRegions(device) {
+  const { pathsOverlap } = require('./path');
+  const contours = device.gadgets.flatMap((g) =>
+    new Gadget(g).pieces.map((p) => p.$shape.contour)
+  );
+  for (let i = 0; i < contours.length; i++) {
+    for (let j = i + 1; j < contours.length; j++) {
+      if (pathsOverlap(contours[i], contours[j])) return true;
+    }
+  }
+  return false;
+}
+
+function mergeFanJoins(d1, d2) {
+  const [m1, g1] = toJSONGadgets(d1.gadgets);
+  const [m2, g2] = toJSONGadgets(d2.gadgets);
+  const [p1, ...rest] = m1.pieces;
+  const [p2] = m2.pieces;
+  const detours = [...(p1.detours || [])];
+  const keys = new Set(detours.map((d) => JSON.stringify(d)));
+  detours.push(...(p2.detours || []).filter((d) => !keys.has(JSON.stringify(d))));
+  const piece = { ...p1, detours };
+  const anchors = mergeAnchors(m1.anchors, m2.anchors);
+  const middle = { ...m1, pieces: [piece, ...rest], anchors };
+  const addOns = [...(d1.addOns || []), ...(d2.addOns || [])];
+  const result = { gadgets: [middle, g1, g2] };
+  if (addOns.length) result.addOns = addOns;
+  return hasOverlappingRegions(result) ? null : result;
+}
+
+/** BP fanJoin: join three overlaps sharing the same corner (a "fan") */
+function* fanJoin(overlaps, repo) {
+  const [o0, o1, o2] = overlaps;
+  const joiner1 = repo.$getJoiner([o0, o1]);
+  const joiner2 = repo.$getJoiner([o0, o2]);
+  for (const candidate of joiner1.$firstCandidates) {
+    const devices = [...joiner2.$join(o2.join, candidate)];
+    if (!devices.length) continue;
+    for (const d1 of joiner1.$join(o1.join, candidate)) {
+      for (const d2 of devices) {
+        const device = mergeFanJoins(d1, d2);
+        if (device) yield device;
+      }
+    }
+  }
+}
+
 module.exports = {
   Joiner,
   Joinee,
@@ -445,4 +498,5 @@ module.exports = {
   mergeAnchors,
   QV,
   isInside,
+  fanJoin,
 };

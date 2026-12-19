@@ -201,7 +201,9 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
       if (relayed.length === 0) return [overlaps];
       return sorted.map((o) => [o]);
     }
-    return null; // fan ordering not ported
+    const middle = kept.filter((o) => o === sorted[1]);
+    const joined = [...middle, ...kept.filter((o) => o !== sorted[1])];
+    return [joined, ...relayed.map((o) => [o])];
   }
 
   *_searchJoinPartitions(factory, rank) {

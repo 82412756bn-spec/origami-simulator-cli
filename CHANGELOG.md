@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.95.0] - 2026-12-19
+
+### feat(boxpleat/bp): fan（3-item joint）移植 — fanJoin / mergeFanJoins / _applyPlan fan 分支
+
+- `joiner.js`：`fanJoin`（两个 joiner 共享 middle candidate，各自 join 后 merge）、`mergeFanJoins`（合并 middle gadget 的 detours/anchors）、`hasOverlappingRegions`
+- `configuration.js`：`deviceGenerator` 3-overlap 走 `fanJoin`
+- `generalContext.js`：`_applyPlan` fan 分支（middle = sorted[1] 放前，relayed 各自成 partition）
+- **fan oracle（BP live）验证**（fourFlap.spec.ts "Fans" 前三例）：
+  - perfect+perfect：3 junctions → 1 config / 1 partition / 1 pattern / 1 device ✓
+  - perfect+simple：1 config / 1 pattern ✓
+  - simple+simple：1 config / 1 pattern ✓
+- 测试 +3 → boxpleat 18 suites / 83 tests passed
+
 ## [2.94.0] - 2026-12-19
 
 ### feat(boxpleat/bp): split join 全通（_searchSplitJoin / doubleRelay / 2-device 定位 / overlap 语义修正）
