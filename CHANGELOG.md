@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.115.0] - 2026-12-19
+
+### feat(boxpleat/bp): float.ts 移植（EPSILON 比较 / fixPath）
+
+- 新增 `src/boxpleat/bp/float.js`：EPSILON、isAlmostZero、epsilonSame、fixZero、floatXyComparator、fixPath
+- 测试 +4 → boxpleat 30 suites / 124 tests passed
 ## [2.114.0] - 2026-12-19
 
 ### feat(boxpleat/bp): contour/bands.ts 移植
