@@ -100,3 +100,8 @@ search over the 157 M/V edge variables (44 Maekawa constraints) reaches
 0 violations by flipping 12 edges — so the geometry is Maekawa-consistent
 (Kawasaki 44/44 already); the 4 violations most likely stem from BP's CP
 export assignment when hinges are exported as auxiliary.
+
+Global flat-foldability check: our repo has no Akitaya-style face-overlap CSP
+(`origami selfintersection` is 3D-only; `origami fold` kinematic ran but with
+default --angle 90 yields non-planar z — not a flatness oracle). So the
+maekawa-fixed CP is only **locally** validated (Kawasaki 44/44, Maekawa 44/44).
