@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.110.0] - 2026-12-19
+
+### test(boxpleat/bp): 自算 device 线（40 条）被 BP CP 全覆盖的集成校验
+
+- 我们计算出的 4 个 stretch 的 `drawRidges + axisParallels` 共 **40** 条线，
+  全部能被 BP 生成的 `dinosaur-cp.fold` 的分段边共线覆盖（40/40）
+- 说明 device 侧的线计算与 BP CP 一致；剩余缺口只在 hinge tracing / 外部 pleats / assignRidges
+- 测试 +1 → boxpleat 24 suites / 108 tests passed
 ## [2.109.0] - 2026-12-19
 
 ### feat(boxpleat/bp): path.ts 其余 helper 移植（deduplicate / isClockwise / pathRightCorners）

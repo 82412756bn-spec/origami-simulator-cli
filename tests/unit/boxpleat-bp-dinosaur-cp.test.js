@@ -70,4 +70,43 @@ describe('BP dinosaur CP artifact (dinosaur-cp.fold)', () => {
     expect(checked).toBe(44);
     expect(bad).toBe(0);
   });
+
+  test('our computed device drawRidges + axisParallels (40 lines) are all covered by BP CP', () => {
+    const { Line, Point } = require('../../src/boxpleat/bp/geometry');
+    const { buildTree } = require('../../src/boxpleat/bp/tree');
+    const JT = require('../../src/boxpleat/bp/junctionTask');
+    const C = require('../../src/boxpleat/bp/configuration');
+    const S = require('../../src/boxpleat/bp/stretch');
+
+    const cpEdges = cp.edges_vertices.map(
+      ([i, j]) => new Line(new Point(...cp.vertices_coords[i]), new Point(...cp.vertices_coords[j]))
+    );
+    const covered = (line) => {
+      const pts = [line.p1, line.p2,
+        new Point((line.p1.x + line.p2.x) / 2, (line.p1.y + line.p2.y) / 2)];
+      return pts.every((p) => cpEdges.some((e) => e.$lineContains(p) && e.$contains(p, true)));
+    };
+
+    const radii = [3, 5, 4, 4, 4, 4];
+    const pos = [{ x: 0, y: 0 }, { x: -6, y: -9 }, { x: 11, y: 1 }, { x: 1, y: -3 }, { x: 5, y: -5 }, { x: 4, y: 8 }];
+    const t = buildTree(
+      pos.map((p, i) => ({ n1: 0, n2: i + 1, length: radii[i] })),
+      pos.map((p, i) => ({ id: i + 1, x: p.x, y: p.y, width: 0, height: 0 }))
+    );
+    const js = JT.computeJunctions(t).filter((j) => j.$valid);
+    let tot = 0, hit = 0;
+    for (const st of S.buildStretches(js)) {
+      const repo = new C.Repository(st.junctions, t);
+      repo.$complete();
+      const pat = repo.$configurations[0].$patterns[0];
+      for (const d of pat.$devices) {
+        for (const [p1, p2] of [...d.$drawRidges, ...d.$axisParallels]) {
+          tot++;
+          if (covered(new Line(new Point(p1.x, p1.y), new Point(p2.x, p2.y)))) hit++;
+        }
+      }
+    }
+    expect(tot).toBe(40);
+    expect(hit).toBe(40);
+  });
 });
