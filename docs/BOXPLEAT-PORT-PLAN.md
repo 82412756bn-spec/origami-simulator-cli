@@ -105,3 +105,9 @@ Global flat-foldability check: our repo has no Akitaya-style face-overlap CSP
 (`origami selfintersection` is 3D-only; `origami fold` kinematic ran but with
 default --angle 90 yields non-planar z — not a flatness oracle). So the
 maekawa-fixed CP is only **locally** validated (Kawasaki 44/44, Maekawa 44/44).
+
+Coverage check (v2.110): our computed device lines (4 stretches × drawRidges+axisParallels = 40)
+are all covered by BP CP edges (40/40). Device region contours also appear in BP CP
+(mostly as auxiliary U edges or M/V). Remaining to self-generate the CP:
+hinge contour tracing (~3,400 lines in BP trace/ + contour/ + AAUnion sweep-line booleans),
+outside-device pleats (axisParallel.ts needs node graphics from tracing), and assignRidges.
