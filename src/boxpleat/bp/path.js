@@ -156,4 +156,49 @@ function pathsOverlap(p1, p2, opts = {}) {
   return false;
 }
 
-module.exports = { toLines, shift, rotate, join, pathsOverlap, pointInPolygon };
+
+/** BP deduplicate(path): remove consecutive duplicate points */
+function deduplicate(path) {
+  const l = path.length;
+  const result = [];
+  for (let i = 0, j = l - 1; i < l; j = i++) {
+    const prev = path[j], p = path[i];
+    if (prev.x !== p.x || prev.y !== p.y) result.push(path[i]);
+  }
+  return result;
+}
+
+/** BP isClockwise(pathEx): orientation by turning direction at lowest-leftmost vertex */
+function isClockwise(path) {
+  const l = path.length;
+  let index = 0;
+  for (let i = 1; i < l; i++) {
+    const p = path[i], q = path[index];
+    if (p.x < q.x || (p.x === q.x && p.y < q.y)) index = i;
+  }
+  const p = path[index];
+  const p1 = path[(index + l - 1) % l], p2 = path[(index + 1) % l];
+  const cross = (p.x - p1.x) * (p2.y - p.y) - (p.y - p1.y) * (p2.x - p.x);
+  if (cross !== 0) return cross < 0;
+  let area = 0;
+  for (let i = 0, j = l - 1; i < l; j = i++) {
+    area += (path[j].x - path[i].x) * (path[j].y + path[i].y);
+  }
+  return area < 0;
+}
+
+/** BP pathRightCorners: right-angle corners at integral coordinates */
+function* pathRightCorners(path) {
+  const l = path.length;
+  for (let i = 0, j = l - 1; i < l; j = i++) {
+    const p1 = path[i];
+    if (!Number.isInteger(p1.x) || !Number.isInteger(p1.y)) continue;
+    const p0 = path[j];
+    const p2 = path[i + 1] || path[0];
+    const dot = (p1.x - p0.x) * (p2.x - p1.x) + (p1.y - p0.y) * (p2.y - p1.y);
+    if (dot === 0) yield [p1, p0, p2];
+  }
+}
+
+module.exports = { toLines, shift, rotate, join, pathsOverlap, pointInPolygon, deduplicate, isClockwise, pathRightCorners };
+

@@ -101,3 +101,22 @@ describe('simplified polygon overlap test', () => {
     expect(pathsOverlap(square(0, 0, 4), square(1, 1, 1))).toBe(true);
   });
 });
+
+describe('BP path helpers (deduplicate / isClockwise / pathRightCorners)', () => {
+  const { deduplicate, isClockwise, pathRightCorners } = require('../../src/boxpleat/bp/path');
+  const sq = [new Point(0, 0), new Point(2, 0), new Point(2, 2), new Point(0, 2)];
+
+  test('isClockwise false for CCW square, true reversed', () => {
+    expect(isClockwise(sq)).toBe(false);
+    expect(isClockwise(sq.slice().reverse())).toBe(true);
+  });
+
+  test('pathRightCorners gives 4 corners for square', () => {
+    expect([...pathRightCorners(sq)].length).toBe(4);
+  });
+
+  test('deduplicate removes consecutive duplicates', () => {
+    const p = [new Point(0, 0), new Point(0, 0), new Point(1, 0)];
+    expect(deduplicate(p).length).toBe(2);
+  });
+});

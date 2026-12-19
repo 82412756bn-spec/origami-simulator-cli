@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.109.0] - 2026-12-19
+
+### feat(boxpleat/bp): path.ts 其余 helper 移植（deduplicate / isClockwise / pathRightCorners）
+
+- 测试 +3 → boxpleat 24 suites / 107 tests passed
 ## [2.108.0] - 2026-12-19
 
 ### feat(boxpleat/bp): FaceMap + resolveAxes 移植（axisParallel.ts 前置）
