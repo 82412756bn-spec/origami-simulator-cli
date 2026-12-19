@@ -81,3 +81,9 @@ BP `LayoutController.getCP` produces the crease pattern (378 lines → FOLD
 `src/boxpleat/bp/dinosaur-cp.fold`, 213 V / 378 E / 168 faces); our
 `origami pipeline` on it: PASS (G2–G4 N/A — detectCurved flags 4 deg2 turns>5°;
 standalone `kawasaki` 40/40 OK, `maekawa` 37/40).
+
+Dinosaur layout v3 (all 6 flaps covered, v2.101/2.102): stretches 1,5 / 2,4 / 3,5 / 3,6,
+device axisParallels 2/3/2/0 match BP oracle. CP (BP oracle getCP, 213 V / 385 E, 174 faces):
+- `origami kawasaki` 44/44 OK
+- `origami maekawa` 40/44 (4 vertices M=V: vertex 17/53/64/88, even degrees 8–10, no U edges)
+- `origami pipeline` PASS (G2–G4 N/A: curved 4 deg2 turns>5°)
