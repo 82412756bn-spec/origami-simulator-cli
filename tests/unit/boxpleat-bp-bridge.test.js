@@ -55,6 +55,9 @@ describe('BP bridge (2-joint _searchBridged)', () => {
       p.$overlaps.map((o) => `${o.parent}:${o.ox}x${o.oy}`)
     );
     expect(parts).toEqual([['0:2x2'], ['1:2x4'], ['2:4x2']]);
-    expect(cfg.$patterns.length).toBeGreaterThan(0);
+    // BP live oracle: 6 patterns, device counts 2/3/3, no gadget strategies
+    expect(cfg.$patterns.length).toBe(6);
+    expect(cfg.$partitions.map((p) => p.$devices.entries.length)).toEqual([2, 3, 3]);
+    expect(cfg.$overlaps.map((o) => o.gadget)).toEqual([undefined, undefined, undefined]);
   });
 });

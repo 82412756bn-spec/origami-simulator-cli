@@ -79,7 +79,7 @@ describe('BP P2: single-junction Configuration/Pattern pipeline (two-flap oracle
     );
     const j = createJunction(t.nodes.get(1), t.nodes.get(2), getLCA(t.nodes.get(1), t.nodes.get(2)));
     const jj = C.junctionToJSON(j);
-    const repo = new C.Repository([jj]);
+    const repo = new C.Repository([jj], t);
     repo.$complete();
     return repo;
   }

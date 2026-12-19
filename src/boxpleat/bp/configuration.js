@@ -17,7 +17,8 @@
 
 const { generate } = require('./gops');
 const { Gadget, universalGPS, kamiyaHalfIntegral } = require('./gadget');
-const { Point } = require('./geometry');
+const { Point, Vector } = require('./geometry');
+const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
@@ -187,11 +188,33 @@ class Partition {
     this.$configuration = config;
     this.$overlaps = data.overlaps;
     this.$devices = new Store(deviceGenerator(data, config));
+    const map = [];
+    for (const [i, o] of data.overlaps.entries()) {
+      for (const [j, c] of o.c.entries()) {
+        map.push({ corner: c, overlapIndex: i, anchorIndex: j });
+      }
+    }
+    this.$cornerMap = map;
   }
 
   /** first outward connection point */
   get $displacementReference() {
-    return this.$overlaps[0].c[0];
+    const found = this.$overlaps.find((o) => o.c[0].type !== CornerType.coincide);
+    return found.c[0];
+  }
+
+  /** BP Partition.$constraints: corners that constrain dragging */
+  get $constraints() {
+    return this.$cornerMap.filter((m) => {
+      const t = m.corner.type;
+      return t === CornerType.socket || t === CornerType.internal || t === CornerType.flap;
+    });
+  }
+
+  /** BP Partition.$getDisplacement */
+  $getDisplacement(pattern) {
+    const connection = this.$displacementReference;
+    return pattern.$getConnectionTarget(connection).$sub(new Point(pattern.$config.repo.origin));
   }
 }
 
@@ -202,6 +225,10 @@ class Device {
     this.$gadgets = data.gadgets.map((g) => (g instanceof Gadget ? g : new Gadget(g)));
     this.$addOns = [];
     this.$location = { x: 0, y: 0 };
+    this.$anchors = null;
+    this._delta = null;
+    this._originalDisplacement = null;
+    if (data.offset !== undefined) this.$offset = data.offset;
   }
 
   /** BP Device.$offset setter */
@@ -209,7 +236,85 @@ class Device {
     const { x, y } = this.$pattern.$config.repo.f;
     this.$location = { x: v * x, y: v * y };
   }
-  get $offset() { return this.$location.x; }
+  get $offset() {
+    let dx = this.$partition.$getDisplacement(this.$pattern).x;
+    dx -= this._originalDisplacement.x;
+    return (this.$location.x - dx) * this.$pattern.$config.repo.f.x;
+  }
+
+  get $initialized() { return Boolean(this._originalDisplacement); }
+
+  /** BP Device.$init */
+  $init() {
+    this._originalDisplacement = this.$partition.$getDisplacement(this.$pattern);
+    this.$updatePosition();
+  }
+
+  /** BP Device.$updatePosition */
+  $updatePosition() {
+    const repo = this.$pattern.$config.repo;
+    const origin = new Point(repo.origin).$add(this._originalDisplacement);
+    this._delta = origin.$add(new Vector(this.$location)).$sub(Point.ZERO);
+    const result = [];
+    for (const g of this.$gadgets) {
+      result.push(g.$anchorMap.map((m) => this._transform(m[0])));
+    }
+    this.$anchors = result;
+  }
+
+  _transform(obj) {
+    const f = this.$pattern.$config.repo.f;
+    return obj.$transform(f.x, f.y).$add(this._delta);
+  }
+
+  $resolveCornerMap(map) {
+    return this.$anchors[map.overlapIndex][map.anchorIndex];
+  }
+
+  get $isBridge() {
+    const c = this.$partition.$overlaps[0].c;
+    return c[0].type === CornerType.internal && c[2].type === CornerType.internal;
+  }
+
+  get $regionPaths() {
+    const regions = this.$gadgets.flatMap((g) => g.pieces);
+    return regions.map((r) => r.$shape.contour.map((p) => this._transform(p)));
+  }
+
+  get $contour() {
+    return this.$regionPaths.map((path) => ({ outer: path }));
+  }
+
+  $getDraggingRange() {
+    const repo = this.$pattern.$config.repo;
+    const fx = repo.f.x;
+    const result = [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+    for (const c of this.$partition.$constraints) {
+      const isOut = c.corner.type !== CornerType.socket;
+      const q = isOut ? c.anchorIndex : (c.corner.q + 2) % 4;
+      const f = fx * (q === 0 ? -1 : 1);
+      const target = this.$pattern.$getConnectionTarget(c.corner);
+      const selfSlack = this.$gadgets[c.overlapIndex].$slack[c.anchorIndex];
+      const targetSlack = c.corner.e !== undefined && c.corner.e < 0
+        ? this.$pattern.$gadgets[convertIndex(c.corner.e)].$slack[c.corner.q] : 0;
+      const slack = isOut && c.corner.type !== CornerType.internal ? selfSlack : targetSlack + selfSlack;
+      const bound = target.x - this.$resolveCornerMap(c).x - slack * f;
+      if (f > 0 && result[1] > bound) result[1] = bound;
+      else if (f < 0 && result[0] < bound) result[0] = bound;
+    }
+    return result;
+  }
+
+  $center() {
+    const [lo, hi] = this.$getDraggingRange();
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) return;
+    const dx = Math.floor((lo + hi) / 2);
+    if (dx === 0) return;
+    const { x, y } = this.$pattern.$config.repo.f;
+    const location = this.$location;
+    this.$location = { x: location.x + dx, y: location.y + dx * x * y };
+    this.$updatePosition();
+  }
 }
 
 class PositioningContext {
@@ -341,6 +446,45 @@ class Pattern {
     );
     this.$gadgets = this.$devices.flatMap((d) => d.$gadgets);
     this.$valid = this._position();
+    if (!this.$valid) return;
+
+    // initialize devices (BP Pattern constructor)
+    const toInit = new Set(this.$devices);
+    while (toInit.size > 0) {
+      for (const device of toInit) {
+        const c = device.$partition.$displacementReference;
+        if (c.e >= 0 || this._getDeviceOfConnection(c).$initialized) {
+          device.$init();
+          toInit.delete(device);
+        }
+      }
+    }
+
+    for (const device of this.$devices) {
+      if (device.$isBridge) device.$center();
+    }
+
+    if (this._isJoint && hasOverlappingDevices(this.$devices)) {
+      this.$valid = false;
+    }
+  }
+
+  get _isJoint() {
+    return !this.$config.$singleMode && this.$config.repo.junctions.length > 1;
+  }
+
+  _getDeviceOfConnection(c) {
+    const [i] = this.$config.overlapMap.get(c.e);
+    return this.$devices[i];
+  }
+
+  $getConnectionTarget(c) {
+    if (c.e >= 0) {
+      const node = this.$config.repo.tree.nodes.get(c.e);
+      return new Point(node.$AABB.$points[c.q]);
+    }
+    const [i, j] = this.$config.overlapMap.get(c.e);
+    return this.$devices[i].$anchors[j][c.q];
   }
 
   _position() {
@@ -350,6 +494,21 @@ class Pattern {
     if (!isJoint) return singleJunctionPositioner(context);
     return jointPositioner(context);
   }
+}
+
+/** BP hasOverlappingDevices: any two device region contours overlap */
+function hasOverlappingDevices(devices) {
+  const contours = devices.map((d) => d.$contour.map((c) => c.outer));
+  for (let i = 0; i < contours.length; i++) {
+    for (let j = i + 1; j < contours.length; j++) {
+      for (const p1 of contours[i]) {
+        for (const p2 of contours[j]) {
+          if (pathsOverlap(p1, p2)) return true;
+        }
+      }
+    }
+  }
+  return false;
 }
 
 function* patternGenerator(config, proto) {
@@ -383,6 +542,13 @@ class Configuration {
     const overlaps = [];
     for (const p of this.$partitions) overlaps.push(...p.$overlaps);
     this.$overlaps = overlaps;
+    this.overlapMap = new Map();
+    let k = -1;
+    for (const [i, p] of this.$partitions.entries()) {
+      for (const [j] of p.$overlaps.entries()) {
+        this.overlapMap.set(k--, [i, j]);
+      }
+    }
     this._index = 0;
     this._patterns = new Store(patternGenerator(this, config));
     if (typeof config.index === 'number') {

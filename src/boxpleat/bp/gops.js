@@ -29,7 +29,8 @@ function reduceInt(a, b) {
 const Memo = new Map();
 
 function getOrderedKey(ox, oy) {
-  return ox <= oy ? `${ox},${oy}` : `${oy},${ox}`;
+  // BP getOrderedKey(key1, key2) = key1 << 16 | key2 — ORDERED, not symmetric
+  return `${ox},${oy}`;
 }
 
 function rank(p) {

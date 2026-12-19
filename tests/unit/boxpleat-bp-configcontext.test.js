@@ -24,7 +24,7 @@ function threeFlapRepo() {
   );
   const js = JT.computeJunctions(t).filter((j) => j.$valid);
   const jj = js.map(C.junctionToJSON);
-  return { junctions: jj, f: jj[0].f, origin: { x: jj[0].tip.x, y: jj[0].tip.y } };
+  return { junctions: jj, f: jj[0].f, origin: { x: jj[0].tip.x, y: jj[0].tip.y }, tree: t };
 }
 
 describe('BP ConfigGeneratorContext', () => {

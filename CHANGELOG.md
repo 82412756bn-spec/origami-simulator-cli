@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.93.0] - 2026-12-19
+
+### fix(boxpleat/bp): 补全 Pattern 校验（Device init/定位/contour + hasOverlappingDevices）+ gops memo key 修正
+
+- **gops memo key bug**：BP `getOrderedKey(key1,key2)` 是 `key1<<16|key2`（有序），我们用了排序后的 key →
+  `generate(4,2,7)` 与 `generate(2,4,7)` 共用了 memo，返回 0 piece；修正为有序 key
+- **Device 补全**（BP device.ts）：
+  - `$init` / `$updatePosition`（`_delta`、`$anchors`）/ `_transform`
+  - `$isBridge` / `$regionPaths` / `$contour` / `$getDraggingRange` / `$center`
+  - `$offset` getter/setter 修正（基于 `$getDisplacement`）
+- **Partition 补全**：`$cornerMap`、`$constraints`、`$displacementReference`（跳过 coincide）、`$getDisplacement`
+- **Pattern 补全**：device 初始化循环（`$displacementReference.e >= 0` 或依赖 device `$initialized`）、bridge device `$center()`、`hasOverlappingDevices` 检查、`$getConnectionTarget`、`_getDeviceOfConnection`
+- **Configuration**：`overlapMap`（-1,-2,… → [partitionIndex, overlapIndex]）
+- **bridge oracle 现在与 BP 完全一致**：1 config / **6 patterns** / devices per partition **2,3,3** / overlaps 无 gadget
+  （修复前：12 patterns、UNIVERSAL gadget 的错 config）
+- 测试：bridge 测试加严；boxpleat 16 suites / 76 tests passed
+
 ## [2.92.0] - 2026-12-19
 
 ### feat(boxpleat/bp): 2-joint bridge 移植（findBridge / _searchBridged / mergePartitions / filterBridgePlans）

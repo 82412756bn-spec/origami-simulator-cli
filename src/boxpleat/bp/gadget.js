@@ -204,8 +204,8 @@ class Gadget {
     const out = [null, null, null, null];
     for (let q = 0; q < 4; q++) {
       if (this.anchors && this.anchors[q] && this.anchors[q].location) {
-        let p = { ...this.anchors[q].location };
-        if (this.offset) p = { x: p.x + this.offset.x, y: p.y + this.offset.y };
+        let p = new Point(this.anchors[q].location.x, this.anchors[q].location.y);
+        if (this.offset) p = p.$add(new Vector(this.offset.x, this.offset.y));
         out[q] = [p, null];
       } else if (this.pieces.length === 1) {
         out[q] = [this.pieces[0].$anchors[q], 0];
