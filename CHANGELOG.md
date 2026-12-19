@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.103.0] - 2026-12-19
+
+### feat(boxpleat/bp): 恐龙 CP 的 maekawa-fixed 变体（12 边翻转）
+
+- 新增 `src/boxpleat/bp/dinosaur-cp.maekawa-fixed.fold`：
+  - 在 BP 原始 CP 基础上翻转 12 条边的 M/V（hill-climb 解 44 约束）
+  - `origami kawasaki` 44/44 ✓、`origami maekawa` **44/44** ✓（原版 40/44）、`pipeline` PASS
+  - 注意：仅满足局部必要条件（Kawasaki+Maekawa），全局层序未验证
+- 测试 +1（boxpleat-bp-dinosaur-cp.test.js：diff 12 边 + 44 顶点全满足 |M-V|=2）
+- boxpleat 22 suites / 93 tests passed
+
 ## [2.102.0] - 2026-12-19
 
 ### feat(boxpleat/bp): Region.$axisParallels / Device.$axisParallelLines 移植

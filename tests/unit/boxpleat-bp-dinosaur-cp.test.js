@@ -16,6 +16,9 @@ describe('BP dinosaur CP artifact (dinosaur-cp.fold)', () => {
   const cp = JSON.parse(
     fs.readFileSync(path.join(__dirname, '../../src/boxpleat/bp/dinosaur-cp.fold'), 'utf8')
   );
+  const fixed = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '../../src/boxpleat/bp/dinosaur-cp.maekawa-fixed.fold'), 'utf8')
+  );
 
   test('213 vertices / 385 edges; assignments M 100 / V 90 / B 4 / U 191', () => {
     expect(cp.vertices_coords.length).toBe(213);
@@ -38,5 +41,33 @@ describe('BP dinosaur CP artifact (dinosaur-cp.fold)', () => {
     expect(Math.max(...xs)).toBe(16);
     expect(Math.min(...ys)).toBe(-16);
     expect(Math.max(...ys)).toBe(16);
+  });
+
+  test('maekawa-fixed variant: 12 flipped edges, all-M/V interior vertices satisfy |M-V|=2', () => {
+    expect(fixed.vertices_coords.length).toBe(cp.vertices_coords.length);
+    expect(fixed.edges_vertices.length).toBe(cp.edges_vertices.length);
+    let diff = 0;
+    for (let i = 0; i < cp.edges_assignment.length; i++) {
+      if (cp.edges_assignment[i] !== fixed.edges_assignment[i]) diff++;
+    }
+    expect(diff).toBe(12);
+
+    const V = fixed.vertices_coords.length;
+    const adj = Array.from({ length: V }, () => []);
+    fixed.edges_vertices.forEach(([a, b], i) => { adj[a].push(i); adj[b].push(i); });
+    let checked = 0, bad = 0;
+    for (let v = 0; v < V; v++) {
+      if (adj[v].length < 2) continue;
+      const [x, y] = fixed.vertices_coords[v];
+      if (Math.abs(x) === 16 || Math.abs(y) === 16) continue;
+      const inc = adj[v].map((e) => fixed.edges_assignment[e]);
+      if (inc.some((a) => a === 'U' || a === 'B')) continue;
+      checked++;
+      const m = inc.filter((a) => a === 'M').length;
+      const vv = inc.length - m;
+      if (Math.abs(m - vv) !== 2) bad++;
+    }
+    expect(checked).toBe(44);
+    expect(bad).toBe(0);
   });
 });
