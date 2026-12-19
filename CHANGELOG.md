@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.113.0] - 2026-12-19
+
+### feat(boxpleat/bp): contour/glue.ts 移植
+
+- `glue.js`：`glue(paths, rects)`（网格边共线消去 + 左边最优先成环）
+- 测试 +2 → boxpleat 27 suites / 116 tests passed
 ## [2.112.0] - 2026-12-19
 
 ### feat(boxpleat/bp): invasion.ts 移植 + ValidJunction.$invasion
