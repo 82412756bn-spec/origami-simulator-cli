@@ -123,7 +123,12 @@ class Piece {
 
   /** BP Piece._processDetour */
   _processDetour(ridges, contour, _detour) {
-    const detour = _detour.map((p) => (p instanceof Point ? p : new Point(p.x, p.y)));
+    // BP: detour points are given before the shift; add this._shift (shift + offset)
+    const sh = this.shift || { x: 0, y: 0 };
+    const off = this._offset || { x: 0, y: 0 };
+    const dx = sh.x + off.x;
+    const dy = sh.y + off.y;
+    const detour = _detour.map((p) => new Point(p.x + dx, p.y + dy));
     const start = detour[0];
     const end = detour[detour.length - 1];
 

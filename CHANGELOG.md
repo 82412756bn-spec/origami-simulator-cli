@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.99.0] - 2026-12-19
+
+### fix(boxpleat/bp): `_processDetour` 补上 piece shift/offset（BP 行为）
+
+- BP `Piece._processDetour` 在匹配前先给 detour 点加上 `this._shift`（shift+offset）；
+  我们漏了这一步 → `$isDetourValid` 对带 shift 的 piece（反转的 kamiya gadget）返回 false →
+  `restoreCandidates` 返回 null → SIMPLE join 产出 0 device
+- 修复后：4-junction 恐龙候选布局的 stretch 1,3,4（2-junction bridge）产出
+  **3 configs**（partitions 2/2/1），与 BP live oracle 一致
+- 测试 +1（boxpleat-bp-detour.test.js）→ boxpleat 22 suites / 92 tests passed
 ## [2.98.0] - 2026-12-19
 
 ### feat(boxpleat/bp): 恐龙 CP 产出（BP oracle getCP → FOLD）+ 管线验证
