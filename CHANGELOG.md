@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.107.0] - 2026-12-19
+
+### feat(boxpleat/bp): subdivide 移植（faces.ts 前置）
+
+- 新增 `src/boxpleat/bp/subdivide.js`（BP geometry/subdivide.ts）：
+  - 线段两两求交（含 T-junction、共线重叠），按参数排序切分并合并同边
+- 测试 +3（交叉 / T 接 / 共线重叠）→ boxpleat 23 suites / 100 tests passed
 ## [2.106.0] - 2026-12-19
 
 ### feat(boxpleat/bp): mapDirections + createHingeSegments 移植（contour tracing 前置）
