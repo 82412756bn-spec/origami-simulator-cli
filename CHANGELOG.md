@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.111.0] - 2026-12-19
+
+### feat(boxpleat/bp): contour/expand.ts + carve.ts 移植（tracing 前置）
+
+- `contourExpand.js`：`simplify` / `expandPath`
+- `carve.js`：`cornerRect` / `carveCorners`（角锚矩形抠除，保留连通分量）
+- 测试 +3 → boxpleat 25 suites / 111 tests passed
 ## [2.110.0] - 2026-12-19
 
 ### test(boxpleat/bp): 自算 device 线（40 条）被 BP CP 全覆盖的集成校验
