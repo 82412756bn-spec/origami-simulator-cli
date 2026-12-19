@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.85.0] - 2026-12-18
+
+### feat(boxpleat/bp): relayOntoKept 移植（searchUtils/relay.ts）
+
+- `src/boxpleat/bp/relay.js`：`relayOntoKept(o, s, narrow, wide, farFlap)` + CornerType/Direction 常量
+  - 纯组合逻辑：切掉与 narrow/wide 邻居重叠的部分，接 internal / intersection / socket 角
+  - `s == UR` 时设 `shift`
+- 分析：threeFlap joint 在 rank 8 的**第一个** plan 是 `kept[0]`（relay，不需要 joiner）；joiner 只在 kept=[0,1] 的 join plan 里才需要 → relay 路径可先打通
+- 测试 +2（relay 文件），boxpleat 11 suites / 58 tests passed
+
 ## [2.84.0] - 2026-12-18
 
 ### feat(boxpleat/bp): joint plans / rank 移植（searchUtils/plan.ts + rank.ts）
