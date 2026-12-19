@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.106.0] - 2026-12-19
+
+### feat(boxpleat/bp): mapDirections + createHingeSegments 移植（contour tracing 前置）
+
+- `src/boxpleat/bp/hingeSegment.js`（BP path.ts / trace/hingeSegment.ts）
+- 测试 +2 → boxpleat 22 suites / 97 tests passed
 ## [2.105.0] - 2026-12-19
 
 ### feat(boxpleat/bp): Quadrant + Partition 外部连接 + Device.$drawRidges 移植
