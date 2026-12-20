@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.116.0] - 2026-12-19
+
+### feat(boxpleat/bp): pointInPolygon 精确版移植
+
+- 新增 `src/boxpleat/bp/pointInPolygon.js`（BP pointInPolygon.ts：PNPOLY 精确有理数 + 边界选项）
+- 测试 +3 → boxpleat 31 suites / 127 tests passed
 ## [2.115.0] - 2026-12-19
 
 ### feat(boxpleat/bp): float.ts 移植（EPSILON 比较 / fixPath）
