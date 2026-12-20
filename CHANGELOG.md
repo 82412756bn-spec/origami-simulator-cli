@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.117.0] - 2026-12-19
+
+### feat(boxpleat/bp/sweep): sweepLine + AAUnion / RoughUnion 移植
+
+- 新增 `src/boxpleat/bp/sweep/`：
+  - `heap.js`（BinaryHeap）、`statusBST.js`（有序数组 BST 替代 RavlTree）
+  - `events.js`、`segment.js`（AALineSegment）、`aaEventProvider.js`（32-bit key 编码）
+  - `intersector.js`（Intersector/AAIntersector）
+  - `sweepLine.js`（SweepLine / DivideAndCollect / PolyBool / UnionBase / Initializer）
+  - `chainer.js`（Chainer / UnionChainer）、`aaUnion.js`（AAUnion / RoughUnion / ListUnionFind）
+- **BP live oracle 对照**：两个重叠正方形 union 的路径与 BP **完全一致**（8 顶点同序）
+- 测试 +4 → boxpleat 32 suites / 131 tests passed
 ## [2.116.0] - 2026-12-19
 
 ### feat(boxpleat/bp): pointInPolygon 精确版移植
