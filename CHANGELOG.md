@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.127.0] - 2026-12-21
+
+### feat(boxpleat/bp): Quadrant 类完整移植（B 层增量 3，BP oracle 全中）
+
+- 新增 `src/boxpleat/bp/quadrant.js`：BP Quadrant（pattern/quadrant.ts）完整移植——
+  构造器（$flap/q/f/o/w/$point）、$hasJunctionWith、$resolveStartEnd
+  （+_findNeighbor/_startEndPoints，inside/outside 分裂 + 轴交换 + reverse）、
+  $corner、$getOverlapCorner、x(d)/y(d)、getFactors；消费 JSON junction
+  （ox/oy）+ tree。helpers（pointWeight/QV/comparator）仍在 quadrantUtil.js
+  并 re-export。$checkValidity 留在 validity.js（quadrantIsValid）
+- Repository 构造器改接 createQuadrants 语义：junction 按双角落 code 分组 →
+  每 code 一个 Quadrant（带 junctions）→ directionalQuadrants 按 q 分组 +
+  weight 升序（minQuadrantWeightComparator）。旧 makeQuadrant（无 junctions
+  的简化版）删除
+- **活 oracle**：/tmp/bps/oracle_quadrantSurface.ts 对照 BP 真实 Quadrant——
+  threeFlap 三个 quadrant（code 6/8/14）的 q/f/o/w/$corner/$hasJunctionWith/
+  $resolveStartEnd 全字段逐位一致（w=4/0/-2 与手算吻合）；directionalQuadrants
+  [[2],[],[3,1],[]]（q2 按 weight 升序）一致
+- **$resolveStartEnd 分裂路径**：threeFlap 全为 null（dormant），用手算合成
+  案例覆盖——q0 分裂（startDivision [2,3] / endDivision [2,4]）、q1 reverse
+  （轴交换 + 点反转）、全 inside→null、全 outside→无 division
+- 移植中抓到并修复一个 port bug：_findNeighbor 误读 `j.o[axis]`（BP 是
+  $o.{x,y}，JSON 移植应为 ox/oy 按轴取）——合成案例立即暴露
+- 测试 +6；全量 **1031 passed**，无回归
+
 ## [2.126.0] - 2026-12-21
 
 ### feat(boxpleat/bp): Repository 轻表面接线（B 层增量 2，BP oracle 全中）

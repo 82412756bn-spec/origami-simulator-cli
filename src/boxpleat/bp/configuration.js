@@ -23,6 +23,7 @@ const { distTriple } = require('./tree');
 const { checkValidity } = require('./validity');
 const { NodeSet } = require('./nodeSet');
 const { SlashDirection } = require('./direction');
+const { Quadrant, minQuadrantWeightComparator } = require('./quadrant');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
 
@@ -38,39 +39,6 @@ const CornerType = {
 
 /** BP GadgetStrategy enum values */
 const GadgetStrategy = { halfIntegral: 'HALFINTEGRAL', universal: 'UNIVERSAL' };
-
-/** Minimal Quadrant (BP pattern/quadrant.ts): a quadrant of a flap */
-function makeQuadrant(code, tree) {
-  const id = code >>> 2;
-  const q = code & 3;
-  const flap = tree.nodes.get(id);
-  const f = { x: q === 0 || q === 3 ? 1 : -1, y: q === 0 || q === 1 ? 1 : -1 };
-  const point = flap ? flap.$AABB.$points[q] : { x: 0, y: 0 };
-  const x = (d) => point.x + f.x * d;
-  const y = (d) => point.y + f.y * d;
-  return {
-    code,
-    q,
-    f,
-    $flap: flap,
-    $point: point,
-    x,
-    y,
-    $getOverlapCorner(ov, junction, qq, d) {
-      const r = flap.$length + d;
-      let sx = ov.shift ? ov.shift.x : 0;
-      let sy = ov.shift ? ov.shift.y : 0;
-      if (flap.id !== junction.c[0].e) {
-        sx = junction.ox - (ov.ox + sx);
-        sy = junction.oy - (ov.oy + sy);
-      }
-      return new Point(
-        x(r - (qq === 3 ? 0 : ov.ox) - sx),
-        y(r - (qq === 1 ? 0 : ov.oy) - sy)
-      );
-    },
-  };
-}
 
 function distToFlap(p, flap) {
   const [t, r, b, l] = flap.$AABB.$toValues();
@@ -1022,12 +990,26 @@ class Repository {
     this._index = 0;
     this._joinerCache = new Map();
     this.quadrants = new Map();
+    this.directionalQuadrants = [[], [], [], []];
     if (tree) {
+      // BP createQuadrants: group junctions by their two corner codes
+      // ($q1/$q2), build one Quadrant per code, then group by direction
+      // and sort by weight (minQuadrantWeightComparator).
+      const quadrantCodes = new Map();
       for (const j of junctions) {
         for (const c of [j.c[0], j.c[2]]) {
           const code = (c.e << 2) | c.q;
-          if (!this.quadrants.has(code)) this.quadrants.set(code, makeQuadrant(code, tree));
+          if (!quadrantCodes.has(code)) quadrantCodes.set(code, []);
+          quadrantCodes.get(code).push(j);
         }
+      }
+      for (const [code, relevant] of quadrantCodes) {
+        const quadrant = new Quadrant(code, relevant, tree);
+        this.quadrants.set(code, quadrant);
+        this.directionalQuadrants[quadrant.q].push(quadrant);
+      }
+      for (let q = 0; q < 4; q++) {
+        this.directionalQuadrants[q].sort(minQuadrantWeightComparator);
       }
     }
     // BP: this.$nodeSet = new NodeSet(junctions, map) right after
