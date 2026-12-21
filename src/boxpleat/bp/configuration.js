@@ -21,6 +21,7 @@ const { Point, Vector, Line } = require('./geometry');
 const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
 const { checkValidity } = require('./validity');
+const { NodeSet } = require('./nodeSet');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
 
@@ -1017,6 +1018,10 @@ class Repository {
         }
       }
     }
+    // BP: this.$nodeSet = new NodeSet(junctions, map) right after
+    // createQuadrants. Without a tree there are no nodes to cover, so
+    // $nodeSet stays null (documented deviation, same as $isValid).
+    this.$nodeSet = tree ? new NodeSet(junctions, this.quadrants, tree) : null;
     // BP Repository.$isValid = Boolean(prototype?.pattern) || _checkValidity().
     // No prototype loading here; without a tree the structural checks cannot
     // run, so validity defaults to true (documented deviation).

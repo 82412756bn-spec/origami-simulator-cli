@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.125.0] - 2026-12-21
+
+### feat(boxpleat/bp): NodeSet 移植（B 层第一增量，BP oracle 全中）+ Repository `$nodeSet` 接入
+
+- 新增 `src/boxpleat/bp/nodeSet.js`：BP NodeSet（nodeSet.ts，173 行）忠实移植——
+  构造器（$leaves/$nodes/$quadrantCoverage/_lcaMap 覆盖累积）、$distTriple、
+  _dist/_lca（lcaMap+叶子回退）、getLeaves。$compare 未移植（应用层 diff，
+  contour 链不用，已注明）。IntDoubleMap 内联为对称位打包 Map（BP getKey
+  min<<16|max 语义一致）；tree 显式传入（BP 读 State）；$leaves 恒排序
+  （BP 仅 DEBUG 排序，结果不变性已论证）
+- Repository 构造器接入 `$nodeSet`（BP 构造顺序：quadrants → nodeSet →
+  $isValid → configurations；无 tree 时 null，注明 deviation）
+- **活 oracle**：/tmp/bps/oracle_nodeSet.ts 用 BP 真实 NodeSet 对照 threeFlap
+  场景——quadrantCodes [6,8,14] / leaves [1,2,3] / nodes [1,2,3] /
+  coverage 1→[6],2→[8],3→[14]（LCA 节点 0 删除）/ distTriple×3 排列
+  {2,8,2}——**7/7 逐位一致**，且与手算结构预测吻合
+- **交叉验证**：NodeSet.$distTriple（lcaMap 机制）与 tree.js distTriple
+  （getLCA 机制）同值——两套 LCA 机制一致性确认（validity 与 contour 链
+  各用其一）
+- 另取 BP threeFlap $patternContours 目标值（B 层终点）：positive 6 排列
+  全同 `(8,3),(7,13/3),(7,6),(16/3,6),(4,7),(4,8)`；negated `(-4,8),(-4,7),
+  (-16/3,6),(-7,6),(-7,13/3),(-8,3)`——oracle 脚本
+  /tmp/bps/oracle_patternContours.ts 可复跑
+- 测试 +3；全量 **1023 passed**，无回归
+
 ## [2.124.0] - 2026-12-21
 
 ### fix(boxpleat/bp): configGenerator 接入 `$isValid` 门（BP 语义对齐）+ 管线级 validity 验证
