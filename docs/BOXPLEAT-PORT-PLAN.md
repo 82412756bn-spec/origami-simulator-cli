@@ -111,3 +111,15 @@ are all covered by BP CP edges (40/40). Device region contours also appear in BP
 (mostly as auxiliary U edges or M/V). Remaining to self-generate the CP:
 hinge contour tracing (~3,400 lines in BP trace/ + contour/ + AAUnion sweep-line booleans),
 outside-device pleats (axisParallel.ts needs node graphics from tracing), and assignRidges.
+
+B-layer incremental ports (v2.123–v2.128):
+- **v2.123 (B1)**: Repository validity checks ported + BP oracle 4/4 match.
+- **v2.124 (B2 prep)**: configGenerator validity gate + pipeline-level validity.
+- **v2.125 (B1)**: NodeSet port + Repository $nodeSet wiring; 7/7.
+- **v2.126 (B2)**: Repository light surface wiring; 7/7.
+- **v2.127 (B3)**: Quadrant class port (full); BP oracle all-fields match.
+- **v2.128 (B4)**: B-layer trace-input surface — Device.$traceRidges,
+  Configuration.$freeCorners/$sideDiagonals/$overlapMap. BP oracle:
+  8 devices / 50 traceRidges / 8 freeCorners / 8 sideDiagonals / 4 overlapMap
+  across 4 stretches (1-5/2-4/3-5/3-6), **bit-exact**.
+  Full suite: **85 suites, 1033 tests, all pass**.
