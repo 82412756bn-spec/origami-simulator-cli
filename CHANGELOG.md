@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.122.0] - 2026-12-21
+
+### test(boxpleat/bp): 以 BP pattern specs 度量管线 + 修复 buildTree root 推导
+
+用 BP 自带 `test/specs/pattern/*.spec.ts` 的 repository 级子集度量现有
+管线（buildTree → computeJunctions → buildStretches → Repository.
+$complete），发现并修复一个潜在偏差，其余全部命中。
+
+- **修复 `tree.js` buildTree root 推导**：旧实现默认 `rootId = 0`，
+  root 非 0 的树会被静默反转（junctions 全空）。改为 BP 忠实自动推导
+  （BP Tree._setEdge 语义：root = 永不出现在 n2 的节点；显式传 rootId
+  仍优先）。既有测试树 root 均为 0，行为不变（全量回归验证）。
+  此 bug 由度量过程发现（searching.spec no-pattern 案例零 junction）。
+- **新增 `tests/unit/boxpleat-bp-patternSpecs.test.js`**（characterization，
+  +10 测试）：twoFlap universal GPS（BP 期望 1 config/2 patterns/1 device/
+  2 pieces/slack 含 0.25——ours 全同，含 0.25 分数 slack）×2 排列；
+  double relay（BP 4/1/2——全同）×2 布局×2 排列；threeFlap 排列不变性
+  （BP 1/1——全同）×6 排列；positioning（BP 1/1/2——全同）；bridge 嵌套
+  relay（BP 1 config/6 patterns——全同）；bridge fan-to-joint（BP 1/8——
+  全同）；pattern-not-found 两案例（BP 经 $isValid/$pattern/patternNotFound
+  信号；ours 经 0 configurations——可观测结果相同、信号机制不同，已注明）；
+  buildTree root 推导两例（非 0 root + 星形树向后兼容）。
+- **度量结论**：repository 级计数全部命中 BP；缺口如实记录在测试头部——
+  ① Repository.$isValid/$pattern/validity checks（delta point、嵌套
+  overlap）未移植；② partition 描述/device anchors/$getDraggingRange/
+  contour 路径/gadget ridge 线需 graphics/partition 层（未移植）；
+  ③ fourFlap/fanRelay 深度案例（expectFan/ridge containment）未覆盖。
+- 全量 80 suites / 1009 tests 全过。
+
 ## [2.121.0] - 2026-12-21
 
 ### feat(boxpleat/bp): junction 层移植升级为 BP 忠实版 + 消费者迁移

@@ -50,7 +50,7 @@ class BPNode {
  * The root defaults to node 0 (BP Studio's tests use n1:0).
  * Returns { nodes: Map<id,BPNode>, root }.
  */
-function buildTree(edges, flaps = [], rootId = 0) {
+function buildTree(edges, flaps = [], rootId) {
   const map = new Map();
   const getNode = (id) => {
     if (!map.has(id)) map.set(id, new BPNode(id));
@@ -64,6 +64,14 @@ function buildTree(edges, flaps = [], rootId = 0) {
     if (!adj.has(e.n2)) adj.set(e.n2, []);
     adj.get(e.n1).push({ id: e.n2, length: e.length });
     adj.get(e.n2).push({ id: e.n1, length: e.length });
+  }
+  if (rootId === undefined) {
+    // BP-faithful root derivation (BP Tree._setEdge: the root is the node
+    // that never appears as n2, i.e. never a child). The previous default
+    // of 0 was a latent deviation for trees whose root is not node 0.
+    const asChild = new Set(edges.map((e) => e.n2));
+    const derived = edges.map((e) => e.n1).find((id) => !asChild.has(id));
+    rootId = derived !== undefined ? derived : 0;
   }
   if (!map.has(rootId)) rootId = map.keys().next().value;
 
