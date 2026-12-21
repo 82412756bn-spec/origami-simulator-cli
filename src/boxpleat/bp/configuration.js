@@ -20,6 +20,7 @@ const { Gadget, AddOn, universalGPS, kamiyaHalfIntegral } = require('./gadget');
 const { Point, Vector, Line } = require('./geometry');
 const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
+const { checkValidity } = require('./validity');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
 
@@ -1011,6 +1012,10 @@ class Repository {
         }
       }
     }
+    // BP Repository.$isValid = Boolean(prototype?.pattern) || _checkValidity().
+    // No prototype loading here; without a tree the structural checks cannot
+    // run, so validity defaults to true (documented deviation).
+    this.$isValid = tree ? checkValidity(junctions, tree) : true;
     this._configurations = new Store(configGenerator(this));
   }
 

@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.123.0] - 2026-12-21
+
+### feat(boxpleat/bp): Repository validity checks 移植（BP Quadrant.$checkValidity oracle 全中）
+
+- 新增 `src/boxpleat/bp/validity.js`：BP Repository.$isValid 的结构检查部分
+  （_checkValidity / _hasCrossingJunctions / Quadrant.$checkValidity /
+  oneIsContainedInAnother / haveCommonSide / getDeltaPointOffsetFromCorner）
+  的逐行移植；消费 oriented JSON junction + buildTree 结果
+- configuration.js 的 Repository 构造器接入 `$isValid`（有 tree 时实算；
+  无 tree 时默认 true，已注明为 documented deviation）
+- **活 oracle 验证**：/tmp/bps/oracle_validity.ts 用 BP 真实 Quadrant.$checkValidity
+  + ValidJunction（npx tsx 跑，无需装依赖）对照 4 例——
+  nested-common=true / nested-no-common=false / delta-false(r=0.5)=false /
+  delta-valid(r=1)=true，与我们侧逐位一致；距离源 r 双侧同值（buildTree 边长）
+- crossing 检测为 BP 私有方法 _hasCrossingJunctions 的逐字移植，
+  以手算期望冒烟（交点/平行两组）
+- 测试 +7（tests/unit/boxpleat-bp-validity.test.js）；全量 1016 passed，
+  boxpleat 38 suites / 190 tests passed
+
 ## [2.122.0] - 2026-12-21
 
 ### test(boxpleat/bp): 以 BP pattern specs 度量管线 + 修复 buildTree root 推导
