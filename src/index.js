@@ -1088,6 +1088,7 @@ const { registerRemoteVerifyCommand } = require('./commands/remote-verify');
 const { registerLikenessCommand } = require('./commands/likeness');
 const { registerIntentCommand } = require('./commands/intent');
 const { registerPipelineCommand } = require('./commands/pipeline');
+const { registerFoldV3Command } = require('./commands/fold-v3');
 
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
@@ -1112,6 +1113,7 @@ registerRemoteVerifyCommand(program);
 registerLikenessCommand(program);
 registerIntentCommand(program);
 registerPipelineCommand(program);
+registerFoldV3Command(program);
 
 
 // Only parse when run directly (not when imported as module for testing)
