@@ -22,6 +22,7 @@ const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
 const { checkValidity } = require('./validity');
 const { NodeSet } = require('./nodeSet');
+const { SlashDirection } = require('./direction');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
 
@@ -1008,6 +1009,17 @@ class Repository {
     this.tree = tree || null;
     this.f = junctions[0].f;
     this.origin = { x: junctions[0].tip.x, y: junctions[0].tip.y };
+    // BP createQuadrants: oppositeMap[a] ||= []).push(b) per junction.
+    this.$oppositeMap = {};
+    for (const j of junctions) {
+      const a = j.c[0].e;
+      const b = j.c[2].e;
+      (this.$oppositeMap[a] ||= []).push(b);
+      (this.$oppositeMap[b] ||= []).push(a);
+    }
+    // BP Repository._index (current configuration index; prototype-based
+    // switching not ported — stays 0).
+    this._index = 0;
     this._joinerCache = new Map();
     this.quadrants = new Map();
     if (tree) {
@@ -1040,6 +1052,27 @@ class Repository {
     return j;
   }
   get $configurations() { return this._configurations.entries; }
+
+  /** BP alias — repoTrace/patternContour read repo.$junctions. */
+  get $junctions() { return this.junctions; }
+
+  /** BP Repository.$configuration: configurations[this._index] or null. */
+  get $configuration() {
+    const configs = this.$configurations;
+    if (configs.length === 0) return null;
+    return configs[this._index] || null;
+  }
+
+  /** BP Repository.$pattern: $configuration?.$pattern ?? null. */
+  get $pattern() {
+    const c = this.$configuration;
+    return c ? c.$pattern : null;
+  }
+
+  /** BP Repository.$direction: FW when $f.x == $f.y, else BW. */
+  get $direction() {
+    return this.f.x == this.f.y ? SlashDirection.FW : SlashDirection.BW;
+  }
   get $configuration() {
     const c = this.$configurations;
     return c.length ? c[0] : null;

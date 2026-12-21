@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.126.0] - 2026-12-21
+
+### feat(boxpleat/bp): Repository 轻表面接线（B 层增量 2，BP oracle 全中）
+
+- Repository 新增：$oppositeMap（createQuadrants 语义：junction 两端互推）、
+  `_index`（当前 configuration 索引，prototype 切换未移植恒 0）、
+  `$junctions`（别名，repoTrace/patternContour 读取面）、
+  `$configuration`（configurations[_index]）、$pattern
+  （$configuration?.$pattern）、$direction（$f.x==$f.y ? FW : BW）
+- **活 oracle**：/tmp/bps/oracle_repoSurface.ts 对照 BP 真实 Repository——
+  direction=0(FW) / junctions=2 / configurationIsFirst / patternNonNull /
+  patternIsFirst / patternDevices=1 / oppositeMap {1:[2],2:[1,3],3:[2]}
+  ——**7/7 逐位一致**
+- 延后（已注明）：$configuration.$sideDiagonals / $freeCorners 需
+  Partition.$cornerMap + Device.$resolveCornerMap 层（B 增量 4-5），
+  repoTrace 的 consumption 在那里落地
+- 测试 +2；全量 **1025 passed**，无回归
+
 ## [2.125.0] - 2026-12-21
 
 ### feat(boxpleat/bp): NodeSet 移植（B 层第一增量，BP oracle 全中）+ Repository `$nodeSet` 接入
