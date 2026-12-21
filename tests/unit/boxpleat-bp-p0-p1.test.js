@@ -93,12 +93,12 @@ describe('BP P1: tree + AABB + junction', () => {
     expect(j.$s).toEqual({ x: 11, y: 5 });
     expect(j.$o).toEqual({ x: 1, y: 7 });
     expect(j.$f).toEqual({ x: 1, y: 1 });
-    expect(j.$dir).toBe(0);
     expect(j.$tip).toEqual({ x: 0, y: 0 });
     expect(j.$a.id).toBe(1);
     expect(j.$b.id).toBe(2);
-    expect(j.$q1).toEqual({ id: 1, q: 0 });
-    expect(j.$q2).toEqual({ id: 2, q: 2 });
+    // BP-faithful numeric quadrant codes: (id << 2) | q
+    expect(j.$q1).toBe((1 << 2) | 0);
+    expect(j.$q2).toBe((2 << 2) | 2);
   });
 
   test('coincident flaps are NOT a valid junction (sx=0)', () => {

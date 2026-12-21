@@ -4,6 +4,65 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.121.0] - 2026-12-21
+
+### feat(boxpleat/bp): junction 层移植升级为 BP 忠实版 + 消费者迁移
+
+将此前带偏差的部分移植（$q1/$q2 为 `{id,q}` 对象、保留 `$dir` 字段、
+自有 toJSON 形状、InvalidJunction 无 `$getPolygon`）整体升级为 BP 忠实版，
+并迁移全部消费者。过程中曾以新移植覆盖既有 junction.js/invasion.js 导致
+18 个测试失败，随即恢复旧版、改为显式迁移方案修复（全量复绿为准出）。
+
+- **新增 `src/boxpleat/bp/heap.js` + `binaryHeap.js` + `mutableHeap.js`**：
+  BP shared/data/heap 三件照搬（1-based `_data`、`_moveForward/_moveBackward/
+  _swap`、WeakMap 反查）。注意：sweep/heap.js 是旧的简化替身、非同构，
+  两者不混用。
+- **新增 `src/boxpleat/bp/aabbSide.js` + `aabb.js`**：BP 忠实 AABB（heap
+  维护四边 `$base`/`$key`/margin）+ `$update/$points/$toValues/
+  $toRoundedRect/$toPath/$intersects/$addChild/$removeChild/$updateChild`
+  + `toCorners`。**tree.js 的内联简化 AABB 替换为 require('./aabb')**
+  （消费者全部走 $update/$toValues/$points/$setMargin 方法面，语义一致；
+  字段级访问仅 junctionTask.computeAABB 两处，已迁移）。
+- **新增 `src/boxpleat/bp/rectangle.js`**：Rectangle（角点归一化 +
+  `$contains/eq`）。
+- **`src/boxpleat/bp/junction.js` 升级**：createJunction BP 公式不变
+  （s/o/f/tip 与旧版一致），ValidJunction/InvalidJunction 改为从
+  ./validJunction、./invalidJunction 再导出（BP barrel 语义）；`$q1/$q2`
+  改为 BP 忠实数字码 `makeQuadrantCode(id,q) = (id<<2)|q`；`$dir` 字段
+  移除（BP 不存储，经 `getQuadrant($q1)` 恢复）。
+- **新增 `src/boxpleat/bp/validJunction.js`**：practical covering
+  `$isCovered/$getCovering/$resetCovering`、`$invasion` 计算、
+  `$isCloserThan/$getBaseRectangle/$toOrientedJSON`、BP 形状 `toJSON`
+  （{c,f,ox,oy,sx}）+ `getStructureSignature`。
+- **新增 `src/boxpleat/bp/invalidJunction.js`**：`$getPolygon` 走已移植
+  RRIntersection（双通道 + `$processed`）；`_dist = d - a.$length -
+  b.$length`（BP 语义；旧版存原始 d，无消费者受影响）。
+- **`src/boxpleat/bp/invasion.js` 升级**：BP 忠实全量（新增
+  `isCarvedQuadrant/getNewCarvings/radius/rebuild`，`updateInvasions`
+  增加 carvedQuadrants 维护）；`expandPath` 统一走 ./contourExpand
+  （即 BP contour/expand.ts 的既有移植，避免重复模块；本次曾短暂新增
+  重复的 expand.js，已删除）。
+- **消费者迁移**：configuration.js `junctionToJSON` = `{...j.toJSON(),
+  tip}`（BP 形状 + tip 扩展，供轻量 Repository/ConfigGeneratorContext
+  脚手架；Repository origin 推导不变）；junctionTask.js `$dir` →
+  `getQuadrant($q1)`、`$AABB.$value` → `$toValues()`、`$AABB.$margin` →
+  `_sides[0].$margin`（AABBSide 公有字段，注释说明）；stretch.js `qcode`
+  双形态化（数字码直通）；rawPiece.js `qOf` 本就双形态、零改动；
+  contour 测试 mkQ 改数字码；p0-p1 测试断言改数字码（$q1=4、$q2=10，
+  删 $dir 断言）。
+- **等价性判据（实跑，2026-12-21，迁移后复跑确认）**：5 组场景双侧
+  bitwise 一致——F1 逐字复刻 BP 自带 junction.spec.ts 场景 1（BP 断言
+  $s=(5,5)，复现 ✓，q1=12/q2=18/toJSON 全等）；F2 无效 junction +
+  非空 ArcPolygon（2 段 6 点弧多边形）；F3 covering 链（practical
+  covering 不传递）+ 比较/JSON/reset；F4 invasion 全链（fitsAt 严格
+  不等号边界、carveLeaf 缺口、radius/getNewCarvings/rebuild/
+  expandOuter 洞跳过）；F5 单元（Rectangle/MutableHeap/AABB/side
+  cache）。测试 +10，**全量 79 suites / 999 tests 全过**。
+- 已知未覆盖（如实记录）：BP junction.spec 的 app 级场景（merge 后重建、
+  rendering cache）需 DesignController/Processor harness，属下一移植块；
+  `distMap`/`getLCA` 之外的 treeUtils 未移植；computeAABB 的手工 union
+  未改为 AABB 父子 heap 原生机制（BP TreeNode 架构，属 tree 层下一块）。
+
 ## [2.120.0] - 2026-12-21
 
 ### feat(boxpleat/bp): trace 层移植（trace/traceContext/repoTrace/quadrantUtil 部分）

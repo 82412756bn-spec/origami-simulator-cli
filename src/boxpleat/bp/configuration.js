@@ -98,22 +98,12 @@ class Store {
   }
 }
 
-/** Convert a ValidJunction (our port) to BP's JJunction JSON */
+/** Convert a ValidJunction (our port) to BP's JJunction JSON.
+ * BP shape ({c, f, ox, oy, sx} via ValidJunction.toJSON) plus a `tip`
+ * extension consumed by our lightweight Repository/ConfigGeneratorContext
+ * scaffolding (BP derives its origin elsewhere). */
 function junctionToJSON(j) {
-  const opp = (j.$dir + 2) % 4;
-  return {
-    c: [
-      { type: CornerType.flap, e: j.$a.id, q: j.$dir },
-      { type: CornerType.side },
-      { type: CornerType.flap, e: j.$b.id, q: opp },
-      { type: CornerType.side },
-    ],
-    f: j.$f,
-    ox: j.$o.x,
-    oy: j.$o.y,
-    sx: j.$s.x,
-    tip: j.$tip,
-  };
+  return { ...j.toJSON(), tip: j.$tip };
 }
 
 /** BP convertIndex: overlap index <-> negative temporary code */

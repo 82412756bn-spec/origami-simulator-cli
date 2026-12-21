@@ -24,7 +24,8 @@ const rect = (x1, y1, x2, y2) => [
   { x: x1, y: y1 }, { x: x2, y: y1 }, { x: x2, y: y2 }, { x: x1, y: y2 },
 ];
 const aabb = (t, r, b, l) => ({ $toValues: () => [t, r, b, l] });
-const mkQ = (id, q) => ({ id, q });
+// BP-faithful numeric quadrant codes ((id << 2) | q); rawPiece.qOf accepts both.
+const mkQ = (id, q) => (id << 2) | q;
 
 function mkJunction(a, b, opts) {
   return {

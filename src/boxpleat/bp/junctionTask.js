@@ -18,6 +18,7 @@
 
 const { createJunction } = require('./junction');
 const { dist, getLCA } = require('./tree');
+const { getQuadrant } = require('./direction');
 
 /** BP AABB.$intersects (uses $base only) */
 function aabbIntersects(aBase, bBase, gap) {
@@ -39,7 +40,7 @@ function computeAABB(tree) {
   const walk = (n) => {
     let base;
     if (n.children.length === 0) {
-      base = n.$AABB.$value.slice();
+      base = n.$AABB.$toValues();
     } else {
       const keys = n.children.map(walk);
       base = [
@@ -49,7 +50,10 @@ function computeAABB(tree) {
         Math.min(...keys.map((k) => k[3])),
       ];
     }
-    const m = n.$AABB.$margin;
+    // BP AABBSide.$margin is public per side; the top side carries +m
+    // (BP AABB.$setMargin: top/right +m, bottom/left -m — same convention
+    // as the old scalar-margin computation below).
+    const m = n.$AABB._sides[0].$margin;
     n.$base = base;
     n.$key = [base[0] + m, base[1] + m, base[2] - m, base[3] - m];
     return n.$key;
@@ -84,8 +88,9 @@ function computeJunctions(tree) {
 function jointsFromJunctions(junctions) {
   const map = new Map();
   junctions.forEach((j, i) => {
-    const c1 = { e: j.$a.id, q: j.$dir };
-    const c2 = { e: j.$b.id, q: (j.$dir + 2) % 4 };
+    const q1 = getQuadrant(j.$q1);
+    const c1 = { e: j.$a.id, q: q1 };
+    const c2 = { e: j.$b.id, q: (q1 + 2) % 4 };
     for (const c of [c1, c2]) {
       const key = `${c.e}:${c.q}`;
       if (!map.has(key)) map.set(key, []);

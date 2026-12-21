@@ -13,7 +13,9 @@
 const { junctionToJSON } = require('./configuration');
 const { dist } = require('./tree');
 
-const qcode = (q) => (q.id << 2) | q.q;
+// Quadrant code adapter: BP-faithful numeric codes pass through; the legacy
+// {id, q} object form is also accepted (same dual-form as rawPiece.qOf).
+const qcode = (q) => (typeof q === 'number' ? q : (q.id << 2) | q.q);
 
 function grouping(junctions) {
   const parent = new Map();

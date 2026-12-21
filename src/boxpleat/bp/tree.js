@@ -1,9 +1,14 @@
 'use strict';
 
 /**
- * Port of BP Studio's Tree / TreeNode / AABB (simplified, no incremental heaps).
+ * Port of BP Studio's Tree / TreeNode (simplified, no incremental tree
+ * rebuilds).
  * Source: https://github.com/bp-studio/box-pleating-studio
- *         src/core/design/context/{tree,treeNode,treeUtils}.ts + aabb/aabb.ts (MIT)
+ *         src/core/design/context/{tree,treeNode,treeUtils}.ts (MIT)
+ *
+ * AABB: the faithful heap-backed port from ./aabb is used directly (the
+ * earlier inline simplified substitute was replaced — all consumers use
+ * $update/$toValues/$points/$setMargin, which are semantically identical).
  *
  * A tree node is a joint; a leaf node additionally carries a flap rectangle
  * (x, y, width, height), whose four sides become its AABB:
@@ -12,36 +17,7 @@
  * `$height` = branch height below the node (0 for a leaf, 1 + max child height).
  */
 
-class AABB {
-  constructor() {
-    this.$margin = 0;
-    this.$value = [0, 0, 0, 0];
-    this.$points = [
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-    ];
-  }
-
-  $setMargin(m) {
-    this.$margin = m;
-  }
-
-  /** @param {number[]} v [top, right, bottom, left] */
-  $update(top, right, bottom, left) {
-    this.$value = [top, right, bottom, left];
-    this.$points = [
-      { x: right, y: top },
-      { x: left, y: top },
-      { x: left, y: bottom },
-      { x: right, y: bottom },
-    ];
-  }
-
-  /** Values without margin: [top, right, bottom, left] */
-  $toValues() { return this.$value.slice(); }
-}
+const { AABB } = require('./aabb');
 
 class BPNode {
   constructor(id, parent, length) {
