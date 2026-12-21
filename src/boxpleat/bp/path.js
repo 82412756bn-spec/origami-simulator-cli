@@ -28,6 +28,17 @@ function toPath(path) {
   return result;
 }
 
+/** BP pointToString: "(x,y)" or "(x,y,arcX,arcY,r)" for arc points. */
+function pointToString(p) {
+  if (p.arc) return `(${p.x},${p.y},${p.arc.x},${p.arc.y},${p.r})`;
+  return `(${p.x},${p.y})`;
+}
+
+/** BP pathToString: comma-joined pointToString of the path. */
+function pathToString(path) {
+  return path.map((p) => pointToString(p)).join(',');
+}
+
 /** BP toLines(path): lines from each point to the next (closing the loop) */
 function toLines(path) {
   return path.map((p, i) => new Line(p, path[i + 1] || path[0]));
@@ -218,5 +229,5 @@ function* pathRightCorners(path) {
   }
 }
 
-module.exports = { toRationalPath, toPath, toLines, shift, rotate, join, pathsOverlap, pointInPolygon, deduplicate, isClockwise, pathRightCorners };
+module.exports = { toRationalPath, toPath, toLines, shift, rotate, join, pathsOverlap, pointInPolygon, deduplicate, isClockwise, pathRightCorners, pointToString, pathToString };
 

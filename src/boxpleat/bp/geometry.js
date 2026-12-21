@@ -157,6 +157,21 @@ class Line {
 
   $reverse() { return new Line(this.p2, this.p1); }
 
+  /** BP Line.$fromIPoint: build a Line from two plain IPoints. */
+  static $fromIPoint(p1, p2) {
+    return new Line(new Point(p1), new Point(p2));
+  }
+
+  /**
+   * BP Line.$pointIsOnRight: whether the point is on the right side of the
+   * directed line (from p1 to p2).
+   */
+  $pointIsOnRight(point, allowEq = false) {
+    const v = point.$sub(this.p1).$rotate90();
+    const dot = v.$dot(this.$vector);
+    return dot > 0 || (allowEq && dot === 0);
+  }
+
   $contains(p, includeEndpoints = false) {
     if (includeEndpoints && (p.eq(this.p1) || p.eq(this.p2))) return true;
     const v1 = p.$sub(this.p1);

@@ -4,6 +4,44 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.120.0] - 2026-12-21
+
+### feat(boxpleat/bp): trace 层移植（trace/traceContext/repoTrace/quadrantUtil 部分）
+
+- **新增 `src/boxpleat/bp/traceContext.js`**（BP traceContext.ts 移植）：
+  `$getInitialNode`（side diagonal 分支 + 法向 ridge 分支）、`$trim`
+  （冗余端点裁剪）、`getNextIntersection`（含 `isShiftTouchable` /
+  `isCloser` / side diagonal 优先）、虚拟对角线判定（`startsAt` /
+  `isCornerOnOutside`）。移植中纠正一处自引入的括号错误
+  （`isShiftTouchable` 的 `(r1>0||r2>0) && (...)` 结构），与 BP 逐行对齐。
+- **新增 `src/boxpleat/bp/trace.js`**（BP trace.ts 移植）：`Trace.$generate`
+  主流程（初始节点 → `_mainLoop` 反射 → early stop → `$trim` →
+  endsOnHinges/rawMode → `_giveUp`）、`_createFilteredRidges`
+  （internal ridge 降为普通线段，与 BP 运行时一致地丢弃 `$division/$type`）、
+  `createVirtualDiagonal`、`findStartDiagonal`。
+- **新增 `src/boxpleat/bp/repoTrace.js`**（BP repoTrace.ts 移植）：
+  `RepoTrace.$resolveStartEnd`（象限聚合 + startDivision/endDivision +
+  相邻象限扩展）、`hasMultipleJoints`、`toSegment`、`hingeSideEnd`。
+  Repository/Quadrant/Pattern 类未移植，按鸭式类型消费（文件头注明所需
+  接口面）；BP `#if DEBUG` 的 `createTestCase` 未移植（调试专用）。
+- **新增 `src/boxpleat/bp/quadrantUtil.js`**：pattern/quadrant.ts 的
+  `pointWeight` / `QV` / `minQuadrantWeightComparator`（repoTrace 所需
+  部分；完整 Quadrant 类移植时归并）。
+- **geometry.js 扩展**：`Line.$pointIsOnRight`、`Line.$fromIPoint`。
+- **path.js 扩展**：`pathToString` / `pointToString`。
+- **等价性判据（实跑，2026-12-21）**：oracle 主场景逐字复用 BP 自带回归
+  测试 `test/specs/trace.spec.ts`（15 条 ridge 含退化/intersection 射线
+  `$type:3 $division`、2 条 side diagonal、有理坐标 1/2 与 127/2）——
+  双侧输出一致且复现 BP 期望 `(2901/87,51),(2073/87,34),(23,34)`（最简
+  形式 `(967/29,51),(691/29,34),(23,34)`）。另 3 组全一致：rawMode 变体
+  （经 endsOnHinges 同结果）、startRidge 虚拟对角线变体
+  （`(35,51),(35,819/17),(47/3,59)`）、RepoTrace.$resolveStartEnd 夹具
+  场景（聚合 + startDivision + 相邻扩展）、$trim 4 边界例。测试 +6，
+  全量 78 suites / 989 tests 全过。
+- 已知未覆盖分支（如实记录）：`findStartDiagonal` 的多候选分支
+  （需 HingeSegment 集成，hinges.q + $quadrants）、`_giveUp` 的
+  invalid-junctions 路径（需 Repository 层）、BP `createTestCase`。
+
 ## [2.119.0] - 2026-12-21
 
 ### feat(boxpleat/bp): contour 层移植（rawPiece/quadrantGroup/leafGroup/regularization/combine/stacking）
