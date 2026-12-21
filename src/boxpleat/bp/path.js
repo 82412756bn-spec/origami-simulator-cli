@@ -8,7 +8,25 @@
  *         src/core/math/geometry/{rationalPath,path}.ts + sweepLine/clip/overlap.ts (MIT)
  */
 
-const { Line } = require('./geometry');
+const { Line, Point } = require('./geometry');
+
+/**
+ * BP toRationalPath(path): PathEx (IPoint points) -> RationalPathEx
+ * (Point instances, carrying isHole/leaves).
+ */
+function toRationalPath(path) {
+  const result = path.map((p) => new Point(p));
+  result.isHole = path.isHole;
+  result.leaves = path.leaves;
+  return result;
+}
+
+/** BP toPath(path): RationalPathEx -> PathEx (plain IPoint objects). */
+function toPath(path) {
+  const result = path.map((p) => p.$toIPoint());
+  result.isHole = path.isHole;
+  return result;
+}
 
 /** BP toLines(path): lines from each point to the next (closing the loop) */
 function toLines(path) {
@@ -200,5 +218,5 @@ function* pathRightCorners(path) {
   }
 }
 
-module.exports = { toLines, shift, rotate, join, pathsOverlap, pointInPolygon, deduplicate, isClockwise, pathRightCorners };
+module.exports = { toRationalPath, toPath, toLines, shift, rotate, join, pathsOverlap, pointInPolygon, deduplicate, isClockwise, pathRightCorners };
 

@@ -39,6 +39,44 @@ class ValidJunction {
     // quadrant code: [nodeId, quadrantDirection]
     this.$q1 = { id: a.id, q: data.dir };
     this.$q2 = { id: b.id, q: oppDir(data.dir) };
+    // Covering data (BP ValidJunction: geometric covering chain)
+    this._geometricallyCoveredBy = [];
+    this._isCovered = undefined;
+  }
+
+  /**
+   * BP ValidJunction.$isCovered: practical covering is one step further than
+   * geometric covering. If A covers B, B covers C, and C is not covered by
+   * any other junctions than B, then since B will be invalidated by A, the
+   * covering of B over C doesn't count, so practically C is not covered.
+   */
+  get $isCovered() {
+    if (this._isCovered === undefined) {
+      const that = this._geometricallyCoveredBy.find((j) => !j.$isCovered);
+      this._isCovered = Boolean(that);
+    }
+    return this._isCovered;
+  }
+
+  /** BP ValidJunction.$getCovering: all ValidJunctions covering this one. */
+  $getCovering() {
+    return this._geometricallyCoveredBy.filter((j) => !j.$isCovered);
+  }
+
+  /** BP ValidJunction.$involves */
+  $involves(id) {
+    return this.$a.id === id || this.$b.id === id;
+  }
+
+  /** BP ValidJunction.$setGeometricallyCoveredBy */
+  $setGeometricallyCoveredBy(that) {
+    this._geometricallyCoveredBy.push(that);
+  }
+
+  /** BP ValidJunction.$resetCovering */
+  $resetCovering() {
+    this._geometricallyCoveredBy.length = 0;
+    this._isCovered = undefined;
   }
 
   /** BP ValidJunction.$invasion (a small flap inside a large flap's territory) */

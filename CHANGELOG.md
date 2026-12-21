@@ -4,6 +4,36 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.119.0] - 2026-12-21
+
+### feat(boxpleat/bp): contour 层移植（rawPiece/quadrantGroup/leafGroup/regularization/combine/stacking）
+
+- 新增模块（BP 同构移植，MIT）：
+  - `rawPiece.js`（createRawPieces/createQuadrantPieces/getQuadrantShape/extendToBase/getLeafRect；
+    CarvingKind 分类：outer/digested/always/invadedFromInside/covered）
+  - `quadrantGroup.js`（createQuadrantGroups：共享叶按象限拆 piece）
+  - `leafGroup.js`（collectNodeSets/createLeafSets/extractInvalidGroups）
+  - `regularization.js`（regularize/removeSolidComponents：orphan cells = 形态学闭合，
+    Bands 域计算 + fillRuns + glue/GeneralUnion 回填）
+  - `combine.js`（combineContour/tryInsert/toGraphicalContours：pattern contour 插入、
+    面积最小替换、stacking 分支）
+  - `sweep/stacking.js`（Stacking：非交多边形 stacking 关系）
+  - `direction.js`（BP shared/types/direction：quadrant code 打包/解包）
+  - `state.js`（轻量 State registry：$junctions/$stretches/m.$tree.$nodes，
+    调用样式与 BP 同构，后续可换全量实现）
+  - `debug.js`（debugAssert）
+- `path.js` 补 `toRationalPath`/`toPath`；`junction.js` ValidJunction 补
+  `$isCovered`/`$getCovering`/`$involves`/`$setGeometricallyCoveredBy`/`$resetCovering`
+- 移植偏离点（已注释标明）：`$q1/$q2` 本仓库为 `{id,q}` 对象（BP 为 int code），
+  `rawPiece.js` 的 `qOf` 双形态适配
+- **BP live oracle 对照**（tsx 实跑，同一 fixture 工厂，仅 Point 类与 $q 表示不同）：
+  - 场景 A raw pieces（invasion/digested/covered/invalid 分支）逐位一致
+  - 场景 B leafSets（collect/create/extractInvalidGroups）逐位一致（组序规范化后）
+  - 场景 C regularize（窄缝 orphan band + glue 合并 inner）逐位一致
+  - 场景 D combineContour 全管线（pattern 插入 + regularization + 图形 contour）逐位一致
+  - Stacking 平面/嵌套（CW holes）+ tryInsert（backward 选择/along-path/off-path）逐位一致
+- 测试 +14 → 全量 983 passed
+
 ## [2.118.0] - 2026-12-21
 
 ### feat(boxpleat/bp/sweep): GeneralUnion + RRIntersection 移植
