@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.118.0] - 2026-12-21
+
+### feat(boxpleat/bp/sweep): GeneralUnion + RRIntersection 移植
+
+- 新增 `src/boxpleat/bp/sweep/`：
+  - `lineSegment.js`（LineSegment：$coefficients/$origin/$direction 细分不变）
+  - `generalComparators.js`（event/status 比较器：位置→slope→type→wrapDelta→key）
+  - `generalEventProvider.js`、`generalIntersector.js`（RELAXED_EPSILON 共线检测、
+    crossPoint 吸附、violatedEnd、细分守卫）
+  - `generalUnion.js`（GeneralUnion：generalEndProcessor 处理 `>>` 形态）
+  - `arcSegment.js`（ArcSegment：圆交生成器、$inArcRange 向量判定、$anchor）
+  - `arcChainer.js`（ArcChainer：弧控制点挂到路径点）
+  - `rrIntersection.js`（RRIntersector/RREventProvider/RRIntersection/yIntercept）
+  - `segment.js` 补 SegmentType 导出
+- **fix(statusBST)**：`$insert` 改为 RavlTree 语义——等价 key 覆盖值而非重复插入。
+  根因：`DivideAndCollect._processStart` 在 intersector 前插事件时会把同一事件
+  re-queue 二次处理，数组 BST 无条件 splice 产生重复节点，`$delete` 只删一份，
+  残留副本污染 `$getPrev` → `$wrapCount` 损坏 → isInside 误判（内接菱形 T-junction
+  案例右半边界全部丢失，0 路径输出）。线性扫描做等价判定，不依赖二分路径在
+  容差比较器下的一致性。
+- **BP live oracle 对照**（tsx 实跑 BP Studio 同一输入）：GeneralUnion 6 例 +
+  RRIntersection 4 例全部**逐位一致**（exact JSON match），含旋转 square 重叠、
+  包含、共线部分共边、全重合、内接菱形 T-junction、圆角矩形 arc-arc/arc-line 交。
+- 测试 +12 → boxpleat 33 suites / 143 tests；全量 76 suites / 969 tests passed
+
 ## [2.117.0] - 2026-12-19
 
 ### feat(boxpleat/bp/sweep): sweepLine + AAUnion / RoughUnion 移植

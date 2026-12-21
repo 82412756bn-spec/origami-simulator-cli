@@ -20,8 +20,24 @@ class StatusBST {
   }
 
   $insert(key, value) {
+    // RavlTree semantics (BP binarySearchTree): inserting an equivalent key
+    // OVERWRITES the value instead of creating a duplicate node. This matters
+    // because DivideAndCollect._processStart re-queues an event when the
+    // intersector inserts events in front of it, so the same event is
+    // processed (and inserted) twice; a duplicate would survive $delete and
+    // corrupt later $getPrev/$getNext lookups (wrong $wrapCount).
+    // A linear scan is used so the equivalence check does not depend on the
+    // binary-search path being consistent under a tolerance-based comparator;
+    // the status queue is small in practice (a few dozen segments).
+    const a = this._a;
+    for (let i = 0; i < a.length; i++) {
+      if (this._cmp(a[i].key, key) === 0) {
+        a[i].value = value;
+        return;
+      }
+    }
     const i = this._lowerBound(key);
-    this._a.splice(i, 0, { key, value });
+    a.splice(i, 0, { key, value });
   }
 
   $delete(key) {

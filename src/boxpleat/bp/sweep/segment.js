@@ -1,5 +1,8 @@
 'use strict';
 
+/** Port of BP `classes/segment/segment.ts` SegmentType enum. */
+const SegmentType = { AALine: 1, Arc: 2 };
+
 class AALineSegment {
   constructor(start, end, polygon) {
     this.$type = 1;
@@ -21,4 +24,4 @@ class AALineSegment {
   }
 }
 
-module.exports = { AALineSegment };
+module.exports = { AALineSegment, SegmentType };
