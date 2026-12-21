@@ -22,7 +22,7 @@ const { pathsOverlap } = require('./path');
 const { distTriple } = require('./tree');
 const { checkValidity } = require('./validity');
 const { NodeSet } = require('./nodeSet');
-const { SlashDirection } = require('./direction');
+const { SlashDirection, makeQuadrantCode } = require('./direction');
 const { Quadrant, minQuadrantWeightComparator } = require('./quadrant');
 const { jointPositioner } = require('./jointPositioner');
 const { Joiner } = require('./joiner');
@@ -558,6 +558,12 @@ class Device {
     return this.$ridgeLines.map((l) => l.$toILine());
   }
 
+  /** BP Device.$traceRidges — side ridges are handled separately by the
+   *  tracing algorithm (Configuration.$sideDiagonals), so they are excluded. */
+  get $traceRidges() {
+    return this._ridges.filter((r) => r.$type !== CornerType.side);
+  }
+
   get $contour() {
     return this.$regionPaths.map((path) => ({ outer: path }));
   }
@@ -884,6 +890,52 @@ class Configuration {
   get $pattern() {
     const ps = this.$patterns;
     return ps.length ? ps[this._index] : null;
+  }
+
+  /** BP Configuration.$overlapMap alias (field built in constructor, k-- numbering). */
+  get $overlapMap() { return this.overlapMap; }
+
+  /** BP Configuration.$freeCorners — corners of type side/intersection,
+   *  resolved to device coordinates. Cached (BP _freeCornerCache). */
+  get $freeCorners() {
+    if (this._freeCornerCache) return this._freeCornerCache;
+    const result = [];
+    for (const [i, partition] of this.$partitions.entries()) {
+      for (const map of partition.$cornerMap) {
+        const type = map.corner.type;
+        if (type === CornerType.side || type === CornerType.intersection) {
+          const device = this.$pattern.$devices[i];
+          const corner = device.$resolveCornerMap(map);
+          result.push({ map, corner, partition });
+        }
+      }
+    }
+    return (this._freeCornerCache = result);
+  }
+
+  /** BP Configuration.$sideDiagonals — side corners extended toward their
+   *  external connection target (or to the corner itself when the line
+   *  degenerates), tagged with the parent junction's c[0]/c[2] quadrant codes. */
+  get $sideDiagonals() {
+    const result = [];
+    for (const { map, corner, partition } of this.$freeCorners) {
+      if (map.corner.type !== CornerType.side) continue;
+      const targets = partition.$getExternalConnectionTargets(map);
+      let diagonal = new Line(targets[0], targets[1]);
+      if (diagonal.$isDegenerated) {
+        diagonal = new Line(diagonal.p1, corner);
+      }
+      // BP SideDiagonal.p0 — extra field carrying the side corner itself
+      // (Line keeps its original p1/p2 endpoints).
+      diagonal.p0 = corner;
+      const overlap = partition.$overlaps[map.overlapIndex];
+      const { c } = this.repo.$junctions[overlap.parent];
+      diagonal.$quadrants = [c[0], c[2]].map((end) =>
+        makeQuadrantCode(end.e, end.q)
+      );
+      result.push(diagonal);
+    }
+    return result;
   }
   get $length() { return this._patterns.done ? this.$patterns.length : undefined; }
   $complete() { this._patterns.rest(); }
