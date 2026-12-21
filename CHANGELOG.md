@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.124.0] - 2026-12-21
+
+### fix(boxpleat/bp): configGenerator 接入 `$isValid` 门（BP 语义对齐）+ 管线级 validity 验证
+
+- **探针发现真偏差**：BP `configGenerator.ts:43` 有
+  `if(!repo.$isValid) return; // No need to search`——invalid repo 完全跳过
+  搜索（0 configurations）。我们的 configGenerator 没有这道门，delta-point
+  案例仍产出 1 个 config（BP 为 0）。已补门（configuration.js）
+- **管线级验证**：BP 自带 validity spec 场景全部跑通并命中——
+  threeFlap.spec「Checks nested overlaps」→ $isValid=false/0 configs；
+  「Checks delta point」6 排列 → 全部 false/0；「Checks delta point in a
+  legal layout」→ false/0；searching.spec「Signifies when no pattern is
+  found」→ true/0（BP 经 $pattern=null+patternNotFound 通知，ours 经
+  0 configs——可观测结果同、信号机制不同，已注明）
+- 测试 +4（tests/unit/boxpleat-bp-validity.test.js 管线级 describe）；
+  全量 **1020 passed**，无回归
+
 ## [2.123.0] - 2026-12-21
 
 ### feat(boxpleat/bp): Repository validity checks 移植（BP Quadrant.$checkValidity oracle 全中）

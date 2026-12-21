@@ -987,6 +987,11 @@ function* singleConfigGenerator(context, index) {
 }
 
 function* configGenerator(repo) {
+  // BP configGenerator.ts:43 — `if(!repo.$isValid) return; // No need to
+  // search`. Without this gate an invalid repo (failed delta-point / nested
+  // overlap / crossing checks) still produced configurations, while BP skips
+  // the search altogether ($pattern = null → patternNotFound notification).
+  if (!repo.$isValid) return;
   if (repo.junctions.length === 1) {
     const context = new ConfigGeneratorContext(repo);
     yield* singleConfigGenerator(context, 0);

@@ -162,4 +162,98 @@ describe('checkValidity pipeline', () => {
     expect(V.hasCrossingJunctions([j1, j2], tree)).toBe(false);
     expect(V.checkValidity([j1, j2], tree)).toBe(true);
   });
+});// ---------------------------------------------------------------------------
+// Pipeline-level validity: BP's own spec scenarios through the full pipeline
+// (buildTree → computeJunctions → buildStretches → Repository.$complete).
+//
+// BP expectations (sources):
+//   test/specs/pattern/threeFlap.spec.ts "Validity checks":
+//     - "Checks nested overlaps":          $isValid false
+//     - "Checks delta point" (×6 perms):   $isValid false
+//     - "Checks delta point in a legal layout": $isValid false
+//   test/specs/pattern/searching.spec.ts "Pattern-not-found notification":
+//     - "Signifies when no pattern is found": $isValid true, $pattern null,
+//       patternNotFound true (ours: 0 configurations — same observable
+//       outcome; the notification signal is app-level, not ported)
+//   src/core/design/layout/generators/configGenerator.ts:43:
+//     - `if(!repo.$isValid) return; // No need to search` — an invalid repo
+//       yields NO configurations (search skipped altogether).
+// ---------------------------------------------------------------------------
+
+const JT = require('../../src/boxpleat/bp/junctionTask');
+const C = require('../../src/boxpleat/bp/configuration');
+const S = require('../../src/boxpleat/bp/stretch');
+
+function repoFor(edges, flaps, stretchId) {
+  const t = buildTree(edges, flaps);
+  const js = JT.computeJunctions(t).filter((j) => j.$valid);
+  const st = S.buildStretches(js).find((s) => s.id === stretchId);
+  if (!st) throw new Error(`stretch ${stretchId} not found`);
+  const repo = new C.Repository(st.junctions, t);
+  repo.$complete();
+  return repo;
+}
+
+const star = (pairs) => pairs.map(([n2, length]) => ({ n1: 0, n2, length }));
+const fl = (specs) =>
+  specs.map(([id, x, y]) => ({ id, x, y, width: 0, height: 0 }));
+
+describe('pipeline validity vs BP spec scenarios', () => {
+  test('nested overlaps (BP threeFlap "Checks nested overlaps"): invalid, 0 configs', () => {
+    // Overlap 1-3 strictly inside 1-2 without a common side.
+    const repo = repoFor(
+      star([[1, 10], [2, 10], [3, 1]]),
+      fl([[1, 0, 0], [2, 16, 16], [3, 8, 8]]),
+      '1,2,3'
+    );
+    expect(repo.$isValid).toBe(false);
+    expect(repo.$configurations.length).toBe(0);
+  });
+
+  test('delta point (BP threeFlap "Checks delta point", all 6 perms): invalid, 0 configs', () => {
+    // BP: flaps at (139,0) r80 / (73,124) r60 / (84,125) r56, all
+    // permutations of ids; $isValid false and the search is skipped.
+    const THREE_PERMUTATION = [
+      [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1],
+    ];
+    const SPOTS = [
+      [139, 0, 80],
+      [73, 124, 60],
+      [84, 125, 56],
+    ];
+    for (const [a, b, c] of THREE_PERMUTATION) {
+      const ids = [a, b, c];
+      const repo = repoFor(
+        ids.map((id, i) => ({ n1: 0, n2: id, length: SPOTS[i][2] })),
+        ids.map((id, i) => ({ id, x: SPOTS[i][0], y: SPOTS[i][1], width: 0, height: 0 })),
+        '1,2,3'
+      );
+      expect(repo.$isValid).toBe(false);
+      expect(repo.$configurations.length).toBe(0);
+    }
+  });
+
+  test('delta point in legal layout (BP threeFlap): invalid, 0 configs', () => {
+    // Delta point at (8,4) lies inside flap 3's circle; BP still rejects
+    // (no staged construction), and skips the search.
+    const repo = repoFor(
+      [{ n1: 0, n2: 2, length: 12 }, { n1: 0, n2: 1, length: 2 }, { n1: 0, n2: 3, length: 9 }],
+      fl([[1, 10, 5], [2, 19, 16], [3, 0, 0]]),
+      '1,2,3'
+    );
+    expect(repo.$isValid).toBe(false);
+    expect(repo.$configurations.length).toBe(0);
+  });
+
+  test('no pattern (BP searching "Signifies when no pattern is found"): valid, 0 configs', () => {
+    // $isValid TRUE but the generator finds nothing — same observable
+    // outcome as BP's $pattern=null + patternNotFound notification.
+    const repo = repoFor(
+      [{ n1: 2, n2: 0, length: 10 }, { n1: 2, n2: 1, length: 2 }, { n1: 2, n2: 3, length: 2 }],
+      fl([[0, 0, 0], [1, 11, 5], [3, 7, 10]]),
+      '0,1,3'
+    );
+    expect(repo.$isValid).toBe(true);
+    expect(repo.$configurations.length).toBe(0);
+  });
 });
