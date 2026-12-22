@@ -18,7 +18,7 @@ const { createRawPieces, getQuadrantShape, extendToBase, getLeafRect, qOf } = re
 const { expandPath, simplify } = require('./contourExpand');
 const { tryInsert, insert } = require('./combine');
 const { State } = require('./state');
-const { toRationalPath, rationalPathToPoints } = require('./path');
+
 
 /**
  * Trace the full pattern contour for a configuration.
@@ -49,10 +49,8 @@ function traceLeafContour(config, leaf) {
   const result = [];
 
   for (const rawPiece of rawPieces) {
-    const expanded = expandPath(rawPiece, State.$config, leaf);
-    for (const path of expanded) {
-      result.push(simplify(path));
-    }
+    const expanded = expandPath(rawPiece, leaf.$dist);
+    result.push(simplify(expanded));
   }
 
   return result;
@@ -73,19 +71,20 @@ function covers(node, l, leaf) {
 }
 
 /**
- * Convert contour paths to the format expected by the pipeline.
- * @param {Array<Array<{x: number, y: number}>>} contours - Array of contour paths
- * @returns {Array<{points: Array<{x: number, y: number}>, assignment: string}>}
+ * Convert contour paths to edge list.
+ * Contours are already arrays of {x, y} points (from simplify).
+ * @param {Array<Array<{x: number, y: number}>>} contours
+ * @returns {Array<{p1: {x: number, y: number}, p2: {x: number, y: number}, assignment: string}>}
  */
 function contoursToEdges(contours) {
   const edges = [];
   for (const contour of contours) {
-    const points = rationalPathToPoints(contour);
-    for (let i = 0; i < points.length; i++) {
-      const j = (i + 1) % points.length;
+    if (!contour || contour.length < 2) continue;
+    for (let i = 0; i < contour.length; i++) {
+      const j = (i + 1) % contour.length;
       edges.push({
-        p1: points[i],
-        p2: points[j],
+        p1: contour[i],
+        p2: contour[j],
         assignment: 'B', // Boundary edges default to B
       });
     }
