@@ -1089,6 +1089,7 @@ const { registerLikenessCommand } = require('./commands/likeness');
 const { registerIntentCommand } = require('./commands/intent');
 const { registerPipelineCommand } = require('./commands/pipeline');
 const { registerFoldV3Command } = require('./commands/fold-v3');
+const { registerBPPipelineCommand } = require('./commands/bp-pipeline');
 
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
@@ -1114,6 +1115,7 @@ registerLikenessCommand(program);
 registerIntentCommand(program);
 registerPipelineCommand(program);
 registerFoldV3Command(program);
+registerBPPipelineCommand(program);
 
 
 // Only parse when run directly (not when imported as module for testing)

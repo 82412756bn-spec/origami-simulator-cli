@@ -38,8 +38,7 @@ const { createRawPieces, createQuadrantPieces, getQuadrantShape, extendToBase } 
 const { expandPath, simplify } = require('../boxpleat/bp/contourExpand');
 const { $traceRidges, $getFreeCorners, $getSideDiagonals, $getOverlapMap } = require('../boxpleat/bp/trace');
 const { TraceContext } = require('../boxpleat/bp/traceContext');
-const { $isValid } = require('../boxpleat/bp/repository');
-const { Repository } = require('../boxpleat/bp/repository');
+const { Repository } = require('../boxpleat/bp/configuration');
 const { AAUnion } = require('../boxpleat/bp/sweep/aaUnion');
 const { GeneralUnion } = require('../boxpleat/bp/sweep/generalUnion');
 const { RRIntersection } = require('../boxpleat/bp/sweep/rrIntersection');
@@ -325,4 +324,18 @@ Examples:
           const v = report.validation;
           if (v) {
             console.log(`   Maekawa: ${v.maekawa.valid ? 'PASS' : 'FAIL'} (${v.maekawa.passCount}/${v.maekawa.checkedVertices})`);
-            console.log(`   Kawasaki: ${v.kawasaki.valid ? 'PASS' : 'FAIL'} (${v.kawasaki.passCount}/${v.k
+            console.log(`   Kawasaki: ${v.kawasaki.valid ? 'PASS' : 'FAIL'} (${v.kawasaki.passCount}/${v.kawasaki.checkedVertices})`);
+          }
+          console.log(`📄 SVG: ${report.artifacts.svg}`);
+          console.log(`📐 Bytes: ${report.bytes.svg}`);
+        }
+      } catch (err) {
+        console.error(`❌ Pipeline failed: ${err.message}`);
+        process.exit(1);
+      }
+    });
+
+  return program;
+}
+
+module.exports = { registerBPPipelineCommand };

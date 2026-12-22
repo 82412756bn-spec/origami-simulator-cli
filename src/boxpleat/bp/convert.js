@@ -11,8 +11,10 @@
  * Used by the `fold-v3` command for automated BP → SVG generation.
  */
 
-const { Point } = require('./point');
-const { Junction } = require('./junction');
+// Point is in geometry.js; Junction class is in junction.js (exports ValidJunction)
+// These imports are declared for potential future use but not yet consumed.
+const { Point } = require('./geometry');
+const { ValidJunction } = require('./junction');
 
 /**
  * Convert BP Configuration to FOLD JSON format.
