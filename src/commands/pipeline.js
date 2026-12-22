@@ -9,7 +9,9 @@
  *   G2 analyze  — validateFlatFoldability()（Kawasaki+Maekawa 逐顶点）: failCount === 0
  *   G3 kawasaki — strictKawasaki(): outOfTolerance === 0
  *   G4 maekawa  — analyzeMaekawa(): outOfTolerance === 0
- *   G5 deliver  — deliverFold(): 产出 animation.svg / steps.svg / preview.html 非空
+ *   G5 faces    — faces↔edges 一致性（D2）：无 missing 边、无退化面
+ *   G5b overlap — detectFaceOverlaps(): 两两面片重叠检测（Sutherland-Hodgman）
+ *   G6 deliver  — deliverFold(): 产出 animation.svg / steps.svg / preview.html 非空
  *
  * 全部通过 → verdict PASS (exit 0)；任一 FAIL → exit 1。
  * 注意：这些是「必要条件」门，不等于「像不像」验收（见 docs/VERIFICATION-BOUNDARIES.md）。
@@ -20,6 +22,7 @@ const path = require('path');
 const fs = require('fs');
 
 const { FoldAnalyzer } = require('../utils/fold-analyzer');
+const { detectFaceOverlaps } = require('../utils/face-overlap');
 const { generatePattern } = require('./generate');
 const { deliverFold } = require('./deliver');
 
@@ -93,6 +96,10 @@ async function runPipeline(foldData, inputPath, options = {}) {
   }
   const facesOk = (foldData.faces_vertices || []).length > 0 && fMissing === 0 && fDegenerate === 0;
 
+  // G5b face-overlap: detect two-face overlaps using Sutherland-Hodgman
+  const overlapResult = detectFaceOverlaps(foldData);
+  const overlapOk = overlapResult.overlaps.length === 0;
+
   const nonEmpty = (p) => !!p && fs.existsSync(p) && fs.statSync(p).size > 0;
   const deliverOk = !!deliver && !!deliver.artifacts &&
     nonEmpty(deliver.artifacts.animation) && nonEmpty(deliver.artifacts.steps) && nonEmpty(deliver.artifacts.preview);
@@ -103,6 +110,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
+    gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0 ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)` : '0 overlaps · all faces non-intersecting'),
     gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 

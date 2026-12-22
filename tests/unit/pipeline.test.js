@@ -16,7 +16,7 @@ describe('pipeline · runPipeline (v2.72.0)', () => {
     const res = generatePattern('crane', { outputDir: dir, format: 'both' });
     const r = await runPipeline(res.foldData, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
     expect(r.verdict).toBe('PASS');
-    expect(r.gates.map((g) => g.name)).toEqual(['G1 input', 'G2 analyze', 'G3 kawasaki', 'G4 maekawa', 'G5 faces', 'G6 deliver']);
+    expect(r.gates.map((g) => g.name)).toEqual(['G1 input', 'G2 analyze', 'G3 kawasaki', 'G4 maekawa', 'G5 faces', 'G5b overlap', 'G6 deliver']);
     expect(r.gates.every((g) => g.ok)).toBe(true);
     expect(fs.existsSync(r.artifacts.animation)).toBe(true);
     expect(fs.existsSync(r.artifacts.steps)).toBe(true);
