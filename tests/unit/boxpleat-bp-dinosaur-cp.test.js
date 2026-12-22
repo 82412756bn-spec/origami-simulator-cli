@@ -28,8 +28,8 @@ describe('BP dinosaur CP artifact (dinosaur-cp.fold)', () => {
     expect(counts).toEqual({ M: 100, V: 90, B: 4, U: 191 });
   });
 
-  test('faces_vertices present (174 planar faces) — pipeline PASS', () => {
-    expect(cp.faces_vertices.length).toBe(174);
+  test('faces_vertices present (173 planar faces — face 173 bbox removed, 0 overlaps)', () => {
+    expect(cp.faces_vertices.length).toBe(173);
   });
 
   test('border edges span the square [-16,16]^2', () => {
