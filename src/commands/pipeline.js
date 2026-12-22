@@ -9,7 +9,9 @@
  *   G2 analyze  — validateFlatFoldability()（Kawasaki+Maekawa 逐顶点）: failCount === 0
  *   G3 kawasaki — strictKawasaki(): outOfTolerance === 0
  *   G4 maekawa  — analyzeMaekawa(): outOfTolerance === 0
- *   G5 deliver  — deliverFold(): 产出 animation.svg / steps.svg / preview.html 非空
+ *   G5 faces    — faces↔edges 一致性（无退化面、无缺失顶点、边面关联正确）
+ *   G5b overlaps— 面片重叠检测（Akitaya-style: S-H 裁剪 + bbox 预筛 + 面积比）
+ *   G6 deliver  — deliverFold(): 产出 animation.svg / steps.svg / preview.html 非空
  *
  * 全部通过 → verdict PASS (exit 0)；任一 FAIL → exit 1。
  * 注意：这些是「必要条件」门，不等于「像不像」验收（见 docs/VERIFICATION-BOUNDARIES.md）。
@@ -22,6 +24,7 @@ const fs = require('fs');
 const { FoldAnalyzer } = require('../utils/fold-analyzer');
 const { generatePattern } = require('./generate');
 const { deliverFold } = require('./deliver');
+const { detectFaceOverlaps } = require('../utils/face-overlap');
 
 
 /** derive "curved crease pattern" from geometry (not from a flag):
@@ -97,12 +100,19 @@ async function runPipeline(foldData, inputPath, options = {}) {
   const deliverOk = !!deliver && !!deliver.artifacts &&
     nonEmpty(deliver.artifacts.animation) && nonEmpty(deliver.artifacts.steps) && nonEmpty(deliver.artifacts.preview);
 
+  // G5b face-overlap detection (Akitaya-style: S-H clip + bbox prefilter + area ratio)
+  // Face overlaps are a universal concern regardless of curved vs straight creases
+  const fr = detectFaceOverlaps(foldData, { minOverlapArea: 1e-6, maxPairs: 200000 });
+  const overlapOk = fr.overlaps.length === 0 && fr.areaRatio <= 1.001;
+  const overlapDetail = `${fr.faces} faces · ${fr.overlaps.length} overlaps · areaRatio ${fr.areaRatio.toFixed(3)} · nonSimple ${fr.nonSimple} · orphanEdges ${fr.orphanEdges}`;
+
   const gates = [
     gate('G1 input', true, `${inputPath} (${(foldData.vertices_coords || []).length}V / ${(foldData.edges_vertices || []).length}E)`),
     gate('G2 analyze', vOk, curved ? `N/A (curved: ${curveInfo.turns} deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)` : (v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result')),
     gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
+    gate('G5b overlaps', overlapOk, overlapDetail),
     gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 
