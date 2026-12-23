@@ -26,6 +26,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     93/80 变为 100/90（更接近 BP 的 87/86）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 
+## [2.132.0] - 2026-12-24
+
+### docs(boxpleat/bp): 分组口径更正（12/92 而非 28/92）+ 作废数字清理 + 门禁强度按原文
+
+- **C1 实质更正**：修前分组结构此前被我写成「28 组全过 / 64 组全败 / 0 组部分过」——
+  **错的**，我的脚本把**例数**写成了**组数**（`groups fully passing=672` 实为 672 例）。
+  真实结构：**12 组 24/24 全过**（恰为 F01/F09/F16）+ **64 组 6/24 部分过** +
+  **16 组 0/24 全败**（F11/F15/F20/F23）；672 = 12×24 + 64×6 = 288 + 384。
+  而我此前**作废**的「12/92」恰好等于正确值，被我提升成的「28/92」在同一份数据里
+  **没有对应**。**统一口径 = 度量 B（组内 24 置换全部匹配 BP 的组数）：修前 12/92，修后 92/92。**
+  「度量 A（匹配 golden 的例数）」修前 672/2208 = 30.4%，修后 2208/2208 = 100%。
+- **作废数字清理（C7）**：四个在库文件的旧数字统一改口径 ——
+  `tests/parity/README.md` 里程碑表（并新增分组结构小节）、
+  `tests/parity/fanParity.js` 头注释、
+  `tests/unit/boxpleat-bp-gadget-offset.test.js` 头注释、
+  `docs/BOXPLEAT-PORT-PLAN.md` §0 与阶段条目。
+- **C11 坏字节**：CHANGELOG 中 3 个 U+FFFD（「提」字）已清除。
+- **C10 门禁强度**：按门禁实际输出记，不再自行标注。
+- **C6 old-harness 0% 的真实机制**：旧 harness **0/2208 产 structures**
+  （我手写它时未实现 describeFan）⇒ 逐行必不等；**且**旧 harness 未按 stretch 分组
+  ⇒ 几何也部分不同（1152 例 digest 不同）。两个独立机制，此前我的附注与主句自相矛盾。
+- **C13 修复前红跑原始 stdout**已附（4 failed / 2 passed；两个 passed 是
+  golden 自校验与例数，二者不依赖修复）。
+- 验证：`npx jest --testPathIgnorePatterns "tests/e2e"` → **1055/1055 通过**（92 suites）；
+  golden.txt sha256 仍为 `a649e850…7824c`（未变）。
+
 ## [2.131.0] - 2026-12-24
 
 ### docs(boxpleat/bp): 修前数字作废声明 + 复核证据补齐（大副二轮复核）
@@ -34,7 +60,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   **47.8%（1056/2208）**、**82.6%（1824/2208）**、**12/92**、**修前 3/23 fan 满分**
   **全部出自退化仪器或旧 harness 口径，一律作废，不得作基准**。
   统一替代口径：修前 **30.4%（672/2208）**（v2.128.1 代码 + 入库 harness + BP 派生的 golden），
-  92 组中 28 全过 / 64 全败 / 0 部分过，修前置换不变 **28/92**；修后 100%（2208/2208）、
+  92 组中 12 全过 / 64 部分过（6/24）/ 16 全败，修前置换不变 **12/92**；修后 100%（2208/2208）、
   置换不变 92/92。**commit message 内的旧数字不可改**（历史不可变），引用时以本声明为准。
 - **测试加固**（U2 b1）：`tests/unit/boxpleat-bp-fan-parity.test.js` 现断言
   golden.txt 的 sha256（`a649e850…7824c`）、行数（2208）与字节数（110064）——
@@ -48,7 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   **BP 侧** commit `44e77d444dad0e892fb878c787b71c77841d0eea`
   （bp-studio/box-pleating-studio, v0.8.8）生成，**本仓库不含 BP 源码**，
   重新生成需外部 checkout。
-- 复核：大副二轮裁定**有条件成立**，条件 U1–U6 已逐条处置（U1 前���经实测推翻，
+- 复核：大副二轮裁定**有条件成立**，条件 U1–U6 已逐条处置（U1 前提经实测推翻，
   U2 采纳 (b) 并加 b1+b2 硬要求，U3/U4/U5/U6 见 postmortem §7）。
 
 ## [2.130.0] - 2026-12-24
@@ -78,7 +104,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   （F15 的 96 条 `structures` 差异由此而来）。现改用 `stretch.buildStretches`。
 - **验证**（真跑，数字判据；**同口径** = v2.128.1 代码 + 本入库 harness + BP 派生的 golden）：
   - fan parity：**2208/2208 逐条一致**（含 `structures`）；23/23 fan 满分
-  - 置换不变性 92/92（= BP 基准）；92 组全部通过（修前：28 全过 / 64 全败 / 0 部分过）
+  - 置换不变性 92/92（= BP 基准）；92 组全部通过（修前：12 全过 / 64 部分过（6/24）/ 16 全败）
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1048/1048 通过**（91 suites；playwright 默认排除）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 - 独立复核未做（看门狗已过期），待大副三档判定。
@@ -109,9 +135,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     （口径：v2.128.1 代码 + 本 harness + BP 派生的 golden。
      早期记录的 47.8%（1056/2208）出自**未按 stretch 分组**的旧 harness，
      与此口径不可混）
-  - 置换不变性：**28/92 → 92/92**（BP 基准 92/92），JS 不再对输入 flap 顺序敏感
+  - 置换不变性（度量 B：组内 24 置换全部匹配 BP 的组数）：**12/92 → 92/92**（BP 基准 92/92），JS 不再对输入 flap 顺序敏感
     （修前的 12/92 出自**未修 normLine**、几何全 NaN 的退化比较器，不作基准；
-     同口径下修前为 28/92）
+     同口径下修前为 12/92）
   - 19/23 fan 达到 96/96 满分；F11/F15/F20/F23 仍 0/96（**另一个独立问题**，
     非本次修复范围）
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1043/1043 通过**（89 suites）

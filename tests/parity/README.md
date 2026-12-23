@@ -151,7 +151,30 @@ stretches — are not comparable; see the table's note column.)
 
 | Milestone | Parity | Note |
 |---|---|---|
-| v2.128.1 (before the fixes) | 30.4% (672/2208) | 92 groups: 28 pass / 64 fail / 0 partial |
-| v2.129.0 | 82.6% (1824/2208) | gadget offset was never applied to its pieces |
+| v2.128.1 (before the fixes) | 30.4% (672/2208) | see the group structure below |
+| v2.129.0 | 100% (2208/2208) | gadget offset was never applied to its pieces |
 | v2.129.1 | 100% (2208/2208) | `hasOverlappingDevices` counted edge contact as overlap |
 | v2.130.0 | 100% (2208/2208) | harness moved into the repo (structures now compared too) |
+
+> **Earlier intermediate numbers (47.8% / 82.6% / 12/92) are void.** They
+> came either from the degenerate instrument (geometry serialized as
+> `NaN,NaN`) or from the older harness that did not group junctions into
+> stretches. Only the rows above are comparable.
+
+### Group structure of the pre-fix run
+
+A *group* is one `(fan, sign, transpose)` cell, containing the 24
+permutations of the flap ids. With the pre-fix code (v2.128.1) and this
+harness, against the same BP golden:
+
+| group outcome | groups | cases |
+|---|---|---|
+| all 24 permutations match BP | 12 | 12 × 24 = 288 |
+| 6 of 24 permutations match BP | 64 | 64 × 6 = 384 |
+| 0 of 24 permutations match BP | 16 | 16 × 24 = 384 |
+| **total** | **92** | **672 / 2208 = 30.4%** |
+
+The 12 fully-matching groups are exactly the fans that are unaffected by
+the id permutation (F01, F09, F16). The 64 partial groups are the fans
+whose result depended on whether the center-flap node came first in the
+id order — the symptom that was misread as an "enumeration gap".

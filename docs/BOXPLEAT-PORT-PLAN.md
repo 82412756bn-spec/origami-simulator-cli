@@ -14,10 +14,11 @@ COrigami F.1.1. Source cloned at `/tmp/bps`
 | T-088 fan parity 归零（v2.129.0–v2.130.0） | `t088-boxpleat-fan-parity-preflight.md` | `t088-boxpleat-fan-parity-postmortem.md` |
 
 T-088 的结论：fan parity（2208 例 = 23 fans × 24 置换 × 2 sign × 2
-transpose，count + 几何，排序无关）从 **47.8% → 100%**，
-置换不变性从 **12/92 → 92/92**（= BP 基准）。
-其中 **47.8% 这个旧数字本身是坏仪器上的数**——两侧比较器同错，
-ridge 几何全序列化成 `NaN,NaN`，整条 sweep 退化为只比计数。
+transpose，count + 几何，排序无关）从 **30.4%（672/2208）→ 100%（2208/2208）**，
+每组（fan × sign × transpose）24 个置换全部匹配 BP 的组数从 **12/92 → 92/92**（= BP 基准）。
+其中 **早期记录的 47.8% / 82.6% / 12/92 一律作废**——前者出自坏仪器
+（两侧比较器同错，ridge 几何全序列化成 `NaN,NaN`，整条 sweep 退化为只比计数），
+后者出自未按 stretch 分组的旧 harness。
 详见 postmortem §4。
 
 ## 1. Source size and shape
@@ -147,7 +148,7 @@ T-088 fan parity 归零（v2.129.0–v2.130.0）:
   后果链：offset 错位 → 碰撞判定把「仅顶点接触」误判为重叠 → slack 0 变 11 →
   `checkSpanBounds` 在 depth=1 提前剪枝 → relayedJoin 的 2-device 组合永不到
   Pattern 阶段 → BP 3 config / JS 1 config（伪装成「F02 3-vs-1 枚举缺口」）。
-  fan parity 47.8% → 82.6%。
+  fan parity 30.4%（672/2208）→ 82.6%。
 - **v2.129.1**: `hasOverlappingDevices` 的 `{ edgeContact: true }` 与 BP 语义不符
   （BP 的 `Overlap.$test` 判面积重叠，边界接触不算）→ 合法配置被误杀。
   该选项由 v2.100.0 引入并掩盖了 v2.129.0 的问题。fan parity 82.6% → **100%**。

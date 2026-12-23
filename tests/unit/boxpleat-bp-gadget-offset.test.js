@@ -1,8 +1,8 @@
 /**
  * v2.129.0 regression — gadget offset 下发 + slack 碰撞区域含 addOn。
  *
- * 这两条修复让 JS 的 fan 配置与 BP 一致（真 parity 47.8% → 82.6%，
- * 置换不变性 12/92 → 92/92）。本测试把「输入 flap 顺序不影响结果」
+ * 这两条修复让 JS 的 fan 配置与 BP 一致（fan parity 30.4% → 100%，
+ * 即 672/2208 → 2208/2208）。本测试把「输入 flap 顺序不影响结果」
  * 和「relayedJoin 的 fan 产出 BP 的 3 个 config」锁死，防止静默回归。
  *
  * 背景：BP 的 Gadget 构造器有

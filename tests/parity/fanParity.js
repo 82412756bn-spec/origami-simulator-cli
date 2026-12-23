@@ -24,7 +24,10 @@
  * read `l.x1 / l.y1`, which is `undefined` on an array, and therefore
  * serialized *every* ridge as `NaN,NaN`. Both sides did it, so the harness
  * was blind to geometry and only ever compared counts. Fixing it (see
- * `normLine` below) revealed the real parity was 47.8%, not ~50%+.
+ * `normLine` below) revealed that the parity numbers quoted at the time
+ * (47.8%) came from that degenerate instrument and are **void**; the
+ * comparable pre-fix number is 30.4% (672/2208), measured with this
+ * harness against this golden.
  *
  * If you ever regenerate `golden.txt`, use this `normLine` — reading
  * `l.x1` silently turns the whole check into a count-only check again.
