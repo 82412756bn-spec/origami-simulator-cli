@@ -356,32 +356,43 @@ async function collectGithub() {
     };
   }
 
-  let items = [];
-  try {
-    const res = await fetchJson(`${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/issues?state=all&per_page=100`, headers);
-    if (res.ok && Array.isArray(res.json)) {
-      items = res.json;
-    } else {
-      notes.push(`issues 列表不可用（HTTP ${res.status}）`);
+  // issues 列表没取到 ≠ 0 条 issue：网络失败写 null + note，不编造数字
+  // （2026-12-23 事故：fetch failed 时 items 仍为 []，四字段被写成 0，判据 3 还会判「不成立」）
+  let items = null;
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2 && items === null; attempt++) {
+    try {
+      const res = await fetchJson(`${GITHUB_API}/repos/${REPO_OWNER}/${REPO_NAME}/issues?state=all&per_page=100`, headers);
+      if (res.ok && Array.isArray(res.json)) {
+        items = res.json;
+      } else {
+        notes.push(`issues 列表不可用（HTTP ${res.status}）`);
+        break;
+      }
+    } catch (err) {
+      lastErr = err;
     }
-  } catch (err) {
-    notes.push(`issues 列表不可达：${err.message}`);
+  }
+  if (items === null && lastErr) {
+    notes.push(`issues 列表不可达：${lastErr.message}`);
   }
 
-  const issues = items.filter((i) => !i.pull_request);
-  const prs = items.filter((i) => !!i.pull_request);
+  const issuesAvailable = items !== null;
+  const list = items || [];
+  const issues = list.filter((i) => !i.pull_request);
+  const prs = list.filter((i) => !!i.pull_request);
   const asking = issues.filter((i) => isAsking(i));
   const nonownerAsking = asking.filter((i) => !isOwner(i.user && i.user.login));
 
   return {
     available: true, reason: null,
-    issues_total: issues.length,
-    issues_asking: asking.length,
-    nonowner_issues_asking: nonownerAsking.length,
-    artifact_leads: countArtifactLeads(items),
+    issues_total: issuesAvailable ? issues.length : null,
+    issues_asking: issuesAvailable ? asking.length : null,
+    nonowner_issues_asking: issuesAvailable ? nonownerAsking.length : null,
+    artifact_leads: issuesAvailable ? countArtifactLeads(list) : null,
     forks: typeof repo.forks_count === 'number' ? repo.forks_count : null,
     stars: typeof repo.stargazers_count === 'number' ? repo.stargazers_count : null,
-    prs: prs.length,
+    prs: issuesAvailable ? prs.length : null,
     notes,
   };
 }
@@ -496,7 +507,15 @@ function buildVerdicts(collected) {
       detail: why,
       missing: '判据3 的 issue 数据（GH_TOKEN）',
     });
-  } else if ((github.nonowner_issues_asking || 0) > 0) {
+  } else if (github.nonowner_issues_asking === null) {
+    // issues 列表没取到（网络失败）→ 信息不足，不能判「不成立」
+    const why = github.notes.find((n) => n.includes('issues 列表')) || 'issues 列表不可达';
+    verdicts.push({
+      id: 3, label: '非本人提问 issue', state: INSUFFICIENT,
+      detail: why,
+      missing: '判据3 的 issue 数据（issues 列表）',
+    });
+  } else if (github.nonowner_issues_asking > 0) {
     verdicts.push({
       id: 3, label: '非本人提问 issue', state: ESTABLISHED,
       detail: `${github.nonowner_issues_asking} 条（非本人，排除本人与机器人账号）`,
