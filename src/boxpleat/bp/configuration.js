@@ -1025,11 +1025,36 @@ function* configGenerator(repo) {
 
 class Repository {
   constructor(junctions, tree) {
-    this.junctions = junctions;
     this.tree = tree || null;
     const j0 = junctions[0];
     const tip = j0.tip || j0.$tip;
-    this.f = j0.f || j0.$f;
+    // BP-faithful (repository.ts:108):
+    //   this.$f = junctions[0].$f;
+    //   this.$junctions = junctions.map(j => j.$toOrientedJSON(this.$f));
+    // Orient every junction to the first junction's f.x (swap c[0]<->c[2] when
+    // that junction's own f.x differs), setting f to the reference. This makes
+    // c[0] the consistent "left" flap across the repo, independent of the
+    // per-junction id ordering of a/b. Without it, the config generator's
+    // joint-corner branch (UR/LL) flips under id permutation.
+    const f = j0.f || j0.$f || null;
+    this.f = f;
+    this.junctions = f
+      ? junctions.map((j) => {
+          const base =
+            typeof j.toJSON === 'function' ? junctionToJSON(j) : Object.assign({}, j);
+          if (j.$tip && !base.tip) base.tip = j.$tip;
+          const jf = base.f || (j.$f ? { x: j.$f.x, y: j.$f.y } : f);
+          if (jf.x !== f.x) {
+            base.f = { x: f.x, y: f.y };
+            const c = base.c.slice();
+            [c[0], c[2]] = [c[2], c[0]];
+            base.c = c;
+          } else {
+            base.f = { x: jf.x, y: jf.y };
+          }
+          return base;
+        })
+      : junctions;
     this.origin = { x: tip.x, y: tip.y };
     // BP createQuadrants: oppositeMap[a] ||= []).push(b) per junction.
     this.$oppositeMap = {};
@@ -1069,11 +1094,13 @@ class Repository {
     // BP: this.$nodeSet = new NodeSet(junctions, map) right after
     // createQuadrants. Without a tree there are no nodes to cover, so
     // $nodeSet stays null (documented deviation, same as $isValid).
-    this.$nodeSet = tree ? new NodeSet(junctions, this.quadrants, tree) : null;
+    this.$nodeSet = tree
+      ? new NodeSet(this.junctions, this.quadrants, tree)
+      : null;
     // BP Repository.$isValid = Boolean(prototype?.pattern) || _checkValidity().
     // No prototype loading here; without a tree the structural checks cannot
     // run, so validity defaults to true (documented deviation).
-    this.$isValid = tree ? checkValidity(junctions, tree) : true;
+    this.$isValid = tree ? checkValidity(this.junctions, tree) : true;
     this._configurations = new Store(configGenerator(this));
   }
 
