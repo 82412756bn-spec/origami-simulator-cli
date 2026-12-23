@@ -19,11 +19,18 @@
  */
 'use strict';
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { runCorpus } = require('../parity/fanParity');
 
 const GOLDEN = path.join(__dirname, '..', 'parity', 'golden.txt');
+
+// The golden file is the upstream (BP Studio) baseline. Pinning its digest
+// means a silent edit to the baseline cannot pass unnoticed — the check is
+// only meaningful if the expectation itself is fixed.
+const GOLDEN_SHA256 =
+  'a649e8506ee18a6f7d5880fcecedc2485bdf00cdd03f0c19e88ccf49c9f7824c';
 
 describe('BP fan parity (2208 cases, golden from BP Studio)', () => {
   const golden = fs
@@ -31,6 +38,15 @@ describe('BP fan parity (2208 cases, golden from BP Studio)', () => {
     .trim()
     .split('\n');
   const ours = runCorpus();
+
+  it('golden baseline is the pinned upstream file', () => {
+    const raw = fs.readFileSync(GOLDEN);
+    expect(crypto.createHash('sha256').update(raw).digest('hex')).toBe(
+      GOLDEN_SHA256
+    );
+    expect(golden.length).toBe(2208);
+    expect(raw.length).toBe(110064);
+  });
 
   it('corpus size matches the golden', () => {
     expect(ours.length).toBe(2208);

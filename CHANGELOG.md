@@ -19,12 +19,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   顺带删除 `path.js` 里已无调用者的 `collinearOverlap` 与 `edgeContact` 选项。
 - **验证**（真跑，数字判据）：
   - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
-    count+几何、排序无关）：**82.6% (1824/2208) → 100% (2208/2208)**
+    count+几何、排序无关；**同口径**）：**82.6% (1824/2208) → 100% (2208/2208)**
   - 置换不变性：**92/92**（与 BP 基准一致）；23/23 fan 全部 96/96 满分
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1046/1046 通过**（90 suites）
   - 恐龙用例（`edgeContact` 当初的引入动机）**仍全绿**，且 M/V 分配从
     93/80 变为 100/90（更接近 BP 的 87/86）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
+
+## [2.131.0] - 2026-12-24
+
+### docs(boxpleat/bp): 修前数字作废声明 + 复核证据补齐（大副二轮复核）
+
+- **作废声明**：本 CHANGELOG 与 preflight/postmortem 中出现的修前数字
+  **47.8%（1056/2208）**、**82.6%（1824/2208）**、**12/92**、**修前 3/23 fan 满分**
+  **全部出自退化仪器或旧 harness 口径，一律作废，不得作基准**。
+  统一替代口径：修前 **30.4%（672/2208）**（v2.128.1 代码 + 入库 harness + BP 派生的 golden），
+  92 组中 28 全过 / 64 全败 / 0 部分过，修前置换不变 **28/92**；修后 100%（2208/2208）、
+  置换不变 92/92。**commit message 内的旧数字不可改**（历史不可变），引用时以本声明为准。
+- **测试加固**（U2 b1）：`tests/unit/boxpleat-bp-fan-parity.test.js` 现断言
+  golden.txt 的 sha256（`a649e850…7824c`）、行数（2208）与字节数（110064）——
+  baseline 被静默改动无法通过。
+- **新增** `tests/unit/boxpleat-bp-path-overlap.test.js`（U1 闭合，6 例）：
+  `pathsOverlap` 与 BP `Overlap.$test` 的等价范围实测 —— **双向包含都判重叠**
+  （p2⊂p1 与 p1⊂p2 均 true）、部分交叉 true、仅边接触 false、分离 false、
+  仅共享顶点 false。残留差异面（自交/退化轮廓、顶点恰落在对方边界上）已写入
+  `tests/parity/README.md` 与 postmortem §6。
+- **provenance 补写**（U2 b2）：`tests/parity/README.md` 明写 golden.txt 由
+  **BP 侧** commit `44e77d444dad0e892fb878c787b71c77841d0eea`
+  （bp-studio/box-pleating-studio, v0.8.8）生成，**本仓库不含 BP 源码**，
+  重新生成需外部 checkout。
+- 复核：大副二轮裁定**有条件成立**，条件 U1–U6 已逐条处置（U1 前���经实测推翻，
+  U2 采纳 (b) 并加 b1+b2 硬要求，U3/U4/U5/U6 见 postmortem §7）。
 
 ## [2.130.0] - 2026-12-24
 
@@ -35,7 +60,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `normLine` —— **修正版**。BP 的 `ILine` 是 `[IPoint, IPoint]`（两个 `{x,y}`
     点的数组），**不是** `{x1,y1,x2,y2}`；旧版按 `l.x1` 读会得到 `undefined`，
     把**两侧**的 ridge 几何全序列化成 `NaN,NaN`——整个 sweep 退化为只比计数，
-    却报告「~50% parity」。真实值是 47.8%。
+    却报告「~50% parity」。**同口径**（v2.128.1 代码 + 入库 harness + BP 派生的 golden）
+    真实值是 **30.4%（672/2208）**；早期记录的 47.8% 出自未按 stretch 分组的旧 harness。
   - `describeFan` —— BP oracle（`test/parity_fans.ts`）的配置描述函数，
     此移植到本仓库，2208 条 `structures` 现已逐条一致。
 - **新增 `tests/parity/golden.txt`**：BP 派生的 2208 行期望值
@@ -50,16 +76,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   旧 JS harness 把**所有** valid junction 塞进一个 Repository —— 多出来的
   junction 改变 joint 的 widths，进而改变 `describeFan` 的 `isMiddle`
   （F15 的 96 条 `structures` 差异由此而来）。现改用 `stretch.buildStretches`。
-- **验证**（真跑，数字判据）：
+- **验证**（真跑，数字判据；**同口径** = v2.128.1 代码 + 本入库 harness + BP 派生的 golden）：
   - fan parity：**2208/2208 逐条一致**（含 `structures`）；23/23 fan 满分
-  - 置换不变性 92/92（= BP 基准）
+  - 置换不变性 92/92（= BP 基准）；92 组全部通过（修前：28 全过 / 64 全败 / 0 部分过）
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1048/1048 通过**（91 suites；playwright 默认排除）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 - 独立复核未做（看门狗已过期），待大副三档判定。
 
 ## [2.129.0] - 2026-12-24
 
-### fix(boxpleat/bp): Gadget offset 未下发给 piece + slack 碰撞区域缺 addOn —— fan parity 47.8% → 82.6%
+### fix(boxpleat/bp): Gadget offset 未下发给 piece + slack 碰撞区域缺 addOn —— fan parity 30.4% → 82.6%
 
 - **根因 1**（`src/boxpleat/bp/gadget.js`）：BP `Gadget` 构造器有
   `this.pieces.forEach(p => this.offset && p.$offset(this.offset))`——gadget 级
@@ -79,13 +105,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   忠实实现 BP `getRegions`（gadgets + addOns），obstacles/companions 均改用它。
 - **验证**（真跑，数字判据）：
   - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
-    count+几何、排序无关）：**47.8% (1056/2208) → 82.6% (1824/2208)**
-  - 置换不变性：**12/92 → 92/92**（BP 基准 92/92），JS 不再对输入 flap 顺序敏感
+    count+几何、排序无关）：**30.4% (672/2208) → 82.6% (1824/2208)**
+    （口径：v2.128.1 代码 + 本 harness + BP 派生的 golden。
+     早期记录的 47.8%（1056/2208）出自**未按 stretch 分组**的旧 harness，
+     与此口径不可混）
+  - 置换不变性：**28/92 → 92/92**（BP 基准 92/92），JS 不再对输入 flap 顺序敏感
+    （修前的 12/92 出自**未修 normLine**、几何全 NaN 的退化比较器，不作基准；
+     同口径下修前为 28/92）
   - 19/23 fan 达到 96/96 满分；F11/F15/F20/F23 仍 0/96（**另一个独立问题**，
     非本次修复范围）
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1043/1043 通过**（89 suites）
-  - `tests/e2e/commands.test.js`：修复前后**同样 1 个失败**（`Load Command
-    (network) › should load valid FOLD file`，60s 网络超时），**修复未引入新失败**
+  - `tests/e2e/commands.test.js`：**不作判据** —— 失败项全在 `describeNetwork` 组
+    （需访问 origamisimulator.org），失败数随外网可用性波动（实测修前 7 failed /
+    修后 4 failed，同一份代码）。**早先记录的「修前修后同样 1 个失败」是测量巧合。**
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 
 ## [2.127.0] - 2026-12-21
