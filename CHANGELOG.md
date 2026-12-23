@@ -26,6 +26,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     93/80 变为 100/90（更接近 BP 的 87/86）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 
+## [2.130.0] - 2026-12-24
+
+### test(boxpleat/bp): fan parity harness 入库（2208 例逐条对齐 BP）
+
+- **新增 `tests/parity/fanParity.js`**：23 fan × 24 置换 × 2 sign × 2 transpose
+  的 corpus（2208 例）+ JS 侧驱动。含两个此前只存在于 /tmp 的东西：
+  - `normLine` —— **修正版**。BP 的 `ILine` 是 `[IPoint, IPoint]`（两个 `{x,y}`
+    点的数组），**不是** `{x1,y1,x2,y2}`；旧版按 `l.x1` 读会得到 `undefined`，
+    把**两侧**的 ridge 几何全序列化成 `NaN,NaN`——整个 sweep 退化为只比计数，
+    却报告「~50% parity」。真实值是 47.8%。
+  - `describeFan` —— BP oracle（`test/parity_fans.ts`）的配置描述函数，
+    此移植到本仓库，2208 条 `structures` 现已逐条一致。
+- **新增 `tests/parity/golden.txt`**：BP 派生的 2208 行期望值
+  （`fan|ids|s|t|configs|structures|sha256(cfgs)[:16]`，几何摘要**排序无关**，
+  故比较与 configuration 顺序无关）。
+- **新增 `tests/unit/boxpleat-bp-fan-parity.test.js`**：回归测试，
+  断言 2208 例逐条匹配。
+- **新增 `tests/parity/README.md`**：再生步骤（BP 源码在 `/tmp/bps`，未入库）+
+  ILine 陷阱警告 + 里程碑对照表。
+- **修正 harness 的一处真错**：BP oracle 取的是
+  `State.$stretches.get("1,2,3,4").$repo`（**按 stretch 分组**），
+  旧 JS harness 把**所有** valid junction 塞进一个 Repository —— 多出来的
+  junction 改变 joint 的 widths，进而改变 `describeFan` 的 `isMiddle`
+  （F15 的 96 条 `structures` 差异由此而来）。现改用 `stretch.buildStretches`。
+- **验证**（真跑，数字判据）：
+  - fan parity：**2208/2208 逐条一致**（含 `structures`）；23/23 fan 满分
+  - 置换不变性 92/92（= BP 基准）
+  - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1048/1048 通过**（91 suites；playwright 默认排除）
+  - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
+- 独立复核未做（看门狗已过期），待大副三档判定。
+
 ## [2.129.0] - 2026-12-24
 
 ### fix(boxpleat/bp): Gadget offset 未下发给 piece + slack 碰撞区域缺 addOn —— fan parity 47.8% → 82.6%

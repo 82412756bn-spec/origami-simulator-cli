@@ -4,6 +4,22 @@ Goal: reuse BP Studio's box-pleating algorithm (MIT) instead of guessing
 COrigami F.1.1. Source cloned at `/tmp/bps`
 (`https://github.com/bp-studio/box-pleating-studio`, v0.8.8, MIT).
 
+## 0. §0 前置 phase（preflight）
+
+本 plan 的每个阶段条目都对应一份 preflight/postmortem，落在主项目
+`~/文档/Unbuntu_system/consulting/unbuntu-system/research/`。
+
+| 阶段 | preflight | postmortem |
+|---|---|---|
+| T-088 fan parity 归零（v2.129.0–v2.130.0） | `t088-boxpleat-fan-parity-preflight.md` | `t088-boxpleat-fan-parity-postmortem.md` |
+
+T-088 的结论：fan parity（2208 例 = 23 fans × 24 置换 × 2 sign × 2
+transpose，count + 几何，排序无关）从 **47.8% → 100%**，
+置换不变性从 **12/92 → 92/92**（= BP 基准）。
+其中 **47.8% 这个旧数字本身是坏仪器上的数**——两侧比较器同错，
+ridge 几何全序列化成 `NaN,NaN`，整条 sweep 退化为只比计数。
+详见 postmortem §4。
+
 ## 1. Source size and shape
 
 `src/core/design/layout/` alone: **~9,400 lines across 40 TypeScript files**
@@ -123,3 +139,23 @@ B-layer incremental ports (v2.123–v2.128):
   8 devices / 50 traceRidges / 8 freeCorners / 8 sideDiagonals / 4 overlapMap
   across 4 stretches (1-5/2-4/3-5/3-6), **bit-exact**.
   Full suite: **85 suites, 1033 tests, all pass**.
+
+T-088 fan parity 归零（v2.129.0–v2.130.0）:
+- **v2.129.0**: gadget 级 offset 从未下发给 piece（BP `Gadget` 构造器有
+  `pieces.forEach(p => this.offset && p.$offset(this.offset))`）+ slack 碰撞区域
+  漏掉 addOn（BP 用 `getRegions(device)` = gadget + addOn 轮廓）。
+  后果链：offset 错位 → 碰撞判定把「仅顶点接触」误判为重叠 → slack 0 变 11 →
+  `checkSpanBounds` 在 depth=1 提前剪枝 → relayedJoin 的 2-device 组合永不到
+  Pattern 阶段 → BP 3 config / JS 1 config（伪装成「F02 3-vs-1 枚举缺口」）。
+  fan parity 47.8% → 82.6%。
+- **v2.129.1**: `hasOverlappingDevices` 的 `{ edgeContact: true }` 与 BP 语义不符
+  （BP 的 `Overlap.$test` 判面积重叠，边界接触不算）→ 合法配置被误杀。
+  该选项由 v2.100.0 引入并掩盖了 v2.129.0 的问题。fan parity 82.6% → **100%**。
+- **v2.130.0**: parity harness 入库 —— `tests/parity/fanParity.js`
+  （23 fan corpus + JS 侧驱动，含 `normLine` 修正与 `describeFan` 移植）、
+  `tests/parity/golden.txt`（BP 派生的 2208 行期望值）、
+  `tests/parity/README.md`（再生步骤 + ILine 陷阱警告）、
+  `tests/unit/boxpleat-bp-fan-parity.test.js`（回归测试）。
+  判据：2208/2208 逐条一致（含 structures），置换不变性 92/92。
+- 复核：收工门禁 `gate_done.py` PASS（L1，真跑 + 数字判据核对）。
+  独立复核未做（看门狗已过期）——待大副三档判定。
