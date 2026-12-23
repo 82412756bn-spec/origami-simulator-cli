@@ -199,6 +199,12 @@ class Gadget {
     // always copy (BP: data.pieces.map(p => new Piece(p))) — pieces carry mutable state
     this.pieces = data.pieces.map((p) => new Piece(p));
     this.offset = data.offset;
+    // BP Gadget constructor: the gadget-level offset applies to every piece,
+    // so the piece contours (and hence the region contours used for the
+    // connection-slack collision tests) are placed correctly.
+    if (this.offset) {
+      this.pieces.forEach((p) => p.$offset(this.offset));
+    }
     this.anchors = data.anchors
       ? data.anchors.map((a) => (a ? { ...a } : a))
       : undefined;

@@ -4,6 +4,37 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.129.0] - 2026-12-24
+
+### fix(boxpleat/bp): Gadget offset 未下发给 piece + slack 碰撞区域缺 addOn —— fan parity 47.8% → 82.6%
+
+- **根因 1**（`src/boxpleat/bp/gadget.js`）：BP `Gadget` 构造器有
+  `this.pieces.forEach(p => this.offset && p.$offset(this.offset))`——gadget 级
+  offset 会下发给每个 piece。JS 端口只存了 `this.offset`，**从未下发给 piece**，
+  于是 piece 的 `$points`/`$shape.contour` 全部缺这段平移。实测同一 fan 上
+  BP 的 companion 区域轮廓与 JS 的差一个**恒定平移 (-5,+1)**（形状完全相同）。
+- **根因 2**（`src/boxpleat/bp/configuration.js`）：BP
+  `PositioningContext._setupSlackForOverlap` 的 obstacles / companions 用
+  `getRegions(device)` = **gadget 轮廓 + addOn 轮廓**，并按轮廓**同一性**过滤
+  （`c != g1Contour`）。JS 端口只取 `device.$gadgets`（漏 addOn），且用
+  gadget 对象身份过滤。
+- **后果链**：offset 错位 → connection-slack 碰撞判定错误（JS 把「仅顶点接触」
+  判成重叠，BP 的 `Overlap.$test` 扫掠线判定为不重叠）→ slack 0 变 11 →
+  spanBound 的 `checkSpanBounds` 在 depth=1 提前剪枝 → relayedJoin 的
+  2-device 组合永远到不了 Pattern 阶段 → **BP 3 个 config、JS 只出 1 个**。
+- **修复**：补上 gadget→piece 的 offset 下发；新增 `getDeviceRegions()`
+  忠实实现 BP `getRegions`（gadgets + addOns），obstacles/companions 均改用它。
+- **验证**（真跑，数字判据）：
+  - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
+    count+几何、排序无关）：**47.8% (1056/2208) → 82.6% (1824/2208)**
+  - 置换不变性：**12/92 → 92/92**（BP 基准 92/92），JS 不再对输入 flap 顺序敏感
+  - 19/23 fan 达到 96/96 满分；F11/F15/F20/F23 仍 0/96（**另一个独立问题**，
+    非本次修复范围）
+  - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1043/1043 通过**（89 suites）
+  - `tests/e2e/commands.test.js`：修复前后**同样 1 个失败**（`Load Command
+    (network) › should load valid FOLD file`，60s 网络超时），**修复未引入新失败**
+  - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
+
 ## [2.127.0] - 2026-12-21
 
 ### feat(boxpleat/bp): Quadrant 类完整移植（B 层增量 3，BP oracle 全中）

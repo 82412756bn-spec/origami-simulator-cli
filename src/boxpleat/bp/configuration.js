@@ -600,6 +600,16 @@ class Device {
   }
 }
 
+/**
+ * BP getRegions(device): the contours of all regions (gadgets and add-ons)
+ * of the device. Used for the connection-slack collision tests.
+ */
+function getDeviceRegions(device) {
+  const gadgets = device.$gadgets.map((g) => g.$contour);
+  const addOns = (device.$addOns || []).map((a) => new AddOn(a).$shape.contour);
+  return [...gadgets, ...addOns];
+}
+
 class PositioningContext {
   constructor(pattern) {
     this.repo = pattern.$config.repo;
@@ -629,11 +639,14 @@ class PositioningContext {
       const g1 = this.gadgets[index];
       const g2 = this.gadgets[targetIndex];
       const device = this.devices.find((d) => d.$gadgets.includes(g2));
-      const obstacles = device.$gadgets.map((g) => g.$contour);
+      // BP getRegions(device): the contours of all regions (gadgets and
+      // add-ons) of the device.
+      const obstacles = getDeviceRegions(device);
 
       if (!mutual) {
         const own = this.devices.find((d) => d.$gadgets.includes(g1));
-        const companions = own.$gadgets.filter((g) => g !== g1).map((g) => g.$contour);
+        const g1Contour = g1.$contour;
+        const companions = getDeviceRegions(own).filter((c) => c !== g1Contour);
         g1.$setupConnectionSlack(g2, q, corner.q, obstacles, companions);
       } else {
         const tx1 = g1.widthSpan + g2.rx(q, corner.q);
