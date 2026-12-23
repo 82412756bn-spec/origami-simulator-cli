@@ -90,6 +90,15 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
     if (this._joints.length > 2) return false;
     const sizes = this._joints.map((j) => j.items.length);
     if (sizes.some((n) => n !== 2 && n !== FAN_SIZE)) return false;
+    // Documented deviation from BP (2026-12-23, oracle_multi_joints0.ts):
+    // BP crashes here — findBridge([]) destructures `const [j1, j2] = joints`
+    // then reads `j1.items` on undefined. In BP's own pipeline this is
+    // unreachable (stretch grouping unions quadrant codes, so any
+    // multi-junction stretch has >= 1 shared code -> >= 1 joint), but a
+    // Repository built directly from JJunction JSON can hit it. BP's clear
+    // intent is to reject non-foldable setups, so degrade gracefully:
+    // 0 joints => preconditions false => 0 configs, no crash.
+    if (this._joints.length === 0) return false;
     return this._joints.length === 1 || findBridge(this._joints) !== undefined;
   }
 
@@ -169,7 +178,11 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
   }
 
   _itemsToOverlaps(items) {
-    return items.map((item) => this.$toOverlap(item.junction, item.index));
+    return items.map((item) => {
+      const o = this.$toOverlap(item.junction, item.index);
+      o.junction = item.junction; // needed by sortItems / createJointPlans
+      return o;
+    });
   }
 
   _applyPlan(joint, plan, overlaps) {
@@ -180,7 +193,12 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
     const kept = plan.kept.map((i) => sorted[i]);
     const fan = joint.items.length > 2;
     const s = getJointCorner(joint);
-    if (plan.relayedJoin) return null; // not ported
+
+    if (plan.relayedJoin) {
+      const join = plan.joins[plan.joins.length - 1];
+      const pair = plan.relayedJoin.map((i) => sorted[i]);
+      return this._makeRelayedJoin(s, kept[0], pair, join);
+    }
 
     for (const [i, join] of plan.joins.entries()) {
       let [o1, o2] = [kept[i], kept[i + 1]];
@@ -204,6 +222,38 @@ class GeneralConfigGeneratorContext extends ConfigGeneratorContext {
     const middle = kept.filter((o) => o === sorted[1]);
     const joined = [...middle, ...kept.filter((o) => o !== sorted[1])];
     return [joined, ...relayed.map((o) => [o])];
+  }
+
+  /**
+   * Port of BP's _makeRelayedJoin. The two overlaps not kept (pair, sorted
+   * by width) are cut by the kept one, joined to each other, and the join is
+   * relayed onto the side corner of the kept one. The middle one is the one
+   * being joined onto (as in the fans), so it is the one connecting to the
+   * kept one.
+   *
+   * @param s      The joint corner.
+   * @param kept   The single kept overlap.
+   * @param pair   The two relayed overlaps, sorted by width (pair[0] narrower).
+   * @param join   The JoinStrategy for the pair.
+   */
+  _makeRelayedJoin(s, kept, pair, join) {
+    const keptIsNarrow = kept.ox < pair[0].ox;
+    const [middle, outer] = keptIsNarrow ? pair : [pair[1], pair[0]];
+
+    // Join first, as the orientation is decided by the joint corners
+    this._joinOverlaps(middle, outer, join);
+    const narrow = keptIsNarrow ? kept : undefined;
+    const wide = keptIsNarrow ? undefined : kept;
+    const farFlap = (o) => this.repo.junctions[o.parent].c[opposite(s)].e;
+    relayOntoKept(middle, s, narrow, wide, farFlap);
+
+    // The outer one is cut in the same way, and its connection to the kept
+    // one goes through the middle one in the join.
+    if (keptIsNarrow) outer.ox -= kept.ox;
+    else outer.oy -= kept.oy;
+    if (s === Direction.UR) outer.shift = middle.shift;
+
+    return [[kept], [middle, outer]];
   }
 
   *_searchJoinPartitions(factory, rank) {

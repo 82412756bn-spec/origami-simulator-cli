@@ -14,6 +14,12 @@ coverage/
 src/origami-screenshot.png
 src/batch-output/
 
+# E2E / pipeline 测试产物（SVG/HTML/fold 输出，可再生，不入库）
+out-test-*/
+pipeline-out*/
+bp-end-to-end-test/
+crane-e2e-test/
+
 # Playwright 运行产物
 test-results/
 playwright-report/

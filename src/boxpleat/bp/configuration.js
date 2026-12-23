@@ -1027,8 +1027,10 @@ class Repository {
   constructor(junctions, tree) {
     this.junctions = junctions;
     this.tree = tree || null;
-    this.f = junctions[0].f;
-    this.origin = { x: junctions[0].tip.x, y: junctions[0].tip.y };
+    const j0 = junctions[0];
+    const tip = j0.tip || j0.$tip;
+    this.f = j0.f || j0.$f;
+    this.origin = { x: tip.x, y: tip.y };
     // BP createQuadrants: oppositeMap[a] ||= []).push(b) per junction.
     this.$oppositeMap = {};
     for (const j of junctions) {
