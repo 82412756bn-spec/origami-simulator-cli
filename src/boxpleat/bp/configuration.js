@@ -840,7 +840,11 @@ function hasOverlappingDevices(devices) {
     for (let j = i + 1; j < contours.length; j++) {
       for (const p1 of contours[i]) {
         for (const p2 of contours[j]) {
-          if (pathsOverlap(p1, p2, { edgeContact: true })) return true;
+          // BP uses Overlap.$test (sweep-line), which detects area overlap
+          // only: boundary-only contact (shared vertex/edge) is NOT an
+          // overlap. The `edgeContact` option was counting it as such,
+          // which rejected valid configurations.
+          if (pathsOverlap(p1, p2)) return true;
         }
       }
     }

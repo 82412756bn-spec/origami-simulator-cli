@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.129.1] - 2026-12-24
+
+### fix(boxpleat/bp): hasOverlappingDevices 的 edgeContact 与 BP 语义不符 —— fan parity 82.6% → 100%
+
+- **根因**（`src/boxpleat/bp/configuration.js` + `src/boxpleat/bp/path.js`）：
+  BP 的 `hasOverlappingDevices` 用 `Overlap.$test`（扫掠线算法）判定**面积重叠**，
+  「仅边界接触」（共享顶点/边）**不算**重叠。JS 端口传了
+  `pathsOverlap(p1, p2, { edgeContact: true })`——该选项让**共线边接触也算重叠**，
+  于是合法配置被误判为重叠 → `Pattern.$valid = false` → config 被丢弃。
+  该选项是 v2.100.0（`8943506`）随恐龙 4-junction 改动一起引入的，
+  当时**掩盖**了 v2.129.0 修的 offset 错位问题。
+- **修复**：`hasOverlappingDevices` 改回 `pathsOverlap(p1, p2)`（BP 语义）；
+  顺带删除 `path.js` 里已无调用者的 `collinearOverlap` 与 `edgeContact` 选项。
+- **验证**（真跑，数字判据）：
+  - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
+    count+几何、排序无关）：**82.6% (1824/2208) → 100% (2208/2208)**
+  - 置换不变性：**92/92**（与 BP 基准一致）；23/23 fan 全部 96/96 满分
+  - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1046/1046 通过**（90 suites）
+  - 恐龙用例（`edgeContact` 当初的引入动机）**仍全绿**，且 M/V 分配从
+    93/80 变为 100/90（更接近 BP 的 87/86）
+  - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
+
 ## [2.129.0] - 2026-12-24
 
 ### fix(boxpleat/bp): Gadget offset 未下发给 piece + slack 碰撞区域缺 addOn —— fan parity 47.8% → 82.6%

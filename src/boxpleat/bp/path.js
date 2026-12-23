@@ -146,28 +146,12 @@ function centroid(poly) {
  * Boundary-only contact (shared vertex/edge) is NOT counted as overlap
  * (matches BP Studio's sweep-line Overlap.$test semantics).
  */
-function collinearOverlap(a1, a2, b1, b2) {
-  const o1 = orient(a1.x, a1.y, a2.x, a2.y, b1.x, b1.y);
-  const o2 = orient(a1.x, a1.y, a2.x, a2.y, b2.x, b2.y);
-  if (o1 !== 0 || o2 !== 0) return false;
-  const dx = a2.x - a1.x;
-  const dy = a2.y - a1.y;
-  const len2 = dx * dx + dy * dy;
-  if (len2 < 1e-12) return false;
-  const t = (p) => ((p.x - a1.x) * dx + (p.y - a1.y) * dy) / len2;
-  const s1 = t(b1), s2 = t(b2);
-  const lo = Math.max(0, Math.min(s1, s2));
-  const hi = Math.min(1, Math.max(s1, s2));
-  return hi - lo > 1e-9;
-}
-
-function pathsOverlap(p1, p2, opts = {}) {
+function pathsOverlap(p1, p2) {
   for (let i = 0; i < p1.length; i++) {
     const a1 = p1[i], a2 = p1[(i + 1) % p1.length];
     for (let j = 0; j < p2.length; j++) {
       const b1 = p2[j], b2 = p2[(j + 1) % p2.length];
       if (properCross(a1, a2, b1, b2)) return true;
-      if (opts.edgeContact && collinearOverlap(a1, a2, b1, b2)) return true;
     }
   }
   for (const v of p1) if (strictlyInside(v, p2)) return true;
