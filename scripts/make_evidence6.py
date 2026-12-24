@@ -292,7 +292,7 @@ _NORM_RULES = [
     # 所以只能**整段抹掉**，不能替换成固定标记（否则掩码后两行仍然不等）。
     (r'\(\d+(?:\.\d+)? ms\)', ''),
     (r'\(\d+(?:\.\d+)? s\)', ''),
-    (r'Time: [\d.]+ s(?:, estimated [\d.]+ s)?', 'Time: T'),
+    (r'Time:\s+[\d.]+ s(?:,\s*estimated\s+[\d.]+ s)?', 'Time: T'),
     (r'(tracked files modified count[^\n]*\n)\d+', r'\1T'),
     (r'repo dirty files: \d+', 'repo dirty files: T'),
     (r'此后工具调用: \d+ 次', '此后工具调用: T 次'),
