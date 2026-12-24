@@ -95,7 +95,7 @@ _i_prov = _anchor('## Provenance of')
 _i_milestone = _anchor('| Milestone |')
 _seg_kg = ''.join(_lines[_i_kg:_i_cur])
 assert len(_seg_kg) > 400, f'README Known gap 切片过短（{len(_seg_kg)} 字符，空块？）'
-blocks.append(f"### ②a tests/parity/README.md —— Known gap 段（逐字，含 C10 的第三条前提，{len(_seg_kg)} 字符）\n\n```\n{_seg_kg}\n```")
+blocks.append(f"### ②a tests/parity/README.md —— Known gap 段（逐字，含 C10 的第三条前提，{len(_seg_kg)} 字符）\n\n````\n{_seg_kg}\n````")
 # Take the milestone table + group structure + metrics sections by line range:
 # they sit after "## Current state" in the current file.
 # The milestone table and the sections that follow it run to EOF in the
@@ -104,10 +104,10 @@ _seg = ''.join(_lines[_i_milestone:])
 assert len(_seg) > 500, f'README 里程碑表切片过短（{len(_seg)} 字符，空块？）'
 blocks.append(f"### ②b tests/parity/README.md —— 里程碑表 + 分组结构 + 三度量（逐字，{len(_seg)} 字符）\n\n```\n{_seg}\n```")
 _seg_hist = ''.join(_lines[_i_hist:_i_kg])
-blocks.append(f"### ②a2 tests/parity/README.md —— History of the numbers 节（逐字，R6/R7 的落点，{len(_seg_hist)} 字符）\n\n```\n{_seg_hist}\n```")
+blocks.append(f"### ②a2 tests/parity/README.md —— History of the numbers 节（逐字，R6/R7 的落点，{len(_seg_hist)} 字符）\n\n````\n{_seg_hist}\n````")
 
 _seg_prov = ''.join(_lines[_i_prov:_i_milestone])
-blocks.append(f"### ②a3 tests/parity/README.md —— Provenance of golden.txt 节（逐字，U2 b2 的落点，{len(_seg_prov)} 字符）\n\n```\n{_seg_prov}\n```")
+blocks.append(f"### ②a3 tests/parity/README.md —— Provenance of golden.txt 节（逐字，U2 b2 的落点，{len(_seg_prov)} 字符）\n\n````\n{_seg_prov}\n````")
 
 _i_h = next(k for k, L in enumerate(_fl) if L.startswith('const { buildTree }'))
 _seg_fp = ''.join(_fl[:_i_h])
@@ -117,18 +117,31 @@ _i_g = next(k for k, L in enumerate(_gl) if L.startswith("const { buildTree }"))
 _seg_go = ''.join(_gl[:_i_g])
 assert len(_seg_go) > 300, f'gadget-offset.test.js 头注释切片过短（{len(_seg_go)} 字符）'
 blocks.append(f"### ②d tests/unit/boxpleat-bp-gadget-offset.test.js —— 头注释（逐字，{len(_seg_go)} 字符）\n\n```\n{_seg_go}\n```")
+# Full file slices for fanParity.js and gadget-offset (requested in evidence7 review)
+i_fp_exit = next(k for k, L in enumerate(_fl) if L.startswith('module.exports'))
+_seg_fp_full = ''.join(_fl[:i_fp_exit + 1])
+blocks.append(f"### ②c2 tests/parity/fanParity.js —— 全文（buildTree → module.exports，{len(_seg_fp_full)} 字符）\n\n```\n{_seg_fp_full}\n```")
+i_go_exit = next(k for k, L in enumerate(_gl) if L.startswith('module.exports'))
+_seg_go_full = ''.join(_gl[:i_go_exit + 1])
+blocks.append(f"### ②d2 tests/unit/boxpleat-bp-gadget-offset.test.js —— 全文（buildTree → module.exports，{len(_seg_go_full)} 字符）\n\n```\n{_seg_go_full}\n```")
 _i_p0 = next(k for k, L in enumerate(_pl) if L.startswith('## 0. §0 前置 phase'))
 _i_p1 = next(k for k, L in enumerate(_pl) if L.startswith('## 1. Source size'))
 _seg_pp = ''.join(_pl[_i_p0:_i_p1])
 assert len(_seg_pp) > 400, f'PORT-PLAN §0 切片过短（{len(_seg_pp)} 字符）'
 blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字，{len(_seg_pp)} 字符）\n\n```\n{_seg_pp}\n```")
 cl = read(os.path.join(REPO, 'CHANGELOG.md'))
+# Find the LATEST version segment by picking the highest version number.
+# CHANGELOG is not guaranteed to be in descending order, so we scan all.
 import re as _re
-_m = _re.search(r'^## \[[2-9]\.\d+\.\d+\]', cl, _re.M)
-assert _m, 'CHANGELOG 未找到版本段'
-i = _m.start()
-_seg_cl = cl[i:][:9000]
-blocks.append(f"### ②f CHANGELOG.md —— 最新版本段起（逐字，{len(_seg_cl)} 字符）\n\n```\n{_seg_cl}\n```")
+_versions = [(m.start(), m.group()) for m in _re.finditer(r'^(## \[[2-9]\.\d+\.\d+\])', cl, _re.M)]
+# Sort by version string descending (they are YYYY-MM-DD, so lexicographic is ok for same year)
+if _versions:
+    _versions.sort(key=lambda t: t[1].replace('[', '').replace('] - ', '.'), reverse=True)
+    _last, _label = _versions[0]
+    _seg_cl = cl[_last:][:12000]
+    blocks.append(f"### ②f CHANGELOG.md —— 最新版本段起（逐字，自 {_label}，{len(_seg_cl)} 字符）\n\n```\n{_seg_cl}\n```")
+else:
+    raise AssertionError('CHANGELOG 未找到任何版本段')
 scan = sh("echo '--- 28/92 在库命中 ---'; "
           "grep -rn '28/92' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null "
           "| grep -v 'scripts/make_evidence6.py' | grep -v '而非 28/92' | grep -v '12/92 而非 28/92' || echo '(0 处)'; "
@@ -245,7 +258,7 @@ add('⑦ 门禁原文（完整 scope）+ 强度澄清（C10 / C16）',
     "PORT-PLAN 写「PASS（L1，真跑 + 数字判据核对）」—— 按 ⑦a 的实测，**准确**，未改。")
 
 open(OUT, 'w').write(
-    f"# T-088 原样证据包 v6（回应大副五轮 C14–C20）\n\n"
+    f"# T-088 原样证据包 v7（回应大副六轮 R11–R16 + 前六轮 C14–C20）\n\n"
     f"提交人：Jev｜2026-12-24｜生成于 commit `{HEAD}`（version `{VERSION}`）\n\n"
     "本包在**最终 commit** 上生成，HEAD/version/status 与包内字节自洽。\n"
     "内容：scope 清单 + sha256（①）、四个在库文件 + CHANGELOG 现行段落（②）、"
