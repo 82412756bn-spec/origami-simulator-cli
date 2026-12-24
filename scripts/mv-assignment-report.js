@@ -5,12 +5,21 @@
  * 对每个样本：
  *   before   = 用原文件/生成器自带的 M/V，跑 FoldAnalyzer 的 Maekawa / Kawasaki
  *   after    = 用 src/boxpleat/assignment.js 求解出的 M/V，再跑 FoldAnalyzer
- *   survivor = before 图，但把**被放松顶点**（infeasible）关联的边置为 'U'，
- *              再跑 FoldAnalyzer —— 这是"只剩活下来的顶点"的求解前基线
+ *   survivor = before 图，但把**求解器实际判为 'U'/'F'/'B' 的边**置成同样的值，
+ *              其余边保留 before 原始 M/V，再跑 FoldAnalyzer ——
+ *              这是"只剩活下来的顶点"的求解前基线（检查集与 after 完全一致）
  *
  *   真修复   = survivor 的违规数（活下来的顶点里，求解前的违规 → 求解后归零）
  *   随分母退出消失 = before 违规 − survivor 违规（违规落在被放松的顶点上，
  *              求解后那些顶点不再进入检查集 → 违规"消失"但**没被修**）
+ *
+ * ⚠️ 口径修正（第十二轮大副复核后，第十二轮整改）：
+ *   旧版的 survivor 基线把 infeasible 顶点的**所有**关联边置 'U'，比求解器**宽**：
+ *   求解器只把**两端都不可行**的边留成 'U'，可行顶点 ↔ 不可行顶点之间的边照样赋 M/V，
+ *   那些顶点**留在**检查集里、也**真被修好**。宽化把它们误清出 survivor 基线
+ *   ⇒ 真修复被少算、随分母消失被多算。
+ *   现改为**镜像求解器的边标记**（U/F/B 照抄，其余保留 before 的 M/V），
+ *   并在报告里打印 survivor/after 的分母对账，两者必须相等。
  *
  * ⚠️ 三条口径（务必读，勿读成假完成）：
  *   1. after 的分母 = **仍可赋值的顶点**。infeasible 顶点（几何/度数本身不可行）
@@ -33,6 +42,10 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const { FoldAnalyzer } = require(path.join(ROOT, 'src/utils/fold-analyzer.js'));
 const { solveAssignment, applyAssignment } = require(path.join(ROOT, 'src/boxpleat/assignment.js'));
+const {
+  deepCopyPreservingSignedZero,
+  neutralizeToSolverCheckSet,
+} = require(path.join(ROOT, 'src/boxpleat/survivor-baseline.js'));
 const RadialOrigamiGenerator = require(path.join(ROOT, 'src/radial-origami-generator.js'));
 
 function score(fold) {
@@ -47,32 +60,32 @@ function score(fold) {
   };
 }
 
-/** 把 infeasible 顶点关联的边置为 'U' → 得到"只剩活下来的顶点"的求解前基线 */
-function neutralize(fold, droppedVertices) {
-  const copy = JSON.parse(JSON.stringify(fold));
-  const dropped = new Set(droppedVertices);
-  const asg = copy.edges_assignment || [];
-  copy.edges_vertices.forEach(([a, b], i) => {
-    if (dropped.has(a) || dropped.has(b)) asg[i] = 'U';
-  });
-  copy.edges_assignment = asg;
-  return copy;
-}
+/**
+ * 深拷贝 / 基线构造已抽到 src/boxpleat/survivor-baseline.js（供 jest 回归锁定）：
+ *   deepCopyPreservingSignedZero —— 保 -0（JSON round-trip 会把 -0 变成 0）
+ *   neutralizeToSolverCheckSet  —— 镜像求解器边标记的求解前基线（口径 B）
+ */
 
 function run(name, fold) {
   const before = score(fold);
   const res = solveAssignment(fold);
   const after = score(applyAssignment(fold, res));
   const droppedVerts = res.infeasibleVertices.map((v) => v.vertex);
-  const survivor = score(neutralize(fold, droppedVerts));
+  const survivor = score(neutralizeToSolverCheckSet(fold, res.assignments));
 
-  const fixedMaekawa = survivor.maekawaBad;                 // 活下来的顶点里被修掉的
+  // 对账：survivor 基线的检查集必须与 after 逐顶点一致（否则口径不成立）
+  const denomMatch =
+    survivor.maekawaChecked === after.maekawaChecked &&
+    survivor.kawasakiChecked === after.kawasakiChecked;
+
+  const fixedMaekawa = Math.max(0, survivor.maekawaBad - after.maekawaBad);
   const goneMaekawa = before.maekawaBad - survivor.maekawaBad; // 随分母退出而"消失"
-  const fixedKawasaki = survivor.kawasakiBad - after.kawasakiBad;
+  const fixedKawasaki = Math.max(0, survivor.kawasakiBad - after.kawasakiBad);
   const goneKawasaki = before.kawasakiBad - survivor.kawasakiBad;
 
   const graphVerdict = (res.infeasibleVertices.length === 0 &&
-    after.maekawaBad === 0 && after.kawasakiBad === 0) ? 'PASS' : 'FAIL';
+    after.maekawaBad === 0 && after.kawasakiBad === 0 &&
+    after.maekawaChecked === before.maekawaChecked) ? 'PASS' : 'FAIL';
 
   const row = {
     name,
@@ -83,6 +96,7 @@ function run(name, fold) {
     before,
     after,
     survivor,
+    denomMatch,
     dropped: droppedVerts.length,
     fixedMaekawa,
     goneMaekawa,
@@ -98,13 +112,13 @@ function run(name, fold) {
     `${before.kawasakiBad}/${before.kawasakiChecked} | ${row.feasible ? 'ok' : res.reason} | ` +
     `${after.maekawaBad}/${after.maekawaChecked} | ${after.kawasakiBad}/${after.kawasakiChecked} | ` +
     `${row.dropped} | ${row.fixedMaekawa} | ${row.goneMaekawa} | ${row.goneKawasaki} | ` +
-    `${row.assigned}/${row.E} | ${row.graphVerdict} |`
+    `${row.assigned}/${row.E} | ${row.graphVerdict} | ${row.denomMatch ? 'ok' : 'MISMATCH'} |`
   );
   return row;
 }
 
-console.log('| sample | V/E | Maekawa before bad/checked | Kawasaki before bad/checked | solve | Maekawa after bad/checked | Kawasaki after bad/checked | dropped V | Maekawa 真修复 | Maekawa 随分母消失 | Kawasaki 随分母消失 | assigned/E | 局部必要条件结论 |');
-console.log('|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+console.log('| sample | V/E | Maekawa before bad/checked | Kawasaki before bad/checked | solve | Maekawa after bad/checked | Kawasaki after bad/checked | dropped V | Maekawa 真修复 | Maekawa 随分母消失 | Kawasaki 随分母消失 | assigned/E | 局部必要条件结论 | 分母对账 |');
+console.log('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
 
 const rows = [];
 
@@ -124,7 +138,7 @@ for (const [name, fn] of cases) {
   try {
     rows.push(run(name, fn()));
   } catch (e) {
-    console.log(`| ${name} | ERROR ${e.message} | | | | | | | | | | | |`);
+    console.log(`| ${name} | ERROR ${e.message} | | | | | | | | | | | | |`);
   }
 }
 
@@ -148,6 +162,9 @@ console.log(`Maekawa 检查分母: before ${beforeDen} → after ${afterDen}（�
 console.log(`Kawasaki: before 违规 ${beforeK} → after 违规 ${sum(rows, (r) => r.after.kawasakiBad)}` +
   `（= 真修复 ${fixedK} + 随分母退出消失 ${goneK}；几何判据，赋值改不了几何 ⇒ 真修复必为 0）`);
 console.log(`求解器自检失败=${sum(rows, (r) => r.selfCheckFail)}`);
+const denomMismatch = rows.filter((r) => !r.denomMatch);
+console.log(`survivor/after 分母对账：${rows.length - denomMismatch.length}/${rows.length} 一致` +
+  (denomMismatch.length ? `（不一致：${denomMismatch.map((r) => r.name).join(', ')}）` : ''));
 console.log(`局部必要条件结论（≠ 可平折）：${rows.filter((r) => r.graphVerdict === 'PASS').length}/${rows.length} PASS` +
   `（判定式：infeasible 顶点 = 0 且 after 违规 = 0 且 after 分母 = before 分母）`);
 console.log(`**本批（${rows.length} 样本）局部必要条件结论 = 不通过**：不可行顶点 ${droppedTotal} > 0，` +

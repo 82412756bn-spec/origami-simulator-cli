@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.2] - 2026-12-25
+
+### fix(report): survivor 基线口径收窄 + 深拷贝保 -0（第十二轮大副复核整改）
+
+大副第十二轮独立复核判**部分成立**（C1–C3 成立），指出 2 个**真 bug** + 1 个量具缺失 —— 本版全部处置：
+
+- **bug#1 `neutralize()` 口径宽化**（真修复被少算）：
+  - 旧口径把 infeasible 顶点的**所有**关联边置 `'U'` —— 比求解器**宽**：
+    求解器只把**两端都不可行**的边留成 `'U'`，「可行顶点 ↔ 不可行顶点」之间的边照样被赋 M/V，
+    那些顶点**留在**检查集里、也**真被修好**；宽化把它们误清出基线。
+  - 新口径（**口径 B**）：`survivor = before 图镜像求解器实际判为 'U'/'F'/'B' 的边`，
+    其余边保留 before 原始 M/V ⇒ survivor 检查集与 after 检查集**逐顶点一致**。
+- **bug#2 JSON 深拷贝毁掉 `-0`**（几何漂移）：
+  - `JSON.parse(JSON.stringify(x))` 把 `-0` 变成 `0`，而 `atan2(-0, x) ≠ atan2(0, x)`
+    ⇒ 顶点扇区角漂 ⇒ Kawasaki 判据跟着漂（rings8 顶点坐标实测有 6 个 `-0`）。
+  - 新增 `deepCopyPreservingSignedZero()`（逐值递归，`Object.is(v, -0)` 保留符号）；
+    顺带核对 `applyAssignment` 只用浅拷贝（`{...cp}`），**不**经 JSON ⇒ 未被污染。
+- **量具缺失：分母对账** —— 报告新增 `survivor/after 分母对账` 判据（必须逐项相等），
+  本批 **7/7 一致**（此前没有任何机制能发现口径宽化）。
+- **数字更正**（口径变，数字随之变）：
+  - Maekawa：before 51 → after 0 = **真修复 43** + **随分母退出消失 8**
+    （此前口径 A 算成 41 + 10；消失的 8 个违规**没有被修**，只是不再被统计）；
+  - Kawasaki：before 40 → after 0 = **真修复 0** + **消失 40**（几何判据，赋值改不了几何）；
+  - 检查分母 before 97 → after 43 不变；求解器自检失败 0 不变；整图结论 = **仍不通过**不变。
+- **第三种独立方法交叉验证**：逐顶点自算 Maekawa / Kawasaki 违规（不经 FoldAnalyzer、
+  不经基线合成），拆分结果与报告脚本**逐字一致**（43/8/0/40）⇒ 口径闭合。
+- **回归锁定**：新增 `tests/unit/boxpleat-survivor-baseline.test.js`（13 测试，全过）
+  钉死两个 bug + 锁定拆分数字；逻辑抽到 `src/boxpleat/survivor-baseline.js` 供测试引用。
+- **测试**：`E2E_OFFLINE=1 npx jest` → **96 suites / 1098 passed / 9 skipped（网络用例）/ 0 failed**。
+- 未决（待 rayna 裁定，**本版未动**）：**奇价顶点的 Maekawa 口径** ——
+  solver 经典式 |M−V|=2 vs analyzer 推广式 |M−V|=1，两者对奇价顶点结论不同。
+
 ## [2.137.1] - 2026-12-25
 
 ### fix(report): 拆开「违规归零」里的真修复与分母假象（第十一轮大副复核整改）
