@@ -290,8 +290,8 @@ add('⑦ 门禁原文（完整 scope）+ 强度澄清（C10 / C16）',
 _NORM_RULES = [
     # jest 的耗时**挂在哪一行**每次都可能换（`(5 ms)` 有时在 A 行、有时在 B 行），
     # 所以只能**整段抹掉**，不能替换成固定标记（否则掩码后两行仍然不等）。
-    (r'\(\d+(?:\.\d+)? ms\)', ''),
-    (r'\(\d+(?:\.\d+)? s\)', ''),
+    (r'[ \t]*\(\d+(?:\.\d+)? ms\)', ''),
+    (r'[ \t]*\(\d+(?:\.\d+)? s\)', ''),
     (r'Time:\s+[\d.]+ s(?:,\s*estimated\s+[\d.]+ s)?', 'Time: T'),
     (r'(tracked files modified count[^\n]*\n)\d+', r'\1T'),
     (r'repo dirty files: \d+', 'repo dirty files: T'),
