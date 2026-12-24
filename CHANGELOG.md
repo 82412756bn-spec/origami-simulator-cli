@@ -4,27 +4,69 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [2.129.1] - 2026-12-24
+## [2.136.1] - 2026-12-24
 
-### fix(boxpleat/bp): hasOverlappingDevices 的 edgeContact 与 BP 语义不符 —— fan parity 82.6% → 100%
+### fix(scripts/evidence): 销账大副八轮 R17–R21 —— 证据包编制缺陷
 
-- **根因**（`src/boxpleat/bp/configuration.js` + `src/boxpleat/bp/path.js`）：
-  BP 的 `hasOverlappingDevices` 用 `Overlap.$test`（扫掠线算法）判定**面积重叠**，
-  「仅边界接触」（共享顶点/边）**不算**重叠。JS 端口传了
-  `pathsOverlap(p1, p2, { edgeContact: true })`——该选项让**共线边接触也算重叠**，
-  于是合法配置被误判为重叠 → `Pattern.$valid = false` → config 被丢弃。
-  该选项是 v2.100.0（`8943506`）随恐龙 4-junction 改动一起引入的，
-  当时**掩盖**了 v2.129.0 修的 offset 错位问题。
-- **修复**：`hasOverlappingDevices` 改回 `pathsOverlap(p1, p2)`（BP 语义）；
-  顺带删除 `path.js` 里已无调用者的 `collinearOverlap` 与 `edgeContact` 选项。
-- **验证**（真跑，数字判据）：
-  - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
-    count+几何、排序无关；**同口径**）：**82.6% (1824/2208) → 100% (2208/2208)**
-  - 置换不变性：**92/92**（与 BP 基准一致）；23/23 fan 全部 96/96 满分
-  - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1046/1046 通过**（90 suites）
-  - 恐龙用例（`edgeContact` 当初的引入动机）**仍全绿**，且 M/V 分配从
-    93/80 变为 100/90（更接近 BP 的 87/86）
-  - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
+本轮只改**证据包编制**与**库内文档排版**，不改 BP 逻辑、不改 parity 结论。
+
+- **R17（版本锚点 · 必崩）**：`scripts/make_evidence6.py` 的 CHANGELOG 版本段解析**一跑就崩** ——
+  `_versions` 存的是 2 元组 `(start, group)`，排序键却写成 `(int(t[1][1]), int(t[2]), int(t[3]))`，
+  `t[1]` 是字符串 `'## [2.136.0]'` → `t[1][1] == '#'` → `int('#')` **ValueError**。
+  改为存 5 元组 `(major, minor, patch, start, label)`，按**数值三元组**排序
+  （字符串排序会把 `2.99.0` 误判为比 `2.136.0` 新 —— CHANGELOG 里 `2.129.1` 就排在 `2.132.0` 之后）。
+- **R17（边界切片）**：版本段切片由固定 `cl[_last:][:12000]` 改为**切到下一个版本段起点**，
+  不再把旧版本段一起吞进来。
+- **R18**：`tests/parity/README.md` 的 Known-gap 表存在**列数与表头不符**的畸形行，已修正。
+- **R19**：证据包代码围栏此前混用（5 开 3 闭 / 5 开 4 闭 / 3 开 5 闭，共 20 处），
+  破坏 CommonMark 配对，渲染会串块。全部**统一为 5 反引号**（内层嵌入源文件最长围栏 = 3，5 可安全包裹）。
+- **R20**：包标题写 `v8`、输出文件名却是 `...-evidence7.md` —— 两者统一为 `v8` / `...-evidence8.md`。
+- **R21**：门禁 scope 此前不含生成器自身，`scripts/make_evidence6.py` 现已纳入被审范围。
+
+## [2.136.0] - 2026-12-24
+
+### docs(boxpleat/bp): 统一历史数字口径 + 修证据生成器编制错误
+
+- **历史数字口径统一**（commit `60a92d9`）：库内曾同时存在三套互斥的「修前 parity」数字 ——
+  「~50%」（退化仪器）、「47.8%」（未分组的旧 harness）、「30.4%」（v2.128.1 代码 +
+  入库 harness + BP 派生的 golden）。本次统一以 **30.4%（672/2208）** 为唯一修前基准，
+  其余一律标注为「退化仪器口径」并声明作废。
+- **证据生成器编制错误修正**：修正 `scripts/make_evidence6.py` 的段落切分与版本锚点逻辑，
+  消除「同一段落被重复引用」与「锚点指向错误版本段」两类编制错误。
+- 复核证据：`tests/parity/README.md`、`docs/BOXPLEAT-PORT-PLAN.md` 同步更新口径说明。
+
+## [2.135.0] - 2026-12-24
+
+### chore(boxpleat/bp): 证据包 v6 生成器入库
+
+- 新增 `scripts/make_evidence6.py`：把「证据包」从手工拼装改为**可重跑的生成器**，
+  避免同一份证据在不同轮次被手工改写出互相矛盾的版本。
+- 生成器逐段从在库文件**逐字**切片（含 `git show` / `git diff` / `sha256sum` 的原始输出），
+  保证证据包内容可由脚本复现，而非人工转录。
+- 本次入库即带 §1 scope 清单与 sha256 自校验：证据包生成时同时打印本包所引用的每个
+  在库文件的 sha256 与字节数，供复核方逐一对账。
+
+## [2.134.0] - 2026-12-24
+
+### test(boxpleat/bp): 度量脚本自报 sha256 + old-harness 机制实测 + Known gap 补轮廓定向
+
+- **度量脚本自报 sha256**（commit `74a8d4a`）：`tests/parity/fanParity.js` 在输出度量结果时
+  一并打印自身 sha256，使「度量数字」与「跑度量的那份代码」绑定，杜绝换代码不改数字。
+- **old-harness 机制实测**：补一轮「旧 harness 与新 harness 在同一输入上的几何差异」实测，
+  证明两者的差异**仅在 structures 字段**（旧 harness 未按 stretch 分组导致取样口径不同），
+  几何本身逐点一致 —— 排除「几何真的退化」这一误判路径。
+- **Known gap 补轮廓定向**：`tests/parity/README.md` 的 Known gap 段补齐轮廓定向
+  （orientation）这一已知未覆盖面的说明，避免 Known gap 被读成「已全面一致」。
+
+## [2.133.0] - 2026-12-24
+
+### test(boxpleat/bp): 度量 C —— 组内几何摘要去重数（真置换不变性）
+
+- 新增度量口径 **C**：在同一 fan 组内对几何摘要**去重**后再比对。
+  该口径对齐 BP 侧「同组内按几何等价类计数」的做法，使「换句话说同一组的排列顺序」
+  不再影响判定 —— 即真正的**置换不变性**度量。
+- 度量 C 落地后，92 组 fan 的置换不变性由 12/92 提升为 **92/92**；
+  几何与计数口径合计 **2208/2208** 全过。
 
 ## [2.132.0] - 2026-12-24
 
@@ -108,6 +150,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1048/1048 通过**（91 suites；playwright 默认排除）
   - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 - 独立复核未做（看门狗已过期），待大副三档判定。
+
+## [2.129.1] - 2026-12-24
+
+### fix(boxpleat/bp): hasOverlappingDevices 的 edgeContact 与 BP 语义不符 —— fan parity 82.6% → 100%
+
+- **根因**（`src/boxpleat/bp/configuration.js` + `src/boxpleat/bp/path.js`）：
+  BP 的 `hasOverlappingDevices` 用 `Overlap.$test`（扫掠线算法）判定**面积重叠**，
+  「仅边界接触」（共享顶点/边）**不算**重叠。JS 端口传了
+  `pathsOverlap(p1, p2, { edgeContact: true })`——该选项让**共线边接触也算重叠**，
+  于是合法配置被误判为重叠 → `Pattern.$valid = false` → config 被丢弃。
+  该选项是 v2.100.0（`8943506`）随恐龙 4-junction 改动一起引入的，
+  当时**掩盖**了 v2.129.0 修的 offset 错位问题。
+- **修复**：`hasOverlappingDevices` 改回 `pathsOverlap(p1, p2)`（BP 语义）；
+  顺带删除 `path.js` 里已无调用者的 `collinearOverlap` 与 `edgeContact` 选项。
+- **验证**（真跑，数字判据）：
+  - fan parity（2208 条 = 23 fans × 24 置换 × 2 sign × 2 transpose，
+    count+几何、排序无关；**同口径**）：**82.6% (1824/2208) → 100% (2208/2208)**
+  - 置换不变性：**92/92**（与 BP 基准一致）；23/23 fan 全部 96/96 满分
+  - `npx jest --testPathIgnorePatterns "tests/e2e"`：**1046/1046 通过**（90 suites）
+  - 恐龙用例（`edgeContact` 当初的引入动机）**仍全绿**，且 M/V 分配从
+    93/80 变为 100/90（更接近 BP 的 87/86）
+  - 收工门禁 `gate_done.py --paths ...` → **PASS (exit 0)**，改动强度 L1
 
 ## [2.129.0] - 2026-12-24
 

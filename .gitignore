@@ -69,3 +69,7 @@ tmp/
 # 语料规范化 / 重建的产物（11M × 2）—— **可再生的生成物**，不进版本库
 benchmarks/corpus-normalized/
 benchmarks/corpus-rebuilt/
+
+# Python 字节码（证据生成器 py_compile 产物）
+__pycache__/
+*.pyc
