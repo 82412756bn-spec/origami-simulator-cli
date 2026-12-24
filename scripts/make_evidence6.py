@@ -117,18 +117,15 @@ _i_g = next(k for k, L in enumerate(_gl) if L.startswith("const { buildTree }"))
 _seg_go = ''.join(_gl[:_i_g])
 assert len(_seg_go) > 300, f'gadget-offset.test.js 头注释切片过短（{len(_seg_go)} 字符）'
 blocks.append(f"### ②d tests/unit/boxpleat-bp-gadget-offset.test.js —— 头注释（逐字，{len(_seg_go)} 字符）\n\n```\n{_seg_go}\n```")
-# Full file slices for fanParity.js and gadget-offset (requested in evidence7 review)
+# Full file slice for fanParity only (test file has no module.exports)
 i_fp_exit = next(k for k, L in enumerate(_fl) if L.startswith('module.exports'))
 _seg_fp_full = ''.join(_fl[:i_fp_exit + 1])
-blocks.append(f"### ②c2 tests/parity/fanParity.js —— 全文（buildTree → module.exports，{len(_seg_fp_full)} 字符）\n\n```\n{_seg_fp_full}\n```")
-i_go_exit = next(k for k, L in enumerate(_gl) if L.startswith('module.exports'))
-_seg_go_full = ''.join(_gl[:i_go_exit + 1])
-blocks.append(f"### ②d2 tests/unit/boxpleat-bp-gadget-offset.test.js —— 全文（buildTree → module.exports，{len(_seg_go_full)} 字符）\n\n```\n{_seg_go_full}\n```")
+blocks.append(f"### ②c2 tests/parity/fanParity.js —— 全文（buildTree → module.exports，{len(_seg_fp_full)} 字符）\n\n````\n{_seg_fp_full}\n````")
 _i_p0 = next(k for k, L in enumerate(_pl) if L.startswith('## 0. §0 前置 phase'))
 _i_p1 = next(k for k, L in enumerate(_pl) if L.startswith('## 1. Source size'))
 _seg_pp = ''.join(_pl[_i_p0:_i_p1])
 assert len(_seg_pp) > 400, f'PORT-PLAN §0 切片过短（{len(_seg_pp)} 字符）'
-blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字，{len(_seg_pp)} 字符）\n\n```\n{_seg_pp}\n```")
+blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字，{len(_seg_pp)} 字符）\n\n````\n{_seg_pp}\n````")
 cl = read(os.path.join(REPO, 'CHANGELOG.md'))
 # Find the LATEST version segment by picking the highest version number.
 # CHANGELOG is not guaranteed to be in descending order, so we scan all.
@@ -139,7 +136,7 @@ if _versions:
     _versions.sort(key=lambda t: t[1].replace('[', '').replace('] - ', '.'), reverse=True)
     _last, _label = _versions[0]
     _seg_cl = cl[_last:][:12000]
-    blocks.append(f"### ②f CHANGELOG.md —— 最新版本段起（逐字，自 {_label}，{len(_seg_cl)} 字符）\n\n```\n{_seg_cl}\n```")
+    blocks.append(f"### ②f CHANGELOG.md —— 最新版本段起（逐字，自 {_label}，{len(_seg_cl)} 字符）\n\n````\n{_seg_cl}\n````")
 else:
     raise AssertionError('CHANGELOG 未找到任何版本段')
 scan = sh("echo '--- 28/92 在库命中 ---'; "
