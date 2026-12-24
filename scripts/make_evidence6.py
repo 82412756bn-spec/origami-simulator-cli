@@ -52,18 +52,21 @@ rows = "\n".join(
 
 add('① scope 清单 + 各文件 sha256 + HEAD/version/status（C14 / C20）',
     f"**本包生成于 commit `{HEAD}`（version `{VERSION}`）。**\n\n"
-    "### ①a HEAD / version / 工作区状态（逐字）\n\n```\n"
+    "### ①a HEAD / version / git status（逐字；末行 = **已跟踪**文件改动数）\n\n```\n"
     + sh('git rev-parse HEAD; echo "--- version ---"; '
          'node -e "console.log(require(\'./package.json\').version)"; '
          'echo "--- git status --porcelain ---"; git status --porcelain; '
-         'echo "(以上为空 = 工作区干净)"', cwd=REPO)
+         'echo "--- tracked files modified count ---"; '
+         'git status --porcelain --untracked-files=no | wc -l', cwd=REPO)
     + "```\n\n"
     f"### ①b scope 清单（**{len(SCOPE)} 个文件**）—— 每个文件的当前 sha256 与字节数\n\n"
     "```\n" + rows + "\n```\n\n"
     "### ①c HEAD 的 git show --stat（逐字）\n\n```\n"
     + sh('git show --stat --oneline HEAD', cwd=REPO) + "```\n\n"
-    "### ①d 本 commit 的完整 diff --stat（逐字）\n\n```\n"
-    + sh('git show --stat --oneline HEAD~1', cwd=REPO) + "```")
+    "### ①d T-088 累计变更集（`git diff --stat 77888ef..HEAD`，逐字）\n\n```\n"
+    + sh('git diff --stat 77888ef..HEAD', cwd=REPO) + "```\n\n"
+    "### ①e 本 commit（HEAD）的 diff --stat（逐字）\n\n```\n"
+    + sh('git show --stat --oneline HEAD', cwd=REPO) + "```")
 
 # ── ② 四个在库文件的现行段落（C15 / C16 / C11 / C10） ───────────────────────
 blocks = []
@@ -73,7 +76,8 @@ j = rd.find('## Current state')
 blocks.append(f"### ②a tests/parity/README.md —— Known gap 段（逐字，含 C10 的第三条前提）\n\n```\n{rd[i:j]}\n```")
 i = rd.find('| Milestone | Parity |')
 j = rd.find('## Known gap')
-blocks.append(f"### ②b tests/parity/README.md —— 里程碑表 + 分组结构小节（逐字，非空）\n\n```\n{rd[i:j]}\n```")
+assert len(rd[i:j]) > 200, 'README 里程碑表切片过短（空块？）'
+blocks.append(f"### ②b tests/parity/README.md —— 里程碑表 + 分组结构小节（逐字，{len(rd[i:j])} 字符）\n\n```\n{rd[i:j]}\n```")
 fp = read(os.path.join(REPO, 'tests/parity/fanParity.js'))
 i = fp.find('/**')
 j = fp.find('*/', fp.find('ILine trap')) + 3
@@ -88,11 +92,14 @@ j = pp.find('## 1. Source size')
 blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字）\n\n```\n{pp[i:j]}\n```")
 cl = read(os.path.join(REPO, 'CHANGELOG.md'))
 i = cl.find('## [2.134.0]')
-blocks.append(f"### ②f CHANGELOG.md —— T-088 相关段（逐字，自 ## [2.134.0] 起）\n\n```\n{cl[i:][:7000]}\n```")
+assert i >= 0, 'CHANGELOG 未找到 ## [2.134.0]'
+blocks.append(f"### ②f CHANGELOG.md —— T-088 相关段（逐字，自 ## [2.134.0] 起，{len(cl[i:][:7000])} 字符）\n\n```\n{cl[i:][:7000]}\n```")
 scan = sh("echo '--- 28/92 在库命中 ---'; "
-          "grep -rn '28/92' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null | grep -v '而非 28/92' | grep -v '12/92 而非 28/92' || echo '(0 处)'; "
+          "grep -rn '28/92' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null "
+          "| grep -v 'scripts/make_evidence6.py' | grep -v '而非 28/92' | grep -v '12/92 而非 28/92' || echo '(0 处)'; "
           "echo '--- 47.8 / 82.6 命中 ---'; "
-          "grep -rn '47\\.8\\|82\\.6' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null | head -20", cwd=REPO)
+          "grep -rn '47\\.8\\|82\\.6' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null "
+          "| grep -v 'scripts/make_evidence6.py' | head -20", cwd=REPO)
 blocks.append(f"### ②g 全库旧数字扫描（逐字输出）\n\n```\n{scan}\n```")
 add('② 四个在库文件 + CHANGELOG 现行段落（C15 / C16 / C11 / C10）', "\n\n".join(blocks))
 
@@ -133,11 +140,17 @@ green = sh('timeout 300 npx jest tests/unit/boxpleat-bp-fan-parity.test.js '
            'tests/unit/boxpleat-bp-path-overlap.test.js 2>&1', cwd=REPO)
 full = sh('timeout 280 npx jest --testPathIgnorePatterns "tests/e2e" "tests/playwright" 2>&1 | tail -25', cwd=REPO)
 cfg = read(os.path.join(REPO, 'jest.config.js'))
+pkg = json.loads(read(os.path.join(REPO, 'package.json')))
+e2e_list = sh("ls tests/e2e/*.test.js 2>/dev/null; echo '--- npx jest --listTests count ---'; "
+               "npx jest --listTests 2>/dev/null | wc -l", cwd=REPO)
 add('⑤ 绿跑 stdout（完整不截断）+ 全量 jest + jest.config.js（C17）',
     "### ⑤a 三个测试文件完整绿跑 stdout（逐字，未截断）\n\n```\n" + green + "\n```\n\n"
     "### ⑤b 全量 `npx jest --testPathIgnorePatterns \"tests/e2e\" \"tests/playwright\"` 汇总（逐字）\n\n```\n"
     + full + "\n```\n\n"
     "### ⑤c jest.config.js 现行全文（逐字）\n\n```\n" + cfg + "\n```\n\n"
+    "### ⑤d package.json 的 scripts（逐字）+ tests/e2e 下的 *.test.js 清单 + --listTests 计数\n\n```\n"
+    + json.dumps(pkg.get('scripts', {}), ensure_ascii=False, indent=2) + "\n\n"
+    + e2e_list + "\n```\n\n"
     "> **关于 suites 计数（你 R3 问过）**：`jest.config.js` 的默认\n"
     "> `testPathIgnorePatterns` 已含 `/tests/playwright/`，所以**默认 `npm test` = 92 suites**。\n"
     "> 我此前写「93 suites / 1 failed suite」是**用 `--testPathIgnorePatterns \"tests/e2e\"`\n"
@@ -147,16 +160,17 @@ add('⑤ 绿跑 stdout（完整不截断）+ 全量 jest + jest.config.js（C17�
     "> 本次 ⑤b 用**追加式**写法（`\"tests/e2e\" \"tests/playwright\"`）⇒ **92 suites 全绿**。")
 
 # ── ⑥ 可复现运行记录（最终 commit，stdout/stderr 分离）（C18） ───────────────
-run = sh("node -e \""
-         "const {runCorpus}=require('./tests/parity/fanParity');"
-         "const crypto=require('crypto');"
-         "const out=runCorpus().join('\\n')+'\\n';"
-         "process.stdout.write(out);"
-         "process.stderr.write('sha256(stdout)=' + crypto.createHash('sha256').update(out).digest('hex') + '\\n');"
-         "process.stderr.write('bytes=' + Buffer.byteLength(out) + '\\n');\"", cwd=REPO)
-all_lines = run.splitlines()
-stderr_lines = [l for l in all_lines if l.startswith('sha256(stdout)=') or l.startswith('bytes=')]
-stdout_lines = [l for l in all_lines if l not in stderr_lines]
+import subprocess as _sp
+_proc = _sp.run(
+    ['node', '-e',
+     "const {runCorpus}=require('./tests/parity/fanParity');"
+     "const crypto=require('crypto');"
+     "const out=runCorpus().join('\\n')+'\\n';"
+     "process.stdout.write(out);"
+     "process.stderr.write('sha256(stdout)=' + crypto.createHash('sha256').update(out).digest('hex') + '\\n');"],
+    cwd=REPO, capture_output=True, text=True)
+stdout_lines = _proc.stdout.splitlines()
+stderr_lines = _proc.stderr.splitlines()
 add('⑥ 可复现运行记录（最终 commit，stdout/stderr 已分离）（C18）',
     "### ⑥a 命令\n\n```\n"
     "node -e \"const {runCorpus}=require('./tests/parity/fanParity');"
@@ -164,9 +178,9 @@ add('⑥ 可复现运行记录（最终 commit，stdout/stderr 已分离）（C1
     " const out=runCorpus().join('\\n')+'\\n';"
     " process.stdout.write(out);"
     " process.stderr.write('sha256(stdout)=' + crypto.createHash('sha256').update(out).digest('hex') + '\\n');\"\n```\n\n"
-    "### ⑥b stdout 指纹（stderr 通道）\n\n```\n" + "\n".join(stderr_lines) + "\n```\n\n"
+    "### ⑥b stderr 通道（**只有** §⑥a 那条命令写的 sha256 行）\n\n```\n" + "\n".join(stderr_lines) + "\n```\n\n"
     "### ⑥c stdout 真实**首 3 行**\n\n```\n" + "\n".join(stdout_lines[:3]) + "\n```\n\n"
-    "### ⑥d stdout 真实**末 3 行**\n\n```\n" + "\n".join(stdout_lines[-3:]) + "\n```\n\n"
+    f"### ⑥d stdout 真实**末 3 行**（stdout 共 {len(stdout_lines)} 行，取最后 3）\n\n```\n" + "\n".join(stdout_lines[-3:]) + "\n```\n\n"
     "> stdout 与 stderr **已分离**（v4 的 §⑤ 误把 stderr 指纹行当成 stdout 尾行）。\n"
     "> 此处 stdout 的 sha256 = golden.txt 的 sha256 = "
     "`a649e8506ee18a6f7d5880fcecedc2485bdf00cdd03f0c19e88ccf49c9f7824c`，"
@@ -181,14 +195,14 @@ add('⑥ 可复现运行记录（最终 commit，stdout/stderr 已分离）（C1
 
 # ── ⑦ 门禁原文 + 强度澄清（C10 / C16） ───────────────────────────────────────
 gate = sh('python3 scripts/gate_done.py --paths '
-          + ' '.join(f'/{REPO}/' + f for f in SCOPE if f.endswith(('.js', '.md')))
-          + ' 2>&1 | tail -20',
+          + ' '.join(f'/{REPO}/' + f for f in SCOPE)
+          + ' 2>&1',
           cwd='/home/rayna/.qwenpaw/workspaces/default')
 add('⑦ 门禁原文（完整 scope）+ 强度澄清（C10 / C16）',
-    "### ⑦a 门禁原文（本次在完整 scope 上跑，逐字）\n\n```\n" + gate + "\n```\n\n"
+    f"### ⑦a 门禁原文（本次在完整 scope 上跑，逐字，含表头与全部路径行）\n\n```\n" + gate + "\n```\n\n"
     "### ⑦b 强度口径澄清（你四轮 C10）\n\n"
     "门禁强度**依 scope 而定**（逐文件判级，取最高）。本次 ⑦a 用的是**完整 scope**\n"
-    f"（{len([f for f in SCOPE if f.endswith(('.js', '.md'))])} 个文件），输出见上。\n\n"
+    f"（{len(SCOPE)} 个文件，与 §①b 的清单**同一个列表**），输出见上。\n\n"
     "> 你在 v4 §⑥b 看到的是「✅ PASS **L2** 改动放行」—— 那是**另一组路径**的结果，\n"
     "> 且我贴的是 `tail -14` 尾部，**各路径自身的 L1/L2 行**与**门禁结论行**混在一起，\n"
     "> 容易读成 L2。请以 ⑦a 的原文为准。\n\n"

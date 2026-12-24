@@ -102,6 +102,39 @@ it would change the joint's widths — and hence `describeFan`'s
 `isMiddle`. `fanParity.js` uses `stretch.buildStretches` for the same
 reason.
 
+## History of the numbers (why they differ)
+
+Several different numbers have been quoted for "fan parity" over this
+work. They are **not** interchangeable — each was measured with a
+different instrument and/or against a different code revision. This
+section pins each one down, so a stale figure is never quoted as a
+baseline.
+
+| figure | measured when | instrument | code revision | meaning |
+|---|---|---|---|---|
+| "~50%" | before 2026-12-24 | **broken instrument**: the comparison read `l.x1` on BP's `ILine` (an array of two points), so **both** sides serialized every ridge as `NaN,NaN`. String comparison made `NaN,NaN` equal to `NaN,NaN`, so geometry compared as *equal* and the check degraded to comparing counts only. | v2.128.1 | meaningless — counts only |
+| 47.8% (1056/2208) | 2026-12-24, before the harness moved into the repo | instrument **fixed** (geometry now compared), but the **old harness**: every valid junction into one Repository (no stretch grouping) and **no `describeFan`**, so its `structures` field was empty and its geometries differed on 1152 cases | v2.128.1 | not comparable to the current harness |
+| 30.4% (672/2208) | 2026-12-24 | **current** harness + current golden | v2.128.1 | **the comparable pre-fix figure** |
+| 82.6% (1824/2208) | 2026-12-24 | current harness + current golden | v2.129.0 (one root cause fixed) | intermediate |
+| 100% (2208/2208) | 2026-12-24 | current harness + current golden | v2.129.1 (all root causes fixed) | current |
+
+**"12/92" also has two meanings** — the string alone is ambiguous:
+
+- **"12/92 as a void figure"** — the old instrument's reading; void
+  because it came from the broken comparison.
+- **"12/92 as measured metric B / C"** — the *current* harness's
+  pre-fix measurement: 12 of 92 groups had all 24 permutations matching
+  BP (and produced a single geometry digest). This is a **live,
+  comparable figure** and is what the pre-fix column of the metrics
+  table below refers to.
+
+Note that the *pre-fix* harness was never committed, so its exact
+behaviour is reconstructed by `scripts/old_harness_measure.js` (which
+rebuilds "no stretch grouping + no `describeFan`" from the committed
+harness). That reconstruction shows the old harness's geometry was in
+fact **identical** to the current one; the only difference was the empty
+`structures` field.
+
 ## Known gap: `pathsOverlap` vs BP's `Overlap.$test`
 
 `hasOverlappingDevices` in `src/boxpleat/bp/configuration.js` uses
@@ -161,12 +194,16 @@ file, against the code revision named. (Earlier numbers quoted elsewhere
 under a *different* harness — one that did not group junctions into
 stretches — are not comparable; see the table's note column.)
 
-| Milestone | Parity | Note |
+| Milestone | Parity (current harness + current golden) | Note |
 |---|---|---|
 | v2.128.1 (before the fixes) | 30.4% (672/2208) | see the group structure below |
-| v2.129.0 | 100% (2208/2208) | gadget offset was never applied to its pieces |
-| v2.129.1 | 100% (2208/2208) | `hasOverlappingDevices` counted edge contact as overlap |
+| v2.129.0 | 82.6% (1824/2208) | gadget offset was never applied to its pieces |
+| v2.129.1 | **100% (2208/2208)** | `hasOverlappingDevices` counted edge contact as overlap |
 | v2.130.0 | 100% (2208/2208) | harness moved into the repo (structures now compared too) |
+
+Figures from other instruments (the broken one, the old un-committed
+harness) are listed in *History of the numbers* above — do not mix them
+with this table.
 
 > **Earlier intermediate numbers (47.8% / 82.6% / 12/92) are void.** They
 > came either from the degenerate instrument (geometry serialized as
@@ -190,3 +227,33 @@ The 12 fully-matching groups are exactly the fans that are unaffected by
 the id permutation (F01, F09, F16). The 64 partial groups are the fans
 whose result depended on whether the center-flap node came first in the
 id order — the symptom that was misread as an "enumeration gap".
+
+### The three metrics
+
+`scripts/metric_check.js` measures this. It prints the sha256 of both the
+harness and the golden file it used, so a measurement can be tied to
+specific file content — and so the pre-fix and post-fix runs can be
+shown to use the *same* harness.
+
+| metric | definition | pre-fix | post-fix |
+|---|---|---|---|
+| **A** | cases matching the BP golden | 672/2208 = 30.4% | 2208/2208 = 100% |
+| **B** | groups whose 24 permutations **all** match BP | 12/92 | 92/92 |
+| **C** | groups whose 24 permutations yield **one** geometry digest | 12/92 (80 groups multi-valued) | **92/92 (0 multi-valued)** |
+
+**Metric C is the strict permutation-invariance test.** After the fixes,
+all 92 groups collapse to a *single* geometry digest — the output no
+longer depends on the order the flaps were handed in at all. Before the
+fixes, 80 groups still produced several different digests, i.e. the
+output still depended on the input order. That is also the rigorous
+form of "F01/F09/F16 are unaffected by the permutation": they are exactly
+the 12 groups whose metric C was already 1.
+
+Reproduce:
+
+```sh
+node scripts/metric_check.js                    # current tree
+git worktree add --detach /tmp/t088_base 77888ef
+mkdir -p /tmp/t088_base/tests && cp -r tests/parity /tmp/t088_base/tests/
+node scripts/metric_check.js /tmp/t088_base    # pre-fix tree
+```

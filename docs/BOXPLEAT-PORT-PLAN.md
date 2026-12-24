@@ -16,9 +16,15 @@ COrigami F.1.1. Source cloned at `/tmp/bps`
 T-088 的结论：fan parity（2208 例 = 23 fans × 24 置换 × 2 sign × 2
 transpose，count + 几何，排序无关）从 **30.4%（672/2208）→ 100%（2208/2208）**，
 每组（fan × sign × transpose）24 个置换全部匹配 BP 的组数从 **12/92 → 92/92**（= BP 基准）。
-其中 **早期记录的 47.8% / 82.6% / 12/92 一律作废**——前者出自坏仪器
-（两侧比较器同错，ridge 几何全序列化成 `NaN,NaN`，整条 sweep 退化为只比计数），
-后者出自未按 stretch 分组的旧 harness。
+其中 **早期记录的「~50%」「47.8%」「12/92」一律作废** —— 三个数分属不同口径，
+来源与作废依据逐条列在 `tests/parity/README.md` 的 *History of the numbers*：
+「~50%」出自坏仪器（两侧比较器同错，ridge 几何全序列化成 `NaN,NaN`，整条 sweep
+退化为只比计数）；「47.8%」出自仪器修好但旧 harness 未按 stretch 分组、无
+`describeFan`；「12/92」是坏仪器口径下的读数。
+
+**注意「12/92」同名两义**：当前 harness 实测的修前**度量 B / C** 恰为 **12/92**
+（92 组中 12 组的 24 置换全部匹配 BP 且几何摘要收敛为 1 个值）—— 这是**有效且
+可比**的数，与上面作废的那个不是一回事。
 详见 postmortem §4。
 
 ## 1. Source size and shape
