@@ -108,11 +108,23 @@ reason.
 `pathsOverlap` (`src/boxpleat/bp/path.js`) where BP uses the sweep-line
 `Overlap.$test`. The two agree on the cases we can check
 (`tests/unit/boxpleat-bp-path-overlap.test.js`): containment in either
-direction, partial crossing, edge-touch-only and disjoint. They can
-still differ on **degenerate input** — self-intersecting contours, or a
-vertex lying exactly on the other polygon's boundary (JS's
-`strictlyInside` excludes boundary vertices, BP uses a sweep-line
-inside-flag). No such case occurs in the 2208-case corpus.
+direction, partial crossing, edge-touch-only and disjoint.
+
+They can still differ on **degenerate input** — three known surfaces:
+
+1. **Self-intersecting contours** — BP's `Overlap.$test` documentation
+   states that for self-intersecting input "the algorithm will always
+   return true"; JS's hand-written test has no such guarantee.
+2. **A vertex lying exactly on the other polygon's boundary** — JS's
+   `strictlyInside` excludes boundary vertices, BP uses a sweep-line
+   inside-flag.
+3. **Contour orientation** — BP's `Overlap.$test` documents the
+   assumption "the inputs are oriented in clockwise direction"; JS's
+   `pathsOverlap` makes no such assumption. Two polygons that overlap
+   but are wound in opposite directions can therefore be classified
+   differently.
+
+No such case occurs in the 2208-case corpus.
 
 Porting BP's `Overlap.$test` is a separate piece of work (new sweep-line
 port + its own tests) and was deliberately **not** done here.
