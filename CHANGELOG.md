@@ -4,6 +4,46 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.0] - 2026-12-25
+
+### feat(boxpleat): M/V 赋值求解器 + `solve-mv` CLI（CP 自生成第 4 步）
+
+CP 自生成的四步里，缺的是「给定折痕图 → 求 M/V 赋值」。本版补上这一层：
+`solveAssignment()` 把 M/V 赋值当成**约束满足问题**解，不是逐顶点贪心。
+
+- **局部必要条件**（每个内部顶点独立判定）：
+  - **Maekawa**：|M − V| = ±2 ⇒ 度数 d 必须为偶数，M/V 计数只能是 (d±2)/2 两种之一；
+  - **Kawasaki**：扇区角交替和相等（几何前提，与赋值无关）⇒ 破裂即判该顶点不可行；
+  - **Big-Little-Big**：严格最小扇区两侧的折痕必须一山一谷（可关）；
+  - **T 型交点**：度数 3 且两条共线 ⇒ 第三条判为平折痕 F（0°）。
+- **全局一致性**：同一折痕两端顶点必须取同一值 ⇒ 变量 = 顶点局部模式，
+  约束 = 共享折痕取值一致，用 MRV + 回溯求解（节点上限 200000，可调）。
+- **不可行顶点的处置**：默认 `relaxUnsatisfiable=true` —— 几何本身不可行的顶点
+  （Kawasaki 破裂 / 奇数度）被**如实标出**（`infeasibleVertices`，附原因），
+  其余顶点照常求解；`--strict` 则整图判不可行（exit 1）。
+- **CLI**：`origami solve-mv <file.fold> [--json] [--out <file>] [--strict]`
+  - exit 0 = 所有受约束顶点满足局部平折必要条件；
+  - exit 1 = 存在不可行顶点；exit 2 = 回溯超限未收敛。
+- **数字判据**（`scripts/mv-assignment-report.js` 实跑，7 样本）：
+  - 完全可解 **5/7**；不可解 2 个（`snowflake6` 6 顶点、`rings8` 48 顶点，
+    原因 = 几何本身 Kawasaki 破裂，非算法失败）；
+  - Maekawa 违规 **before 51 → after 0**（`after` 分母 = 仍可赋值的顶点，见下方口径）；
+  - 求解器自检失败 **0**；`radialStar10` 21/21、`radialStar8` 17/17、`sample-crane` 1/1
+    的 Maekawa 违规全部归零（**由 FoldAnalyzer 独立复核**，非求解器自证）。
+- **口径警告（写在这里，避免被读成假完成）**：`after` 的分母是**仍可赋值的顶点**；
+  几何不可行的顶点不参与 after 统计。所以 `after = 0/1` 意为「只剩 1 个顶点可比且合规」，
+  **不是**「整图平折合规」。整图结论 = `infeasible` 列全 0 **且** after 违规为 0。
+- **仍未验证**：本版只解**局部必要条件**（Maekawa / Kawasaki / BLB / T 型），
+  **不验证全局平折**（面重叠、层序、刚体运动可行性）—— CLI 输出里也明写了这一句。
+
+### test: 求解器 + CLI 两层单测
+
+- `tests/unit/boxpleat-assignment.test.js`（15 例）：可行性 / 不可行检测 / T 型 / BLB /
+  Kawasaki 判据 / 确定性 / 不改原图。
+- `tests/unit/fold-solve-command.test.js`（4 例）：命令注册 / `--json` 输出 /
+  `--out` 写回后 Maekawa 归零 / 几何不可行 → exit 1。
+- 全量：**95 suites / 1085 passed / 9 skipped**（jest，无失败）。
+
 ## [2.136.2] - 2026-12-24
 
 ### fix(scripts/evidence): 销账大副九轮判定「部分成立」的不实陈述 + R22–R25

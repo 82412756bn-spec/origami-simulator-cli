@@ -134,6 +134,8 @@ are all covered by BP CP edges (40/40). Device region contours also appear in BP
 (mostly as auxiliary U edges or M/V). Remaining to self-generate the CP:
 hinge contour tracing (~3,400 lines in BP trace/ + contour/ + AAUnion sweep-line booleans),
 outside-device pleats (axisParallel.ts needs node graphics from tracing), and assignRidges.
+(assignRidges — BP's own M/V assignment — is **not** ported; v2.137.0 adds our own
+CSP M/V solver, see below. BP-parity unverified.)
 
 B-layer incremental ports (v2.123–v2.128):
 - **v2.123 (B1)**: Repository validity checks ported + BP oracle 4/4 match.
@@ -166,3 +168,17 @@ T-088 fan parity 归零（v2.129.0–v2.130.0）:
   判据：2208/2208 逐条一致（含 structures），置换不变性 92/92。
 - 复核：收工门禁 `gate_done.py` PASS（L1，真跑 + 数字判据核对）。
   独立复核未做（看门狗已过期）——待大副三档判定。
+
+M/V 赋值求解器（v2.137.0）—— CP 自生成第 4 步，**自研不是 BP 移植**:
+- **口径**：BP 的 `assignRidges` **未移植**。本版是自研 CSP 求解器
+  （`src/boxpleat/assignment.js`），把「折痕图 → M/V」当约束满足问题解。
+  与 BP 的一致性**未验证**（无 oracle 对照）。
+- **算法**：局部必要条件（Maekawa |M−V|=2 / Kawasaki 扇区交替和 / Big-Little-Big /
+  T 型交点判 F）+ 全局一致性（变量=顶点局部模式，约束=共享折痕取值一致，
+  MRV + 回溯，节点上限 200000）。不可行顶点如实标出（`infeasibleVertices` + 原因）。
+- **数字判据**（`scripts/mv-assignment-report.js`，7 样本实跑）：
+  完全可解 5/7；不可解 2 个（snowflake6 / rings8，**几何本身** Kawasaki 破裂）；
+  Maekawa 违规 before 51 → after 0（after 分母只含仍可赋值的顶点，见 CHANGELOG 口径警告）；
+  求解器自检失败 0；复核方 = FoldAnalyzer（独立实现）。
+- **未覆盖**：全局平折（面重叠 / 层序 / 刚体运动）仍未验证；CLI 输出已明写。
+- **验证**：单测 15 + 4 = 19 例；全量 jest **95 suites / 1085 passed / 9 skipped**。

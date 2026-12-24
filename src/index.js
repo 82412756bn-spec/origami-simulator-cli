@@ -1062,6 +1062,7 @@ registerGenerateCommand(program);
 const { registerSummaryCommand } = require('./commands/fold-summary');
 const { registerVisualizeCommand } = require('./commands/fold-visualize');
 const { registerValidateCommand } = require('./commands/fold-validate');
+const { registerSolveMvCommand } = require('./commands/fold-solve-mv');
 const {
   registerKawasakiCommand,
   registerMaekawaCommand,
@@ -1092,6 +1093,7 @@ const { registerPipelineCommand } = require('./commands/pipeline');
 registerSummaryCommand(program);
 registerVisualizeCommand(program);
 registerValidateCommand(program);
+registerSolveMvCommand(program);
 registerKawasakiCommand(program);
 registerMaekawaCommand(program);
 registerSelfintersectionCommand(program);
