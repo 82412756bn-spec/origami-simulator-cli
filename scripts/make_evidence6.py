@@ -335,7 +335,7 @@ def _fence_blocks(t):
     return blocks
 
 # ── ⑧ 包自检 + 规范化校验和（R23 / R24 / R25） ──────────────────────────────
-text = (f"# T-088 原样证据包 v9（回应大副九轮 R11–R21）\n\n"
+text = (f"# T-088 原样证据包 v9（回应大副九轮 R22–R27；R11–R21 已销账）\n\n"
         f"提交人：Jev｜2026-12-24｜生成于 commit `{HEAD}`（version `{VERSION}`）\n\n"
         "本包在**最终 commit** 上生成，HEAD/version/status 与包内字节自洽。\n"
         "内容：scope 清单 + sha256（①）、四个在库文件 + CHANGELOG 现行段落（②）、"
