@@ -6,7 +6,7 @@ import os
 import subprocess
 
 REPO = '/home/rayna/文档/origami-simulator-cli'
-OUT = '/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261224-t088-boxpleat-fan-parity-evidence6.md'
+OUT = '/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261224-t088-boxpleat-fan-parity-evidence7.md'
 
 parts = []
 
@@ -70,30 +70,65 @@ add('① scope 清单 + 各文件 sha256 + HEAD/version/status（C14 / C20）',
 
 # ── ② 四个在库文件的现行段落（C15 / C16 / C11 / C10） ───────────────────────
 blocks = []
+# Read every file we excerpt FIRST, then slice — so the excerpts never depend
+# on the order in which the blocks are assembled.
 rd = read(os.path.join(REPO, 'tests/parity/README.md'))
-i = rd.find('## Known gap')
-j = rd.find('## Current state')
-blocks.append(f"### ②a tests/parity/README.md —— Known gap 段（逐字，含 C10 的第三条前提）\n\n```\n{rd[i:j]}\n```")
-i = rd.find('| Milestone | Parity |')
-j = rd.find('## Known gap')
-assert len(rd[i:j]) > 200, 'README 里程碑表切片过短（空块？）'
-blocks.append(f"### ②b tests/parity/README.md —— 里程碑表 + 分组结构小节（逐字，{len(rd[i:j])} 字符）\n\n```\n{rd[i:j]}\n```")
 fp = read(os.path.join(REPO, 'tests/parity/fanParity.js'))
-i = fp.find('/**')
-j = fp.find('*/', fp.find('ILine trap')) + 3
-blocks.append(f"### ②c tests/parity/fanParity.js —— 头注释（逐字）\n\n```\n{fp[i:j]}\n```")
 go = read(os.path.join(REPO, 'tests/unit/boxpleat-bp-gadget-offset.test.js'))
-i = go.find('/**')
-j = go.find('*/') + 3
-blocks.append(f"### ②d tests/unit/boxpleat-bp-gadget-offset.test.js —— 头注释（逐字）\n\n```\n{go[i:j]}\n```")
 pp = read(os.path.join(REPO, 'docs/BOXPLEAT-PORT-PLAN.md'))
-i = pp.find('## 0. §0 前置 phase')
-j = pp.find('## 1. Source size')
-blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字）\n\n```\n{pp[i:j]}\n```")
+_lines = rd.splitlines(keepends=True)
+_fl = fp.splitlines(keepends=True)
+_gl = go.splitlines(keepends=True)
+_pl = pp.splitlines(keepends=True)
+def _anchor(prefix, start=0):
+    """Index of the first line starting with `prefix` at/after `start`."""
+    for k in range(start, len(_lines)):
+        if _lines[k].startswith(prefix):
+            return k
+    raise AssertionError(f'anchor not found: {prefix!r}')
+
+
+_i_hist = _anchor('## History of the numbers')
+_i_kg = _anchor('## Known gap')
+_i_cur = _anchor('## Current state')
+_i_prov = _anchor('## Provenance of')
+_i_milestone = _anchor('| Milestone |')
+_seg_kg = ''.join(_lines[_i_kg:_i_cur])
+assert len(_seg_kg) > 400, f'README Known gap 切片过短（{len(_seg_kg)} 字符，空块？）'
+blocks.append(f"### ②a tests/parity/README.md —— Known gap 段（逐字，含 C10 的第三条前提，{len(_seg_kg)} 字符）\n\n```\n{_seg_kg}\n```")
+# Take the milestone table + group structure + metrics sections by line range:
+# they sit after "## Current state" in the current file.
+# The milestone table and the sections that follow it run to EOF in the
+# current file; anchor them from the milestone table to the end.
+_seg = ''.join(_lines[_i_milestone:])
+assert len(_seg) > 500, f'README 里程碑表切片过短（{len(_seg)} 字符，空块？）'
+blocks.append(f"### ②b tests/parity/README.md —— 里程碑表 + 分组结构 + 三度量（逐字，{len(_seg)} 字符）\n\n```\n{_seg}\n```")
+_seg_hist = ''.join(_lines[_i_hist:_i_kg])
+blocks.append(f"### ②a2 tests/parity/README.md —— History of the numbers 节（逐字，R6/R7 的落点，{len(_seg_hist)} 字符）\n\n```\n{_seg_hist}\n```")
+
+_seg_prov = ''.join(_lines[_i_prov:_i_milestone])
+blocks.append(f"### ②a3 tests/parity/README.md —— Provenance of golden.txt 节（逐字，U2 b2 的落点，{len(_seg_prov)} 字符）\n\n```\n{_seg_prov}\n```")
+
+_i_h = next(k for k, L in enumerate(_fl) if L.startswith('const { buildTree }'))
+_seg_fp = ''.join(_fl[:_i_h])
+assert len(_seg_fp) > 800, f'fanParity.js 头注释切片过短（{len(_seg_fp)} 字符）'
+blocks.append(f"### ②c tests/parity/fanParity.js —— 头注释（逐字，含 ILine 陷阱警告，{len(_seg_fp)} 字符）\n\n```\n{_seg_fp}\n```")
+_i_g = next(k for k, L in enumerate(_gl) if L.startswith("const { buildTree }"))
+_seg_go = ''.join(_gl[:_i_g])
+assert len(_seg_go) > 300, f'gadget-offset.test.js 头注释切片过短（{len(_seg_go)} 字符）'
+blocks.append(f"### ②d tests/unit/boxpleat-bp-gadget-offset.test.js —— 头注释（逐字，{len(_seg_go)} 字符）\n\n```\n{_seg_go}\n```")
+_i_p0 = next(k for k, L in enumerate(_pl) if L.startswith('## 0. §0 前置 phase'))
+_i_p1 = next(k for k, L in enumerate(_pl) if L.startswith('## 1. Source size'))
+_seg_pp = ''.join(_pl[_i_p0:_i_p1])
+assert len(_seg_pp) > 400, f'PORT-PLAN §0 切片过短（{len(_seg_pp)} 字符）'
+blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字，{len(_seg_pp)} 字符）\n\n```\n{_seg_pp}\n```")
 cl = read(os.path.join(REPO, 'CHANGELOG.md'))
-i = cl.find('## [2.134.0]')
-assert i >= 0, 'CHANGELOG 未找到 ## [2.134.0]'
-blocks.append(f"### ②f CHANGELOG.md —— T-088 相关段（逐字，自 ## [2.134.0] 起，{len(cl[i:][:7000])} 字符）\n\n```\n{cl[i:][:7000]}\n```")
+import re as _re
+_m = _re.search(r'^## \[[2-9]\.\d+\.\d+\]', cl, _re.M)
+assert _m, 'CHANGELOG 未找到版本段'
+i = _m.start()
+_seg_cl = cl[i:][:9000]
+blocks.append(f"### ②f CHANGELOG.md —— 最新版本段起（逐字，{len(_seg_cl)} 字符）\n\n```\n{_seg_cl}\n```")
 scan = sh("echo '--- 28/92 在库命中 ---'; "
           "grep -rn '28/92' CHANGELOG.md docs/BOXPLEAT-PORT-PLAN.md tests/ scripts/ 2>/dev/null "
           "| grep -v 'scripts/make_evidence6.py' | grep -v '而非 28/92' | grep -v '12/92 而非 28/92' || echo '(0 处)'; "
