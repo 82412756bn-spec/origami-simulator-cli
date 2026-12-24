@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Evidence bundle v8 — generated ON the final commit, self-consistent."""
+"""Evidence bundle v9 — generated ON the final commit, self-consistent.
+
+Portability (R22): REPO is derived from this file's own location; OUT comes
+from argv[1] or $EVIDENCE_OUT. Never hardcode an absolute repo path here —
+a hardcoded REPO makes "regenerate from a clone" silently read the real repo
+instead of the clone, which invalidates the reproducibility claim.
+"""
 import hashlib
 import json
 import os
+import re as _re
 import subprocess
+import sys
 
-REPO = '/home/rayna/文档/origami-simulator-cli'
-OUT = '/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261224-t088-boxpleat-fan-parity-evidence8.md'
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = (sys.argv[1] if len(sys.argv) > 1 else
+       os.environ.get('EVIDENCE_OUT') or
+       '/home/rayna/.qwenpaw/workspaces/firstmate/inbox/20261224-t088-boxpleat-fan-parity-evidence9.md')
+GATE_DIR = os.environ.get('GATE_DIR', '/home/rayna/.qwenpaw/workspaces/default')
 
 parts = []
 
@@ -129,7 +140,13 @@ assert len(_seg_pp) > 400, f'PORT-PLAN §0 切片过短（{len(_seg_pp)} 字符�
 blocks.append(f"### ②e docs/BOXPLEAT-PORT-PLAN.md —— §0（逐字，{len(_seg_pp)} 字符）\n\n`````\n{_seg_pp}\n`````")
 cl = read(os.path.join(REPO, 'CHANGELOG.md'))
 # Find the LATEST version segment by picking the highest version number.
-# CHANGELOG is not guaranteed to be in descending order, so we scan all.
+# R17 — ACCURATE diagnosis (corrected in v2.136.2): the pre-fix generator ranked
+# the segment labels as STRINGS, so "## [2.99.0]" outranked "## [2.136.0]" and
+# the anchor landed on a stale segment; it then cut a fixed [:12000] chars, which
+# swallowed the following 15 old segments. It did NOT crash: git show
+# ed0a63e:scripts/make_evidence6.py sorts by string, and `git log --all -S
+# 'int(t[1][1])'` has 0 hits. Fix = numeric (major,minor,patch) tuple + slice
+# to the next segment boundary.
 import re as _re
 _versions = []
 for _m in _re.finditer(r'^## \[(\d+)\.(\d+)\.(\d+)\]', cl, _re.M):
@@ -142,6 +159,13 @@ if _versions:
     # Slice to the NEXT version-segment boundary (R17): a fixed 12000-char cut swallows old segments
     _next_starts = [t[3] for t in _versions if t[3] > _last]
     _seg_cl = cl[_last:min(_next_starts)] if _next_starts else cl[_last:]
+    # Invariant (R23): the ②f slice must contain EXACTLY ONE version-segment
+    # heading. A fixed-length cut would swallow the following old segments; this
+    # assert pins the boundary rule so a future CHANGELOG append cannot silently
+    # break it again.
+    _heads_in_slice = _re.findall(r'^## \[\d+\.\d+\.\d+\]', _seg_cl, _re.M)
+    assert len(_heads_in_slice) == 1, (
+        f'②f 切片应只含 1 个版本段标题，实得 {len(_heads_in_slice)}: {_heads_in_slice}')
     assert _assert_ver == VERSION, (
         f'CHANGELOG 最新版本段 {_assert_ver} != package.json version {VERSION} —— '
         f'CHANGELOG 缺版本段，证据包不自洽')
@@ -251,7 +275,7 @@ add('⑥ 可复现运行记录（最终 commit，stdout/stderr 已分离）（C1
 gate = sh('python3 scripts/gate_done.py --paths '
           + ' '.join(f'/{REPO}/' + f for f in SCOPE)
           + ' 2>&1',
-          cwd='/home/rayna/.qwenpaw/workspaces/default')
+          cwd=GATE_DIR)
 add('⑦ 门禁原文（完整 scope）+ 强度澄清（C10 / C16）',
     f"### ⑦a 门禁原文（本次在完整 scope 上跑，逐字，含表头与全部路径行）\n\n`````\n" + gate + "\n`````\n\n"
     "### ⑦b 强度口径澄清（你四轮 C10）\n\n"
@@ -263,14 +287,124 @@ add('⑦ 门禁原文（完整 scope）+ 强度澄清（C10 / C16）',
     "### ⑦c PORT-PLAN 里强度表述的现状\n\n"
     "PORT-PLAN 写「PASS（L1，真跑 + 数字判据核对）」—— 按 ⑦a 的实测，**准确**，未改。")
 
-open(OUT, 'w').write(
-    f"# T-088 原样证据包 v8（回应大副八轮 R11–R21）\n\n"
-    f"提交人：Jev｜2026-12-24｜生成于 commit `{HEAD}`（version `{VERSION}`）\n\n"
-    "本包在**最终 commit** 上生成，HEAD/version/status 与包内字节自洽。\n"
-    "内容：scope 清单 + sha256（①）、四个在库文件 + CHANGELOG 现行段落（②）、"
-    "三个度量 + 同口径证明（③）、old-harness 机制实测（④）、绿跑 + 全量 jest + jest.config（⑤）、"
-    "可复现运行记录（⑥）、门禁原文 + 强度澄清（⑦）。\n"
-    + "".join(parts))
+_NORM_RULES = [
+    # jest 的耗时**挂在哪一行**每次都可能换（`(5 ms)` 有时在 A 行、有时在 B 行），
+    # 所以只能**整段抹掉**，不能替换成固定标记（否则掩码后两行仍然不等）。
+    (r'\(\d+(?:\.\d+)? ms\)', ''),
+    (r'\(\d+(?:\.\d+)? s\)', ''),
+    (r'Time: [\d.]+ s(?:, estimated [\d.]+ s)?', 'Time: T'),
+    (r'(tracked files modified count[^\n]*\n)\d+', r'\1T'),
+    (r'repo dirty files: \d+', 'repo dirty files: T'),
+    (r'此后工具调用: \d+ 次', '此后工具调用: T 次'),
+    (r'\d+(?:\.\d+)? 小时', 'T 小时'),
+    (r'spawn 扫描[^\n]*', 'spawn 扫描 T'),
+    (r'(规范化 sha256：?[ \t]*[:：]?[ \t]*)[0-9a-f]{64}', r'\1<MASKED>'),
+    (r'@@NORMSHA@@', '<MASKED>'),
+    # 本包**自己的文件名**（复核方可能改名 → 必须掩码，否则校验和随文件名变）
+    (r'[\w\-]*(?:evidence\d|v9_[a-z])[\w\-]*\.md', '<PKG>'),
+]
+
+def _normalize(t):
+    """规范化：掩码计时/时间戳/本包自身校验和/绝对路径前缀。"""
+    t = t.replace(REPO, '<REPO>').replace('/home/rayna', '<HOME>')
+    for pat, rep in _NORM_RULES:
+        t = _re.sub(pat, rep, t)
+    return t
+
+def _fence_blocks(t):
+    """按 CommonMark 解析围栏。闭合围栏长度须 >= 开启长度；更短的是内容。"""
+    blocks, cur = [], None
+    for i, L in enumerate(t.split('\n'), 1):
+        m = _re.match(r'^(`{3,})(.*)$', L)
+        if not m:
+            if cur is not None:
+                cur['content'].append(L)
+            continue
+        ticks, rest = m.group(1), m.group(2)
+        if cur is None:
+            cur = {'len': len(ticks), 'open_line': i, 'content': []}
+        elif len(ticks) >= cur['len'] and rest.strip() == '':
+            cur['close_len'] = len(ticks)
+            cur['close_line'] = i
+            blocks.append(cur)
+            cur = None
+        else:
+            cur['content'].append(L)   # 更短 / 带 info 串 → 属内容
+    if cur is not None:
+        raise AssertionError(f'围栏未闭合（开启于 L{cur["open_line"]}）')
+    return blocks
+
+# ── ⑧ 包自检 + 规范化校验和（R23 / R24 / R25） ──────────────────────────────
+text = (f"# T-088 原样证据包 v9（回应大副九轮 R11–R21）\n\n"
+        f"提交人：Jev｜2026-12-24｜生成于 commit `{HEAD}`（version `{VERSION}`）\n\n"
+        "本包在**最终 commit** 上生成，HEAD/version/status 与包内字节自洽。\n"
+        "内容：scope 清单 + sha256（①）、四个在库文件 + CHANGELOG 现行段落（②）、"
+        "三个度量 + 同口径证明（③）、old-harness 机制实测（④）、绿跑 + 全量 jest + jest.config（⑤）、"
+        "可复现运行记录（⑥）、门禁原文 + 强度澄清（⑦）、包结构自检 + 规范化校验和（⑧）。\n"
+        + "".join(parts)
+        + "\n### ⑧a 生成器写包前自检（不通过即 exit 非零，不会产出坏包）\n\n"
+        "- **围栏**：全包围栏长度必须 **恰为 5**（内层源文件最长围栏 = 3，取 N+2）\n"
+        "- **配对**：CommonMark 规则 —— 闭合围栏长度须 **≥** 开启长度；更短的是**内容**\n"
+        "- **无嵌套裸围栏**：任何围栏块内不得出现 `≥5` 反引号开头的行\n"
+        "- **②f 单段**：CHANGELOG 版本段切片内**恰含 1 个**版本段标题\n\n"
+        "### ⑧b 规范化 sha256（**稳定校验和** —— 字节数不可当校验和用）\n\n"
+        "> 字节数**不是**校验和：jest 计时、spawn 扫描时间戳、看门狗经过时长都会变\n"
+        "> （实测同一 commit 多次生成：64812 / 64806 / 64822 bytes）。\n"
+        "> 规范化 sha256 = 对下表掩码后的整包 sha256：\n"
+        ">\n"
+        "> | # | 掩码对象 | 替换为 |\n"
+        "> |---|---|---|\n"
+        "> | 1 | `(<数字> ms)` | **整段抹掉**（耗时挂在哪一行每次会变，只能抹掉） |\n"
+        "> | 2 | `(<数字> s)` | **整段抹掉**（suite 耗时） |\n"
+        "> | 3 | `Time: <数字> s[, estimated <数字> s]` | `Time: T` |\n"
+        "> | 4 | `tracked files modified count` 下一行的数字 | `T` |\n"
+        "> | 5 | `repo dirty files: <数字>` | `repo dirty files: T` |\n"
+        "> | 6 | `此后工具调用: <数字> 次` | `此后工具调用: T 次` |\n"
+        "> | 7 | `<数字> 小时` | `T 小时` |\n"
+        "> | 8 | `spawn 扫描…` 整行 | `spawn 扫描 T` |\n"
+        "> | 9 | 本包内的规范化 sha256 行 | `<MASKED>` |\n"
+        "> | 10 | 本包**自己的文件名**（复核方可能改名） | `<PKG>` |\n"
+        "> | 11 | 仓库绝对路径 / 家目录前缀 | `<REPO>` / `<HOME>` |\n"
+        ">\n"
+        "> 复核方复算：把本包按上表掩码 → sha256 → 应等于 ⑧c 的值。\n"
+        "> 掩码规则含本行自身 → 校验和**不自我引用**，可独立复算。\n\n"
+        "### ⑧c 本包自检结果\n\n"
+        "`````\n"
+        f"围栏块数: @@BLOCKS@@\n"
+        "围栏长度: 全部 = 5\n"
+        "配对: 全部闭合（无未闭合、无嵌套裸围栏）\n"
+        "②f 版本段标题数: 1\n"
+        f"规范化 sha256: @@NORMSHA@@\n"
+        "`````\n\n"
+        f"> 侧车文件：`{os.path.basename(OUT)}.norm.sha256`（同名 + `.norm.sha256`），"
+        "含规范化 sha256 与掩码规则原文。\n")
+
+_blk = _fence_blocks(text)
+# 只查**顶层围栏**（由 CommonMark 解析器给出）的开启/闭合长度。
+# 早前一版用「扫描所有以反引号开头的行」判长度，把**嵌在 5 反引号块里的内层
+# 3 反引号源文本**（README 的 ```sh 等）误判成坏围栏 —— 生成器自检自爆。
+_bad_len = [(b['open_line'], b['len'], b.get('close_len')) for b in _blk
+            if b['len'] != 5 or b.get('close_len') != 5]
+assert not _bad_len, f'顶层围栏长度非 5（开启/闭合）：{_bad_len[:10]}'
+_inner = [(b['open_line'], L) for b in _blk for L in b['content'] if _re.match(r'^`{5,}', L)]
+assert not _inner, f'块内混入 ≥5 反引号裸围栏: {_inner[:5]}'
+text = text.replace('@@BLOCKS@@', str(len(_blk)))
+_norm_sha = hashlib.sha256(_normalize(text).encode('utf-8')).hexdigest()
+text = text.replace('@@NORMSHA@@', _norm_sha)
+_blk2 = _fence_blocks(text)
+assert len(_blk2) == len(_blk), '替换占位符后代码块数变化'
+assert not [1 for b in _blk2 for L in b['content'] if _re.match(r'^`{5,}', L)], '替换后出现嵌套裸围栏'
+
+open(OUT, 'w').write(text)
+open(OUT + '.norm.sha256', 'w').write(
+    f'# {os.path.basename(OUT)}\n'
+    f'# 规范化 sha256（掩码计时/时间戳/自身校验和/绝对路径前缀后）\n'
+    f'{_norm_sha}  {os.path.basename(OUT)}\n'
+    f'# 掩码规则：\n'
+    + ''.join(f'#   {i+1}. {pat}  ->  {rep}\n' for i, (pat, rep) in enumerate(_NORM_RULES))
+    + '#   + REPO -> <REPO> ; /home/rayna -> <HOME>\n'
+    f'# 代码块数: {len(_blk2)} ; 围栏长度: 全部 = 5 ; 配对: 全部闭合\n')
 
 print(f'written {OUT} ({os.path.getsize(OUT)} bytes)')
 print(f'HEAD={HEAD} VERSION={VERSION} STATUS_EMPTY={not STATUS}')
+print(f'fence_blocks={len(_blk2)} norm_sha256={_norm_sha}')
