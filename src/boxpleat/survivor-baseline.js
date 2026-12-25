@@ -21,8 +21,27 @@
  * 深拷贝，**保留 -0 符号**。
  *
  * 为什么不能用 `JSON.parse(JSON.stringify(x))`：它会把 `-0` 变成 `0`。
- * 而 `Math.atan2(-0, x)` 与 `Math.atan2(0, x)` 结果不同（-π vs 0）
- * ⇒ 顶点的射线角 / 扇区角会漂 ⇒ Kawasaki 判据跟着漂。
+ *
+ * 【实测机制（2026-12-25，Node/V8 实跑 + rings8 端到端复现）】
+ * 折叠器算射线角用的是 `Math.atan2(oy - vy, ox - vx)`（dy = y 差，dx = x 差）。
+ * -0 咬人的**唯一**情形是 **dx 与 dy 同时为 ±0**（两个顶点的坐标数值完全相同、
+ * 只有零的符号不同 —— rings8 里 v0 / v1 / v5 的邻居就是这种重合点）：
+ *     atan2(+0, -0) = +π   vs   atan2(+0, +0) = +0   ⇒ 该射线整整差 180°
+ *     atan2(-0, -0) = -π   vs   atan2(-0, +0) = -0   ⇒ 同上
+ * 其余情形，**±0 不产生任何几何差异**（V8 实测）：
+ *     dy ≠ 0：atan2(dy, -0) === atan2(dy, +0) === ±π/2   ← **完全相同**
+ *     dx ≠ 0：atan2(-0, dx) 与 atan2(+0, dx) 同角（0 或 ±π，差别仅在 ±0 的符号，
+ *               归一化 `angle < 0 → += 2π` 之后完全相同）
+ *
+ * ⚠️ 口径更正史（别再写错，这是第三版）：
+ *   ① 旧注释：「Math.atan2(-0, x) 与 Math.atan2(0, x) 不同（-π vs 0）」—— **错**：
+ *      -0 落在**第一个**参数（dy）上，dx ≠ 0 时不产生几何差异；
+ *      且数值断言也不对：atan2(-0, x>0) = -0（不是 -π）。
+ *   ② 第十三轮大副 R2：「差异发生在**第二个**参数（ox−vx）：atan2(dy,−0)=±π vs
+ *      atan2(dy,+0)=0 ⇒ 翻转 180°」—— **方向对、公式缺条件**：
+ *      atan2(dy,±0)=±π/2（不是 ±π）；只有 dy 也是 ±0 时才退化成 ±π vs 0。
+ *   ③ 本版 = V8 实测口径，并用 rings8 端到端复现：
+ *      保留 -0 → Kawasaki 违规 40；JSON 往返（-0 → 0）→ 违规 41。
  * 实测（rings8 样本）：顶点坐标里有 6 个 -0（1:1 2:1 6:0 7:0 8:0 8:1）。
  *
  * @param {*} v 任意可 JSON 化的值
@@ -65,7 +84,46 @@ function neutralizeToSolverCheckSet(fold, solverAssignments) {
   return copy;
 }
 
+/**
+ * 构造「求解前基线」并**同时报告冲突边**（口径 B+，第十三轮大副复核 R1）。
+ *
+ * 口径 B（neutralizeToSolverCheckSet）有一个**没有被实现保证**的前提：
+ *   survivor 的检查集 == after 的检查集。
+ * 目前之所以成立，是因为「before 自己的边标记是 U/F/B，而求解器却给它赋了 M/V」
+ * 这类**冲突边**在本批样本里恰好为 0 条 —— 是**巧合**，不是**保证**。
+ *
+ * 冲突边一旦存在：
+ *   - before 值是 U/F/B ⇒ before 侧该顶点**不在**检查集；
+ *   - 求解器给它 M/V       ⇒ after  侧该顶点**在**  检查集；
+ *   ⇒ 两个检查集不再逐顶点一致，「真修复 / 随分母消失」的拆分就失去分母基础。
+ *
+ * 本函数做两件事：
+ *   1) 把冲突边的值改成求解器的 M/V ⇒ 检查集**由实现保证**与 after 一致；
+ *   2) 返回冲突边清单 —— 报告必须**显式打印**它；冲突数 > 0 时，
+ *      该样本的拆分数字要标「口径不闭合」（因为那条边的 M/V 已不是 before 的原值）。
+ *
+ * @param {Object} fold before 折痕图（不修改原对象）
+ * @param {string[]} solverAssignments solveAssignment() 返回的 assignments 数组
+ * @returns {{fold: Object, conflicts: Array<{edge:number, beforeValue:string, solverValue:string}>}}
+ */
+function buildSurvivorBaseline(fold, solverAssignments) {
+  const copy = deepCopyPreservingSignedZero(fold);
+  const asg = (copy.edges_assignment || []).slice();
+  const conflicts = [];
+  (solverAssignments || []).forEach((a, i) => {
+    if (a === 'U' || a === 'F' || a === 'B') { asg[i] = a; return; }
+    if (a !== 'M' && a !== 'V') return;      // 求解器没给出的边：不动
+    const b = asg[i];
+    if (b === 'M' || b === 'V') return;      // before 已有 M/V：口径 B 原样保留
+    conflicts.push({ edge: i, beforeValue: b, solverValue: a });
+    asg[i] = a;                               // 严格模式：跟求解器一致 ⇒ 检查集逐顶点相等
+  });
+  copy.edges_assignment = asg;
+  return { fold: copy, conflicts };
+}
+
 module.exports = {
   deepCopyPreservingSignedZero,
   neutralizeToSolverCheckSet,
+  buildSurvivorBaseline,
 };
