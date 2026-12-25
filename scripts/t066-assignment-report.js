@@ -332,7 +332,6 @@ console.log(`口径闭合性（before 自带 U/F/B 但求解器赋 M/V 的冲突
 
 // ── 批次结论（计算得出，不是写死的）──
 console.log(formatBatchVerdictLine(batch));
-console.log(`判定式：infeasible 顶点 = 0 且 after 违规 = 0 且 after 检查分母 = before 检查分母`);
 console.log(`不通过的样本及其失败条件：`);
 for (const r of rows.filter((x) => x.graphVerdict !== 'PASS')) {
   console.log(`  - ${r.name}: ${r.verdictConditions.join('；')}`);
