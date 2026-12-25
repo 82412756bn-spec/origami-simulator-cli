@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.5] - 2026-12-26
+
+### feat(layer-order): G5c faceOrders 自洽检查 + inferFaceOrders（部分 FO → CSP 校验/补全）
+
+- **`src/utils/face-orders.js`** — `analyzeFaceOrders(faceOrders, nFaces)`：`invalid` / `self` / `conflict` / `cycle`（Kahn 拓扑）。
+  pipeline **G5c faceOrders** 改用它：ok = invalid 0 且 self 0 且 conflict 0 且 !cycle；detail 加 `conflict` / `cyclic`。
+- **`src/solver/defox/index.js`** — 新增 `inferFaceOrders(foldData, partialFO)`（CSP 校验/补全）与 `faceOrdersToBA0`
+  （公式取自 DEFOX `defox/y.js` 的 `Y.FO_Ff_BF_2_BA0`）；抽出 `buildContext()` 供两个入口共用。
+  - 实测：sample-crane FO 一致 ok；翻一个符号 → `presolve assign-error`（taco-taco）；3 条部分 FO → 补全为 6 条。
+  - 注：上游 `distortionfolder/distortion.js::infer_FO` 调 `X.SE_2_ExE` 等 5 个**不存在的**函数（死代码，实测 grep 0 命中）
+    → 没搬它，沿用标准约束路径 `BF_BI_EF_SE_CF_SC_2_BT` 自己拼。
+- **CLI** `layer-order` 新增 `--from-fo <json>`（部分 FO → 补全）/ `--verify <json>`（CSP 校验，矛盾 exit 1）；
+  `<json>` 接受内联 JSON、`.json` 文件、或带 `faceOrders` 的 `.fold`。
+- **vendor** `nath.js` + `solver2.js`（DEFOX UI 层里唯二 UI-free 的块，MIT）→ `src/solver/defox/`（11 文件）。
+- 测试：新增 `tests/unit/face-orders.test.js`（6）、`tests/unit/defox-ui-helpers.test.js`（3）；
+  `layer-order.test.js` +3（infer 三例）、`pipeline.test.js` G5c +2（conflict / cycle）。
+- 文档：`docs/TODO-LEGACY.md` §2 更新（有效平折态求解：部分完成）；README 加 `layer-order` 一行；
+  `src/solver/defox/README.md` 更新为 11 文件 + API。
+
 ## [2.137.4] - 2026-12-26
 
 ### feat(solver): vendor DEFOX flat-folder + `origami layer-order`（faceOrders 求解）

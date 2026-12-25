@@ -35,6 +35,20 @@ describe('pipeline · runPipeline (v2.72.0)', () => {
     const rBad = await runPipeline(badFold, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
     expect(rBad.gates.find((g) => g.name === 'G5c faceOrders').ok).toBe(false);
     expect(rBad.verdict).toBe('FAIL');
+
+    // 自洽：同对矛盾
+    const conflictFold = { ...res.foldData, faceOrders: [[0, 1, 1], [0, 1, -1]] };
+    const rConflict = await runPipeline(conflictFold, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
+    const gConflict = rConflict.gates.find((g) => g.name === 'G5c faceOrders');
+    expect(gConflict.ok).toBe(false);
+    expect(gConflict.detail).toMatch(/conflict 1/);
+
+    // 自洽：成环 0>1>2>0
+    const cycleFold = { ...res.foldData, faceOrders: [[0, 1, 1], [1, 2, 1], [2, 0, 1]] };
+    const rCycle = await runPipeline(cycleFold, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
+    const gCycle = rCycle.gates.find((g) => g.name === 'G5c faceOrders');
+    expect(gCycle.ok).toBe(false);
+    expect(gCycle.detail).toMatch(/cyclic true/);
   });
 
   test('missing faces_vertices → FAIL (faces gate + deliver)', async () => {

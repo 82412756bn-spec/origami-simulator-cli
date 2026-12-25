@@ -1,6 +1,6 @@
 # 折纸生成器遗留缺口
 
-> 最后更新: 2026-12-22
+> 最后更新: 2026-12-26 (v2.137.4)
 > 状态: 已知限制，非阻塞
 
 ---
@@ -22,30 +22,37 @@
 
 ---
 
-## 2. 有效平折态求解 — ⚠️ 未完成
+## 2. 有效平折态求解 — ⚠️ 部分完成（v2.137.4）
 
-**问题**: `fold` 子命令是**运动学模拟**（kinematic simulation），不是**拓扑求解器**（topological solver）。
+> 2026-12-26 更新：原「缺口」段已于 v2.137.0 / v2.137.4 部分落地；仍缺**全局平折**的独立求解。
 
-**当前能力**:
-- `fold` 可以沿给定折痕序列模拟折叠过程
-- 依赖用户提供的完整折痕图（CP）
-- 不解决 "给定形状 → 找到可行折痕图" 的问题
+**已落地**:
+- `origami solve-mv <file.fold>`（v2.137.0）— 给折痕图求 **M/V 赋值**
+  （局部必要条件：Maekawa / Kawasaki / BLB / T 型 + 全局一致性 CSP 回溯）。**不做**全局平折。
+- `origami layer-order <file.fold>`（v2.137.4）— **vendored DEFOX flat-folder**
+  （`src/solver/defox/`，MIT © 2022 Jason S. Ku，ESM→CJS 机械转换）求 **faceOrders**（面层序）。
+  - `--from-fo <json>`：部分 faceOrders → CSP 补全
+  - `--verify <json>`：用 CSP 校验给定 faceOrders（矛盾 → exit 1）
+  - 它**不解 M/V**（先 `solve-mv`）；几何不合法 / M/V 非法 → `presolve assign-error`
+- `src/solver/defox/index.js`：`computeFaceOrders` / `inferFaceOrders` / `faceOrdersToBA0`
+  （含 face 映射：DEFOX 的 `M.sort_faces()` 按面积重排 FV → 用 faceKey 映回输入面号）
+- pipeline 新门 **G5c faceOrders**（v2.137.4）：faceOrders 格式校验 + 自洽（无自指 / 同对矛盾 / 成环）
 
-**缺口**:
-- 没有折痕图生成算法
-- `dinosaur-cp` 的 20 处面重叠需要折叠求解器消除
-- 无法从简单输入（如 stick figure / 边界形状）自动生成可行折痕图
+**仍缺**:
+- **全局平折**（面重叠 / 层序约束）的独立求解：`layer-order` 只覆盖「给定 M/V + 合法几何」的层序；
+  Akitaya face-overlap CSP 未实现（`face-overlap.js` 只做 2D 面重叠检测 → G5b 门）
+- `dinosaur-cp` 的 **36 个不可行顶点**（27 odd-degree + 9 Kawasaki）— 设计层缺陷（非脏图：重复点/零长边/未拆分交点 全 0）：
+  27 个 = 缺一条线（补 1 条线 Kawasaki 即可成立）；9 个 = 角度本身不满足 Kawasaki
+- 没有折痕图生成算法（"给定形状 → 找到可行折痕图"）
+- **DEFOX 的 F（facet）线会崩**：`constraints` 阶段 `BI.get(...)` undefined（上游源码留了 `debugger;`）；
+  官方 flat-crane.svg 带 4 条 F 线 → 崩；剥掉 F 线后同一份 CP 可通（FO 1069 条 / 246 ms）
+- faceOrders 的「谁在上」语义无独立 oracle（G5c 只验自洽 + 格式；CSP 校验靠 `--verify`）
 
-**可借鉴的研究**:
-- **DEFOX** (2021): 深度学习 + 约束优化的折痕图生成
-- **Flat-Folder** (2022): 基于搜索的有效平折态求解
-- **COrigami** (DeepMind, arXiv 2606.26299): stick figure → 矩形 packing → hinge solving → shaping
-
-**最小可行方案**（如果投入）:
-1. 先做 "给定 CP → 消除面重叠" 的局部求解器（修复 20 处重叠）
-2. 再做 "给定形状 → 生成 CP" 的全量生成器
-
-**结论**: ⚠️ 可投入，但非 CLI 核心职责。需单独 spec + 评估 ROI。
+**可借鉴的研究**（2026-12-26 实查更正）:
+- **DEFOX / step-folder**（Kei Morisue × Jason S. Ku，MIT）— 不是「深度学习 + 约束优化」；
+  它是**图解编辑器（Diagram Editor）**，求解核心是 **flat-folder 的 3-state CSP 约束传播**（已 vendor）
+- **Flat-Folder**（Jason S. Ku，2022）— 基于搜索的有效平折态求解（DEFOX 的算法来源）
+- **COrigami**（DeepMind, arXiv 2606.26299）— stick figure → 矩形 packing → hinge solving → shaping
 
 ---
 
@@ -55,4 +62,5 @@
 |---|---|---|
 | `computeJunctions` 对点 flaps 返回 0 | 已知 | 边缘情况，不影响主流使用 |
 | npm 未发布 | 历史决策 | 11-26 裁定"不走 npm" |
-| dinosaur-cp 20 处面重叠 | 正确识别 | 需折叠求解器消除 |
+| dinosaur-cp 面重叠（原 20 处） | ✅ 已归零 | 根因 = bbox 伪面 face 173（`e6ea5d9` 删掉 → 0） |
+| dinosaur-cp 36 个不可行顶点 | 已知（设计层） | `solve-mv` 判 infeasible；需补线/改几何 |

@@ -6,12 +6,16 @@
  *   2. 有 faces_vertices 时把 face id 映射回**输入的面号**（DEFOX 内部按面积排序会打乱）
  *   3. 可选 `--out` 写回 FOLD（fold.faceOrders = [[f, g, ±1], ...]）
  *
+ * 变体：
+ *   --from-fo <json>  ：不用 EA 定初始序，而是给一份**部分** faceOrders（JSON 数组/文件）→ CSP 补全
+ *   --verify  <json>  ：用 CSP 校验给定的 faceOrders 是否与约束一致（矛盾 → exit 1）
+ *
  * 前置条件：折痕图几何合法（Kawasaki 成立）、M/V 已赋好（先跑 `origami solve-mv`）。
  * 不满足时 DEFOX 会在 presolve 阶段报 assign_error（打印约束类型与涉及的面）。
  *
  * 退出码：
- *   0 = 找到至少一个有效层序
- *   1 = 无法求解（import / cell / presolve / solve 各阶段失败）
+ *   0 = 有解 / 校验一致
+ *   1 = 无法求解（import / cell / presolve / solve 各阶段失败）或校验不一致
  */
 
 'use strict';
@@ -20,7 +24,20 @@ const fs = require('fs');
 const path = require('path');
 
 const { runWithFold } = require('./fold-helpers');
-const { computeFaceOrders } = require('../solver/defox');
+const { computeFaceOrders, inferFaceOrders } = require('../solver/defox');
+
+/** 解析 faceOrders 参数：直接 JSON 串 / JSON 文件路径 / 带 faceOrders 的 .fold */
+function parseFOArg(arg) {
+  let v;
+  try { v = JSON.parse(arg); } catch (_) { /* not inline JSON */ }
+  if (v === undefined) {
+    if (!fs.existsSync(arg)) throw new Error(`cannot parse faceOrders (not JSON, not a file): ${String(arg).slice(0, 60)}`);
+    v = JSON.parse(fs.readFileSync(arg, 'utf8'));
+  }
+  if (Array.isArray(v)) return v;
+  if (v && Array.isArray(v.faceOrders)) return v.faceOrders;   // .fold 文件：取其中的 faceOrders
+  throw new Error('faceOrders JSON must be an array [[f,g,s],...] or a .fold with faceOrders');
+}
 
 function registerLayerOrderCommand(program) {
   program
@@ -30,12 +47,23 @@ function registerLayerOrderCommand(program) {
     .option('--out <file>', 'Write .fold with faceOrders')
     .option('--limit <n>', 'Max solutions per component (default: all)', (v) => Number(v))
     .option('--side <sign>', 'DEFOX side (+/-)', '+')
+    .option('--from-fo <json>', 'Infer faceOrders from a partial faceOrders JSON (array or file path)')
+    .option('--verify <json>', 'Verify a faceOrders JSON against the CSP (conflict → exit 1)')
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
         const side = String(options.side || '+') !== '-';
         const limit = options.limit === undefined ? Infinity : options.limit;
 
-        const r = computeFaceOrders(foldData, { side, limit });
+        let r;
+        const foArg = options.verify || options.fromFo;
+        if (foArg) {
+          let fo;
+          try { fo = parseFOArg(foArg); } catch (e) { console.error(`❌ ${e.message}`); process.exit(1); }
+          r = inferFaceOrders(foldData, fo, { side, limit });
+          r.mode = options.verify ? 'verify' : 'from-fo';
+        } else {
+          r = computeFaceOrders(foldData, { side, limit });
+        }
 
         if (options.out && r.ok) {
           const outPath = path.resolve(options.out);
@@ -53,7 +81,8 @@ function registerLayerOrderCommand(program) {
             if (r.faces) console.log(`      faces: ${JSON.stringify(r.faces)}`);
             if (r.detail) console.log(`      ${r.detail}`);
           } else {
-            console.log(`   faces: ${r.facesUsed}   faceOrders: ${r.faceOrders.length}   solutions: ${r.numSolutions}`);
+            if (r.mode === 'verify') console.log('   verify: given faceOrders consistent with the CSP');
+            console.log(`   faces: ${r.facesUsed === undefined ? '?' : r.facesUsed}   faceOrders: ${r.faceOrders.length}   solutions: ${r.numSolutions}`);
             for (const [f, g, s] of r.faceOrders.slice(0, 10)) {
               console.log(`      ${f} ${s === 1 ? 'above' : (s === -1 ? 'below' : '?')} ${g}`);
             }

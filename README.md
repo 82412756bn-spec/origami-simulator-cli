@@ -66,6 +66,7 @@ npx github:82412756bn-spec/origami-simulator-cli record --preset cranes --format
 origami analyze <file.fold>          # 12 个分析字段：应变 / 自交 / M-V 一致性 / ...
 origami kawasaki <file.fold>         # 严格 Kawasaki 定理：每个顶点能否折平
 origami maekawa <file.fold>          # 严格 Maekawa 定理：|M-V| = 2
+origami layer-order <file.fold>      # DEFOX flat-folder：面层序 faceOrders（需先有合法 M/V）
 origami selfintersection <file.fold> # Möller (1997) 三角-三角自交检测
 origami mvalternation <file.fold>    # 内部顶点的 M/V 必须交替
 origami diff a.fold b.fold           # 两个文件的差异（text / JSON / HTML）

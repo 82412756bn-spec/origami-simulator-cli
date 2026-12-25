@@ -11,6 +11,7 @@
  *   G4 maekawa  — analyzeMaekawa(): outOfTolerance === 0
  *   G5 faces    — faces↔edges 一致性（D2）：无 missing 边、无退化面
  *   G5b overlap — detectFaceOverlaps(): 两两面片重叠检测（Sutherland-Hodgman）
+ *   G5c faceOrders — analyzeFaceOrders(): faceOrders 自洽（格式 + 无自指/矛盾/环）；无则 N/A
  *   G6 deliver  — deliverFold(): 产出 animation.svg / steps.svg / preview.html 非空
  *
  * 全部通过 → verdict PASS (exit 0)；任一 FAIL → exit 1。
@@ -23,6 +24,7 @@ const fs = require('fs');
 
 const { FoldAnalyzer } = require('../utils/fold-analyzer');
 const { detectFaceOverlaps } = require('../utils/face-overlap');
+const { analyzeFaceOrders } = require('../utils/face-orders');
 const { generatePattern } = require('./generate');
 const { deliverFold } = require('./deliver');
 
@@ -101,18 +103,12 @@ async function runPipeline(foldData, inputPath, options = {}) {
   const overlapOk = overlapResult.overlaps.length === 0;
 
   // G5c faceOrders (FOLD v1.2 layer order): optional — if present, must be well-formed
-  // (条目 [f, g, s], f/g 是有效面 ID, s ∈ {-1, 0, 1})。没有 faceOrders 时视为 N/A（不阻塞）。
+  // AND self-consistent（无自指 / 无同对矛盾 / 无环）。没有 faceOrders 时视为 N/A（不阻塞）。
   const fo = foldData.faceOrders || [];
   const nFaces = (foldData.faces_vertices || []).length;
-  let foInvalid = 0;
-  for (const o of fo) {
-    if (!Array.isArray(o) || o.length !== 3) { foInvalid++; continue; }
-    const [f, g, s] = o;
-    if (!(Number.isInteger(f) && f >= 0 && f < nFaces) ||
-        !(Number.isInteger(g) && g >= 0 && g < nFaces) ||
-        !(s === -1 || s === 0 || s === 1)) foInvalid++;
-  }
-  const faceOrdersOk = foInvalid === 0;
+  const foCheck = analyzeFaceOrders(fo, nFaces);
+  const faceOrdersOk = foCheck.invalid === 0 && foCheck.self === 0 &&
+    foCheck.conflict === 0 && !foCheck.cycle;
 
   const nonEmpty = (p) => !!p && fs.existsSync(p) && fs.statSync(p).size > 0;
   const deliverOk = !!deliver && !!deliver.artifacts &&
@@ -125,7 +121,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
     gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0 ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)` : '0 overlaps · all faces non-intersecting'),
-    gate('G5c faceOrders', faceOrdersOk, fo.length > 0 ? `faceOrders ${fo.length} entries · invalid ${foInvalid}` : 'N/A (no faceOrders)'),
+    gate('G5c faceOrders', faceOrdersOk, fo.length > 0 ? `faceOrders ${fo.length} entries · invalid ${foCheck.invalid} · self ${foCheck.self} · conflict ${foCheck.conflict} · cyclic ${foCheck.cycle}` : 'N/A (no faceOrders)'),
     gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 

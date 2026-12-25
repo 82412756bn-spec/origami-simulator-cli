@@ -14,7 +14,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { computeFaceOrders } = require('../../src/solver/defox');
+const { computeFaceOrders, inferFaceOrders } = require('../../src/solver/defox');
 const { solveAssignment, applyAssignment } = require('../../src/boxpleat/assignment');
 const { registerLayerOrderCommand } = require('../../src/commands/layer-order');
 
@@ -100,13 +100,41 @@ describe('src/solver/defox · computeFaceOrders', () => {
   });
 });
 
+describe('src/solver/defox · inferFaceOrders（部分 FO → CSP 校验/补全）', () => {
+  test('给定完好的 FO → 一致（ok）', () => {
+    const fold = resolvedCrane();
+    const fo = computeFaceOrders(fold).faceOrders;
+    const r = inferFaceOrders(fold, fo);
+    expect(r.ok).toBe(true);
+    expect(r.faceOrders).toHaveLength(6);
+  });
+
+  test('翻一个符号 → presolve assign-error（CSP 认出来了）', () => {
+    const fold = resolvedCrane();
+    const fo = computeFaceOrders(fold).faceOrders;
+    const bad = fo.map(([f, g, s], i) => (i === 0 ? [f, g, -s] : [f, g, s]));
+    const r = inferFaceOrders(fold, bad);
+    expect(r.ok).toBe(false);
+    expect(r.stage).toBe('presolve');
+    expect(r.error).toBe('assign-error');
+  });
+
+  test('部分 FO（3 条）→ 补全为 6 条', () => {
+    const fold = resolvedCrane();
+    const fo = computeFaceOrders(fold).faceOrders;
+    const r = inferFaceOrders(fold, fo.slice(0, 3));
+    expect(r.ok).toBe(true);
+    expect(r.faceOrders).toHaveLength(6);
+  });
+});
+
 describe('CLI: layer-order', () => {
   test('注册命令名与选项', () => {
     const program = makeFakeProgram();
     registerLayerOrderCommand(program);
     const cmd = program.captured['layer-order <file>'];
     expect(cmd).toBeDefined();
-    expect(cmd.options).toEqual(expect.arrayContaining(['--json', '--out <file>', '--limit <n>', '--side <sign>']));
+    expect(cmd.options).toEqual(expect.arrayContaining(['--json', '--out <file>', '--limit <n>', '--side <sign>', '--from-fo <json>', '--verify <json>']));
   });
 
   test('--out：写出的 fold 带 faceOrders（6 条）', () => {
