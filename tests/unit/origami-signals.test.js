@@ -97,3 +97,27 @@ describe('origami-signals：issues 列表不可达时写 null，不写 0', () =>
     expect(calls()).toBe(1);
   });
 });
+
+describe('origami-signals：daily.jsonl 同日 upsert（2026-12-25 修）', () => {
+  test('同一天重跑 → 覆盖当天那行，不追加第二行；新日期才追加', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'origami-signals-upsert-'));
+    const ORIG = process.env.ORIGAMI_SIGNALS_DIR;
+    process.env.ORIGAMI_SIGNALS_DIR = dir;
+    try {
+      jest.resetModules();
+      const signals = require('../../scripts/origami-signals.js');
+      const log = path.join(dir, 'daily.jsonl');
+
+      signals.appendDailyRow({ date: '2026-12-24', note: 'first' });
+      signals.appendDailyRow({ date: '2026-12-24', note: 'second' });
+      signals.appendDailyRow({ date: '2026-12-25', note: 'next' });
+
+      const rows = fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+      expect(rows.map((r) => r.date)).toEqual(['2026-12-24', '2026-12-25']);
+      expect(rows[0].note).toBe('second');
+    } finally {
+      if (ORIG === undefined) delete process.env.ORIGAMI_SIGNALS_DIR;
+      else process.env.ORIGAMI_SIGNALS_DIR = ORIG;
+    }
+  });
+});

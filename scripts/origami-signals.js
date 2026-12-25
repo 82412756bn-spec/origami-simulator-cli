@@ -436,7 +436,17 @@ async function collect() {
 
 function appendDailyRow(row) {
   fs.mkdirSync(SIGNALS_DIR, { recursive: true });
-  fs.appendFileSync(DAILY_LOG, JSON.stringify(row) + '\n');
+  // 2026-12-25 修：同一天重跑不得写出第二行（实测 12-23 两行；全文件 36 行只剩 27 个日期
+  // —— 11-26×6 / 11-27×3 / 12-10×2 / 12-23×2）。按 date upsert：重跑 = 覆盖当天那行。
+  let lines = [];
+  if (fs.existsSync(DAILY_LOG)) {
+    lines = fs.readFileSync(DAILY_LOG, 'utf8').split('\n').filter(Boolean);
+  }
+  const kept = lines.filter((l) => {
+    try { return JSON.parse(l).date !== row.date; } catch { return true; }
+  });
+  kept.push(JSON.stringify(row));
+  fs.writeFileSync(DAILY_LOG, kept.join('\n') + '\n');
 }
 
 // ────────────────────────────────────────────────────────────────────
@@ -727,7 +737,7 @@ if (require.main === module) {
 }
 
 module.exports = {
-  collect, buildVerdicts, renderReport, countNonOwnerCalls,
+  collect, buildVerdicts, renderReport, countNonOwnerCalls, appendDailyRow,
   isNonOwnerCall, isLoopbackAddress, isAsking, isOwner,
   ESTABLISHED, NOT_ESTABLISHED, INSUFFICIENT, RANK,
 };
