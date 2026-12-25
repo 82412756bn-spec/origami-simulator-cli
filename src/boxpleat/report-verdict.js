@@ -21,7 +21,7 @@
 /**
  * 单样本局部必要条件判定。
  *
- * @param {{infeasibleCount:number, afterBad:number, beforeDen:number, afterDen:number}} s
+ * @param {{infeasibleCount:number, afterBad:number, beforeDen:number, afterDen:number, conflicts?:number}} s
  * @returns {{verdict:'PASS'|'FAIL', conditions:string[]}} conditions = 未通过的条件的可读描述
  */
 function computeSampleVerdict(s) {
@@ -29,13 +29,14 @@ function computeSampleVerdict(s) {
   if (s.infeasibleCount > 0) conditions.push(`不可行顶点 ${s.infeasibleCount}`);
   if (s.afterBad > 0) conditions.push(`after 违规 ${s.afterBad}`);
   if (s.afterDen !== s.beforeDen) conditions.push(`检查分母 ${s.beforeDen} → ${s.afterDen}`);
+  if ((s.conflicts || 0) > 0) conditions.push(`口径不闭合(${s.conflicts}条冲突边)`);
   return { verdict: conditions.length === 0 ? 'PASS' : 'FAIL', conditions };
 }
 
 /**
  * 批次结论：由各样本结论聚合而来。
  *
- * @param {Array<{name:string, graphVerdict:string, infeasibleCount:number, afterBad:number, beforeDen:number, afterDen:number}>} samples
+ * @param {Array<{name:string, graphVerdict:string, infeasibleCount:number, afterBad:number, beforeDen:number, afterDen:number, conflicts?:number}>} samples
  * @returns {{verdict:'PASS'|'FAIL', total:number, passCount:number, failedSamples:string[], reasons:string[], counts:object}}
  */
 function computeBatchVerdict(samples) {
@@ -45,6 +46,7 @@ function computeBatchVerdict(samples) {
   const infeasibleSamples = list.filter((s) => s.infeasibleCount > 0);
   const afterBadSamples = list.filter((s) => s.afterBad > 0);
   const denDiffSamples = list.filter((s) => s.afterDen !== s.beforeDen);
+  const conflictSamples = list.filter((s) => (s.conflicts || 0) > 0);
   const infeasibleTotal = infeasibleSamples.reduce((acc, s) => acc + s.infeasibleCount, 0);
 
   const reasons = [];
@@ -56,6 +58,9 @@ function computeBatchVerdict(samples) {
   }
   if (denDiffSamples.length) {
     reasons.push(`after 检查分母 ≠ before 检查分母（${denDiffSamples.length} 样本）`);
+  }
+  if (conflictSamples.length) {
+    reasons.push(`口径不闭合（${conflictSamples.length} 样本）`);
   }
 
   return {
@@ -69,6 +74,7 @@ function computeBatchVerdict(samples) {
       infeasibleTotal,
       afterBadSamples: afterBadSamples.length,
       denDiffSamples: denDiffSamples.length,
+      conflictSamples: conflictSamples.length,
     },
   };
 }
