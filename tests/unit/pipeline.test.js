@@ -16,11 +16,25 @@ describe('pipeline · runPipeline (v2.72.0)', () => {
     const res = generatePattern('crane', { outputDir: dir, format: 'both' });
     const r = await runPipeline(res.foldData, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
     expect(r.verdict).toBe('PASS');
-    expect(r.gates.map((g) => g.name)).toEqual(['G1 input', 'G2 analyze', 'G3 kawasaki', 'G4 maekawa', 'G5 faces', 'G5b overlap', 'G6 deliver']);
+    expect(r.gates.map((g) => g.name)).toEqual(['G1 input', 'G2 analyze', 'G3 kawasaki', 'G4 maekawa', 'G5 faces', 'G5b overlap', 'G5c faceOrders', 'G6 deliver']);
     expect(r.gates.every((g) => g.ok)).toBe(true);
     expect(fs.existsSync(r.artifacts.animation)).toBe(true);
     expect(fs.existsSync(r.artifacts.steps)).toBe(true);
     expect(fs.existsSync(r.artifacts.preview)).toBe(true);
+  });
+
+  test('G5c faceOrders: valid layer order passes, malformed fails', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-fo-'));
+    dirs.push(dir);
+    const res = generatePattern('crane', { outputDir: dir, format: 'both' });
+    const okFold = { ...res.foldData, faceOrders: [[0, 1, 1]] };
+    const rOk = await runPipeline(okFold, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
+    expect(rOk.gates.find((g) => g.name === 'G5c faceOrders').ok).toBe(true);
+
+    const badFold = { ...res.foldData, faceOrders: [[0, 999, 1]] };
+    const rBad = await runPipeline(badFold, res.artifacts.fold, { outputDir: dir, frames: 2, steps: 1 });
+    expect(rBad.gates.find((g) => g.name === 'G5c faceOrders').ok).toBe(false);
+    expect(rBad.verdict).toBe('FAIL');
   });
 
   test('missing faces_vertices → FAIL (faces gate + deliver)', async () => {

@@ -1,6 +1,6 @@
 {
   "name": "origami-simulator-cli",
-  "version": "2.137.3",
+  "version": "2.137.4",
   "description": "FOLD-to-finish toolchain for paper folding and paper craft: analyze, validate, render and export FOLD/SVG/DXF/STL via CLI, MCP or an agent skill.",
   "main": "src/index.js",
   "bin": {
@@ -18,6 +18,7 @@
     "templates/",
     "src/*.js",
     "src/commands/",
+    "src/solver/",
     "src/utils/",
     "src/templates/",
     "src/api/",

@@ -4,6 +4,37 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.4] - 2026-12-26
+
+### feat(solver): vendor DEFOX flat-folder + `origami layer-order`（faceOrders 求解）
+
+- **`src/solver/defox/`** — DEFOX / step-folder 的 `src/flatfolder/` 核心 9 文件
+  （math · note · constraints · avl · parallel · solver · conversion · svg · io），MIT © 2022 Jason S. Ku。
+  ESM→CJS 机械转换（只改 import/export，逻辑未动）；`LICENSE` 原样保留 + `README.md` 记来源与坑。
+- **`src/solver/defox/index.js` → `computeFaceOrders(foldData, {side, limit, remapFaces})`** — 复刻原 `compute.js`
+  的 7 步 actions：IO → Vf/Ff → cell 图 → 变量 BF/BI → 约束 BT/CC → presolve → solve → `FO`（faceOrders）。
+  - **face 映射**：DEFOX 的 `M.sort_faces()` 会按面积**原地重排** `faces_vertices` ⇒ 用 faceKey（顶点集合）把
+    face id 映回**输入 `faces_vertices` 下标**（`faceMap.defoxToInput`）。
+  - 失败分阶段如实返回：`import` / `folded-state`（Vf undefined，面不覆盖全部顶点）/ `cell`（precision）/
+    `constraints`（如 F 线触发 BI 缺项）/ `presolve`（assign-error，带约束类型 + 面号）/ `solve`（component-error）。
+- **CLI**：`origami layer-order <file.fold> [--json] [--out <file>] [--limit <n>] [--side +|-]`
+  - exit 0 = 有解；1 = 任一阶段失败。
+  - 前置：几何合法 + M/V 已赋（先跑 `origami solve-mv`）。**它不解 M/V、不修几何**。
+- **`scripts/defox-bridge.js`** — bridge 脚本版：`node scripts/defox-bridge.js <in.fold> [out.fold] [--solve-assign] [--json]`
+  （可先跑 M/V 求解再求 faceOrders，含 face 映射）。
+- **实测**（sample-crane，先 `solve-mv`）：`faceOrders` **6 条** = 严格全序 2 > 0 > 3 > 1；`faceMap` unmapped 0。
+  原始 sample-crane（2M2V 非法）→ `presolve assign-error`（taco-taco）。
+- **已知坑**：DEFOX 的 F（facet）线会打崩 `add_constraint`（BI 缺项，上游源码留 `debugger;`）——
+  官方 flat-crane.svg 带 4 条 F 线 → 崩；剥掉 F 线后同一份 CP → FO 1069 条（246 ms）。
+- **仍未验证**：faceOrders 的语义（谁在上）无独立 oracle；DEFOX 与我们的 face 编号只能靠 faceKey 对齐（不保证面顶点序相同）。
+
+### feat(pipeline): 新门 G5c faceOrders
+
+- `pipeline.js` 在 G5b 之后新增 **G5c faceOrders**：有 `faceOrders` 时校验格式
+  （`[f, g, s]` · f/g 是有效面 id · s ∈ {-1, 0, 1}）；无则 `N/A (no faceOrders)`（不阻塞）。
+- 测试：`pipeline.test.js` 门列表更新 + 新增 G5c 正反用例；新增 `tests/unit/layer-order.test.js`（6 例）。
+- 全量单测：**98 suites / 1119 tests 全过**。
+
 ## [2.137.3] - 2026-12-25
 
 ### fix(report): 量具加固 + 归因补全 + 结论由数据算出（第十三轮大副复核 + 第十二轮遗留 2 项）
