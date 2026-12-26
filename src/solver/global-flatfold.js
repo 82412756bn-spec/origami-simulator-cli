@@ -52,7 +52,7 @@ function localVars(foldData) {
  * @param {object} [options]
  * @param {number} [options.limitSolutions=200]  最多试多少个一致解
  * @returns {{ok:true, faceOrders:Array, foldData:object, tried:number}
- *          | {ok:false, tried:number, reason:string}}
+ *          | {ok:false, tried:number, reason:string, inconclusive?:boolean}}
  */
 function findFlatFoldableAssignment(foldData, options = {}) {
   const limitSolutions = options.limitSolutions || 200;
@@ -103,7 +103,9 @@ function findFlatFoldableAssignment(foldData, options = {}) {
   dfs(0);
 
   if (found) return { ok: true, tried, ...found };
-  return { ok: false, tried, reason: tried >= limitSolutions ? 'solution-limit' : 'no-flat-foldable-assignment' };
+  const limitHit = tried >= limitSolutions;
+  // limitHit → 「不知道」（没搜完，不能当不存在）；否则才是真的不存在
+  return { ok: false, tried, reason: limitHit ? 'solution-limit' : 'no-flat-foldable-assignment', inconclusive: limitHit };
 }
 
 module.exports = { findFlatFoldableAssignment, localVars };

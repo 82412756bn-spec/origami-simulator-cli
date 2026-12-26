@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.147.0] - 2026-12-26
+
+### decide + test: 12 周路线重排 · 全链 e2e · Akitaya→backlog · dinosaur 冻结 · defox re-vendor
+
+- **12 周路线重排**（`docs/GOALS.md` 里程碑）：M1 / M4 → **done**（M1：v2.146.1 input+cp+ORIPA+coverage；
+  M4：全链 e2e），M2 剩 Akitaya → backlog，M3 剩成片 → `--three` 3D html（含 frames 动画）+ 新增 `--video`。
+- **全链 e2e**：`tests/e2e/pipeline-chain.test.js` —— `sample-crane.fold --auto-solve --three`（产物：animation.svg /
+  steps.svg / preview.html / 3d.html）· `generate crane → crane.svg → pipeline --auto-solve --three` → PASS（2 条，1.0 s）。
+- **pipeline `--video`**：透传 deliver 的 mp4 输出（Playwright + FFmpeg）。
+- **Akitaya CSP → backlog**（船长裁）：现有 `global-flatfold` 枚举搜索够用；`solution-limit` 现在带
+  `inconclusive: true`（「信息不足」≠「不存在」）。
+- **dinosaur-cp 36 顶点 → 冻结**（船长裁）：expected-fail fixture；根因 = COrigami packing 与 BP junction 模型不兼容。
+- **`scripts/defox-revendor.js`**：从 `~/文档/defox-source/src/flatfolder` 重放 ESM→CJS 转换（dry-run 9/9 same；`--write` 写回）。
+- 「点 flaps 返回 0」未复现（dinosaur 点 flap 布局 6 junction / 4 valid）→ STATUS 标 stale。
+- 105 suites / 1164 tests · e2e 22（20+2）· typecheck 0 · v2.147.0。
+
 ## [2.146.1] - 2026-12-26
 
 ### docs+test: 补齐 G-INPUT 验收（ORIPA 可读实测 · cp-editor 覆盖率）+ GOALS 里程碑更新

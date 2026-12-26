@@ -34,15 +34,19 @@
 
 ## 里程碑（原计划 12-25 起 12 周；日期是否重排 → 待决策）
 
+> **12-26 重排**：原 12 周计划（12-25 起）已严重超前 —— 7 个 G-* 全 partial 以上、M0 done、全链 e2e 通过。
+> 压成「1–2 周收口」：M1/M4 达标；M2 剩 Akitaya → **backlog（不做）**；M3 剩 3D 成片 → `--three` 3D html（含 frames 动画）+ `--video` mp4。
+
 | 里程碑 | 日期 | 标准 | status |
 |---|---|---|---|
 | M0 | 2026-12-29 | 接口定义完成（`src/types/`）| done（v2.138.0）|
-| M1 | 2027-01-15 | INPUT 端 MVP | partial（import + cp + piece-match）|
-| M2 | 2027-01-29 | SOLVER 完成（CP → 折叠态 → 验证）| partial |
-| M3 | 2027-02-12 | OUTPUT 端 MVP | partial（deliver/webgl/render/record）|
-| M4 | 2027-02-26 | 端到端全链路 | partial（pipeline --auto-solve --three）|
+| M1 | 2026-12-26 | INPUT 端 MVP | done（v2.146.1：import + cp 编辑器 + ORIPA 可读 + coverage 93.57/100）|
+| M2 | 2027-01-29 | SOLVER 完成（CP → 折叠态 → 验证）| partial（Akitaya → backlog）|
+| M3 | 2027-02-12 | OUTPUT 端 MVP | partial（deliver/webgl/render/record/--three/--video）|
+| M4 | 2026-12-26 | 端到端全链路 | done（e2e `pipeline-chain`：fold + svg 两种输入 → PASS）|
 
-> M0 未发生；M2 的 partial = M/V + 层序已落，Akitaya 缺。
+> **Akitaya CSP（G-SOLVER-GLOBAL 剩余）→ backlog**（12-26 船长裁）：现有 global-flatfold 枚举搜索已能回答「是否存在全局可平折赋值」；Akitaya 多项式算法没有下游需求；触发条件 = 大图搜索爆炸。
+> **dinosaur-cp 36 顶点 → 冻结**（12-26 船长裁）：根因是 COrigami packing 与 BP junction 模型不兼容（12-19 记）；标 expected-fail fixture；重做需 BP circle-packing layout。
 
 ## 怎么用它对照「有没有偏离」
 

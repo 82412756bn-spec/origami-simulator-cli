@@ -126,6 +126,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
       outputDir,
       frames: options.frames || 12,
       steps: options.steps || 3,
+      ...(options.video ? { video: true } : {}),
     });
   } catch (e) {
     deliverError = e.message;
@@ -218,6 +219,7 @@ function registerPipelineCommand(program) {
     .option('--steps <n>', 'deliver steps (default 3)', (v) => parseInt(v, 10), 3)
     .option('--auto-solve', '先 solve-mv → layer-order（M/V 赋值 + faceOrders）再跑门')
     .option('--three', '额外写 Three.js 3D HTML（webgl）到输出目录')
+    .option('--video', 'deliver 时额外出 mp4（Playwright + FFmpeg）')
     .option('--search', 'auto-solve 时若 layer-order 失败，搜索其它本地合法 M/V 赋值（全局可平折）')
     .option('--json', '输出机器可读报告')
     .action(async (file, options) => {

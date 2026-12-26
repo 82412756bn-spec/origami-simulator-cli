@@ -9,10 +9,10 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.146.2 |
+| version | 2.147.0 |
 | commands | 50 |
 | srcFiles | 175 |
-| srcLines | 45256 |
+| srcLines | 45260 |
 | unitSuites | 105 |
 | unitTests | 1164 |
 
@@ -27,7 +27,7 @@
 `INPUT（想法→CP）→ SOLVER（M/V → 层序 → 折叠态）→ 验证门 → OUTPUT（3D 动画 / 教程）`。
 
 现状：验证 / 交付 / 模拟 已成熟；SOLVER 于 12-26 刚补两块（M/V 赋值、faceOrders）；
-**仍缺：INPUT 导入 · Akitaya 全局面重叠 CSP · 3D 成片 · 三段串联**。
+**仍缺：Akitaya 全局面重叠 CSP（→ backlog）**；INPUT 导入 / 3D 成片 / 三段串联 已落（v2.138–v2.147）。
 
 ## 已落地的能力
 
@@ -48,8 +48,8 @@
 ## 缺口（TOP）
 
 1. **INPUT**：✅ 导入 v2.138.0（`import`：.svg/.cp → FOLD）· ✅ 最小 CP 编辑器 v2.143.0（`origami cp new/line/bisector/finalize`）；缺 GUI 编辑器 / ORIPA 实测
-2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
-3. **dinosaur-cp 36 个不可行顶点**：27 奇度 + 9 Kawasaki — 设计层；已试自动补线（17/27 有「到已有顶点的补线」）→ 加边后 36→31/32 但 Kawasaki 9→17/21 冒出来 → 自动补线不够，要重画设计
+2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序 → **backlog（12-26 船长裁，不做；触发条件=大图搜索爆炸）**
+3. **dinosaur-cp 36 个不可行顶点**：27 奇度 + 9 Kawasaki — 设计层；已试自动补线（17/27 有「到已有顶点的补线」）→ 加边后 36→31/32 但 Kawasaki 9→17/21 冒出来 → 自动补线不够，要重画设计 → **冻结（12-26 船长裁，expected-fail fixture）**
 4. **F 线**：官方 flat-crane 带 4 条 F → DEFOX 失败 → ✅ v2.141.0 有解：`layer-order --drop-f`（dropFacetEdges 删 F 边 + 重建面）→ FO 1069
 5. **OUTPUT 3D / 三段串联**：`src/output/` / `src/input/` 未建（`src/types/` 已建 v2.138.0）；`pipeline` 已有 `--auto-solve` / `--three`（v2.139.0）
 6. ~~pipeline 未接 `solve-mv` / `layer-order`~~ → ✅ 已接：`pipeline --auto-solve`（v2.137.15）
@@ -60,16 +60,16 @@
 ## 技术债（TOP）
 
 - **P0**：~~faceOrders 无独立 oracle~~ → ✅ ORIPA 对照一致（v2.145.1，见 docs/research/2026-12-26-oripa-cli-verification.md）
-- **P1**：e2e 20/20 通过（本地 sim，67s）；`E2E_OFFLINE=1` 11 passed / 9 skipped· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
-- **P2**：`computeJunctions`「点 flaps 返回 0」**未复现**（dinosaur 点 flap 布局：6 junction / 4 valid，v2.146.1 实测）· vendor 手转需维护
+- **P1**：e2e **22/22** 通过（本地 sim，72s；含新增 `pipeline-chain` 2 条全链）；`E2E_OFFLINE=1` 11 passed / 9 skipped· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
+- **P2**：`computeJunctions`「点 flaps 返回 0」**未复现**（dinosaur 点 flap 布局：6 junction / 4 valid，v2.146.1 实测）· vendor 手转 → `scripts/defox-revendor.js` 可重放（dry-run 9/9 same）
 
 ## 待决策阻塞
 
 | # | 事项 |
 |---|---|
 | 1 | 12 周路线重排（`src/types` 已建 v2.138.0；`src/input` / `src/output` 未建）|
-| 2 | Akitaya CSP 做不做 |
-| 3 | dinosaur-cp 36 顶点处置（补线 / 接受 / 弃 layout）|
+| 2 | ~~Akitaya CSP 做不做~~ → 12-26 船长裁：backlog（不做）|
+| 3 | ~~dinosaur-cp 36 顶点处置~~ → 12-26 船长裁：冻结（expected-fail）|
 | 5 | 发布线：tag `v2.143.0` / v2.145.4 已建；后续发版节奏（T-087 blocked）|
 | 6 | ~~第二 oracle~~ → ✅ v2.145.1 ORIPA 对照一致 |
 
