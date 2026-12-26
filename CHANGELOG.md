@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.150.2] - 2026-12-26
+
+### chore(samples): 本地加工语料移至隔离区（benchmarks/corpus-*）
+
+- `benchmarks/corpus-normalized`（78）+ `benchmarks/corpus-rebuilt`（77）→ 移到
+  `~/文档/origami-sample-quarantine/`（含 README：来源 / 为什么移出）
+  —— 两者本就在 `.gitignore`（可再生产物、从未入库），移走 **git 无变化**
+- 复核：**仍入库的本地加工样本** = root 26 个 `.fold` + `templates/` 20 个 `.fold`
+  —— 被 7 个测试文件与 `deliver --template` 功能引用（改它们要改测试，待定）
+- 官方原始素材备份：`~/.origami/simulator/assets/`（84 SVG，MIT © 2018 Amanda Ghassaei）
+- v2.150.2。
+
 ## [2.150.1] - 2026-12-26
 
 ### improve(defox): 清晰的 `face-edge-missing` 错误 + 剩余未解类复核
