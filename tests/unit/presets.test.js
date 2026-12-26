@@ -16,10 +16,11 @@ const {
   isValidPreset,
   BASE_URL
 } = require('../../src/utils/presets');
+const { getBaseUrl } = require('../../src/utils/local-sim');
 
 describe('Preset Constants', () => {
   test('BASE_URL should be correct', () => {
-    expect(BASE_URL).toBe('https://origamisimulator.org/');
+    expect(BASE_URL).toBe(getBaseUrl());
   });
 
   test('PRESETS should have 27 presets', () => {
@@ -77,12 +78,12 @@ describe('getPresetFile', () => {
 describe('buildPresetUrl', () => {
   test('should build correct URL for miura-ori', () => {
     const url = buildPresetUrl('miura-ori');
-    expect(url).toBe('https://origamisimulator.org/?model=Tessellations/miura-ori.svg');
+    expect(url).toBe(`${getBaseUrl()}?model=Tessellations/miura-ori.svg`);
   });
 
   test('should build correct URL for cranes', () => {
     const url = buildPresetUrl('cranes');
-    expect(url).toBe('https://origamisimulator.org/?model=Origami/traditionalCrane.svg');
+    expect(url).toBe(`${getBaseUrl()}?model=Origami/traditionalCrane.svg`);
   });
 
   test('should encode special characters in file paths', () => {

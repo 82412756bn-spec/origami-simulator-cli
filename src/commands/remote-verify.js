@@ -18,7 +18,8 @@
 const path = require('path');
 const fs = require('fs');
 
-const BASE_URL = 'https://origamisimulator.org/';
+const { getBaseUrl, ensureLocalSimServer } = require('../utils/local-sim');
+const BASE_URL = getBaseUrl();
 
 const ERROR_PATTERNS = [
   'Some objects found with the following stroke colors',
@@ -33,6 +34,7 @@ async function verifyRemote(filePath, options = {}) {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
+  await ensureLocalSimServer();
   await page.setViewportSize({ width: 1400, height: 900 });
 
   const consoleErrors = [];

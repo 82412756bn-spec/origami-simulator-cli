@@ -4,7 +4,8 @@
  */
 
 const playwright = require('playwright');
-const BASE_URL = 'https://origamisimulator.org/';
+const { getBaseUrl, ensureLocalSimServer } = require('./local-sim');
+const BASE_URL = getBaseUrl();
 
 /**
  * Launch browser with configurable timeout
@@ -13,6 +14,7 @@ async function launchBrowser(timeout = 60000) {
   const browser = await playwright.chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
+  await ensureLocalSimServer();
   try {
     await page.goto(BASE_URL, { timeout });
   } catch (e) {

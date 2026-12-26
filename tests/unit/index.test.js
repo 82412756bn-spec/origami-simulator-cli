@@ -33,7 +33,7 @@ describe('Exported Constants', () => {
   });
 
   test('should export BASE_URL', () => {
-    expect(exports.BASE_URL).toBe('https://origamisimulator.org/');
+    expect(exports.BASE_URL).toBe(require('../../src/utils/local-sim').getBaseUrl());
   });
 
   test('should export PRESETS array with 27 items', () => {
@@ -121,12 +121,12 @@ describe('buildPresetUrl', () => {
 
   test('should build correct URL for miura-ori', () => {
     const url = buildPresetUrl('miura-ori');
-    expect(url).toBe('https://origamisimulator.org/?model=Tessellations/miura-ori.svg');
+    expect(url).toBe(`${require('../../src/utils/local-sim').getBaseUrl()}?model=Tessellations/miura-ori.svg`);
   });
 
   test('should build correct URL for cranes', () => {
     const url = buildPresetUrl('cranes');
-    expect(url).toBe('https://origamisimulator.org/?model=Origami/traditionalCrane.svg');
+    expect(url).toBe(`${require('../../src/utils/local-sim').getBaseUrl()}?model=Origami/traditionalCrane.svg`);
   });
 
   test('should encode special characters', () => {

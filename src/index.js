@@ -16,7 +16,8 @@ const { registerTemplateCommand } = require('./commands/template');
 const presetCache = require('./utils/preset-cache');
 
 const { VERSION } = require('./version');
-const BASE_URL = 'https://origamisimulator.org/';
+const { getBaseUrl, ensureLocalSimServer } = require('./utils/local-sim');
+const BASE_URL = getBaseUrl();
 
 // Complete preset list from origamisimulator.org
 // Each preset has: id, name, file, category, author
@@ -100,6 +101,7 @@ async function launchBrowser(timeout = 60000) {
   const browser = await playwright.chromium.launch({ headless: true });
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
+  await ensureLocalSimServer();
   try {
     await page.goto(BASE_URL, { timeout });
   } catch (e) {
@@ -195,7 +197,7 @@ program
 
         // If the SVG import settings dialog appears, accept defaults (tolerance 3, curves off)
         const importBtn = page.locator('button:has-text("Import SVG")');
-        if (await importBtn.count() > 0) {
+        if (await importBtn.count() > 0 && await importBtn.first().isVisible()) {
           await importBtn.first().click();
         }
 
@@ -323,7 +325,7 @@ program
           await page.waitForTimeout(1500);
           // SVG import dialog -> accept defaults
           const importBtn = page.locator('button:has-text("Import SVG")');
-          if (await importBtn.count() > 0) await importBtn.first().click();
+          if (await importBtn.count() > 0 && await importBtn.first().isVisible()) await importBtn.first().click();
           await page.waitForTimeout(1500);
           await waitForPageReady(page);
           console.log(`   （preset 来自本地缓存）`);
@@ -1070,6 +1072,7 @@ const { registerLayerOrderCommand } = require('./commands/layer-order');
 const { registerPieceMatchCommand } = require('./commands/piece-match');
 const { registerImportCommand } = require('./commands/fold-import');
 const { registerCpCommand } = require('./commands/cp-edit');
+const { registerSimServeCommand } = require('./commands/sim-serve');
 const {
   registerKawasakiCommand,
   registerMaekawaCommand,
@@ -1105,6 +1108,7 @@ registerLayerOrderCommand(program);
 registerPieceMatchCommand(program);
 registerImportCommand(program);
 registerCpCommand(program);
+registerSimServeCommand(program);
 registerKawasakiCommand(program);
 registerMaekawaCommand(program);
 registerSelfintersectionCommand(program);

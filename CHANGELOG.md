@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.146.0] - 2026-12-26
+
+### feat(local-sim): 全部本地化 —— 本地 OrigamiSimulator 取代 origamisimulator.org
+
+- **`~/.origami/simulator/`**：OrigamiSimulator（MIT，Amanda Ghassaei）静态站副本（去 `.git`）；**`index.html` 里的 Google Analytics gtag 已删**。
+- 新 **`src/utils/local-sim.js`**：`getBaseUrl()`（`ORIGAMI_SIM_BASE` → 本地 `~/.origami/simulator` → 线上兜底）·
+  `ensureLocalSimServer()`（127.0.0.1:8765 懒起静态服 · `unref()` 不挂进程）· `startLocalSimServer({port,unref})` ·
+  `hasLocalSim/isLocal`；env：`ORIGAMI_SIM_BASE` / `ORIGAMI_SIM_DIR` / `ORIGAMI_SIM_PORT`。
+- 5 处 `BASE_URL` → `getBaseUrl()`：`src/index.js` · `utils/browser.js` · `utils/presets.js` · `utils/preset-cache.js` ·
+  `commands/remote-verify.js`（浏览器 launch 前 `ensureLocalSimServer()`）。
+- 新命令 **`origami sim-serve [--check] [--port n]`**（看状态 / 起本地静态服）。
+- **修 bug**：`load --file` / `screenshot` 的 `Import SVG` 按钮只判 `count()>0` 就 click → `.fold` 不弹 SVG 对话框、
+  按钮不可见 → 30s 超时。改成 `isVisible()` 之后才点。
+- 实测：`load --preset cranes` **69s → 8.6s** · `screenshot` 4.5s · **e2e 20/20 通过（67s）**（原来 500s 跑不完）。
+- 测试：BASE_URL 断言改 `getBaseUrl()`（4 个测试文件）· 105 suites / 1162 tests · `typecheck` 0 errors。
+- 数字：commands 50 · srcFiles 175 · srcLines 45,256 · v2.146.0。
+
 ## [2.145.5] - 2026-12-26
 
 ### docs: STATUS 清掉已办事项（oracle / pipeline / tag）+ tag v2.145.4

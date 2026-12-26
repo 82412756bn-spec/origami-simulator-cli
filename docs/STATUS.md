@@ -9,10 +9,10 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.145.5 |
-| commands | 49 |
-| srcFiles | 173 |
-| srcLines | 45080 |
+| version | 2.146.0 |
+| commands | 50 |
+| srcFiles | 175 |
+| srcLines | 45256 |
 | unitSuites | 105 |
 | unitTests | 1162 |
 
@@ -41,7 +41,7 @@
 | 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
 | 编辑 | `cp new/line/bisector/finalize`（最小 CP 编辑器：画折线 → 自动 CP → .fold，v2.143.0）|
 | 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
-| 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` |
+| 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` — **默认走本地 OrigamiSimulator**（`~/.origami/simulator` + 本地静态服 · `sim-serve` 命令 · `ORIGAMI_SIM_BASE/DIR/PORT` env）|
 | 包装线 | `template`（5 盒型）· `dieline`（DXF/PDF/SVG）· `render` · `bind` |
 | 接口 | `serve`（REST）· `mcp`（MCP stdio）|
 
@@ -60,7 +60,7 @@
 ## 技术债（TOP）
 
 - **P0**：~~faceOrders 无独立 oracle~~ → ✅ ORIPA 对照一致（v2.145.1，见 docs/research/2026-12-26-oripa-cli-verification.md）
-- **P1**：e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
+- **P1**：e2e 20/20 通过（本地 sim，67s）；`E2E_OFFLINE=1` 11 passed / 9 skipped· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
 - **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 
 ## 待决策阻塞

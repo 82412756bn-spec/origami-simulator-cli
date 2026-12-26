@@ -25,7 +25,8 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const BASE_URL = 'https://origamisimulator.org/';
+const { getBaseUrl } = require('./local-sim');
+const BASE_URL = getBaseUrl();
 const CACHE_DIR = path.join(os.homedir(), '.origami', 'presets');
 const UA = 'origami-simulator-cli (+https://github.com/82412756bn-spec/origami-simulator-cli)';
 

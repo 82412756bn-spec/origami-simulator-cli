@@ -7,10 +7,11 @@
 jest.mock('playwright', () => require('../mocks/playwright'));
 
 const { launchBrowser, waitForPageReady, navigateTo, getBrowserInfo, BASE_URL } = require('../../src/utils/browser');
+const { getBaseUrl } = require('../../src/utils/local-sim');
 
 describe('Browser Constants', () => {
   test('BASE_URL should be correct', () => {
-    expect(BASE_URL).toBe('https://origamisimulator.org/');
+    expect(BASE_URL).toBe(getBaseUrl());
   });
 });
 

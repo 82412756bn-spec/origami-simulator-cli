@@ -73,6 +73,6 @@ describe('preset-cache · hasCache', () => {
 
   test('assetUrl 用 /assets/ 前缀（根路径实测 404）', () => {
     expect(cache.assetUrl('Origami/traditionalCrane.svg'))
-      .toBe('https://origamisimulator.org/assets/Origami/traditionalCrane.svg');
+      .toBe(`${require('../../src/utils/local-sim').getBaseUrl()}assets/Origami/traditionalCrane.svg`);
   });
 });

@@ -3,7 +3,8 @@
  * These functions handle preset resolution and URL building
  */
 
-const BASE_URL = 'https://origamisimulator.org/';
+const { getBaseUrl } = require('./local-sim');
+const BASE_URL = getBaseUrl();
 
 // Complete preset list from origamisimulator.org
 const PRESETS = [
