@@ -9,7 +9,7 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.146.1 |
+| version | 2.146.2 |
 | commands | 50 |
 | srcFiles | 175 |
 | srcLines | 45256 |
@@ -61,7 +61,7 @@
 
 - **P0**：~~faceOrders 无独立 oracle~~ → ✅ ORIPA 对照一致（v2.145.1，见 docs/research/2026-12-26-oripa-cli-verification.md）
 - **P1**：e2e 20/20 通过（本地 sim，67s）；`E2E_OFFLINE=1` 11 passed / 9 skipped· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
-- **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
+- **P2**：`computeJunctions`「点 flaps 返回 0」**未复现**（dinosaur 点 flap 布局：6 junction / 4 valid，v2.146.1 实测）· vendor 手转需维护
 
 ## 待决策阻塞
 
