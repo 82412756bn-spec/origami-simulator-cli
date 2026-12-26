@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.150.1] - 2026-12-26
+
+### improve(defox): 清晰的 `face-edge-missing` 错误 + 剩余未解类复核
+
+- `buildContext` import 的 catch：若 faces 的边不在 `edges_vertices` 里 → `error:'face-edge-missing'` +
+  `detail:'N face edge(s) not in edges_vertices'`（原来是 `Cannot set properties of undefined`，rebuilt 语料 33 例的症状）
+- **复核结果**：
+  - `--rebuild-faces` 对 import/constraints/cell 三类 45 例 → 修好 **3**（openSinkBase · singlesquaretwist …），
+    其余转 vf-undefined / presolve assign-error / cell precision
+  - `--search` 对 presolve assign-error 11 例 → 只 sample-crane 有效（本来就 ok），其余仍 assign-error（几何不可平折）
+  - 剩余（vf-undefined 不连通面图 · cell precision 7 · constraints 4 · timeout 2）→ 数据形态，非代码可解
+- 110 suites / 1191 tests · typecheck ✅ · v2.150.1。
+
 ## [2.150.0] - 2026-12-26
 
 ### feat(layer-order): `--rebuild-faces` —— vf-undefined 的自动修复尝试（剪悬挂点 + 重建面）

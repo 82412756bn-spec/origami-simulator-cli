@@ -84,6 +84,19 @@ function buildContext(foldData, options = {}) {
   try {
     imported = IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE(doc, 'fold', side);
   } catch (e) {
+    // 诊断：faces 的边不在 edges_vertices 里（rebuilt 语料常见）→ 给个说得清的错误
+    const _evs = new Set((foldData.edges_vertices || []).map(([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`)));
+    let _miss = 0;
+    for (const F of foldData.faces_vertices || []) {
+      for (let i = 0; i < F.length; i++) {
+        const a = F[i], b = F[(i + 1) % F.length];
+        if (!_evs.has(a < b ? `${a}-${b}` : `${b}-${a}`)) _miss++;
+      }
+    }
+    if (_miss > 0) {
+      return { error: { ok: false, stage: 'import', error: 'face-edge-missing',
+        detail: `${_miss} face edge(s) not in edges_vertices` } };
+    }
     return { error: { ok: false, stage: 'import', error: e && e.message ? e.message : String(e) } };
   }
   const [V, VV, EV, EA, EF, FV, FE] = imported;

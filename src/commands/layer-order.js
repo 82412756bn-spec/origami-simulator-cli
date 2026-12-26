@@ -83,7 +83,7 @@ function registerLayerOrderCommand(program) {
             searchedFold = f2;
             r = { ...r2, rebuiltFaces: true };
           } else {
-            r = { ...r, rebuiltFacesTried: true, rebuiltStage: r2.stage, rebuiltError: r2.error };
+            r = { ...r, rebuiltFacesTried: true, rebuiltStage: /** @type {any} */ (r2).stage, rebuiltError: /** @type {any} */ (r2).error };
           }
         }
 
