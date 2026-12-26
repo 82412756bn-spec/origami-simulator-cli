@@ -1,6 +1,6 @@
 ---
 date: 2026-12-26
-source: http://grusfield.com/tsuruta/projects/origamifinder/ + 論文「幼児向け折り紙作品の創作支援システム」(インタラクション2011, int2011-tsuruta.pdf) + 微信文章
+source: http://grusfield.com/tsuruta/projects/origamifinder/ + 論文「幼児向け折り紙作品の創作支援システム」(インタラクション2011, int2011-tsuruta.pdf) + 微信文章 + ~/下载/opfinder_1.0_win/opfinder-1.0/ (1.0 发布包，.class)
 status: reference
 ---
 
@@ -50,10 +50,56 @@ status: reference
 
 ## 不能照搬的
 
-- **闭源**（Java 打包，非开源）→ 只能按论文看算法，**不能**做模块/函数级逆向；
+- **不开源**：发布包是**编译后的 `.class`**（无 Java 源码）；但 `.class` 可读（类/方法签名可解析）→ 可以做**类-方法级**分析（下一节）；
 - 它「≤4 折全枚举」策略在我们要的「任意 CP 生成」上**不成立**（5 折就数千万）。
+
+## 代码级看（2026-12-26 下载 `~/下载/opfinder_1.0_win/opfinder-1.0/` 之后）
+
+**包结构**（68 MB 解压；50 个 `.class`，无 `.java`；本机无 JDK，用 Python 解析 class 文件头/方法表）：
+
+| 包 | 类数 | 关键类 |
+|---|---:|---|
+| `opfinder` | 9 | `OPFinder`（main）· `Config` · `Database`（SQLJet）· `SVGRasterizer`（Batik 光栅化）· `CPoint` · `StringResource_en/ja` |
+| `opfinder.matching` | 6 | `Matching`（基类）· `MomentMatch` · `ColoredMomentMatch` · `ColoredAreaMatch` · `HuMoments` · `OrigamiAreaData` |
+| `opfinder.geom` | 8 | `Diagram` · `Face` · `Edge` · `Halfedge` · `Vertex` · `Vec2D` · `GeomUtil` · `FacialPart` |
+| `opfinder.comp` | 22 | UI：`MainFrame` `MainScreen` `MainToolber` `MainMenu` `RetrievalPanel` `SuggestFrame/SuggestScreen/SuggestMenu` `PrintFrame/PrintPanel` `ColorChooserPanel` `StatusBar` … |
+| `opfinder.file` | 5 | `DATStream` · `ExporterEPS` · `ExporterPNG` · `LoaderString` · `FileFilterEx` |
+
+**关键类 / 方法**（来自字节码的签名表）：
+
+| 类 | 方法 | 作用 |
+|---|---|---|
+| `Database` | `begin() getSize() getData(long) getPrev(long) commit() close()` | SQLJet 打开 `db/*.db`；表 `origami(id, prev, data)` |
+| `matching.Matching` | `compare(Diagram) result() insertSort() calcSumOfArea(PathIterator) calcArea() getCenterTranslate() pathIteratorToPointList() setAngleAndScale()` | 相似度通用机：输入 `Area` vs 候选 `Area` → 旋转/缩放到同框 → 面积差 → 排序 |
+| `matching.MomentMatch` | `compare(Diagram) getPointList() getCentroid() getHuMoments()` | **Hu 矩**（形状矩）匹配；`RetrievalPanel` 里的 `useContourOnly` 走它（"Contour only"）|
+| `matching.ColoredAreaMatch` | `segmentation(Diagram) compare(Diagram)`；字段 `i_whole/i_colored/i_white` × `t_*` | 彩色面/白面/整体三个 `java.awt.geom.Area` 的 `exclusiveOr`（XOR）面积比较；`SuggestScreen` 引用 |
+| `matching.ColoredMomentMatch` | `compare(Diagram)` | 未经任何类引用 → 死代码 |
+| `matching.HuMoments` | `getHuMoments(...) icvCoutourMoments(...)` | 7 个 Hu 矩（OpenCV 风格）|
+| `geom.Diagram` | `fold() setZvalues() setFacesSide() reconstruct() mirroring() turnover() setShapeValue() fitSize() moveToCenterAndRotate() getArea() pickVertex() pickPointOnEdge() …` | 折叠态模型：面/边/半边/顶点 + z 值/正反面；`fold()` 走折叠显示 |
+| `geom.GeomUtil` | `Distance* cross getBisectorVec angle isParallel getCrossPoint* isFaceOverlap ... getUnion` | 几何工具（含面重叠/并集）|
+| `geom.Face/Edge/Halfedge/Vertex` | `Edge.STATE_EDGE/STATE_VALLEY/STATE_MOUNTAIN/STATE_OPEN` | 半边数据结构 + 边状态（谷/山/折痕）|
+| `geom.FacialPart` | `changeSize() updateImage()` + `SVGRasterizer` | 五官 SVG 光栅化贴图 |
+| `comp.RetrievalPanel` | `retrieval(Matching)` · `retrieveMethodSelector()` | 开库 → 逐条 `LoaderString.load` → `compare` → 结果 → `SuggestFrame` |
+| `comp.SuggestFrame` | `setCandidates(...) generatePanels() refresh() exportFile()` | 结果窗口（含 "Folding Process" 标题；取 `prev` 链） |
+
+**4 个库实测（python sqlite3 能直接读；SQLJet 兼容 SQLite）**：
+
+| 文件 | 行数 | 说明 |
+|---|---:|---|
+| `db/1fold.db` | **4** | 与论文表一致 |
+| `db/2fold.db` | **37** | 与论文表一致 |
+| `db/3fold.db` | **1,507** | 论文表 **1,505**（差 2）|
+| `db/4fold.db` | **136,284** | 论文表 **139,844**（差 3,560）|
+
+- 表结构：`origami(id INTEGER PRIMARY KEY, prev INTEGER, data TEXT)`
+- `data` 文本格式：`v x y` 行（顶点）+ `n i1 i2 … in` 行（面）——例如 `1fold.db` 的 4 条是「正方形对折/对角折」的 4 个 2 面形状
+- **`prev` 链已验证**：2fold 的 37 个 prev 全在 1fold、3fold 的 1507 个全在 2fold、4fold 的 136284 个全在 3fold（无悬空）→ **沿 prev 能一路回溯折叠步骤**
+- **枚举（建库）不在 1.0 版里**：`grep` 类里没有任何 database generator；论文也明说「別のデータベースを生成する機能は実装されていません」→ **只有检索，没有生成**
+
+**要更正的一句**：之前我写「闭源 → 不能做模块/函数级逆向」不准确 —— 发布包里带 `.class`，**能读到类/方法签名**（本次已做）；
+但没有源码、没有 JDK，读不了「算法细节/反编译」级别（需要 CFR/Procyon 之类的反编译器）。
 
 ## 与旧调研的关系
 
 `11-software-module-survey.md` 里 OrigamiPieceFinder 只有**一行**（`| 11 | Origami Piece Finder | Java | 作品检索 | 形状匹配 |`）——
-**没有**前后端 / 模块（函数）级分析；本文是第一次补到「算法级」。
+**没有**前后端 / 模块（函数）级分析；本文是第一次补到「算法级 + 类/方法级」。

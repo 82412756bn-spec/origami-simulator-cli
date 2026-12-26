@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.12] - 2026-12-26
+
+### docs(research): OrigamiPieceFinder 代码级补充（`~/下载/opfinder_1.0_win/opfinder-1.0/`）
+
+- 发布包：50 个 `.class`（无 `.java`，本机无 JDK → Python 解析 class 文件头/方法表）。
+- 包结构：`opfinder` 9 · `opfinder.matching` 6 · `opfinder.geom` 8 · `opfinder.comp` 22（Swing UI）· `opfinder.file` 5。
+- 关键类：`Database`（SQLJet，`origami(id,prev,data)`）· `Matching`（`compare/insertSort/calcSumOfArea/setAngleAndScale`）·
+  `MomentMatch`（Hu 矩，RetrievalPanel 用）· `ColoredAreaMatch`（whole/colored/white Area XOR）· `ColoredMomentMatch`（死代码）·
+  `HuMoments` · `Diagram`（`fold/setZvalues/setFacesSide/reconstruct/…`）· `GeomUtil` · `RetrievalPanel.retrieval`。
+- **4 个 db 用 sqlite3 直读**：1fold **4** · 2fold **37** · 3fold **1,507** · 4fold **136,284**
+  （论文表 4 / 37 / 1,505 / 139,844 → 3fold 差 2、4fold 差 3,560）。
+  `data` = `v x y` + `n i j k` 行；**prev 链 100% 可达**（无悬空）→ 可回溯折叠步骤。
+- 枚举（建库）**不在 1.0**（无 generator 类 + 论文自述未实现）→ 只有检索。更正旧说法：`.class` 可做**类-方法级**（无源码）。
+- 更新 `docs/research/2026-12-26-origami-piece-finder.md`（source 加本机路径）。
+
 ## [2.137.11] - 2026-12-26
 
 ### docs(research): OrigamiPieceFinder 1.0 研究（旧调研只有一行 → 补齐到算法级）
