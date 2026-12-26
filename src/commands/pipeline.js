@@ -176,7 +176,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
 
   const nonEmpty = (p) => !!p && fs.existsSync(p) && fs.statSync(p).size > 0;
   const deliverOk = !!deliver && !!deliver.artifacts &&
-    nonEmpty(deliver.artifacts.animation) && nonEmpty(deliver.artifacts.steps) && nonEmpty(deliver.artifacts.preview);
+    nonEmpty(deliver.artifacts.animation) && nonEmpty(deliver.artifacts.steps) && nonEmpty(deliver.artifacts.stepsMd) && nonEmpty(deliver.artifacts.preview);
 
   const gates = [
     gate('G1 input', true, `${inputPath} (${(foldData.vertices_coords || []).length}V / ${(foldData.edges_vertices || []).length}E)`),
@@ -190,7 +190,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
       : (autoSolve && !autoSolve.faceOrders.ok
         ? `N/A (no faceOrders; layer-order failed: ${autoSolve.faceOrders.stage}: ${autoSolve.faceOrders.error})`
         : 'N/A (no faceOrders)')),
-    gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
+    gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · stepsMd ${deliver.bytes.stepsMd}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 
   const passed = gates.every((g) => g.ok);

@@ -20,6 +20,7 @@ describe('Pipeline chain (e2e) — input → solve-mv/layer-order → deliver/3D
     const files = fs.readdirSync(dir);
     expect(files.some((f) => f.endsWith('.animation.svg'))).toBe(true);
     expect(files.some((f) => f.endsWith('.steps.svg'))).toBe(true);
+    expect(files.some((f) => f.endsWith('.steps.md'))).toBe(true);
     expect(files.some((f) => f.endsWith('.preview.html'))).toBe(true);
     expect(files.some((f) => f.endsWith('.3d.html'))).toBe(true);
     fs.rmSync(dir, { recursive: true, force: true });

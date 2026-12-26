@@ -116,6 +116,16 @@ describe('deliver command (v2.60.0)', () => {
     expect(steps).toContain('步骤 1');
     expect(steps).toContain('步骤 2');
 
+    // 分步解说稿（steps.md — 文字解说，和 steps.svg 同批 stepIndices）
+    expect(report.artifacts.stepsMd).toBe(path.join(dir, 'birdBase.steps.md'));
+    expect(fs.existsSync(report.artifacts.stepsMd)).toBe(true);
+    expect(fs.statSync(report.artifacts.stepsMd).size).toBe(report.bytes.stepsMd);
+    const md = fs.readFileSync(report.artifacts.stepsMd, 'utf8');
+    expect(md).toContain('# birdBase — 折叠步骤（文字解说）');
+    expect((md.match(/^## 步骤 \d+/gm) || []).length).toBe(2);
+    expect(md).toContain('目标折角');
+    expect(md).toContain('折叠深度');
+
     // Preview page exists, matches reported bytes, and links the sibling files
     expect(report.artifacts.preview).toBe(path.join(dir, 'birdBase.preview.html'));
     expect(fs.existsSync(report.artifacts.preview)).toBe(true);
@@ -242,5 +252,18 @@ describe('deliver command (v2.60.0)', () => {
     const dedup = pickStepIndices(3, 5);
     expect(dedup.length).toBe(3);
     expect(new Set(dedup).size).toBe(3);
+  });
+
+  test('buildStepsMarkdown: 步骤数 = steps、含目标折角/折叠深度', () => {
+    const { buildFrames, buildStepsMarkdown } = require('../../src/commands/deliver');
+    const fold = JSON.parse(fs.readFileSync(TEMPLATE, 'utf8'));
+    const frames = buildFrames(fold, { frames: 6 });
+    const md = buildStepsMarkdown(frames, { steps: 3, title: 't' });
+
+    expect(md).toContain('# t — 折叠步骤（文字解说）');
+    expect((md.match(/^## 步骤 \d+/gm) || []).length).toBe(3);
+    expect(md).toContain('目标折角');
+    expect(md).toContain('折叠深度');
+    expect(md).toContain('离开平面的顶点');
   });
 });

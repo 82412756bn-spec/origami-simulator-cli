@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.148.0] - 2026-12-26
+
+### feat(deliver): 分步解说稿 `steps.md`（G-OUTPUT-DELIVER done）+ G-* 定档
+
+- `deliver` 新增 **`<base>.steps.md`**（文字解说，与 steps.svg 同批 `stepIndices`）：头（顶点/面/边 · 目标折角 M/V ·
+  取样）；每步写「折叠深度 max|z| · 离开平面的顶点数 · 本步新增顶点」。
+  新增 `buildStepsMarkdown(frames, options)`（导出）；report 加 `artifacts.stepsMd` / `bytes.stepsMd`；
+  pipeline **G6 deliver** 现在要求 stepsMd 非空并在 detail 里带其字节数。
+- 测试：`deliver.test.js` +2（steps.md 断言 · buildStepsMarkdown 直测）；`pipeline-chain` e2e 加 `.steps.md` 断言。
+- **G-\* 定档**（`docs/GOALS.md`）：G-INPUT · G-SOLVER-MV · G-SOLVER-FO · G-OUTPUT-FOLD · G-OUTPUT-DELIVER ·
+  G-PIPELINE → **done**；G-SOLVER-GLOBAL 仍 partial（Akitaya → backlog）。
+- 105 suites / 1165 tests · e2e 22 · typecheck 0 · v2.148.0。
+
 ## [2.147.0] - 2026-12-26
 
 ### decide + test: 12 周路线重排 · 全链 e2e · Akitaya→backlog · dinosaur 冻结 · defox re-vendor

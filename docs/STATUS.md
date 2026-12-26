@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.147.0 |
+| version | 2.148.0 |
 | commands | 50 |
 | srcFiles | 175 |
-| srcLines | 45260 |
+| srcLines | 45325 |
 | unitSuites | 105 |
-| unitTests | 1164 |
+| unitTests | 1165 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -40,7 +40,7 @@
 | 输入 | `import`（`.svg` / `.cp` → FOLD，v2.138.0）|
 | 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
 | 编辑 | `cp new/line/bisector/finalize`（最小 CP 编辑器：画折线 → 自动 CP → .fold，v2.143.0）|
-| 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
+| 交付/出图 | `deliver`（animation.svg/steps.svg/**steps.md**/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
 | 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` — **默认走本地 OrigamiSimulator**（`~/.origami/simulator` + 本地静态服 · `sim-serve` 命令 · `ORIGAMI_SIM_BASE/DIR/PORT` env）|
 | 包装线 | `template`（5 盒型）· `dieline`（DXF/PDF/SVG）· `render` · `bind` |
 | 接口 | `serve`（REST）· `mcp`（MCP stdio）|

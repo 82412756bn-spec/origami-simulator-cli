@@ -295,6 +295,62 @@ function buildStepsSvg(frames, options = {}) {
   };
 }
 
+/**
+ * buildStepsMarkdown — 「分步解说稿」（文字；和 steps.svg 同一批 stepIndices 帧）
+ * 每步写：折叠进度 %、折角（平均/最大）、已动折线数、本步新动的折线（边号+赋值+角度）。
+ */
+function buildStepsMarkdown(frames, options = {}) {
+  const steps = options.steps || DEFAULTS.steps;
+  const title = options.title || '折叠步骤';
+  const indices = options.stepIndices || pickStepIndices(frames.length, steps);
+  const n = frames.length;
+  const f0 = frames[0] || {};
+  const EA = f0.edges_assignment || [];
+  const ang0 = f0.edges_foldAngle || [];
+
+  // 目标折角（按赋值汇总）: M / V
+  const byA = {};
+  for (let i = 0; i < EA.length; i++) {
+    const a = EA[i];
+    if (a !== 'M' && a !== 'V') continue;
+    (byA[a] = byA[a] || []).push(Math.round(ang0[i] || 0));
+  }
+  const angStr = Object.entries(byA)
+    .map(([k, arr]) => `${k} ${arr.length} 条（${[...new Set(arr)].join('/')}°）`).join(' · ');
+  const hist = {};
+  for (const a of EA) hist[a] = (hist[a] || 0) + 1;
+  const histStr = Object.entries(hist).map(([k, v]) => `${k} ${v}`).join(' · ');
+
+  const lines = [];
+  lines.push(`# ${title} — 折叠步骤（文字解说）`);
+  lines.push('');
+  lines.push(`- 顶点 ${(f0.vertices_coords || []).length} · 面 ${(f0.faces_vertices || []).length} · 边 ${EA.length}（${histStr}）`);
+  lines.push(`- 目标折角：${angStr || '（无 M/V 折痕）'}`);
+  lines.push(`- 取样：${n} 帧 → ${indices.length} 步（与 steps.svg 图解一一对应）`);
+  lines.push('');
+
+  let prev = new Set();
+  indices.forEach((frameIdx, j) => {
+    const fr = frames[frameIdx] || {};
+    const zs = (fr.vertices_coords || []).map((p) => Math.abs(Number(p[2]) || 0));
+    const zmax = zs.length ? Math.max(...zs) : 0;
+    const moved = [];
+    for (let i = 0; i < zs.length; i++) if (zs[i] > 1e-6) moved.push(i);
+    const newOnes = moved.filter((i) => !prev.has(i));
+    const pct = n > 1 ? Math.round((frameIdx * 100) / (n - 1)) : 100;
+
+    lines.push(`## 步骤 ${j + 1} · ${pct}%（帧 ${frameIdx + 1}/${n}）`);
+    lines.push(`- 折叠深度：max |z| = ${zmax.toFixed(3)}`);
+    lines.push(`- 离开平面的顶点：${moved.length} / ${zs.length}`
+      + (newOnes.length ? ` · 本步新增：${newOnes.map((i) => '#' + i).join(' ')}` : ''));
+    lines.push('');
+    prev = new Set(moved);
+  });
+  lines.push('> 说明：OrigamiSimulator 是「所有折线同时折」；这里的「步」是按折叠进度等分取样的教学切片（与 steps.svg 同批帧）。');
+  lines.push('');
+  return lines.join('\n');
+}
+
 // ────────────────────────────────────────────────────────────────────────
 // folding frames (reuse the repo's simulators)
 // ────────────────────────────────────────────────────────────────────────
@@ -683,6 +739,11 @@ async function deliverFold(foldData, fullPath, options = {}) {
   const stepsPath = path.join(outputDir, `${base}.steps.svg`);
   fs.writeFileSync(stepsPath, stepsSvgRes.svg, 'utf8');
 
+  // 分步解说稿（文字；和 steps.svg 同批 stepIndices 帧）
+  const stepsMd = buildStepsMarkdown(frames, { steps: options.steps, title, stepIndices: stepsSvgRes.stepIndices });
+  const stepsMdPath = path.join(outputDir, `${base}.steps.md`);
+  fs.writeFileSync(stepsMdPath, stepsMd, 'utf8');
+
   let videoPath = null;
   let videoInfo = null;
   let videoError = null;
@@ -703,6 +764,7 @@ async function deliverFold(foldData, fullPath, options = {}) {
     crease: fs.existsSync(creasePath) ? path.basename(creasePath) : null,
     animation: path.basename(animPath),
     steps: path.basename(stepsPath),
+    stepsMd: path.basename(stepsMdPath),
     video: videoPath ? path.basename(videoPath) : null,
   };
   const previewPath = path.join(outputDir, `${base}.preview.html`);
@@ -744,12 +806,14 @@ async function deliverFold(foldData, fullPath, options = {}) {
     artifacts: {
       animation: animPath,
       steps: stepsPath,
+      stepsMd: stepsMdPath,
       video: videoPath,
       preview: previewPath,
     },
     bytes: {
       animation: Buffer.byteLength(animSvg, 'utf8'),
       steps: Buffer.byteLength(stepsSvgRes.svg, 'utf8'),
+      stepsMd: Buffer.byteLength(stepsMd, 'utf8'),
       video: videoPath ? fs.statSync(videoPath).size : null,
       preview: Buffer.byteLength(previewHtml, 'utf8'),
     },
@@ -936,6 +1000,7 @@ module.exports = {
   buildPreviewHtml,
   buildAnimationSvg,
   buildStepsSvg,
+  buildStepsMarkdown,
   buildFrames,
   buildVideoHtml,
   pickStepIndices,
