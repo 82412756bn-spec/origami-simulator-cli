@@ -70,7 +70,7 @@ class FoldAnalyzer {
       schemaVersion: '2.10',
       basic: this.basicAnalysis(),
       structure: this.structureAnalysis(),
-      validation: this.validateFlatFoldability(options),
+      validation: this.validateFlatFoldability(),
       symmetry: this.detectSymmetry(options),
       classification: this.classifyPattern(options),
       quality: this.qualityAnalysis(),
@@ -298,6 +298,7 @@ class FoldAnalyzer {
     rotational.sort((a, b) => b.n - a.n);
     const keptRotational = rotational.length > 0 ? [rotational[0]] : [];
 
+    /** @type {Array<{type:string, n?:number, axis?:number, residual:number, tolerance:number}>} */
     const symmetries = keptRotational.map(({ n, residual }) => ({
       type: 'rotational',
       n,
@@ -770,13 +771,20 @@ class FoldAnalyzer {
    *   source: 'explicit' | 'implicit-3d' | 'implicit-fold' | 'flat',
    *   faceCount: number,
    *   minLayer: number, maxLayer: number, nestingDepth: number, avgLayer: number,
-   *   facesPerLayer: Object<number, number>,
+   *   facesPerLayer: Record<number, number>,
    *   maxOverlap: number,           // spatial nesting (1+)
    *   hasExplicitOrders: boolean,
-   *   notes: string[]
+   *   notes: string[],
+   *   faceOrders?: number[]
    * }}
    */
   analyzeLayers() {
+    /** @type {{
+     *   source: 'explicit' | 'implicit-3d' | 'implicit-fold' | 'flat',
+     *   faceCount: number, minLayer: number, maxLayer: number, nestingDepth: number,
+     *   avgLayer: number, facesPerLayer: Record<number, number>, maxOverlap: number,
+     *   hasExplicitOrders: boolean, notes: string[], faceOrders?: number[]
+     * }} */
     const result = {
       source: 'flat',
       faceCount: this.faces.length,
@@ -2380,7 +2388,7 @@ class FoldAnalyzer {
    *   loopCount: number,
    *   outerBoundaryCount: number,
    *   holeCount: number,
-   *   loops: Array<{...}>,
+   *   loops: Array<object>,
    *   notes: string[]
    * }}
    */
@@ -2456,6 +2464,11 @@ class FoldAnalyzer {
    * }}
    */
   analyzeFaceNormals() {
+    /** @type {{
+     *   faceCount:number, degenerateFaces:number[], normalMagnitudes:number[],
+     *   signedAreaSum:[number,number,number], totalArea:number,
+     *   divergenceRatio:number, consistent:boolean, notes:string[]
+     * }} */
     const result = {
       faceCount: 0,
       degenerateFaces: [],
@@ -3219,4 +3232,3 @@ class FoldAnalyzer {
 }
 
 module.exports = { FoldAnalyzer };
-module.exports.FoldAnalyzer = FoldAnalyzer;

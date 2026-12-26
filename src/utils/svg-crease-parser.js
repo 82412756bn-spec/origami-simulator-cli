@@ -95,7 +95,7 @@ function parsePathData(d) {
 
     if (upper === 'M' || upper === 'L' || upper === 'T') {
       const x = relative ? current[0] + num : num;
-      const y = relative ? current[1] + parseFloat(tokens[++i] || 0) : parseFloat(tokens[++i] || 0);
+      const y = relative ? current[1] + parseFloat(tokens[++i] || '0') : parseFloat(tokens[++i] || '0');
       current = [x, y];
       points.push([x, y]);
       // subsequent implicit line-tos after an M

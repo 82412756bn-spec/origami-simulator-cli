@@ -18,6 +18,9 @@
   "include": [
     "src/types/**/*.d.ts",
     "src/utils/face-orders.js",
-    "src/utils/piece-match.js"
+    "src/utils/piece-match.js",
+    "src/utils/crease-pattern-2d.js",
+    "src/utils/svg-crease-parser.js",
+    "src/utils/fold-analyzer.js"
   ]
 }

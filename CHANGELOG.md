@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.143.1] - 2026-12-26
+
+### chore(types): TS 类型债 −22 errors；`tsconfig include` 扩到 6 模块 + tag v2.143.0
+
+- 修 checkJs 错误（均为 JSDoc 类型标注，无行为改动）：`fold-analyzer.js` 17 · `crease-pattern-2d.js` 3 · `svg-crease-parser.js` 2
+  - `validateFlatFoldability(options)` 调用去掉多余实参；`detectSymmetry` 的 `symmetries` 加 JSDoc（含 `axis`）；
+    `analyzeLayers` 的 `result` 加 JSDoc（含 `faceOrders?`）· `facesPerLayer: Record<number,number>`；
+    `analyzeHoles` 的 `Array<{...}>` → `Array<object>`；`analyzeFaceNormals` result 加 JSDoc（`signedAreaSum` 元组）；
+    删掉重复的 `module.exports.FoldAnalyzer`；
+    `checkLocalFlatFoldability`：`sk.skippedOddValence` 断言 any（`/** @type {any} */`）· `d.m/d.v` → `d.M/d.V`
+    （此前读的是不存在的字段 → undefined）；`svg-crease-parser`：`parseFloat(tokens[++i] || 0)` → `'0'`
+  - `tsconfig include` 扩到 `src/types` + 5 模块（`face-orders` · `piece-match` · `crease-pattern-2d` · `svg-crease-parser` · `fold-analyzer`）
+    → `npm run typecheck` 通过；全量 src `checkJs` 基线 **346 → 336 errors**。
+- **tag `v2.143.0`**（annotated，已 push）：master 自 v2.71.5 之后首个 tag（`v2.127.0` 仍只在 chore 分支）。
+- 105 suites / 1162 tests 全过；`STATUS` P1 去掉「tag 落后」；srcLines 44,982 · v2.143.1。
+
 ## [2.143.0] - 2026-12-26
 
 ### feat(cp): 最小 CP 编辑器 `origami cp`（G-INPUT `todo → partial`）

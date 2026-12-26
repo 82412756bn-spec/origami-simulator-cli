@@ -446,7 +446,7 @@ function checkLocalFlatFoldability(foldData, options = {}) {
       checked: sk.totalChecked,
       passCount: sk.withinTolerance,
       failCount: sk.outOfTolerance,
-      skippedOddValence: sk.skippedOddValence || 0,
+      skippedOddValence: /** @type {any} */ (sk).skippedOddValence || 0,
       failures: (sk.topDeviations || []).map((d) => ({
         vertex: d.vertex,
         deviation: d.deviation,
@@ -461,8 +461,8 @@ function checkLocalFlatFoldability(foldData, options = {}) {
       failures: (sm.topDeviations || []).map((d) => ({
         vertex: d.vertex,
         deviation: d.deviation,
-        m: d.m,
-        v: d.v,
+        m: d.M,
+        v: d.V,
       })),
     };
     return {
