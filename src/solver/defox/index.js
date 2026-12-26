@@ -69,8 +69,16 @@ function buildContext(foldData, options = {}) {
   const side = options.side !== false;
   ensureBuilt();
 
-  const origFaces = Array.isArray(foldData.faces_vertices) ? foldData.faces_vertices : null;
-  const doc = JSON.stringify(foldData);
+  // `faces_vertices: []`（空数组）会让 DEFOX IO 走「有 faces」分支 → FV[0] undefined → 崩。
+  // 按「没有 faces」处理（删掉这个 key，让 IO 自己按边重建）。
+  const hasFaces = Array.isArray(foldData.faces_vertices) && foldData.faces_vertices.length > 0;
+  const origFaces = hasFaces ? foldData.faces_vertices : null;
+  let docObj = foldData;
+  if (Array.isArray(foldData.faces_vertices) && foldData.faces_vertices.length === 0) {
+    docObj = { ...foldData };
+    delete docObj.faces_vertices;
+  }
+  const doc = JSON.stringify(docObj);
 
   const imported = IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE(doc, 'fold', side);
   const [V, VV, EV, EA, EF, FV, FE] = imported;

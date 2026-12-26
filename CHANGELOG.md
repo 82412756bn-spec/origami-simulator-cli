@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.142.0] - 2026-12-26
+
+### fix(defox): 空 `faces_vertices: []` 崩 + 大图（flat-crane 1069 FO）进单测
+
+- **修 bug**：`faces_vertices: []`（空数组）→ DEFOX `io.js` 走「有 faces」分支 → `FV[0]` undefined → `M.expand` 崩。
+  `buildContext` 现在把空数组当「没有 faces」（删 key 让 IO 按边重建）。实测 `flat-crane.fold`（64V/133E，faces []）
+  不再 throw → `presolve assign-error`（合理结论）。
+- **大图单测**：新增 `tests/fixtures/flat-crane.cp`（3461 B，来自 origami-simulator 预设 flat-crane.svg）+
+  `tests/unit/defox-big-graph.test.js`：`cpToFold` → `dropFacetEdges` → `computeFaceOrders` → **FO 1069**（333 ms）；
+  另测空 faces 不崩。
+- `tests/fixtures/` 新目录（第一个 fixture）。
+- **TS 探针**：把 `crease-pattern-2d.js` / `svg-crease-parser.js` 加进 `tsconfig include` 会带出 `fold-analyzer` 的 17 个
+  错误（合计 22）→ 本轮**不扩**，留类型债（`tsconfig include` 仍 = types + 2 模块）。
+- 测试 **104 suites / 1156 tests** 全过；`STATUS` 去掉「大图未进单测」债项；srcLines 44,671 · v2.142.0。
+
 ## [2.141.0] - 2026-12-26
 
 ### fix(defox): F（facet）线兼容性 — `layer-order --drop-f`（`dropFacetEdges`）

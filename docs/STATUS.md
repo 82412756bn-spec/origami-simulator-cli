@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.141.0 |
+| version | 2.142.0 |
 | commands | 48 |
 | srcFiles | 171 |
-| srcLines | 44663 |
-| unitSuites | 103 |
-| unitTests | 1154 |
+| srcLines | 44671 |
+| unitSuites | 104 |
+| unitTests | 1156 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -59,7 +59,7 @@
 ## 技术债（TOP）
 
 - **P0**：faceOrders 无独立 oracle
-- **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层起步**（v2.138.0）：`tsconfig include` 只含 `src/types` + 2 个零错误模块；全量 src `checkJs` 基线 **346 errors** 待逐清
+- **P1**：`tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层起步**（v2.138.0）：`tsconfig include` 只含 `src/types` + 2 个零错误模块；全量 src `checkJs` 基线 **346 errors** 待逐清
 - **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 
 ## 待决策阻塞
