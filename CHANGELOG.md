@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.13] - 2026-12-26
+
+### docs(research): OrigamiPieceFinder 的 Gitee 汉化仓库核查
+
+- clone `https://gitee.com/wenchengzhiyi/origami-piece-finder-zh` → `/tmp/origami-piece-finder-zh`（35 MB，2 commits，2026-10-14）
+- **也没有源码**：`opfinder_1.0_win.zip`（2011 原版 13 MB）+ `OrigamiPieceFinder1.0-汉化定版.jar`（5 MB fat-jar，3696 条）+ docs/许可/截图
+- 「汉化」= 只改 4 个 class（2026-06-08）：`StringResource_en`(3397→3362) · `SuggestFrame`(13060→13123) ·
+  `PrintFrame`(7893→7929) · `MainFrame`(5273→5273)；机制 = 启动固定 `-Duser.language=en`，加载被改成中文的 `StringResource_en`
+- 授权：原软件**无开源许可**，README 写「仅供学习、研究、个人使用，严禁商用」
+- 小坑记进笔记：README 推荐的 `opfinder_1.0_win.zip` 是 **2011 原版（未汉化）**，中文界面在 `汉化定版.jar` 里
+- 更新 `docs/research/2026-12-26-origami-piece-finder.md`（source 加 gitee URL + 新节）
+
 ## [2.137.12] - 2026-12-26
 
 ### docs(research): OrigamiPieceFinder 代码级补充（`~/下载/opfinder_1.0_win/opfinder-1.0/`）

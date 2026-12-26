@@ -1,6 +1,6 @@
 ---
 date: 2026-12-26
-source: http://grusfield.com/tsuruta/projects/origamifinder/ + 論文「幼児向け折り紙作品の創作支援システム」(インタラクション2011, int2011-tsuruta.pdf) + 微信文章 + ~/下载/opfinder_1.0_win/opfinder-1.0/ (1.0 发布包，.class)
+source: http://grusfield.com/tsuruta/projects/origamifinder/ + 論文「幼児向け折り紙作品の創作支援システム」(インタラクション2011, int2011-tsuruta.pdf) + 微信文章 + ~/下载/opfinder_1.0_win/opfinder-1.0/ (1.0 发布包，.class) + https://gitee.com/wenchengzhiyi/origami-piece-finder-zh
 status: reference
 ---
 
@@ -98,6 +98,32 @@ status: reference
 
 **要更正的一句**：之前我写「闭源 → 不能做模块/函数级逆向」不准确 —— 发布包里带 `.class`，**能读到类/方法签名**（本次已做）；
 但没有源码、没有 JDK，读不了「算法细节/反编译」级别（需要 CFR/Procyon 之类的反编译器）。
+
+## Gitee 汉化仓库（2026-12-26 clone：`https://gitee.com/wenchengzhiyi/origami-piece-finder-zh`）
+
+clone 在 `/tmp/origami-piece-finder-zh`（35 MB，2 个 commit，全是 2026-10-14 的发布提交）。
+
+**内容 —— 也是没有源码**（只有 bin 件 + 文档）：
+
+| 文件 | 说明 |
+|---|---|
+| `opfinder_1.0_win.zip` 13 MB | **原版 2011** 完整包（class 日期 2011-11-07，与官网下的 zip 一致）——注意：不是汉化版 |
+| `OrigamiPieceFinder1.0-汉化定版.jar` 5 MB | 汉化版单文件 fat-jar（3696 个条目，内含 batik/sqljet/vecmath 依赖）|
+| `docs/使用说明.txt` · `README.md` · `licenses/`（Batik Apache 2.0 · SQLJet LGPL 2.1）· `界面截图.png` | 说明 / 许可 / 截图 |
+
+**「汉化」到底改了什么**（对比 jar 与原版 class 的日期/大小）——只有 4 个 class（2026-06-08）：
+
+| class | 大小 原→汉化 |
+|---|---|
+| `opfinder/StringResource_en.class` | 3397 → **3362**（英文资源包翻成中文）|
+| `opfinder/comp/SuggestFrame.class` | 13060 → 13123 |
+| `opfinder/comp/PrintFrame.class` | 7893 → 7929 |
+| `opfinder/comp/MainFrame.class` | 5273 → 5273 |
+| （`StringResource_ja.class` 4090 → 未变）| |
+
+- 机制：启动脚本固定 `-Duser.language=en -Duser.country=US` → JVM 仍加载 `StringResource_en`，只是那个资源包的内容被改成了中文（README 自己写了这一点）。
+- 授权：原软件**无开源许可**；README 写明「仅供学习、研究与个人使用，**严禁用于商业用途**」；版权归原作者（"Copyright (C) 2012–2013 Jun Mitani / Sozozo Inoue / et al."，据该 README）。
+- ⚠️ 小坑：README 说「方式一 完整便携包（推荐）下载 `opfinder_1.0_win.zip`」——但**该 zip 是 2011 原版**（未汉化）；要中文界面得用那个 `汉化定版.jar`。
 
 ## 与旧调研的关系
 
