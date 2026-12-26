@@ -16,6 +16,7 @@
 | maekawa（有检查的 20 个文件） | 全过 9 · 合计 866/1383 |
 | solve-mv feasible | 5/25 |
 | layer-order ok | 4/25 |
+| layer-order `--search` ok | 6/25 |
 | pipeline PASS / FAIL | **19 / 6** |
 | pipeline `--auto-solve` PASS / FAIL | 21 / 4 |
 
@@ -119,7 +120,7 @@ node scripts/official-baseline.js --twice
 
 ## layer-order 失败根因（2026-12-26 调查）
 
-现状：`layer-order` **4/25** ok（v2.158.0 起 vf-undefined 自动 rebuild 救回 1 个）。剩余 21 个失败三类：
+现状：`layer-order` **4/25** ok；加 `--search`（换 M/V 赋值重试）→ **6/25**（救回 bird-base tried=11 · waterbomb-base tried=1）。
 
 | 类 | 数量 | 根因 / 实测 |
 |---|---:|---|
@@ -127,5 +128,5 @@ node scripts/official-baseline.js --twice
 | `presolve:assign-error` | 4 | DEFOX `taco-tortilla` 冲突（flat-crane: `faces:[49,48,64] conflict:[6,9,42]`）—— Kawasaki 42/42 · Maekawa 42/42 都过，但 DEFOX 的额外层序约束仍不满足 |
 | `constraints` 崩 | 2 | `add_constraint` 里 `BI.get(pair)` 为 undefined → 读 `undefined[type]` 抛错（flapping-bird / polygami-cross）；临时跳过 → 变 presolve assign-error（不解决）|
 
-其他试过：`dedupeVertices`（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 仍是这三类之一（cranes eps 0.01 → presolve assign-error）
-（v2.159.0 起 DEFOX 的 constraints 阶段错误对象里多带 `stack` 字段，便于以后定位）
+其他试过：`dedupeVertices`（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 仍是这三类之一（cranes eps 0.01 → presolve assign-error）；
+DEFOX 的 constraints 阶段错误对象里带 `stack` 字段（前 6 行）便于以后定位

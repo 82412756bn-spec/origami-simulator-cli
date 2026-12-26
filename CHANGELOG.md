@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.160.0] - 2026-12-26
+
+### feat(baseline): 加 layer-order --search 维度 → 6/25（无 search 4/25）
+
+- `scripts/official-baseline.js`：每个文件多跑一次 `layer-order <fold> --json --search`
+  （换 M/V 赋值重试，G-SOLVER-GLOBAL），结果记入 `row.layerOrderSearch` / `summary.layerOrderSearchOk`
+- 基线实测：**layerOrderSearchOk 6/25**（比 `layerOrderOk` 4/25 多 2：
+  bird-base `searched=true tried=11` · waterbomb-base `searched=true tried=1`）
+- 其余指标不变：pipeline PASS 19/25 · auto-solve PASS 21/25 · solve-mv 5/25
+- docs/OFFICIAL-BASELINE.md 增 `layer-order --search ok` 行
+- 108 suites / 1170 tests 全过 · doc-check ✅ · v2.160.0
+
 ## [2.159.0] - 2026-12-26
 
 ### chore(diag): layer-order 失败根因调查落档 + DEFOX constraints 错误带 stack

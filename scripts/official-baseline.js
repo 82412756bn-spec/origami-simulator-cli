@@ -115,6 +115,12 @@ function main() {
     row.layerOrder = lo.json ? { ok: !!lo.json.ok, stage: lo.json.stage || null, error: lo.json.error || null }
       : { fail: true, status: lo.status, err: lo.err };
 
+    // layer-order --search（换 M/V 赋值重试；G-SOLVER-GLOBAL）
+    const loS = runCli(['layer-order', foldPath, '--json', '--search']);
+    row.layerOrderSearch = loS.json ? { ok: !!loS.json.ok, searched: !!loS.json.searched, tried: loS.json.tried || null,
+      stage: loS.json.stage || null, error: loS.json.error || null }
+      : { fail: true, status: loS.status, err: loS.err };
+
     const pOut = path.join(tmpRoot, 'pipeline', name);
     const pl = runCli(['pipeline', foldPath, '--json', '--frames', '2', '--steps', '1', '-o', pOut]);
     row.pipeline = pl.json ? {
@@ -163,6 +169,7 @@ function main() {
     },
     solveMvFeasible: c((r) => r.solveMv && r.solveMv.feasible === true),
     layerOrderOk: c((r) => r.layerOrder && r.layerOrder.ok === true),
+    layerOrderSearchOk: c((r) => r.layerOrderSearch && r.layerOrderSearch.ok === true),
     pipelineVerdicts: {
       PASS: c((r) => r.pipeline && r.pipeline.verdict === 'PASS'),
       FAIL: c((r) => r.pipeline && r.pipeline.verdict === 'FAIL'),
@@ -185,7 +192,7 @@ function main() {
   if (COMPARE && fs.existsSync(COMPARE)) {
     const prev = JSON.parse(fs.readFileSync(COMPARE, 'utf8'));
     console.log('\n=== COMPARE vs', COMPARE, '===');
-    for (const k of ['cliImportOk', 'convertOk', 'validateOk', 'solveMvFeasible', 'layerOrderOk']) {
+    for (const k of ['cliImportOk', 'convertOk', 'validateOk', 'solveMvFeasible', 'layerOrderOk', 'layerOrderSearchOk']) {
       if (prev[k] !== summary[k]) console.log(`  ${k}: ${prev[k]} → ${summary[k]} (Δ ${summary[k] - prev[k]})`);
       else console.log(`  ${k}: ${prev[k]} (unchanged)`);
     }
