@@ -169,7 +169,7 @@ describe('dieline command supports dxf and pdf formats', () => {
   const { spawn } = require('child_process');
   const CLI_PATH = path.join(__dirname, '../../src/index.js');
   const PROJECT_ROOT = path.join(__dirname, '../..');
-  const HYPAR = path.join(PROJECT_ROOT, 'hypar.fold');
+  const HYPAR = path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold');
 
   function cli(args) {
     return new Promise((resolve) => {

@@ -6,6 +6,7 @@
 > 基准：**官方 origamisimulator.org 的 78 个真实折痕图**（MIT 许可，本地副本在
 > `goods/origami-examples/`）
 > 可复现：`node scripts/verify-against-official.js`
+> ⚠️ 2026-12-26（v2.151.0）：`templates/` 模板库与 `scripts/verify-against-official.js` / `scripts/analyze-coverage.js` 已移出仓库（见 `~/文档/origami-sample-quarantine/`）；本报告的「按意图生成」结论为历史快照，对应功能已移除。
 > 日期：2026-11-26
 
 ---

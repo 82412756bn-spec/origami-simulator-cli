@@ -28,7 +28,7 @@ describe('defox · 大图 flat-crane（64V / 133E）', () => {
   });
 
   test('faces_vertices: []（空数组）不崩（v2.142.0 修）', () => {
-    const f = JSON.parse(fs.readFileSync(path.join(__dirname, '../../flat-crane.fold'), 'utf8'));
+    const f = JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures/flat-crane.fold'), 'utf8'));
     expect(Array.isArray(f.faces_vertices)).toBe(true);
     expect(f.faces_vertices.length).toBe(0);
 

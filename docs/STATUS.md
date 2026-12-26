@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.150.2 |
-| commands | 50 |
-| srcFiles | 176 |
-| srcLines | 45446 |
-| unitSuites | 110 |
-| unitTests | 1191 |
+| version | 2.151.0 |
+| commands | 49 |
+| srcFiles | 171 |
+| srcLines | 44681 |
+| unitSuites | 108 |
+| unitTests | 1168 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -37,7 +37,7 @@
 | FOLD 工具链 | `analyze` `summary` `visualize` `validate` `kawasaki` `maekawa` `selfintersection` `mvalternation` `batch-analyze` `diff` `merge` `v2detect|v2validate|v2upgrade|v2downgrade` |
 | 求解 | `solve-mv`（M/V 赋值，v2.137.0）· `layer-order`（faceOrders，DEFOX flat-folder，v2.137.4）· `fold`（kinematic / PBD / GPU-PBD）|
 | 验证门 | `pipeline` — **8 门**：G1 · G2 · G3 · G4 · G5 · G5b · **G5c faceOrders** · G6 |
-| 生成 | `generate`（8 预设 / 20 模板 / `--intent`）· `template` · `dieline` |
+| 生成 | `generate`（8 预设）· `template` · `dieline` |
 | 输入 | `import`（`.svg` / `.cp` → FOLD，v2.138.0）|
 | 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
 | 编辑 | `cp new/line/bisector/finalize`（最小 CP 编辑器：画折线 → 自动 CP → .fold，v2.143.0）|

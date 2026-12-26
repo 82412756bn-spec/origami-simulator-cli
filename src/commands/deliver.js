@@ -21,7 +21,7 @@
  *   - No network. `--video` is the only path touching Playwright + FFmpeg.
  *
  * Usage:
- *   origami deliver templates/birdBase.fold --output-dir ./out
+ *   origami deliver out/crane.fold --output-dir ./out
  *   origami deliver out/crane.fold --frames 48 --steps 5 --duration 4
  *   origami deliver out/crane.fold --video --json
  */
@@ -474,13 +474,12 @@ async function renderVideo(frames, options, outPath) {
 }
 
 // ────────────────────────────────────────────────────────────────────────
-// one-shot input: intent / template / pattern → standard .fold + .svg
+// one-shot input: pattern → standard .fold + .svg
 // (reuses the same generators as `origami generate`, so verification A–F runs)
 // ────────────────────────────────────────────────────────────────────────
 
 function generateInput(options, outputDir) {
-  const { generatePattern, generateFromFoldData } = require('./generate');
-  const { findTemplate, loadTemplateFold, transformTemplate } = require('../utils/template-transform');
+  const { generatePattern } = require('./generate');
 
   const genOpts = {
     outputDir,
@@ -510,65 +509,6 @@ function generateInput(options, outputDir) {
     return {
       kind: 'pattern',
       name: res.pattern,
-      foldData: res.foldData,
-      foldPath: res.artifacts.fold,
-      svgPath: res.artifacts.svg,
-      verification: res.verification,
-    };
-  }
-
-  if (options.intent) {
-    const { loadFamilies, mapIntent } = require('../utils/intent-map');
-    const families = loadFamilies();
-    const mapped = mapIntent({
-      family: options.intent,
-      motif: options.motif,
-      symmetry: options.symmetry !== undefined ? Number(options.symmetry) : undefined,
-      rotation: options.rotation !== undefined ? Number(options.rotation) : undefined,
-      scale: options.scale !== undefined ? Number(options.scale) : undefined,
-    }, families);
-    if (!mapped.ok) {
-      throw new Error(`意图无法映射：${/** @type {any} */ (mapped).reason}（支持：${/** @type {any} */ (mapped).supported.join(', ')}）`);
-    }
-    const plan = mapped.plan;
-    const loaded = loadTemplateFold({ id: plan.template, file: `${plan.template}.fold` });
-    const base = loaded.foldData || loaded;
-    const transformed = transformTemplate(base, {
-      copies: plan.copies,
-      rotate: plan.rotate,
-      scale: plan.scale,
-    });
-    const res = generateFromFoldData(plan.template, transformed, genOpts);
-    return {
-      kind: 'intent',
-      name: plan.template,
-      plan,
-      foldData: res.foldData,
-      foldPath: res.artifacts.fold,
-      svgPath: res.artifacts.svg,
-      verification: res.verification,
-    };
-  }
-
-  if (options.template) {
-    const found = findTemplate(options.template);
-    if (!found.template) {
-      throw new Error(
-        found.candidates.length > 1
-          ? `模板名 "${options.template}" 匹配到多个：${found.candidates.join(', ')}`
-          : `未知模板 "${options.template}"`
-      );
-    }
-    const copies = options.copies !== undefined ? Number(options.copies) : 1;
-    const rotate = options.rotate !== undefined ? Number(options.rotate) : 0;
-    const scale = options.scale !== undefined ? Number(options.scale) : 1;
-    const loaded = loadTemplateFold(found.template);
-    const base = loaded.foldData || loaded;
-    const transformed = transformTemplate(base, { copies, rotate, scale });
-    const res = generateFromFoldData(found.template.id, transformed, genOpts);
-    return {
-      kind: 'template',
-      name: found.template.id,
       foldData: res.foldData,
       foldPath: res.artifacts.fold,
       svgPath: res.artifacts.svg,
@@ -831,7 +771,7 @@ async function deliverFold(foldData, fullPath, options = {}) {
 function registerDeliverCommand(program) {
   program
     .command('deliver [file]')
-    .description('Turn a .fold (or an intent/template/pattern) into deliverables: animated SVG + teaching step grid (+ optional mp4)')
+    .description('Turn a .fold (or a built-in pattern) into deliverables: animated SVG + teaching step grid (+ optional mp4)')
     .option('-o, --output-dir <path>', 'Output directory (default: ./delivered)')
     .option('--frames <n>', 'Animation frames (default: 48)', (v) => parseInt(v, 10), DEFAULTS.frames)
     .option('--steps <n>', 'Teaching steps (default: 5)', (v) => parseInt(v, 10), DEFAULTS.steps)
@@ -843,13 +783,6 @@ function registerDeliverCommand(program) {
     .option('--title <text>', 'Title (default: input file basename)')
     // one-shot generation inputs — same generators as `origami generate`
     .option('--pattern <name>', 'Generate from a built-in pattern (same names as `origami generate`)')
-    .option('--template <id>', 'Generate from a template in templates/')
-    .option('--intent <family>', 'Generate from an intent family (base|origami|tessellation|pleat|kirigami|popup|...)')
-    .option('--motif <name>', 'Intent mode: pick a specific motif within the family')
-    .option('--symmetry <n>', 'Intent mode: symmetry order')
-    .option('--copies <n>', 'Template mode: rotated copies (1-64)')
-    .option('--rotate <deg>', 'Template mode: rotation step in degrees')
-    .option('--scale <s>', 'Template mode: overall scale factor')
     .option('--seed <n>', 'Generate: random seed (default 42)')
     .option('--thickness <mm>', 'Generate: paper thickness in mm (default 1.0)')
     // pattern-specific generator params (mirror `origami generate`)
@@ -873,22 +806,19 @@ function registerDeliverCommand(program) {
 Inputs (pick one):
   <file.fold>                      deliver an existing FOLD file
   --pattern <name>                 built-in generator (star|crane|fish|miura|tiger|radial|modular|unit)
-  --template <id>                  template mode (--copies/--rotate/--scale)
-  --intent <family>                intent mode (--motif/--symmetry)
 
 Examples:
   origami deliver out/crane.fold --output-dir ./delivered
   origami deliver --pattern crane --video --output-dir ./delivered
-  origami deliver --intent tessellation --symmetry 6 --output-dir ./delivered
 `)
     .action(async (file, options) => {
-      const genFlags = ['pattern', 'intent', 'template'].filter((k) => options[k] !== undefined);
+      const genFlags = ['pattern'].filter((k) => options[k] !== undefined);
       if (file && genFlags.length > 0) {
-        console.error('❌ 同时给了 <file> 和 --pattern/--intent/--template —— 二选一');
+        console.error('❌ 同时给了 <file> 和 --pattern —— 二选一');
         process.exit(1);
       }
       if (!file && genFlags.length === 0) {
-        console.error('❌ 缺少输入：给一个 .fold 文件，或 --pattern / --intent / --template');
+        console.error('❌ 缺少输入：给一个 .fold 文件，或 --pattern');
         process.exit(1);
       }
       if (genFlags.length > 1) {

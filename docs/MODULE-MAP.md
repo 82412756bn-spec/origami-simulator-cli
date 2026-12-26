@@ -196,10 +196,6 @@ Commander program；**内联**注册 11 条命令：`load` `list` `presets` `scr
 | `presets.js` | 124 | `PRESETS` `getPresetById` `buildPresetUrl` `getPresetsByCategory` … | 27 个预设清单 |
 | `preset-cache.js` | 115 | `cachePath` `hasCache` `assetUrl` `download` | 预设资源本地缓存 |
 | `browser.js` | 70 | `launchBrowser` `waitForPageReady` `navigateTo` | Playwright 封装 |
-| `intent-map.js` | 139 | `loadFamilies` `resolveFamily` `mapIntent` | 意图 → family 映射 |
-| `intent-recognize.js` | 92 | `recognizeIntent` `LEXICON` | 文本意图识别 |
-| `template-transform.js` | 195 | `loadTemplateFold` `transformTemplate` `findTemplate` | 模板变换（旋转/复制/缩放）|
-| `generator-status.js` | 81 | `loadStatus` `statusOf` `templateStatus` | 生成器状态清单 |
 | `file-utils.js` | 132 | `readFile` `validateFoldFile` `ensureDirectory` … | 文件小工具 |
 | `xml-lite.js` | 298 | `parseXml` `findById` `collectByTag` | 轻量 XML 解析 |
 | `version.js` | 16 | `VERSION` | 版本（读 package.json）|
@@ -217,7 +213,7 @@ src/index.js
  ├─ commands/fold-simulate.js ── utils/fold-simulator.js | spring-mass-solver.js | gpu-pbd-solver.js
  ├─ commands/deliver.js       ── utils/fold-simulator.js / spring-mass-solver.js + commands/generate.js
  ├─ commands/pipeline.js      ── FoldAnalyzer + face-overlap + face-orders + deliver
- ├─ commands/generate.js      ── crease-pattern-*generator, crease-pattern-factory, svg-crease-parser, template-transform
+ ├─ commands/generate.js      ── crease-pattern-*generator, crease-pattern-factory, svg-crease-parser
  ├─ commands/template.js · dieline.js ── dieline-parser, box-templates, dieline-*-exporter, box-fold
  ├─ commands/render.js        ── utils/renderer.js, commercial-renderer.js, procedural-texture.js
  ├─ commands/bind.js          ── utils/face-binding.js

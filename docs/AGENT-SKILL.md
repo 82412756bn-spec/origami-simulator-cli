@@ -16,7 +16,7 @@
 ## 能力范围（三类）
 
 1. **FOLD 分析 / 校验**（本地、无网络）：`analyze` `kawasaki` `maekawa` `selfintersection` `mvalternation` `summary` `visualize` `validate` `diff` `merge` `stl` `obj` `fold`（本地折叠模拟）
-2. **生成 + 交付**（本地）：`generate`（8 内置 pattern / 20 模板 / `--intent`）· `deliver`（`.fold` 或 `--pattern/--intent/--template` → 标准文件 + 动画 SVG + 步骤图 + 可选 mp4 + preview.html）
+2. **生成 + 交付**（本地）：`generate`（8 内置 pattern）· `deliver`（`.fold` 或 `--pattern` → 标准文件 + 动画 SVG + 步骤图 + 可选 mp4 + preview.html）
 3. **包装线**（本地）：`template list|materials|info|generate|batch|deliver` · `dieline parse|export|validate|info` · `render`（Three.js PBR）· `bind`
 4. **agent 接口**：`mcp`（JSON-RPC over stdio）· `serve`（REST 127.0.0.1:3000）
 
@@ -29,7 +29,7 @@
 | `list` | 列出 27 个 preset | `list --simple` |
 | `analyze <file.fold>` | 分析 FOLD（12 字段） | `analyze a.fold --validate` |
 | `kawasaki <file>` / `maekawa <file>` | 严格 Kawasaki / Maekawa | `kawasaki a.fold` |
-| `generate [pattern]` | 意图/模板/pattern → `.fold`+.`svg` | `generate crane -o ./out` · `generate --intent base --symmetry 4` |
+| `generate [pattern]` | pattern → `.fold`+`.svg` | `generate crane -o ./out` |
 | `deliver [file]` | FOLD → 动画 SVG + 步骤图 (+ mp4 + preview) | `deliver a.fold -o ./out` · `deliver --pattern crane --video` |
 | `template list` / `materials` / `info` | 盒型 / 材料 / 详情 | `template list` |
 | `template generate <name>` | 盒型刀模（fold + `--export-svg`） | `template generate mailer -o out.fold --export-svg out.svg --validate` |
@@ -46,9 +46,8 @@
 ### 折纸：生成 + 交付
 
 ```bash
-# 意图 → 折痕图 + 折叠动画 + 步骤图
+# pattern → 折痕图 + 折叠动画 + 步骤图
 node src/index.js deliver --pattern crane --video --output-dir ./out
-node src/index.js deliver --intent tessellation --symmetry 6 --output-dir ./out
 node src/index.js deliver out/crane.fold --frames 48 --steps 5 --output-dir ./out
 ```
 

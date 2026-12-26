@@ -27,7 +27,7 @@ const { parseXml } = require('../../src/utils/xml-lite');
 const { pickStepIndices } = require('../../src/commands/deliver');
 
 const CLI = path.resolve(__dirname, '../../src/index.js');
-const TEMPLATE = path.resolve(__dirname, '../../templates/birdBase.fold');
+const TEMPLATE = path.resolve(__dirname, '../fixtures/birdBase.fold');
 
 function tmpDir(tag) {
   return fs.mkdtempSync(path.join(os.tmpdir(), `origami-deliver-${tag}-`));

@@ -8,7 +8,7 @@ const os = require('os');
 const { TOOLS, handleRequest, SERVER_NAME, SERVER_VERSION } = require('../../src/mcp/server');
 
 const PROJECT_ROOT = path.join(__dirname, '../..');
-const HYPAR_PATH = path.join(PROJECT_ROOT, 'hypar.fold');
+const HYPAR_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold');
 
 const TMP = os.tmpdir();
 

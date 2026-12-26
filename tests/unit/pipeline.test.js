@@ -4,7 +4,7 @@ const path = require('path');
 const { runPipeline } = require('../../src/commands/pipeline');
 const { generatePattern } = require('../../src/commands/generate');
 
-const TEMPLATE = path.resolve(__dirname, '../../templates/birdBase.fold');
+const TEMPLATE = path.resolve(__dirname, '../fixtures/birdBase.fold');
 
 describe('pipeline · runPipeline (v2.72.0)', () => {
   const dirs = [];

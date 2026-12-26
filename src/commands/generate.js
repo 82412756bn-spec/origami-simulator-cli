@@ -45,9 +45,6 @@ const { normalizeCreasePattern, dedupeVertices } = require('../utils/crease-patt
 const { detectCreaseCrossings, checkLocalFlatFoldability } = require('../utils/crease-pattern-2d');
 const { matchSvgToFold, checkSvgGeometry, ASSIGNMENT_COLORS } = require('../utils/svg-crease-parser');
 const { parseXml } = require('../utils/xml-lite');
-const { findTemplate, loadTemplateFold, transformTemplate } = require('../utils/template-transform');
-const { loadFamilies, mapIntent, resolveFamily } = require('../utils/intent-map');
-const generatorStatus = require('../utils/generator-status');
 
 /**
  * 记录 generate 的调用（本地日志）—— 让 Day 14 的「内置生成器留还是删」有数据可依，
@@ -145,16 +142,6 @@ function withMutedConsole(fn) {
  * @param {string} message
  * @param {string} [hint]
  */
-/** 模板 id 列表（给错误提示用） */
-function loadManifestNames() {
-  try {
-    const { loadManifest } = require('../utils/template-transform');
-    return (loadManifest().templates || []).map((t) => t.id).join(', ');
-  } catch (e) {
-    return '(清单不可读)';
-  }
-}
-
 function fail(message, hint) {
   console.error(`❌ ${message}`);
   if (hint) console.error(`   ${hint}`);
@@ -515,7 +502,7 @@ function printReport(result) {
 
   console.log('');
   console.log('═══════════════════════════════════════════════════════');
-  console.log(`  📐 Generated crease pattern: ${pattern}${generatorStatus.suffix(pattern)}`);
+  console.log(`  📐 Generated crease pattern: ${pattern}`);
   console.log('═══════════════════════════════════════════════════════');
   console.log(`   Parameters: ${Object.entries(params).map(([k, v]) => `${k}=${v}`).join(', ')}`);
   console.log(`   Seed: ${seed}   Thickness: ${thickness} mm`);
@@ -551,8 +538,7 @@ function printReport(result) {
  */
 function registerGenerateCommand(program) {
   program
-    // 位置参数改为可选：模板模式（--template）不需要位置参数；
-    // 「两者都不给」与「两者都给」由 action 里的校验给出清晰错误。
+    // 位置参数声明为可选，未给时由 action 里的校验给出清晰错误（提示可用 pattern）。
     .command('generate [pattern]')
     .description('Generate a crease pattern as a .fold + .svg pair')
     .option('-o, --output-dir <path>', 'Output directory', './generated')
@@ -574,13 +560,7 @@ function registerGenerateCommand(program) {
     .option('--spike-count <n>', 'Modular: number of spikes')
     .option('--unit-length <n>', 'Modular: unit length')
     .option('--paper-size <n>', 'Unit: paper edge length')
-    .option('--template <id>', 'Use a real crease pattern from templates/ as the base (MIT, see templates/LICENSE)')
-    .option('--intent <family>', 'Generate from an intent (base|origami|tessellation|pleat|kirigami|popup|...)')
-    .option('--motif <name>', 'Intent mode: pick a specific motif within the family')
-    .option('--symmetry <n>', 'Intent mode: symmetry order (how many rotated copies)')
-    .option('--copies <n>', 'Template mode: how many rotated copies (1-64)')
-    .option('--rotate <deg>', 'Template mode: rotation step between copies in degrees (-360..360)')
-    .option('--scale <s>', 'Template mode: overall scale factor (0.01..100)')
+    .option('--scale <s>', 'Overall scale factor (0.01..100)')
     .addHelpText('after', `
 Patterns:
 ${describePatterns()}
@@ -591,136 +571,10 @@ Notes:
     passing them does NOT mean the pattern folds flat.
 `)
     .action((pattern, options) => {
-      // ── 模板模式 ──────────────────────────────────────────────
-      const hasTemplate = options.template !== undefined;
-      const hasIntent = options.intent !== undefined;
       const isPositional = pattern !== undefined && pattern !== null && pattern !== '';
-      if (hasTemplate && isPositional) {
-        fail('同时给了位置参数（pattern）和 --template，两者互斥',
-             '用 `origami generate --template <id>` 或 `origami generate <pattern>`，二选一。');
-        return;
-      }
-      if (!hasTemplate && !hasIntent && !isPositional) {
-        fail('缺少目标：给一个 pattern 名或 --template <id>',
-             '可用 pattern: ' + Object.keys(require('../utils/crease-pattern-factory').PATTERN_SPECS || {}).join(', ')
-             + '；或用 --intent <族>（base / origami / tessellation / pleat / ...）'
-             + '；模板见 templates/manifest.json');
-        return;
-      }
-      // ── 意图模式 ────────────────────────────────────────────
-      if (hasIntent && hasTemplate) {
-        fail('同时给了 --intent 和 --template，两者互斥',
-             '意图模式会自动选模板；要用指定模板请用 --template。');
-        return;
-      }
-      if (hasIntent) {
-        let families;
-        try {
-          families = loadFamilies();
-        } catch (err) {
-          fail(`族表不可用：${err.message}`, '重新安装本包（templates/families.json 是包的一部分）。');
-          return;
-        }
-        const mapped = mapIntent({
-          family: options.intent,
-          motif: options.motif,
-          symmetry: options.symmetry !== undefined ? Number(options.symmetry) : undefined,
-          rotation: options.rotation !== undefined ? Number(options.rotation) : undefined,
-          scale: options.scale !== undefined ? Number(options.scale) : undefined,
-        }, families);
-        if (!mapped.ok) {
-          fail(`意图无法映射：${/** @type {any} */ (mapped).reason}`,
-               `支持的形态族：${/** @type {any} */ (mapped).supported.join(', ')}`
-               + (/** @type {any} */ (mapped).roadmap.length ? `｜待补：${/** @type {any} */ (mapped).roadmap.join('；')}` : ''));
-          return;
-        }
-        const plan = mapped.plan;
-        console.log(`意图 "${options.intent}" → 形态族 ${plan.family}`
-          + `｜模板 ${plan.template}`
-          + `｜copies=${plan.copies} rotate=${plan.rotate} scale=${plan.scale}`
-          + (plan.motifMatched ? `｜motif 命中官方形态 ${plan.motifMatched}` : '')
-          + (plan.motifMissed ? `｜⚠️ 未找到 motif "${plan.motifMissed}"，已用族内默认模板`
-            + `（可选：${plan.alternatives.join(', ')}）` : ''));
-        try {
-          const base = loadTemplateFold({ id: plan.template, file: `${plan.template}.fold` });
-          const transformed = transformTemplate(base.foldData || base,
-            { copies: plan.copies, rotate: plan.rotate, scale: plan.scale });
-          const result = generateFromFoldData(plan.template, transformed, options);
-          logGenerateCall({ mode: 'intent', intent: options.intent, family: plan.family,
-                            template: plan.template, copies: plan.copies, rotate: plan.rotate }, options);
-          printReport(result);
-        } catch (err) {
-          fail(`意图生成失败：${err.message}`);
-        }
-        return;
-      }
-      if (hasTemplate) {
-        let found;
-        try {
-          found = findTemplate(options.template);
-        } catch (err) {
-          fail(`模板清单不可用：${err.message}`, '重新安装本包（templates/ 是包的一部分）。');
-          return;
-        }
-        if (!found.template) {
-          if (found.candidates.length > 1) {
-            fail(`模板名 "${options.template}" 匹配到多个：${found.candidates.join(', ')}`, '请写得更具体。');
-          } else {
-            fail(`未知模板 "${options.template}"`, '可用模板见 templates/manifest.json（' + loadManifestNames() + '）。');
-          }
-          return;
-        }
-        const copies = parseNumericOption('--copies', options.copies, 1);
-        const rotate = parseNumericOption('--rotate', options.rotate, 0);
-        const scale = parseNumericOption('--scale', options.scale, 1);
-        if (copies < 1 || copies > 64) {
-          fail(`--copies 超出范围：${copies}`, '允许 1-64。');
-          return;
-        }
-        if (rotate < -360 || rotate > 360) {
-          fail(`--rotate 超出范围：${rotate}`, '允许 -360..360。');
-          return;
-        }
-        if (scale <= 0 || scale > 100) {
-          fail(`--scale 超出范围：${scale}`, '允许 0.01..100。');
-          return;
-        }
-        try {
-          const loaded = loadTemplateFold(found.template);
-          const base = loaded.foldData;
-          const transformed = transformTemplate(base, { copies, rotate, scale });
-          const sr = loaded.report && loaded.report.split;
-          if (sr && sr.detected) {
-            console.log(`   （模板规范化：在 ${sr.detected} 处折痕交汇点建共享顶点，拆成 ${sr.edgesAfter} 条边）`);
-          }
-          const result = generateFromFoldData(found.template.id, transformed, options);
-          if (found.template.id) {
-            const warn = generatorStatus.templateWarning(found.template.id);
-            if (warn) console.log(warn);
-            // 面片重叠检测：下游折叠模拟假定面片是纸的**划分**（互不重叠），
-            // 重叠会让层序/厚度计算失真 → 生成后当场验一次。
-            try {
-              const { detectFaceOverlaps } = require('../utils/face-overlap');
-              const fr = detectFaceOverlaps({
-                vertices_coords: result.fold && result.fold.vertices_coords,
-                faces_vertices: result.fold && result.fold.faces_vertices,
-              });
-              if (!fr.ok && fr.faces > 0) {
-                console.log(`  ⚠️ 面片重叠：${fr.overlaps.length} 处（面积和/纸面积 = ${fr.areaRatio.toFixed(2)}）`
-                  + ' → 下游折叠模拟可能失真');
-              } else if (fr.faces > 0 && fr.areaRatio < 0.9) {
-                // 面覆盖不全（大副 2026-11-28 复核意见 ③）：不能默认当成"完整划分"
-                console.log(`  ℹ️ 面覆盖 ${(fr.areaRatio * 100).toFixed(0)}%（${fr.faces} 个面，互不重叠）`
-                  + ' → 面划分不完整，下游折叠模拟请自行确认是否接受缺口');
-              }
-            } catch (e) { /* 检测失败不影响生成 */ }
-          }
-          logGenerateCall({ mode: 'template', template: found.template.id,
-                            copies, rotate, scale: options.scale }, options);
-          printReport(result);
-        } catch (err) {
-          fail(`模板生成失败：${err.message}`);
-        }
+      if (!isPositional) {
+        fail('缺少目标：给一个 pattern 名',
+             '可用 pattern: ' + Object.keys(require('../utils/crease-pattern-factory').PATTERN_SPECS || {}).join(', '));
         return;
       }
 

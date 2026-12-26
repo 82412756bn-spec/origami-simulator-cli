@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.151.0] - 2026-12-26
+
+### chore(samples)!: 移出模板库 + root 26 个本地加工 .fold；删除依赖模板库的 template/intent 模式
+
+按用户 2026-12-26 指示（「把这批也清掉」）：本地加工的样本全部移出仓库 → 隔离区
+`~/文档/origami-sample-quarantine/`。
+
+- **隔离**：root 26 个 `.fold` → `quarantine/root-fold/`（+ `root-fold.sha256.txt`）；
+  `templates/` 整目录（20 .fold + manifest.json / families.json / generator-status.* /
+  template-status.json / LICENSE）→ `quarantine/templates/`；
+  `scripts/verify-against-official.js` / `scripts/analyze-coverage.js`（依赖模板库）→ `quarantine/scripts/`
+- **删模块**（模板库的消费方）：`src/utils/template-transform.js` · `intent-map.js` ·
+  `intent-recognize.js` · `generator-status.js` · `src/commands/intent.js`
+- **CLI 改动**：`generate` 去掉 `--template/--intent/--motif/--symmetry/--copies/--rotate`
+  （`--scale` 保留，pattern 模式用）；`deliver` 去掉 `--template/--intent/--motif/--symmetry/--copies/--rotate`；
+  `intent` 命令删除（commands 50 → 49）
+- **测试**：6 个文件复制到 `tests/fixtures/`（birdBase · miura-ori · miura-ori-normalized ·
+  flat-crane · hypar · cranes），8 个测试文件改路径；删 `generate-template.test.js` ·
+  `intent-recognize.test.js`；`face-overlap.test.js` 只留 detectFaceOverlaps
+- **文档**：README（删「模板模式」「意图模式」两节）· COMMAND-REFERENCE · AGENT-SKILL ·
+  MODULE-MAP · VERIFICATION-AGAINST-OFFICIAL（历史快照注记）· STATUS 数字同步
+- 108 suites / **1168** tests · v2.151.0
+
 ## [2.150.2] - 2026-12-26
 
 ### chore(samples): 本地加工语料移至隔离区（benchmarks/corpus-*）

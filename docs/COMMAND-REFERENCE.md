@@ -500,8 +500,6 @@ origami deliver <file.fold> [options]
 | `--video` | 关 | 用 Playwright + FFmpeg 额外输出 mp4 |
 | `--json` | 关 | 机器可读报告 |
 | `--pattern <name>` | — | 一次性：内置 pattern（star/crane/fish/miura/tiger/radial/modular/unit） |
-| `--template <id>` | — | 一次性：模板模式（配合 `--copies/--rotate/--scale`） |
-| `--intent <family>` | — | 一次性：意图模式（配合 `--motif/--symmetry`） |
 | `--seed <n>` / `--thickness <mm>` | 42 / 1.0 | 一次性生成用 |
 
 产物：`<base>.animation.svg`、`<base>.steps.svg`、`<base>.preview.html`（本地预览页）、（可选）`<base>.mp4`；

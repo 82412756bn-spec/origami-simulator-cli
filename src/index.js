@@ -1097,7 +1097,6 @@ const { registerMcpCommand } = require('./commands/mcp');
 const { registerDeliverCommand } = require('./commands/deliver');
 const { registerRemoteVerifyCommand } = require('./commands/remote-verify');
 const { registerLikenessCommand } = require('./commands/likeness');
-const { registerIntentCommand } = require('./commands/intent');
 const { registerPipelineCommand } = require('./commands/pipeline');
 
 registerSummaryCommand(program);
@@ -1127,7 +1126,6 @@ registerMcpCommand(program);
 registerDeliverCommand(program);
 registerRemoteVerifyCommand(program);
 registerLikenessCommand(program);
-registerIntentCommand(program);
 registerPipelineCommand(program);
 
 

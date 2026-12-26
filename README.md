@@ -113,34 +113,10 @@ origami crane <file.fold>            # 传统仙鹤的 3D 预览（带边着色�
 origami batch --models "cranes,miura-ori" --action screenshot --output-dir out/
 ```
 
-### 三、按意图生成折痕图（`generate`）
+### 三、生成折痕图（`generate`）
 
-**两种模式**：
-
-```bash
-# 模式 A：内置生成器（5 种经典图案，参数化）
-origami generate crane --output-dir ./out
-origami generate star --seed 42 --thickness 1.0
-
-# 模式 B：模板模式 —— 用真实折痕图作模板，按参数做对称变换
-origami generate --template birdBase --copies 3 --rotate 120 --output-dir ./out
-origami generate --template Origami-flat_crane --copies 6 --rotate 60
-```
-
-模板模式可用 id（`templates/manifest.json`）：
-
-```
-birdBase            Bases-openSinkBase      Bases-pinwheelBase
-Bases-squareBase          Bases-waterbombBase     Curved-curvedcrease2
-Origami-flat_crane        Curved-CircularPleat-antiFacet
-Kirigami-honeycombKiri    Origami-flappingBird    Tessellations-huffmanWaterbomb
-```
-
-**模式 B 的保证**：对称变换**保持折平性** —— 变换后的产物在
-Kawasaki 与 Maekawa 上与模板同样成立。实测真实 birdBase 做 1/2/3/4/6 份旋转阵列，
-判定全部全过（4/4 → 24/24）。其中 **7/11 件模板在 copies=3 × rotate=120 下
-A–F 六项判据全过**，其余 4 件的原因与实测数据见 `templates/manifest.json`。
-
+> 模板模式（`--template`）与意图模式（`--intent`）已随 `templates/` 模板库一起移出仓库
+> （v2.151.0）—— 模板库是本地加工的样本，不再随包发布。
 
 ```bash
 # 生成一对产物：.fold（可验证）+ .svg（可打印 / 可渲染 / 可上传 origamisimulator.org）
@@ -160,27 +136,7 @@ origami generate star --seed 42 --thickness 1.0
 > 以 78 个真实作品为基准，Kawasaki 通过率 **44% → 87.33%**，38 件真实作品变成「全过」。
 > **Maekawa 仍只有 28% 通过**（独立议题，未解决）。
 
-### 四、按意图生成（`--intent`）
-
-```bash
-# 我要一个六重对称的镶嵌折纸
-origami generate --intent tessellation --symmetry 6 --output-dir ./out
-
-# 我要一个基础折法（base 族）
-origami generate --intent base --symmetry 4 --output-dir ./out
-
-# 指定族内的具体 motif
-origami generate --intent base --motif birdbase --output-dir ./out
-```
-
-**语义族**（取自官方分类目录）：`base` · `origami` · `tessellation` · `pleat` ·
-`kirigami` · `popup` · `polygami` · `simplefold` · `squaremaze` · `bistable` · `unfolding`
-
-候选模板由**数据推导**：对官方 78 个真实折痕图，在「模板 × copies × rotate」组合空间里
-求最近邻后按族归拢（见 `templates/families.json`）。**无候选的族会明确报「暂不支持」
-并列出支持的族**，不静默换模板。
-
-### 五、交付：折叠动画 SVG + 步骤教学图（`deliver`，v2.59.0）
+### 四、交付：折叠动画 SVG + 步骤教学图（`deliver`，v2.59.0）
 
 把一个 `.fold` 文件变成可交付的内容（本地、无网络）：
 
@@ -193,13 +149,11 @@ origami deliver out/crane.fold --output-dir ./delivered
 origami deliver out/crane.fold --frames 48 --steps 5 --duration 4 --video
 #   + delivered/crane.mp4          Playwright 逐帧截图 + FFmpeg（失败时保留 SVG，exit=1）
 
-# 一次性：意图 / 模板 / 内置 pattern → 标准文件 + 交付（走 generate 同一套生成器与 A–F 验证）
+# 一次性：内置 pattern → 标准文件 + 交付（走 generate 同一套生成器与 A–F 验证）
 origami deliver --pattern crane --video --output-dir ./delivered
-origami deliver --intent tessellation --symmetry 6 --output-dir ./delivered
-origami deliver --template birdBase --copies 3 --rotate 120 --output-dir ./delivered
 ```
 
-- 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可），或一次性给 `--pattern/--intent/--template`。
+- 输入：`.fold`（`generate` 直接产出的成对文件里的 `.fold` 即可），或一次性给 `--pattern`。
 - 一次性模式的 pattern 参数与 `generate` 同名（`--arms/--rings/--radius/--grid/--rows/--cols/...`）；
   `--width/--height` 是画布尺寸，折痕图尺寸用 `--pattern-width/--pattern-height`。
 - 边界：**不做**「视频 / 步骤图 → 折痕图」解析；几何正确性仍只认
@@ -208,7 +162,7 @@ origami deliver --template birdBase --copies 3 --rotate 120 --output-dir ./deliv
 - 形态参考 Qwen-SVG 的 CodeVideo（CSS keyframes）/ CodeLanguage（`<text>`）
   —— 只借格式，不依赖模型（2026-12-15 无权重无代码）。
 
-### 六、给 agent 用的接口
+### 五、给 agent 用的接口
 
 ```bash
 origami mcp                          # MCP server（JSON-RPC over stdio）

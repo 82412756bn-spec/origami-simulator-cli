@@ -47,9 +47,9 @@ const { FoldAnalyzer } = require('../../src/utils/fold-analyzer');
 const { cli } = require('../helpers/cli');
 
 const PROJECT_ROOT = path.join(__dirname, '../..');
-const MIURA_PATH = path.join(PROJECT_ROOT, 'miura-ori.fold');
+const MIURA_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/miura-ori.fold');
 // 几何干净的真实作品（42 个内部顶点全部满足 Kawasaki）
-const FLAT_CRANE_PATH = path.join(PROJECT_ROOT, 'flat-crane.fold');
+const FLAT_CRANE_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/flat-crane.fold');
 
 // Read-only real-world corpus (may be absent on another machine → skipped).
 const BENCH_ROOT = '/home/rayna/文档/Unbuntu_system/goods/origami-examples/FOLD';
@@ -217,7 +217,7 @@ describe('Kawasaki criterion — must not be a false-positive machine', () => {
 
   test('the normalised template-library copy of miura-ori does pass', () => {
     // 规范化（打断交点 → 平衡 M/V → 去重）修好了几何 → 132/132 全过。
-    const tplPath = path.join(PROJECT_ROOT, 'templates', 'miura-ori.fold');
+    const tplPath = path.join(PROJECT_ROOT, 'tests', 'fixtures', 'miura-ori-normalized.fold');
     if (!fs.existsSync(tplPath)) {
       console.warn('  (skipped — template file absent)');
       return;
@@ -308,9 +308,9 @@ describe('internal vertex selection — boundary edges excluded', () => {
 // ────────────────────────────────────────────────────────────────────
 describe('Maekawa and Kawasaki share one check set', () => {
   const fixtures = [
-    path.join(PROJECT_ROOT, 'miura-ori.fold'),
-    path.join(PROJECT_ROOT, 'hypar.fold'),
-    path.join(PROJECT_ROOT, 'cranes.fold'),
+    path.join(PROJECT_ROOT, 'tests/fixtures/miura-ori.fold'),
+    path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold'),
+    path.join(PROJECT_ROOT, 'tests/fixtures/cranes.fold'),
   ].filter((p) => fs.existsSync(p));
 
   test('Kawasaki check set is a SUBSET of Maekawa check set (diff = odd-valence)', () => {

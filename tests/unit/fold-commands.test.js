@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 // Hypar is a 96-vertex model with rich fold data — good stress test
-const HYPAR_PATH = path.join(__dirname, '../../hypar.fold');
+const HYPAR_PATH = path.join(__dirname, '../fixtures/hypar.fold');
 
 // Helper: build a fake Commander program that captures registered commands
 function makeFakeProgram() {

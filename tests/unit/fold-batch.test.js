@@ -59,13 +59,13 @@ beforeEach(() => {
 // ────────────────────────────────────────────────────────────────────
 describe('expandInputs', () => {
   test('expands a single .fold file', () => {
-    const files = expandInputs(['hypar.fold'], PROJECT_ROOT);
+    const files = expandInputs(['tests/fixtures/hypar.fold'], PROJECT_ROOT);
     expect(files).toHaveLength(1);
     expect(files[0].endsWith('hypar.fold')).toBe(true);
   });
 
   test('expands a comma-separated list', () => {
-    const files = expandInputs(['hypar.fold,cranes.fold'], PROJECT_ROOT);
+    const files = expandInputs(['tests/fixtures/hypar.fold,tests/fixtures/cranes.fold'], PROJECT_ROOT);
     expect(files.length).toBe(2);
   });
 
@@ -84,7 +84,7 @@ describe('expandInputs', () => {
   });
 
   test('deduplicates repeated files', () => {
-    const files = expandInputs(['hypar.fold,hypar.fold'], PROJECT_ROOT);
+    const files = expandInputs(['tests/fixtures/hypar.fold,tests/fixtures/hypar.fold'], PROJECT_ROOT);
     expect(files).toHaveLength(1);
   });
 });
@@ -194,7 +194,7 @@ describe('CHECKS registry', () => {
   });
 
   test('checks run against a real hypar.fold analyzer', () => {
-    const foldData = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'hypar.fold'), 'utf8'));
+    const foldData = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold'), 'utf8'));
     const { FoldAnalyzer } = require('../../src/utils/fold-analyzer');
     const analyzer = new FoldAnalyzer(foldData);
 
@@ -244,7 +244,7 @@ describe('batch-analyze CLI end-to-end', () => {
   test('should run on 2 files and write JUnit XML', async () => {
     const out = path.join(TMP, 'batch-junit.xml');
     try {
-      const r = await cli(['batch-analyze', 'hypar.fold', 'cranes.fold', '--junit', out, '--quiet']);
+      const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', 'tests/fixtures/cranes.fold', '--junit', out, '--quiet']);
       expect(r.exitCode).toBe(0);
       expect(fs.existsSync(out)).toBe(true);
       const xml = fs.readFileSync(out, 'utf8');
@@ -257,7 +257,7 @@ describe('batch-analyze CLI end-to-end', () => {
   }, 30000);
 
   test('should exit 1 when checks fail (kawasaki action on real model)', async () => {
-    const r = await cli(['batch-analyze', 'hypar.fold', '--action', 'kawasaki', '--quiet']);
+    const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', '--action', 'kawasaki', '--quiet']);
     expect(r.exitCode).toBe(1);
     expect(r.stdout).toContain('Failures:  ');
   }, 30000);
@@ -278,7 +278,7 @@ describe('batch-analyze CLI end-to-end', () => {
   });
 
   test('should exit 2 with invalid action', async () => {
-    const r = await cli(['batch-analyze', 'hypar.fold', '--action', 'bogus']);
+    const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', '--action', 'bogus']);
     expect(r.exitCode).toBe(2);
     expect(r.stderr).toContain('Invalid action');
   });
