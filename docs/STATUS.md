@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.142.0 |
-| commands | 48 |
-| srcFiles | 171 |
-| srcLines | 44671 |
-| unitSuites | 104 |
-| unitTests | 1156 |
+| version | 2.143.0 |
+| commands | 49 |
+| srcFiles | 173 |
+| srcLines | 44970 |
+| unitSuites | 105 |
+| unitTests | 1162 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -39,6 +39,7 @@
 | 生成 | `generate`（8 预设 / 20 模板 / `--intent`）· `template` · `dieline` |
 | 输入 | `import`（`.svg` / `.cp` → FOLD，v2.138.0）|
 | 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
+| 编辑 | `cp new/line/bisector/finalize`（最小 CP 编辑器：画折线 → 自动 CP → .fold，v2.143.0）|
 | 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
 | 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` |
 | 包装线 | `template`（5 盒型）· `dieline`（DXF/PDF/SVG）· `render` · `bind` |
@@ -46,7 +47,7 @@
 
 ## 缺口（TOP）
 
-1. **INPUT**：✅ 基础导入有了（v2.138.0 `import`：`.svg` / `.cp` → FOLD）；仍缺 **CP 编辑器**（画线 → CP）
+1. **INPUT**：✅ 导入 v2.138.0（`import`：.svg/.cp → FOLD）· ✅ 最小 CP 编辑器 v2.143.0（`origami cp new/line/bisector/finalize`）；缺 GUI 编辑器 / ORIPA 实测
 2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
 3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
 4. **F 线**：官方 flat-crane 带 4 条 F → DEFOX 失败 → ✅ v2.141.0 有解：`layer-order --drop-f`（dropFacetEdges 删 F 边 + 重建面）→ FO 1069

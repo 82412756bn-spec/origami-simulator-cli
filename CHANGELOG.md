@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.143.0] - 2026-12-26
+
+### feat(cp): 最小 CP 编辑器 `origami cp`（G-INPUT `todo → partial`）
+
+- 新 **`src/utils/cp-editor.js`**：`newSquareCP`（4 顶点/4 B 边）· `addLine`（端点吸附已有顶点/新建；
+  零长、重复边被拒）· `angleBisector`（两条关联边的角平分线 → 射线求交 → 切边/复用端点 → 加边；
+  已有该边 / 边不关联 被拒）· `finalizeCP`（T-split → `extractPlanarFaces` → `vertices_edges` → `edges_foldAngle`）。
+- 新 **`origami cp`** 子命令组：`cp new [--size]` · `cp line <file> --from x,y --to x,y [--assign]` ·
+  `cp bisector <file> --vertex n --edges a,b [--assign]` · `cp finalize <file>`（都带 `-o` / `--json`）。
+- 实测：`cp new` → 4V/4E/1F；`cp line` 对角线 → 5E/2F；`cp bisector` 角 0 → 命中 (1,1) → 5E/2F；
+  `cp finalize` → 完整 FOLD（faces_vertices 已补）。
+- 测试 +6（`tests/unit/cp-edit.test.js`）→ **105 suites / 1162 tests** 全过。
+- `docs/GOALS.md`：**G-INPUT `todo → partial`**（CLI 版，无 GUI）；`STATUS` 能力表加「编辑」行。
+- 数字：commands 49 · srcFiles 173 · srcLines 44,970 · v2.143.0。
+
 ## [2.142.0] - 2026-12-26
 
 ### fix(defox): 空 `faces_vertices: []` 崩 + 大图（flat-crane 1069 FO）进单测
