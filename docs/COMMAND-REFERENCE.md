@@ -1,8 +1,10 @@
 # Command Reference
 
-**文档版本**: 2.47.0
+> 命令清单的**唯一出口**是 `origami --help`（`npm run docs:check` 会比对覆盖）。本文件是**部分命令的详解**，不是全量清单。
+> 现状数字见 [STATUS.md](STATUS.md)。
+
+**文档版本**: 2.47.0（2026-11-26 快照）
 **更新日期**: 2026-11-26
-**CLI版本**: 2.47.0
 
 ---
 
@@ -508,3 +510,22 @@ origami deliver <file.fold> [options]
 ---
 
 **最后更新**: 2026-12-15
+
+
+---
+
+## solve-mv - M/V 赋值求解（v2.137.0）
+
+`origami solve-mv <file.fold> [--json] [--out <file>] [--strict]`
+
+给折痕图求 Mountain / Valley 赋值：局部必要条件（Maekawa / Kawasaki / Big-Little-Big / T 型）
++ 全局一致性（CSP 回溯 + MRV）。**不做**全局平折（面重叠 / 层序）。
+退出码：0 = 可行；1 = 存在不可行顶点；2 = 回溯超限。
+
+## layer-order - 面层顺序 faceOrders（DEFOX flat-folder，v2.137.4/5）
+
+`origami layer-order <file.fold> [--json] [--out <file>] [--limit <n>] [--side +|-] [--from-fo <json>] [--verify <json>]`
+
+用 vendored DEFOX flat-folder（`src/solver/defox/`）求面层顺序 `faceOrders`（`[[f,g,±1]]`，FOLD v1.2）。
+前置：几何合法 + M/V 已赋（先 `solve-mv`）。`--from-fo` 部分 FO → 补全；`--verify` 用 CSP 校验给定 FO
+（矛盾 → exit 1）。`--json` 的 `<json>` 可为内联 JSON / `.json` 文件 / 带 faceOrders 的 `.fold`。

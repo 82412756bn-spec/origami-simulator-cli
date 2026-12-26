@@ -1,5 +1,7 @@
 # origami-simulator-cli
 
+> ⚠️ **历史快照（早期 CLI 说明）** — 现状见 [STATUS.md](STATUS.md)；命令清单以 `origami --help` 为唯一出口。
+
 **Type**: Tool/CLI
 **Project**: OrigamiSimulator CLI
 **Path**: `/home/rayna/文档/origami-simulator-cli`

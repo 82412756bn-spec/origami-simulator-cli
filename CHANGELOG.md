@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.6] - 2026-12-26
+
+### docs: 出口统一（STATUS / INDEX）+ doc-check 工程化
+
+- 新增 **`docs/STATUS.md`** — 「现在是什么状态」的**唯一出口**（machine-checked 关键数字表 + 已落地能力 / 缺口 / 技术债 / 待决策）。
+- 新增 **`docs/INDEX.md`** — 文档导航 + 唯一出口表 + 历史快照登记 + 维护规则。
+- 新增 **`scripts/doc-check.js`** + `npm run docs:check` — 校验：STATUS 的 version/commands/srcFiles/srcLines 与磁盘一致 ·
+  INDEX 链接可达 · 活跃文档不得残留 "N suites / M tests" 过期数字 · README 须链 STATUS。
+  CI `.github/workflows/test.yml` 增加 `Docs sync check` 步骤。
+- 文档去重 / 校正：
+  - README 质量表（27 suites / 660 tests，2026-11-26）→ 删数字，改成指向 `docs/STATUS.md`
+  - `docs/VERIFICATION-BOUNDARIES.md` §4：D2「templates 20/20 不合格」作废 — 已由 `8dd1e46`(v2.72.4) 修（2026-12-26 复核 20/20 clean）
+  - `docs/COMMAND-REFERENCE.md`：加「命令清单唯一出口 = `origami --help`」+ 补 `solve-mv` / `layer-order` 两段
+  - `docs/PROJECT.md` `ARCHITECTURE.md` `RELEASE-CHECKLIST.md` `VERIFICATION-AGAINST-OFFICIAL.md` `origami-simulator-cli.md` + `TESTS.md`：头部加「历史快照」banner
+  - `docs/AGENT-SKILL.md`：去掉「v2.67.x，39 命令」过期数字 → 指向 STATUS / --help
+  - 新增 `docs/MODULE-MAP.md`（169 文件模块/函数地图）
+
 ## [2.137.5] - 2026-12-26
 
 ### feat(layer-order): G5c faceOrders 自洽检查 + inferFaceOrders（部分 FO → CSP 校验/补全）

@@ -1,5 +1,7 @@
 # 以官方 78 例为基准的验证报告（v2.48.1）
 
+> ⚠️ **历史快照（v2.48.1）** — 现状见 [STATUS.md](STATUS.md)。
+
 > 验证对象：**v2.48.0 的「按意图生成」**（`origami generate`）
 > 基准：**官方 origamisimulator.org 的 78 个真实折痕图**（MIT 许可，本地副本在
 > `goods/origami-examples/`）

@@ -1,5 +1,7 @@
 # Architecture Overview
 
+> ⚠️ **历史快照（2026-04-16）** — 模块/函数地图见 [MODULE-MAP.md](MODULE-MAP.md)；现状见 [STATUS.md](STATUS.md)。
+
 **文档版本**: 0.1.0
 **更新日期**: 2026-04-16
 

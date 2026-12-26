@@ -1,5 +1,7 @@
 # OrigamiSimulator CLI - 项目文档
 
+> ⚠️ **历史快照（2026-11-26，v2.47.0）** — 现状见 [STATUS.md](STATUS.md)；文档导航见 [INDEX.md](INDEX.md)。
+
 **项目名称**: origami-simulator-cli
 **版本**: 2.47.0
 **更新日期**: 2026-11-26

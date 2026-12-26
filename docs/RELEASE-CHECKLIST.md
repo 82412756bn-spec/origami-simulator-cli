@@ -1,5 +1,7 @@
 # origami-simulator-cli v2.47.0 — 发布前置检查清单
 
+> ⚠️ **历史快照（v2.47.0 / 2026-11-26）** — 现状见 [STATUS.md](STATUS.md)。
+
 > 状态：**5 条结论已通过独立复核**（复核者：Noul / `firstmate`，模型 `kilo/reflection/beam-free`）
 > 复核日期：2026-11-26
 > 证据来源：`consulting/unbuntu-system/research/release-check-commands.sh`（复现命令，sha256 记于下）

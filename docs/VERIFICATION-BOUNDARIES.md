@@ -31,11 +31,10 @@
 ## 4. faces ↔ edges 一致性（D2）
 
 - 判据：每个 `faces_vertices` 的相邻边（含闭合边）必须出现在 `edges_vertices`。
-- 现状（2026-12-18，实跑）：
-  - **templates 20/20 不合格**（如 flat_crane missing 118、miura-ori 245、birdBase 19；多为 face 里连续重复顶点）
-  - 去重连续重复顶点后：**6/20 归零**，**14/20 仍 bad**（Improvisation-62 624、scale 625、triPerfTess 217、miura-ori 13、flappingBird 9、birdBase 3…）
-  - builtin 8 生成器：**fish / tiger 各 missing 2**（其余 6 OK）
-- → 在跑官方 simulator 前，若文件有该缺陷，可能「Invalid FOLD / 折不动」；是**未修技术债**（单独排期）。
+- 现状（2026-12-26 复核）：**templates 20/20 clean**（pipeline 的 `fMissing/fDegenerate` 同口径实跑 0 bad）。
+  - 2026-12-18 的旧快照（templates 20/20 不合格、去重后 14/20 仍 bad）已作废：
+    `8dd1e46`（v2.72.4，12-18 10:26）已修 → 20/20 PASS。**别再引用旧数**。
+- → 仍按「必要条件」看：跑官方 simulator 前，若文件有该缺陷，可能「Invalid FOLD / 折不动」。
 
 ## 5. 数据来源
 

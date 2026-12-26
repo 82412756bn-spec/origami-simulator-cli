@@ -39,6 +39,9 @@ jobs:
         # 明确验证 canvas 能真正加载（require 只是加载；这一步会真正建一块画布）
         run: node -e "const {createCanvas}=require('canvas');const c=createCanvas(8,8);console.log('canvas ok', c.width+'x'+c.height)"
 
+      - name: Docs sync check
+        run: npm run docs:check
+
       - name: Run tests
         run: npm test
 

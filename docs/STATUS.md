@@ -1,0 +1,80 @@
+# 项目现状（STATUS）— 唯一出口
+
+> **本文件是「现在是什么状态」的唯一出口**（最后更新 2026-12-26，v2.137.5）。
+> 其它文档**不再复述**版本号 / 测试数 / 能力清单 —— 一律链到这里。
+> 历史变更看 [CHANGELOG](../CHANGELOG.md)；文档导航看 [INDEX.md](INDEX.md)。
+> 校验：`npm run docs:check`（`scripts/doc-check.js`）会比对下面机器表与磁盘。
+
+## 关键数字（machine-checked）
+
+| 键 | 值 |
+|---|---:|
+| version | 2.137.6 |
+| commands | 46 |
+| srcFiles | 169 |
+| srcLines | 44166 |
+| unitSuites | 100 |
+| unitTests | 1131 |
+
+- `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
+- `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
+- e2e 离线（`E2E_OFFLINE=1`）：20 用例中 11 passed / 9 skipped（网络）
+- git：HEAD `ed7dd86` = `origin/master`；最新 tag **v2.127.0**（落后 10 个小版本）
+
+## 一句话
+
+**「从想法到教程」的端到端折纸管线**：
+`INPUT（想法→CP）→ SOLVER（M/V → 层序 → 折叠态）→ 验证门 → OUTPUT（3D 动画 / 教程）`。
+
+现状：验证 / 交付 / 模拟 已成熟；SOLVER 于 12-26 刚补两块（M/V 赋值、faceOrders）；
+**仍缺：INPUT 导入 · Akitaya 全局面重叠 CSP · 3D 成片 · 三段串联**。
+
+## 已落地的能力
+
+| 块 | 命令（详见 `origami --help` / [COMMAND-REFERENCE](COMMAND-REFERENCE.md)） |
+|---|---|
+| FOLD 工具链 | `analyze` `summary` `visualize` `validate` `kawasaki` `maekawa` `selfintersection` `mvalternation` `batch-analyze` `diff` `merge` `v2detect|v2validate|v2upgrade|v2downgrade` |
+| 求解 | `solve-mv`（M/V 赋值，v2.137.0）· `layer-order`（faceOrders，DEFOX flat-folder，v2.137.4）· `fold`（kinematic / PBD / GPU-PBD）|
+| 验证门 | `pipeline` — **8 门**：G1 · G2 · G3 · G4 · G5 · G5b · **G5c faceOrders** · G6 |
+| 生成 | `generate`（8 预设 / 20 模板 / `--intent`）· `template` · `dieline` |
+| 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
+| 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` |
+| 包装线 | `template`（5 盒型）· `dieline`（DXF/PDF/SVG）· `render` · `bind` |
+| 接口 | `serve`（REST）· `mcp`（MCP stdio）|
+
+## 缺口（TOP）
+
+1. **INPUT 导入**：`.svg` / `.cp` 无路（只有预设/模板/参数化生成）
+2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
+3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
+4. **F 线崩**：官方 flat-crane 带 4 条 F → DEFOX `constraints` 阶段 BI 缺 67 对（现在只 catch）
+5. **OUTPUT 3D / 三段串联**：`src/output/` `src/input/` `src/types/` 不存在；`pipeline` 只验证不串联
+6. **pipeline 未接** `solve-mv` / `layer-order`（grep 0 命中）
+
+## 技术债（TOP）
+
+- **P0**：`fold-analyzer` 读 `face_orders`（snake）而非 FOLD 标准 `faceOrders` · pipeline 未接新 solver · F 线崩只 catch · faceOrders 无独立 oracle
+- **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）
+- **P2**：`computeJunctions` 点 flaps 返回 0 · `solver2`/`nath` 已 vendor 无调用点 · vendor 手转需维护
+
+## 待决策阻塞
+
+| # | 事项 |
+|---|---|
+| 1 | 12 周路线重排（`src/types|input|output` 未建）|
+| 2 | Akitaya CSP 做不做 |
+| 3 | dinosaur-cp 36 顶点处置（补线 / 接受 / 弃 layout）|
+| 4 | 是否把 `solve-mv` / `layer-order` 接进 pipeline |
+| 5 | 发布线：tag `v2.127.0` vs `2.137.5`（T-087 blocked）|
+| 6 | 第二 oracle（ORIPA / Origami Simulator）验 faceOrders 语义 |
+
+## 相关出口
+
+| 想知道 | 去哪 |
+|---|---|
+| 历史变更 | [CHANGELOG.md](../CHANGELOG.md) |
+| 命令用法 | `origami --help` · [COMMAND-REFERENCE.md](COMMAND-REFERENCE.md) |
+| 代码怎么组织 | [MODULE-MAP.md](MODULE-MAP.md) |
+| 遗留缺口 | [TODO-LEGACY.md](TODO-LEGACY.md) |
+| 验证纪律 | [VERIFICATION-BOUNDARIES.md](VERIFICATION-BOUNDARIES.md) |
+| 文档导航 | [INDEX.md](INDEX.md) |

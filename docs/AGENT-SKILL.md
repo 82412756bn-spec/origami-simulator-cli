@@ -22,7 +22,7 @@
 
 旧有的浏览器驱动命令（`list` `load` `screenshot` `simulate` `view` `export` `record` `batch` `webgl` `crane`）仍然可用（需要 Playwright Chromium）。
 
-## 常用命令（v2.67.x，39 命令）
+## 常用命令（数量/版本见 [STATUS.md](STATUS.md)；完整清单以 `origami --help` 为准）
 
 | 命令 | 用途 | 示例 |
 |---|---|---|

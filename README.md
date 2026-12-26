@@ -11,6 +11,8 @@
 > **也不是**图形编辑器。它是那一层之下的**批处理 / CI / agent 通道**：
 > 无头浏览器跑、可脚本化、可进流水线。
 
+📚 文档导航：[docs/INDEX.md](docs/INDEX.md) ｜ 现状数字（唯一出口）：[docs/STATUS.md](docs/STATUS.md)
+
 ---
 
 ## 安装
@@ -213,27 +215,19 @@ origami serve                        # REST API（默认 127.0.0.1:3000）
 
 ---
 
-## 质量（实测数字，2026-11-26）
+## 质量
 
-| 项 | 结果 |
-|---|---|
-| 单元测试 | **27 suites / 660 tests 全过** |
-| e2e（Jest 车道） | **20/20 全过** |
-| e2e（Playwright 车道） | **11/11 全过** |
-| 覆盖率 | 语句 **42.85%**（3689/8608）· 分支 39.03% · 函数 53.33% · 行 42.24% |
-| 源码规模 | 56 个 .js / 20,638 行 · 36 个功能命令 |
-| 运行时依赖 | 9 个 · 锁文件入库 |
-
-复现覆盖率：
+**实测数字只在 [docs/STATUS.md](docs/STATUS.md)（唯一出口）** —— README 不再复述会过期的数字。
+复现：
 
 ```bash
-npx jest tests/unit --coverage --coverageReporters=text-summary
+npx jest tests/unit --coverage --coverageReporters=text-summary   # 覆盖率
 ```
 
 三条测试车道：
 
 ```bash
-npm test              # 单测（660）
+npm test              # 单测（tests/unit）
 npm run test:e2e      # e2e · Jest 车道；外网不可达时网络用例显式 skip
 npm run test:e2e:browser   # e2e · Playwright 车道
 ```
