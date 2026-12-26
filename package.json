@@ -1,6 +1,6 @@
 {
   "name": "origami-simulator-cli",
-  "version": "2.137.15",
+  "version": "2.138.0",
   "description": "FOLD-to-finish toolchain for paper folding and paper craft: analyze, validate, render and export FOLD/SVG/DXF/STL via CLI, MCP or an agent skill.",
   "main": "src/index.js",
   "bin": {
@@ -39,7 +39,8 @@
     "test:e2e:browser": "playwright test",
     "test:all": "jest --testTimeout=180000",
     "lint": "eslint src/",
-    "docs:check": "node scripts/doc-check.js"
+    "docs:check": "node scripts/doc-check.js",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "origami",
@@ -75,7 +76,9 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.59.1",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
-    "jest": "^30.3.0"
+    "jest": "^30.3.0",
+    "typescript": "^7.1.2"
   }
 }

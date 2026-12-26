@@ -22,6 +22,7 @@
 | **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | 无（`origami pipeline` = 验证管线 8 门，不串联）| todo |
 
 > 2026-12-26：新增 `piece-match`（轮廓 → 最像的折纸形状，OrigamiPieceFinder 移植）→ 属 G-INPUT 的「检索」路径，**G-INPUT 仍是 todo**（不是 CP 编辑器）。
+> 2026-12-26：新增 `import`（`.svg` / `.cp` → FOLD，v2.138.0）→ G-INPUT 的「导入」子项 ✅；**CP 编辑器仍未做，G-INPUT 依旧 todo**。
 
 ### 验收两级（12-25 方针）
 

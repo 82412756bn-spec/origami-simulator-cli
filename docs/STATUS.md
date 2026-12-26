@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.137.15 |
-| commands | 47 |
-| srcFiles | 168 |
-| srcLines | 44263 |
-| unitSuites | 100 |
-| unitTests | 1143 |
+| version | 2.138.0 |
+| commands | 48 |
+| srcFiles | 170 |
+| srcLines | 44460 |
+| unitSuites | 101 |
+| unitTests | 1148 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -37,6 +37,7 @@
 | 求解 | `solve-mv`（M/V 赋值，v2.137.0）· `layer-order`（faceOrders，DEFOX flat-folder，v2.137.4）· `fold`（kinematic / PBD / GPU-PBD）|
 | 验证门 | `pipeline` — **8 门**：G1 · G2 · G3 · G4 · G5 · G5b · **G5c faceOrders** · G6 |
 | 生成 | `generate`（8 预设 / 20 模板 / `--intent`）· `template` · `dieline` |
+| 输入 | `import`（`.svg` / `.cp` → FOLD，v2.138.0）|
 | 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
 | 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
 | 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` |
@@ -45,7 +46,7 @@
 
 ## 缺口（TOP）
 
-1. **INPUT 导入**：`.svg` / `.cp` 无路（只有预设/模板/参数化生成）
+1. **INPUT**：✅ 基础导入有了（v2.138.0 `import`：`.svg` / `.cp` → FOLD）；仍缺 **CP 编辑器**（画线 → CP）
 2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
 3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
 4. **F 线崩**：官方 flat-crane 带 4 条 F → DEFOX `constraints` 阶段 BI 缺 67 对（现在只 catch）
@@ -57,14 +58,14 @@
 ## 技术债（TOP）
 
 - **P0**：F 线崩只 catch · faceOrders 无独立 oracle
-- **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）
-- **P2**：`computeJunctions` 点 flaps 返回 0 · `solver2`/`nath` 已 vendor 无调用点 · vendor 手转需维护
+- **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层起步**（v2.138.0）：`tsconfig include` 只含 `src/types` + 2 个零错误模块；全量 src `checkJs` 基线 **346 errors** 待逐清
+- **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 
 ## 待决策阻塞
 
 | # | 事项 |
 |---|---|
-| 1 | 12 周路线重排（`src/types|input|output` 未建）|
+| 1 | 12 周路线重排（`src/types` 已建 v2.138.0；`src/input` / `src/output` 未建）|
 | 2 | Akitaya CSP 做不做 |
 | 3 | dinosaur-cp 36 顶点处置（补线 / 接受 / 弃 layout）|
 | 4 | 是否把 `solve-mv` / `layer-order` 接进 pipeline |

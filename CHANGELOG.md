@@ -4,6 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.138.0] - 2026-12-26
+
+### feat: 类型层起步（GOALS M0）+ `origami import`（.svg/.cp → FOLD，G-INPUT）+ crane layer-order 定位
+
+- **`src/types/`**（GOALS M0）：`fold.d.ts`（`FoldData` / `Point` / `FaceOrder` / `EdgeAssignment` / `CreasePattern` / `FoldedState`）·
+  `solver.d.ts`（`AssignmentResult` / `FaceOrdersResult` / `FaceOrdersCheck` / `PipelineGate`）· `index.d.ts` barrel；
+  每个字段注了来源（FOLD v1.2 规范 / 本仓库读写处）。
+  - 新增 `tsconfig.json`（`allowJs` + `checkJs`）+ devDeps `typescript`(7.1.2) · `@types/node`；
+    `package.json` 加 `"typecheck": "tsc --noEmit"`。
+  - **include 目前只含 `src/types` + 两个零错误模块**（`utils/face-orders.js` · `utils/piece-match.js`）→ 通过；
+    全量 src 的 `checkJs` **基线 346 errors** 已量出（记入 STATUS 技术债，逐步扩 include）。
+  - `piece-match.js` 的 `opts` JSDoc 类型化（4 个 TS2339 修掉）。
+- **`origami import <file.svg|file.cp>`**（G-INPUT 第一步）：新 `src/utils/crease-import.js`
+  （`svgToFold` —— 读 generate 的 `<g id="creases">`+ 颜色：红M 蓝V 黑B 灰F；`cpToFold` —— ORIPA/DEFOX `.cp` 文本，
+  type 0=U 1=B 2=M 3=V 4=F）+ `src/commands/fold-import.js`（`-o out.fold` · `--json`）。
+  导入后做 T-split 再 `extractPlanarFaces`（生成器 svg roundtrip：crane 13V/28E/16F ✓）。
+- **② crane → layer-order `presolve: assign-error (taco-tortilla)` 定位**：**不是几何不可能** ——
+  穷举本地合法赋值（5 个内点，本地模式 112/8/8/8/8）→ 第 **5** 个一致解通过 DEFOX（FO 120 条）。
+  即 `solve-mv` 的「第一个解」不是全局可平折；**本轮不修**（记 STATUS 缺口 #7）。
+  另测 5 个预设：fish ✓·miura ✓·tiger ✓ · star ✗·crane ✗（同样 taco-tortilla）。
+- 测试：+5（`tests/unit/crease-import.test.js`）→ 全量 **101 suites / 1148 tests** 全过；`npm run lint` 0 err。
+- 数字：commands 48 · srcFiles 170 · srcLines 44460 · v2.138.0；`docs/STATUS.md` / `GOALS.md` 已同步。
+
 ## [2.137.15] - 2026-12-26
 
 ### fix(wiring): T-split 补面覆盖 + pipeline `--auto-solve` + lint 修好 + 清死代码 + faceOrders 口径

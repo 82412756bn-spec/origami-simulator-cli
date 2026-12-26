@@ -126,7 +126,7 @@ function pointInPolygons(polys, x, y) {
  *
  * @param {number[][]} polyA   - 一个多边形（轮廓）
  * @param {number[][][]} polysB - 多边形数组（候选形状的面）
- * @param {object} [opts]      - { grid=64, span=0.8 }
+ * @param {{grid?:number, span?:number}} [opts] - { grid=64, span=0.8 }
  * @returns {number} XOR 占比 0..1（0 = 完全重合）
  */
 function xorAreaRatio(polyA, polysB, opts = {}) {
@@ -153,7 +153,7 @@ function xorAreaRatio(polyA, polysB, opts = {}) {
  *
  * @param {number[][]} outline    - 轮廓多边形（未归一化即可）
  * @param {number[][][]} candPolys - 候选形状的面（未归一化即可）
- * @param {object} [opts]         - { stepDeg=10, grid=64 }
+ * @param {{stepDeg?:number, grid?:number}} [opts] - { stepDeg=10, grid=64 }
  * @returns {{score:number, angle:number}}  score 越小越像（0..1），angle 是最佳旋转角
  */
 function similarity(outline, candPolys, opts = {}) {
@@ -175,7 +175,7 @@ function similarity(outline, candPolys, opts = {}) {
  *
  * @param {number[][]} outline
  * @param {Array<{id:*, data?:string, vertices?:number[][], faces?:number[][]}>} candidates
- * @param {object} [opts] - { stepDeg, grid, top }
+ * @param {{stepDeg?:number, grid?:number, top?:number}} [opts] - { stepDeg, grid, top }
  * @returns {Array<{id:*, score:number, angle:number}>}
  */
 function rankCandidates(outline, candidates, opts = {}) {
