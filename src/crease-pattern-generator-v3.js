@@ -813,7 +813,7 @@ class CreasePatternGeneratorV3 {
     fishBase.edges_foldAngle = [...fishBase.edges_foldAngle, ...additionalFoldAngle];
     this.balanceMaekawa(fishBase);
     fishBase.frame_title = `Tiger Base (${grid}x${grid} grid)`;
-    fishBase.metadata.type = 'tiger_base';
+    /** @type {any} */ (fishBase.metadata).type = 'tiger_base';
 
     return fishBase;
   }
@@ -1135,9 +1135,9 @@ class CreasePatternGeneratorV3 {
    *
    * @param {Object} foldData - FOLD格式数据
    * @param {Object} options - SVG选项
-   * @param {number} options.width - SVG宽度
-   * @param {number} options.height - SVG高度
-   * @param {number} options.padding - 内边距
+   * @param {number} [options.width] - SVG宽度
+   * @param {number} [options.height] - SVG高度
+   * @param {number} [options.padding] - 内边距
    * @returns {string} SVG内容
    */
   generateSVG(foldData, options = {}) {
@@ -1294,6 +1294,11 @@ class CreasePatternGeneratorV3 {
 
   /**
    * 保存为SVG文件
+   */
+/**
+   * @param {Object} foldData
+   * @param {string} outputPath
+   * @param {Object} [options] @param {number} [options.width] @param {number} [options.height] @param {number} [options.padding]
    */
   saveSVG(foldData, outputPath, options = {}) {
     const svg = this.generateSVG(foldData, options);

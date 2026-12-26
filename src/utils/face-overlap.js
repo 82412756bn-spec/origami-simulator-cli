@@ -102,7 +102,7 @@ function convexHull(points) {
 
 /**
  * 检测 FOLD 的面片重叠。
- * @returns {{faces:number, overlaps:Array, sumArea:number, hullArea:number, areaRatio:number, ok:boolean}}
+ * @returns {{faces:number, overlaps:Array, sumArea:number, hullArea:number, areaRatio:number, ok:boolean, nonSimple?:any, orphanEdges?:any, eulerExpected?:any, eulerActual?:any, connectedComponents?:any, badIncidence?:any}}
  */
 function detectFaceOverlaps(foldData, options = {}) {
   const V = foldData.vertices_coords || [];

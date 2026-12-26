@@ -174,6 +174,7 @@ class FoldSimulator {
     const accum = new Array(this.vertices.length).fill(null).map(() => ({
       sum: [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
       count: 0,
+      firstTransformed: /** @type {any} */ (null),
     }));
     for (let f = 0; f < this.faces.length; f++) {
       const t = faceTransforms[f];

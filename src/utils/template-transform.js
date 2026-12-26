@@ -102,7 +102,7 @@ function bbox(points) {
  * 折痕类型（edges_assignment）、折叠角（edges_foldAngle）、thickness **原样保留**。
  *
  * @param {Object} foldData 模板的 foldData
- * @param {{copies?:number, rotate?:number, scale?:number}} opts
+ * @param {{copies?:number, rotate?:number, scale?:number, gap?:number|null}} opts
  * @returns {Object} 变换后的 foldData
  */
 function transformTemplate(foldData, { copies = 1, rotate = 0, scale = 1, gap = null } = {}) {

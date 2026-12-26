@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.4] - 2026-12-26
+
+### chore(types): TS 36 → 0 —— 全量 `checkJs` 通过（`tsconfig include = src/**`）
+
+- 修最后 36 个 checkJs 错误：
+  - `remote-verify`（`Element.offsetParent/innerText` → cast）· `template`（重名 `CommercialRenderer` → 别名）
+  - `crease-pattern-generator-v3`（options JSDoc 改可选 · `metadata.type` cast · `saveSVG` 补 JSDoc）
+  - `solver/defox/index.js`（`inferFaceOrders` 的 `@returns` 改成合法 TS 联合**（原来写 `{...}` 里的 `...` 不是 TS 语法）** ·
+    `ctx.error` / `P.length` cast）
+  - `cp-editor`（cp 参数类型）· `face-binding`（options 字段可选 + `offset`）· `face-overlap`（+`connectedComponents`/`badIncidence`）
+  - `intent-recognize`（`LEXICON` JSDoc 元组类型 · plan cast · `@returns` 补字段）
+  - `fold-simulator`（`accum.firstTransformed` 类型）· `procedural-texture`（getContext cast）· `template-transform`（`gap` 可选）
+  - `commercial-renderer`（`window.outputData` cast）· `crease-pattern-validator`（`skipFaceValidation` 可选）·
+    `dieline-parser`（删冗余 `module.exports.DielineParser`）
+- **`tsconfig.json` include 扩到 `src/**/*.js`** → `npm run typecheck` 全量通过（**0 errors**）。
+- 105 suites / 1162 tests 全过；srcLines 45,080 · v2.145.4 · STATUS 的 TS 债项抹掉。
+
 ## [2.145.3] - 2026-12-26
 
 ### chore(types): TS 95 → 36（逐文件修 JSDoc / 加 cast / 抽 helper）

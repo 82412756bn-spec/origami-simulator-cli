@@ -790,4 +790,3 @@ class DielineParser {
 }
 
 module.exports = DielineParser;
-module.exports.DielineParser = DielineParser;

@@ -337,7 +337,7 @@ class ProceduralTextureGenerator {
     const normalCanvas = this.createCanvas();
     if (!normalCanvas) return null;
     normalCanvas.width = normalCanvas.height = size;
-    const normalCtx = normalCanvas.getContext('2d');
+    const normalCtx = /** @type {CanvasRenderingContext2D} */ (normalCanvas.getContext('2d'));
     const normalData = normalCtx.createImageData(size, size);
     const nData = normalData.data;
     const hData = heightData.data;

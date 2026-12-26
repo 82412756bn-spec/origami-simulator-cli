@@ -103,7 +103,7 @@ function buildContext(foldData, options = {}) {
   // cell graph
   const L = EV.map((p) => M.expand(p, Vf));
   const [P, SP, SE, eps_i] = X.L_2_V_EV_EL(L);
-  if (P.length === 0) return { error: { ok: false, stage: 'cell', error: 'precision-error' } };
+  if (/** @type {any} */ (P).length === 0) return { error: { ok: false, stage: 'cell', error: 'precision-error' } };
   const [, CP] = X.V_EV_2_VV_FV(P, SP);
   const [SC, CS] = X.EV_FV_2_EF_FE(SP, CP);
   const [CF, FC] = X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF, FV, P, SP, SE, CP, SC);
@@ -151,7 +151,7 @@ function remapFO(FOraw, map, useRemap) {
 function computeFaceOrders(foldData, options = {}) {
   const limit = options.limit === undefined ? Infinity : options.limit;
   const ctx = buildContext(foldData, options);
-  if (ctx.error) return ctx.error;
+  if (ctx.error) return /** @type {any} */ (ctx.error);
   const { EA, EF, Ff, BF, BI, BT, CC, CF, FC, map, unmapped, origFaces } = ctx;
   const useRemap = options.remapFaces !== false && !!origFaces && unmapped === 0;
 
@@ -226,13 +226,13 @@ function faceOrdersToBA0(faceOrders, Ff, BF) {
  * @param {Object} foldData
  * @param {Array} faceOrders - [[f, g, s]]（输入 faces_vertices 下标）
  * @param {Object} [options] - side / limit / remapFaces（同 computeFaceOrders）
- * @returns {{ok:true, faceOrders:Array, ...}|{ok:false, ...}}
+ * @returns {({ ok: true, faceOrders: number[][], faceOrdersRaw?: number[][], numSolutions?: string, perComponentSolutions?: number[] } | { ok: false, stage?: string, error?: string, detail?: string, undefVf?: number, constraint?: string, faces?: number[], conflict?: any, component?: any })}
  */
 function inferFaceOrders(foldData, faceOrders, options = {}) {
   if (!Array.isArray(faceOrders)) return { ok: false, stage: 'input', error: 'faceOrders-not-array' };
   const limit = options.limit === undefined ? Infinity : options.limit;
   const ctx = buildContext(foldData, options);
-  if (ctx.error) return ctx.error;
+  if (ctx.error) return /** @type {any} */ (ctx.error);
   const { Ff, BF, BI, BT, CC, CF, FC, map, unmapped, origFaces } = ctx;
   const useRemap = options.remapFaces !== false && !!origFaces && unmapped === 0;
 

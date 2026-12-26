@@ -63,7 +63,7 @@ function vertexAt(cp, x, y, tol = 1e-9) {
 
 /**
  * 加一条折痕。
- * @param {object} cp
+ * @param {{vertices_coords:any[], edges_vertices:any[], edges_assignment?:any[]}} cp
  * @param {number} x1 @param {number} y1 @param {number} x2 @param {number} y2
  * @param {string} [assign='M']  'B' | 'M' | 'V'
  * @param {{tol?:number}} [options]
@@ -103,7 +103,7 @@ function raySegIntersect(o, d, a, b) {
 /**
  * 在顶点 v 处，用两条关联边 e1 / e2 的方向做**角平分线**，射线打到的最近一条边上加点并切边。
  *
- * @param {object} cp
+ * @param {{vertices_coords:any[], edges_vertices:any[], edges_assignment?:any[]}} cp
  * @param {number} v  顶点下标
  * @param {number} e1 顶点 v 上的一条边
  * @param {number} e2 顶点 v 上的另一条边

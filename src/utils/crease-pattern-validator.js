@@ -23,7 +23,7 @@ class CreasePatternValidator {
    * 验证完整折痕图
    * @param {Object} foldData - FOLD格式数据
    * @param {Object} options - 验证选项
-   * @param {boolean} options.skipFaceValidation - 跳过面部验证（适用于折痕图）
+   * @param {boolean} [options.skipFaceValidation] - 跳过面部验证（适用于折痕图）
    * @returns {Object} 验证结果
    */
   validate(foldData, options = {}) {

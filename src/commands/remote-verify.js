@@ -71,7 +71,7 @@ async function verifyRemote(filePath, options = {}) {
     if (!error) {
       const stuck = await page.evaluate(() => {
         const ds = [...document.querySelectorAll('.modal, [role=dialog]')];
-        return ds.some((e) => e.offsetParent !== null && /SVG IMPORT SETTINGS/i.test(e.innerText || ''));
+        return ds.some((e) => { const el = /** @type {any} */ (e); return el.offsetParent !== null && /SVG IMPORT SETTINGS/i.test(el.innerText || ''); });
       });
       if (stuck) error = 'SVG IMPORT SETTINGS dialog did not complete';
     }

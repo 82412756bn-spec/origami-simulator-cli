@@ -211,7 +211,7 @@ class CommercialRenderer {
 
     renderer.render(scene, camera);
     window.status = 'done';
-    window.outputData = canvas.toDataURL('image/${this.options.format}', ${this.options.quality});
+    /** @type {any} */ (window).outputData = canvas.toDataURL('image/${this.options.format}', ${this.options.quality});
   </script>
 </body>
 </html>`;
@@ -408,7 +408,7 @@ class CommercialRenderer {
       await page.setContent(html);
       await page.waitForFunction(() => window.status === 'done', { timeout: 30000 });
 
-      const base64 = await page.evaluate(() => window.outputData);
+      const base64 = await page.evaluate(() => /** @type {any} */ (window).outputData);
 
       if (!base64) {
         throw new Error('No output data received');

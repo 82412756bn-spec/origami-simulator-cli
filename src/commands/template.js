@@ -517,9 +517,9 @@ async function deliverTemplate(name, options) {
           artifacts.folded = foldedPath;
           bytes.folded = fs.statSync(foldedPath).size;
 
-          const { CommercialRenderer } = require('../utils/commercial-renderer');
+          const { CommercialRenderer: CommercialRenderer2 } = require('../utils/commercial-renderer');
           const foldedRenderPath = out('.folded.render.png');
-          const r2 = new CommercialRenderer({
+          const r2 = new CommercialRenderer2({
             width: parseInt(options.renderWidth, 10) || 1200,
             height: parseInt(options.renderHeight, 10) || 900,
             material: renderMaterialFor(options.material),

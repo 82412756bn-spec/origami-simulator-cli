@@ -9,6 +9,7 @@
 const { loadFamilies, mapIntent, resolveFamily } = require('./intent-map');
 
 // keyword (lowercase) → { family, motif }
+/** @type {Array<[string, {family:string, motif:string}]>} */
 const LEXICON = [
   ['千纸鹤', { family: 'Origami', motif: 'flat_crane' }],
   ['纸鹤', { family: 'Origami', motif: 'flat_crane' }],
@@ -39,7 +40,7 @@ const LEXICON = [
 /**
  * Recognize an intent from free text.
  * @returns {{ok:boolean, family?:string, motif?:string, template?:string,
- *            reason?:string, candidates?:string[], supported?:Object}}
+ *            reason?:string, candidates?:string[], supported?:Object, candidateTemplates?:string[], plan?:any}}
  */
 function recognizeIntent(text, families = loadFamilies()) {
   const s = String(text || '').toLowerCase();
@@ -72,7 +73,7 @@ function recognizeIntent(text, families = loadFamilies()) {
 
   const plan = mapIntent({ family, motif: found.motif }, families);
   if (!plan.ok) {
-    return { ok: false, family, motif: found.motif, reason: plan.reason, supported: plan.supported };
+    return { ok: false, family, motif: found.motif, reason: /** @type {any} */ (plan).reason, supported: /** @type {any} */ (plan).supported };
   }
   const missed = plan.plan && plan.plan.motifMissed;
   if (missed) {
