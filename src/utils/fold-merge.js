@@ -172,8 +172,9 @@ class FoldMerge {
         const theirsV = this.verticesTheirs[theirsIdx];
 
         // Check if both changed in the same direction
-        const oursDelta = [oursV[0] - baseV[0], oursV[1] - baseV[1], oursV[2] - baseV[2]];
-        const theirsDelta = [theirsV[0] - baseV[0], theirsV[1] - baseV[1], theirsV[2] - baseV[2]];
+        const bz = baseV[2] === undefined ? 0 : baseV[2];
+        const oursDelta = [oursV[0] - baseV[0], oursV[1] - baseV[1], (oursV[2] === undefined ? 0 : oursV[2]) - bz];
+        const theirsDelta = [theirsV[0] - baseV[0], theirsV[1] - baseV[1], (theirsV[2] === undefined ? 0 : theirsV[2]) - bz];
 
         const oursDist = this.dist(oursV, baseV);
         const theirsDist = this.dist(theirsV, baseV);
@@ -181,22 +182,25 @@ class FoldMerge {
         if (oursDist < this.options.moveThreshold && theirsDist < this.options.moveThreshold) {
           // Both moved negligibly - keep base
           merged.push([...baseV]);
-        } else if (oursDist < this.options.moveThreshold) {
-          // Only ours moved significantly
-          merged.push([...oursV]);
         } else if (theirsDist < this.options.moveThreshold) {
-          // Only theirs moved significantly
+          // Only ours moved significantly → take ours
+          merged.push([...oursV]);
+        } else if (oursDist < this.options.moveThreshold) {
+          // Only theirs moved significantly → take theirs
           merged.push([...theirsV]);
         } else {
           // Both moved significantly - check direction similarity
           const directionSimilar = this.isDirectionSimilar(oursDelta, theirsDelta);
           if (directionSimilar) {
             // Same direction - take average
-            merged.push([
+            const avg = [
               (oursV[0] + theirsV[0]) / 2,
               (oursV[1] + theirsV[1]) / 2,
-              (oursV[2] + theirsV[2]) / 2,
-            ]);
+            ];
+            if (oursV[2] !== undefined || theirsV[2] !== undefined) {
+              avg.push(((oursV[2] || 0) + (theirsV[2] || 0)) / 2);
+            }
+            merged.push(avg);
           } else {
             // Opposite directions - CONFLICT
             conflicts.push({
@@ -490,7 +494,10 @@ class FoldMerge {
 
   dist(a, b) {
     if (!a || !b) return Infinity;
-    return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    // 2D FOLD 点没有 z：直接 a[2]-b[2] 会得到 NaN → 所有比较失败（merge 静默 no-op）
+    const az = a[2] === undefined ? 0 : a[2];
+    const bz = b[2] === undefined ? 0 : b[2];
+    return Math.hypot(a[0] - b[0], a[1] - b[1], az - bz);
   }
 }
 

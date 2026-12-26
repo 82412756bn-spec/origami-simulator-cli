@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.148.3] - 2026-12-26
+
+### fix(fold-merge/fold-diff): 2D FOLD 的 dist 成 NaN（merge 静默 no-op）+ 单边修改分支写反
+
+- **`fold-merge.js` / `fold-diff.js` 的 `dist()`**：`Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2])` 对 2D 坐标（无 z）→ NaN
+  → 所有 `d < tolerance` 为 false → merge 变成静默 no-op（一切当「没改」）。缺 z 按 0 算。
+- **`mergeVertices` 的「仅一方改」条件写反**：`else if (oursDist < threshold)` 注释写 “only ours moved”，但那表示 ours 没动
+  → 单边修改永远取 base。对调后：only-ours → ours · only-theirs → theirs；delta / average 也做 2D z 兜底。
+- 测试：新 `tests/unit/fold-merge.test.js`（6 例）· `fold-diff.test.js` +2 例（2D 回归）→ fold-merge 覆盖 **0.42% → 76.95% Stmts**
+- 全量覆盖：Statements 68.23% → **69.13%** · Lines 68.91% → **69.88%** · Functions 76.57% · Branches 59.2%
+- 108 suites / **1186** tests · v2.148.3。
+
 ## [2.148.2] - 2026-12-26
 
 ### test(coverage): 补 crease-pattern-validator / fold-v2 单测 · 全量覆盖升至 68.9% · 修 STATUS 过期行

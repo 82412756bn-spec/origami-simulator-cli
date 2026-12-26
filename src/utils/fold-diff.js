@@ -363,7 +363,10 @@ class FoldDiff {
 
   dist(a, b) {
     if (!a || !b) return Infinity;
-    return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    // 2D FOLD 点没有 z：a[2]-b[2] 会得到 NaN → 所有比较失败
+    const az = a[2] === undefined ? 0 : a[2];
+    const bz = b[2] === undefined ? 0 : b[2];
+    return Math.hypot(a[0] - b[0], a[1] - b[1], az - bz);
   }
 }
 

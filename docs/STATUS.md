@@ -9,17 +9,17 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.148.2 |
+| version | 2.148.3 |
 | commands | 50 |
 | srcFiles | 175 |
-| srcLines | 45325 |
-| unitSuites | 107 |
-| unitTests | 1178 |
+| srcLines | 45335 |
+| unitSuites | 108 |
+| unitTests | 1186 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
 - e2e（本地 sim）：22/22 通过；离线 `E2E_OFFLINE=1` 时 11 passed / 9 skipped（网络用例）
-- 覆盖率（v2.148.2，unit）：Statements 68.23% · Branches 58.4% · Functions 75.85% · Lines 68.91%
+- 覆盖率（v2.148.2，unit）：Statements 69.13% · Branches 59.2% · Functions 76.57% · Lines 69.88%
 - git：最新 tag `v2.148.1`（HEAD 见 `git log`）
 
 ## 一句话

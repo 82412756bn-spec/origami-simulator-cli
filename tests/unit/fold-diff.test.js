@@ -325,3 +325,30 @@ describe('diff CLI end-to-end', () => {
     expect(r.stderr).toMatch(/File not found/);
   });
 });
+
+// ────────────────────────────────────────────────────────────────────
+// 2D FOLD (无 z) 回归：dist() 的 a[2]-b[2] 曾产生 NaN（比较全 false）
+// ────────────────────────────────────────────────────────────────────
+describe('FoldDiff · 2D FOLD (无 z) 回归', () => {
+  const B2 = {
+    file_spec: 1.1,
+    vertices_coords: [[0, 0], [1, 0], [1, 1], [0, 1]],
+    edges_vertices: [[0, 1], [1, 2], [2, 3], [3, 0]],
+    edges_assignment: ['B', 'B', 'B', 'B'],
+    faces_vertices: [[0, 1, 2, 3]],
+  };
+
+  test('顶点动 5e-4 → 检测到 1 个 moved（不是 NaN / 全增删）', () => {
+    const b = JSON.parse(JSON.stringify(B2));
+    b.vertices_coords[0] = [0.0005, 0];
+    const d = new FoldDiff(B2, b).diff();
+    expect(d.vertices.moved).toHaveLength(1);
+    expect(d.vertices.moved[0].distance).toBeCloseTo(0.0005, 6);
+    expect(d.vertices.added).toHaveLength(0);
+  });
+
+  test('相同 2D → 无 moved', () => {
+    const d = new FoldDiff(B2, JSON.parse(JSON.stringify(B2))).diff();
+    expect(d.vertices.moved).toHaveLength(0);
+  });
+});
