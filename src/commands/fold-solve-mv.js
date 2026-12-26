@@ -19,6 +19,7 @@ const path = require('path');
 
 const { runWithFold } = require('./fold-helpers');
 const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');
+const { normalizeFaces } = require('../utils/normalize-faces');
 
 function scoreWithAnalyzer(fold) {
   // 用 analyzer 的独立实现复核（analyzer 自己算角度，与求解器互不依赖）
@@ -43,6 +44,9 @@ function registerSolveMvCommand(program) {
     .option('--strict', 'Fail if any vertex is infeasible instead of relaxing it')
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
+        // faces 不一致（官方 SVG 转换产物常见）→ 重建面（与 pipeline / layer-order 一致）
+        const nf = normalizeFaces(foldData);
+        if (nf.changed) foldData = nf.foldData;
         const before = scoreWithAnalyzer(foldData);
         const result = solveAssignment(foldData, {
           relaxUnsatisfiable: !options.strict,

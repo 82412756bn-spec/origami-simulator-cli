@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.155.0] - 2026-12-26
+
+### feat: Step 3 —— solve-mv 接入 faces 规范化 + 基线加 `--auto-solve` 维度 + 剩余 FAIL 诊断
+
+- `fold-solve-mv.js` 读入时也走 `normalizeFaces`（与 pipeline / layer-order 一致）
+  → 基线 `solveMvFeasible` **4 → 5/25**
+- `scripts/official-baseline.js` 新增 `pipeline --auto-solve` 维度（per-file verdict + mvFeasible / faceOrders）
+  → 基线 `pipelineAutoSolveVerdicts` **PASS 20/25**
+- **Step 3 诊断（剩余 6 FAIL）**：
+  - M/V 赋值层（2）：bird-base · waterbomb-base → `--auto-solve`（solve-mv）后 PASS
+  - 几何层 Kawasaki 违例（4）：flapping-bird（6 顶点）· frog-base（1）· flower-tower（73）· kirigami-triangle（130 顶点全 Maekawa 违例）
+  - 违例顶点全部是 normalize 时「交点拆分」新建的顶点 → 不是口径 bug
+- ⚠️ **新发现 bug**：square-twist 常规 pipeline PASS，但 `--auto-solve` 后 FAIL（G5c faceOrders cyclic 28 entries）——
+  raw 与 remap 后的 faceOrders 都有环（不是 remap 的方向问题）→ 待查 DEFOX `edges_Ff_2_FO`
+- 108 suites / 1170 tests 全过 · v2.155.0
+
 ## [2.154.0] - 2026-12-26
 
 ### feat(import): 通用 SVG 折痕解析 → 官方 25 例 `origami import` 8/25 → 25/25

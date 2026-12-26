@@ -124,8 +124,18 @@ function main() {
       facesNormalized: !!pl.json.facesNormalized,
     } : { fail: true, status: pl.status, err: pl.err };
 
+    // 2nd dimension: pipeline --auto-solve（solve-mv → layer-order → 再跑门）
+    const pOut2 = path.join(tmpRoot, 'pipeline-autosolve', name);
+    const pl2 = runCli(['pipeline', foldPath, '--json', '--auto-solve', '--frames', '2', '--steps', '1', '-o', pOut2]);
+    row.pipelineAutoSolve = pl2.json ? {
+      verdict: pl2.json.verdict,
+      gates: Object.fromEntries((pl2.json.gates || []).map((g) => [g.name, !!g.ok])),
+      mvFeasible: pl2.json.autoSolve && pl2.json.autoSolve.mv ? !!pl2.json.autoSolve.mv.feasible : null,
+      faceOrders: pl2.json.autoSolve && pl2.json.autoSolve.faceOrders ? { ok: !!pl2.json.autoSolve.faceOrders.ok, count: pl2.json.autoSolve.faceOrders.count || null } : null,
+    } : { fail: true, status: pl2.status, err: pl2.err };
+
     rows.push(row);
-    console.log(`[${rows.length}/${svgs.length}] ${name} ${row.pipeline && row.pipeline.verdict} (${Date.now() - t0}ms)`);
+    console.log(`[${rows.length}/${svgs.length}] ${name} ${row.pipeline && row.pipeline.verdict} | autosolve ${row.pipelineAutoSolve && row.pipelineAutoSolve.verdict} (${Date.now() - t0}ms)`);
   }
 
   // 汇总
@@ -157,6 +167,10 @@ function main() {
       PASS: c((r) => r.pipeline && r.pipeline.verdict === 'PASS'),
       FAIL: c((r) => r.pipeline && r.pipeline.verdict === 'FAIL'),
     },
+    pipelineAutoSolveVerdicts: {
+      PASS: c((r) => r.pipelineAutoSolve && r.pipelineAutoSolve.verdict === 'PASS'),
+      FAIL: c((r) => r.pipelineAutoSolve && r.pipelineAutoSolve.verdict === 'FAIL'),
+    },
     rows,
   };
 
@@ -179,6 +193,10 @@ function main() {
       for (const sub of ['filesWithChecks', 'filesAllPass', 'totalChecked', 'totalWithin']) {
         if (prev[k] && prev[k][sub] !== summary[k][sub]) console.log(`  ${k}.${sub}: ${prev[k][sub]} → ${summary[k][sub]}`);
       }
+    }
+    if (prev.pipelineAutoSolveVerdicts) {
+      const a = prev.pipelineAutoSolveVerdicts, b = summary.pipelineAutoSolveVerdicts;
+      if (a.PASS !== b.PASS) console.log(`  pipelineAutoSolve PASS: ${a.PASS} → ${b.PASS}`);
     }
     const prevRows = new Map((prev.rows || []).map((r) => [r.name, r]));
     for (const r of rows) {

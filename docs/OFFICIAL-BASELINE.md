@@ -14,9 +14,10 @@
 | validate 通过 | 25/25 |
 | kawasaki（有检查的 17 个文件） | 全过 8 · 合计 809/891 |
 | maekawa（有检查的 20 个文件） | 全过 9 · 合计 866/1383 |
-| solve-mv feasible | 4/25 |
+| solve-mv feasible | 5/25 |
 | layer-order ok | 3/25 |
 | pipeline PASS / FAIL | **19 / 6** |
+| pipeline `--auto-solve` PASS / FAIL | 20 / 5 |
 
 ## 各门通过数（pipeline，25 个文件）
 
@@ -46,31 +47,31 @@
 
 | 文件 | V/E/F | kawasaki | maekawa | solve-mv | layer-order | pipeline |
 |---|---|---|---|---|---|---|
-| airplane | 20/29/22 | 0/0 | 0/1 | infeasible-vertices:1 | folded-state:vf-undefined | PASS |
+| airplane | 20/29/22 | 0/0 | 0/1 | ok | folded-state:vf-undefined | PASS |
 | bird-base | 12/20/16 | 4/4 | 4/4 | ok | presolve:assign-error | FAIL |
-| bistable-curved | 17/16/11 | 0/0 | 0/0 | infeasible-vertices:1 | folded-state:vf-undefined | PASS |
-| boat-base | 14/19/14 | 4/4 | 6/6 | infeasible-vertices:4 | ok | PASS |
-| cranes | 74/88/60 | 4/5 | 5/5 | infeasible-vertices:44 | folded-state:vf-undefined | PASS |
-| flapping-bird | 23/32/27 | 7/7 | 7/7 | infeasible-vertices:10 | constraints:Cannot read properties of undefined (reading '1') | FAIL |
+| bistable-curved | 17/16/11 | 0/0 | 0/0 | infeasible-vertices:23 | folded-state:vf-undefined | PASS |
+| boat-base | 14/19/14 | 4/4 | 6/6 | infeasible-vertices:2 | ok | PASS |
+| cranes | 74/88/60 | 4/5 | 5/5 | infeasible-vertices:92 | folded-state:vf-undefined | PASS |
+| flapping-bird | 23/32/27 | 7/7 | 7/7 | infeasible-vertices:16 | constraints:Cannot read properties of undefined (reading '1') | FAIL |
 | flat-crane | 64/133/118 | 42/42 | 42/42 | infeasible-vertices:47 | presolve:assign-error | PASS |
-| flower-tower | 419/576/563 | 137/151 | 153/153 | infeasible-vertices:335 | folded-state:vf-undefined | FAIL |
-| frog-base | 29/44/33 | 8/9 | 12/13 | infeasible-vertices:13 | folded-state:vf-undefined | FAIL |
-| huffman-extruded | 522/405/264 | 0/0 | 0/112 | infeasible-vertices:172 | folded-state:vf-undefined | PASS |
+| flower-tower | 419/576/563 | 137/151 | 153/153 | infeasible-vertices:428 | folded-state:vf-undefined | FAIL |
+| frog-base | 29/44/33 | 8/9 | 12/13 | infeasible-vertices:9 | folded-state:vf-undefined | FAIL |
+| huffman-extruded | 522/405/264 | 0/0 | 0/112 | infeasible-vertices:350 | folded-state:vf-undefined | PASS |
 | hypar | 97/282/244 | 44/44 | 44/44 | infeasible-vertices:2 | folded-state:vf-undefined | PASS |
-| kirigami-triangle | 291/846/564 | 0/0 | 0/148 | infeasible-vertices:157 | folded-state:vf-undefined | FAIL |
-| lang-cardinal | 252/243/155 | 4/10 | 12/16 | infeasible-vertices:121 | folded-state:vf-undefined | PASS |
-| lang-honeycomb | 821/1320/985 | 322/340 | 304/502 | infeasible-vertices:582 | folded-state:vf-undefined | PASS |
-| lang-orchid | 330/234/115 | 0/4 | 10/17 | infeasible-vertices:69 | folded-state:vf-undefined | PASS |
-| leafy-opus | 402/418/375 | 17/20 | 13/36 | infeasible-vertices:313 | folded-state:vf-undefined | PASS |
+| kirigami-triangle | 291/846/564 | 0/0 | 0/148 | infeasible-vertices:139 | folded-state:vf-undefined | FAIL |
+| lang-cardinal | 252/243/155 | 4/10 | 12/16 | infeasible-vertices:295 | folded-state:vf-undefined | PASS |
+| lang-honeycomb | 821/1320/985 | 322/340 | 304/502 | infeasible-vertices:865 | folded-state:vf-undefined | PASS |
+| lang-orchid | 330/234/115 | 0/4 | 10/17 | infeasible-vertices:325 | folded-state:vf-undefined | PASS |
+| leafy-opus | 402/418/375 | 17/20 | 13/36 | infeasible-vertices:374 | folded-state:vf-undefined | PASS |
 | miura-ori | 182/315/232 | 132/132 | 132/132 | infeasible-vertices:69 | folded-state:vf-undefined | PASS |
 | polygami-cross | 144/278/266 | 64/96 | 96/100 | infeasible-vertices:36 | constraints:Cannot read properties of undefined (reading '2') | PASS |
 | popup-simple | 97/111/92 | 0/0 | 0/0 | ok | presolve:assign-error | PASS |
-| rotating-star | 163/168/100 | 0/3 | 3/4 | infeasible-vertices:140 | folded-state:vf-undefined | PASS |
-| shell14 | 1155/2254/1446 | 0/0 | 0/0 | infeasible-vertices:1064 | folded-state:vf-undefined | PASS |
+| rotating-star | 163/168/100 | 0/3 | 3/4 | infeasible-vertices:149 | folded-state:vf-undefined | PASS |
+| shell14 | 1155/2254/1446 | 0/0 | 0/0 | infeasible-vertices:1286 | folded-state:vf-undefined | PASS |
 | square-base | 8/7/5 | 0/0 | 0/0 | ok | ok | PASS |
 | square-twist | 16/24/19 | 4/4 | 4/4 | infeasible-vertices:3 | ok | PASS |
 | waterbomb-base | 8/8/4 | 0/0 | 0/0 | ok | presolve:assign-error | FAIL |
-| waterbomb | 171/183/141 | 16/16 | 19/37 | infeasible-vertices:134 | folded-state:vf-undefined | PASS |
+| waterbomb | 171/183/141 | 16/16 | 19/37 | infeasible-vertices:280 | folded-state:vf-undefined | PASS |
 
 ## 怎么用（对比）
 
@@ -101,4 +102,6 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 - `origami import`：25/25（v2.154.0，通用 SVG 解析：<line>/<polyline>/<polygon>/<rect>/<path> + CSS class 颜色）
 - 剩余 6 个 pipeline FAIL：5 个是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base），1 个是 flower-tower 面重叠（G5b）
 - layer-order 仍 22/25 失败：vf-undefined 16 · presolve assign-error 4 · constraints 异常 2
+- Step 3 诊断：剩余 6 FAIL 里 2 个是 M/V 赋值（bird-base · waterbomb-base → `pipeline --auto-solve` 后 PASS）；4 个是几何级 Kawasaki 违例（flapping-bird 6 顶点 · frog-base 1 · flower-tower 73 · kirigami-triangle 130 顶点全 Maekawa 违例）
+- ⚠️ 新发现：square-twist 常规 pipeline PASS，但 `--auto-solve` 后 FAIL（G5c faceOrders cyclic）—— autoSolve 的 faceOrders 自身有环（raw 与 remap 都 cyclic，不是 remap bug）→ 待查 DEFOX `edges_Ff_2_FO`
 
