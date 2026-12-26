@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.150.0] - 2026-12-26
+
+### feat(layer-order): `--rebuild-faces` —— vf-undefined 的自动修复尝试（剪悬挂点 + 重建面）
+
+- 新 `src/utils/rebuild-faces.js`：`rebuildFaces(fold)` — 剪 deg≤1 悬挂点及其边（重编号）→ `splitEdgesAtVertices`
+  → `extractPlanarFaces`，修「faces 只覆盖部分顶点」（sweep 里 vf-undefined 92/204 例的头号原因：deg-1 悬挂端点）。
+- `origami layer-order <file> --rebuild-faces`：`computeFaceOrders` 失败时用重建后的 fold 再试；
+  成功时 `rebuiltFaces:true`（`--out` 写重建后的 fold）。
+- **抽样 20 个 vf-undefined 文件**：2 个直接 ok（airplane、Carved_Cylinder）、部分推进到 constraints 阶段，
+  其余仍 vf-undefined（face 图不连通 — 重建也修不了）。
+- 新 `tests/unit/rebuild-faces.test.js`（2 例）→ **110 suites / 1191 tests** · v2.150.0。
+
 ## [2.149.0] - 2026-12-26
 
 ### test(sweep): 全量样本 sweep（204 个 .fold）+ 修 3 类崩溃（no-faces / 死循环 / 越界边）

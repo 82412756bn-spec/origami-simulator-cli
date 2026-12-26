@@ -53,6 +53,7 @@ function registerLayerOrderCommand(program) {
     .option('--search', 'when layer-order fails, search alternative M/V assignments (global flat-foldability)')
     .option('--search-limit <n>', 'max consistent assignments to try with --search (default 200)', (v) => Number(v))
     .option('--drop-f', 'drop F (facet) edges before solving (DEFOX does not handle F lines)')
+    .option('--rebuild-faces', 'when faces are incomplete (vf-undefined): prune dangling + rebuild faces, then retry')
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
         const side = String(options.side || '+') !== '-';
@@ -72,6 +73,20 @@ function registerLayerOrderCommand(program) {
 
         // --search：layer-order 失败时，在本地合法 M/V 赋值里找能过 DEFOX CSP 的那个（G-SOLVER-GLOBAL）
         let searchedFold = null;
+
+        // --rebuild-faces：faces 不完整（vf-undefined 等）→ 剪悬挂点 + 重建面再试
+        if (!r.ok && options.rebuildFaces) {
+          const { rebuildFaces } = require('../utils/rebuild-faces');
+          const f2 = rebuildFaces(foldData);
+          const r2 = computeFaceOrders(f2, { side, limit });
+          if (r2.ok) {
+            searchedFold = f2;
+            r = { ...r2, rebuiltFaces: true };
+          } else {
+            r = { ...r, rebuiltFacesTried: true, rebuiltStage: r2.stage, rebuiltError: r2.error };
+          }
+        }
+
         if (!r.ok && options.search) {
           const s = findFlatFoldableAssignment(foldData, { limitSolutions: options.searchLimit || 200 });
           if (s.ok) {

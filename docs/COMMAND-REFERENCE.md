@@ -530,6 +530,9 @@ origami deliver <file.fold> [options]
 前置：几何合法 + M/V 已赋（先 `solve-mv`）。`--from-fo` 部分 FO → 补全；`--verify` 用 CSP 校验给定 FO
 （矛盾 → exit 1）。`--json` 的 `<json>` 可为内联 JSON / `.json` 文件 / 带 faceOrders 的 `.fold`。
 
+其他选项：`--search`（失败时用 `global-flatfold` 搜替代 M/V 赋值）· `--search-limit <n>` ·
+`--drop-f`（去掉 F facet 线）· `--rebuild-faces`（vf-undefined 时剪悬挂点+重建面再试，v2.150.0）。
+
 ---
 
 ## import - `.svg` / `.cp` → FOLD（v2.138.0）
