@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.164.0] - 2026-12-26
+
+### feat(baseline): --corpus 扩展到官方 77 / 84 例
+
+- `scripts/official-baseline.js` 新增 `--corpus <dir>`（递归扫 .svg；name 取相对路径）
+  默认行为（25 例 origami_svgs）不变（实测复跑一致：pipeline 19/25 · auto-solve 21/25 · layer-order 4 · --search 6）
+- 77 例（goods/origami-examples）→ `benchmarks/official-77-baseline.json`：
+  import 77/77 · convert 77/77 · validate 77/77 · kawasaki 7913/9307（22 文件全过）· maekawa 10201/11651（19 全过）·
+  solve-mv 14 · layer-order 11 · --search 14 · **pipeline PASS 66/77 · auto-solve 67/77**
+- 84 例（~/.origami/simulator/assets）→ `benchmarks/official-84-baseline.json`：
+  import 84/84 · validate 84/84 · kawasaki 8823/10562（21 全过）· maekawa 11506/13231（21 全过）·
+  **pipeline PASS 71/84 · auto-solve 72/84**
+- 新失败类：Curved/Treble_Clef · Curved/wavy_pleats（G5 faces + G6 deliver）；doc/cuts · doc/hinges（84 才有的 doc 图）
+- docs/OFFICIAL-BASELINE.md 增「扩展到官方 77 / 84 例」表
+- 108 suites / 1170 tests 全过 · doc-check ✅ · v2.164.0
+
 ## [2.163.0] - 2026-12-26
 
 ### chore(diag): 近邻顶点吸附实验（未成功）—— 单纯 snap 不解决 precision-error

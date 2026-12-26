@@ -34,6 +34,8 @@ function argVal(flag) {
 }
 const OUT = argVal('--out') || DEFAULT_OUT;
 const COMPARE = argVal('--compare');
+const CORPUS_ARG = argVal('--corpus');
+const CORPUS = CORPUS_ARG ? path.resolve(CORPUS_ARG) : SVGS_DIR;
 
 function runCli(args, timeout = 120000) {
   const t0 = Date.now();
@@ -56,22 +58,33 @@ function convertSvgToFold(svgPath, outFold) {
 }
 
 function main() {
-  if (!fs.existsSync(SVGS_DIR)) {
-    console.error('origami_svgs/ 不存在:', SVGS_DIR);
+  if (!fs.existsSync(CORPUS)) {
+    console.error('corpus 不存在:', CORPUS);
     process.exit(1);
   }
   if (!fs.existsSync(CONVERTER)) {
     console.error('转换器不存在:', CONVERTER, '（用 ORIGAMI_CONVERTER 指定）');
     process.exit(1);
   }
-  const svgs = fs.readdirSync(SVGS_DIR).filter((f) => f.endsWith('.svg')).sort();
+  /** 递归找 .svg（corpus 可为嵌套目录，如 goods/origami-examples） */
+  function walkSvgs(dir) {
+    const out = [];
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) out.push(...walkSvgs(p));
+      else if (e.name.endsWith('.svg')) out.push(p);
+    }
+    return out;
+  }
+  const svgFiles = CORPUS_ARG ? walkSvgs(CORPUS) : fs.readdirSync(CORPUS).filter((f) => f.endsWith('.svg')).sort().map((f) => path.join(CORPUS, f));
+  const svgs = svgFiles.map((p) => path.relative(CORPUS, p)).sort();
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'official-baseline-'));
   const rows = [];
   const t0 = Date.now();
 
   for (const svgName of svgs) {
-    const name = svgName.replace(/\.svg$/, '');
-    const svgPath = path.join(SVGS_DIR, svgName);
+    const name = svgName.replace(/\.svg$/, '').replace(/[\\/]/g, '/');
+    const svgPath = path.join(CORPUS, svgName);
     const foldPath = path.join(tmpRoot, 'folds', `${name}.fold`);
     fs.mkdirSync(path.dirname(foldPath), { recursive: true });
 
@@ -149,7 +162,7 @@ function main() {
   const c = (fn) => rows.filter(fn).length;
   const summary = {
     generatedAt: new Date().toISOString(),
-    source: 'origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)',
+    source: CORPUS_ARG ? `corpus: ${CORPUS} (${svgs.length} svg)` : 'origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)',
     converter: CONVERTER,
     files: n,
     cliImportOk: c((r) => r.cliImportOk),

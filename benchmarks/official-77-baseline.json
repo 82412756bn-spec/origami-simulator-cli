@@ -1,0 +1,6627 @@
+{
+  "generatedAt": "2026-12-26T22:36:03.368Z",
+  "source": "corpus: /home/rayna/文档/Unbuntu_system/goods/origami-examples (77 svg)",
+  "converter": "/home/rayna/文档/Unbuntu_system/evolution/svg_to_fold.py",
+  "files": 77,
+  "cliImportOk": 77,
+  "convertOk": 77,
+  "validateOk": 77,
+  "kawasaki": {
+    "filesWithChecks": 48,
+    "filesAllPass": 22,
+    "totalChecked": 9307,
+    "totalWithin": 7913
+  },
+  "maekawa": {
+    "filesWithChecks": 55,
+    "filesAllPass": 19,
+    "totalChecked": 11651,
+    "totalWithin": 10201
+  },
+  "solveMvFeasible": 14,
+  "layerOrderOk": 11,
+  "layerOrderSearchOk": 14,
+  "pipelineVerdicts": {
+    "PASS": 66,
+    "FAIL": 11
+  },
+  "pipelineAutoSolveVerdicts": {
+    "PASS": 67,
+    "FAIL": 9
+  },
+  "rows": [
+    {
+      "name": "Bases/birdBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/birdBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 12,
+        "E": 20,
+        "F": 16
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": true,
+        "tried": 11,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": true,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/birdBase.fold (13V / 28E)",
+          "G2 analyze": "checked 5 · pass 4 · fail 1 (80.0%)",
+          "G3 kawasaki": "checked 5 · outOfTolerance 0",
+          "G4 maekawa": "checked 5 · outOfTolerance 1",
+          "G5 faces": "faces 16 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 13724B · steps 6725B · stepsMd 540B · preview 3501B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Bases/boatBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/boatBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 14,
+        "E": 19,
+        "F": 14
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 6,
+        "within": 6,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:2",
+        "infeasible": 2
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/boatBase.fold (14V / 25E)",
+          "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 4 · outOfTolerance 0",
+          "G4 maekawa": "checked 4 · outOfTolerance 0",
+          "G5 faces": "faces 12 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 11639B · steps 5566B · stepsMd 542B · preview 3502B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": true,
+          "count": 50
+        }
+      }
+    },
+    {
+      "name": "Bases/frogBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/frogBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 29,
+        "E": 44,
+        "F": 33
+      },
+      "kawasaki": {
+        "checked": 9,
+        "within": 8,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 13,
+        "within": 12,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:9",
+        "infeasible": 9
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/frogBase.fold (30V / 60E)",
+          "G2 analyze": "checked 10 · pass 8 · fail 2 (80.0%)",
+          "G3 kawasaki": "checked 10 · outOfTolerance 1",
+          "G4 maekawa": "checked 10 · outOfTolerance 2",
+          "G5 faces": "faces 16 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 21393B · steps 10216B · stepsMd 513B · preview 3503B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Bases/openSinkBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/openSinkBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 12,
+        "E": 17,
+        "F": 16
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:4",
+        "infeasible": 4
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/openSinkBase.fold (13V / 24E)",
+          "G2 analyze": "checked 7 · pass 7 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 7 · outOfTolerance 0",
+          "G4 maekawa": "checked 7 · outOfTolerance 0",
+          "G5 faces": "faces 12 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 11938B · steps 5755B · stepsMd 541B · preview 3558B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": true,
+          "count": 50
+        }
+      }
+    },
+    {
+      "name": "Bases/pinwheelBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/pinwheelBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 12,
+        "E": 16,
+        "F": 12
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:4",
+        "infeasible": 4
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/pinwheelBase.fold (12V / 20E)",
+          "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 4 · outOfTolerance 0",
+          "G4 maekawa": "checked 4 · outOfTolerance 0",
+          "G5 faces": "faces 9 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 10007B · steps 4889B · stepsMd 536B · preview 3558B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Bases/squareBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/squareBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 8,
+        "E": 7,
+        "F": 5
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/squareBase.fold (9V / 14E)",
+          "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 1 · outOfTolerance 0",
+          "G4 maekawa": "checked 1 · outOfTolerance 0",
+          "G5 faces": "faces 6 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 7293B · steps 3438B · stepsMd 519B · preview 3529B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Bases/waterbombBase",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bases/waterbombBase.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 8,
+        "E": 8,
+        "F": 4
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": true,
+        "tried": 1,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": true,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bases/waterbombBase.fold (9V / 16E)",
+          "G2 analyze": "checked 1 · pass 0 · fail 1 (0.0%)",
+          "G3 kawasaki": "checked 1 · outOfTolerance 0",
+          "G4 maekawa": "checked 1 · outOfTolerance 1",
+          "G5 faces": "faces 8 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 8301B · steps 4034B · stepsMd 525B · preview 3569B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 28
+        }
+      }
+    },
+    {
+      "name": "Bistable/curvedPleatSimple",
+      "svg": "../Unbuntu_system/goods/origami-examples/Bistable/curvedPleatSimple.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 17,
+        "E": 16,
+        "F": 11
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:23",
+        "infeasible": 23
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Bistable/curvedPleatSimple.fold (40V / 72E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 32 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 31799B · steps 15720B · stepsMd 654B · preview 3626B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Carved_Cylinder",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Carved_Cylinder.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 277,
+        "E": 284,
+        "F": 226
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 31,
+        "within": 31,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:261",
+        "infeasible": 261
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Carved_Cylinder.fold (282V / 302E)",
+          "G2 analyze": "N/A (curved: 221 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 15 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 112090B · steps 55281B · stepsMd 978B · preview 3603B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/CircularPleat-antiFacet",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/CircularPleat-antiFacet.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1601,
+        "E": 3200,
+        "F": 2999
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "fail": true,
+        "status": 1,
+        "err": null
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/CircularPleat-antiFacet.fold (4290V / 8634E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 4343 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 3716540B · steps 1842712B · stepsMd 25162B · preview 3714B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Crossing_curves",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Crossing_curves.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 138,
+        "E": 140,
+        "F": 130
+      },
+      "kawasaki": {
+        "checked": 7,
+        "within": 4,
+        "out": 3
+      },
+      "maekawa": {
+        "checked": 15,
+        "within": 12,
+        "out": 3
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:134",
+        "infeasible": 134
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Crossing_curves.fold (180V / 230E)",
+          "G2 analyze": "N/A (curved: 97 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 47 · missing 0 · degenerate 0",
+          "G5b overlap": "1 overlap(s) detected (areaRatio=84.8%)",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 91928B · steps 45298B · stepsMd 1141B · preview 3602B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/HexSpiralTess",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/HexSpiralTess.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 2926,
+        "E": 2892,
+        "F": 2816
+      },
+      "kawasaki": {
+        "checked": 8,
+        "within": 2,
+        "out": 6
+      },
+      "maekawa": {
+        "checked": 28,
+        "within": 11,
+        "out": 17
+      },
+      "solveMv": {
+        "fail": true,
+        "status": 1,
+        "err": null
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/HexSpiralTess.fold (2969V / 2978E)",
+          "G2 analyze": "N/A (curved: 2738 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 13 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1053833B · steps 519654B · stepsMd 500B · preview 3577B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Improvisation-62",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Improvisation-62.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 700,
+        "E": 676,
+        "F": 652
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:648",
+        "infeasible": 648
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Improvisation-62.fold (700V / 724E)",
+          "G2 analyze": "N/A (curved: 508 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 25 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 290064B · steps 142948B · stepsMd 3800B · preview 3614B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Leafy_Opus_T-69",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Leafy_Opus_T-69.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 402,
+        "E": 418,
+        "F": 375
+      },
+      "kawasaki": {
+        "checked": 20,
+        "within": 17,
+        "out": 3
+      },
+      "maekawa": {
+        "checked": 36,
+        "within": 13,
+        "out": 23
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:374",
+        "infeasible": 374
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Leafy_Opus_T-69.fold (483V / 621E)",
+          "G2 analyze": "N/A (curved: 290 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 117 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 239036B · steps 117597B · stepsMd 549B · preview 3604B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Origami_Sphere_16Flaps",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Origami_Sphere_16Flaps.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1204,
+        "E": 1592,
+        "F": 1218
+      },
+      "kawasaki": {
+        "checked": 397,
+        "within": 236,
+        "out": 161
+      },
+      "maekawa": {
+        "checked": 744,
+        "within": 707,
+        "out": 37
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:307",
+        "infeasible": 307
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Origami_Sphere_16Flaps.fold (1204V / 1800E)",
+          "G2 analyze": "N/A (curved: 40 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 492 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 693434B · steps 340738B · stepsMd 646B · preview 3704B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Rotating_Star",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Rotating_Star.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 163,
+        "E": 168,
+        "F": 100
+      },
+      "kawasaki": {
+        "checked": 3,
+        "within": 0,
+        "out": 3
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 3,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:149",
+        "infeasible": 149
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Rotating_Star.fold (178V / 198E)",
+          "G2 analyze": "N/A (curved: 142 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 19 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 78390B · steps 38800B · stepsMd 1124B · preview 3572B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Sweet_Dreams_Opus_T-41",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Sweet_Dreams_Opus_T-41.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 697,
+        "E": 640,
+        "F": 546
+      },
+      "kawasaki": {
+        "checked": 1,
+        "within": 0,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 29,
+        "within": 7,
+        "out": 22
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:766",
+        "infeasible": 766
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Sweet_Dreams_Opus_T-41.fold (940V / 1137E)",
+          "G2 analyze": "N/A (curved: 458 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 131 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 413710B · steps 203391B · stepsMd 602B · preview 3701B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Treble_Clef",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Treble_Clef.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 240,
+        "E": 239,
+        "F": 238
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:69",
+        "infeasible": 69
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": false
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Treble_Clef.fold (241V / 241E)",
+          "G2 analyze": "N/A (curved: 169 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 0 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "Cannot simulate: FOLD has no faces_vertices"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": false
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/Tri-Wing_Boomerang_Tiling",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/Tri-Wing_Boomerang_Tiling.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 577,
+        "E": 596,
+        "F": 480
+      },
+      "kawasaki": {
+        "checked": 22,
+        "within": 0,
+        "out": 22
+      },
+      "maekawa": {
+        "checked": 24,
+        "within": 3,
+        "out": 21
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:525",
+        "infeasible": 525
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/Tri-Wing_Boomerang_Tiling.fold (590V / 633E)",
+          "G2 analyze": "N/A (curved: 499 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 32 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 235674B · steps 115922B · stepsMd 1834B · preview 3742B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/comet",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/comet.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 2747,
+        "E": 2656,
+        "F": 2552
+      },
+      "kawasaki": {
+        "checked": 1,
+        "within": 0,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 6,
+        "within": 0,
+        "out": 6
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:2249",
+        "infeasible": 2249
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/comet.fold (2846V / 2854E)",
+          "G2 analyze": "N/A (curved: 626 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 23 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 986193B · steps 485767B · stepsMd 508B · preview 3462B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/curvedcrease2",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/curvedcrease2.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 46,
+        "E": 105,
+        "F": 78
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "Cannot read properties of undefined (reading 'push')"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "cell",
+        "error": "Cannot read properties of undefined (reading 'push')"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/curvedcrease2.fold (46V / 105E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 50 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 44860B · steps 22002B · stepsMd 581B · preview 3570B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/huffmanTower",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/huffmanTower.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 678,
+        "E": 1113,
+        "F": 812
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:593",
+        "infeasible": 593
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/huffmanTower.fold (768V / 1317E)",
+          "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 488 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 525118B · steps 259503B · stepsMd 783B · preview 3558B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/scale",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/scale.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 642,
+        "E": 665,
+        "F": 647
+      },
+      "kawasaki": {
+        "checked": 42,
+        "within": 0,
+        "out": 42
+      },
+      "maekawa": {
+        "checked": 42,
+        "within": 42,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:662",
+        "infeasible": 662
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/scale.fold (735V / 865E)",
+          "G2 analyze": "N/A (curved: 508 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 126 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 345644B · steps 170653B · stepsMd 3678B · preview 3463B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/shell14",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/shell14.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1155,
+        "E": 2254,
+        "F": 1446
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1286",
+        "infeasible": 1286
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/shell14.fold (1381V / 2771E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 1307 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1171615B · steps 580609B · stepsMd 7206B · preview 3490B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/shell6",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/shell6.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1007,
+        "E": 1926,
+        "F": 1221
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1158",
+        "infeasible": 1158
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/shell6.fold (1233V / 2430E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 1104 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1018853B · steps 504913B · stepsMd 6443B · preview 3476B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Curved/wavy_pleats",
+      "svg": "../Unbuntu_system/goods/origami-examples/Curved/wavy_pleats.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 69,
+        "E": 64,
+        "F": 59
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:52",
+        "infeasible": 52
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "no-faces"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "no-faces"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": false
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Curved/wavy_pleats.fold (74V / 74E)",
+          "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 0 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "Cannot simulate: FOLD has no faces_vertices"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": false
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Kirigami/auxetic_triangle",
+      "svg": "../Unbuntu_system/goods/origami-examples/Kirigami/auxetic_triangle.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 291,
+        "E": 846,
+        "F": 564
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 148,
+        "within": 0,
+        "out": 148
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:139",
+        "infeasible": 139
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": true,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Kirigami/auxetic_triangle.fold (291V / 900E)",
+          "G2 analyze": "checked 130 · pass 0 · fail 130 (0.0%)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 130 · outOfTolerance 130",
+          "G5 faces": "faces 10 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 241801B · steps 116086B · stepsMd 513B · preview 3617B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": true,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Kirigami/honeycombKiri",
+      "svg": "../Unbuntu_system/goods/origami-examples/Kirigami/honeycombKiri.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 191,
+        "E": 158,
+        "F": 125
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Kirigami/honeycombKiri.fold (312V / 587E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 276 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 249403B · steps 115722B · stepsMd 1892B · preview 3572B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      }
+    },
+    {
+      "name": "Kirigami/miyamotoTower",
+      "svg": "../Unbuntu_system/goods/origami-examples/Kirigami/miyamotoTower.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 135,
+        "E": 272,
+        "F": 257
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:111",
+        "infeasible": 111
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Kirigami/miyamotoTower.fold (143V / 292E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 144 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 125792B · steps 62023B · stepsMd 1107B · preview 3571B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Kirigami/triPerfTess",
+      "svg": "../Unbuntu_system/goods/origami-examples/Kirigami/triPerfTess.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 665,
+        "E": 828,
+        "F": 629
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Kirigami/triPerfTess.fold (727V / 1075E)",
+          "G2 analyze": "N/A (curved: 61 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 259 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 408254B · steps 202900B · stepsMd 1858B · preview 3546B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/6ptHypar-anti",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/6ptHypar-anti.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 201,
+        "E": 441,
+        "F": 364
+      },
+      "kawasaki": {
+        "checked": 46,
+        "within": 46,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 46,
+        "within": 46,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:248",
+        "infeasible": 248
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/6ptHypar-anti.fold (294V / 631E)",
+          "G2 analyze": "N/A (curved: 21 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 333 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 272794B · steps 135237B · stepsMd 1858B · preview 3576B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/MoosersTrainRigid-Gardner",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/MoosersTrainRigid-Gardner.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 526,
+        "E": 710,
+        "F": 499
+      },
+      "kawasaki": {
+        "checked": 178,
+        "within": 96,
+        "out": 82
+      },
+      "maekawa": {
+        "checked": 228,
+        "within": 184,
+        "out": 44
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:126",
+        "infeasible": 126
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/MoosersTrainRigid-Gardner.fold (531V / 1014E)",
+          "G2 analyze": "N/A (curved: 7 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 484 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 433325B · steps 214925B · stepsMd 3056B · preview 3746B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/airplane",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/airplane.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 20,
+        "E": 29,
+        "F": 22
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 1,
+        "within": 0,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/airplane.fold (24V / 61E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 12 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 21326B · steps 10573B · stepsMd 525B · preview 3500B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/flappingBird",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/flappingBird.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 23,
+        "E": 32,
+        "F": 27
+      },
+      "kawasaki": {
+        "checked": 7,
+        "within": 7,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 7,
+        "within": 7,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:16",
+        "infeasible": 16
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/flappingBird.fold (30V / 53E)",
+          "G2 analyze": "checked 14 · pass 8 · fail 6 (57.1%)",
+          "G3 kawasaki": "checked 14 · outOfTolerance 6",
+          "G4 maekawa": "checked 14 · outOfTolerance 6",
+          "G5 faces": "faces 24 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 24092B · steps 11851B · stepsMd 610B · preview 3559B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/flat_crane",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/flat_crane.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 64,
+        "E": 133,
+        "F": 118
+      },
+      "kawasaki": {
+        "checked": 42,
+        "within": 42,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 42,
+        "within": 42,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:47",
+        "infeasible": 47
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/flat_crane.fold (64V / 133E)",
+          "G2 analyze": "checked 42 · pass 42 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 42 · outOfTolerance 0",
+          "G4 maekawa": "checked 42 · outOfTolerance 0",
+          "G5 faces": "faces 70 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 58771B · steps 29142B · stepsMd 752B · preview 3533B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/hypar",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/hypar.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 97,
+        "E": 282,
+        "F": 244
+      },
+      "kawasaki": {
+        "checked": 44,
+        "within": 44,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 44,
+        "within": 44,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:2",
+        "infeasible": 2
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/hypar.fold (98V / 284E)",
+          "G2 analyze": "checked 44 · pass 44 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 44 · outOfTolerance 0",
+          "G4 maekawa": "checked 44 · outOfTolerance 0",
+          "G5 faces": "faces 186 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 125990B · steps 61430B · stepsMd 885B · preview 3464B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/langCardinal",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/langCardinal.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 252,
+        "E": 243,
+        "F": 155
+      },
+      "kawasaki": {
+        "checked": 10,
+        "within": 4,
+        "out": 6
+      },
+      "maekawa": {
+        "checked": 16,
+        "within": 12,
+        "out": 4
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:295",
+        "infeasible": 295
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/langCardinal.fold (488V / 742E)",
+          "G2 analyze": "N/A (curved: 66 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 218 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 289678B · steps 142604B · stepsMd 1206B · preview 3563B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/langKnlDragon",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/langKnlDragon.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 232,
+        "E": 182,
+        "F": 96
+      },
+      "kawasaki": {
+        "checked": 20,
+        "within": 13,
+        "out": 7
+      },
+      "maekawa": {
+        "checked": 35,
+        "within": 25,
+        "out": 10
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:288",
+        "infeasible": 288
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/langKnlDragon.fold (485V / 694E)",
+          "G2 analyze": "N/A (curved: 32 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 172 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 264742B · steps 130550B · stepsMd 654B · preview 3576B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/langOrchid",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/langOrchid.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 330,
+        "E": 234,
+        "F": 115
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 0,
+        "out": 4
+      },
+      "maekawa": {
+        "checked": 17,
+        "within": 10,
+        "out": 7
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:325",
+        "infeasible": 325
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/langOrchid.fold (589V / 767E)",
+          "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 159 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 287951B · steps 141727B · stepsMd 579B · preview 3534B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/randlettflappingbird",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/randlettflappingbird.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 27,
+        "E": 30,
+        "F": 19
+      },
+      "kawasaki": {
+        "checked": 6,
+        "within": 6,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 7,
+        "within": 7,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:15",
+        "infeasible": 15
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/randlettflappingbird.fold (35V / 51E)",
+          "G2 analyze": "N/A (curved: 3 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 13 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 20386B · steps 10257B · stepsMd 556B · preview 3671B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/singlesquaretwist",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/singlesquaretwist.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 16,
+        "E": 24,
+        "F": 19
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:3",
+        "infeasible": 3
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/singlesquaretwist.fold (16V / 24E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 9 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 11621B · steps 5728B · stepsMd 556B · preview 3628B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/squaretwistManyAngles",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/squaretwistManyAngles.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 144,
+        "E": 216,
+        "F": 193
+      },
+      "kawasaki": {
+        "checked": 36,
+        "within": 36,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 36,
+        "within": 36,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:22",
+        "infeasible": 22
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/squaretwistManyAngles.fold (144V / 216E)",
+          "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 81 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 90801B · steps 44905B · stepsMd 568B · preview 3687B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Origami/traditionalCrane",
+      "svg": "../Unbuntu_system/goods/origami-examples/Origami/traditionalCrane.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 74,
+        "E": 88,
+        "F": 60
+      },
+      "kawasaki": {
+        "checked": 5,
+        "within": 4,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 5,
+        "within": 5,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:92",
+        "infeasible": 92
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Origami/traditionalCrane.fold (129V / 205E)",
+          "G2 analyze": "N/A (curved: 30 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 66 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 82797B · steps 40856B · stepsMd 959B · preview 3615B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Polygami/polygami",
+      "svg": "../Unbuntu_system/goods/origami-examples/Polygami/polygami.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 2056,
+        "E": 4134,
+        "F": 3901
+      },
+      "kawasaki": {
+        "checked": 1776,
+        "within": 1459,
+        "out": 317
+      },
+      "maekawa": {
+        "checked": 1816,
+        "within": 1768,
+        "out": 48
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:375",
+        "infeasible": 375
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Polygami/polygami.fold (2056V / 4134E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 2079 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1770963B · steps 866549B · stepsMd 11589B · preview 3511B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Polygami/polygamiCross",
+      "svg": "../Unbuntu_system/goods/origami-examples/Polygami/polygamiCross.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 144,
+        "E": 278,
+        "F": 266
+      },
+      "kawasaki": {
+        "checked": 96,
+        "within": 64,
+        "out": 32
+      },
+      "maekawa": {
+        "checked": 100,
+        "within": 96,
+        "out": 4
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:36",
+        "infeasible": 36
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '2')"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '2')"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Polygami/polygamiCross.fold (144V / 278E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 135 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 118713B · steps 58843B · stepsMd 1073B · preview 3576B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "PolygonUnfolding/cubeunwrapping",
+      "svg": "../Unbuntu_system/goods/origami-examples/PolygonUnfolding/cubeunwrapping.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 14,
+        "E": 19,
+        "F": 18
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/PolygonUnfolding/cubeunwrapping.fold (14V / 19E)",
+          "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 6 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 8555B · steps 4224B · stepsMd 506B · preview 3582B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 15
+        }
+      }
+    },
+    {
+      "name": "Popup/castlePopup",
+      "svg": "../Unbuntu_system/goods/origami-examples/Popup/castlePopup.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 222,
+        "E": 464,
+        "F": 422
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:168",
+        "infeasible": 168
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Popup/castlePopup.fold (227V / 478E)",
+          "G2 analyze": "N/A (curved: 3 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 250 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 207823B · steps 102745B · stepsMd 1537B · preview 3544B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Popup/geometricPopup",
+      "svg": "../Unbuntu_system/goods/origami-examples/Popup/geometricPopup.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 256,
+        "E": 509,
+        "F": 438
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:262",
+        "infeasible": 262
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Popup/geometricPopup.fold (328V / 689E)",
+          "G2 analyze": "N/A (curved: 25 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 343 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 291641B · steps 143497B · stepsMd 2000B · preview 3586B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Popup/housePopup",
+      "svg": "../Unbuntu_system/goods/origami-examples/Popup/housePopup.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 157,
+        "E": 357,
+        "F": 321
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:125",
+        "infeasible": 125
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Popup/housePopup.fold (157V / 357E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 200 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 156358B · steps 77630B · stepsMd 1192B · preview 3529B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Popup/popupSimple",
+      "svg": "../Unbuntu_system/goods/origami-examples/Popup/popupSimple.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 97,
+        "E": 111,
+        "F": 92
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Popup/popupSimple.fold (97V / 168E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 72 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 71015B · steps 35324B · stepsMd 741B · preview 3542B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "SimpleFolds/brochurefold",
+      "svg": "../Unbuntu_system/goods/origami-examples/SimpleFolds/brochurefold.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 15,
+        "E": 11,
+        "F": 7
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/SimpleFolds/brochurefold.fold (15V / 22E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 8 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 10742B · steps 5306B · stepsMd 532B · preview 3558B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 28
+        }
+      }
+    },
+    {
+      "name": "SimpleFolds/mapfold",
+      "svg": "../Unbuntu_system/goods/origami-examples/SimpleFolds/mapfold.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 15,
+        "E": 11,
+        "F": 7
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/SimpleFolds/mapfold.fold (15V / 22E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 8 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 10637B · steps 5200B · stepsMd 537B · preview 3488B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 28
+        }
+      }
+    },
+    {
+      "name": "SimpleFolds/russianTriangle",
+      "svg": "../Unbuntu_system/goods/origami-examples/SimpleFolds/russianTriangle.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 8,
+        "E": 10,
+        "F": 9
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 2,
+        "within": 0,
+        "out": 2
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": true,
+        "stage": null,
+        "error": null
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": false,
+        "tried": null,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/SimpleFolds/russianTriangle.fold (8V / 14E)",
+          "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 1 · outOfTolerance 0",
+          "G4 maekawa": "checked 1 · outOfTolerance 0",
+          "G5 faces": "faces 7 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 7575B · steps 3722B · stepsMd 523B · preview 3599B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 20
+        }
+      }
+    },
+    {
+      "name": "SimpleFolds/simpleVertex",
+      "svg": "../Unbuntu_system/goods/origami-examples/SimpleFolds/simpleVertex.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 9,
+        "E": 7,
+        "F": 5
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/SimpleFolds/simpleVertex.fold (10V / 13E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 4 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 6507B · steps 3158B · stepsMd 523B · preview 3555B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Squaremaze/cross",
+      "svg": "../Unbuntu_system/goods/origami-examples/Squaremaze/cross.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 484,
+        "E": 941,
+        "F": 848
+      },
+      "kawasaki": {
+        "checked": 394,
+        "within": 392,
+        "out": 2
+      },
+      "maekawa": {
+        "checked": 400,
+        "within": 398,
+        "out": 2
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:150",
+        "infeasible": 150
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Squaremaze/cross.fold (484V / 941E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 458 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 403202B · steps 199937B · stepsMd 2665B · preview 3466B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Squaremaze/helloworld",
+      "svg": "../Unbuntu_system/goods/origami-examples/Squaremaze/helloworld.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1331,
+        "E": 2807,
+        "F": 2542
+      },
+      "kawasaki": {
+        "checked": 1055,
+        "within": 1055,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 1183,
+        "within": 1125,
+        "out": 58
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:727",
+        "infeasible": 727
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Squaremaze/helloworld.fold (1331V / 2807E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 1477 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1211135B · steps 600862B · stepsMd 7389B · preview 3539B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Squaremaze/origamisimulator",
+      "svg": "../Unbuntu_system/goods/origami-examples/Squaremaze/origamisimulator.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 2374,
+        "E": 5010,
+        "F": 4483
+      },
+      "kawasaki": {
+        "checked": 1922,
+        "within": 1922,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 2146,
+        "within": 2044,
+        "out": 102
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1180",
+        "infeasible": 1180
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Squaremaze/origamisimulator.fold (2374V / 5010E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 2637 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 2147787B · steps 1072245B · stepsMd 13653B · preview 3624B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/FTpoly7",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/FTpoly7.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 419,
+        "E": 576,
+        "F": 563
+      },
+      "kawasaki": {
+        "checked": 151,
+        "within": 137,
+        "out": 14
+      },
+      "maekawa": {
+        "checked": 153,
+        "within": 153,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:428",
+        "infeasible": 428
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/FTpoly7.fold (513V / 821E)",
+          "G2 analyze": "N/A (curved: 62 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 304 · missing 0 · degenerate 0",
+          "G5b overlap": "17 overlap(s) detected (areaRatio=88.1%)",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 344823B · steps 170882B · stepsMd 2918B · preview 3494B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/HexTriFlatFoldableTess",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/HexTriFlatFoldableTess.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1394,
+        "E": 1950,
+        "F": 1776
+      },
+      "kawasaki": {
+        "checked": 640,
+        "within": 640,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 653,
+        "within": 653,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1201",
+        "infeasible": 1201
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/HexTriFlatFoldableTess.fold (1432V / 2026E)",
+          "G2 analyze": "N/A (curved: 560 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 582 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 817756B · steps 404846B · stepsMd 6360B · preview 3704B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/huffmanExtrudedBoxes",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/huffmanExtrudedBoxes.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 522,
+        "E": 405,
+        "F": 264
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 112,
+        "within": 0,
+        "out": 112
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:350",
+        "infeasible": 350
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/huffmanExtrudedBoxes.fold (991V / 1625E)",
+          "G2 analyze": "N/A (curved: 14 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 497 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 556763B · steps 274098B · stepsMd 608B · preview 3676B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/huffmanRectangularWeave",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/huffmanRectangularWeave.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 918,
+        "E": 986,
+        "F": 738
+      },
+      "kawasaki": {
+        "checked": 95,
+        "within": 20,
+        "out": 75
+      },
+      "maekawa": {
+        "checked": 252,
+        "within": 231,
+        "out": 21
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:554",
+        "infeasible": 554
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/huffmanRectangularWeave.fold (1329V / 1904E)",
+          "G2 analyze": "N/A (curved: 136 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 504 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 750618B · steps 370352B · stepsMd 563B · preview 3718B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/huffmanStarsTriangles",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/huffmanStarsTriangles.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 405,
+        "E": 731,
+        "F": 524
+      },
+      "kawasaki": {
+        "checked": 31,
+        "within": 2,
+        "out": 29
+      },
+      "maekawa": {
+        "checked": 257,
+        "within": 224,
+        "out": 33
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:494",
+        "infeasible": 494
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/huffmanStarsTriangles.fold (634V / 1245E)",
+          "G2 analyze": "N/A (curved: 48 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 556 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 513934B · steps 251289B · stepsMd 3086B · preview 3690B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/huffmanWaterbomb",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/huffmanWaterbomb.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 391,
+        "E": 217,
+        "F": 41
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 12,
+        "within": 12,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:381",
+        "infeasible": 381
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/huffmanWaterbomb.fold (1200V / 2072E)",
+          "G2 analyze": "N/A (curved: 5 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 728 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 817580B · steps 405563B · stepsMd 607B · preview 3620B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/langHoneycomb",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/langHoneycomb.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 821,
+        "E": 1320,
+        "F": 985
+      },
+      "kawasaki": {
+        "checked": 340,
+        "within": 322,
+        "out": 18
+      },
+      "maekawa": {
+        "checked": 502,
+        "within": 304,
+        "out": 198
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:865",
+        "infeasible": 865
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/langHoneycomb.fold (1170V / 2032E)",
+          "G2 analyze": "N/A (curved: 84 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 716 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 793107B · steps 385716B · stepsMd 1688B · preview 3578B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/langHyperbolicLimit",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/langHyperbolicLimit.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1093,
+        "E": 1743,
+        "F": 1285
+      },
+      "kawasaki": {
+        "checked": 497,
+        "within": 497,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 578,
+        "within": 553,
+        "out": 25
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:666",
+        "infeasible": 666
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/langHyperbolicLimit.fold (1166V / 1889E)",
+          "G2 analyze": "N/A (curved: 72 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 640 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 748911B · steps 369276B · stepsMd 2903B · preview 3662B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/langOvalTessellation",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/langOvalTessellation.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 173,
+        "E": 289,
+        "F": 204
+      },
+      "kawasaki": {
+        "checked": 105,
+        "within": 105,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 117,
+        "within": 113,
+        "out": 4
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:129",
+        "infeasible": 129
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/langOvalTessellation.fold (182V / 307E)",
+          "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 115 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 126088B · steps 62411B · stepsMd 1215B · preview 3675B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/langRattanWeave",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/langRattanWeave.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 478,
+        "E": 500,
+        "F": 311
+      },
+      "kawasaki": {
+        "checked": 108,
+        "within": 78,
+        "out": 30
+      },
+      "maekawa": {
+        "checked": 151,
+        "within": 123,
+        "out": 28
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:346",
+        "infeasible": 346
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/langRattanWeave.fold (595V / 734E)",
+          "G2 analyze": "N/A (curved: 112 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 120 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 272081B · steps 134036B · stepsMd 504B · preview 3605B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/langWedgeDoubleFaced",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/langWedgeDoubleFaced.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 264,
+        "E": 560,
+        "F": 489
+      },
+      "kawasaki": {
+        "checked": 100,
+        "within": 0,
+        "out": 100
+      },
+      "maekawa": {
+        "checked": 200,
+        "within": 100,
+        "out": 100
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:200",
+        "infeasible": 200
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '2')"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '2')"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/langWedgeDoubleFaced.fold (264V / 560E)",
+          "G2 analyze": "checked 200 · pass 0 · fail 200 (0.0%)",
+          "G3 kawasaki": "checked 100 · outOfTolerance 100",
+          "G4 maekawa": "checked 200 · outOfTolerance 100",
+          "G5 faces": "faces 297 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 241713B · steps 118553B · stepsMd 1731B · preview 3673B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/miura-ori",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/miura-ori.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 182,
+        "E": 315,
+        "F": 232
+      },
+      "kawasaki": {
+        "checked": 132,
+        "within": 132,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 132,
+        "within": 132,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:69",
+        "infeasible": 69
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/miura-ori.fold (182V / 333E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 151 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 142801B · steps 70347B · stepsMd 1280B · preview 3522B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/miura_sharpangle",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/miura_sharpangle.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 348,
+        "E": 590,
+        "F": 515
+      },
+      "kawasaki": {
+        "checked": 230,
+        "within": 230,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 253,
+        "within": 253,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:109",
+        "infeasible": 109
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/miura_sharpangle.fold (348V / 612E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 250 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 254096B · steps 125903B · stepsMd 2018B · preview 3621B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/miura_v3",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/miura_v3.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 35,
+        "E": 58,
+        "F": 51
+      },
+      "kawasaki": {
+        "checked": 15,
+        "within": 15,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 21,
+        "within": 6,
+        "out": 15
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "presolve",
+        "error": "assign-error"
+      },
+      "layerOrderSearch": {
+        "ok": true,
+        "searched": true,
+        "tried": 1,
+        "stage": null,
+        "error": null
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/miura_v3.fold (35V / 58E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 24 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 23359B · steps 12524B · stepsMd 622B · preview 3503B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": true,
+        "faceOrders": {
+          "ok": true,
+          "count": 276
+        }
+      }
+    },
+    {
+      "name": "Tessellations/reschBarbell",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/reschBarbell.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 669,
+        "E": 1748,
+        "F": 1419
+      },
+      "kawasaki": {
+        "checked": 432,
+        "within": 72,
+        "out": 360
+      },
+      "maekawa": {
+        "checked": 593,
+        "within": 360,
+        "out": 233
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:589",
+        "infeasible": 589
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "cell",
+        "error": "precision-error"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/reschBarbell.fold (669V / 1748E)",
+          "G2 analyze": "checked 593 · pass 0 · fail 593 (0.0%)",
+          "G3 kawasaki": "checked 432 · outOfTolerance 360",
+          "G4 maekawa": "checked 593 · outOfTolerance 233",
+          "G5 faces": "faces 1080 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 764680B · steps 376307B · stepsMd 3749B · preview 3561B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/reschTriTessellation",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/reschTriTessellation.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 276,
+        "E": 500,
+        "F": 246
+      },
+      "kawasaki": {
+        "checked": 155,
+        "within": 155,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 188,
+        "within": 139,
+        "out": 49
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:343",
+        "infeasible": 343
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/reschTriTessellation.fold (474V / 934E)",
+          "G2 analyze": "N/A (curved: 12 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 425 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 386017B · steps 187350B · stepsMd 2630B · preview 3676B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/test_bird_base_v5",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/test_bird_base_v5.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 71,
+        "E": 87,
+        "F": 72
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 10,
+        "within": 0,
+        "out": 10
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:30",
+        "infeasible": 30
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/test_bird_base_v5.fold (96V / 151E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 48 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 61308B · steps 30339B · stepsMd 805B · preview 3628B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/test_miura_v5",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/test_miura_v5.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 49,
+        "E": 67,
+        "F": 55
+      },
+      "kawasaki": {
+        "checked": 15,
+        "within": 15,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 21,
+        "within": 6,
+        "out": 15
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:4",
+        "infeasible": 4
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/test_miura_v5.fold (49V / 72E)",
+          "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 24 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 30140B · steps 14903B · stepsMd 643B · preview 3573B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/waterbomb",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/waterbomb.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 171,
+        "E": 183,
+        "F": 141
+      },
+      "kawasaki": {
+        "checked": 16,
+        "within": 16,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 37,
+        "within": 19,
+        "out": 18
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:280",
+        "infeasible": 280
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/waterbomb.fold (432V / 813E)",
+          "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 278 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 314699B · steps 153899B · stepsMd 1710B · preview 3520B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    },
+    {
+      "name": "Tessellations/whirlpool",
+      "svg": "../Unbuntu_system/goods/origami-examples/Tessellations/whirlpool.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 365,
+        "E": 505,
+        "F": 437
+      },
+      "kawasaki": {
+        "checked": 74,
+        "within": 0,
+        "out": 74
+      },
+      "maekawa": {
+        "checked": 136,
+        "within": 108,
+        "out": 28
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:676",
+        "infeasible": 676
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "layerOrderSearch": {
+        "ok": false,
+        "searched": false,
+        "tried": null,
+        "stage": "folded-state",
+        "error": "vf-undefined"
+      },
+      "pipeline": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-jMHc8m/folds/Tessellations/whirlpool.fold (836V / 1450E)",
+          "G2 analyze": "N/A (curved: 141 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 576 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 592458B · steps 291277B · stepsMd 1942B · preview 3520B"
+        },
+        "facesNormalized": true
+      },
+      "pipelineAutoSolve": {
+        "verdict": "PASS",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": true,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        },
+        "mvFeasible": false,
+        "faceOrders": {
+          "ok": false,
+          "count": null
+        }
+      }
+    }
+  ]
+}

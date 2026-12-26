@@ -174,3 +174,29 @@ cranes / lang-cardinal 所有 eps（1e-3 / 3e-3 / 1e-2 / 3e-2 / 0.1）都变成 
 
 结论：单纯 snap 不解决（cranes 所有 eps 仍 precision-error）——
 snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要改的是「拆交点时跳过/吸附落在近邻顶点的交点」而不是事后 snap。
+
+## 扩展到官方 77 / 84 例（v2.164.0）
+
+`scripts/official-baseline.js --corpus <dir>` 现在接受嵌套目录的任意官方 SVG 集：
+- 77 例：`~/文档/Unbuntu_system/goods/origami-examples`（站点的 77 个 SVG 副本）→ `benchmarks/official-77-baseline.json`
+- 84 例：`~/.origami/simulator/assets`（OrigamiSimulator 仓库 assets 的 84 个 SVG，含 `doc/`）→ `benchmarks/official-84-baseline.json`
+
+| 指标 | 25 例（origami_svgs，基线 A） | **77 例** | **84 例** |
+|---|---:|---:|---:|
+| CLI import | 25/25 | 77/77 | 84/84 |
+| 主项目转换器 | 25/25 | 77/77 | 84/84 |
+| validate | 25/25 | 77/77 | 84/84 |
+| kawasaki 合计通过 | 809/891 | 7913/9307（22 文件全过） | 8823/10562（21 文件全过） |
+| maekawa 合计通过 | 866/1383 | 10201/11651（19 文件全过） | 11506/13231（21 文件全过） |
+| solve-mv feasible | 5/25 | 14/77 | 13/84 |
+| layer-order ok | 4/25 | 11/77 | 11/84 |
+| layer-order --search ok | 6/25 | 14/77 | 13/84 |
+| **pipeline PASS** | 19/25 | 66/77 | 71/84 |
+| pipeline --auto-solve PASS | 21/25 | 67/77 | 72/84 |
+
+77 例 FAIL（11）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b）·
+Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
+Origami/flappingBird · Tessellations/FTpoly7（G5b）· Tessellations/langWedgeDoubleFaced · Tessellations/reschBarbell
+
+**新增的失败类**（25 例里没出现）：`Curved/Treble_Clef` · `Curved/wavy_pleats` → G5 faces + G6 deliver 挂（另有 doc/hinges in 84）。
+84 例 vs 77 例（不是包含关系）：assets 独有 10 个（`doc/` 6 · `needsCollisions/` 2 · `Tessellations/` 2）· goods 独有 3 个（`miura_v3` · `test_bird_base_v5` · `test_miura_v5`）→ 交集 74。84 比 77 多出 `doc/cuts`（G5b FAIL）与 `doc/hinges`（G2/G3/G5b FAIL）两个 FAIL。
