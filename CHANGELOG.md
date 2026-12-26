@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.11] - 2026-12-26
+
+### docs(research): OrigamiPieceFinder 1.0 研究（旧调研只有一行 → 补齐到算法级）
+
+- 新增 `docs/research/2026-12-26-origami-piece-finder.md`（据官方页 + 论文 インタラクション2011 + 微信文章）：
+  - 它是 **Windows 桌面 Java 程序**（不是网页）；**检索**（预枚举 ≤4 歩折叠 139,844 个形状 / 70.9 MB 库 → top-20）
+    而不是生成；输入 = 轮廓多边形 + 彩色区域 + 五官部件；相似度 = 外接框归一化 + 10° 旋转 + XOR 面积；
+    聚类 145 代表（线性 440s → 聚类 0.6–3.8s，且会漏检）；每条库记录带父指针可回溯折叠步骤。
+  - 结论：与我们 INPUT「给参考 → 出方案」**理念契合，路径不同**（检索 ≠ 生成）；可借 3 点
+    （输入模型 / XOR 相似度 / 聚类两阶段检索）；闭源 → 不能做模块-函数级逆向。
+  - 旧 `2026-12-25-origami-11-software-module-survey.md` 里它只有一行（无前后端/模块级）→ 本笔记第一次补到算法级。
+- `docs/INDEX.md` 登记；`doc-check` 过。
+
 ## [2.137.10] - 2026-12-26
 
 ### docs(research): 存量研究资料归档（A 方案）— 17 篇副本进 `docs/research/`
