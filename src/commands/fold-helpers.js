@@ -63,7 +63,7 @@ function runWithFold(file, options, body) {
     foldData = JSON.parse(content);
   } catch (error) {
     console.error(`❌ Failed to parse FOLD JSON: ${error.message}`);
-    if (options && options.debug) console.error(error.stack);
+    if (options && /** @type {any} */ (options).debug) console.error(error.stack);
     process.exit(1);
   }
 
@@ -72,7 +72,7 @@ function runWithFold(file, options, body) {
     analyzer = new FoldAnalyzer(foldData);
   } catch (error) {
     console.error(`❌ Failed to construct FoldAnalyzer: ${error.message}`);
-    if (options && options.debug) console.error(error.stack);
+    if (options && /** @type {any} */ (options).debug) console.error(error.stack);
     process.exit(1);
   }
 
@@ -80,7 +80,7 @@ function runWithFold(file, options, body) {
     body(analyzer, fullPath, foldData);
   } catch (error) {
     console.error(`❌ ${error.message}`);
-    if (options && options.debug) console.error(error.stack);
+    if (options && /** @type {any} */ (options).debug) console.error(error.stack);
     process.exit(1);
   }
 }

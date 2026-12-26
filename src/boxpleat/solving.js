@@ -16,7 +16,7 @@
 /**
  * Straight skeleton of an axis-aligned rectangle.
  * @param {{x:number,y:number,w:number,h:number}} r
- * @returns {{segments:Array<[[number,number],[number,number]]>, ridgeEnds:Array<[number,number]>}}
+ * @returns {{segments:Array<number[][]>, ridgeEnds:Array<number[]>}}
  */
 function rectangleStraightSkeleton(r) {
   const { x, y, w, h } = r;

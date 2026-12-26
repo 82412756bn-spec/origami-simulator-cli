@@ -393,7 +393,7 @@ async function renderVideo(frames, options, outPath) {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       await page.setContent(html, { waitUntil: 'load' });
       for (let i = 0; i < frames.length; i++) {
-        await page.evaluate((idx) => window.showFrame(idx), i);
+        await page.evaluate((idx) => /** @type {any} */ (window).showFrame(idx), i);
         await page.screenshot({ path: path.join(tmp, `f_${String(i).padStart(4, '0')}.png`) });
       }
     } finally {
@@ -472,7 +472,7 @@ function generateInput(options, outputDir) {
       scale: options.scale !== undefined ? Number(options.scale) : undefined,
     }, families);
     if (!mapped.ok) {
-      throw new Error(`意图无法映射：${mapped.reason}（支持：${mapped.supported.join(', ')}）`);
+      throw new Error(`意图无法映射：${/** @type {any} */ (mapped).reason}（支持：${/** @type {any} */ (mapped).supported.join(', ')}）`);
     }
     const plan = mapped.plan;
     const loaded = loadTemplateFold({ id: plan.template, file: `${plan.template}.fold` });

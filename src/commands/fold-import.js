@@ -25,7 +25,7 @@ function registerImportCommand(program) {
         if (!fs.existsSync(full)) throw new Error(`file not found: ${file}`);
         const text = fs.readFileSync(full, 'utf8');
         const r = importCreaseFile(full, text, {});
-        if (!r.ok) throw new Error((r.errors || ['import failed']).join('; '));
+        if (!r.ok) throw new Error(((/** @type {any} */ (r)).errors || ['import failed']).join('; '));
 
         let out = null;
         if (options.output) {
@@ -38,7 +38,7 @@ function registerImportCommand(program) {
         } else {
           console.log('📥 import — SVG/.cp → FOLD');
           console.log(`   ${full}`);
-          console.log(`   V ${r.stats.vertices} · E ${r.stats.edges} · F ${r.stats.faces}`);
+          console.log(`   V ${/** @type {any} */ (r.stats).vertices} · E ${/** @type {any} */ (r.stats).edges} · F ${/** @type {any} */ (r.stats).faces}`);
           if (out) console.log(`   Written: ${out}`);
         }
       } catch (e) {

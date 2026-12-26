@@ -33,8 +33,8 @@ function riverNeighbours(fig, stick) {
 
 /**
  * Compute per-stick area contributions + final grid size.
- * @param {StickFigure} fig  validated stick figure
- * @returns {{gridSize:number, areaSum:number, diameter:number, contributions:Array}}
+ * @param {InstanceType<typeof StickFigure>} fig  validated stick figure
+ * @returns {{gridSize:number, areaSum:number, diameter:number, contributions:Array, bumpedForSymmetry?:boolean}}
  */
 function computeGridSize(fig) {
   const check = fig.validate();

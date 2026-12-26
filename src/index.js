@@ -389,7 +389,7 @@ program
         // Find the fold percent slider and set its value
         const slider = document.querySelector('#foldPercent');
         if (slider) {
-          slider.value = p;
+          /** @type {any} */ (slider).value = p;
           slider.dispatchEvent(new Event('input', { bubbles: true }));
           slider.dispatchEvent(new Event('change', { bubbles: true }));
         }
@@ -434,21 +434,22 @@ program
       const result = await page.evaluate((mode) => {
         try {
           // Method 1: Try globals.viewMode
-          if (window.globals && typeof globals.viewMode === 'function') {
-            globals.viewMode(mode);
+          const G = /** @type {any} */ (window).globals;
+          if (G && typeof G.viewMode === 'function') {
+            G.viewMode(mode);
             return { success: true, method: 'globals.viewMode' };
           }
           // Method 2: Try clicking UI button by text
           const buttons = Array.from(document.querySelectorAll('button, a'));
           for (const btn of buttons) {
             if (btn.textContent.toLowerCase().includes(mode)) {
-              btn.click();
+              /** @type {any} */ (btn).click();
               return { success: true, method: `button: "${btn.textContent}"` };
             }
           }
           // Method 3: Try globals setProperty
-          if (window.globals && globals.setProperty) {
-            globals.setProperty('viewMode', mode);
+          if (G && G.setProperty) {
+            G.setProperty('viewMode', mode);
             return { success: true, method: 'globals.setProperty' };
           }
           return { success: false, reason: 'No view switching method found' };
@@ -674,7 +675,7 @@ program
         await page.evaluate((p) => {
           const slider = document.querySelector('#foldPercent');
           if (slider) {
-            slider.value = p;
+            /** @type {any} */ (slider).value = p;
             slider.dispatchEvent(new Event('input', { bubbles: true }));
             slider.dispatchEvent(new Event('change', { bubbles: true }));
           }
@@ -883,8 +884,9 @@ program
           } else if (action === 'analyze') {
             const modelData = await page.evaluate(() => {
               try {
-                if (window.globals && globals.pattern) {
-                  const geometry = globals.pattern.getGeometry();
+                const G2 = /** @type {any} */ (window).globals;
+                if (G2 && G2.pattern) {
+                  const geometry = G2.pattern.getGeometry();
                   return geometry ? {
                     vertices: geometry.vertices ? geometry.vertices.length : 0,
                     edges: geometry.edges ? geometry.edges.length : 0,
@@ -1002,10 +1004,11 @@ program
 
       await page.evaluate((cfg) => {
         // Apply to globals if available
-        if (window.globals) {
+        const G = /** @type {any} */ (window).globals;
+        if (G) {
           Object.keys(cfg).forEach(key => {
-            if (globals[key] !== undefined) {
-              globals[key] = cfg[key];
+            if (G[key] !== undefined) {
+              G[key] = cfg[key];
             }
           });
         }

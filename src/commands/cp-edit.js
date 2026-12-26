@@ -89,7 +89,7 @@ function registerCpCommand(program) {
         const f = finalizeCP(r.cp);
         const out = writeCP(f, options.output);
         if (options.json) console.log(JSON.stringify({ ok: true, hit: r.hit, vertices: f.vertices_coords.length, edges: f.edges_vertices.length, faces: f.faces_vertices.length, out }, null, 2));
-        else console.log(`✅ cp bisector — hit ${JSON.stringify(r.hit.point)} → ${f.vertices_coords.length}V / ${f.edges_vertices.length}E / ${f.faces_vertices.length}F${out ? ' → ' + out : ''}`);
+        else console.log(`✅ cp bisector — hit ${JSON.stringify(/** @type {any} */ (r.hit).point)} → ${f.vertices_coords.length}V / ${f.edges_vertices.length}E / ${f.faces_vertices.length}F${out ? ' → ' + out : ''}`);
       } catch (e) { console.error(`❌ ${e.message}`); process.exit(1); }
     });
 

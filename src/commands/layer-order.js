@@ -78,7 +78,7 @@ function registerLayerOrderCommand(program) {
             searchedFold = s.foldData;
             r = { ok: true, faceOrders: s.faceOrders, numSolutions: 'search', searched: true, tried: s.tried };
           } else {
-            r = { ...r, search: { tried: s.tried, reason: s.reason } };
+            r = { ...r, search: { tried: s.tried, reason: /** @type {any} */ (s).reason } };
           }
         }
 

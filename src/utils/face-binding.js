@@ -86,6 +86,7 @@ class FaceBinding {
    * @param {Array} options.uv - UV coordinates [u1, v1, u2, v2] (default: auto-detect)
    * @param {number} options.rotation - Rotation in degrees (0, 90, 180, 270)
    * @param {string} options.layer - Layer name for multi-layer packaging
+   * @param {number} [options.scale] - Scale factor
    */
   bindArtwork(faceIndex, artworkPath, options = {}) {
     if (!this.model) {

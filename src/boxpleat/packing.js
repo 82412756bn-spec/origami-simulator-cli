@@ -1,5 +1,7 @@
 'use strict';
 
+/** @typedef {InstanceType<typeof import('./stickfigure').StickFigure>} StickFigure */
+
 /**
  * Box-pleat packing (COrigami §3.2 / Appendix E).
  *

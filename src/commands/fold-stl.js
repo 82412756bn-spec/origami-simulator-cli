@@ -47,7 +47,7 @@ function registerStlCommand(program) {
         // For binary: triangles = (length - 80 - 4) / 50
         // For ASCII: count "facet" lines
         const triCount = options.ascii
-          ? (out.match(/\bfacet\s+normal\b/g) || []).length
+          ? (String(out).match(/\bfacet\s+normal\b/g) || []).length
           : (out.length - 84) / 50;
         const fmt = options.ascii ? 'ASCII' : 'Binary';
         console.log(`📐 ${fmt} STL written to: ${outPath}  (${out.length} bytes, ${triCount} triangles)`);

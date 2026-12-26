@@ -28,7 +28,7 @@ function registerIntentCommand(program) {
       } else {
         console.error(`❌ 未识别: "${text}"`);
         console.error(`   ${r.reason}`);
-        if (r.candidateTemplates) console.error(`   可选模板: ${r.candidateTemplates.join(', ')}`);
+        if (/** @type {any} */ (r).candidateTemplates) console.error(`   可选模板: ${/** @type {any} */ (r).candidateTemplates.join(', ')}`);
         if (r.supported) console.error(`   支持的族: ${r.supported.join(', ')}`);
       }
       if (!r.ok) process.exitCode = 1;

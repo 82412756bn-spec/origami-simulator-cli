@@ -82,8 +82,8 @@ function registerFoldCommand(program) {
           // Check WebGPU support
           if (!GPUPBDSolver.isSupported()) {
             console.warn(`⚠️  WebGPU not available in this environment, falling back to CPU`);
-            const { SpringMassSolver } = require('../utils/spring-mass-solver');
-            sim = new SpringMassSolver(foldData, {
+            const { SpringMassSolver: SmsFallback } = require('../utils/spring-mass-solver');
+            sim = new SmsFallback(foldData, {
               foldAngle: options.angle,
               mountainUp: options.mountainUp !== false,
               rootFace: options.rootFace,

@@ -629,9 +629,9 @@ Notes:
           scale: options.scale !== undefined ? Number(options.scale) : undefined,
         }, families);
         if (!mapped.ok) {
-          fail(`意图无法映射：${mapped.reason}`,
-               `支持的形态族：${mapped.supported.join(', ')}`
-               + (mapped.roadmap.length ? `｜待补：${mapped.roadmap.join('；')}` : ''));
+          fail(`意图无法映射：${/** @type {any} */ (mapped).reason}`,
+               `支持的形态族：${/** @type {any} */ (mapped).supported.join(', ')}`
+               + (/** @type {any} */ (mapped).roadmap.length ? `｜待补：${/** @type {any} */ (mapped).roadmap.join('；')}` : ''));
           return;
         }
         const plan = mapped.plan;

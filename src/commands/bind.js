@@ -110,6 +110,7 @@ async function addBinding(modelPath, faceIndex, artworkPath, options) {
       rotation: parseInt(options.rotation) || 0,
       layer: options.layer,
       scale: parseFloat(options.scale) || 1,
+      uv: options.uv,
     });
 
     const outputPath = options.output || generateOutputPath(modelPath);

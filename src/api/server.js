@@ -99,6 +99,7 @@ class OrigamiAPIServer {
 
   /**
    * Stop the server.
+   * @returns {Promise<void>}
    */
   stop() {
     return new Promise((resolve) => {

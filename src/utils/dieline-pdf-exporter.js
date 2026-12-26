@@ -14,6 +14,9 @@
 
 const { PDFDocument, rgb, StandardFonts } = require('pdf-lib');
 
+/** mm → pt 换算（模块级； 在 TS 里是 Function 类型，改用这个） */
+function mmToPt(mm) { return mm * 72 / 25.4; }
+
 class DielinePDFExporter {
   constructor(options = {}) {
     this.options = {
@@ -50,7 +53,7 @@ class DielinePDFExporter {
   }
 
   // mm → PDF points (1pt = 1/72 in, 1in = 25.4mm)
-  static mmToPt(mm) { return mm * 72 / 25.4; }
+  static mmToPt(mm) { return mmToPt(mm); }
 
   /**
    * Export FOLD to a PDF byte array.
@@ -85,15 +88,15 @@ class DielinePDFExporter {
 
     // Build PDF
     const pdf = await PDFDocument.create();
-    const page = pdf.addPage([this.constructor.mmToPt(pageWidth), this.constructor.mmToPt(pageHeight)]);
+    const page = pdf.addPage([mmToPt(pageWidth), mmToPt(pageHeight)]);
     const font = await pdf.embedFont(StandardFonts.Helvetica);
 
     // Title
     if (this.options.showTitle) {
       const title = this.options.title || frame_title || 'FOLD Dieline';
       page.drawText(title, {
-        x: this.constructor.mmToPt(margin),
-        y: this.constructor.mmToPt(pageHeight - margin / 2),
+        x: mmToPt(margin),
+        y: mmToPt(pageHeight - margin / 2),
         size: 12,
         font,
         color: rgb(0, 0, 0),
@@ -104,8 +107,8 @@ class DielinePDFExporter {
     //   - PDF y-axis is bottom-up; model y-axis is typically top-down
     //   - We flip y here so the model appears right-side up
     const tx = (mx, my) => ({
-      x: this.constructor.mmToPt(offsetX + (mx - bounds.minX) * scale),
-      y: this.constructor.mmToPt(offsetY + (bounds.maxY - my) * scale),  // flip
+      x: mmToPt(offsetX + (mx - bounds.minX) * scale),
+      y: mmToPt(offsetY + (bounds.maxY - my) * scale),  // flip
     });
 
     // Draw face fills (light gray, optional)
@@ -140,18 +143,18 @@ class DielinePDFExporter {
       switch (assignment) {
         case 'M':
           color = this.options.mountainColor;
-          width = this.constructor.mmToPt(this.options.mountainWidth);
+          width = mmToPt(this.options.mountainWidth);
           dash = { dashArray: [this.options.dashOn, this.options.dashOff] };
           break;
         case 'V':
           color = this.options.valleyColor;
-          width = this.constructor.mmToPt(this.options.valleyWidth);
+          width = mmToPt(this.options.valleyWidth);
           dash = { dashArray: [this.options.dashOn, this.options.dashOff] };
           break;
         case 'B':
         default:
           color = this.options.cutColor;
-          width = this.constructor.mmToPt(this.options.cutWidth);
+          width = mmToPt(this.options.cutWidth);
           dash = {};  // solid
       }
 
@@ -166,13 +169,13 @@ class DielinePDFExporter {
 
     // Legend (bottom-left)
     if (this.options.showLegend) {
-      const legendY = this.constructor.mmToPt(margin / 2);
+      const legendY = mmToPt(margin / 2);
       const items = [
         { label: 'Cut (B)', color: this.options.cutColor, dash: false },
         { label: 'Mountain (M)', color: this.options.mountainColor, dash: true },
         { label: 'Valley (V)', color: this.options.valleyColor, dash: true },
       ];
-      let lx = this.constructor.mmToPt(margin);
+      let lx = mmToPt(margin);
       for (const item of items) {
         page.drawLine({
           start: { x: lx, y: legendY },

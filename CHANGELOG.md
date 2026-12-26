@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.3] - 2026-12-26
+
+### chore(types): TS 95 → 36（逐文件修 JSDoc / 加 cast / 抽 helper）
+
+- `utils/dieline-pdf-exporter.js`：`this.constructor.mmToPt(...)` → 模块级 `mmToPt()` 函数（TS 里 constructor 是 Function 类型）· −11
+- `src/index.js`：`page.evaluate` 里的浏览器 `globals` / `Element.value` / `btn.click` → `/** @type {any} */` cast · −15
+- `boxpleat/grid-size.js` · `packing.js` · `solving.js`：`StickFigure` 类型（InstanceType/typedef）、`bumpedForSymmetry`、
+  segments/ridgeEnds 的返回类型放宽 · `commands/fold-simulate.js` 重名 `SpringMassSolver`（别名）
+- 一批小 cast：`cp-edit` `hit.point` · `deliver` `window.showFrame`/`mapped.*` · `fold-stl` `String(out).match` ·
+  `fold-helpers` `options.debug` · `fold-import` `r.errors`/`r.stats.*` · `generate` mapped.* · `intent` candidateTemplates ·
+  `layer-order` s.reason · `bind` 补 `uv` · `api/server.stop()` 加 `@returns {Promise<void>}` · `face-binding` 补 `options.scale`
+- 105 suites / 1162 tests 全过 · srcLines 45,072 · v2.145.3（TS 剩 36）。
+
 ## [2.145.2] - 2026-12-26
 
 ### chore(types): TS 119 → 95（JSDoc 补字段 + 类型收窄）
