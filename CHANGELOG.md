@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.144.0] - 2026-12-26
+
+### docs: ORIPA CLI 实测 + dinosaur 补线尝试 + GUI CP 编辑器
+
+- **ORIPA 实测**：装 JDK21（Temurin，无 sudo，TUNA mirror → `/tmp/jdk-21.0.13.1+2`）+ `oripa-zh`（`oripa-1.79-all汉化.jar`）；
+  发现 ORIPA 有 CLI 模式：`java -jar oripa.jar <input.fold> -f <out.fold> -a`
+  - `examples/sample-crane.fold` 原样 → `Input crease pattern is not locally flat foldable.`（与我们 Maekawa 判定一致）
+  - 经 `solve-mv` 后 → 折叠成功（`out.fold` 1566 B，`file_frames[0].faceOrders` 6 对）
+  - 两边 face 编号 / 符号语义未对齐（ORIPA 折叠后重排）→ 留「对照映射」下一步
+  - 新增 `docs/research/2026-12-26-oripa-cli-verification.md`（+ INDEX 登记）
+- **dinosaur-cp 36 顶点**：试自动补线 — 17/27 奇度有「补到已有顶点」的解；加边后 36 → **31/32** 但
+  **Kawasaki 9 → 17/21**（偶度化后的顶点露出不平衡）→ 自动补线不够 → 要重画设计（STATUS 缺口 #3 更新）
+- **GUI CP 编辑器（最小）**：`docs/cp-editor.html` —— 单文件 canvas（点选放点/连线 · M/V/B · 导出 .fold）
+- 本轮未动：TS 剩余 336。105 suites / 1162 tests 未变 · v2.144.0。
+
 ## [2.143.1] - 2026-12-26
 
 ### chore(types): TS 类型债 −22 errors；`tsconfig include` 扩到 6 模块 + tag v2.143.0

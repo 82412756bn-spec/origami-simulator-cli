@@ -9,7 +9,7 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.143.1 |
+| version | 2.144.0 |
 | commands | 49 |
 | srcFiles | 173 |
 | srcLines | 44982 |
@@ -49,7 +49,7 @@
 
 1. **INPUT**：✅ 导入 v2.138.0（`import`：.svg/.cp → FOLD）· ✅ 最小 CP 编辑器 v2.143.0（`origami cp new/line/bisector/finalize`）；缺 GUI 编辑器 / ORIPA 实测
 2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
-3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
+3. **dinosaur-cp 36 个不可行顶点**：27 奇度 + 9 Kawasaki — 设计层；已试自动补线（17/27 有「到已有顶点的补线」）→ 加边后 36→31/32 但 Kawasaki 9→17/21 冒出来 → 自动补线不够，要重画设计
 4. **F 线**：官方 flat-crane 带 4 条 F → DEFOX 失败 → ✅ v2.141.0 有解：`layer-order --drop-f`（dropFacetEdges 删 F 边 + 重建面）→ FO 1069
 5. **OUTPUT 3D / 三段串联**：`src/output/` / `src/input/` 未建（`src/types/` 已建 v2.138.0）；`pipeline` 已有 `--auto-solve` / `--three`（v2.139.0）
 6. ~~pipeline 未接 `solve-mv` / `layer-order`~~ → ✅ 已接：`pipeline --auto-solve`（v2.137.15）

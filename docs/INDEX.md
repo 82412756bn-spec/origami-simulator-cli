@@ -68,6 +68,7 @@
 | 11 款软件模块级逆向调研 | `~/文档/Unbuntu_system/origami-survey/11-software-module-survey.md`（+ `origami-11-survey.md` · `origami-software-survey.md`）；`.ai-partner/research/origami-survey/` 另有一份 | 模块/函数级 |
 | DEFOX flat-folder 评估（`docs/research/` 增量示例，adopted）| [research/2026-12-26-defox-flat-folder-eval.md](research/2026-12-26-defox-flat-folder-eval.md) | → `src/solver/defox/` |
 | OrigamiPieceFinder 1.0 研究（2026-12-26 新增，reference）| [research/2026-12-26-origami-piece-finder.md](research/2026-12-26-origami-piece-finder.md) | 轮廓→检索≤4折库→折法（非生成）|
+| **ORIPA CLI 实测**（2026-12-26，JDK21）| [research/2026-12-26-oripa-cli-verification.md](research/2026-12-26-oripa-cli-verification.md) | 外部 oracle：可判局部可平折、可折叠、faceOrders |
 | 管线全景 | `~/下载/…/research/origami-pipeline.md` | INPUT→SOLVER→OUTPUT |
 | 3W2H 实施方案 | `~/下载/…/research/origami-3w2h-plan.md`（§9 已补 12-26 进度）| 12-25 稿 + 12-26 更新 |
 | 项目计划草案 | `~/下载/…/research/origami-project-plan.md` | 12-25 |

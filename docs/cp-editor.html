@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>origami cp — CP editor (minimal GUI)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; background: #f7f8fa; color: #1b2430; }
+  h1 { font-size: 16px; }
+  .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .bar label { font-size: 12px; }
+  canvas { background: #fff; border: 1px solid #cbd5e1; cursor: crosshair; }
+  #status { font-size: 12px; color: #475569; }
+  button { padding: 4px 8px; }
+</style>
+</head>
+<body>
+<h1>origami cp — CP 编辑器（最小 GUI）</h1>
+
+<div class="bar">
+  <span>模式:</span>
+  <button id="mode-line" class="on">画折线</button>
+  <span>赋值:</span>
+  <select id="assign">
+    <option value="B">B 边界 (黑)</option>
+    <option value="M" selected>M 山 (红)</option>
+    <option value="V">V 谷 (蓝)</option>
+  </select>
+  <button id="undo">撤销</button>
+  <button id="clear">清空</button>
+  <button id="export">导出 .fold</button>
+  <span id="status"></span>
+</div>
+
+<canvas id="cv" width="600" height="600"></canvas>
+<details style="margin-top:8px">
+  <summary>说明 / 输出</summary>
+  <p style="font-size:12px">
+    点击画布放点（首次点击给出线的起点）；再点一次或点已有顶点 → 连线（按上面的赋值上色）。
+    导出得到一个 FOLD（vertices_coords / edges_vertices / edges_assignment），
+    可传给 <code>origami cp finalize</code> 补面与 T-split。
+  </p>
+  <pre id="out" style="font-size:11px; background:#fff; border:1px solid #cbd5e1; padding:8px; max-height:180px; overflow:auto;"></pre>
+</details>
+
+<script>
+'use strict';
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const statusEl = document.getElementById('status');
+const outEl = document.getElementById('out');
+
+/** 状态：坐标按「正方形归一化」—— 画布坐标 / 画布边长（y 轴：数学 y 向上 → 翻转） */
+const SIZE = 1;
+let pts = [];     // [{x,y}]
+let edges = [];   // [{a,b,assign}]
+let pending = -1; // 待连线的起点顶点 index（-1 = 无）
+
+const COLORS = { B: '#111111', M: '#cc0000', V: '#0033cc' };
+const TO_PX = (p) => [p.x * cv.width, cv.height - p.y * cv.height];
+const TO_CP = (px, py) => ({ x: +(px / cv.width).toFixed(4), y: +((cv.height - py) / cv.height).toFixed(4) });
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // 正方形边界参考
+  ctx.strokeStyle = '#e2e8f0'; ctx.strokeRect(0, 0, cv.width, cv.height);
+  for (const e of edges) {
+    const [ax, ay] = TO_PX(pts[e.a]), [bx, by] = TO_PX(pts[e.b]);
+    ctx.strokeStyle = COLORS[e.assign] || '#111'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = TO_PX(pts[i]);
+    ctx.fillStyle = (i === pending) ? '#16a34a' : '#222';
+    ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+  statusEl.textContent = `顶点 ${pts.length} · 边 ${edges.length}` + (pending >= 0 ? ` · 待连线自 v${pending}` : '');
+}
+
+function nearest(px, py) {
+  let best = -1, bd = 16;
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y] = TO_PX(pts[i]);
+    const d = Math.hypot(x - px, y - py);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+
+cv.addEventListener('click', (ev) => {
+  const r = cv.getBoundingClientRect();
+  const px = ev.clientX - r.left, py = ev.clientY - r.top;
+  let vi = nearest(px, py);
+  if (vi < 0) { pts.push(TO_CP(px, py)); vi = pts.length - 1; }
+  if (pending < 0) { pending = vi; }
+  else if (pending !== vi) {
+    const assign = document.getElementById('assign').value;
+    if (!edges.some(e => (e.a === pending && e.b === vi) || (e.a === vi && e.b === pending))) {
+      edges.push({ a: pending, b: vi, assign });
+    }
+    pending = -1;
+  }
+  draw();
+});
+
+document.getElementById('undo').onclick = () => { edges.pop(); draw(); };
+document.getElementById('clear').onclick = () => { pts = []; edges = []; pending = -1; draw(); };
+
+document.getElementById('export').onclick = () => {
+  const fold = {
+    file_spec: '1.2',
+    file_creator: 'origami cp-editor (browser)',
+    vertices_coords: pts.map(p => [p.x, p.y]),
+    edges_vertices: edges.map(e => [e.a, e.b]),
+    edges_assignment: edges.map(e => e.assign),
+  };
+  outEl.textContent = JSON.stringify(fold, null, 2);
+  const blob = new Blob([JSON.stringify(fold, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'crease-pattern.fold';
+  a.click();
+};
+
+draw();
+</script>
+</body>
+</html>
