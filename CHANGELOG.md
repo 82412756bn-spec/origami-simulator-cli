@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.163.0] - 2026-12-26
+
+### chore(diag): 近邻顶点吸附实验（未成功）—— 单纯 snap 不解决 precision-error
+
+- 流程 A（normalize → snap(eps) → extractPlanarFaces）：cranes / lang-cardinal 全 eps → vf-undefined
+- 流程 B（normalize → snap(eps) → rebuildFaces ×3）：
+  cranes 全部 eps 仍 cell:precision-error · lang-cardinal eps 0.01 → constraints 崩 · miura-ori / flower-tower → constraints 崩
+- 判断：snap 后 rebuildFaces 会重新 T-split 再造近邻点 → 下一步应改「拆交点时跳过/吸附落在近邻顶点的交点」
+- docs/OFFICIAL-BASELINE.md 增「近邻顶点吸附实验」段；指标不变；108 suites / 1170 tests 全过 · v2.163.0
+
 ## [2.162.0] - 2026-12-26
 
 ### chore(diag): T 树残留（precision-error 续）—— 残留段 = 近重复顶点（~1e-3）产生的 sliver

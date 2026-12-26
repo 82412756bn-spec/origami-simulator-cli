@@ -155,3 +155,22 @@ normalize 拆交点时产生的「近重复顶点 + 极窄 sliver」。DEFOX 的
 
 - 已试：dedupeVertices（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 换一个错误（presolve assign-error / vf-undefined）
 - 未解：要解决得在 normalize 阶段把「交点落在近邻顶点」的情况合并/吸附（或干脆不拆这种交点）—— 属于几何规范化策略变更
+
+### 近邻顶点吸附实验（2026-12-26，未成功）
+
+按「T 树残留 = 近重复顶点 sliver」的线索试了 snap 合并：
+
+流程 A（normalize → snap(eps) → extractPlanarFaces → computeFaceOrders）：
+cranes / lang-cardinal 所有 eps（1e-3 / 3e-3 / 1e-2 / 3e-2 / 0.1）都变成 `folded-state:vf-undefined`（合并后顶点没被面覆盖）。
+
+流程 B（normalize → snap(eps) → rebuildFaces ×3 → computeFaceOrders）：
+
+| 文件 | eps 1e-3 | 3e-3 | 1e-2 | 3e-2 | 0.1 |
+|---|---|---|---|---|---|
+| cranes | cell:precision-error | 同 | 同 | 同 | 同 |
+| lang-cardinal | precision-error | 同 | constraints 崩 | precision-error | precision-error |
+| miura-ori | constraints 崩 | 同 | 同 | 同 | 同 |
+| flower-tower | constraints 崩 | 同 | 同 | 同 | 同 |
+
+结论：单纯 snap 不解决（cranes 所有 eps 仍 precision-error）——
+snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要改的是「拆交点时跳过/吸附落在近邻顶点的交点」而不是事后 snap。
