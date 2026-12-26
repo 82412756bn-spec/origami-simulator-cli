@@ -116,3 +116,16 @@ node scripts/official-baseline.js --twice
 同一基线连跑两次，去掉 `generatedAt` 与临时路径后逐字段比对。
 
 实测（2026-12-26）：**DETERMINISM OK — 两次基线除 generatedAt / 临时路径外完全一致（25 rows）**
+
+## layer-order 失败根因（2026-12-26 调查）
+
+现状：`layer-order` **4/25** ok（v2.158.0 起 vf-undefined 自动 rebuild 救回 1 个）。剩余 21 个失败三类：
+
+| 类 | 数量 | 根因 / 实测 |
+|---|---:|---|
+| `vf-undefined` | 15 | faces 未覆盖全部顶点（多为 deg-1 悬挂点，如 cranes 22 个未覆盖 / 19 deg-1）→ rebuildFaces 只救 1 个；迭代 rebuild 可把覆盖降到 0，但会撞下一道墙（cell:precision-error / presolve assign-error / constraints）|
+| `presolve:assign-error` | 4 | DEFOX `taco-tortilla` 冲突（flat-crane: `faces:[49,48,64] conflict:[6,9,42]`）—— Kawasaki 42/42 · Maekawa 42/42 都过，但 DEFOX 的额外层序约束仍不满足 |
+| `constraints` 崩 | 2 | `add_constraint` 里 `BI.get(pair)` 为 undefined → 读 `undefined[type]` 抛错（flapping-bird / polygami-cross）；临时跳过 → 变 presolve assign-error（不解决）|
+
+其他试过：`dedupeVertices`（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 仍是这三类之一（cranes eps 0.01 → presolve assign-error）
+（v2.159.0 起 DEFOX 的 constraints 阶段错误对象里多带 `stack` 字段，便于以后定位）

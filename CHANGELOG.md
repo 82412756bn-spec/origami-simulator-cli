@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.159.0] - 2026-12-26
+
+### chore(diag): layer-order 失败根因调查落档 + DEFOX constraints 错误带 stack
+
+- `src/solver/defox/index.js`：constraints 阶段异常的错误对象多带 `stack`（前 6 行）——便于定位 "cannot read properties of undefined"
+- `docs/OFFICIAL-BASELINE.md` 新增「layer-order 失败根因」段：3 类（vf-undefined 15 · presolve:assign-error 4 · constraints 崩 2）的实测证据与已试过的方法
+- 本轮无功能改动（只诊断）；layer-order 4/25 · pipeline 19/25 · auto-solve 21/25 不变
+- 108 suites / 1170 tests 全过 · doc-check ✅ · typecheck OK · v2.159.0
+
 ## [2.158.0] - 2026-12-26
 
 ### feat(layer-order): vf-undefined 自动修复链（rebuildFaces → dropF）→ layer-order 3 → 4/25

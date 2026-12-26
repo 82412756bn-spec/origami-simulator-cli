@@ -146,7 +146,7 @@ function buildContext(foldData, options = {}) {
       BT = X.BF_BI_EF_SE_CF_SC_2_BT(BF, BI, EF, SE, CF, SC);
       CC = X.FC_BF_BI_BT_2_CC(FC, BF, BI, BT);
     } catch (e) {
-      return { error: { ok: false, stage: 'constraints', error: e.message } };
+      return { error: { ok: false, stage: 'constraints', error: e.message, stack: (e && e.stack ? String(e.stack).split('\n').slice(0, 6).join(' | ') : '') } };
     }
 
     return { V, EV, EA, EF, FV, Vf, Ff, BF, BI, BT, CC, CF, FC, map, unmapped, origFaces };
