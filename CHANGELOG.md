@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.158.0] - 2026-12-26
+
+### feat(layer-order): vf-undefined 自动修复链（rebuildFaces → dropF）→ layer-order 3 → 4/25
+
+- `layer-order`：`computeFaceOrders` 失败且 error === `vf-undefined` 时自动重试：
+  `rebuildFaces`（剪悬挂点 + 重建面）→ 仍失败且有 F 线 → `dropFacetEdges` 再试；
+  成功时结果带 `autoRepaired: 'rebuild' | 'rebuild+dropF'`（其它失败路径不变）
+- 基线：`layerOrderOk` **3 → 4/25**（bistable-curved 由 autoRepaired=rebuild 救回）
+  · pipeline PASS 19/25 · auto-solve PASS 21/25 不变
+- 调查记录：layer-order 仍 21/25 失败 —— vf-undefined 15 · presolve assign-error 4 · constraints 2；
+  迭代 rebuild 能把覆盖率归零但会撞下一道墙（cell:precision-error / presolve / constraints），
+  说明不是单点修复能解决的
+- docs/OFFICIAL-BASELINE.md 的 layer-order 失败分布改为动态生成
+- 108 suites / 1170 tests 全过 · doc-check ✅ · v2.158.0
+
 ## [2.157.0] - 2026-12-26
 
 ### fix(pipeline): autoSolve 的 faceOrders 先过 analyzeFaceOrders 自洽检查；未结 2 件事收口

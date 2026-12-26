@@ -15,7 +15,7 @@
 | kawasaki（有检查的 17 个文件） | 全过 8 · 合计 809/891 |
 | maekawa（有检查的 20 个文件） | 全过 9 · 合计 866/1383 |
 | solve-mv feasible | 5/25 |
-| layer-order ok | 3/25 |
+| layer-order ok | 4/25 |
 | pipeline PASS / FAIL | **19 / 6** |
 | pipeline `--auto-solve` PASS / FAIL | 21 / 4 |
 
@@ -49,7 +49,7 @@
 |---|---|---|---|---|---|---|
 | airplane | 20/29/22 | 0/0 | 0/1 | ok | folded-state:vf-undefined | PASS |
 | bird-base | 12/20/16 | 4/4 | 4/4 | ok | presolve:assign-error | FAIL |
-| bistable-curved | 17/16/11 | 0/0 | 0/0 | infeasible-vertices:23 | folded-state:vf-undefined | PASS |
+| bistable-curved | 17/16/11 | 0/0 | 0/0 | infeasible-vertices:23 | ok | PASS |
 | boat-base | 14/19/14 | 4/4 | 6/6 | infeasible-vertices:2 | ok | PASS |
 | cranes | 74/88/60 | 4/5 | 5/5 | infeasible-vertices:92 | folded-state:vf-undefined | PASS |
 | flapping-bird | 23/32/27 | 7/7 | 7/7 | infeasible-vertices:16 | constraints:Cannot read properties of undefined (reading '1') | FAIL |
@@ -101,7 +101,7 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 
 - `origami import`：25/25（v2.154.0，通用 SVG 解析：<line>/<polyline>/<polygon>/<rect>/<path> + CSS class 颜色）
 - 剩余 6 个 pipeline FAIL：5 个是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base），1 个是 flower-tower 面重叠（G5b）
-- layer-order 仍 22/25 失败：vf-undefined 16 · presolve assign-error 4 · constraints 异常 2
+- layer-order 仍 21/25 失败：folded-state:vf-undefined ×15 · presolve:assign-error ×4 · constraints:Cannot read properties of unde ×2
 - Step 3 诊断：剩余 6 FAIL 里 2 个是 M/V 赋值（bird-base · waterbomb-base → `pipeline --auto-solve` 后 PASS）；4 个是几何级 Kawasaki 违例（flapping-bird 6 顶点 · frog-base 1 · flower-tower 73 · kirigami-triangle 130 顶点全 Maekawa 违例）
 - 已修（v2.157.0）：square-twist `--auto-solve` 的 G5c cyclic → autoSolve 在把 FO 交给门之前先过 `analyzeFaceOrders`；不自洽就按「没拿到 FO」记（autoSolve.faceOrders.ok=false, stage=validate）→ pipeline 回到 PASS，auto-solve PASS 20→21/25
 - 4 个几何级 FAIL（flapping-bird · frog-base · flower-tower · kirigami-triangle）的结论：违例顶点全部是 normalize 拆交点新建的顶点（官方 FOLD 无这些顶点，如 flappingBird 官方 23V/32E，Kawasaki 7/7 过）；对比测过「只做 T-split 不拆交点」→ 只有 10/25 OK（vs 拆交点 19/25）→ 维持拆交点，记为数据/规范化取舍，不软化判据

@@ -92,6 +92,26 @@ function registerLayerOrderCommand(program) {
           }
         }
 
+        // 自动修复链（v2.158.0，官方 25 例基线）：
+        //   vf-undefined → rebuildFaces（剪悬挂点+重建面）→ 仍不行且有 F 线 → dropFacetEdges 再试
+        //   只对 vf-undefined 触发（不改其它失败路径）
+        if (!r.ok && !options.rebuildFaces && /** @type {any} */ (r).error === 'vf-undefined') {
+          const { rebuildFaces: rebuildFacesAuto } = require('../utils/rebuild-faces');
+          const f2 = rebuildFacesAuto(foldData);
+          const r2 = computeFaceOrders(f2, { side, limit });
+          if (r2.ok) {
+            searchedFold = f2;
+            r = { ...r2, rebuiltFaces: true, autoRepaired: 'rebuild' };
+          } else if ((foldData.edges_assignment || []).includes('F')) {
+            const f3 = dropFacetEdges(f2);
+            const r3 = computeFaceOrders(f3, { side, limit });
+            if (r3.ok) {
+              searchedFold = f3;
+              r = { ...r3, rebuiltFaces: true, autoRepaired: 'rebuild+dropF' };
+            }
+          }
+        }
+
         if (!r.ok && options.search) {
           const s = findFlatFoldableAssignment(foldData, { limitSolutions: options.searchLimit || 200 });
           if (s.ok) {
