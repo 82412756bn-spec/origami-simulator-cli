@@ -57,6 +57,24 @@ describe('crease-import · SVG / CP → FOLD', () => {
     });
     fs.rmSync(dir, { recursive: true, force: true });
   });
+  test('官方式 SVG（<line> + CSS class 颜色 + polyline 逗号连写）→ 通用解析能导入', () => {
+    const OFFICIAL = '<svg xmlns="http://www.w3.org/2000/svg">'
+      + '<style>.st2{fill:none;stroke:#0000FF;stroke-width:0.25;} .st3{fill:none;stroke:#FF0000;}</style>'
+      + '<line x1="0" y1="0" x2="100" y2="0" stroke="#000000"/>'
+      + '<line x1="100" y1="0" x2="100" y2="100" stroke="#000000"/>'
+      + '<line x1="100" y1="100" x2="0" y2="100" stroke="#000000"/>'
+      + '<line x1="0" y1="100" x2="0" y2="0" stroke="#000000"/>'
+      + '<polyline points="50,0,50,100" class="st2"/>'
+      + '<path d="M0,0L100,100" class="st3"/>'
+      + '</svg>';
+    const r = svgToFold(OFFICIAL);
+    expect(r.ok).toBe(true);
+    expect(r.stats.via).toBe('generic');
+    expect(r.foldData.edges_assignment.filter((a) => a === 'V')).toHaveLength(1);
+    expect(r.foldData.edges_assignment.filter((a) => a === 'M')).toHaveLength(1);
+    // 边界 4 条边被 T 接点（50,0 / 50,100）切成 6 段 → 6 条 B
+    expect(r.foldData.edges_assignment.filter((a) => a === 'B')).toHaveLength(6);
+  });
 });
 
 describe('CLI: import', () => {

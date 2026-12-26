@@ -9,7 +9,7 @@
 | 指标 | 结果 |
 |---|---|
 | 文件数 | 25 |
-| CLI 自己的 `import`（svg→fold） | 8/25 |
+| CLI 自己的 `import`（svg→fold） | 25/25 |
 | 主项目转换器 | 25/25 |
 | validate 通过 | 25/25 |
 | kawasaki（有检查的 17 个文件） | 全过 8 · 合计 809/891 |
@@ -98,7 +98,7 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 
 ## 已知缺口（基线里读出来的）
 
-- `origami import` 对官方 SVG 只成 8/25（其余报 `no crease paths found in svg`）—— 转换器口径与官方 SVG 的 polyline 语法不兼容（Step 2）
+- `origami import`：25/25（v2.154.0，通用 SVG 解析：<line>/<polyline>/<polygon>/<rect>/<path> + CSS class 颜色）
 - 剩余 6 个 pipeline FAIL：5 个是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base），1 个是 flower-tower 面重叠（G5b）
 - layer-order 仍 22/25 失败：vf-undefined 16 · presolve assign-error 4 · constraints 异常 2
 

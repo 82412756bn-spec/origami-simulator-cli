@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.154.0] - 2026-12-26
+
+### feat(import): 通用 SVG 折痕解析 → 官方 25 例 `origami import` 8/25 → 25/25
+
+- 新增 `src/utils/svg-crease-import.js`（移植主项目 `evolution/svg_to_fold.py` 的解析口径）：
+  `<line>` / `<polyline>` / `<polygon>` / `<rect>` / `<path>`（M/L/H/V/C/S/Q/T/A/Z +
+  曲线按尺度自适应采样 2–6 段）；stroke 优先级：属性 → style 内联 → class → `<style>` CSS 块；
+  颜色 → 赋值：红 M · 蓝 V · 黑 B · 黄 F · 其它 U；顶点按 2 位小数取整去重
+- `svgToFold` 路由：有 `<g id="creases">`（generate 写的 SVG）→ 原路径；否则 → 通用解析
+- 基线：`cliImportOk` **8/25 → 25/25**（其余指标不变：pipeline PASS 19/25 · layer-order 3/25）
+- 测试：`crease-import.test.js` +1 例（官方式 SVG：line + CSS class + polyline 逗号连写）
+  → 108 suites / **1170** tests 全过 · v2.154.0
+
 ## [2.153.0] - 2026-12-26
 
 ### feat(faces): 读入时 faces 规范化 → 官方 25 例 pipeline PASS 0 → 19/25

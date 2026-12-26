@@ -14,6 +14,7 @@
 'use strict';
 
 const { parseSvgCreasePaths } = require('./svg-crease-parser');
+const { parseSvgCreaseElements } = require('./svg-crease-import');
 const { extractPlanarFaces, computeVerticesEdges, splitEdgesAtVertices } = require('./crease-pattern-2d');
 
 const COLOR_TO_ASSIGNMENT = {
@@ -67,22 +68,41 @@ function finalizeFold(vertices, edges, assignments, options = {}) {
 }
 
 /**
- * SVG → FOLD（读 `generate` 写的 SVG：<g id="creases"> 里每条 <path> 一条折痕）
+ * SVG → FOLD
+ *  ① 先读 `generate` 写的那种 SVG（<g id="creases"> + <path>）
+ *  ② 若没找到（官方 SVG：<line>/<polyline>/<polygon>/<rect>/<path> + CSS class 颜色）
+ *     → 走通用解析 parseSvgCreaseElements（移植自主项目 svg_to_fold.py，顶点按 2 位小数去重）
  * @param {string} svgText
  * @param {{tolerance?:number}} [options]
  * @returns {{ok:true, foldData:object, stats:object} | {ok:false, errors:string[]}}
  */
 function svgToFold(svgText, options = {}) {
-  const parsed = parseSvgCreasePaths(svgText);
-  if (!parsed.ok) return { ok: false, errors: parsed.errors || ['svg parse failed'] };
+  // ① generate 写的 SVG 有 <g id="creases"> 分组；官方 SVG 没有（元素是 line/polyline/…）
+  const hasCreaseGroup = /id\s*=\s*["']creases["']/.test(String(svgText));
+  let segments = [];
+  let usedFallback = false;
+  if (hasCreaseGroup) {
+    const parsed = parseSvgCreasePaths(svgText);
+    if (parsed.ok) {
+      segments = parsed.paths.map((p) => ({ a: p.points[0], b: p.points[1], color: p.color }));
+    }
+  }
+  if (segments.length === 0) {
+    const gen = parseSvgCreaseElements(svgText);
+    if (!gen.ok) return { ok: false, errors: gen.errors.length ? gen.errors : ['svg parse failed'] };
+    segments = gen.segments;
+    usedFallback = true;
+  }
+  if (!segments.length) return { ok: false, errors: ['no crease paths found in svg'] };
 
-  const idx = makeVertexIndexer(options.tolerance || 1e-6);
+  const tol = options.tolerance !== undefined ? options.tolerance : (usedFallback ? 0.01 : 1e-6);
+  const idx = makeVertexIndexer(tol);
   const edgeSet = new Set();
   const edges = [];
   const assignments = [];
 
-  for (const p of parsed.paths) {
-    const [a, b] = p.points;
+  for (const p of segments) {
+    const [a, b] = [p.a, p.b];
     const va = idx.index(a), vb = idx.index(b);
     if (va === vb) continue;
     const key = va < vb ? `${va}-${vb}` : `${vb}-${va}`;
@@ -95,7 +115,7 @@ function svgToFold(svgText, options = {}) {
   if (!edges.length) return { ok: false, errors: ['no crease paths found in svg'] };
 
   const fold = finalizeFold(idx.coords, edges, assignments, options);
-  return { ok: true, foldData: fold, stats: { vertices: fold.vertices_coords.length, edges: fold.edges_vertices.length, faces: (fold.faces_vertices || []).length } };
+  return { ok: true, foldData: fold, stats: { vertices: fold.vertices_coords.length, edges: fold.edges_vertices.length, faces: (fold.faces_vertices || []).length, via: usedFallback ? 'generic' : 'generator' } };
 }
 
 /**
