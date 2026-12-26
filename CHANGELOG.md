@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.14] - 2026-12-26
+
+### feat(piece-match): OrigamiPieceFinder 形状检索移植（作者授权）+ 新命令 `piece-match`
+
+- **授权**：rayna 2026-12-26 声明为作者并授权「可自由使用」→ `docs/research/2026-12-26-origami-piece-finder.md`
+  `status: reference → adopted`；`docs/INDEX.md` 参考项目/融合表 加 OrigamiPieceFinder → ✅ 已 port。
+- **`src/utils/piece-match.js`**（零依赖 CJS 重写，不搬 Java 字节码）：`parsePieceData`（`v x y` / `n i j k`）·
+  `normalizeShape`（外接框归一）· `rotatePolygon`（10° 步进）· `pointInPolygon` ·
+  `xorAreaRatio`（64×64 栅格近似原版 Area XOR → Jaccard 距离）· `similarity` · `rankCandidates`（top-N）
+- **CLI**：`origami piece-match <outline.json> --library <candidates.json> [--top --angle-step --grid --json]`
+- **`scripts/opfinder-db-to-json.py`**：opfinder `db/*.db`（sqlite）→ candidates JSON
+- **实测**：1fold（4 条）自匹配 `score=0`；2fold（37 条）0.43 s 出 top-5
+- **测试**：`tests/unit/piece-match.test.js` 12 例 → 全量 **101 suites / 1143 tests** 全过
+- **STATUS**：commands 46→47 · srcFiles 169→171 · srcLines 44214→44504 · unitSuites 100→101 · unitTests 1131→1143
+  （`docs/GOALS.md` 注明属 G-INPUT 的「检索」路径，G-INPUT 仍 todo）
+- **没搬**：`HuMoments`/`MomentMatch` · `ColoredAreaMatch` colored/white 层 · `Diagram.fold` 折叠回放
+
 ## [2.137.13] - 2026-12-26
 
 ### docs(research): OrigamiPieceFinder 的 Gitee 汉化仓库核查

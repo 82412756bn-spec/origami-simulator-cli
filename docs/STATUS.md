@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.137.13 |
-| commands | 46 |
-| srcFiles | 169 |
-| srcLines | 44214 |
-| unitSuites | 100 |
-| unitTests | 1131 |
+| version | 2.137.14 |
+| commands | 47 |
+| srcFiles | 171 |
+| srcLines | 44504 |
+| unitSuites | 101 |
+| unitTests | 1143 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -37,6 +37,7 @@
 | 求解 | `solve-mv`（M/V 赋值，v2.137.0）· `layer-order`（faceOrders，DEFOX flat-folder，v2.137.4）· `fold`（kinematic / PBD / GPU-PBD）|
 | 验证门 | `pipeline` — **8 门**：G1 · G2 · G3 · G4 · G5 · G5b · **G5c faceOrders** · G6 |
 | 生成 | `generate`（8 预设 / 20 模板 / `--intent`）· `template` · `dieline` |
+| 检索 | `piece-match`（轮廓 → 最像的折纸形状；OrigamiPieceFinder 移植，2026-12-26）|
 | 交付/出图 | `deliver`（animation.svg/steps.svg/preview.html/mp4）· `render` · `webgl` · `crane` · `stl` · `obj` · `bind` · `likeness` |
 | 浏览器 | `load` `list` `presets` `screenshot` `simulate` `view` `export` `record` `batch` `verify` `config` · `remote-verify` |
 | 包装线 | `template`（5 盒型）· `dieline`（DXF/PDF/SVG）· `render` · `bind` |

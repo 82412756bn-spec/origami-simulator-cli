@@ -21,6 +21,8 @@
 | **G-OUTPUT-DELIVER** | 视频帧导出 + 分步解说稿 | GIF/视频帧导出 · 分步解说稿（文字+图解）· 解说出图 | `deliver` → animation.svg / steps.svg / preview.html / mp4；`record` 出 mp4 | partial |
 | **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | 无（`origami pipeline` = 验证管线 8 门，不串联）| todo |
 
+> 2026-12-26：新增 `piece-match`（轮廓 → 最像的折纸形状，OrigamiPieceFinder 移植）→ 属 G-INPUT 的「检索」路径，**G-INPUT 仍是 todo**（不是 CP 编辑器）。
+
 ### 验收两级（12-25 方针）
 
 - **MVP** = M1（INPUT 端演示）+ M3（OUTPUT 端演示）可演示

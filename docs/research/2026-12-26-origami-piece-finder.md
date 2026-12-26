@@ -1,7 +1,7 @@
 ---
 date: 2026-12-26
 source: http://grusfield.com/tsuruta/projects/origamifinder/ + 論文「幼児向け折り紙作品の創作支援システム」(インタラクション2011, int2011-tsuruta.pdf) + 微信文章 + ~/下载/opfinder_1.0_win/opfinder-1.0/ (1.0 发布包，.class) + https://gitee.com/wenchengzhiyi/origami-piece-finder-zh
-status: reference
+status: adopted
 ---
 
 # OrigamiPieceFinder 1.0 — 「给轮廓 → 检相似折纸 → 显示折法」
@@ -129,3 +129,24 @@ clone 在 `/tmp/origami-piece-finder-zh`（35 MB，2 个 commit，全是 2026-10
 
 `11-software-module-survey.md` 里 OrigamiPieceFinder 只有**一行**（`| 11 | Origami Piece Finder | Java | 作品检索 | 形状匹配 |`）——
 **没有**前后端 / 模块（函数）级分析；本文是第一次补到「算法级 + 类/方法级」。
+
+
+## 授权与移植（2026-12-26）
+
+**授权**：rayna 2026-12-26 声明为作者并授权「可自由使用」→ `status: reference` 改为 `adopted`。
+
+**移植（重写成我们的 CJS 代码，不搬 Java 字节码）**：
+
+| 文件 | 内容 |
+|---|---|
+| `src/utils/piece-match.js` | `parsePieceData`（`v x y` / `n i j k` 文本）· `normalizeShape`（外接框归一）· `rotatePolygon`（10° 步进）· `pointInPolygon` · `xorAreaRatio`（栅格 64×64 近似原版 `java.awt.geom.Area` XOR）· `similarity` · `rankCandidates`（top-N）|
+| `src/commands/piece-match.js` | `origami piece-match <outline.json> --library <candidates.json> [--top --angle-step --grid --json]` |
+| `scripts/opfinder-db-to-json.py` | opfinder `db/*.db`（sqlite）→ candidates JSON（`[{id,prev,data}]`）|
+| `tests/unit/piece-match.test.js` | 12 例（解析 / 归一 / 旋转 / 自匹配 0 / 排序 / CLI 端到端）|
+
+**没搬**：`HuMoments` / `MomentMatch`（只做 Area 相似度那一路）· `ColoredAreaMatch` 的 colored/white 三层（只做 whole 轮廓）· `Diagram.fold` 折叠回放。
+
+**实测**（opfinder db 直读）：
+
+- `1fold.db` 转 JSON（4 条）→ outline = 候选 1 的凸包 → `piece-match` 第一名 `id=1, score=0`（自匹配零）
+- `2fold.db`（37 条）→ 0.43 s 出 top-5

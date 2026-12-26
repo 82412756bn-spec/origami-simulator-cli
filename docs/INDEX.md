@@ -122,6 +122,7 @@
 | Oriedita | `/tmp/origami-survey/oriedita` | MIT | 调研 |
 | DeltaMod | `/tmp/origami-survey/deltamod` | MIT | 调研 |
 | Origami Simulator（源码）| `/tmp/origami-survey/OrigamiSimulator` | MIT | 调研 |
+| OrigamiPieceFinder 1.0 | `~/下载/opfinder_1.0_win/opfinder-1.0/`（.class + 4 个 db）· gitee 汉化仓 clone `/tmp/origami-piece-finder-zh` | **无开源许可 → 作者授权 2026-12-26** | 形状检索 → `src/utils/piece-match.js` |
 
 > `/tmp/origami-survey/` 是临时克隆 —— **/tmp 易失**；丢了可从 GitHub 重克隆（本项目 docs 里 `BOXPLEAT-PORT-PLAN` / `11-software-module-survey` 记了仓库地址）。
 
@@ -131,6 +132,7 @@
 |---|---|---|
 | **DEFOX / step-folder** | `src/solver/defox/`（12 js / 2,889 行，MIT）· `origami layer-order`（`--from-fo`/`--verify`）· `src/solver/defox/README.md` · CHANGELOG v2.137.4/5 | ✅ **已 vendor**（ESM→CJS 机械转；F 线崩已知）|
 | **BP Studio** | `src/boxpleat/bp/`（51 + sweep 18 文件，附 `LICENSE`）· `tests/parity/fanParity.js` + `golden.txt`（2208 例）· `docs/BOXPLEAT-PORT-PLAN.md` | ✅ **已 port**（逐位一致）|
+| **OrigamiPieceFinder** | `src/utils/piece-match.js` · `src/commands/piece-match.js` · `scripts/opfinder-db-to-json.py` · `docs/research/2026-12-26-origami-piece-finder.md` | ✅ **已 port**（CJS 重写；作者授权 2026-12-26）|
 | **Origami Simulator** | `src/commands/remote-verify.js` · `src/utils/presets.js` · `src/utils/preset-cache.js` · `docs/VERIFICATION-BOUNDARIES.md`（官方截图当「像不像」判据）| ✅ **在线 oracle**（浏览器驱动，非 vendor）|
 | **ORIPA** | 只读参考（Kawasaki/Maekawa/折痕图概念）；`docs/VERIFICATION-BOUNDARIES.md` / 11-software-module-survey | ⚠️ **只读参考**（GPL 限制）|
 | **Oriedita / DeltaMod** | 仅调研报告 | ⚠️ 未融合 |

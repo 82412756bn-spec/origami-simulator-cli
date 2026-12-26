@@ -1064,6 +1064,7 @@ const { registerVisualizeCommand } = require('./commands/fold-visualize');
 const { registerValidateCommand } = require('./commands/fold-validate');
 const { registerSolveMvCommand } = require('./commands/fold-solve-mv');
 const { registerLayerOrderCommand } = require('./commands/layer-order');
+const { registerPieceMatchCommand } = require('./commands/piece-match');
 const {
   registerKawasakiCommand,
   registerMaekawaCommand,
@@ -1096,6 +1097,7 @@ registerVisualizeCommand(program);
 registerValidateCommand(program);
 registerSolveMvCommand(program);
 registerLayerOrderCommand(program);
+registerPieceMatchCommand(program);
 registerKawasakiCommand(program);
 registerMaekawaCommand(program);
 registerSelfintersectionCommand(program);
