@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.146.0 |
+| version | 2.146.1 |
 | commands | 50 |
 | srcFiles | 175 |
 | srcLines | 45256 |
 | unitSuites | 105 |
-| unitTests | 1162 |
+| unitTests | 1164 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`

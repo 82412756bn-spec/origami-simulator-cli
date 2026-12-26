@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.146.1] - 2026-12-26
+
+### docs+test: 补齐 G-INPUT 验收（ORIPA 可读实测 · cp-editor 覆盖率）+ GOALS 里程碑更新
+
+- **ORIPA 可读**：`origami cp` 产出的 `.fold`（正方形+对角线 4V/5E/2F）→ ORIPA CLI `-f out.fold -a`
+  读入并折叠成功（输出 953 B）。
+- **cp-editor 覆盖率**：补 2 个用例（角平分线命中「边中间」→ 新建顶点+切边；addLine 新建 2 个顶点）
+  → Stmts **93.57%** · Lines **100%** · Funcs **100%** · Branch 71.11%。
+- `docs/GOALS.md`：G-INPUT 现状 补「ORIPA 可读 ✅ / 覆盖率」；里程碑 **M0 done**（v2.138.0）、
+  M1 / M3 / M4 → partial。
+- 105 suites / **1164** tests 全过 · v2.146.1。
+
 ## [2.146.0] - 2026-12-26
 
 ### feat(local-sim): 全部本地化 —— 本地 OrigamiSimulator 取代 origamisimulator.org

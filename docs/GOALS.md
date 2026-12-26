@@ -13,7 +13,7 @@
 
 | id | 交付物 | 验收判据 | 现状（2026-12-26） | status |
 |---|---|---|---|---|
-| **G-INPUT** | 轻量 CP 编辑器（画折线 → 自动 CP → 导出 .fold）| 能画 4 顶点以上 CP · 自动角平分线 · 导出 .fold（ORIPA 可读）· Jest ≥80% | `origami cp new/line/bisector/finalize`（v2.143.0，CLI 版最小编辑器）：正方形→加线（吸附/新顶点）→ 角平分线（射线求交+切边）→ finalize 出面 → .fold；无 GUI、未用 ORIPA 实测 | partial |
+| **G-INPUT** | 轻量 CP 编辑器（画折线 → 自动 CP → 导出 .fold）| 能画 4 顶点以上 CP · 自动角平分线 · 导出 .fold（ORIPA 可读）· Jest ≥80% | `origami cp new/line/bisector/finalize`（v2.143.0，CLI 版最小编辑器）：正方形→加线（吸附/新顶点）→ 角平分线（射线求交+切边）→ finalize 出面 → .fold；无 GUI · **ORIPA 可读 ✅**（ORIPA CLI 实测 fold 通过）· 覆盖率 Stmts 93.57% / Lines 100% / Funcs 100% / Branch 71.11% | partial |
 | **G-SOLVER-MV** | M/V 赋值（山/谷）| CP → M/V，Maekawa / Kawasaki 验证通过 | `origami solve-mv`（v2.137.0）· 7 样本 5/7 · 仅局部必要条件 | partial |
 | **G-SOLVER-FO** | 层序 faceOrders | CP（合法几何+M/V）→ faceOrders；`inferFaceOrders` 可校验 | `origami layer-order`（v2.137.4/5；DEFOX flat-folder vendor）| partial |
 | **G-SOLVER-GLOBAL** | 全局面重叠 CSP（Akitaya）| 多面全局重叠通过（不是 2D 两两面检测）| `src/solver/global-flatfold.js`（v2.140.0）：DFS 枚举本地合法 M/V → DEFOX faceOrders CSP 当判据（`layer-order --search` / `pipeline --search`）；crane 第 5 解通过（FO 120）；**无 Akitaya 多项式算法**（指数搜索）| partial |
@@ -36,11 +36,11 @@
 
 | 里程碑 | 日期 | 标准 | status |
 |---|---|---|---|
-| M0 | 2026-12-29 | 接口定义完成（`src/types/`）| todo |
-| M1 | 2027-01-15 | INPUT 端 MVP | todo |
+| M0 | 2026-12-29 | 接口定义完成（`src/types/`）| done（v2.138.0）|
+| M1 | 2027-01-15 | INPUT 端 MVP | partial（import + cp + piece-match）|
 | M2 | 2027-01-29 | SOLVER 完成（CP → 折叠态 → 验证）| partial |
-| M3 | 2027-02-12 | OUTPUT 端 MVP | todo |
-| M4 | 2027-02-26 | 端到端全链路 | todo |
+| M3 | 2027-02-12 | OUTPUT 端 MVP | partial（deliver/webgl/render/record）|
+| M4 | 2027-02-26 | 端到端全链路 | partial（pipeline --auto-solve --three）|
 
 > M0 未发生；M2 的 partial = M/V + 层序已落，Akitaya 缺。
 

@@ -28,6 +28,14 @@ describe('cp-editor · 基础', () => {
     expect(f.faces_vertices.length).toBe(2);
   });
 
+  test('addLine：两个端点都不在顶点表 → 新建 2 个顶点', () => {
+    const r = addLine(newSquareCP(1), 0.2, 0.3, 0.8, 0.7, 'M');
+    expect(r.ok).toBe(true);
+    expect(r.cp.vertices_coords.length).toBe(6);
+    expect(r.cp.edges_vertices.length).toBe(5);
+    expect(r.cp.vertices_coords.slice(-2)).toEqual([[0.2, 0.3], [0.8, 0.7]]);
+  });
+
   test('addLine：端点吸附已有顶点（不新建顶点）；零长/重复边被拒', () => {
     const cp = newSquareCP(2);
     const r = addLine(cp, 0, 0, 2, 2, 'M');
@@ -64,5 +72,19 @@ describe('cp-editor · angleBisector', () => {
     const b = angleBisector(cp, 0, 1, 2, 'V');   // 边 1/2 不接顶点 0
     expect(b.ok).toBe(false);
     expect(b.reason).toMatch(/not incident/);
+  });
+
+  test('角平分线命中「边中间」→ 新建顶点 + 切边（2×1 矩形）', () => {
+    const rect = {
+      vertices_coords: [[0, 0], [2, 0], [2, 1], [0, 1]],
+      edges_vertices: [[0, 1], [1, 2], [2, 3], [3, 0]],
+      edges_assignment: ['B', 'B', 'B', 'B'],
+    };
+    const b = angleBisector(rect, 0, 0, 3, 'V');
+    expect(b.ok).toBe(true);
+    expect(b.hit.point).toEqual([1, 1]);
+    expect(b.cp.vertices_coords.length).toBe(5);   // 新增 1 个顶点
+    expect(b.cp.edges_vertices.length).toBe(6);    // 切了一刀 + 加一条边
+    expect(finalizeCP(b.cp).faces_vertices.length).toBe(2);
   });
 });
