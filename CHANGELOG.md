@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.7] - 2026-12-26
+
+### docs(index): 参考资料 / 参考项目 / 项目分析 / 融合情况 登记表
+
+- `docs/INDEX.md` 的「项目外」4 行 → 完整登记：
+  - **用户给的参考资料**：微信文章《折纸辅技｜11 款折纸软件汉化版》（`~/下载/mp.weixin.qq.com-…/`）
+  - **调研 / 项目分析**：`~/文档/Unbuntu_system/origami-survey/11-software-module-survey.md` · `~/下载/…/research/{origami-pipeline,origami-3w2h-plan,origami-project-plan,origami-survey}.md` · consulting（vision-decision / GRADIENT0 / t066-baseline）+ `t066-cp-mv-assignment-postmortem.md` + memory 12-15/22/25/26 + digest + 语料 + 预设缓存
+  - **参考项目源码**：DEFOX/step-folder（`~/文档/defox-source` 215584b）· BP Studio（上游 `44e77d4` v0.8.8，**本机无 checkout**）· Origami Simulator · ORIPA / Oriedita / DeltaMod（`/tmp/origami-survey/`，易失已标注）
+  - **融合落点表**：DEFOX → `src/solver/defox/`+`layer-order` ✅ · BP Studio → `src/boxpleat/bp/` ✅ · Origami Simulator → `remote-verify`/presets ✅ · ORIPA 只读 ⚠️ · Oriedita/DeltaMod 未融合 ⚠️
+
 ## [2.137.6] - 2026-12-26
 
 ### docs: 出口统一（STATUS / INDEX）+ doc-check 工程化

@@ -34,12 +34,61 @@
 | [../PACKAGING-ENHANCEMENT.md](../PACKAGING-ENHANCEMENT.md) | 包装增强 v1.5.0 | 已标过时 |
 | [BOXPLEAT-DESIGN-NOTES.md](BOXPLEAT-DESIGN-NOTES.md) | BP 设计笔记 | 参考 |
 
-## 项目外（不在本仓库，别当出口）
+## 参考资料 / 参考项目 / 分析 / 融合（项目外 + 项目内）
 
-- 3W2H 方案：`~/下载/mp.weixin.qq.com-.../research/origami-3w2h-plan.md`（§9 已补 12-26 进度）
-- DEFOX 上游源码：`~/文档/defox-source`（commit `215584b`）
-- 调研仓库：`/tmp/origami-survey/`
-- 记忆/日记：`~/.qwenpaw/workspaces/default/memory/`
+> 这一节登记「用户给的参考资料 → 调研 → 参考项目源码 → 融合落点」的完整链路。
+> 外部路径不在本仓库、**会移动或丢失（尤其 /tmp）** —— 以本表为位置索引。
+
+### 用户给的参考资料（原始）
+
+| 资料 | 存放位置 | 说明 |
+|---|---|---|
+| 微信文章《折纸辅技｜11 款折纸软件汉化版》（公众号「折纸日常」）| `~/下载/mp.weixin.qq.com-折纸辅技11款折纸软件汉化版文成纸艺/`（`.md` · `.pdf` · `images/`）| rayna 给的入口资料（11 款软件）|
+
+### 调研 / 项目分析（12-25 起）
+
+| 文档 | 位置 | 说明 |
+|---|---|---|
+| 11 款软件模块级逆向调研 | `~/文档/Unbuntu_system/origami-survey/11-software-module-survey.md`（+ `origami-11-survey.md` · `origami-software-survey.md`）；`.ai-partner/research/origami-survey/` 另有一份 | 模块/函数级 |
+| 管线全景 | `~/下载/…/research/origami-pipeline.md` | INPUT→SOLVER→OUTPUT |
+| 3W2H 实施方案 | `~/下载/…/research/origami-3w2h-plan.md`（§9 已补 12-26 进度）| 12-25 稿 + 12-26 更新 |
+| 项目计划草案 | `~/下载/…/research/origami-project-plan.md` | 12-25 |
+| 调研原始笔记 | `~/下载/…/research/origami-survey.md` · `…/survey-origami-software.md` | — |
+| Vision 判定 / 梯度结果 | `~/文档/Unbuntu_system/consulting/unbuntu-system/research/origami-vision-decision-2026-12-18.md` · `GRADIENT0-RESULTS-2026-12-18.md` | |
+| T-066 基线 / 调研 | `~/文档/Unbuntu_system/consulting/unbuntu-system/research/t066-baseline-2026-12-16/` · `t066-mature-methods-research-2026-12-16.md` | |
+| T-066 postmortem | `~/文档/Unbuntu_system/research/t066-cp-mv-assignment-postmortem.md` | 12-25 |
+| T-088 preflight | `~/文档/Unbuntu_system/consulting/unbuntu-system/research/t088-boxpleat-fan-parity-preflight.md` | |
+| 记忆笔记 | `~/.qwenpaw/workspaces/default/memory/2026-12-{15,22,25,26}/…origami*.md`（12-26 的 `origami-solver-capability-audit.md` 最全）| |
+| digest 方针 | `~/.qwenpaw/workspaces/default/digest/personal/origami-pipeline-graded-improvement-policy.md` · `origami-project-release-constraints.md` · `digest/procedure/origami-*.md` | |
+| 早期研究 | `~/文档/Unbuntu_system/.ai-partner/research/opencli-origamisimulator-cli-research.md` 等 `origami-*` | |
+| 语料（77 件）| `~/文档/Unbuntu_system/goods/origami-examples/` | `docs/CORPUS-HEALTH.md` |
+| 预设缓存（27）| `~/.origami/presets/` | `origami presets sync` |
+
+### 参考项目源码（上游）
+
+| 项目 | 位置 / 版本 | 许可 | 用途 |
+|---|---|---|---|
+| DEFOX / step-folder | `~/文档/defox-source`（commit `215584b`）| MIT | SOLVER（flat-folder）→ 已 vendor |
+| BP Studio `box-pleating-studio` | 上游 GitHub @`44e77d4`（v0.8.8）；**本机无 checkout**（`tests/parity/README.md` 有 provenance）| MIT | `src/boxpleat/bp/` 移植来源 |
+| Origami Simulator | 官网 origamisimulator.org（`~/.origami/presets` 27 个本地缓存）| MIT | 官方 oracle 截图 / `remote-verify` / `screenshot` `record` |
+| ORIPA | `/tmp/origami-survey/oripa` | GPL-3.0 | 只读思路（不可借代码）|
+| Oriedita | `/tmp/origami-survey/oriedita` | MIT | 调研 |
+| DeltaMod | `/tmp/origami-survey/deltamod` | MIT | 调研 |
+| Origami Simulator（源码）| `/tmp/origami-survey/OrigamiSimulator` | MIT | 调研 |
+
+> `/tmp/origami-survey/` 是临时克隆 —— **/tmp 易失**；丢了可从 GitHub 重克隆（本项目 docs 里 `BOXPLEAT-PORT-PLAN` / `11-software-module-survey` 记了仓库地址）。
+
+### 融合情况（参考 → 我们落地到哪）
+
+| 参考项目 | 落点（本仓库） | 状态 |
+|---|---|---|
+| **DEFOX / step-folder** | `src/solver/defox/`（12 js / 2,889 行，MIT）· `origami layer-order`（`--from-fo`/`--verify`）· `src/solver/defox/README.md` · CHANGELOG v2.137.4/5 | ✅ **已融合**（vendored，ESM→CJS 机械转；F 线崩已知）|
+| **BP Studio** | `src/boxpleat/bp/`（51 + sweep 18 文件）· `tests/parity/fanParity.js` + `golden.txt`（2208 例）· `docs/BOXPLEAT-PORT-PLAN.md` | ✅ **已移植**（逐位一致）|
+| **Origami Simulator** | `src/commands/remote-verify.js` · `src/utils/presets.js` · `src/utils/preset-cache.js` · `docs/VERIFICATION-BOUNDARIES.md`（官方截图当「像不像」判据）| ✅ **已用**（浏览器驱动，非 vendor）|
+| **ORIPA** | 只读参考（Kawasaki/Maekawa/折痕图概念）；`docs/VERIFICATION-BOUNDARIES.md` / 11-software-module-survey | ⚠️ 未移植（GPL 限制）|
+| **Oriedita / DeltaMod** | 仅调研报告 | ⚠️ 未融合 |
+
+（融合细节的「唯一出口」：本表 + [STATUS.md](STATUS.md) 的「已落地的能力」。）
 
 ## 维护规则
 
