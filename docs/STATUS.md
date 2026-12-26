@@ -9,10 +9,10 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.144.0 |
+| version | 2.145.0 |
 | commands | 49 |
 | srcFiles | 173 |
-| srcLines | 44982 |
+| srcLines | 45060 |
 | unitSuites | 105 |
 | unitTests | 1162 |
 
@@ -60,7 +60,7 @@
 ## 技术债（TOP）
 
 - **P0**：faceOrders 无独立 oracle
-- **P1**：e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层**：`tsconfig include` 已扩到 `src/types` + 5 模块（face-orders · piece-match · crease-pattern-2d · svg-crease-parser · fold-analyzer）；全量 src `checkJs` 基线 **336 errors**（v2.143.0 起）待逐清
+- **P1**：e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层**：`tsconfig include` 已扩到 `src/types` + 5 模块（face-orders · piece-match · crease-pattern-2d · svg-crease-parser · fold-analyzer）；全量 src `checkJs`：**336 → 133 errors**（v2.145.0 给 78 个 vendor/port 文件加 @ts-nocheck；余 133 在自家代码）
 - **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 
 ## 待决策阻塞

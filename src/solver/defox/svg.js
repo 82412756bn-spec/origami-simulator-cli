@@ -1,3 +1,4 @@
+// @ts-nocheck
 // vendored from defox (step-folder) src/flatfolder/svg.js — MIT, (c) 2022 Jason S. Ku
 // ESM -> CJS mechanical conversion (import/export only; no logic change).
 const { M } = require('./math.js');

@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.0] - 2026-12-26
+
+### chore(types): 336 → 133 —— 78 个 vendor/port 文件加 `// @ts-nocheck`；ORIPA faceOrders 对照排查
+
+- **TS 类型债**：对 `src/solver/defox/*`（除 index.js）和 `src/boxpleat/bp/**` 共 **78 个** vendor/port 文件加
+  `// @ts-nocheck`（它们是上游的忠实镜像，不为类型妥协）→ 全量 `checkJs` **336 → 133 errors**（余 133 全在自家代码，
+  最大头是 `src/index.js` 15 · `defox/index.js` 12 · `dieline-pdf-exporter.js` 11 · `commands/pipeline.js` 6 …）。
+- **ORIPA faceOrders 对照**：先把我们 4 面的 face id 对 ORIPA 的 face id 做 24 种置换穷举 → 无一恰好同/反（最好 5/6）。
+  查 ORIPA 源码 `FoldedModelElementConverter.toFaceOrders`：**`g` 为背面时号要翻**（`if (g.isFaceFront()) upper→+1 else -1`）——
+  与我们的 `Ff` 翻转同源 ⇒ 直接比必须先对齐「面朝向 / 编号」；留作下一步（oracle 已能跑，差最后一步映射）。
+- 105 suites / 1162 tests 全过；`STATUS` TS 行更新、srcLines 45,060 · v2.145.0。
+
 ## [2.144.0] - 2026-12-26
 
 ### docs: ORIPA CLI 实测 + dinosaur 补线尝试 + GUI CP 编辑器

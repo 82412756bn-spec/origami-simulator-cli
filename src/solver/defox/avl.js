@@ -1,3 +1,4 @@
+// @ts-nocheck
 // vendored from defox (step-folder) src/flatfolder/avl.js — MIT, (c) 2022 Jason S. Ku
 // ESM -> CJS mechanical conversion (import/export only; no logic change).
 const L = 0, R = 1, X = 2, H = 3, N = 4;

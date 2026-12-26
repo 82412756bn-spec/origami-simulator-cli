@@ -1,3 +1,4 @@
+// @ts-nocheck
 'use strict';
 
 /** Port of BP contour/carve.ts (cornerRect / carveCorners). */

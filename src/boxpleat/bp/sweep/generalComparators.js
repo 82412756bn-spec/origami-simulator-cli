@@ -1,3 +1,4 @@
+// @ts-nocheck
 'use strict';
 
 const { fixZero, floatXyComparator, isAlmostZero } = require('../float');

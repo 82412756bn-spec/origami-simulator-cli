@@ -1,3 +1,4 @@
+// @ts-nocheck
 'use strict';
 
 /** Port of BP `classes/segment/segment.ts` SegmentType enum. */
