@@ -78,3 +78,25 @@ describe('pipeline · detectCurved (geometry-derived, 2026-12-18 fix)', () => {
     expect(detectCurved(f).curved).toBe(true);
   });
 });
+
+describe('pipeline · --auto-solve wiring (solve-mv → layer-order)', () => {
+  const CRANE = path.resolve(__dirname, '../../examples/sample-crane.fold');
+
+  test('sample-crane 原样 FAIL（Maekawa）→ 加 autoSolve 后 PASS，G5c 有 6 条 faceOrders', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-as-'));
+    const fold = JSON.parse(fs.readFileSync(CRANE, 'utf8'));
+
+    const raw = await runPipeline(fold, CRANE, { outputDir: dir, frames: 2, steps: 1 });
+    expect(raw.verdict).toBe('FAIL');
+    expect(raw.gates.find((g) => g.name === 'G4 maekawa').ok).toBe(false);
+
+    const r = await runPipeline(fold, CRANE, { outputDir: dir, frames: 2, steps: 1, autoSolve: true });
+    expect(r.verdict).toBe('PASS');
+    expect(r.autoSolve.mv.feasible).toBe(true);
+    expect(r.autoSolve.faceOrders.ok).toBe(true);
+    expect(r.autoSolve.faceOrders.count).toBe(6);
+    expect(r.gates.find((g) => g.name === 'G5c faceOrders').detail).toMatch(/faceOrders 6 entries/);
+
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});

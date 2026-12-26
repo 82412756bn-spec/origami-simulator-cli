@@ -18,6 +18,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { faceOrdersToLayers } = require('./face-orders');
+
 // Symmetry detection tolerances (in model units, e.g. mm).
 // Default: 0.1% of model scale, min 0.01 — enough for floating-point noise on mm-scale models.
 // Strict: 0.01% of model scale, min 0.001 — filters spurious 5/6/12-fold matches on small models.
@@ -793,8 +795,16 @@ class FoldAnalyzer {
       return result;
     }
 
-    // 1. Explicit face_orders
-    const orders = this.fold.face_orders;
+    // 1. Explicit face_orders (逐面整数层号) —— 或 FOLD v1.2 faceOrders ([[f,g,s]]) 自行折算
+    let orders = this.fold.face_orders;
+    let ordersFromFaceOrders = false;
+    if (!(Array.isArray(orders) && orders.length === this.faces.length)) {
+      const fo = this.fold.faceOrders;
+      if (Array.isArray(fo) && fo.length > 0) {
+        const derived = faceOrdersToLayers(fo, this.faces.length);
+        if (derived) { orders = derived; ordersFromFaceOrders = true; }
+      }
+    }
     if (Array.isArray(orders) && orders.length === this.faces.length) {
       result.source = 'explicit';
       result.hasExplicitOrders = true;
@@ -808,7 +818,9 @@ class FoldAnalyzer {
       const histogram = {};
       for (const o of orders) histogram[o] = (histogram[o] || 0) + 1;
       result.facesPerLayer = histogram;
-      result.notes.push(`face_orders present (${orders.length} entries)`);
+      result.notes.push(ordersFromFaceOrders
+        ? `faceOrders → layers (${this.fold.faceOrders.length} pairs)`
+        : `face_orders present (${orders.length} entries)`);
       return result;
     }
 

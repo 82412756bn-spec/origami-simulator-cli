@@ -8,7 +8,7 @@
 - DEFOX 是 **Line-Folder**（Jason S. Ku）的分支，flat-folder 算法源自 **Flat-Folder**（同一个作者）。
 - 许可：MIT —— 保留 `LICENSE`（原样拷贝），允许修改/再分发。
 
-## 这里的 11 个文件
+## 这里的 9 个文件
 
 | 文件 | 原本 | 说明 |
 |---|---|---|
@@ -21,13 +21,13 @@
 | `conversion.js` | ESM | 几何/拓扑/cell 图/约束构建（`X`） |
 | `svg.js` | ESM | SVG 小工具（`SVG`；io.js 引用） |
 | `io.js` | ESM | FOLD 读入（`IO`） |
-| `nath.js` | **defox/nath.js** | 数值小工具（`N`：cross/is_inside/inv/mat…）｜UI 层摘出 |
-| `solver2.js` | **defox/solver2.js** | `align_face` / `align_edge` / `additional_assignment`（部分层序已知时沿 cell / edge 对齐扩散）｜UI 层摘出 |
 
 **唯一改动**：ESM → CJS 机械转换（`import { X } from "./y.js"` → `const { X } = require('./y.js')`；
 `export const X =` → `const X =` + 末尾 `module.exports = { X }`）。**逻辑一行没改**。
 原 `compute.js`（worker 入口）没有 vendor —— 它的 7 步 actions 由 `index.js` 重新编排。
-前 9 个来自 `src/flatfolder/`；后 2 个来自 `src/defox/`（DEFOX UI 层里唯一 UI-free 的两块）。
+
+> 2026-12-26：原先还 vendor 了 `nath.js` / `solver2.js`（DEFOX UI 层的 `SOL2`），但**没接线**
+> （没有任何生产代码 require）→ 已删除（同 `defox-ui-helpers.test.js`）。要回来看 git 历史。
 
 ## 对外 API
 

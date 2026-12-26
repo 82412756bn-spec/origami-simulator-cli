@@ -71,4 +71,48 @@ function analyzeFaceOrders(faceOrders, nFaces) {
   return { invalid, self, conflict, cycle, pairs: dir.size };
 }
 
-module.exports = { analyzeFaceOrders };
+/**
+ * FOLD v1.2 `faceOrders`（[[f, g, s]]）→ 每个面的整数层号（1 = 最底）。
+ *
+ * 给 `fold-analyzer.analyzeLayers()` 用（它原先只认 snake 的 `face_orders` 整数数组）。
+ * s=+1 → f 在 g 上（f 层号更大）；s=-1 → g 在 f 上；s=0 → 无约束。
+ *
+ * @param {Array} faceOrders
+ * @param {number} nFaces
+ * @returns {number[]|null} 层号数组；有环/不一致 → null
+ */
+function faceOrdersToLayers(faceOrders, nFaces) {
+  const fo = Array.isArray(faceOrders) ? faceOrders : [];
+  const layers = new Array(nFaces).fill(1);
+  const adj = new Map();     // below -> [above...]
+  const indeg = new Map();
+  for (let i = 0; i < nFaces; i++) { adj.set(i, []); indeg.set(i, 0); }
+
+  for (const o of fo) {
+    if (!Array.isArray(o) || o.length !== 3) continue;
+    const [f, g, s] = o;
+    if (!Number.isInteger(f) || !Number.isInteger(g)) continue;
+    if (f < 0 || f >= nFaces || g < 0 || g >= nFaces || f === g) continue;
+    if (s === 0) continue;
+    const above = s === 1 ? f : g;
+    const below = s === 1 ? g : f;
+    adj.get(below).push(above);
+    indeg.set(above, indeg.get(above) + 1);
+  }
+
+  const q = [];
+  for (const [v, d] of indeg) if (d === 0) q.push(v);
+  let seen = 0;
+  for (let qi = 0; qi < q.length; qi++) {
+    const v = q[qi]; seen++;
+    for (const a of adj.get(v)) {
+      if (layers[a] < layers[v] + 1) layers[a] = layers[v] + 1;
+      indeg.set(a, indeg.get(a) - 1);
+      if (indeg.get(a) === 0) q.push(a);
+    }
+  }
+  if (seen < nFaces) return null;   // 有环 → 分不了层
+  return layers;
+}
+
+module.exports = { analyzeFaceOrders, faceOrdersToLayers };

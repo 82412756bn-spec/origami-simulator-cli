@@ -597,6 +597,104 @@ function splitCreasesAtCrossings(foldData, options = {}) {
   return { foldData: out, report };
 }
 
+/**
+ * splitEdgesAtVertices — 把「顶点落在另一条边内部」（T 型接点）的边在该顶点处切开。
+ *
+ * 为什么需要：`detectCreaseCrossings` 把这种情形归为 `endpoint-touch`（不是 proper crossing），
+ * `splitCreasesAtCrossings` 只切 proper crossing。**不切**的话 `extractPlanarFaces` 看不到这条边
+ * 被顶点断开 → 面提取不完整（实测：`generate crane` 的 4 条边界边各穿过一个顶点，faces 只盖 9/13 顶点
+ * → DEFOX `Vf` 有 undefined → `layer-order` 报 `folded-state: vf-undefined`）。
+ *
+ * 与 proper crossing 不同：**不新建顶点**，直接用那个已存在的顶点（顶点所在边在这点处按 t 排序切段）。
+ * 切线保持原边的 `edges_assignment` / `edges_foldAngle`。
+ *
+ * @param {Object} foldData
+ * @param {Object} [options] - { epsilon = GEOMETRY_TOLERANCE }
+ * @returns {{foldData:Object, report:{splits:number, edgesBefore:number, edgesAfter:number}}}
+ */
+function splitEdgesAtVertices(foldData, options = {}) {
+  const eps = options.epsilon ?? GEOMETRY_TOLERANCE;
+  const vertices = foldData.vertices_coords || [];
+  const edges = foldData.edges_vertices || [];
+  const assignments = foldData.edges_assignment || [];
+  const foldAngles = foldData.edges_foldAngle || [];
+
+  const splits = edges.map(() => []);
+  let total = 0;
+
+  for (let ei = 0; ei < edges.length; ei++) {
+    const e = edges[ei];
+    if (!e || e.length < 2 || e[0] === e[1]) continue;
+    const [a, b] = e;
+    const pa = point2(vertices[a]);
+    const pb = point2(vertices[b]);
+    const dx = pb[0] - pa[0];
+    const dy = pb[1] - pa[1];
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) continue;
+    const len = Math.sqrt(len2);
+    const tTol = eps / len;
+
+    for (let vi = 0; vi < vertices.length; vi++) {
+      if (vi === a || vi === b) continue;
+      const p = point2(vertices[vi]);
+      const vx = p[0] - pa[0];
+      const vy = p[1] - pa[1];
+      const cross = vx * dy - vy * dx;
+      if (Math.abs(cross) / len > eps) continue;     // 不共线
+      const t = (vx * dx + vy * dy) / len2;
+      if (t <= tTol || t >= 1 - tTol) continue;       // 只在严格内部
+      splits[ei].push({ idx: vi, t });
+    }
+  }
+
+  let changed = false;
+  for (const s of splits) if (s.length) { changed = true; break; }
+  if (!changed) {
+    return { foldData: { ...foldData }, report: { splits: 0, edgesBefore: edges.length, edgesAfter: edges.length } };
+  }
+
+  const newEdges = [];
+  const newAssignments = [];
+  const newFoldAngles = [];
+
+  for (let i = 0; i < edges.length; i++) {
+    const [a, b] = edges[i];
+    const pts = splits[i].slice().sort((x, y) => x.t - y.t);
+    if (!pts.length) {
+      newEdges.push(edges[i]);
+      newAssignments.push(assignments[i]);
+      newFoldAngles.push(foldAngles[i]);
+      continue;
+    }
+    let prev = a;
+    for (const sp of pts) {
+      if (sp.idx === prev) continue;
+      newEdges.push([prev, sp.idx]);
+      newAssignments.push(assignments[i]);
+      newFoldAngles.push(foldAngles[i]);
+      total++;
+      prev = sp.idx;
+    }
+    newEdges.push([prev, b]);
+    newAssignments.push(assignments[i]);
+    newFoldAngles.push(foldAngles[i]);
+  }
+
+  const out = {
+    ...foldData,
+    edges_vertices: newEdges,
+    edges_assignment: newAssignments,
+    edges_foldAngle: newEdges.map((_, i) => (newFoldAngles[i] === undefined ? 0 : newFoldAngles[i])),
+  };
+  out.vertices_edges = computeVerticesEdges(vertices, newEdges);
+
+  return {
+    foldData: out,
+    report: { splits: total, edgesBefore: edges.length, edgesAfter: newEdges.length },
+  };
+}
+
 /** Recompute the FOLD v1.2 `vertices_edges` adjacency table. */
 function computeVerticesEdges(vertices, edges) {
   const out = Array.from({ length: vertices.length }, () => []);
@@ -773,6 +871,7 @@ module.exports = {
   vertexAngles,
   checkLocalFlatFoldability,
   splitCreasesAtCrossings,
+  splitEdgesAtVertices,
   computeVerticesEdges,
   collapseDuplicateEdges,
   extractPlanarFaces,

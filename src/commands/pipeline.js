@@ -27,6 +27,8 @@ const { detectFaceOverlaps } = require('../utils/face-overlap');
 const { analyzeFaceOrders } = require('../utils/face-orders');
 const { generatePattern } = require('./generate');
 const { deliverFold } = require('./deliver');
+const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');
+const { computeFaceOrders } = require('../solver/defox');
 
 
 /** derive "curved crease pattern" from geometry (not from a flag):
@@ -58,6 +60,22 @@ function gate(name, ok, detail) {
 async function runPipeline(foldData, inputPath, options = {}) {
   const outputDir = path.resolve(options.outputDir || './pipeline-out');
   fs.mkdirSync(outputDir, { recursive: true });
+
+  // 可选的「接线」：--auto-solve → 先 solve-mv（M/V 赋值）→ 再 layer-order（faceOrders），
+  // 然后把结果交给后面的门（G2–G4 会看到赋值后；G5c 会看到 faceOrders）。
+  let autoSolve = null;
+  if (options.autoSolve) {
+    const mv = solveAssignment(foldData, { relaxUnsatisfiable: true });
+    if (mv.feasible) foldData = applyAssignment(foldData, mv);
+    const fo = computeFaceOrders(foldData);
+    if (fo.ok) foldData = { ...foldData, faceOrders: fo.faceOrders };
+    autoSolve = {
+      mv: { feasible: mv.feasible, reason: mv.reason, assigned: mv.stats.edgesAssigned, total: mv.stats.edgesTotal },
+      faceOrders: fo.ok
+        ? { ok: true, count: fo.faceOrders.length }
+        : { ok: false, stage: fo.stage, error: fo.error },
+    };
+  }
 
   const analyzer = new FoldAnalyzer(foldData);
   const curveInfo = detectCurved(foldData);
@@ -121,7 +139,11 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
     gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0 ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)` : '0 overlaps · all faces non-intersecting'),
-    gate('G5c faceOrders', faceOrdersOk, fo.length > 0 ? `faceOrders ${fo.length} entries · invalid ${foCheck.invalid} · self ${foCheck.self} · conflict ${foCheck.conflict} · cyclic ${foCheck.cycle}` : 'N/A (no faceOrders)'),
+    gate('G5c faceOrders', faceOrdersOk, fo.length > 0
+      ? `faceOrders ${fo.length} entries · invalid ${foCheck.invalid} · self ${foCheck.self} · conflict ${foCheck.conflict} · cyclic ${foCheck.cycle}`
+      : (autoSolve && !autoSolve.faceOrders.ok
+        ? `N/A (no faceOrders; layer-order failed: ${autoSolve.faceOrders.stage}: ${autoSolve.faceOrders.error})`
+        : 'N/A (no faceOrders)')),
     gate('G6 deliver', deliverOk, deliverOk ? `animation ${deliver.bytes.animation}B · steps ${deliver.bytes.steps}B · preview ${deliver.bytes.preview}B` : (deliverError || 'missing deliver artifacts')),
   ];
 
@@ -133,6 +155,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gates,
     verdict: passed ? 'PASS' : 'FAIL',
     artifacts: deliver ? deliver.artifacts : null,
+    ...(autoSolve ? { autoSolve } : {}),
     ...(deliverError ? { deliverError } : {}),
     boundary: 'necessary-conditions only — NOT the 「像不像」 acceptance (see docs/VERIFICATION-BOUNDARIES.md)',
   };
@@ -146,6 +169,7 @@ function registerPipelineCommand(program) {
     .option('-o, --output-dir <path>', '输出目录（默认 ./pipeline-out）')
     .option('--frames <n>', 'deliver frames (default 12)', (v) => parseInt(v, 10), 12)
     .option('--steps <n>', 'deliver steps (default 3)', (v) => parseInt(v, 10), 3)
+    .option('--auto-solve', '先 solve-mv → layer-order（M/V 赋值 + faceOrders）再跑门')
     .option('--json', '输出机器可读报告')
     .action(async (file, options) => {
       let foldData, inputPath;

@@ -6,7 +6,7 @@
 
 'use strict';
 
-const { analyzeFaceOrders } = require('../../src/utils/face-orders');
+const { analyzeFaceOrders, faceOrdersToLayers } = require('../../src/utils/face-orders');
 
 describe('analyzeFaceOrders — faceOrders 自洽检查', () => {
   test('valid: 一条顺序链 → 全 0 / 无环', () => {
@@ -39,5 +39,21 @@ describe('analyzeFaceOrders — faceOrders 自洽检查', () => {
   test('s = 0（未知）不参与图；空/缺失不崩', () => {
     expect(analyzeFaceOrders([[0, 1, 0]], 3)).toMatchObject({ invalid: 0, cycle: false, pairs: 0 });
     expect(analyzeFaceOrders(undefined, 3)).toMatchObject({ invalid: 0, cycle: false });
+  });
+});
+
+describe('faceOrdersToLayers — FOLD v1.2 faceOrders → 每面层号', () => {
+  test('sample-crane 全序 2>0>3>1 → 1:1 / 3:2 / 0:3 / 2:4', () => {
+    const fo = [[0, 1, 1], [0, 2, -1], [3, 0, -1], [1, 2, -1], [3, 1, 1], [3, 2, -1]];
+    const l = faceOrdersToLayers(fo, 4);
+    expect(l[1]).toBe(1);
+    expect(l[3]).toBe(2);
+    expect(l[0]).toBe(3);
+    expect(l[2]).toBe(4);
+  });
+
+  test('无约束 → 全 1；有环 → null', () => {
+    expect(faceOrdersToLayers([], 3)).toEqual([1, 1, 1]);
+    expect(faceOrdersToLayers([[0, 1, 1], [1, 2, 1], [2, 0, 1]], 3)).toBeNull();
   });
 });

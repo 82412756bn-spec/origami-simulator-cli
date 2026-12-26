@@ -28,6 +28,7 @@ const {
   detectCreaseCrossings,
   computeInteriorVertices,
   splitCreasesAtCrossings,
+  splitEdgesAtVertices,
   computeVerticesEdges,
   collapseDuplicateEdges,
   extractPlanarFaces,
@@ -673,6 +674,12 @@ function normalizeCreasePattern(foldData, options = {}) {
       edgesAfter: split.report.edgesAfter,
       remaining: detectCreaseCrossings(working).crossingCount,
     };
+    // 3b. T 型接点（已有顶点落在另一条边内部）→ 在该顶点处切边
+    //     （detectCreaseCrossings 把这类归 endpoint-touch、splitCreasesAtCrossings 不切；
+    //     不切 → extractPlanarFaces 看不到断点 → 面不完整，见 generate crane 9/13）
+    const tsplit = splitEdgesAtVertices(working);
+    working = tsplit.foldData;
+    report.tSplits = tsplit.report;
   } else {
     report.crossings = { detected: detectCreaseCrossings(working).crossingCount, skipped: true };
   }

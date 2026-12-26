@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.15] - 2026-12-26
+
+### fix(wiring): T-split 补面覆盖 + pipeline `--auto-solve` + lint 修好 + 清死代码 + faceOrders 口径
+
+- **T 型接点切边**（`splitEdgesAtVertices` in `crease-pattern-2d.js`，`normalizeCreasePattern` 的 crossings 步之后调）：
+  `detectCreaseCrossings` 把「顶点落在边内部」归 endpoint-touch，`splitCreasesAtCrossings` 不切 → `extractPlanarFaces`
+  看不到断点。实测 `generate crane`：faces 只盖 **9/13**（4 个 deg1 悬空点落在边界边上）→ 切后 **13V / 28E / 16F，盖 13/13**。
+- **`pipeline --auto-solve`**（可选）：先 `solveAssignment`（solve-mv）→ `computeFaceOrders`（layer-order）→ 再验门；
+  返回 `autoSolve: { mv, faceOrders }`；G5c 失败时 detail 写 `N/A (no faceOrders; layer-order failed: …)`。
+  实测：sample-crane 原样 **FAIL**（G4 Maekawa 1 违规）→ `--auto-solve` 后 **PASS + G5c 6 条 faceOrders**。
+- **lint 修好**：`eslint` 进 devDependencies（^10.17.0）+ 新增 `eslint.config.js`（最小 flat config，仅解析级）
+  → `npm run lint` 现在能跑：0 errors / 2 warnings（2 条 unused eslint-disable）。
+- **删死代码**：`src/crease-pattern-generator.js`（244L，无 require）· `src/solver/defox/{solver2,nath}.js`（未接线）
+  + `tests/unit/defox-ui-helpers.test.js`；`src/solver/defox/README.md` 11→9 文件。
+- **字段口径**：`fold-analyzer.analyzeLayers()` 现在也认 FOLD 标准 `faceOrders`（新增 `faceOrdersToLayers`
+  in `face-orders.js`：`[[f,g,s]]` → 每面层号；有环 → null）；原 `face_orders` 仍支持。
+- 测试：+3（face-orders 2 · pipeline auto-solve 1）；全量 **100 suites / 1143 tests** 全过。
+- **新发现（未修，记 STATUS 缺口 #7）**：T-split 后 `generate crane` → `layer-order` 过了 `vf-undefined`，
+  但 `presolve: assign-error (taco-tortilla)` —— 该 M/V 赋值不是全局可平折。
+
 ## [2.137.14] - 2026-12-26
 
 ### feat(piece-match): OrigamiPieceFinder 形状检索移植（作者授权）+ 新命令 `piece-match`

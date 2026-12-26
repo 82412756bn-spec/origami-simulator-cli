@@ -9,11 +9,11 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.137.14 |
+| version | 2.137.15 |
 | commands | 47 |
-| srcFiles | 171 |
-| srcLines | 44504 |
-| unitSuites | 101 |
+| srcFiles | 168 |
+| srcLines | 44263 |
+| unitSuites | 100 |
 | unitTests | 1143 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
@@ -50,11 +50,13 @@
 3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
 4. **F 线崩**：官方 flat-crane 带 4 条 F → DEFOX `constraints` 阶段 BI 缺 67 对（现在只 catch）
 5. **OUTPUT 3D / 三段串联**：`src/output/` `src/input/` `src/types/` 不存在；`pipeline` 只验证不串联
-6. **pipeline 未接** `solve-mv` / `layer-order`（grep 0 命中）
+6. ~~pipeline 未接 `solve-mv` / `layer-order`~~ → ✅ 已接：`pipeline --auto-solve`（v2.137.15）
+7. **generate crane → layer-order 仍不通过**：T-split 后面覆盖 13/13，但 DEFOX `presolve: assign-error (taco-tortilla)` ——
+   该 M/V 赋值不是全局可平折（`--auto-solve` 的 `autoSolve.faceOrders.ok=false`）
 
 ## 技术债（TOP）
 
-- **P0**：`fold-analyzer` 读 `face_orders`（snake）而非 FOLD 标准 `faceOrders` · pipeline 未接新 solver · F 线崩只 catch · faceOrders 无独立 oracle
+- **P0**：F 线崩只 catch · faceOrders 无独立 oracle
 - **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）
 - **P2**：`computeJunctions` 点 flaps 返回 0 · `solver2`/`nath` 已 vendor 无调用点 · vendor 手转需维护
 
