@@ -9,17 +9,18 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.148.1 |
+| version | 2.148.2 |
 | commands | 50 |
 | srcFiles | 175 |
 | srcLines | 45325 |
-| unitSuites | 105 |
-| unitTests | 1165 |
+| unitSuites | 107 |
+| unitTests | 1178 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
-- e2e 离线（`E2E_OFFLINE=1`）：20 用例中 11 passed / 9 skipped（网络）
-- git：HEAD `ed7dd86` = `origin/master`；最新 tag **v2.127.0**（落后 10 个小版本）
+- e2e（本地 sim）：22/22 通过；离线 `E2E_OFFLINE=1` 时 11 passed / 9 skipped（网络用例）
+- 覆盖率（v2.148.2，unit）：Statements 68.23% · Branches 58.4% · Functions 75.85% · Lines 68.91%
+- git：最新 tag `v2.148.1`（HEAD 见 `git log`）
 
 ## 一句话
 

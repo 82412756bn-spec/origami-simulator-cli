@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.148.2] - 2026-12-26
+
+### test(coverage): 补 crease-pattern-validator / fold-v2 单测 · 全量覆盖升至 68.9% · 修 STATUS 过期行
+
+- 新 `tests/unit/crease-pattern-validator.test.js`（8 例）→ 该文件覆盖 **0.35% → 82.15% Stmts / 84.28% Lines**
+- 新 `tests/unit/fold-v2.test.js`（5 例）→ 该文件覆盖 **0.6% → 45.05% Stmts / 48.48% Lines**
+- 全量 unit 覆盖：Statements 66.66% → **68.23%** · Lines 67.25% → **68.91%** · Functions 74.62% → 75.85% · Branches 56.65% → 58.4%
+- `docs/STATUS.md` 修过期行：e2e（20 用例 → 22/22 本地 sim）· git（HEAD `ed7dd86`/tag `v2.127.0` → 最新 tag `v2.148.1`）·
+  补「覆盖率」行
+- 107 suites / 1178 tests · v2.148.2。
+
 ## [2.148.1] - 2026-12-26
 
 ### docs: COMMAND-REFERENCE 补新命令 + README 本地模拟器用法
