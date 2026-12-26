@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.162.0] - 2026-12-26
+
+### chore(diag): T 树残留（precision-error 续）—— 残留段 = 近重复顶点（~1e-3）产生的 sliver
+
+- `src/solver/defox/conversion.js`：`L_eps_2_V_EV_EL` 的 `T.length != 0` 分支加 env-gated 诊断
+  （`DEFOX_DEBUG_T=1` 时把 T 里残留段倒出来：`{si, ep, SA, SL, v0}`）
+- cranes iter2 实测：残留 10 / 31 / 23 / 5 / 36 段，全部 `ep:[vi, null]`（插入未关闭）
+- 残留顶点成簇、彼此距离 ~1e-3（例 829.447017 vs 829.447708）、角度差 ~1e-5
+  → 是 normalize 拆交点产生的近重复顶点 sliver，DEFOX 扫描不关闭 → `precision-error`
+- 未解（属几何规范化策略变更）：normalize 阶段把「交点落在近邻顶点」合并/吸附，或不拆这种交点
+- docs/OFFICIAL-BASELINE.md 增「T 树残留」段；指标不变；108 suites / 1170 tests 全过 · v2.162.0
+
 ## [2.161.0] - 2026-12-26
 
 ### chore(diag): cell:precision-error 调查（A 选项）—— 排除 eps / 微小边 / 非相邻共线重叠；根因未定

@@ -142,3 +142,16 @@ DEFOX 的 constraints 阶段错误对象里带 `stack` 字段（前 6 行）便�
 - 不是「非相邻共线重叠」：复算 classifySegmentPair → 非相邻 collinear-overlap = **0**
   （56 个 collinear-overlap 全是共享端点的相邻共线边 —— 直线被细分，属正常）
 - 结论：**根因未定**（在 DEFOX `L_eps_2_V_EV_EL` 的扫描残留里）；下一步需在 T 树上打日志看残留的是哪条线
+
+### T 树残留（precision-error 续，2026-12-26）
+
+给 DEFOX 的 `L_eps_2_V_EV_EL` 加了诊断（env `DEFOX_DEBUG_T=1` 时，在 `T.length != 0` 分支把 T 里残留的
+段倒出来：`{si, ep:[vi, null], SA, SL, v0}`）。cranes iter2 实测：**残留几十段**（10 / 31 / 23 / 5 / 36 …），都是
+`ep:[vi, null]`（插入了但没被端点关闭的段）。
+
+看坐标：残留顶点成簇，彼此距离 ~**1e-3**（例：`829.447017` 与 `829.447708`），角度差 ~1e-5 —— 就是
+normalize 拆交点时产生的「近重复顶点 + 极窄 sliver」。DEFOX 的扫描在 eps 3.7e-5（= d/4，d=min line length 1.49e-4）
+下关不掉这些 sliver → 残留 → `precision-error`。
+
+- 已试：dedupeVertices（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 换一个错误（presolve assign-error / vf-undefined）
+- 未解：要解决得在 normalize 阶段把「交点落在近邻顶点」的情况合并/吸附（或干脆不拆这种交点）—— 属于几何规范化策略变更

@@ -201,7 +201,21 @@ const X = {     // CONVERSION
             }
         }
 
-        if (T.length != 0) { return [[], [], []]; }
+        if (T.length != 0) {
+            if (process.env.DEFOX_DEBUG_T) {
+                const left = [];
+                while (T.length > 0) {
+                    const si = T.remove_next(0);
+                    if (si == undefined) { break; }
+                    const ep = SV[si];
+                    left.push({ si, ep, SA: SA[si], SL: SL[si],
+                        v0: (ep && ep[0] != undefined) ? V[ep[0]] : null,
+                        v1: (ep && ep[1] != undefined) ? V[ep[1]] : null });
+                }
+                console.error('[DEFOX_DEBUG_T] leftover ' + left.length + ' ' + JSON.stringify(left.slice(0, 20)));
+            }
+            return [[], [], []];
+        }
 
         const X = [];
         const X_map = new Map();
