@@ -182,7 +182,7 @@ describe('Commercial Renderer - Mesh fit (regression 2026-12-15)', () => {
   // of the camera view. These assertions pin the buildHtml snippet down.
   const fs = require('fs');
   const path = require('path');
-  const fold = JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures/birdBase.fold'), 'utf8'));
+  const fold = JSON.parse(fs.readFileSync(path.join(__dirname, '../../examples/sample-crane.fold'), 'utf8'));
 
   test('buildHtml translates the center in scaled units (no blank render)', () => {
     const renderer = new CommercialRenderer({ width: 640, height: 480 });

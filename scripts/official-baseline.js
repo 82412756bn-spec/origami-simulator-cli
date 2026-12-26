@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+/**
+ * official-baseline.js —— 官方 25 例全量基线（A 方案，2026-12-26）
+ *
+ * 输入：仓库内官方原件 `origami_svgs/`（25 个 SVG，sha256 与 origamisimulator.org 原件一致）
+ * 流程（每个 SVG）：
+ *   1. `origami import <svg>`（CLI 自己的 SVG→FOLD）      —— 记录能否导入
+ *   2. 主项目转换器 svg_to_fold.py → FOLD               —— 基线用这份 FOLD
+ *   3. validate / analyze / kawasaki / maekawa / solve-mv / layer-order / pipeline
+ * 输出：JSON（默认 benchmarks/official-25-baseline.json）+ 终端汇总表
+ *
+ * 用法：
+ *   node scripts/official-baseline.js [--out <json>] [--compare <prev.json>]
+ *   ORIGAMI_CONVERTER=<path> 指定主项目转换器（默认 文档/Unbuntu_system/evolution/svg_to_fold.py）
+ */
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const REPO = path.join(__dirname, '..');
+const CLI = path.join(REPO, 'src', 'index.js');
+const SVGS_DIR = path.join(REPO, 'origami_svgs');
+const DEFAULT_OUT = path.join(REPO, 'benchmarks', 'official-25-baseline.json');
+const CONVERTER = process.env.ORIGAMI_CONVERTER
+  || path.join(os.homedir(), '文档', 'Unbuntu_system', 'evolution', 'svg_to_fold.py');
+
+const argv = process.argv.slice(2);
+function argVal(flag) {
+  const i = argv.indexOf(flag);
+  return i >= 0 ? argv[i + 1] : null;
+}
+const OUT = argVal('--out') || DEFAULT_OUT;
+const COMPARE = argVal('--compare');
+
+function runCli(args, timeout = 120000) {
+  const t0 = Date.now();
+  const r = spawnSync(process.execPath, [CLI, ...args], { cwd: REPO, encoding: 'utf8', timeout });
+  let json = null;
+  try { json = JSON.parse(r.stdout); } catch (_) { /* non-JSON */ }
+  return {
+    status: r.status,
+    signal: r.signal || null,
+    ms: Date.now() - t0,
+    json,
+    err: r.error ? String(r.error.code || r.error.message) : null,
+  };
+}
+
+function convertSvgToFold(svgPath, outFold) {
+  const r = spawnSync('python3', [CONVERTER, svgPath, outFold], { encoding: 'utf8', timeout: 60000 });
+  return { ok: r.status === 0 && fs.existsSync(outFold), status: r.status,
+    err: (r.stderr || '').trim().slice(0, 200) || null };
+}
+
+function main() {
+  if (!fs.existsSync(SVGS_DIR)) {
+    console.error('origami_svgs/ 不存在:', SVGS_DIR);
+    process.exit(1);
+  }
+  if (!fs.existsSync(CONVERTER)) {
+    console.error('转换器不存在:', CONVERTER, '（用 ORIGAMI_CONVERTER 指定）');
+    process.exit(1);
+  }
+  const svgs = fs.readdirSync(SVGS_DIR).filter((f) => f.endsWith('.svg')).sort();
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'official-baseline-'));
+  const rows = [];
+  const t0 = Date.now();
+
+  for (const svgName of svgs) {
+    const name = svgName.replace(/\.svg$/, '');
+    const svgPath = path.join(SVGS_DIR, svgName);
+    const foldPath = path.join(tmpRoot, 'folds', `${name}.fold`);
+    fs.mkdirSync(path.dirname(foldPath), { recursive: true });
+
+    const row = { name, svg: path.relative(REPO, svgPath) };
+
+    // 1) CLI 自己的 import（另一个口径）
+    const impFold = path.join(tmpRoot, 'import', `${name}.fold`);
+    fs.mkdirSync(path.dirname(impFold), { recursive: true });
+    const imp = runCli(['import', svgPath, '-o', impFold]);
+    row.cliImportOk = imp.status === 0;
+    row.cliImportErr = imp.status === 0 ? null : ((imp.json && imp.json.error) || 'nonzero-exit');
+
+    // 2) 主项目转换器
+    const conv = convertSvgToFold(svgPath, foldPath);
+    row.convertOk = conv.ok;
+    row.convertErr = conv.ok ? null : conv.err;
+
+    if (!conv.ok) { rows.push(row); console.log(`[${rows.length}/${svgs.length}] ${name} CONVERT-FAIL`); continue; }
+
+    // 3) 检查链
+    const v = runCli(['validate', foldPath, '--json']);
+    row.validate = v.json ? { valid: !!v.json.valid, errors: (v.json.errors || []).length } : { fail: true, status: v.status };
+
+    const an = runCli(['analyze', foldPath, '--summary', '--json']);
+    row.counts = an.json && an.json.counts ? {
+      V: an.json.counts.vertices, E: an.json.counts.edges, F: an.json.counts.faces,
+    } : null;
+
+    const kw = runCli(['kawasaki', foldPath, '--json']);
+    row.kawasaki = kw.json ? { checked: kw.json.totalChecked, within: kw.json.withinTolerance, out: kw.json.outOfTolerance } : { fail: true, status: kw.status };
+
+    const mk = runCli(['maekawa', foldPath, '--json']);
+    row.maekawa = mk.json ? { checked: mk.json.totalChecked, within: mk.json.withinTolerance, out: mk.json.outOfTolerance } : { fail: true, status: mk.status };
+
+    const sv = runCli(['solve-mv', foldPath, '--json']);
+    row.solveMv = sv.json ? { feasible: !!sv.json.feasible, reason: sv.json.reason || null,
+      infeasible: Array.isArray(sv.json.infeasibleVertices) ? sv.json.infeasibleVertices.length : null }
+      : { fail: true, status: sv.status, err: sv.err };
+
+    const lo = runCli(['layer-order', foldPath, '--json']);
+    row.layerOrder = lo.json ? { ok: !!lo.json.ok, stage: lo.json.stage || null, error: lo.json.error || null }
+      : { fail: true, status: lo.status, err: lo.err };
+
+    const pOut = path.join(tmpRoot, 'pipeline', name);
+    const pl = runCli(['pipeline', foldPath, '--json', '--frames', '2', '--steps', '1', '-o', pOut]);
+    row.pipeline = pl.json ? {
+      verdict: pl.json.verdict,
+      gates: Object.fromEntries((pl.json.gates || []).map((g) => [g.name, !!g.ok])),
+    } : { fail: true, status: pl.status, err: pl.err };
+
+    rows.push(row);
+    console.log(`[${rows.length}/${svgs.length}] ${name} ${row.pipeline && row.pipeline.verdict} (${Date.now() - t0}ms)`);
+  }
+
+  // 汇总
+  const n = rows.length;
+  const c = (fn) => rows.filter(fn).length;
+  const summary = {
+    generatedAt: new Date().toISOString(),
+    source: 'origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)',
+    converter: CONVERTER,
+    files: n,
+    cliImportOk: c((r) => r.cliImportOk),
+    convertOk: c((r) => r.convertOk),
+    validateOk: c((r) => r.validate && r.validate.valid),
+    kawasaki: {
+      filesWithChecks: c((r) => r.kawasaki && r.kawasaki.checked > 0),
+      filesAllPass: c((r) => r.kawasaki && r.kawasaki.checked > 0 && r.kawasaki.out === 0),
+      totalChecked: rows.reduce((s, r) => s + ((r.kawasaki && r.kawasaki.checked) || 0), 0),
+      totalWithin: rows.reduce((s, r) => s + ((r.kawasaki && r.kawasaki.within) || 0), 0),
+    },
+    maekawa: {
+      filesWithChecks: c((r) => r.maekawa && r.maekawa.checked > 0),
+      filesAllPass: c((r) => r.maekawa && r.maekawa.checked > 0 && r.maekawa.out === 0),
+      totalChecked: rows.reduce((s, r) => s + ((r.maekawa && r.maekawa.checked) || 0), 0),
+      totalWithin: rows.reduce((s, r) => s + ((r.maekawa && r.maekawa.within) || 0), 0),
+    },
+    solveMvFeasible: c((r) => r.solveMv && r.solveMv.feasible === true),
+    layerOrderOk: c((r) => r.layerOrder && r.layerOrder.ok === true),
+    pipelineVerdicts: {
+      PASS: c((r) => r.pipeline && r.pipeline.verdict === 'PASS'),
+      FAIL: c((r) => r.pipeline && r.pipeline.verdict === 'FAIL'),
+    },
+    rows,
+  };
+
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify(summary, null, 2) + '\n');
+
+  console.log('\n=== SUMMARY ===');
+  console.log(JSON.stringify({ ...summary, rows: undefined }, null, 2));
+  console.log('\nwrote', OUT);
+
+  // 对比
+  if (COMPARE && fs.existsSync(COMPARE)) {
+    const prev = JSON.parse(fs.readFileSync(COMPARE, 'utf8'));
+    console.log('\n=== COMPARE vs', COMPARE, '===');
+    for (const k of ['cliImportOk', 'convertOk', 'validateOk', 'solveMvFeasible', 'layerOrderOk']) {
+      if (prev[k] !== summary[k]) console.log(`  ${k}: ${prev[k]} → ${summary[k]} (Δ ${summary[k] - prev[k]})`);
+      else console.log(`  ${k}: ${prev[k]} (unchanged)`);
+    }
+    for (const k of ['kawasaki', 'maekawa']) {
+      for (const sub of ['filesWithChecks', 'filesAllPass', 'totalChecked', 'totalWithin']) {
+        if (prev[k] && prev[k][sub] !== summary[k][sub]) console.log(`  ${k}.${sub}: ${prev[k][sub]} → ${summary[k][sub]}`);
+      }
+    }
+    const prevRows = new Map((prev.rows || []).map((r) => [r.name, r]));
+    for (const r of rows) {
+      const p = prevRows.get(r.name);
+      if (!p) { console.log(`  + new file ${r.name}`); continue; }
+      if (JSON.stringify(p.pipeline) !== JSON.stringify(r.pipeline)) {
+        console.log(`  % ${r.name} pipeline: ${p.pipeline && p.pipeline.verdict} → ${r.pipeline && r.pipeline.verdict}`);
+      }
+    }
+  }
+}
+
+main();

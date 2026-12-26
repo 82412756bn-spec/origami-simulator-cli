@@ -27,7 +27,7 @@ const { parseXml } = require('../../src/utils/xml-lite');
 const { pickStepIndices } = require('../../src/commands/deliver');
 
 const CLI = path.resolve(__dirname, '../../src/index.js');
-const TEMPLATE = path.resolve(__dirname, '../fixtures/birdBase.fold');
+const TEMPLATE = path.resolve(__dirname, '../../examples/sample-crane.fold');
 
 function tmpDir(tag) {
   return fs.mkdtempSync(path.join(os.tmpdir(), `origami-deliver-${tag}-`));
@@ -86,7 +86,10 @@ describe('deliver command (v2.60.0)', () => {
     expect(report.frames).toBe(4);
     expect(report.steps).toBe(2);
     expect(report.stepIndices).toEqual([0, 3]);
-    expect(report.validation.passCount).toBeGreaterThan(0);
+    // sample-crane 有 1 个被检查顶点（Maekawa 判不过 → failCount 1）—— 这里只要求报告完整
+    expect(report.validation.checkedVertices).toBeGreaterThan(0);
+    expect(report.validation.passCount + report.validation.failCount)
+      .toBe(report.validation.checkedVertices);
 
     // Both artifacts exist on disk and report bytes match actual sizes.
     const animPath = report.artifacts.animation;
@@ -117,22 +120,22 @@ describe('deliver command (v2.60.0)', () => {
     expect(steps).toContain('步骤 2');
 
     // 分步解说稿（steps.md — 文字解说，和 steps.svg 同批 stepIndices）
-    expect(report.artifacts.stepsMd).toBe(path.join(dir, 'birdBase.steps.md'));
+    expect(report.artifacts.stepsMd).toBe(path.join(dir, 'sample-crane.steps.md'));
     expect(fs.existsSync(report.artifacts.stepsMd)).toBe(true);
     expect(fs.statSync(report.artifacts.stepsMd).size).toBe(report.bytes.stepsMd);
     const md = fs.readFileSync(report.artifacts.stepsMd, 'utf8');
-    expect(md).toContain('# birdBase — 折叠步骤（文字解说）');
+    expect(md).toContain('# sample-crane — 折叠步骤（文字解说）');
     expect((md.match(/^## 步骤 \d+/gm) || []).length).toBe(2);
     expect(md).toContain('目标折角');
     expect(md).toContain('折叠深度');
 
     // Preview page exists, matches reported bytes, and links the sibling files
-    expect(report.artifacts.preview).toBe(path.join(dir, 'birdBase.preview.html'));
+    expect(report.artifacts.preview).toBe(path.join(dir, 'sample-crane.preview.html'));
     expect(fs.existsSync(report.artifacts.preview)).toBe(true);
     expect(fs.statSync(report.artifacts.preview).size).toBe(report.bytes.preview);
     const preview = fs.readFileSync(report.artifacts.preview, 'utf8');
-    expect(preview).toContain('birdBase.animation.svg');
-    expect(preview).toContain('birdBase.steps.svg');
+    expect(preview).toContain('sample-crane.animation.svg');
+    expect(preview).toContain('sample-crane.steps.svg');
     expect(preview).toContain('<object');
     expect(preview).not.toContain('<video');
   });

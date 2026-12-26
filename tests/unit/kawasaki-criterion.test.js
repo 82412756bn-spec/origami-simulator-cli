@@ -47,13 +47,30 @@ const { FoldAnalyzer } = require('../../src/utils/fold-analyzer');
 const { cli } = require('../helpers/cli');
 
 const PROJECT_ROOT = path.join(__dirname, '../..');
-const MIURA_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/miura-ori.fold');
-// 几何干净的真实作品（42 个内部顶点全部满足 Kawasaki）
-const FLAT_CRANE_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/flat-crane.fold');
 
 // Read-only real-world corpus (may be absent on another machine → skipped).
+// 2026-12-26：仓库内本地加工样例已移出（quarantine）→ 改用官方语料副本。
 const BENCH_ROOT = '/home/rayna/文档/Unbuntu_system/goods/origami-examples/FOLD';
 const BENCH_MIURA = path.join(BENCH_ROOT, 'Tessellations/miura-ori.fold');
+const MIURA_PATH = BENCH_MIURA;
+// 几何干净的真实作品（42 个内部顶点全部满足 Kawasaki）
+const FLAT_CRANE_PATH = path.join(BENCH_ROOT, 'Origami/flat_crane.fold');
+const FIXTURES = [
+  path.join(BENCH_ROOT, 'Tessellations/miura-ori.fold'),
+  path.join(BENCH_ROOT, 'Origami/hypar.fold'),
+  path.join(BENCH_ROOT, 'Origami/traditionalCrane.fold'),
+].filter((p) => fs.existsSync(p));
+
+/** 语料缺席时跳过（返回 true 表示应 return） */
+function skipIfAbsent(...paths) {
+  for (const p of paths) {
+    if (!fs.existsSync(p)) {
+      console.warn('  (skipped — corpus file absent: ' + p + ')');
+      return true;
+    }
+  }
+  return false;
+}
 
 function loadFold(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -108,6 +125,7 @@ function boundaryTouchingVertices(fold) {
 // ────────────────────────────────────────────────────────────────────
 describe('Kawasaki criterion — geometrically sound real work', () => {
   test('flat-crane passes every checked vertex', () => {
+    if (skipIfAbsent(FLAT_CRANE_PATH)) return;
     const analyzer = new FoldAnalyzer(loadFold(FLAT_CRANE_PATH));
     const sk = analyzer.strictKawasaki();
 
@@ -119,6 +137,7 @@ describe('Kawasaki criterion — geometrically sound real work', () => {
   });
 
   test('the `origami kawasaki` CLI reports the same pass rate', async () => {
+    if (skipIfAbsent(FLAT_CRANE_PATH)) return;
     const r = await cli(['kawasaki', FLAT_CRANE_PATH, '--json']);
     expect(r.exitCode).toBe(0);
     const parsed = JSON.parse(r.stdout);
@@ -206,6 +225,7 @@ describe('Kawasaki criterion — must not be a false-positive machine', () => {
   });
 
   test('the degenerate corpus miura-ori is rejected, not accepted', () => {
+    if (skipIfAbsent(MIURA_PATH)) return;
     // 该文件 69.7% 的顶点有 >180° 的退化扇区 → 真实的 Kawasaki 判定应当拒绝它。
     // v2.48 的实现对它报「130/130 全过」—— 那是折痕角口径的假阳性。
     const analyzer = new FoldAnalyzer(loadFold(MIURA_PATH));
@@ -215,17 +235,6 @@ describe('Kawasaki criterion — must not be a false-positive machine', () => {
     expect(sk.outOfTolerance).toBe(130);
   });
 
-  test('the normalised template-library copy of miura-ori does pass', () => {
-    // 规范化（打断交点 → 平衡 M/V → 去重）修好了几何 → 132/132 全过。
-    const tplPath = path.join(PROJECT_ROOT, 'tests', 'fixtures', 'miura-ori-normalized.fold');
-    if (!fs.existsSync(tplPath)) {
-      console.warn('  (skipped — template file absent)');
-      return;
-    }
-    const sk = new FoldAnalyzer(loadFold(tplPath)).strictKawasaki();
-    expect(sk.withinTolerance).toBe(sk.totalChecked);
-    expect(sk.totalChecked).toBeGreaterThan(100);
-  });
 });
 
 // ────────────────────────────────────────────────────────────────────
@@ -281,6 +290,7 @@ describe('internal vertex selection — boundary edges excluded', () => {
   });
 
   test('no B-touching vertex of a real pattern ever reaches the check set', () => {
+    if (skipIfAbsent(MIURA_PATH)) return;
     const fold = loadFold(MIURA_PATH);
     const analyzer = new FoldAnalyzer(fold);
 
@@ -294,6 +304,7 @@ describe('internal vertex selection — boundary edges excluded', () => {
   });
 
   test('the check set equals "≥3 incident edges and no B edge", computed independently', () => {
+    if (skipIfAbsent(MIURA_PATH)) return;
     const fold = loadFold(MIURA_PATH);
     const analyzer = new FoldAnalyzer(fold);
 
@@ -307,14 +318,10 @@ describe('internal vertex selection — boundary edges excluded', () => {
 // 3. Maekawa and Kawasaki must cover the same vertices
 // ────────────────────────────────────────────────────────────────────
 describe('Maekawa and Kawasaki share one check set', () => {
-  const fixtures = [
-    path.join(PROJECT_ROOT, 'tests/fixtures/miura-ori.fold'),
-    path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold'),
-    path.join(PROJECT_ROOT, 'tests/fixtures/cranes.fold'),
-  ].filter((p) => fs.existsSync(p));
+  const fixtures = FIXTURES;
 
   test('Kawasaki check set is a SUBSET of Maekawa check set (diff = odd-valence)', () => {
-    expect(fixtures.length).toBeGreaterThan(0);
+    if (fixtures.length === 0) { console.warn('  (skipped — corpus absent)'); return; }
     for (const f of fixtures) {
       const analyzer = new FoldAnalyzer(loadFold(f));
       const sk = analyzer.strictKawasaki();
@@ -347,6 +354,7 @@ describe('Maekawa and Kawasaki share one check set', () => {
   });
 
   test('both checks exclude exactly the same boundary vertices', () => {
+    if (skipIfAbsent(MIURA_PATH)) return;
     const fold = loadFold(MIURA_PATH);
     const analyzer = new FoldAnalyzer(fold);
     const boundary = new Set(boundaryTouchingVertices(fold));

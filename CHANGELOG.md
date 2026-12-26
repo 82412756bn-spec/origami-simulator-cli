@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.152.0] - 2026-12-26
+
+### chore(samples): 清掉剩余非官方样本（fixtures / test/merge / dinosaur-cp）+ 官方 25 例全量基线
+
+**清 ②③⑤** → `~/文档/origami-sample-quarantine/`（`step2.sha256.txt`）：
+- `tests/fixtures/` 7 个（6 .fold + flat-crane.cp）→ `quarantine/fixtures/`
+- `test/merge/` 5 个（没人引用）→ `quarantine/test-merge/`
+- `src/boxpleat/bp/dinosaur-cp*.fold` 2 个 → `quarantine/boxpleat-bp/`
+
+**测试改成只用官方 / 项目例子 / 合成数据**（107 suites / 1162 tests 全过）：
+- commercial-renderer · deliver · pipeline · fold-commands · mcp-server · dieline-exporters
+  → `examples/sample-crane.fold`（数字：vertices 96→5；deliver 的 passCount>0 断言改成「报告完整」）
+- fold-batch → `examples/sample-crane.fold` + `showcase/folding-carton/folding-carton.fold`；
+  「kawasaki 失败 exit 1」改用 tmp 里的合成坏图
+- kawasaki-criterion → 官方语料副本 `goods/origami-examples/FOLD`（加 skipIfAbsent 守卫）；删 normalized 模板那条
+- defox-big-graph → 重写为 `generatePattern('miura', rows=5, cols=5)`（36V/60E → faceOrders 300）
+- 删 `tests/unit/boxpleat-bp-dinosaur-cp.test.js`
+
+**A 方案全量基线（新）**：`scripts/official-baseline.js` → `benchmarks/official-25-baseline.json`
++ `docs/OFFICIAL-BASELINE.md`（25 个官方 SVG → 导入/转换/validate/kawasaki/maekawa/solve-mv/layer-order/pipeline）：
+- CLI `import` 8/25 · 主项目转换器 25/25 · validate 25/25
+- kawasaki 809/891（8 个文件全过）· maekawa 866/1383（9 个全过）
+- solve-mv 4/25 · layer-order 0/25（全卡 `import:face-edge-missing`）· pipeline **0/25 PASS**
+- 支持 `--compare <prev.json>` 做前后对比
+
 ## [2.151.0] - 2026-12-26
 
 ### chore(samples)!: 移出模板库 + root 26 个本地加工 .fold；删除依赖模板库的 template/intent 模式

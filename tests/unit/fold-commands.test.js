@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 // Hypar is a 96-vertex model with rich fold data — good stress test
-const HYPAR_PATH = path.join(__dirname, '../fixtures/hypar.fold');
+const HYPAR_PATH = path.join(__dirname, '../../examples/sample-crane.fold');
 
 // Helper: build a fake Commander program that captures registered commands
 function makeFakeProgram() {
@@ -77,7 +77,7 @@ describe('fold-summary command', () => {
     const parsed = JSON.parse(output);  // throws if not valid JSON
     expect(parsed.schemaVersion).toBeDefined();
     expect(parsed.summaryVersion).toBeDefined();
-    expect(parsed.counts.vertices).toBe(96);
+    expect(parsed.counts.vertices).toBe(5);
   });
 
   test('should exit 1 with error on missing file', () => {

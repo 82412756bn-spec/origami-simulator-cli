@@ -19,6 +19,7 @@
 | 包装线 | [PACKAGING.md](PACKAGING.md) |
 | BP Studio 移植记录 | [BOXPLEAT-PORT-PLAN.md](BOXPLEAT-PORT-PLAN.md) |
 | 语料健康 | [CORPUS-HEALTH.md](CORPUS-HEALTH.md) |
+| 官方 25 例全量基线（A 方案）| [OFFICIAL-BASELINE.md](OFFICIAL-BASELINE.md) · `benchmarks/official-25-baseline.json` |
 | 跨平台 canvas 取证 | [CANVAS-PLATFORM.md](CANVAS-PLATFORM.md) |
 | agent skill 说明 | [AGENT-SKILL.md](AGENT-SKILL.md) |
 | 快速上手 | [README.md](../README.md) |

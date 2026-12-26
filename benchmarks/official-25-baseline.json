@@ -1,0 +1,1279 @@
+{
+  "generatedAt": "2026-12-26T11:54:21.276Z",
+  "source": "origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)",
+  "converter": "/home/rayna/文档/Unbuntu_system/evolution/svg_to_fold.py",
+  "files": 25,
+  "cliImportOk": 8,
+  "convertOk": 25,
+  "validateOk": 25,
+  "kawasaki": {
+    "filesWithChecks": 17,
+    "filesAllPass": 8,
+    "totalChecked": 891,
+    "totalWithin": 809
+  },
+  "maekawa": {
+    "filesWithChecks": 20,
+    "filesAllPass": 9,
+    "totalChecked": 1383,
+    "totalWithin": 866
+  },
+  "solveMvFeasible": 4,
+  "layerOrderOk": 0,
+  "pipelineVerdicts": {
+    "PASS": 0,
+    "FAIL": 25
+  },
+  "rows": [
+    {
+      "name": "airplane",
+      "svg": "origami_svgs/airplane.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 20,
+        "E": 29,
+        "F": 22
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 1,
+        "within": 0,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1",
+        "infeasible": 1
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "bird-base",
+      "svg": "origami_svgs/bird-base.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 12,
+        "E": 20,
+        "F": 16
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "bistable-curved",
+      "svg": "origami_svgs/bistable-curved.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 17,
+        "E": 16,
+        "F": 11
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1",
+        "infeasible": 1
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "boat-base",
+      "svg": "origami_svgs/boat-base.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 14,
+        "E": 19,
+        "F": 14
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 6,
+        "within": 6,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:4",
+        "infeasible": 4
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "cranes",
+      "svg": "origami_svgs/cranes.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 74,
+        "E": 88,
+        "F": 60
+      },
+      "kawasaki": {
+        "checked": 5,
+        "within": 4,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 5,
+        "within": 5,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:44",
+        "infeasible": 44
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "flapping-bird",
+      "svg": "origami_svgs/flapping-bird.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 23,
+        "E": 32,
+        "F": 27
+      },
+      "kawasaki": {
+        "checked": 7,
+        "within": 7,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 7,
+        "within": 7,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:10",
+        "infeasible": 10
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "flat-crane",
+      "svg": "origami_svgs/flat-crane.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 64,
+        "E": 133,
+        "F": 118
+      },
+      "kawasaki": {
+        "checked": 42,
+        "within": 42,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 42,
+        "within": 42,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:47",
+        "infeasible": 47
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "flower-tower",
+      "svg": "origami_svgs/flower-tower.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 419,
+        "E": 576,
+        "F": 563
+      },
+      "kawasaki": {
+        "checked": 151,
+        "within": 137,
+        "out": 14
+      },
+      "maekawa": {
+        "checked": 153,
+        "within": 153,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:335",
+        "infeasible": 335
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "frog-base",
+      "svg": "origami_svgs/frog-base.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 29,
+        "E": 44,
+        "F": 33
+      },
+      "kawasaki": {
+        "checked": 9,
+        "within": 8,
+        "out": 1
+      },
+      "maekawa": {
+        "checked": 13,
+        "within": 12,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:13",
+        "infeasible": 13
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "huffman-extruded",
+      "svg": "origami_svgs/huffman-extruded.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 522,
+        "E": 405,
+        "F": 264
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 112,
+        "within": 0,
+        "out": 112
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:172",
+        "infeasible": 172
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "hypar",
+      "svg": "origami_svgs/hypar.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 97,
+        "E": 282,
+        "F": 244
+      },
+      "kawasaki": {
+        "checked": 44,
+        "within": 44,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 44,
+        "within": 44,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:2",
+        "infeasible": 2
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "kirigami-triangle",
+      "svg": "origami_svgs/kirigami-triangle.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 291,
+        "E": 846,
+        "F": 564
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 148,
+        "within": 0,
+        "out": 148
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:157",
+        "infeasible": 157
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": false,
+          "G3 kawasaki": true,
+          "G4 maekawa": false,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "lang-cardinal",
+      "svg": "origami_svgs/lang-cardinal.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 252,
+        "E": 243,
+        "F": 155
+      },
+      "kawasaki": {
+        "checked": 10,
+        "within": 4,
+        "out": 6
+      },
+      "maekawa": {
+        "checked": 16,
+        "within": 12,
+        "out": 4
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:121",
+        "infeasible": 121
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "lang-honeycomb",
+      "svg": "origami_svgs/lang-honeycomb.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 821,
+        "E": 1320,
+        "F": 985
+      },
+      "kawasaki": {
+        "checked": 340,
+        "within": 322,
+        "out": 18
+      },
+      "maekawa": {
+        "checked": 502,
+        "within": 304,
+        "out": 198
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:582",
+        "infeasible": 582
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "lang-orchid",
+      "svg": "origami_svgs/lang-orchid.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 330,
+        "E": 234,
+        "F": 115
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 0,
+        "out": 4
+      },
+      "maekawa": {
+        "checked": 17,
+        "within": 10,
+        "out": 7
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:69",
+        "infeasible": 69
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "leafy-opus",
+      "svg": "origami_svgs/leafy-opus.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 402,
+        "E": 418,
+        "F": 375
+      },
+      "kawasaki": {
+        "checked": 20,
+        "within": 17,
+        "out": 3
+      },
+      "maekawa": {
+        "checked": 36,
+        "within": 13,
+        "out": 23
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:313",
+        "infeasible": 313
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "miura-ori",
+      "svg": "origami_svgs/miura-ori.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 182,
+        "E": 315,
+        "F": 232
+      },
+      "kawasaki": {
+        "checked": 132,
+        "within": 132,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 132,
+        "within": 132,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:69",
+        "infeasible": 69
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "polygami-cross",
+      "svg": "origami_svgs/polygami-cross.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 144,
+        "E": 278,
+        "F": 266
+      },
+      "kawasaki": {
+        "checked": 96,
+        "within": 64,
+        "out": 32
+      },
+      "maekawa": {
+        "checked": 100,
+        "within": 96,
+        "out": 4
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:36",
+        "infeasible": 36
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "popup-simple",
+      "svg": "origami_svgs/popup-simple.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 97,
+        "E": 111,
+        "F": 92
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "rotating-star",
+      "svg": "origami_svgs/rotating-star.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 163,
+        "E": 168,
+        "F": 100
+      },
+      "kawasaki": {
+        "checked": 3,
+        "within": 0,
+        "out": 3
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 3,
+        "out": 1
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:140",
+        "infeasible": 140
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "shell14",
+      "svg": "origami_svgs/shell14.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 1155,
+        "E": 2254,
+        "F": 1446
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:1064",
+        "infeasible": 1064
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "square-base",
+      "svg": "origami_svgs/square-base.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 8,
+        "E": 7,
+        "F": 5
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "square-twist",
+      "svg": "origami_svgs/square-twist.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 16,
+        "E": 24,
+        "F": 19
+      },
+      "kawasaki": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 4,
+        "within": 4,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:3",
+        "infeasible": 3
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "waterbomb-base",
+      "svg": "origami_svgs/waterbomb-base.svg",
+      "cliImportOk": false,
+      "cliImportErr": "nonzero-exit",
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 8,
+        "E": 8,
+        "F": 4
+      },
+      "kawasaki": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 0,
+        "within": 0,
+        "out": 0
+      },
+      "solveMv": {
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": true,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    },
+    {
+      "name": "waterbomb",
+      "svg": "origami_svgs/waterbomb.svg",
+      "cliImportOk": true,
+      "cliImportErr": null,
+      "convertOk": true,
+      "convertErr": null,
+      "validate": {
+        "valid": true,
+        "errors": 0
+      },
+      "counts": {
+        "V": 171,
+        "E": 183,
+        "F": 141
+      },
+      "kawasaki": {
+        "checked": 16,
+        "within": 16,
+        "out": 0
+      },
+      "maekawa": {
+        "checked": 37,
+        "within": 19,
+        "out": 18
+      },
+      "solveMv": {
+        "feasible": false,
+        "reason": "infeasible-vertices:134",
+        "infeasible": 134
+      },
+      "layerOrder": {
+        "ok": false,
+        "stage": "import",
+        "error": "face-edge-missing"
+      },
+      "pipeline": {
+        "verdict": "FAIL",
+        "gates": {
+          "G1 input": true,
+          "G2 analyze": true,
+          "G3 kawasaki": true,
+          "G4 maekawa": true,
+          "G5 faces": false,
+          "G5b overlap": false,
+          "G5c faceOrders": true,
+          "G6 deliver": true
+        }
+      }
+    }
+  ]
+}

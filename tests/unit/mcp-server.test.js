@@ -8,7 +8,7 @@ const os = require('os');
 const { TOOLS, handleRequest, SERVER_NAME, SERVER_VERSION } = require('../../src/mcp/server');
 
 const PROJECT_ROOT = path.join(__dirname, '../..');
-const HYPAR_PATH = path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold');
+const HYPAR_PATH = path.join(PROJECT_ROOT, 'examples/sample-crane.fold');
 
 const TMP = os.tmpdir();
 
@@ -145,7 +145,7 @@ describe('MCP tools/call — happy path', () => {
     expect(toolData.exitCode).toBe(0);
     const summary = JSON.parse(toolData.stdout);
     expect(summary.schemaVersion).toBeDefined();
-    expect(summary.counts.vertices).toBe(96);
+    expect(summary.counts.vertices).toBe(5);
   }, 10000);
 
   test('kawasaki_check returns top deviations', async () => {

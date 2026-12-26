@@ -4,7 +4,7 @@ const path = require('path');
 const { runPipeline } = require('../../src/commands/pipeline');
 const { generatePattern } = require('../../src/commands/generate');
 
-const TEMPLATE = path.resolve(__dirname, '../fixtures/birdBase.fold');
+const TEMPLATE = path.resolve(__dirname, '../../examples/sample-crane.fold');
 
 describe('pipeline · runPipeline (v2.72.0)', () => {
   const dirs = [];
@@ -64,7 +64,7 @@ describe('pipeline · runPipeline (v2.72.0)', () => {
 
 describe('pipeline · detectCurved (geometry-derived, 2026-12-18 fix)', () => {
   const { detectCurved } = require('../../src/commands/pipeline');
-  test('birdBase is straight → curved:false', () => {
+  test('sample-crane is straight → curved:false', () => {
     const f = JSON.parse(fs.readFileSync(TEMPLATE, 'utf8'));
     expect(detectCurved(f).curved).toBe(false);
   });

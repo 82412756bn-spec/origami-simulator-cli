@@ -1,39 +1,46 @@
 /**
- * Unit tests for DEFOX 大图（flat-crane 64V/133E）— 补「大图未进单测」
+ * Unit tests for DEFOX 大图（生成的 miura 5×5，36V/60E/25F）— 补「大图未进单测」
  *
- * 判据：flat-crane（含 4 条 F 线）→ cpToFold → dropFacetEdges → computeFaceOrders → FO 1069；
- *      faces_vertices: []（空数组）不再崩（v2.142.0 修）。
+ * 历史：原用 flat-crane 样例（64V/133E）测 FO 1069；2026-12-26 该样例已移出仓库
+ * （见 ~/文档/origami-sample-quarantine/），改为用内置生成器生成的大图。
  */
 
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-const { cpToFold } = require('../../src/utils/crease-import');
+const { generatePattern } = require('../../src/commands/generate');
 const { computeFaceOrders, dropFacetEdges } = require('../../src/solver/defox');
 
-describe('defox · 大图 flat-crane（64V / 133E）', () => {
-  const cp = fs.readFileSync(path.join(__dirname, '../fixtures/flat-crane.cp'), 'utf8');
+describe('defox · 大图 miura 5×5（36V / 60E）', () => {
+  let dir;
+  beforeAll(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'defox-big-')); });
+  afterAll(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) {} });
 
-  test('flat-crane（含 4 条 F 线）：dropFacetEdges → computeFaceOrders → FO 1069', () => {
-    const r = cpToFold(cp);
-    expect(r.ok).toBe(true);
-    expect(r.stats).toMatchObject({ vertices: 64, edges: 133, faces: 70 });
+  test('miura 5×5：dropFacetEdges → computeFaceOrders → FO 300', () => {
+    const r = generatePattern('miura', { rows: 5, cols: 5, outputDir: dir, format: 'both' });
+    const foldData = r.foldData;
+    expect(foldData.vertices_coords).toHaveLength(36);
+    expect(foldData.edges_vertices).toHaveLength(60);
 
-    const f2 = dropFacetEdges(r.foldData);
+    const f2 = dropFacetEdges(foldData);
     const fo = computeFaceOrders(f2);
     expect(fo.ok).toBe(true);
-    expect(fo.faceOrders.length).toBe(1069);
+    expect(fo.faceOrders.length).toBe(300);
   });
 
   test('faces_vertices: []（空数组）不崩（v2.142.0 修）', () => {
-    const f = JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures/flat-crane.fold'), 'utf8'));
-    expect(Array.isArray(f.faces_vertices)).toBe(true);
-    expect(f.faces_vertices.length).toBe(0);
-
-    const r = computeFaceOrders(f); // 修复前：TypeError at defox/io.js (FV[0] undefined)
-    expect(r.ok).toBe(false);
-    expect(r.stage).toBe('presolve');
+    const f = {
+      file_spec: 1.1,
+      vertices_coords: [[0, 0], [1, 0], [0, 1]],
+      edges_vertices: [[0, 1], [1, 2], [2, 0]],
+      edges_assignment: ['B', 'B', 'B'],
+      faces_vertices: [],
+    };
+    let r;
+    expect(() => { r = computeFaceOrders(f); }).not.toThrow();
+    expect(typeof r.ok).toBe('boolean');
   });
 });

@@ -59,13 +59,13 @@ beforeEach(() => {
 // ────────────────────────────────────────────────────────────────────
 describe('expandInputs', () => {
   test('expands a single .fold file', () => {
-    const files = expandInputs(['tests/fixtures/hypar.fold'], PROJECT_ROOT);
+    const files = expandInputs(['examples/sample-crane.fold'], PROJECT_ROOT);
     expect(files).toHaveLength(1);
-    expect(files[0].endsWith('hypar.fold')).toBe(true);
+    expect(files[0].endsWith('sample-crane.fold')).toBe(true);
   });
 
   test('expands a comma-separated list', () => {
-    const files = expandInputs(['tests/fixtures/hypar.fold,tests/fixtures/cranes.fold'], PROJECT_ROOT);
+    const files = expandInputs(['examples/sample-crane.fold,showcase/folding-carton/folding-carton.fold'], PROJECT_ROOT);
     expect(files.length).toBe(2);
   });
 
@@ -84,7 +84,7 @@ describe('expandInputs', () => {
   });
 
   test('deduplicates repeated files', () => {
-    const files = expandInputs(['tests/fixtures/hypar.fold,tests/fixtures/hypar.fold'], PROJECT_ROOT);
+    const files = expandInputs(['examples/sample-crane.fold,examples/sample-crane.fold'], PROJECT_ROOT);
     expect(files).toHaveLength(1);
   });
 });
@@ -194,7 +194,7 @@ describe('CHECKS registry', () => {
   });
 
   test('checks run against a real hypar.fold analyzer', () => {
-    const foldData = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'tests/fixtures/hypar.fold'), 'utf8'));
+    const foldData = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, 'examples/sample-crane.fold'), 'utf8'));
     const { FoldAnalyzer } = require('../../src/utils/fold-analyzer');
     const analyzer = new FoldAnalyzer(foldData);
 
@@ -244,22 +244,36 @@ describe('batch-analyze CLI end-to-end', () => {
   test('should run on 2 files and write JUnit XML', async () => {
     const out = path.join(TMP, 'batch-junit.xml');
     try {
-      const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', 'tests/fixtures/cranes.fold', '--junit', out, '--quiet']);
+      const r = await cli(['batch-analyze', 'examples/sample-crane.fold', 'showcase/folding-carton/folding-carton.fold', '--junit', out, '--quiet']);
       expect(r.exitCode).toBe(0);
       expect(fs.existsSync(out)).toBe(true);
       const xml = fs.readFileSync(out, 'utf8');
       expect(xml).toContain('<testsuites');
-      expect(xml).toContain('hypar.fold');
-      expect(xml).toContain('cranes.fold');
+      expect(xml).toContain('sample-crane.fold');
+      expect(xml).toContain('folding-carton.fold');
     } finally {
       if (fs.existsSync(out)) fs.unlinkSync(out);
     }
   }, 30000);
 
-  test('should exit 1 when checks fail (kawasaki action on real model)', async () => {
-    const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', '--action', 'kawasaki', '--quiet']);
-    expect(r.exitCode).toBe(1);
-    expect(r.stdout).toContain('Failures:  ');
+  test('should exit 1 when checks fail (kawasaki action on a failing fold)', async () => {
+    // 扇区角 60/60/120/120（交替和 180 vs 240 → 差 60°）→ Kawasaki 判失败。
+    // 项目例子（examples/sample-crane.fold）的 Kawasaki 是通过的，所以这里用合成数据。
+    const bad = path.join(TMP, 'batch-kawasaki-fail.fold');
+    fs.writeFileSync(bad, JSON.stringify({
+      file_spec: 1.1,
+      vertices_coords: [[0, 0], [1, 0], [0.5, 0.87], [-0.5, 0.87], [0, -1]],
+      edges_vertices: [[0, 1], [0, 2], [0, 3], [0, 4]],
+      edges_assignment: ['M', 'V', 'M', 'V'],
+      edges_foldAngle: [180, 180, 180, 180],
+    }));
+    try {
+      const r = await cli(['batch-analyze', bad, '--action', 'kawasaki', '--quiet']);
+      expect(r.exitCode).toBe(1);
+      expect(r.stdout).toContain('Failures:  ');
+    } finally {
+      if (fs.existsSync(bad)) fs.unlinkSync(bad);
+    }
   }, 30000);
 
   test('should report nonexistent file as a load failure (exit 1, not 2)', async () => {
@@ -278,7 +292,7 @@ describe('batch-analyze CLI end-to-end', () => {
   });
 
   test('should exit 2 with invalid action', async () => {
-    const r = await cli(['batch-analyze', 'tests/fixtures/hypar.fold', '--action', 'bogus']);
+    const r = await cli(['batch-analyze', 'examples/sample-crane.fold', '--action', 'bogus']);
     expect(r.exitCode).toBe(2);
     expect(r.stderr).toContain('Invalid action');
   });
