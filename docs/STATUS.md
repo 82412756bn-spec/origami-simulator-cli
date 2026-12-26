@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.140.0 |
+| version | 2.141.0 |
 | commands | 48 |
 | srcFiles | 171 |
-| srcLines | 44635 |
-| unitSuites | 102 |
-| unitTests | 1152 |
+| srcLines | 44663 |
+| unitSuites | 103 |
+| unitTests | 1154 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -49,7 +49,7 @@
 1. **INPUT**：✅ 基础导入有了（v2.138.0 `import`：`.svg` / `.cp` → FOLD）；仍缺 **CP 编辑器**（画线 → CP）
 2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
 3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
-4. **F 线崩**：官方 flat-crane 带 4 条 F → DEFOX `constraints` 阶段 BI 缺 67 对（现在只 catch）
+4. **F 线**：官方 flat-crane 带 4 条 F → DEFOX 失败 → ✅ v2.141.0 有解：`layer-order --drop-f`（dropFacetEdges 删 F 边 + 重建面）→ FO 1069
 5. **OUTPUT 3D / 三段串联**：`src/output/` / `src/input/` 未建（`src/types/` 已建 v2.138.0）；`pipeline` 已有 `--auto-solve` / `--three`（v2.139.0）
 6. ~~pipeline 未接 `solve-mv` / `layer-order`~~ → ✅ 已接：`pipeline --auto-solve`（v2.137.15）
 7. **generate crane → layer-order 仍不通过**：T-split 后面覆盖 13/13，但 DEFOX `presolve: assign-error (taco-tortilla)` ——
@@ -58,7 +58,7 @@
 
 ## 技术债（TOP）
 
-- **P0**：F 线崩只 catch · faceOrders 无独立 oracle
+- **P0**：faceOrders 无独立 oracle
 - **P1**：大图未进单测（flat-crane 1069 条 FO）· `tag v2.127.0` 落后 · e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· **TS 类型层起步**（v2.138.0）：`tsconfig include` 只含 `src/types` + 2 个零错误模块；全量 src `checkJs` 基线 **346 errors** 待逐清
 - **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 

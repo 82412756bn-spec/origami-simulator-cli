@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { runWithFold } = require('./fold-helpers');
-const { computeFaceOrders, inferFaceOrders } = require('../solver/defox');
+const { computeFaceOrders, inferFaceOrders, dropFacetEdges } = require('../solver/defox');
 const { findFlatFoldableAssignment } = require('../solver/global-flatfold');
 
 /** 解析 faceOrders 参数：直接 JSON 串 / JSON 文件路径 / 带 faceOrders 的 .fold */
@@ -52,10 +52,12 @@ function registerLayerOrderCommand(program) {
     .option('--verify <json>', 'Verify a faceOrders JSON against the CSP (conflict → exit 1)')
     .option('--search', 'when layer-order fails, search alternative M/V assignments (global flat-foldability)')
     .option('--search-limit <n>', 'max consistent assignments to try with --search (default 200)', (v) => Number(v))
+    .option('--drop-f', 'drop F (facet) edges before solving (DEFOX does not handle F lines)')
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
         const side = String(options.side || '+') !== '-';
         const limit = options.limit === undefined ? Infinity : options.limit;
+        if (options.dropF) foldData = dropFacetEdges(foldData);
 
         let r;
         const foArg = options.verify || options.fromFo;

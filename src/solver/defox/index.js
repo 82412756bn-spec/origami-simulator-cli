@@ -268,4 +268,30 @@ function inferFaceOrders(foldData, faceOrders, options = {}) {
   };
 }
 
-module.exports = { computeFaceOrders, inferFaceOrders, faceOrdersToBA0 };
+/**
+ * 去掉 `edges_assignment === 'F'`（facet）的边并重建面。
+ *
+ * 背景：DEFOX flat-folder 对 F 线不友好 —— 实测官方 flat-crane.svg 的 4 条 F 线 →
+ * `presolve: assign-error (taco-tortilla)`；同 CP 去掉这 4 条 F 线就能过。
+ * 这里给一个「--drop-f」用的辅助：删 F 边 → 用 extractPlanarFaces 重建面。
+ */
+function dropFacetEdges(foldData) {
+  const EA = foldData.edges_assignment || [];
+  const EV = foldData.edges_vertices || [];
+  const keep = [];
+  for (let i = 0; i < EV.length; i++) if (EA[i] !== 'F') keep.push(i);
+  if (!keep.length || keep.length === EV.length) return foldData; // 没有 F 线 → 原样
+  const out = {
+    ...foldData,
+    edges_vertices: keep.map((i) => EV[i]),
+    edges_assignment: keep.map((i) => EA[i]),
+  };
+  if (foldData.edges_foldAngle) out.edges_foldAngle = keep.map((i) => foldData.edges_foldAngle[i]);
+  delete out.faces_vertices;
+  // eslint-disable-next-line global-require
+  const { extractPlanarFaces } = require('../../utils/crease-pattern-2d');
+  out.faces_vertices = extractPlanarFaces(out);
+  return out;
+}
+
+module.exports = { computeFaceOrders, inferFaceOrders, faceOrdersToBA0, dropFacetEdges };

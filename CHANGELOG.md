@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.141.0] - 2026-12-26
+
+### fix(defox): F（facet）线兼容性 — `layer-order --drop-f`（`dropFacetEdges`）
+
+- **复现**：`origami import flat-crane.cp` → 64V / 133E / 70F（含 4 条 F 线）→ `layer-order` 报
+  `presolve: assign-error (taco-tortilla)`；同 CP 去掉 F 线 → ok（faceOrders 1069）；F→U / F→B 试过都无效。
+- **修**：`src/solver/defox/index.js` 新增 **`dropFacetEdges(foldData)`**（删 `edges_assignment==='F'` 的边 →
+  `extractPlanarFaces` 重建面）；`layer-order --drop-f` 用它 → **faces 66 · faceOrders 1069 · solutions 5**。
+- 测试 +2（`tests/unit/defox-drop-f.test.js`）→ **103 suites / 1154 tests** 全过。
+- `docs/STATUS.md`：缺口 #4「F 线」标 ✅ 有解；P0 技术债去掉「F 线崩只 catch」。`srcLines` 44,663 · v2.141.0。
+
 ## [2.140.0] - 2026-12-26
 
 ### feat(solver): `global-flatfold` 搜索（G-SOLVER-GLOBAL `todo → partial`）+ `--search`
