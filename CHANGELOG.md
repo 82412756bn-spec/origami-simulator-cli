@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.139.0] - 2026-12-26
+
+### feat(pipeline): 三段串联 — `.svg`/`.cp` 输入 + `--three` 3D HTML（G-PIPELINE todo → partial）
+
+- **`pipeline` 输入支持 `.svg` / `.cp`**：新 `loadPipelineInput()`（`.fold` 走 JSON.parse；`.svg`/`.cp` 走 `crease-import`）
+  → 一条命令即可 `input → solver → output`。
+- **`--three`**：`buildFrames` + `generateWebGLHTML` 写 `<name>.3d.html`（Three.js 3D；带帧动画）；
+  `runPipeline` 返回 `three` 路径。`fold-webgl.js` 导出 `generateWebGLHTML`；`pipeline.js` 导出 `loadPipelineInput`。
+- 实测全链：`origami pipeline examples/sample-crane.fold --auto-solve --three -o out/`
+  → 8 门 PASS + `<name>.3d.html`（16,854 B）+ animation/steps/preview；
+  `origami pipeline crane.svg --auto-solve --three` → 8 门 PASS（G5c N/A：crane layer-order 仍 assign-error，见 STATUS 缺口 #7）。
+- `docs/GOALS.md`：**G-PIPELINE `todo → partial`**；G-OUTPUT-FOLD 现状 加 `--three`。
+- 测试 +2（loadPipelineInput svg · pipeline --three）→ **101 suites / 1150 tests** 全过；srcLines 44,494。
+
 ## [2.138.0] - 2026-12-26
 
 ### feat: 类型层起步（GOALS M0）+ `origami import`（.svg/.cp → FOLD，G-INPUT）+ crane layer-order 定位

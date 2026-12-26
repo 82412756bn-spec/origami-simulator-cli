@@ -17,12 +17,13 @@
 | **G-SOLVER-MV** | M/V 赋值（山/谷）| CP → M/V，Maekawa / Kawasaki 验证通过 | `origami solve-mv`（v2.137.0）· 7 样本 5/7 · 仅局部必要条件 | partial |
 | **G-SOLVER-FO** | 层序 faceOrders | CP（合法几何+M/V）→ faceOrders；`inferFaceOrders` 可校验 | `origami layer-order`（v2.137.4/5；DEFOX flat-folder vendor）| partial |
 | **G-SOLVER-GLOBAL** | 全局面重叠 CSP（Akitaya）| 多面全局重叠通过（不是 2D 两两面检测）| 无（`face-overlap.js` 只做 2D 两两 → G5b）| todo |
-| **G-OUTPUT-FOLD** | 3D 折叠动画 | 折叠态 → 3D 网格渲染 + 刚性变换动画 | `fold`（kinematic/PBD/GPU）· `webgl --frames` · `fold --animate`；无 `src/output/` | partial |
+| **G-OUTPUT-FOLD** | 3D 折叠动画 | 折叠态 → 3D 网格渲染 + 刚性变换动画 | `fold`（kinematic/PBD/GPU）· `webgl --frames` · `fold --animate` · **`pipeline --three`**（`<name>.3d.html`，v2.139.0）；无 `src/output/` | partial |
 | **G-OUTPUT-DELIVER** | 视频帧导出 + 分步解说稿 | GIF/视频帧导出 · 分步解说稿（文字+图解）· 解说出图 | `deliver` → animation.svg / steps.svg / preview.html / mp4；`record` 出 mp4 | partial |
-| **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | 无（`origami pipeline` = 验证管线 8 门，不串联）| todo |
+| **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | **`origami pipeline <svg|cp|fold> --auto-solve --three`**（v2.139.0）：import → solve-mv/layer-order → deliver + 3D HTML；`src/output/` 未建 | partial |
 
 > 2026-12-26：新增 `piece-match`（轮廓 → 最像的折纸形状，OrigamiPieceFinder 移植）→ 属 G-INPUT 的「检索」路径，**G-INPUT 仍是 todo**（不是 CP 编辑器）。
 > 2026-12-26：新增 `import`（`.svg` / `.cp` → FOLD，v2.138.0）→ G-INPUT 的「导入」子项 ✅；**CP 编辑器仍未做，G-INPUT 依旧 todo**。
+> 2026-12-26（v2.139.0）：`pipeline` 接受 `.svg` / `.cp` 输入 + `--three` 出 3D HTML → **G-PIPELINE `todo → partial`**；G-OUTPUT-FOLD 加 `--three`。
 
 ### 验收两级（12-25 方针）
 

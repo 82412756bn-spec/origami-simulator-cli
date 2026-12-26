@@ -474,4 +474,4 @@ function prepareGeometry(vertices, faces, edges, assignments, facesColor) {
   };
 }
 
-module.exports = { registerWebGLCommand };
+module.exports = { registerWebGLCommand, generateWebGLHTML };

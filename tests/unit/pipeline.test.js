@@ -100,3 +100,29 @@ describe('pipeline · --auto-solve wiring (solve-mv → layer-order)', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   });
 });
+
+describe('pipeline · 三段串联（G-PIPELINE）：.svg 输入 + --three 3D 输出', () => {
+  const { loadPipelineInput } = require('../../src/commands/pipeline');
+
+  test('loadPipelineInput：.svg → foldData（generate crane 的 svg → 13V/28E）', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-in-'));
+    const res = generatePattern('crane', { outputDir: dir, format: 'both' });
+    const loaded = loadPipelineInput(res.artifacts.svg);
+    expect(loaded.imported).toMatchObject({ from: 'svg' });
+    expect(loaded.foldData.vertices_coords.length).toBe(13);
+    expect(loaded.foldData.edges_vertices.length).toBe(28);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  test('pipeline --three：写出 3D HTML（非空）', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-3d-'));
+    const CRANE = path.resolve(__dirname, '../../examples/sample-crane.fold');
+    const fold = JSON.parse(fs.readFileSync(CRANE, 'utf8'));
+    const r = await runPipeline(fold, CRANE, { outputDir: dir, frames: 3, steps: 1, three: true, autoSolve: true });
+    expect(r.verdict).toBe('PASS');
+    expect(r.three).toBeTruthy();
+    expect(fs.existsSync(r.three)).toBe(true);
+    expect(fs.statSync(r.three).size).toBeGreaterThan(1000);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});

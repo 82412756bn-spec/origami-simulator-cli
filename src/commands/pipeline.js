@@ -26,9 +26,24 @@ const { FoldAnalyzer } = require('../utils/fold-analyzer');
 const { detectFaceOverlaps } = require('../utils/face-overlap');
 const { analyzeFaceOrders } = require('../utils/face-orders');
 const { generatePattern } = require('./generate');
-const { deliverFold } = require('./deliver');
+const { deliverFold, buildFrames } = require('./deliver');
 const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');
 const { computeFaceOrders } = require('../solver/defox');
+const { importCreaseFile } = require('../utils/crease-import');
+const { generateWebGLHTML } = require('./fold-webgl');
+
+
+/** 读 pipeline 的输入：`.fold` 直接 JSON.parse；`.svg` / `.cp` 走 crease-import（G-INPUT） */
+function loadPipelineInput(filePath) {
+  const text = fs.readFileSync(filePath, 'utf8');
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === '.svg' || ext === '.cp') {
+    const r = importCreaseFile(filePath, text, {});
+    if (!r.ok) throw new Error(`import failed: ${(r.errors || []).join('; ')}`);
+    return { foldData: r.foldData, imported: { from: ext.slice(1), stats: r.stats } };
+  }
+  return { foldData: JSON.parse(text), imported: null };
+}
 
 
 /** derive "curved crease pattern" from geometry (not from a flag):
@@ -102,6 +117,22 @@ async function runPipeline(foldData, inputPath, options = {}) {
     deliverError = e.message;
   }
 
+  // 可选：3D（Three.js / webgl）输出 —— G-OUTPUT-FOLD 的三段串联出口
+  let three = null;
+  let threeError = null;
+  if (options.three) {
+    try {
+      const framesArr = buildFrames(foldData, { frames: options.frames || 12 });
+      const html = generateWebGLHTML({ ...foldData, frames: framesArr }, {
+        frames: true, autoFold: true, width: 800, height: 600, bg: '#1a1a2e', wireframe: false,
+      });
+      three = path.join(outputDir, `${path.basename(inputPath).replace(/\.[^.]+$/, '')}.3d.html`);
+      fs.writeFileSync(three, html, 'utf8');
+    } catch (e) {
+      threeError = e.message;
+    }
+  }
+
   // G5 faces↔edges 一致性（D2）：每个 face 的边须在 edges_vertices 中，且无 <3 顶点的退化面
   const fVs = (foldData.vertices_coords || []).length;
   const eset = new Set((foldData.edges_vertices || []).map(([a, b]) => (a < b ? `${a}-${b}` : `${b}-${a}`)));
@@ -155,6 +186,8 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gates,
     verdict: passed ? 'PASS' : 'FAIL',
     artifacts: deliver ? deliver.artifacts : null,
+    ...(three ? { three } : {}),
+    ...(threeError ? { threeError } : {}),
     ...(autoSolve ? { autoSolve } : {}),
     ...(deliverError ? { deliverError } : {}),
     boundary: 'necessary-conditions only — NOT the 「像不像」 acceptance (see docs/VERIFICATION-BOUNDARIES.md)',
@@ -170,6 +203,7 @@ function registerPipelineCommand(program) {
     .option('--frames <n>', 'deliver frames (default 12)', (v) => parseInt(v, 10), 12)
     .option('--steps <n>', 'deliver steps (default 3)', (v) => parseInt(v, 10), 3)
     .option('--auto-solve', '先 solve-mv → layer-order（M/V 赋值 + faceOrders）再跑门')
+    .option('--three', '额外写 Three.js 3D HTML（webgl）到输出目录')
     .option('--json', '输出机器可读报告')
     .action(async (file, options) => {
       let foldData, inputPath;
@@ -190,7 +224,7 @@ function registerPipelineCommand(program) {
             console.error(`❌ File not found: ${inputPath}`);
             process.exit(1);
           }
-          foldData = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
+          foldData = loadPipelineInput(inputPath).foldData;
         }
       } catch (e) {
         console.error(`❌ ${e.message}`);
@@ -216,4 +250,4 @@ function registerPipelineCommand(program) {
     });
 }
 
-module.exports = { registerPipelineCommand, runPipeline, detectCurved };
+module.exports = { registerPipelineCommand, runPipeline, detectCurved, loadPipelineInput };
