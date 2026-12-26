@@ -39,6 +39,20 @@
 > 这一节登记「用户给的参考资料 → 调研 → 参考项目源码 → 融合落点」的完整链路。
 > 外部路径不在本仓库、**会移动或丢失（尤其 /tmp）** —— 以本表为位置索引。
 
+### 引入级（图例）— 读表前先看
+
+| 级 | 含义 | 代码在仓库？ | 是 npm 依赖？ | 例子 |
+|---|---|---|---|---|
+| **已 vendor** | 第三方源码收进仓库（+LICENSE+README）| 是 | 否 | `src/solver/defox/`（MIT）|
+| **已 port** | 我们重写的 JS（文件头写 Source）| 是（port 版）| 否 | `src/boxpleat/bp/`（MIT，见其 `LICENSE`）|
+| **在线 oracle** | 用对方官网/服务做判据，不 vendor 代码 | 否 | 否（运行时需网络）| Origami Simulator |
+| **只读参考** | 只读思路/文档，不引入代码 | 否 | 否 | ORIPA（GPL，禁抄）|
+| **未融合** | 调研过，没用 | 否 | 否 | Oriedita · DeltaMod |
+
+> `package.json` dependencies 只有 ajv / commander / earcut / pdf-lib / pdf-parse / playwright / three
+> —— **没有任何参考项目是 npm 依赖**。参考项目源码只在 `~/文档/defox-source`、`/tmp/origami-survey/`，
+> **不在仓库里、不是构建所需**（除已 vendor / 已 port 的那两份）。
+
 ### 用户给的参考资料（原始）
 
 | 资料 | 存放位置 | 说明 |
@@ -69,7 +83,7 @@
 | 项目 | 位置 / 版本 | 许可 | 用途 |
 |---|---|---|---|
 | DEFOX / step-folder | `~/文档/defox-source`（commit `215584b`）| MIT | SOLVER（flat-folder）→ 已 vendor |
-| BP Studio `box-pleating-studio` | 上游 GitHub @`44e77d4`（v0.8.8）；**本机无 checkout**（`tests/parity/README.md` 有 provenance）| MIT | `src/boxpleat/bp/` 移植来源 |
+| BP Studio `box-pleating-studio` | 上游 GitHub @`44e77d4`（v0.8.8）；**本机无 checkout**（`tests/parity/README.md` 有 provenance）；port 的 LICENSE 在 `src/boxpleat/bp/LICENSE` | MIT © 2020-PRESENT Mu-Tsun Tsai | `src/boxpleat/bp/` 移植来源 |
 | Origami Simulator | 官网 origamisimulator.org（`~/.origami/presets` 27 个本地缓存）| MIT | 官方 oracle 截图 / `remote-verify` / `screenshot` `record` |
 | ORIPA | `/tmp/origami-survey/oripa` | GPL-3.0 | 只读思路（不可借代码）|
 | Oriedita | `/tmp/origami-survey/oriedita` | MIT | 调研 |
@@ -82,10 +96,10 @@
 
 | 参考项目 | 落点（本仓库） | 状态 |
 |---|---|---|
-| **DEFOX / step-folder** | `src/solver/defox/`（12 js / 2,889 行，MIT）· `origami layer-order`（`--from-fo`/`--verify`）· `src/solver/defox/README.md` · CHANGELOG v2.137.4/5 | ✅ **已融合**（vendored，ESM→CJS 机械转；F 线崩已知）|
-| **BP Studio** | `src/boxpleat/bp/`（51 + sweep 18 文件）· `tests/parity/fanParity.js` + `golden.txt`（2208 例）· `docs/BOXPLEAT-PORT-PLAN.md` | ✅ **已移植**（逐位一致）|
-| **Origami Simulator** | `src/commands/remote-verify.js` · `src/utils/presets.js` · `src/utils/preset-cache.js` · `docs/VERIFICATION-BOUNDARIES.md`（官方截图当「像不像」判据）| ✅ **已用**（浏览器驱动，非 vendor）|
-| **ORIPA** | 只读参考（Kawasaki/Maekawa/折痕图概念）；`docs/VERIFICATION-BOUNDARIES.md` / 11-software-module-survey | ⚠️ 未移植（GPL 限制）|
+| **DEFOX / step-folder** | `src/solver/defox/`（12 js / 2,889 行，MIT）· `origami layer-order`（`--from-fo`/`--verify`）· `src/solver/defox/README.md` · CHANGELOG v2.137.4/5 | ✅ **已 vendor**（ESM→CJS 机械转；F 线崩已知）|
+| **BP Studio** | `src/boxpleat/bp/`（51 + sweep 18 文件，附 `LICENSE`）· `tests/parity/fanParity.js` + `golden.txt`（2208 例）· `docs/BOXPLEAT-PORT-PLAN.md` | ✅ **已 port**（逐位一致）|
+| **Origami Simulator** | `src/commands/remote-verify.js` · `src/utils/presets.js` · `src/utils/preset-cache.js` · `docs/VERIFICATION-BOUNDARIES.md`（官方截图当「像不像」判据）| ✅ **在线 oracle**（浏览器驱动，非 vendor）|
+| **ORIPA** | 只读参考（Kawasaki/Maekawa/折痕图概念）；`docs/VERIFICATION-BOUNDARIES.md` / 11-software-module-survey | ⚠️ **只读参考**（GPL 限制）|
 | **Oriedita / DeltaMod** | 仅调研报告 | ⚠️ 未融合 |
 
 （融合细节的「唯一出口」：本表 + [STATUS.md](STATUS.md) 的「已落地的能力」。）

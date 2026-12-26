@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Port of BP Studio's sweepLine (SweepLine / DivideAndCollect / PolyBool / UnionBase / Initializer).
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 const { BinaryHeap } = require('./heap');
 const { StatusBST } = require('./statusBST');
 const { isClockwise } = require('../path');

@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Port of BP Studio's sweep-line AA event provider.
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 const { StartEvent, EndEvent } = require('./events');
 
 const SHIFT_Y = 17;

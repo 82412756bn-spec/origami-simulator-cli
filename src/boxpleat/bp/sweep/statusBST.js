@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Simplified sorted-array BST — port substitute for BP Studio's RavlTree (status queue).
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 /** Simple sorted-array BST substitute for BP RavlTree (status queue). */
 class StatusBST {
   constructor(comparator) {

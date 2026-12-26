@@ -54,12 +54,15 @@ If you ever change it, the check stops being a geometry check.
 
 ## Regenerating `golden.txt`
 
-BP Studio's source is **not vendored** here. It is an upstream checkout
+BP Studio's source is **not vendored** here — it is an upstream checkout
 of [`bp-studio/box-pleating-studio`](https://github.com/bp-studio/box-pleating-studio)
-(MIT), currently at `/tmp/bps` (v0.8.8). To regenerate:
+(MIT, © 2020-PRESENT Mu-Tsun Tsai) at commit
+`44e77d444dad0e892fb878c787b71c77841d0eea` (v0.8.8).
+The ported code lives in `src/boxpleat/bp/` (see `src/boxpleat/bp/LICENSE`);
+this checkout is only needed to **regenerate** `golden.txt`. To regenerate:
 
-1. Clone the upstream repo to `/tmp/bps` and check out the commit the
-   port was written against.
+1. Clone the upstream repo (any path, e.g. `/tmp/bps`) and check out
+   `44e77d444dad0e892fb878c787b71c77841d0eea` (v0.8.8).
 2. Add a path alias for `shared/*` to `tsconfig.json` — BP's oracle
    imports use bare `core/...` and `shared/...` specifiers, which need
    `baseUrl`/`paths` to resolve:

@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.8] - 2026-12-26
+
+### docs(license/refs): BP Studio 归属补齐 + INDEX「引入级」图例 + parity README 路径更正
+
+- **`src/boxpleat/bp/LICENSE`** 新增 — BP Studio 的 MIT 原文（Copyright (c) 2020-PRESENT Mu-Tsun Tsai；
+  上游 `44e77d4` / v0.8.8）。此前仓库只有 `templates/LICENSE`（Amanda Ghassaei）与 `src/solver/defox/LICENSE`。
+- **8 个 sweep 文件补 attribution header**（`Source: ... (MIT)` + `Copyright (c) 2020-PRESENT Mu-Tsun Tsai`）：
+  `aaEventProvider` `aaUnion` `chainer` `events` `heap` `intersector` `statusBST` `sweepLine`
+  — 此前 69 个 bp 文件里 61 有 header、8 个没有。
+- **`docs/INDEX.md` 新增「引入级」图例**：已 vendor / 已 port / 在线 oracle / 只读参考 / 未融合
+  （含「代码在仓库？/ 是 npm 依赖？」两列）+ 明写「**没有任何参考项目是 npm 依赖**」；
+  融合情况表的状态词改成与图例一致。
+- **`tests/parity/README.md`**：`currently at /tmp/bps`（该路径不存在）→ 改成「自行 clone，commit `44e77d4`（v0.8.8）」。
+- 附带：`STATUS.md` 的 `srcLines` 44166 → 44214（8 个 header 增加）。
+
 ## [2.137.7] - 2026-12-26
 
 ### docs(index): 参考资料 / 参考项目 / 项目分析 / 融合情况 登记表

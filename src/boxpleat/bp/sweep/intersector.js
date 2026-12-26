@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Port of BP Studio's sweep-line intersector (Intersector / AAIntersector).
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 class Intersector {
   constructor() {
     this._currentStart = null;

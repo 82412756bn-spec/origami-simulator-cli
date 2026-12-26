@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Port of BP Studio's sweep-line chainer classes (Chainer / UnionChainer).
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 function same(a, b) { return a.x === b.x && a.y === b.y; }
 
 const INITIAL_CHAIN_SIZE = 10;

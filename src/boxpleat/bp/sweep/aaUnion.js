@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Port of BP Studio's AAUnion (sweep-line / polyBool).
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 const { AAEventProvider } = require('./aaEventProvider');
 const { AAIntersector } = require('./intersector');
 const { UnionBase, Initializer, xyComparator } = require('./sweepLine');

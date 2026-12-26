@@ -1,5 +1,11 @@
 'use strict';
 
+/**
+ * Simplified binary heap — port substitute for BP Studio's BinaryHeap.
+ * Source: https://github.com/bp-studio/box-pleating-studio (MIT)
+ * Copyright (c) 2020-PRESENT Mu-Tsun Tsai — see ./LICENSE in this directory.
+ */
+
 /** Simple binary min-heap (port substitute for BP BinaryHeap). */
 class BinaryHeap {
   constructor(comparator) {
