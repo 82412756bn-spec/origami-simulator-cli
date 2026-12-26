@@ -17,7 +17,7 @@
 | solve-mv feasible | 5/25 |
 | layer-order ok | 3/25 |
 | pipeline PASS / FAIL | **19 / 6** |
-| pipeline `--auto-solve` PASS / FAIL | 20 / 5 |
+| pipeline `--auto-solve` PASS / FAIL | 21 / 4 |
 
 ## 各门通过数（pipeline，25 个文件）
 
@@ -103,7 +103,8 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 - 剩余 6 个 pipeline FAIL：5 个是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base），1 个是 flower-tower 面重叠（G5b）
 - layer-order 仍 22/25 失败：vf-undefined 16 · presolve assign-error 4 · constraints 异常 2
 - Step 3 诊断：剩余 6 FAIL 里 2 个是 M/V 赋值（bird-base · waterbomb-base → `pipeline --auto-solve` 后 PASS）；4 个是几何级 Kawasaki 违例（flapping-bird 6 顶点 · frog-base 1 · flower-tower 73 · kirigami-triangle 130 顶点全 Maekawa 违例）
-- ⚠️ 新发现：square-twist 常规 pipeline PASS，但 `--auto-solve` 后 FAIL（G5c faceOrders cyclic）—— autoSolve 的 faceOrders 自身有环（raw 与 remap 都 cyclic，不是 remap bug）→ 待查 DEFOX `edges_Ff_2_FO`
+- 已修（v2.157.0）：square-twist `--auto-solve` 的 G5c cyclic → autoSolve 在把 FO 交给门之前先过 `analyzeFaceOrders`；不自洽就按「没拿到 FO」记（autoSolve.faceOrders.ok=false, stage=validate）→ pipeline 回到 PASS，auto-solve PASS 20→21/25
+- 4 个几何级 FAIL（flapping-bird · frog-base · flower-tower · kirigami-triangle）的结论：违例顶点全部是 normalize 拆交点新建的顶点（官方 FOLD 无这些顶点，如 flappingBird 官方 23V/32E，Kawasaki 7/7 过）；对比测过「只做 T-split 不拆交点」→ 只有 10/25 OK（vs 拆交点 19/25）→ 维持拆交点，记为数据/规范化取舍，不软化判据
 
 
 ## 确定性 / 稳定性（Step 4）

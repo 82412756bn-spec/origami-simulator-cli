@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.157.0] - 2026-12-26
+
+### fix(pipeline): autoSolve 的 faceOrders 先过 analyzeFaceOrders 自洽检查；未结 2 件事收口
+
+**① square-twist `--auto-solve` G5c cyclic（已修）**
+- `pipeline --auto-solve`：computeFaceOrders 返回 ok 后，先用 `analyzeFaceOrders` 复核
+  （invalid / self / conflict / cycle）。不自洽 → 视为「没拿到 FO」
+  （`autoSolve.faceOrders = {ok:false, stage:'validate', error:'inconsistent faceOrders (cycle=true …)'}`），
+  不把 FO 塞给 G5c。
+- 结果：square-twist `--auto-solve` **FAIL → PASS**；基线 `pipelineAutoSolveVerdicts` **20 → 21/25**
+- 原因（已定位）：DEFOX `edges_Ff_2_FO` 的符号只由 `Ff[f2]` 定（pair 关系，非全序），
+  square-twist 的 4 个面恰好成环（5→7→6→8→5）；不是 remap 方向问题
+
+**② 4 个几何级 Kawasaki FAIL（结论：数据/规范化取舍，不改判据）**
+- 违例顶点全部是 normalize 拆交点新建的顶点（官方 FOLD 没有这些顶点：flappingBird 官方 23V/32E，Kawasaki 7/7 过）
+- 对比实测：「只 T-split、不拆交点」→ 只有 **10/25** OK（vs 拆交点 19/25）→ **维持拆交点**
+- 记为已知取舍（data/normalization），不软化 Kawasaki 判据
+
+**验证**：108 suites / 1170 tests 全过 · doc-check ✅ · typecheck OK · v2.157.0
+
 ## [2.156.0] - 2026-12-26
 
 ### feat(baseline): Step 4 —— `--twice` 确定性 / 稳定性检查 → DETERMINISM OK

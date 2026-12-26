@@ -102,6 +102,14 @@ async function runPipeline(foldData, inputPath, options = {}) {
         search = { ok: false, tried: s.tried, reason: /** @type {any} */ (s).reason };
       }
     }
+    // fo.ok ≠ 自洽：DEFOX 的 FO 是「pair 关系」（符号由 Ff 定），可能有环（square-twist 实测）
+    // → 用 analyzeFaceOrders 复核；不自洽就当没拿到 FO（不要把它塞给 G5c）
+    if (fo.ok) {
+      const chk = analyzeFaceOrders(fo.faceOrders, (foldData.faces_vertices || []).length);
+      if (chk.invalid > 0 || chk.self > 0 || chk.conflict > 0 || chk.cycle) {
+        fo = { ok: false, stage: 'validate', error: `inconsistent faceOrders (cycle=${chk.cycle} conflict=${chk.conflict} self=${chk.self} invalid=${chk.invalid})` };
+      }
+    }
     if (fo.ok) foldData = { ...foldData, faceOrders: fo.faceOrders };
     autoSolve = {
       mv: { feasible: mv.feasible, reason: mv.reason, assigned: mv.stats.edgesAssigned, total: mv.stats.edgesTotal },
