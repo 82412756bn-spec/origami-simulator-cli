@@ -9,12 +9,12 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.139.0 |
+| version | 2.140.0 |
 | commands | 48 |
-| srcFiles | 170 |
-| srcLines | 44494 |
-| unitSuites | 101 |
-| unitTests | 1150 |
+| srcFiles | 171 |
+| srcLines | 44635 |
+| unitSuites | 102 |
+| unitTests | 1152 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
@@ -50,10 +50,11 @@
 2. **Akitaya 全局面重叠 CSP**：`layer-order` 只解「给了 M/V + 合法几何」的层序
 3. **dinosaur-cp 36 个不可行顶点**：27 奇度（补 1 条线可救）+ 9 Kawasaki（角度不合法）— 设计层
 4. **F 线崩**：官方 flat-crane 带 4 条 F → DEFOX `constraints` 阶段 BI 缺 67 对（现在只 catch）
-5. **OUTPUT 3D / 三段串联**：`src/output/` `src/input/` `src/types/` 不存在；`pipeline` 只验证不串联
+5. **OUTPUT 3D / 三段串联**：`src/output/` / `src/input/` 未建（`src/types/` 已建 v2.138.0）；`pipeline` 已有 `--auto-solve` / `--three`（v2.139.0）
 6. ~~pipeline 未接 `solve-mv` / `layer-order`~~ → ✅ 已接：`pipeline --auto-solve`（v2.137.15）
 7. **generate crane → layer-order 仍不通过**：T-split 后面覆盖 13/13，但 DEFOX `presolve: assign-error (taco-tortilla)` ——
-   该 M/V 赋值不是全局可平折（`--auto-solve` 的 `autoSolve.faceOrders.ok=false`）
+   该 M/V 赋值不是全局可平折（`--auto-solve` 的 `autoSolve.faceOrders.ok=false`）；
+   ✅ v2.140.0 起有解：`--search` 枚举本地合法赋值 → 第 5 解通过（FO 120）
 
 ## 技术债（TOP）
 

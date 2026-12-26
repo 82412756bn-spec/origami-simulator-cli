@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.140.0] - 2026-12-26
+
+### feat(solver): `global-flatfold` 搜索（G-SOLVER-GLOBAL `todo → partial`）+ `--search`
+
+- 新增 **`src/solver/global-flatfold.js`**：`findFlatFoldableAssignment(foldData, {limitSolutions=200})` ——
+  DFS 枚举本地合法 M/V 赋值（`enumerateVertexPatterns`）→ 用 `computeFaceOrders`（DEFOX 3-state CSP）当判据 →
+  第一个通过即返回（witness 全局可平折）。**指数级搜索**（Akitaya 多项式算法未做）。
+- **`layer-order --search`**（`--search-limit`）：computeFaceOrders 失败 → 搜替代赋值；成功时 `--out` 写含新赋值+faceOrders 的 fold。
+- **`pipeline --auto-solve --search`**：solve-mv 首解 → layer-order 失败 → 搜索 → 实测 crane 变绿：
+  `G5c faceOrders: 120 entries · invalid 0 · self 0 · conflict 0 · cyclic false` → verdict PASS。
+- 实测：crane 第 **5** 个一致解通过（tried 5，47 ms）；另发现 **`generate crane` 的原生赋值本来就能过**
+  （`layer-order crane.fold` → FO 120）—— 是 `solve-mv` 换了赋值之后才失败（`solve-mv` 只看局部）。
+- `docs/GOALS.md`：**G-SOLVER-GLOBAL `todo → partial`**；`STATUS` 缺口 #7 标注有解（`--search`）。
+- 测试 +2（`tests/unit/global-flatfold.test.js`）→ **102 suites / 1152 tests** 全过；srcFiles 171 / srcLines 44,635。
+
 ## [2.139.0] - 2026-12-26
 
 ### feat(pipeline): 三段串联 — `.svg`/`.cp` 输入 + `--three` 3D HTML（G-PIPELINE todo → partial）

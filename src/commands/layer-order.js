@@ -25,6 +25,7 @@ const path = require('path');
 
 const { runWithFold } = require('./fold-helpers');
 const { computeFaceOrders, inferFaceOrders } = require('../solver/defox');
+const { findFlatFoldableAssignment } = require('../solver/global-flatfold');
 
 /** 解析 faceOrders 参数：直接 JSON 串 / JSON 文件路径 / 带 faceOrders 的 .fold */
 function parseFOArg(arg) {
@@ -49,6 +50,8 @@ function registerLayerOrderCommand(program) {
     .option('--side <sign>', 'DEFOX side (+/-)', '+')
     .option('--from-fo <json>', 'Infer faceOrders from a partial faceOrders JSON (array or file path)')
     .option('--verify <json>', 'Verify a faceOrders JSON against the CSP (conflict → exit 1)')
+    .option('--search', 'when layer-order fails, search alternative M/V assignments (global flat-foldability)')
+    .option('--search-limit <n>', 'max consistent assignments to try with --search (default 200)', (v) => Number(v))
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
         const side = String(options.side || '+') !== '-';
@@ -65,9 +68,21 @@ function registerLayerOrderCommand(program) {
           r = computeFaceOrders(foldData, { side, limit });
         }
 
+        // --search：layer-order 失败时，在本地合法 M/V 赋值里找能过 DEFOX CSP 的那个（G-SOLVER-GLOBAL）
+        let searchedFold = null;
+        if (!r.ok && options.search) {
+          const s = findFlatFoldableAssignment(foldData, { limitSolutions: options.searchLimit || 200 });
+          if (s.ok) {
+            searchedFold = s.foldData;
+            r = { ok: true, faceOrders: s.faceOrders, numSolutions: 'search', searched: true, tried: s.tried };
+          } else {
+            r = { ...r, search: { tried: s.tried, reason: s.reason } };
+          }
+        }
+
         if (options.out && r.ok) {
           const outPath = path.resolve(options.out);
-          fs.writeFileSync(outPath, JSON.stringify({ ...foldData, faceOrders: r.faceOrders }, null, 2));
+          fs.writeFileSync(outPath, JSON.stringify(searchedFold || { ...foldData, faceOrders: r.faceOrders }, null, 2));
           r.out = outPath;
         }
 
@@ -82,6 +97,7 @@ function registerLayerOrderCommand(program) {
             if (r.detail) console.log(`      ${r.detail}`);
           } else {
             if (r.mode === 'verify') console.log('   verify: given faceOrders consistent with the CSP');
+            if (r.searched) console.log(`   searched: tried ${r.tried} consistent M/V assignment(s) → found`);
             console.log(`   faces: ${r.facesUsed === undefined ? '?' : r.facesUsed}   faceOrders: ${r.faceOrders.length}   solutions: ${r.numSolutions}`);
             for (const [f, g, s] of r.faceOrders.slice(0, 10)) {
               console.log(`      ${f} ${s === 1 ? 'above' : (s === -1 ? 'below' : '?')} ${g}`);

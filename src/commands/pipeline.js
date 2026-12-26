@@ -29,6 +29,7 @@ const { generatePattern } = require('./generate');
 const { deliverFold, buildFrames } = require('./deliver');
 const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');
 const { computeFaceOrders } = require('../solver/defox');
+const { findFlatFoldableAssignment } = require('../solver/global-flatfold');
 const { importCreaseFile } = require('../utils/crease-import');
 const { generateWebGLHTML } = require('./fold-webgl');
 
@@ -82,13 +83,26 @@ async function runPipeline(foldData, inputPath, options = {}) {
   if (options.autoSolve) {
     const mv = solveAssignment(foldData, { relaxUnsatisfiable: true });
     if (mv.feasible) foldData = applyAssignment(foldData, mv);
-    const fo = computeFaceOrders(foldData);
+    let fo = computeFaceOrders(foldData);
+    let search = null;
+    if (!fo.ok && options.search) {
+      // --search：solve-mv 的首解不一定全局可平折 → 在本地合法 M/V 赋值里再找（G-SOLVER-GLOBAL）
+      const s = findFlatFoldableAssignment(foldData, { limitSolutions: 200 });
+      if (s.ok) {
+        foldData = s.foldData;
+        fo = { ok: true, faceOrders: s.faceOrders };
+        search = { ok: true, tried: s.tried };
+      } else {
+        search = { ok: false, tried: s.tried, reason: s.reason };
+      }
+    }
     if (fo.ok) foldData = { ...foldData, faceOrders: fo.faceOrders };
     autoSolve = {
       mv: { feasible: mv.feasible, reason: mv.reason, assigned: mv.stats.edgesAssigned, total: mv.stats.edgesTotal },
       faceOrders: fo.ok
         ? { ok: true, count: fo.faceOrders.length }
         : { ok: false, stage: fo.stage, error: fo.error },
+      ...(search ? { search } : {}),
     };
   }
 
@@ -204,6 +218,7 @@ function registerPipelineCommand(program) {
     .option('--steps <n>', 'deliver steps (default 3)', (v) => parseInt(v, 10), 3)
     .option('--auto-solve', '先 solve-mv → layer-order（M/V 赋值 + faceOrders）再跑门')
     .option('--three', '额外写 Three.js 3D HTML（webgl）到输出目录')
+    .option('--search', 'auto-solve 时若 layer-order 失败，搜索其它本地合法 M/V 赋值（全局可平折）')
     .option('--json', '输出机器可读报告')
     .action(async (file, options) => {
       let foldData, inputPath;

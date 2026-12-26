@@ -16,7 +16,7 @@
 | **G-INPUT** | 轻量 CP 编辑器（画折线 → 自动 CP → 导出 .fold）| 能画 4 顶点以上 CP · 自动角平分线 · 导出 .fold（ORIPA 可读）· Jest ≥80% | `src/input/` 不存在（只有 `generate` 预设 / 模板）| todo |
 | **G-SOLVER-MV** | M/V 赋值（山/谷）| CP → M/V，Maekawa / Kawasaki 验证通过 | `origami solve-mv`（v2.137.0）· 7 样本 5/7 · 仅局部必要条件 | partial |
 | **G-SOLVER-FO** | 层序 faceOrders | CP（合法几何+M/V）→ faceOrders；`inferFaceOrders` 可校验 | `origami layer-order`（v2.137.4/5；DEFOX flat-folder vendor）| partial |
-| **G-SOLVER-GLOBAL** | 全局面重叠 CSP（Akitaya）| 多面全局重叠通过（不是 2D 两两面检测）| 无（`face-overlap.js` 只做 2D 两两 → G5b）| todo |
+| **G-SOLVER-GLOBAL** | 全局面重叠 CSP（Akitaya）| 多面全局重叠通过（不是 2D 两两面检测）| `src/solver/global-flatfold.js`（v2.140.0）：DFS 枚举本地合法 M/V → DEFOX faceOrders CSP 当判据（`layer-order --search` / `pipeline --search`）；crane 第 5 解通过（FO 120）；**无 Akitaya 多项式算法**（指数搜索）| partial |
 | **G-OUTPUT-FOLD** | 3D 折叠动画 | 折叠态 → 3D 网格渲染 + 刚性变换动画 | `fold`（kinematic/PBD/GPU）· `webgl --frames` · `fold --animate` · **`pipeline --three`**（`<name>.3d.html`，v2.139.0）；无 `src/output/` | partial |
 | **G-OUTPUT-DELIVER** | 视频帧导出 + 分步解说稿 | GIF/视频帧导出 · 分步解说稿（文字+图解）· 解说出图 | `deliver` → animation.svg / steps.svg / preview.html / mp4；`record` 出 mp4 | partial |
 | **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | **`origami pipeline <svg|cp|fold> --auto-solve --three`**（v2.139.0）：import → solve-mv/layer-order → deliver + 3D HTML；`src/output/` 未建 | partial |
@@ -24,6 +24,7 @@
 > 2026-12-26：新增 `piece-match`（轮廓 → 最像的折纸形状，OrigamiPieceFinder 移植）→ 属 G-INPUT 的「检索」路径，**G-INPUT 仍是 todo**（不是 CP 编辑器）。
 > 2026-12-26：新增 `import`（`.svg` / `.cp` → FOLD，v2.138.0）→ G-INPUT 的「导入」子项 ✅；**CP 编辑器仍未做，G-INPUT 依旧 todo**。
 > 2026-12-26（v2.139.0）：`pipeline` 接受 `.svg` / `.cp` 输入 + `--three` 出 3D HTML → **G-PIPELINE `todo → partial`**；G-OUTPUT-FOLD 加 `--three`。
+> 2026-12-26（v2.140.0）：**G-SOLVER-GLOBAL `todo → partial`** —— `global-flatfold` 搜索：本地合法 M/V 赋值 → DEFOX faceOrders CSP；crane 第 5 解通过；`layer-order --search` / `pipeline --search`。
 
 ### 验收两级（12-25 方针）
 
