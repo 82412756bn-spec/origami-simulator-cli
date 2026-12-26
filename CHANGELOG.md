@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.9] - 2026-12-26
+
+### docs: 目标对照（GOALS.md）+ docs/research 增量入口 + doc-check 扩到 10 条
+
+- **新增 `docs/GOALS.md`** — 「有没有偏离目标」的对照表：3W2H 的交付物 × 验收判据 × 现状 × status
+  （G-INPUT · G-SOLVER-MV · G-SOLVER-FO · G-SOLVER-GLOBAL · G-OUTPUT-FOLD · G-OUTPUT-DELIVER · G-PIPELINE）
+  + 里程碑 M0–M4 + 用法规则（对不上 G-* 就补目标或不做；改 status 要带证据）。
+- **新增 `docs/research/`**（增量入口）+ `README.md`（命名 `YYYY-MM-DD-slug.md`；必填 frontmatter
+  `date` / `source` / `status ∈ adopted|reference|rejected`；4 步增量流程）
+  + 首份示例 `2026-12-26-defox-flat-folder-eval.md`（adopted）。
+- **`scripts/doc-check.js` 扩到 10 条**：+7 孤儿文档（`docs/**/*.md` 除 INDEX 外必须被 INDEX 提到）
+  · +8 `docs/research/*.md` 必须有 frontmatter（date/source）· +9 `GOALS.md` 的 G-* status ∈ {done,partial,todo}
+  · +10 INDEX 里的外部路径存在性（warn only，/tmp 易失）。
+- `docs/INDEX.md` 加 GOALS / research 入口；`docs/STATUS.md`「相关出口」补两行。
+- 实测：doc-check ✅（links 25 · orphan 21 md · research frontmatter 1 · GOALS 7 行）。
+
 ## [2.137.8] - 2026-12-26
 
 ### docs(license/refs): BP Studio 归属补齐 + INDEX「引入级」图例 + parity README 路径更正

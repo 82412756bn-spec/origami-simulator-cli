@@ -11,6 +11,10 @@
  *   4. docs/INDEX.md 里 markdown 链接的目标文件都存在
  *   5. 活跃文档（非历史快照）里不得残留 "N suites / M tests" 类会过期的数字
  *   6. README.md 必须链到 docs/STATUS.md
+ *   7. 孤儿文档：docs/**\/*.md（除 INDEX.md）必须被 docs/INDEX.md 提到
+ *   8. docs/research/*.md 必须有 frontmatter（date / source）
+ *   9. docs/GOALS.md 存在；G-* 行的 status ∈ {done, partial, todo}
+ *  10. docs/INDEX.md 里的外部路径存在性（仅 warn）
  *
  * 用法：node scripts/doc-check.js   （exit 0 通过 / 1 失败）
  */
@@ -90,6 +94,76 @@ function checkStaleNumbers() {
   }
 }
 
+function listMd(dir) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...listMd(p));
+    else if (e.name.endsWith('.md')) out.push(p);
+  }
+  return out;
+}
+
+/** 7. 孤儿文档：docs/**\/*.md（除 INDEX）必须被 docs/INDEX.md 提到 */
+function checkOrphans() {
+  const indexSrc = fs.readFileSync(INDEX, 'utf8');
+  const files = listMd(path.join(ROOT, 'docs'));
+  for (const f of files) {
+    const rel = path.relative(ROOT, f);
+    if (rel === 'docs/INDEX.md') continue;
+    const base = path.basename(f);
+    if (!indexSrc.includes(base)) fail(`孤儿文档（INDEX.md 未登记）: ${rel}`);
+  }
+  notes.push(`docs orphan check: ${files.length} md`);
+}
+
+/** 8. docs/research/*.md 必须有 frontmatter（date / source） */
+function checkResearchFrontmatter() {
+  const dir = path.join(ROOT, 'docs/research');
+  if (!fs.existsSync(dir)) return;
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md');
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    const m = src.match(/^---\n([\s\S]*?)\n---/);
+    if (!m) { fail(`docs/research/${f} 缺 frontmatter（--- date/source ---）`); continue; }
+    if (!/^date:/m.test(m[1])) fail(`docs/research/${f} frontmatter 缺 date`);
+    if (!/^source:/m.test(m[1])) fail(`docs/research/${f} frontmatter 缺 source`);
+  }
+  notes.push(`docs/research frontmatter checked: ${files.length}`);
+}
+
+/** 9. docs/GOALS.md 存在；G-* 行的 status ∈ {done, partial, todo} */
+function checkGoals() {
+  const p = path.join(ROOT, 'docs/GOALS.md');
+  if (!fs.existsSync(p)) { fail('missing docs/GOALS.md'); return; }
+  const src = fs.readFileSync(p, 'utf8');
+  const allowed = new Set(['done', 'partial', 'todo']);
+  let n = 0;
+  for (const line of src.split('\n')) {
+    if (!/^\|\s*\*\*G-/.test(line)) continue;
+    n++;
+    const cells = line.split('|').map((s) => s.trim());
+    const status = cells[cells.length - 2];
+    if (!allowed.has(status)) fail(`GOALS G-* status 非法 "${status}"（应为 done|partial|todo）`);
+  }
+  if (n === 0) fail('GOALS.md 没找到 G-* 行');
+  notes.push(`GOALS G-* rows checked: ${n}`);
+}
+
+/** 10. INDEX.md 里的外部路径存在性（warn only，/tmp 等易失） */
+function checkExternalPaths() {
+  const src = fs.readFileSync(INDEX, 'utf8');
+  const seen = new Set();
+  for (const m of src.matchAll(/`((?:~\/|\/tmp\/|\/home\/)[^`]+)`/g)) {
+    const p = m[1];
+    if (/[\{…*?]/.test(p)) continue; // 占位/通配 → 跳过
+    if (seen.has(p)) continue;
+    seen.add(p);
+    const abs = p.startsWith('~/') ? path.join(process.env.HOME || '', p.slice(2)) : p;
+    if (!fs.existsSync(abs)) notes.push(`warn 外部路径不存在: ${p}`);
+  }
+}
+
 function main() {
   if (!fs.existsSync(STATUS)) { console.error('❌ missing docs/STATUS.md'); process.exit(1); }
   const t = readStatusTable();
@@ -108,6 +182,10 @@ function main() {
 
   checkIndexLinks();
   checkStaleNumbers();
+  checkOrphans();
+  checkResearchFrontmatter();
+  checkGoals();
+  checkExternalPaths();
 
   if (!fs.readFileSync(README, 'utf8').includes('docs/STATUS.md')) {
     fail('README.md 没有链到 docs/STATUS.md');

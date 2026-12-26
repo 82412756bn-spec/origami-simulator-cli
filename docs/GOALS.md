@@ -1,0 +1,46 @@
+# 目标与验收（GOALS）— 「有没有偏离目标」的对照表
+
+> 来源：3W2H 方案（`~/下载/mp.weixin.qq.com-…/research/origami-3w2h-plan.md` §1–§5）+ 12-26 现状。
+> **唯一出口**：目标是什么、做到哪一步 → 只看本文件。`STATUS.md` 的「缺口」引用本表的 `id`。
+> 每次开发前后对照本表的 `status`；`npm run docs:check` 会校验 status 取值（`done|partial|todo`）。
+
+## 顶层目标
+
+**从「想法」到「可视化教程」的端到端折纸管线**：
+`INPUT（想法→CP）→ SOLVER（M/V → 层序 → 折叠态）→ 验证门 → OUTPUT（3D 动画 / 教程）`。
+
+## 交付物 × 验收判据
+
+| id | 交付物 | 验收判据 | 现状（2026-12-26） | status |
+|---|---|---|---|---|
+| **G-INPUT** | 轻量 CP 编辑器（画折线 → 自动 CP → 导出 .fold）| 能画 4 顶点以上 CP · 自动角平分线 · 导出 .fold（ORIPA 可读）· Jest ≥80% | `src/input/` 不存在（只有 `generate` 预设 / 模板）| todo |
+| **G-SOLVER-MV** | M/V 赋值（山/谷）| CP → M/V，Maekawa / Kawasaki 验证通过 | `origami solve-mv`（v2.137.0）· 7 样本 5/7 · 仅局部必要条件 | partial |
+| **G-SOLVER-FO** | 层序 faceOrders | CP（合法几何+M/V）→ faceOrders；`inferFaceOrders` 可校验 | `origami layer-order`（v2.137.4/5；DEFOX flat-folder vendor）| partial |
+| **G-SOLVER-GLOBAL** | 全局面重叠 CSP（Akitaya）| 多面全局重叠通过（不是 2D 两两面检测）| 无（`face-overlap.js` 只做 2D 两两 → G5b）| todo |
+| **G-OUTPUT-FOLD** | 3D 折叠动画 | 折叠态 → 3D 网格渲染 + 刚性变换动画 | `fold`（kinematic/PBD/GPU）· `webgl --frames` · `fold --animate`；无 `src/output/` | partial |
+| **G-OUTPUT-DELIVER** | 视频帧导出 + 分步解说稿 | GIF/视频帧导出 · 分步解说稿（文字+图解）· 解说出图 | `deliver` → animation.svg / steps.svg / preview.html / mp4；`record` 出 mp4 | partial |
+| **G-PIPELINE** | 三段串联 `input.fold → output/` | `node pipeline.js input.fold` 全链路跑通 · 端到端测试通过 | 无（`origami pipeline` = 验证管线 8 门，不串联）| todo |
+
+### 验收两级（12-25 方针）
+
+- **MVP** = M1（INPUT 端演示）+ M3（OUTPUT 端演示）可演示
+- **完整版** = M4 端到端 `input.fold → output/`
+
+## 里程碑（原计划 12-25 起 12 周；日期是否重排 → 待决策）
+
+| 里程碑 | 日期 | 标准 | status |
+|---|---|---|---|
+| M0 | 2026-12-29 | 接口定义完成（`src/types/`）| todo |
+| M1 | 2027-01-15 | INPUT 端 MVP | todo |
+| M2 | 2027-01-29 | SOLVER 完成（CP → 折叠态 → 验证）| partial |
+| M3 | 2027-02-12 | OUTPUT 端 MVP | todo |
+| M4 | 2027-02-26 | 端到端全链路 | todo |
+
+> M0 未发生；M2 的 partial = M/V + 层序已落，Akitaya 缺。
+
+## 怎么用它对照「有没有偏离」
+
+1. **每动一个开发点**：先看它对应本表哪一行 `id`；对不上任何一行 = 要么补目标，要么不做。
+2. **改 `status`**：要带证据（测试/命令输出；判据纪律见 [VERIFICATION-BOUNDARIES.md](VERIFICATION-BOUNDARIES.md)：必要条件通过 ≠ 达标）。
+3. **偏离信号**：① 长期做与所有 `G-*` 无关的事；② 把 `partial` 说成 `done` 而没有可复现判据。
+4. 改完 → 同步 `STATUS.md` 的「缺口」→ 跑 `npm run docs:check`。

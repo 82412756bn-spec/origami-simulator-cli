@@ -9,7 +9,7 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.137.8 |
+| version | 2.137.9 |
 | commands | 46 |
 | srcFiles | 169 |
 | srcLines | 44214 |
@@ -72,6 +72,8 @@
 
 | 想知道 | 去哪 |
 |---|---|
+| 目标/验收（有没有偏离）| [GOALS.md](GOALS.md) |
+| 研究资料（增量入口）| [research/README.md](research/README.md) |
 | 历史变更 | [CHANGELOG.md](../CHANGELOG.md) |
 | 命令用法 | `origami --help` · [COMMAND-REFERENCE.md](COMMAND-REFERENCE.md) |
 | 代码怎么组织 | [MODULE-MAP.md](MODULE-MAP.md) |

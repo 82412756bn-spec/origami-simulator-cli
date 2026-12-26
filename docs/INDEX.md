@@ -8,6 +8,8 @@
 | 想知道 | 唯一出口 |
 |---|---|
 | **现在是什么状态**（版本 / 测试数 / 能力 / 缺口 / 技术债 / 待决策）| [STATUS.md](STATUS.md) |
+| **目标是什么 / 有没有偏离**（3W2H 交付物 × 验收判据 × 状态）| [GOALS.md](GOALS.md) |
+| **研究资料**（增量入口：命名 / frontmatter / 4 步）| [research/README.md](research/README.md) |
 | 改了什么（历史）| [CHANGELOG.md](../CHANGELOG.md) |
 | 命令清单与用法 | `origami --help`（**唯一出口**）· 详解 [COMMAND-REFERENCE.md](COMMAND-REFERENCE.md) |
 | 代码怎么组织（模块 / 函数）| [MODULE-MAP.md](MODULE-MAP.md) |
@@ -64,6 +66,7 @@
 | 文档 | 位置 | 说明 |
 |---|---|---|
 | 11 款软件模块级逆向调研 | `~/文档/Unbuntu_system/origami-survey/11-software-module-survey.md`（+ `origami-11-survey.md` · `origami-software-survey.md`）；`.ai-partner/research/origami-survey/` 另有一份 | 模块/函数级 |
+| DEFOX flat-folder 评估（`docs/research/` 增量示例，adopted）| [research/2026-12-26-defox-flat-folder-eval.md](research/2026-12-26-defox-flat-folder-eval.md) | → `src/solver/defox/` |
 | 管线全景 | `~/下载/…/research/origami-pipeline.md` | INPUT→SOLVER→OUTPUT |
 | 3W2H 实施方案 | `~/下载/…/research/origami-3w2h-plan.md`（§9 已补 12-26 进度）| 12-25 稿 + 12-26 更新 |
 | 项目计划草案 | `~/下载/…/research/origami-project-plan.md` | 12-25 |
