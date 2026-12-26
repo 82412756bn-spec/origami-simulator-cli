@@ -209,4 +209,50 @@ function main() {
   }
 }
 
-main();
+/**
+ * --twice：稳定性 / 确定性 —— 同一基线连跑两次，比对（去掉 generatedAt + 临时路径）
+ * 除这两类外有任何不同 → 打印差异路径并 exit 1。
+ */
+function canon(v) {
+  if (typeof v === 'string') return v.replace(/\/tmp\/official-baseline-[A-Za-z0-9]+/g, '<TMP>');
+  if (Array.isArray(v)) return v.map(canon);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const k of Object.keys(v).sort()) {
+      if (k === 'generatedAt') continue;
+      o[k] = canon(v[k]);
+    }
+    return o;
+  }
+  return v;
+}
+
+function diffPaths(a, b, p, out) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return;
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') { out.push(p); return; }
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const k of keys) diffPaths(a[k], b[k], p + '.' + k, out);
+}
+
+if (argv.includes('--twice')) {
+  const os = require('os');
+  const f1 = path.join(os.tmpdir(), 'official-baseline-twice-a-' + process.pid + '.json');
+  const f2 = path.join(os.tmpdir(), 'official-baseline-twice-b-' + process.pid + '.json');
+  for (const f of [f1, f2]) {
+    const r = spawnSync(process.execPath, [__filename, '--out', f], { encoding: 'utf8', timeout: 900000 });
+    if (r.status !== 0) { console.error('sweep failed', r.status, (r.stderr || '').slice(0, 300)); process.exit(1); }
+  }
+  const A = canon(JSON.parse(fs.readFileSync(f1, 'utf8')));
+  const B = canon(JSON.parse(fs.readFileSync(f2, 'utf8')));
+  const diffs = [];
+  diffPaths(A, B, '$', diffs);
+  if (diffs.length === 0) {
+    console.log('DETERMINISM OK — 两次基线除 generatedAt / 临时路径外完全一致（' + A.rows.length + ' rows）');
+    process.exit(0);
+  }
+  console.log('DETERMINISM DIFF — ' + diffs.length + ' 处不同：');
+  for (const d of diffs.slice(0, 50)) console.log('   ', d);
+  process.exit(1);
+} else {
+  main();
+}

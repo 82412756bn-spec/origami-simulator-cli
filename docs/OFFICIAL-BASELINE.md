@@ -105,3 +105,13 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 - Step 3 诊断：剩余 6 FAIL 里 2 个是 M/V 赋值（bird-base · waterbomb-base → `pipeline --auto-solve` 后 PASS）；4 个是几何级 Kawasaki 违例（flapping-bird 6 顶点 · frog-base 1 · flower-tower 73 · kirigami-triangle 130 顶点全 Maekawa 违例）
 - ⚠️ 新发现：square-twist 常规 pipeline PASS，但 `--auto-solve` 后 FAIL（G5c faceOrders cyclic）—— autoSolve 的 faceOrders 自身有环（raw 与 remap 都 cyclic，不是 remap bug）→ 待查 DEFOX `edges_Ff_2_FO`
 
+
+## 确定性 / 稳定性（Step 4）
+
+```bash
+node scripts/official-baseline.js --twice
+```
+
+同一基线连跑两次，去掉 `generatedAt` 与临时路径后逐字段比对。
+
+实测（2026-12-26）：**DETERMINISM OK — 两次基线除 generatedAt / 临时路径外完全一致（25 rows）**

@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.156.0] - 2026-12-26
+
+### feat(baseline): Step 4 —— `--twice` 确定性 / 稳定性检查 → DETERMINISM OK
+
+- `scripts/official-baseline.js --twice`：同一基线连跑两次（两次独立 sweep），
+  做规范化（去 `generatedAt`，临时路径 `/tmp/official-baseline-*` → `<TMP>`）后逐字段比对；
+  不同 → 打印差异路径并 exit 1
+- 实测：**DETERMINISM OK — 两次基线除 generatedAt / 临时路径外完全一致（25 rows）**
+  （未规范化时仅 26 处不同：1 处 generatedAt + 25 处 G1 input 的 tmp 路径）
+- docs/OFFICIAL-BASELINE.md 增「确定性 / 稳定性」段
+- v2.156.0
+
 ## [2.155.0] - 2026-12-26
 
 ### feat: Step 3 —— solve-mv 接入 faces 规范化 + 基线加 `--auto-solve` 维度 + 剩余 FAIL 诊断
