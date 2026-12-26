@@ -54,10 +54,18 @@ class FoldAnalyzer {
   constructor(foldData) {
     this.fold = foldData;
     this.vertices = foldData.vertices_coords || [];
-    this.edges = foldData.edges_vertices || [];
+    // 脏数据防护：edges_vertices 端点下标越界（例：goldfish.fold 的 vertex 13 只有 0..12）
+    // → 过滤掉这些边（同步过滤 assignments/foldAngles 保持下标对齐），否则下游多处 undefined 炸。
+    const rawEdges = foldData.edges_vertices || [];
+    const nV = this.vertices.length;
+    const _keep = rawEdges.map((e) => Array.isArray(e) && e.length >= 2 &&
+      e[0] >= 0 && e[0] < nV && e[1] >= 0 && e[1] < nV);
+    this.invalidEdgeIndices = [];
+    _keep.forEach((k, i) => { if (!k) this.invalidEdgeIndices.push(i); });
+    this.edges = rawEdges.filter((e, i) => _keep[i]);
     this.faces = foldData.faces_vertices || [];
-    this.assignments = foldData.edges_assignment || [];
-    this.foldAngles = foldData.edges_foldAngle || [];
+    this.assignments = (foldData.edges_assignment || []).filter((a, i) => _keep[i]);
+    this.foldAngles = (foldData.edges_foldAngle || []).filter((a, i) => _keep[i]);
   }
 
   /**
@@ -2667,6 +2675,7 @@ class FoldAnalyzer {
       const [a, b] = this.edges[i];
       const pa = this.vertices[a];
       const pb = this.vertices[b];
+      if (!pa || !pb) continue; // malformed edge (端点下标越界，如 goldfish.fold) → 跳过
       const ex = pb[0] - pa[0];
       const ey = pb[1] - pa[1];
       const lenSq = ex * ex + ey * ey;

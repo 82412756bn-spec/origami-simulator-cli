@@ -281,14 +281,19 @@ const X = {     // CONVERSION
             const v1 = prev[i].get(v0);
             if (v1 != undefined) {
                 [v, v_] = [v1, prev[i].get(v)];
-                while ((v_ != undefined) && (v_ != v0)) {
+                // 防死循环（本地补丁）：malformed faces（朝向不一致）会让 prev 图成环 → 无限 push
+                const seenPrev = new Set([v]);
+                while ((v_ != undefined) && (v_ != v0) && !seenPrev.has(v_)) {
+                    seenPrev.add(v_);
                     [v, v_] = [v_, prev[i].get(v_)];
                 }
             }
             const start = v;
             Adj.push(start);
             v = next[i].get(v);
-            while ((v != undefined) && (v != start)) {
+            const seenWalk = new Set([start]);
+            while ((v != undefined) && (v != start) && !seenWalk.has(v)) {
+                seenWalk.add(v);
                 Adj.push(v);
                 v = next[i].get(v);
             }

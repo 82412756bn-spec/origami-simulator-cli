@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.149.0] - 2026-12-26
+
+### test(sweep): 全量样本 sweep（204 个 .fold）+ 修 3 类崩溃（no-faces / 死循环 / 越界边）
+
+- **全量 sweep** 204 个 `.fold`（templates 20 · corpus-normalized 78 · corpus-rebuilt 77 · examples · 根目录 · boxpleat bp）:
+  - `analyze` 203/204 → **204/204**（修 goldfish.fold）
+  - `solve-mv`：可行 68 · 正常返回 200（4 个 fail：2 超时 + 2 坏数据）
+  - `layer-order`：ok 20；**崩溃 70 → 0**（全变干净的 `ok:false`）
+- **3 类崩溃修复**：
+  1. `buildContext`：IO 调与后续包 `try/catch`；`FV` 空 → `folded-state:no-faces`（原 `undefined is not iterable`，34 例）
+  2. `V_FV_2_VV` 的 `while` 死循环（face 朝向不一致 → next 图成环 → push 到 16.9 亿 → V8 fatal，21 例 rebuilt）：
+     加 visited guard → 这些文件改报 `import:Cannot set properties...`（face 边不在 edges_vertices，clean 错误）
+  3. `FoldAnalyzer` 构造器：edges 端点越界（`goldfish.fold` 引用 vertex 13 / 只有 0..12）→ 过滤 + `invalidEdgeIndices`；
+     `findTJunctions` 也加端点判空
+- 新 `tests/unit/defox-guards.test.js`（3 例）→ **109 suites / 1189 tests** 全过
+- `src/solver/defox/README.md` 记本地补丁（V_FV_2_VV guard）· v2.149.0。
+
 ## [2.148.3] - 2026-12-26
 
 ### fix(fold-merge/fold-diff): 2D FOLD 的 dist 成 NaN（merge 静默 no-op）+ 单边修改分支写反

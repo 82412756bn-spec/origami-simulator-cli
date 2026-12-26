@@ -59,3 +59,9 @@ const v = inferFaceOrders(foldData, partialFaceOrders);   // 部分 FO → CSP �
 ## 许可文本
 
 见同目录 `LICENSE`（原样，未改）。
+
+## 本地补丁（偏离上游）
+
+- **v2.149.0** — `conversion.js` 的 `V_FV_2_VV` 两个 `while` 循环加 visited guard：
+  malformed faces（朝向不一致）→ next/prev 图成环 → 原版会无限 `push`（V8 fatal invalid size error）。
+- ⚠️ `scripts/defox-revendor.js --write` 会按上游重转、**覆盖这个补丁** —— 重转后要重新打。

@@ -80,49 +80,66 @@ function buildContext(foldData, options = {}) {
   }
   const doc = JSON.stringify(docObj);
 
-  const imported = IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE(doc, 'fold', side);
+  let imported;
+  try {
+    imported = IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE(doc, 'fold', side);
+  } catch (e) {
+    return { error: { ok: false, stage: 'import', error: e && e.message ? e.message : String(e) } };
+  }
   const [V, VV, EV, EA, EF, FV, FE] = imported;
   if (V === undefined) return { error: { ok: false, stage: 'import', error: 'import-failed' } };
-
-  // face index map: DEFOX (sorted) -> input faces_vertices index
-  const map = FV.map((F) => (origFaces ? origFaces.findIndex((G) => faceKey(G) === faceKey(F)) : -1));
-  const unmapped = map.filter((i) => i < 0).length;
-
-  // 折叠态 Vf / Ff
-  const [Vf, Ff] = X.V_FV_EV_EA_2_Vf_Ff(V, FV, EV, EA);
-  const undefVf = Vf.filter((p) => p === undefined).length;
-  if (undefVf > 0) {
+  if (!FV || FV.length === 0) {
     return {
       error: {
-        ok: false, stage: 'folded-state', error: 'vf-undefined', undefVf,
-        detail: 'faces_vertices do not cover all vertices (or face graph disconnected)',
+        ok: false, stage: 'folded-state', error: 'no-faces',
+        detail: 'no faces_vertices (and they could not be built from edges)',
       },
     };
   }
 
-  // cell graph
-  const L = EV.map((p) => M.expand(p, Vf));
-  const [P, SP, SE, eps_i] = X.L_2_V_EV_EL(L);
-  if (/** @type {any} */ (P).length === 0) return { error: { ok: false, stage: 'cell', error: 'precision-error' } };
-  const [, CP] = X.V_EV_2_VV_FV(P, SP);
-  const [SC, CS] = X.EV_FV_2_EF_FE(SP, CP);
-  const [CF, FC] = X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF, FV, P, SP, SE, CP, SC);
-
-  // variables
-  const BF = X.EF_SP_SE_CP_CF_2_BF(EF, SP, SE, CP, CF);
-  const BI = new Map();
-  for (const [i, F] of BF.entries()) BI.set(F, i);
-
-  // constraints
-  let BT, CC;
   try {
-    BT = X.BF_BI_EF_SE_CF_SC_2_BT(BF, BI, EF, SE, CF, SC);
-    CC = X.FC_BF_BI_BT_2_CC(FC, BF, BI, BT);
-  } catch (e) {
-    return { error: { ok: false, stage: 'constraints', error: e.message } };
-  }
+    // face index map: DEFOX (sorted) -> input faces_vertices index
+    const map = FV.map((F) => (origFaces ? origFaces.findIndex((G) => faceKey(G) === faceKey(F)) : -1));
+    const unmapped = map.filter((i) => i < 0).length;
 
-  return { V, EV, EA, EF, FV, Vf, Ff, BF, BI, BT, CC, CF, FC, map, unmapped, origFaces };
+    // 折叠态 Vf / Ff
+    const [Vf, Ff] = X.V_FV_EV_EA_2_Vf_Ff(V, FV, EV, EA);
+    const undefVf = Vf.filter((p) => p === undefined).length;
+    if (undefVf > 0) {
+      return {
+        error: {
+          ok: false, stage: 'folded-state', error: 'vf-undefined', undefVf,
+          detail: 'faces_vertices do not cover all vertices (or face graph disconnected)',
+        },
+      };
+    }
+
+    // cell graph
+    const L = EV.map((p) => M.expand(p, Vf));
+    const [P, SP, SE, eps_i] = X.L_2_V_EV_EL(L);
+    if (/** @type {any} */ (P).length === 0) return { error: { ok: false, stage: 'cell', error: 'precision-error' } };
+    const [, CP] = X.V_EV_2_VV_FV(P, SP);
+    const [SC, CS] = X.EV_FV_2_EF_FE(SP, CP);
+    const [CF, FC] = X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF, FV, P, SP, SE, CP, SC);
+
+    // variables
+    const BF = X.EF_SP_SE_CP_CF_2_BF(EF, SP, SE, CP, CF);
+    const BI = new Map();
+    for (const [i, F] of BF.entries()) BI.set(F, i);
+
+    // constraints
+    let BT, CC;
+    try {
+      BT = X.BF_BI_EF_SE_CF_SC_2_BT(BF, BI, EF, SE, CF, SC);
+      CC = X.FC_BF_BI_BT_2_CC(FC, BF, BI, BT);
+    } catch (e) {
+      return { error: { ok: false, stage: 'constraints', error: e.message } };
+    }
+
+    return { V, EV, EA, EF, FV, Vf, Ff, BF, BI, BT, CC, CF, FC, map, unmapped, origFaces };
+  } catch (e) {
+    return { error: { ok: false, stage: 'cell', error: e && e.message ? e.message : String(e) } };
+  }
 }
 
 /** 把 DEFOX 内部 face id 的 FO 映射回输入面号（useRemap 时） */
