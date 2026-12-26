@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.153.0] - 2026-12-26
+
+### feat(faces): 读入时 faces 规范化 → 官方 25 例 pipeline PASS 0 → 19/25
+
+- 新增 `src/utils/normalize-faces.js`：FOLD 读入时若 faces 不一致（相邻重复顶点 /
+  面边不在 edges_vertices —— 官方 SVG 转换产物 25/25 都踩到）→ `splitCreasesAtCrossings`
+  → `splitEdgesAtVertices` → `extractPlanarFaces` 重建面；兜底逐面清洗（去重复顶点 + 丢缺失边面）
+- 接线：`pipeline` 的 `runPipeline` 与 `layer-order` 命令读入时自动规范化（报告带 `facesNormalized`）
+- 基线（`scripts/official-baseline.js --compare`，官方 25 例）：
+  - G5 faces **0/25 → 25/25** · G5b overlap **7/25 → 24/25** · layer-order ok **0 → 3/25**
+  - **pipeline PASS 0 → 19/25**（剩 6 FAIL：5 个 kawasaki/maekawa 几何违例 + flower-tower 重叠）
+  - G2/G3/G4 通过数 23→20 / 24→23 / 23→20（拆分交点后检查到的顶点变多，属更真实的检查）
+  - baseline 脚本现在保存每个 gate 的 detail 文本
+- 测试：`tests/unit/normalize-faces.test.js`（7 例）· 108 suites / **1169** tests 全过 · v2.153.0
+
 ## [2.152.0] - 2026-12-26
 
 ### chore(samples): 清掉剩余非官方样本（fixtures / test/merge / dinosaur-cp）+ 官方 25 例全量基线

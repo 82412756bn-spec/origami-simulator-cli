@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:54:21.276Z",
+  "generatedAt": "2026-12-26T12:10:13.594Z",
   "source": "origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)",
   "converter": "/home/rayna/文档/Unbuntu_system/evolution/svg_to_fold.py",
   "files": 25,
@@ -19,10 +19,10 @@
     "totalWithin": 866
   },
   "solveMvFeasible": 4,
-  "layerOrderOk": 0,
+  "layerOrderOk": 3,
   "pipelineVerdicts": {
-    "PASS": 0,
-    "FAIL": 25
+    "PASS": 19,
+    "FAIL": 6
   },
   "rows": [
     {
@@ -58,21 +58,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/airplane.fold (24V / 61E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 12 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 21326B · steps 10573B · stepsMd 525B · preview 3500B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -108,21 +119,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "presolve",
+        "error": "assign-error"
       },
       "pipeline": {
         "verdict": "FAIL",
         "gates": {
           "G1 input": true,
-          "G2 analyze": true,
+          "G2 analyze": false,
           "G3 kawasaki": true,
-          "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/bird-base.fold (13V / 28E)",
+          "G2 analyze": "checked 5 · pass 4 · fail 1 (80.0%)",
+          "G3 kawasaki": "checked 5 · outOfTolerance 0",
+          "G4 maekawa": "checked 5 · outOfTolerance 1",
+          "G5 faces": "faces 16 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 13726B · steps 6727B · stepsMd 541B · preview 3515B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -158,21 +180,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/bistable-curved.fold (40V / 72E)",
+          "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 0 · outOfTolerance 0",
+          "G5 faces": "faces 32 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 31795B · steps 15716B · stepsMd 652B · preview 3598B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -207,22 +240,33 @@
         "infeasible": 4
       },
       "layerOrder": {
-        "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "ok": true,
+        "stage": null,
+        "error": null
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/boat-base.fold (14V / 25E)",
+          "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 4 · outOfTolerance 0",
+          "G4 maekawa": "checked 4 · outOfTolerance 0",
+          "G5 faces": "faces 12 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 11641B · steps 5568B · stepsMd 543B · preview 3516B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -258,21 +302,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/cranes.fold (129V / 205E)",
+          "G2 analyze": "N/A (curved: 30 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 66 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 82777B · steps 40836B · stepsMd 949B · preview 3475B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -308,21 +363,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '1')"
       },
       "pipeline": {
         "verdict": "FAIL",
         "gates": {
           "G1 input": true,
-          "G2 analyze": true,
-          "G3 kawasaki": true,
-          "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G2 analyze": false,
+          "G3 kawasaki": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/flapping-bird.fold (30V / 53E)",
+          "G2 analyze": "checked 14 · pass 8 · fail 6 (57.1%)",
+          "G3 kawasaki": "checked 14 · outOfTolerance 6",
+          "G4 maekawa": "checked 14 · outOfTolerance 6",
+          "G5 faces": "faces 24 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 24094B · steps 11853B · stepsMd 611B · preview 3573B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -358,21 +424,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "presolve",
+        "error": "assign-error"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/flat-crane.fold (64V / 133E)",
+          "G2 analyze": "checked 42 · pass 42 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 42 · outOfTolerance 0",
+          "G4 maekawa": "checked 42 · outOfTolerance 0",
+          "G5 faces": "faces 70 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 58771B · steps 29142B · stepsMd 752B · preview 3533B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -408,8 +485,8 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
         "verdict": "FAIL",
@@ -418,11 +495,22 @@
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": false,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/flower-tower.fold (513V / 821E)",
+          "G2 analyze": "N/A (curved: 62 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 304 · missing 0 · degenerate 0",
+          "G5b overlap": "17 overlap(s) detected (areaRatio=88.1%)",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 344833B · steps 170892B · stepsMd 2923B · preview 3564B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -458,8 +546,8 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
         "verdict": "FAIL",
@@ -468,11 +556,22 @@
           "G2 analyze": false,
           "G3 kawasaki": false,
           "G4 maekawa": false,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/frog-base.fold (30V / 60E)",
+          "G2 analyze": "checked 10 · pass 8 · fail 2 (80.0%)",
+          "G3 kawasaki": "checked 10 · outOfTolerance 1",
+          "G4 maekawa": "checked 10 · outOfTolerance 2",
+          "G5 faces": "faces 16 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 21395B · steps 10218B · stepsMd 514B · preview 3517B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -508,21 +607,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/huffman-extruded.fold (991V / 1625E)",
+          "G2 analyze": "N/A (curved: 14 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 497 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 556755B · steps 274090B · stepsMd 604B · preview 3620B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -558,21 +668,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/hypar.fold (98V / 284E)",
+          "G2 analyze": "checked 44 · pass 44 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 44 · outOfTolerance 0",
+          "G4 maekawa": "checked 44 · outOfTolerance 0",
+          "G5 faces": "faces 186 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 125990B · steps 61430B · stepsMd 885B · preview 3464B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -608,8 +729,8 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
         "verdict": "FAIL",
@@ -618,11 +739,22 @@
           "G2 analyze": false,
           "G3 kawasaki": true,
           "G4 maekawa": false,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/kirigami-triangle.fold (291V / 900E)",
+          "G2 analyze": "checked 130 · pass 0 · fail 130 (0.0%)",
+          "G3 kawasaki": "checked 0 · outOfTolerance 0",
+          "G4 maekawa": "checked 130 · outOfTolerance 130",
+          "G5 faces": "faces 10 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 241803B · steps 116088B · stepsMd 514B · preview 3631B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -658,21 +790,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/lang-cardinal.fold (488V / 742E)",
+          "G2 analyze": "N/A (curved: 66 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 218 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 289680B · steps 142606B · stepsMd 1207B · preview 3577B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -708,21 +851,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/lang-honeycomb.fold (1170V / 2032E)",
+          "G2 analyze": "N/A (curved: 84 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 716 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 793109B · steps 385718B · stepsMd 1689B · preview 3592B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -758,21 +912,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/lang-orchid.fold (589V / 767E)",
+          "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 159 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 287953B · steps 141729B · stepsMd 580B · preview 3548B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -808,21 +973,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/leafy-opus.fold (483V / 621E)",
+          "G2 analyze": "N/A (curved: 290 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 117 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 239026B · steps 117587B · stepsMd 544B · preview 3534B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -858,21 +1034,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/miura-ori.fold (182V / 333E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 151 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 142801B · steps 70347B · stepsMd 1280B · preview 3522B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -908,21 +1095,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "constraints",
+        "error": "Cannot read properties of undefined (reading '2')"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/polygami-cross.fold (144V / 278E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 135 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 118715B · steps 58845B · stepsMd 1074B · preview 3590B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -958,21 +1156,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "presolve",
+        "error": "assign-error"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/popup-simple.fold (97V / 168E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 72 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 71017B · steps 35326B · stepsMd 742B · preview 3556B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1008,21 +1217,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/rotating-star.fold (178V / 198E)",
+          "G2 analyze": "N/A (curved: 142 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 19 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 78390B · steps 38800B · stepsMd 1124B · preview 3572B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1058,21 +1278,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/shell14.fold (1381V / 2771E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 1307 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 1171615B · steps 580609B · stepsMd 7206B · preview 3490B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1107,22 +1338,33 @@
         "infeasible": 0
       },
       "layerOrder": {
-        "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "ok": true,
+        "stage": null,
+        "error": null
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/square-base.fold (9V / 14E)",
+          "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
+          "G3 kawasaki": "checked 1 · outOfTolerance 0",
+          "G4 maekawa": "checked 1 · outOfTolerance 0",
+          "G5 faces": "faces 6 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 7295B · steps 3440B · stepsMd 520B · preview 3543B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1157,22 +1399,33 @@
         "infeasible": 3
       },
       "layerOrder": {
-        "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "ok": true,
+        "stage": null,
+        "error": null
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/square-twist.fold (16V / 24E)",
+          "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 9 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 11611B · steps 5718B · stepsMd 551B · preview 3558B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1208,21 +1461,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "presolve",
+        "error": "assign-error"
       },
       "pipeline": {
         "verdict": "FAIL",
         "gates": {
           "G1 input": true,
-          "G2 analyze": true,
+          "G2 analyze": false,
           "G3 kawasaki": true,
-          "G4 maekawa": true,
-          "G5 faces": false,
+          "G4 maekawa": false,
+          "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/waterbomb-base.fold (9V / 16E)",
+          "G2 analyze": "checked 1 · pass 0 · fail 1 (0.0%)",
+          "G3 kawasaki": "checked 1 · outOfTolerance 0",
+          "G4 maekawa": "checked 1 · outOfTolerance 1",
+          "G5 faces": "faces 8 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 8303B · steps 4036B · stepsMd 526B · preview 3583B"
+        },
+        "facesNormalized": true
       }
     },
     {
@@ -1258,21 +1522,32 @@
       },
       "layerOrder": {
         "ok": false,
-        "stage": "import",
-        "error": "face-edge-missing"
+        "stage": "folded-state",
+        "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
-          "G5 faces": false,
-          "G5b overlap": false,
+          "G5 faces": true,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
-        }
+        },
+        "gateDetails": {
+          "G1 input": "/tmp/official-baseline-3cRLUw/folds/waterbomb.fold (432V / 813E)",
+          "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
+          "G3 kawasaki": "N/A (curved)",
+          "G4 maekawa": "N/A (curved)",
+          "G5 faces": "faces 278 · missing 0 · degenerate 0",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
+          "G5c faceOrders": "N/A (no faceOrders)",
+          "G6 deliver": "animation 314699B · steps 153899B · stepsMd 1710B · preview 3520B"
+        },
+        "facesNormalized": true
       }
     }
   ]

@@ -26,6 +26,7 @@ const path = require('path');
 const { runWithFold } = require('./fold-helpers');
 const { computeFaceOrders, inferFaceOrders, dropFacetEdges } = require('../solver/defox');
 const { findFlatFoldableAssignment } = require('../solver/global-flatfold');
+const { normalizeFaces } = require('../utils/normalize-faces');
 
 /** 解析 faceOrders 参数：直接 JSON 串 / JSON 文件路径 / 带 faceOrders 的 .fold */
 function parseFOArg(arg) {
@@ -59,6 +60,10 @@ function registerLayerOrderCommand(program) {
         const side = String(options.side || '+') !== '-';
         const limit = options.limit === undefined ? Infinity : options.limit;
         if (options.dropF) foldData = dropFacetEdges(foldData);
+
+        // faces 不一致（面边不在 edges_vertices）→ 重建面（官方 SVG 转换产物常见）
+        const nf = normalizeFaces(foldData);
+        if (nf.changed) foldData = nf.foldData;
 
         let r;
         const foArg = options.verify || options.fromFo;

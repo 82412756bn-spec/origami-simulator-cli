@@ -120,6 +120,8 @@ function main() {
     row.pipeline = pl.json ? {
       verdict: pl.json.verdict,
       gates: Object.fromEntries((pl.json.gates || []).map((g) => [g.name, !!g.ok])),
+      gateDetails: Object.fromEntries((pl.json.gates || []).map((g) => [g.name, g.detail || ''])),
+      facesNormalized: !!pl.json.facesNormalized,
     } : { fail: true, status: pl.status, err: pl.err };
 
     rows.push(row);

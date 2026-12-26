@@ -31,6 +31,7 @@ const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');
 const { computeFaceOrders } = require('../solver/defox');
 const { findFlatFoldableAssignment } = require('../solver/global-flatfold');
 const { importCreaseFile } = require('../utils/crease-import');
+const { normalizeFaces } = require('../utils/normalize-faces');
 const { generateWebGLHTML } = require('./fold-webgl');
 
 
@@ -76,6 +77,11 @@ function gate(name, ok, detail) {
 async function runPipeline(foldData, inputPath, options = {}) {
   const outputDir = path.resolve(options.outputDir || './pipeline-out');
   fs.mkdirSync(outputDir, { recursive: true });
+
+  // faces 一致性修复（官方 SVG 转换产物常见：面含相邻重复顶点 / 面边不在 edges_vertices）
+  const nf = normalizeFaces(foldData);
+  let facesNormalized = null;
+  if (nf.changed) { foldData = nf.foldData; facesNormalized = nf.report; }
 
   // 可选的「接线」：--auto-solve → 先 solve-mv（M/V 赋值）→ 再 layer-order（faceOrders），
   // 然后把结果交给后面的门（G2–G4 会看到赋值后；G5c 会看到 faceOrders）。
@@ -204,6 +210,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
     ...(three ? { three } : {}),
     ...(threeError ? { threeError } : {}),
     ...(autoSolve ? { autoSolve } : {}),
+    ...(facesNormalized ? { facesNormalized } : {}),
     ...(deliverError ? { deliverError } : {}),
     boundary: 'necessary-conditions only — NOT the 「像不像」 acceptance (see docs/VERIFICATION-BOUNDARIES.md)',
   };
