@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.137.10] - 2026-12-26
+
+### docs(research): 存量研究资料归档（A 方案）— 17 篇副本进 `docs/research/`
+
+- 从外部各处把**核心分析文档副本**归档到 `docs/research/`（统一加 frontmatter `date/source/status`）：
+  - `~/下载/…/research/` 4 篇：`3w2h-plan`(adopted) · `origami-pipeline` · `origami-project-plan` · `origami-survey`
+  - `~/文档/Unbuntu_system/origami-survey/` 3 篇：`11-software-module-survey` · `origami-11-survey` · `origami-software-survey`
+  - consulting `research/` 9 篇：`origami-vision-decision` · `GRADIENT0-RESULTS` · `packaging-line-audit` · `packaging-window` ·
+    `qwen-svg-research-note` · `t066-mature-methods-research` · `t066-tiger-collection-audit` ·
+    `t088-boxpleat-fan-parity-preflight` · `video-stepdiagram-to-crease-pattern-proposal`
+  - `~/文档/Unbuntu_system/research/t066-cp-mv-assignment-postmortem.md` 1 篇
+- `docs/INDEX.md` 新增「已归档副本」表（副本 ↔ 原件）；`docs/research/README.md` 写明「**以 repo 内副本为准**」。
+- 仍留外部（未搬）：`t066-baseline-2026-12-16/`（13M 含图）· `.ai-partner/research/` 9 篇旧研究 · `memory/` · `digest/` · `/tmp/origami-survey/` 源码克隆。
+- doc-check ✅（links 45 · orphan 38 md · research frontmatter 18）。
+
 ## [2.137.9] - 2026-12-26
 
 ### docs: 目标对照（GOALS.md）+ docs/research 增量入口 + doc-check 扩到 10 条

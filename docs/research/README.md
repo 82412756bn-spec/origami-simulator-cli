@@ -32,3 +32,10 @@ status: adopted            # adopted | reference | rejected
 | `adopted` | 已采纳（代码/决断用了它）| 融合表写落点 |
 | `reference` | 只读参考 | — |
 | `rejected` | 研究过但否决（保留结论）| 写清驳回原因 |
+
+## 存量归档（2026-12-26，A 方案）
+
+- 已把**核心分析文档的副本**（17 篇）归档到本目录（`YYYY-MM-DD-…`；frontmatter 的 `source:` 记着原件路径）。
+- **以 repo 内副本为准**；原件在外（`~/下载/…`、`~/文档/…`）只算历史。
+- 原件 → 副本对照表见 `docs/INDEX.md`「已归档副本」。
+- **未搬（留外部）**：`t066-baseline-2026-12-16/`（13M 含图）· `.ai-partner/research/` 9 篇旧研究 · `memory/` · `digest/` · `/tmp/origami-survey/` 源码克隆。

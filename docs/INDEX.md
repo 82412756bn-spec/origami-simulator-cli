@@ -81,6 +81,35 @@
 | 语料（77 件）| `~/文档/Unbuntu_system/goods/origami-examples/` | `docs/CORPUS-HEALTH.md` |
 | 预设缓存（27）| `~/.origami/presets/` | `origami presets sync` |
 
+#### 已归档副本（`docs/research/`，2026-12-26，A 方案）
+
+> 下面这些是**存量的副本**：原件在外部（见 `source:` frontmatter）；**以 repo 内副本为准**。
+> 新增研究资料 → 直接写 `docs/research/`（规范见 [research/README.md](research/README.md)），不用两处。
+
+| 副本（docs/research/）| 原件 |
+|---|---|
+| [2026-12-25-origami-3w2h-plan.md](research/2026-12-25-origami-3w2h-plan.md) | `~/下载/…/research/origami-3w2h-plan.md` |
+| [2026-12-25-origami-pipeline.md](research/2026-12-25-origami-pipeline.md) | `~/下载/…/research/origami-pipeline.md` |
+| [2026-12-25-origami-project-plan.md](research/2026-12-25-origami-project-plan.md) | `~/下载/…/research/origami-project-plan.md` |
+| [2026-12-25-origami-survey.md](research/2026-12-25-origami-survey.md) | `~/下载/…/research/origami-survey.md` |
+| [2026-12-25-origami-11-software-module-survey.md](research/2026-12-25-origami-11-software-module-survey.md) | `~/文档/Unbuntu_system/origami-survey/11-software-module-survey.md` |
+| [2026-12-25-origami-11-survey.md](research/2026-12-25-origami-11-survey.md) | `~/文档/Unbuntu_system/origami-survey/origami-11-survey.md` |
+| [2026-12-25-origami-software-survey.md](research/2026-12-25-origami-software-survey.md) | `~/文档/Unbuntu_system/origami-survey/origami-software-survey.md` |
+| [2026-12-18-gradient0-results.md](research/2026-12-18-gradient0-results.md) | `~/文档/…/consulting/unbuntu-system/research/GRADIENT0-RESULTS-2026-12-18.md` |
+| [2026-12-18-origami-vision-decision.md](research/2026-12-18-origami-vision-decision.md) | `~/文档/…/consulting/…/origami-vision-decision-2026-12-18.md` |
+| [2026-12-15-packaging-line-audit.md](research/2026-12-15-packaging-line-audit.md) | `~/文档/…/consulting/…/packaging-line-audit-2026-12-15.md` |
+| [2026-12-18-packaging-window.md](research/2026-12-18-packaging-window.md) | `~/文档/…/consulting/…/packaging-window-2026-12-18.md` |
+| [2026-12-15-qwen-svg-research-note.md](research/2026-12-15-qwen-svg-research-note.md) | `~/文档/…/consulting/…/qwen-svg-research-note-2026-12-15.md` |
+| [2026-12-16-t066-mature-methods-research.md](research/2026-12-16-t066-mature-methods-research.md) | `~/文档/…/consulting/…/t066-mature-methods-research-2026-12-16.md` |
+| [2026-12-16-t066-tiger-collection-audit.md](research/2026-12-16-t066-tiger-collection-audit.md) | `~/文档/…/consulting/…/t066-tiger-collection-audit-2026-12-16.md` |
+| [2026-12-24-t088-boxpleat-fan-parity-preflight.md](research/2026-12-24-t088-boxpleat-fan-parity-preflight.md) | `~/文档/…/consulting/…/t088-boxpleat-fan-parity-preflight.md` |
+| [2026-12-15-video-stepdiagram-to-crease-pattern-proposal.md](research/2026-12-15-video-stepdiagram-to-crease-pattern-proposal.md) | `~/文档/…/consulting/…/video-stepdiagram-to-crease-pattern-proposal-2026-12-15.md` |
+| [2026-12-25-t066-cp-mv-assignment-postmortem.md](research/2026-12-25-t066-cp-mv-assignment-postmortem.md) | `~/文档/Unbuntu_system/research/t066-cp-mv-assignment-postmortem.md` |
+| [2026-12-26-defox-flat-folder-eval.md](research/2026-12-26-defox-flat-folder-eval.md) | 新写（2026-12-26，adopted）|
+| [research/README.md](research/README.md) | 规范 |
+
+> 仍留在外部、未搬：`t066-baseline-2026-12-16/`（13M，含图）· `.ai-partner/research/` 9 篇旧研究 · `memory/` · `digest/` · `/tmp/origami-survey/` 源码克隆。
+
 ### 参考项目源码（上游）
 
 | 项目 | 位置 / 版本 | 许可 | 用途 |
