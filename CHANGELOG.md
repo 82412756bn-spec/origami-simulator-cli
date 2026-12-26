@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.5] - 2026-12-26
+
+### docs: STATUS 清掉已办事项（oracle / pipeline / tag）+ tag v2.145.4
+
+- `docs/STATUS.md`：缺口 #1 更新（ORIPA 实测 ✅、GUI 网页版 `docs/cp-editor.html`）· P0「faceOrders 无独立 oracle」
+  → ✅ ORIPA 对照一致 · 待决 #4「pipeline 接 solver」已办删掉 · #6 第二 oracle ✅ · #5 发布线（tag v2.143.0 已建）。
+- **tag `v2.145.4`**（annotated，已 push）。
+- e2e 在线尝试：`origamisimulator.org` 当前可达 → `node tests/e2e/run-e2e.js` 跑 >500s 仍未结束（jest `testTimeout=180s`）→ 放弃；
+  仍按 `E2E_OFFLINE=1` 的 11 passed / 9 skipped 记。
+
 ## [2.145.4] - 2026-12-26
 
 ### chore(types): TS 36 → 0 —— 全量 `checkJs` 通过（`tsconfig include = src/**`）

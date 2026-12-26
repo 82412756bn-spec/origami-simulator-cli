@@ -9,7 +9,7 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.145.4 |
+| version | 2.145.5 |
 | commands | 49 |
 | srcFiles | 173 |
 | srcLines | 45080 |
@@ -59,7 +59,7 @@
 
 ## 技术债（TOP）
 
-- **P0**：faceOrders 无独立 oracle
+- **P0**：~~faceOrders 无独立 oracle~~ → ✅ ORIPA 对照一致（v2.145.1，见 docs/research/2026-12-26-oripa-cli-verification.md）
 - **P1**：e2e 9 skipped（网络）· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
 - **P2**：`computeJunctions` 点 flaps 返回 0 · vendor 手转需维护
 
@@ -70,9 +70,8 @@
 | 1 | 12 周路线重排（`src/types` 已建 v2.138.0；`src/input` / `src/output` 未建）|
 | 2 | Akitaya CSP 做不做 |
 | 3 | dinosaur-cp 36 顶点处置（补线 / 接受 / 弃 layout）|
-| 4 | 是否把 `solve-mv` / `layer-order` 接进 pipeline |
-| 5 | 发布线：tag `v2.127.0` vs `2.137.5`（T-087 blocked）|
-| 6 | 第二 oracle（ORIPA / Origami Simulator）验 faceOrders 语义 |
+| 5 | 发布线：tag `v2.143.0` / v2.145.4 已建；后续发版节奏（T-087 blocked）|
+| 6 | ~~第二 oracle~~ → ✅ v2.145.1 ORIPA 对照一致 |
 
 ## 相关出口
 
