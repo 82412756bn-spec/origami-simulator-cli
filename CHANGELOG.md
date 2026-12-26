@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.161.0] - 2026-12-26
+
+### chore(diag): cell:precision-error 调查（A 选项）—— 排除 eps / 微小边 / 非相邻共线重叠；根因未定
+
+- 给 `X.L_eps_2_V_EV_EL` 打日志（cranes iter2）：eps 1.9e-5 → 1.1e-12 每次 V=0 → 不是 eps 问题，
+  而是函数末尾 `if (T.length != 0) return [[],[],[]]`（线段扫描有残留）
+- 排除：微小边（minLen 0.001/0.01/0.05/0.2 丢边；0.001 仍 precision-error，更大退回 vf-undefined）；
+  `dedupeVertices` eps 1e-3..0.1；非相邻 collinear-overlap（classifySegmentPair 计数 = 0）
+- 结论：根因未定（在 DEFOX 扫描残留里，下一步需在 T 树打日志）
+- docs/OFFICIAL-BASELINE.md 增「cell:precision-error 调查」段
+- 无功能改动；指标不变（layer-order 4/25 · --search 6/25 · pipeline 19/25 · auto-solve 21/25）
+- 108 suites / 1170 tests 全过 · doc-check ✅ · v2.161.0
+
 ## [2.160.0] - 2026-12-26
 
 ### feat(baseline): 加 layer-order --search 维度 → 6/25（无 search 4/25）

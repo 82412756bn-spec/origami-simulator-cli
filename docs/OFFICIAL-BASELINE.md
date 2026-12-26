@@ -130,3 +130,15 @@ node scripts/official-baseline.js --twice
 
 其他试过：`dedupeVertices`（eps 1e-3 / 1e-2 / 0.05 / 0.1）+ rebuild → 仍是这三类之一（cranes eps 0.01 → presolve assign-error）；
 DEFOX 的 constraints 阶段错误对象里带 `stack` 字段（前 6 行）便于以后定位
+
+### cell:precision-error 调查（2026-12-26，A 选项）
+
+对象：cranes（iter2 rebuild 后）· lang-cardinal（iter3 后）等。
+
+- 给 `X.L_eps_2_V_EV_EL` 打日志（cranes iter2）：从 eps 1.9e-5 一路降到 1.1e-12，**每一次都 V=0**
+  → 不是 eps 选得不对，而是 `L_eps_2_V_EV_EL` 末尾 `if (T.length != 0) return [[],[],[]]`（线段扫描有残留）
+- 不是「微小边」：cranes iter2 有 5 条 <1e-3 的边（min 1.49e-4），按 minLen 0.001/0.01/0.05/0.2 丢边
+  → 0.001 仍 precision-error，更大的阈值退回到 vf-undefined；`dedupeVertices` eps 1e-3..0.1 亦无效
+- 不是「非相邻共线重叠」：复算 classifySegmentPair → 非相邻 collinear-overlap = **0**
+  （56 个 collinear-overlap 全是共享端点的相邻共线边 —— 直线被细分，属正常）
+- 结论：**根因未定**（在 DEFOX `L_eps_2_V_EV_EL` 的扫描残留里）；下一步需在 T 树上打日志看残留的是哪条线
