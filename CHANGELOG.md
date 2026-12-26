@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.148.1] - 2026-12-26
+
+### docs: COMMAND-REFERENCE 补新命令 + README 本地模拟器用法
+
+- `docs/COMMAND-REFERENCE.md` 新增：`import`（.svg/.cp → FOLD）· `cp`（最小 CP 编辑器）· `pipeline`（8 门 + `--auto-solve`/`--search`/`--three`/`--video`）·
+  `piece-match` · `sim-serve`。
+- `README.md`：新增「本地 OrigamiSimulator（v2.146.0）」用法（`~/.origami/simulator` · `sim-serve` ·
+  `ORIGAMI_SIM_BASE/DIR/PORT`）；更新「已知约束」里过时的「仍要打开 origamisimulator.org」说法。
+- v2.148.1。
+
 ## [2.148.0] - 2026-12-26
 
 ### feat(deliver): 分步解说稿 `steps.md`（G-OUTPUT-DELIVER done）+ G-* 定档

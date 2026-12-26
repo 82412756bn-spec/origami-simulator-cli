@@ -529,3 +529,47 @@ origami deliver <file.fold> [options]
 用 vendored DEFOX flat-folder（`src/solver/defox/`）求面层顺序 `faceOrders`（`[[f,g,±1]]`，FOLD v1.2）。
 前置：几何合法 + M/V 已赋（先 `solve-mv`）。`--from-fo` 部分 FO → 补全；`--verify` 用 CSP 校验给定 FO
 （矛盾 → exit 1）。`--json` 的 `<json>` 可为内联 JSON / `.json` 文件 / 带 faceOrders 的 `.fold`。
+
+---
+
+## import - `.svg` / `.cp` → FOLD（v2.138.0）
+
+`origami import <file.svg|file.cp> [-o out.fold] [--json]`
+
+- `.svg`：generate 写的那种（`<g id="creases">` + 彩色 stroke：红 M · 蓝 V · 黑 B · 灰 F）
+- `.cp`：ORIPA / DEFOX 文本格式（`type x1 y1 x2 y2`，type 0=U 1=B 2=M 3=V 4=F）
+- 导入后 T-split → `extractPlanarFaces` 补面
+
+## cp - 最小 CP 编辑器（v2.143.0）
+
+```
+origami cp new [--size 1] [-o out.fold]
+origami cp line <file> --from x,y --to x,y [--assign M|V|B] [-o out.fold]
+origami cp bisector <file> --vertex n --edges a,b [--assign V] [-o out.fold]
+origami cp finalize <file> [-o out.fold]
+```
+
+## pipeline - 8 门验证管线 / 三段串联（v2.137.15+）
+
+`origami pipeline [file] [--pattern <name>] [-o out-dir] [--frames n] [--steps n] [--auto-solve] [--search] [--three] [--video] [--json]`
+
+- 输入：`.fold` / `.svg` / `.cp`（v2.138.0 起）
+- `--auto-solve`：先 solve-mv → layer-order 再跑门
+- `--search`：layer-order 失败时用 global-flatfold 搜替代 M/V 赋值
+- `--three`：额外写 `<name>.3d.html`（Three.js 3D，含帧动画）
+- `--video`：deliver 时额外出 mp4（Playwright + FFmpeg）
+- 8 门：G1 input · G2 analyze · G3 kawasaki · G4 maekawa · G5 faces · G5b overlap · G5c faceOrders · G6 deliver
+
+## piece-match - 轮廓 → 最像的折纸形状（v2.137.14）
+
+`origami piece-match <outline.json> --library <candidates.json> [--top 20] [--angle-step 10] [--grid 64] [--json]`
+
+（OrigamiPieceFinder 移植；`--library` 可用 `scripts/opfinder-db-to-json.py` 从 opfinder `.db` 导出）
+
+## sim-serve - 本地 OrigamiSimulator（v2.146.0）
+
+`origami sim-serve [--check] [--port <n>]`
+
+- `--check`：打印 `~/.origami/simulator` 是否存在、当前 base URL
+- 默认：起本地静态服务器（前台，Ctrl+C 退出）
+- env：`ORIGAMI_SIM_BASE` / `ORIGAMI_SIM_DIR` / `ORIGAMI_SIM_PORT`

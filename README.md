@@ -30,6 +30,20 @@ npm install -g github:82412756bn-spec/origami-simulator-cli
 npx playwright install chromium   # 需要截图 / 录屏 / 渲染时才用得上
 ```
 
+**可选：本地 OrigamiSimulator（v2.146.0，离线 / 更快）**
+
+把 OrigamiSimulator 静态站（MIT，含 `index.html`）放到 `~/.origami/simulator/` 后，
+所有浏览器命令会自动走本地 `http://127.0.0.1:8765/`（**不再访问 origamisimulator.org**）：
+
+```bash
+origami sim-serve --check        # 看本地站是否存在、当前 base URL
+origami sim-serve                # 手动起本地静态服务器（默认 8765）
+```
+
+- 目录 / 端口 / 整站替换：`ORIGAMI_SIM_DIR` · `ORIGAMI_SIM_PORT` · `ORIGAMI_SIM_BASE`
+- 没有本地站时回落到 `https://origamisimulator.org/`
+- 来源：amandaghassaei/OrigamiSimulator（MIT）；本地副本里的 Google Analytics gtag 已删
+
 > **只通过 GitHub 分发，不发 npm**（2026-11-26 决策，理由见 `docs/RELEASE-CHECKLIST.md`）。
 > 安装用 `npx github:82412756bn-spec/origami-simulator-cli`，或下载 GitHub Releases 里的
 > tgz（`npm install -g ./origami-simulator-cli-2.47.3.tgz`）。
@@ -236,9 +250,9 @@ npm run test:e2e:browser   # e2e · Playwright 车道
 
 ## 已知约束
 
-- **preset 缓存只消除「资源」这一层依赖，不消除「模拟器本体」**：`load` / `screenshot`
-  仍要打开 `origamisimulator.org` 加载网页应用。缓存防的是「站点可达但资源路径变了 / 个别资源拿不到」
-  （27 个 preset 的 SVG/FOLD 实测分散在 `/assets/<file>`，根路径是 404），**不是「整站下线也能用」**。
+- **v2.146.0 起**：本地 `~/.origami/simulator/` 存在时，`load` / `screenshot` 等浏览器命令走本地
+  `http://127.0.0.1:8765/`（不再访问 origamisimulator.org）；没有本地站才回落线上。
+  preset 缓存（`~/.origami/presets/`）仍在，防「站点可达但资源路径变了 / 个别资源拿不到」。
 - 27 个 preset 里 **25 个是 `.svg`、2 个是 `.fold`**（`box-pleat-tess` / `box-pleat-pyramid`），
   缓存按扩展名分别校验 —— 路径错时站点会返回 200 的 HTML 错误页，校验能挡住。
 
