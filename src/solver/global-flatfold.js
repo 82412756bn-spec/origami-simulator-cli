@@ -57,9 +57,9 @@ function localVars(foldData) {
 function findFlatFoldableAssignment(foldData, options = {}) {
   const limitSolutions = options.limitSolutions || 200;
   const vars = localVars(foldData);
-  const E = (foldData.edges_vertices || []).length;
+  const E = ((/** @type {any} */ (foldData)).edges_vertices || []).length;
   const edgeVal = new Array(E).fill(null);
-  const baseAssign = foldData.edges_assignment || [];
+  const baseAssign = (/** @type {any} */ (foldData)).edges_assignment || [];
 
   let tried = 0;
   let found = null;

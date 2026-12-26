@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.2] - 2026-12-26
+
+### chore(types): TS 119 → 95（JSDoc 补字段 + 类型收窄）
+
+- `boxpleat/assignment.js`：`analyzeVertex` 返回补 `boundary` · `solveAssignment` options 补 `relaxUnsatisfiable` ·
+  返回补 `infeasibleVertices` / `selfCheck`。
+- `solver/defox/index.js`：`computeFaceOrders` 的 `@returns` 写成可判别联合（`ok: true` / `ok: false` 两分支带各自字段）。
+- `commands/pipeline.js` / `solver/global-flatfold.js`：给 TS 收窄失败处加 `/** @type {any} */` cast。
+- 全量 `checkJs`：**119 → 95 errors**；抽查 26 测试通过；srcLines 45,061 · v2.145.2。
+
 ## [2.145.1] - 2026-12-26
 
 ### docs: ORIPA faceOrders 对齐成功（oracle 验证通过）；TS 133 → 119

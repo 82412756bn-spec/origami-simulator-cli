@@ -139,7 +139,14 @@ function remapFO(FOraw, map, useRemap) {
  * @param {boolean} [options.side=true]   DEFOX 的 side 开关（== doc 的 + / - 面）
  * @param {number}  [options.limit=Infinity] 每个分量最多返回多少个解（Infinity = 全部）
  * @param {boolean} [options.remapFaces=true] 把 FO 的 face id 映射回输入 faces_vertices 下标
- * @returns {{ok:boolean, stage?:string, error?:string, ...}}
+ * @returns {({
+ *   ok: true, faceOrders: number[][], faceOrdersRaw?: number[][], faceMap?: object|null,
+ *   unmapped?: number|null, facesUsed?: number, numSolutions?: string,
+ *   perComponentSolutions?: number[], components?: number
+ * } | {
+ *   ok: false, stage?: string, error?: string, detail?: string, undefVf?: number,
+ *   constraint?: string, faces?: number[], conflict?: any, component?: any
+ * })}
  */
 function computeFaceOrders(foldData, options = {}) {
   const limit = options.limit === undefined ? Infinity : options.limit;

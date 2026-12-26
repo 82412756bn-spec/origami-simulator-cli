@@ -40,7 +40,7 @@ function loadPipelineInput(filePath) {
   const ext = path.extname(filePath).toLowerCase();
   if (ext === '.svg' || ext === '.cp') {
     const r = importCreaseFile(filePath, text, {});
-    if (!r.ok) throw new Error(`import failed: ${(r.errors || []).join('; ')}`);
+    if (!r.ok) throw new Error(`import failed: ${((/** @type {any} */ (r)).errors || []).join('; ')}`);
     return { foldData: r.foldData, imported: { from: ext.slice(1), stats: r.stats } };
   }
   return { foldData: JSON.parse(text), imported: null };
@@ -93,7 +93,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
         fo = { ok: true, faceOrders: s.faceOrders };
         search = { ok: true, tried: s.tried };
       } else {
-        search = { ok: false, tried: s.tried, reason: s.reason };
+        search = { ok: false, tried: s.tried, reason: /** @type {any} */ (s).reason };
       }
     }
     if (fo.ok) foldData = { ...foldData, faceOrders: fo.faceOrders };
@@ -101,7 +101,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
       mv: { feasible: mv.feasible, reason: mv.reason, assigned: mv.stats.edgesAssigned, total: mv.stats.edgesTotal },
       faceOrders: fo.ok
         ? { ok: true, count: fo.faceOrders.length }
-        : { ok: false, stage: fo.stage, error: fo.error },
+        : { ok: false, stage: /** @type {any} */ (fo).stage, error: /** @type {any} */ (fo).error },
       ...(search ? { search } : {}),
     };
   }

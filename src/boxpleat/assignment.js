@@ -89,7 +89,7 @@ function incidentEdges(cp) {
  * @param {number[]} inc 当前顶点的所有关联边
  * @param {number[]} angles 每个边的射线角
  * @param {Object} cp
- * @returns {{ creaseEdges:number[], flatEdges:number[], sectors:number[], order:number[] }}
+ * @returns {{ creaseEdges:number[], flatEdges:number[], sectors:number[], order:number[], boundary?:boolean }}
  */
 function analyzeVertex(vIdx, inc, angles, cp) {
   // 纸边相邻的顶点是边界顶点 → 局部平折定理不适用（与 fold-analyzer 同口径）
@@ -223,12 +223,15 @@ function combinations(arr, k) {
  * @param {Object} [options]
  * @param {boolean} [options.useLocalRules=true] 是否启用 Big-Little-Big
  * @param {number} [options.nodeLimit=200000] 回溯节点上限
+ * @param {boolean} [options.relaxUnsatisfiable=true] 放松不可行顶点约束（默认 true）
  * @returns {{
  *   feasible: boolean,
  *   reason: string,
  *   assignments: string[],
  *   edgeValues: number[],
  *   vertices: Array<Object>,
+ *   infeasibleVertices: Array<{vertex:number, reason:string}>,
+ *   selfCheck: Array<Object>,
  *   stats: Object
  * }}
  */
