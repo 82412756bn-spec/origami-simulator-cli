@@ -1,3 +1,4 @@
+/** @typedef {import('commander').Command} Command */
 /**
  * Analyze Command v2
  * Local FOLD file analysis with real origami math
@@ -478,4 +479,3 @@ function printReport(filePath, result, options) {
 }
 
 module.exports = { registerAnalyzeCommand };
-module.exports.registerAnalyzeCommand = registerAnalyzeCommand;

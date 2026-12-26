@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.145.1] - 2026-12-26
+
+### docs: ORIPA faceOrders 对齐成功（oracle 验证通过）；TS 133 → 119
+
+- **ORIPA 对照达成**：读 ORIPA 源码 `FoldedModelElementConverter.toFaceOrders`（`g.isFaceFront()` 为假时翻号）+
+  用折叠后 `faces_vertices` 的 signed area 当 `isFaceFront` 代理 → 24 种 face 置换里找到匹配
+  （`frontPositive=true`，perm `[2,1,0,3]`）→ **6/6 与我们的 `layer-order` 一致** → 更新 ORIPA 研究笔记。
+- **TS 133 → 119**：删 13 行冗余 `module.exports.X = X`（TS2309）· 4 个文件加
+  `/** @typedef {import('commander').Command} Command */`。
+- 测试抽样 20 通过（pipeline / cp-edit / crease-import）；srcLines 45,051 · v2.145.1。
+
 ## [2.145.0] - 2026-12-26
 
 ### chore(types): 336 → 133 —— 78 个 vendor/port 文件加 `// @ts-nocheck`；ORIPA faceOrders 对照排查

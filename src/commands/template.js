@@ -602,4 +602,3 @@ async function deliverTemplate(name, options) {
 
 module.exports = { registerTemplateCommand };
 
-module.exports.registerTemplateCommand = registerTemplateCommand;

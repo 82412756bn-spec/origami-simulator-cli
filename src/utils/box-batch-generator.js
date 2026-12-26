@@ -147,4 +147,3 @@ class BoxBatchGenerator {
 }
 
 module.exports = { BoxBatchGenerator };
-module.exports.BoxBatchGenerator = BoxBatchGenerator;

@@ -359,6 +359,3 @@ function autoDetectBindings(dirPath, options = {}) {
 }
 
 module.exports = { FaceBinding, detectFaceFromFilename, autoDetectBindings };
-module.exports.FaceBinding = FaceBinding;
-module.exports.detectFaceFromFilename = detectFaceFromFilename;
-module.exports.autoDetectBindings = autoDetectBindings;

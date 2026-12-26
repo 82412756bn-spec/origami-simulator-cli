@@ -202,4 +202,3 @@ class DielineSVGExporter {
 }
 
 module.exports = { DielineSVGExporter };
-module.exports.DielineSVGExporter = DielineSVGExporter;

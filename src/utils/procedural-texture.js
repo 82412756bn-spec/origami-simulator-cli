@@ -506,4 +506,3 @@ class ProceduralTextureGenerator {
 }
 
 module.exports = { ProceduralTextureGenerator };
-module.exports.ProceduralTextureGenerator = ProceduralTextureGenerator;

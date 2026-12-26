@@ -288,4 +288,3 @@ function listAngles() {
 }
 
 module.exports = { registerRenderCommand };
-module.exports.registerRenderCommand = registerRenderCommand;

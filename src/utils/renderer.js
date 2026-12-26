@@ -309,5 +309,3 @@ class BatchRenderSettings {
 }
 
 module.exports = { Renderer, BatchRenderSettings };
-module.exports.Renderer = Renderer;
-module.exports.BatchRenderSettings = BatchRenderSettings;

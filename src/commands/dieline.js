@@ -1,3 +1,4 @@
+/** @typedef {import('commander').Command} Command */
 /**
  * Dieline Command
  * Parse and convert packaging dieline files (PDF/EPS/AI/SVG) to FOLD format
@@ -302,4 +303,3 @@ async function dielineInfo(inputFile, options) {
 }
 
 module.exports = { registerDielineCommand };
-module.exports.registerDielineCommand = registerDielineCommand;

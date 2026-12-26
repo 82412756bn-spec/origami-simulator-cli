@@ -1,3 +1,4 @@
+/** @typedef {import('commander').Command} Command */
 /**
  * Generate Command (v2.47.4)
  *

@@ -1,3 +1,4 @@
+/** @typedef {import('commander').Command} Command */
 /**
  * Bind Command
  * Bind artwork images to faces of a folded model
@@ -355,4 +356,3 @@ function generateOutputPath(inputPath) {
 }
 
 module.exports = { registerBindCommand };
-module.exports.registerBindCommand = registerBindCommand;
