@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.168.0] - 2026-12-27
+
+### docs(research): 深挖 Origamizer 0.47 / Freeform Origami 1.1 / Origami Editor 3D 1.3.5
+
+- 新增 `docs/research/2026-12-27-three-origami-tools-deepdive.md`（reference；INDEX 加行）
+- 原版三家都是闭源（Origamizer Win32 0.47 / Freeform Java / OE3D Java）；汉化包 gitee 只有 exe 或 404
+- 找到 **Origamizer 的开源复现**（GitHub API 实测）：
+  - `MFSaavedra/open-origamizer`（C++20·GPL-3·74 文件·2026-11）：mesh / cut / molecules / layout（TVCG10 §6 两步映射，HiGHS LP/QP）/ check
+  - `KoyanoBunsho/mac_origamizer_open`（Python·MIT·99 文件·2026-12）：geometry / mesh / unfold / molecules / single_sheet / surface_wrap / tucking / exporters / GUI
+  - `susiDX/Origamizer`（Python·2019·6 文件）
+- Freeform Origami / Origami Editor 3D：GitHub 无源码实现 → 只到功能清单层
+- v2.168.0
+
 ## [2.167.0] - 2026-12-26
 
 ### chore(diag): 坐标量化（round 2 位）实验 —— 未成功；1e-3 近邻是 DEFOX 交点不是输入顶点
