@@ -47,14 +47,14 @@ function faceEdgeStats(foldData) {
  * @param {Object} foldData
  * @returns {{foldData:Object, changed:boolean, report:Object}}
  */
-function normalizeFaces(foldData) {
+function normalizeFaces(foldData, options = {}) {
   const before = faceEdgeStats(foldData);
   if (before.missing === 0 && before.degenerate === 0) {
     return { foldData, changed: false, report: { before, after: before } };
   }
 
   let f = foldData;
-  const cross = splitCreasesAtCrossings(f);
+  const cross = splitCreasesAtCrossings(f, options);
   if (cross && cross.foldData) f = cross.foldData;
   const ts = splitEdgesAtVertices(f);
   if (ts && ts.foldData) f = ts.foldData;

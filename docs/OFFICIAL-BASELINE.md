@@ -200,3 +200,25 @@ Origami/flappingBird · Tessellations/FTpoly7（G5b）· Tessellations/langWedge
 
 **新增的失败类**（25 例里没出现）：`Curved/Treble_Clef` · `Curved/wavy_pleats` → G5 faces + G6 deliver 挂（另有 doc/hinges in 84）。
 84 例 vs 77 例（不是包含关系）：assets 独有 10 个（`doc/` 6 · `needsCollisions/` 2 · `Tessellations/` 2）· goods 独有 3 个（`miura_v3` · `test_bird_base_v5` · `test_miura_v5`）→ 交集 74。84 比 77 多出 `doc/cuts`（G5b FAIL）与 `doc/hinges`（G2/G3/G5b FAIL）两个 FAIL。
+
+### 拆交点近邻顶点阈值实验（v2.165.0，未成功）
+
+实现：`splitCreasesAtCrossings(foldData, { nearVertexTolerance })`（`normalizeFaces(foldData, options)` 透传）。
+交点落在已有顶点（原顶点 + 已新建）该距离内 → 直接用那个顶点，不新建。默认 0（行为不变）。
+
+cranes 实测（55 crossings，交点距最近顶点 1.49e-4 … 1.44e-3）：
+
+| tol | 结果（normalize → rebuild×4） |
+|---|---|
+| 0（=现状） | vf-undefined（不进 rebuild 时）/ precision-error（rebuild 后） |
+| 1e-3 · 2e-3 | cell:precision-error |
+| 5e-3 | cell:Cannot read properties of undefined |
+| 1e-2 | folded-state:vf-undefined |
+| 3e-2 | presolve:assign-error |
+
+另查 77/84 里 precision-error 的 5(+1) 个文件（Polygami/polygami · Squaremaze/cross · helloworld ·
+origamisimulator · Tessellations/reschBarbell · needsCollisions/byu solar driven）：**crossings = 0**，
+normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条路径）；也没有 non-adjacent collinear-overlap。
+
+结论：near-vertex 阈值没有解决问题；precision-error 至少两条路径：
+① cranes 型（拆交点 sliver）· ② grid 型（无 crossings，extractPlanarFaces 重算面后仍残留）。

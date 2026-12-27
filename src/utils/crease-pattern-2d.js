@@ -491,6 +491,9 @@ function checkLocalFlatFoldability(foldData, options = {}) {
  * @param {number} [options.epsilon]
  * @param {number} [options.mergeTolerance] - model units; crossing points closer
  *                                          than this are merged into one vertex
+ * @param {number} [options.nearVertexTolerance] - model units (default 0 = off);
+ *                                          a crossing within this distance of an
+ *                                          existing vertex snaps to that vertex
  * @returns {Object} { foldData, report }
  */
 function splitCreasesAtCrossings(foldData, options = {}) {
@@ -531,6 +534,20 @@ function splitCreasesAtCrossings(foldData, options = {}) {
     return vertices.length + newVertices.length - 1;
   };
 
+  const nearVertexTolerance = options.nearVertexTolerance ?? 0;
+  const findNearestVertex = (pt) => {
+    let best = -1, bestD = nearVertexTolerance;
+    for (let i = 0; i < vertices.length; i++) {
+      const d = Math.hypot(vertices[i][0] - pt[0], vertices[i][1] - pt[1]);
+      if (d <= bestD) { bestD = d; best = i; }
+    }
+    for (let i = 0; i < newVertices.length; i++) {
+      const d = Math.hypot(newVertices[i][0] - pt[0], newVertices[i][1] - pt[1]);
+      if (d <= bestD) { bestD = d; best = vertices.length + i; }
+    }
+    return best;
+  };
+
   for (const crossing of crossings.crossings) {
     // 两条被切的折痕**共享**交点顶点（保持原有的拓扑表示）。
     //
@@ -539,7 +556,9 @@ function splitCreasesAtCrossings(foldData, options = {}) {
     // balanceMountainValley 的结果（实测 birdBase 模板的 Maekawa 从全过变成 12/15）。
     // → 拓扑表示保持原样；交点处的 Kawasaki 问题改由「修正人造边界」间接缓解，
     //   剩余部分属**源文件几何退化**（见 v2.52.0 的 CHANGELOG 与技术决策记录）。
-    const idx = findOrAddVertex(crossing.point);
+    // 近邻顶点吸附（options.nearVertexTolerance > 0 时生效）：交点落在已有顶点近邻内 → 直接用该顶点，不新建
+    const near = nearVertexTolerance > 0 ? findNearestVertex(crossing.point) : -1;
+    const idx = near >= 0 ? near : findOrAddVertex(crossing.point);
     splitPoints[crossing.edge1].push({ t: 0, idx, point: crossing.point });
     splitPoints[crossing.edge2].push({ t: 0, idx, point: crossing.point });
   }

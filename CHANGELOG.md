@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.165.0] - 2026-12-26
+
+### feat(2d): splitCreasesAtCrossings 加 nearVertexTolerance（默认 0）；cranes 实验未成功
+
+- `splitCreasesAtCrossings(foldData, { nearVertexTolerance })`：交点落在已有顶点（原顶点 + 已新建）
+  `≤ tol` 内 → 直接用该顶点不新建；`normalizeFaces(foldData, options)` 透传；**默认 0 = 行为不变**
+- cranes 实验（55 crossings，最近顶点距 1.49e-4…1.44e-3）：tol 1e-3/2e-3 → precision-error · 5e-3 → cell undefined ·
+  1e-2 → vf-undefined · 3e-2 → presolve assign-error —— **没有 OK**
+- 77/84 里 precision-error 的 5(+1) 文件（Polygami/polygami · Squaremaze/cross/helloworld/origamisimulator ·
+  Tessellations/reschBarbell · needsCollisions/byu solar driven）**crossings = 0** → 与拆交点无关（另一路径）
+- 结论：precision-error 至少两条路径；near-vertex 阈值未解决
+- 测试：tests/unit/crease-pattern-near-vertex.test.js（3 例：默认新建 · tol=1e-3 吸附 · tol=1e-9 仍新建）→ 109 suites / 1173 tests 全过
+- docs/OFFICIAL-BASELINE.md 增「拆交点近邻顶点阈值实验」段；指标不变 · v2.165.0
+
 ## [2.164.0] - 2026-12-26
 
 ### feat(baseline): --corpus 扩展到官方 77 / 84 例
