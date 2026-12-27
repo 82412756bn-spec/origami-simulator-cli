@@ -109,3 +109,50 @@ status: reference
 - `https://gitee.com/api/v5/repos/wenchengzhiyi/origamizer-zh/git/trees/master?recursive=1`（仅 exe + 文档）
 - `https://gitee.com/api/v5/repos/wenchess/Freeform-Origami-zh` → 404
 - 本地旧调研：`docs/research/2026-12-25-origami-11-software-module-survey.md` §2.3 / §2.5（当时只记了「闭源」）
+
+## 6. Origamizer 0.47 原版实物（/home/rayna/下载/Origamizer047，2026-12-27 实测）
+
+- 目录：`Origamizer.exe`（2,415,104 B · 2008-08-29）· `Model/`（8 个 .obj）· `Readme/`（Readme.html + 截图）
+- `file`：PE32 GUI Intel 80386 (MS Windows)；PE imports：KERNEL32 USER32 GDI32 comdlg32 ADVAPI32 SHELL32 ole32 COMCTL32 **OPENGL32 GLU32**
+- `strings -el`（UTF-16）里有 **wxWidgets** 类名（wxEvtHandler/wxSplitterWindow/wxListView…）→ GUI 是 wxWidgets + OpenGL
+- 没有 wine（`which wine` 为空）→ 本机跑不了 exe（只能静态看）
+
+### 6.1 Readme 写的工作流（菜单）
+
+| 步骤 | 菜单/工具 | 说明 |
+|---|---|---|
+| 输入 | File → Open / D&D | Wavefront OBJ，必须单流形多边形网格 |
+| 剪开成圆盘 | Tool → Flood（重算）/ Cut（增删改纸边）| 自动把网格剪成拓扑圆盘（polygonal schema）|
+| 展开 | Model → Develop | 自动算初始布局（**迭代优化**）；不收敛可再 Develop 一次 |
+| 足够条件 | System → Angle Condition | 勾上 → 按**充分条件**定布局（不是必要条件）|
+| CP 生成 | System → Crease Pattern Generation | 显示折痕（绿色四边形 = tuck 可能穿过后面的面）|
+| 交互 | Tool → Move / Explode / Split / Cut / Flood | 拖面、胖瘦 tuck、split 过宽 tuck、改纸边 |
+| 输出 | File → SaveAs | DXF |
+
+历史：0.43 (2008-05-26) → 0.47 (2008-08-29：「fixed problems in importing obj from wing3D」)。
+
+### 6.2 exe 字符串里露出的算法线索（UTF-16）
+
+- `Penalty for Angle Condition (2D and 3D)` · `Avoid Intersection Penalty` → 布局是**罚函数/迭代优化**（对应论文 §6）
+- `Split too wide edge tucks according to 2D width condition` · `Split Edge Tucking Molecule (ETM)` → ETM + 过宽 tuck 的 split（sink fold）
+- `Draw Tuck Proxy` / `Draw Real Tuck` · `Draw Edges of the 3D model` → 3D 视图里的 tuck 代理/真实几何
+- `Flood from a face` → 对偶于 open-origamizer 的 cut（root face + 广度优先）
+- `Crease Pattern On/Off` `Ctrl-G` · `Develop Facets` `Ctrl-D` · `Explode Model` `E` · `Cut selection`
+
+### 6.3 自带的 Model（8 个 .obj，Wavefront OBJ；bell8x8 头部写 `# Created by Metasequoia`）
+
+| 文件 | V | F |
+|---|---:|---:|
+| bell8x8.obj | 81 | 64 |
+| bunny170.obj | 171 | 327 |
+| donut.obj | 128 | 128 |
+| double_donut.obj | 238 | 240 |
+| hypar8x8.obj | 81 | 64 |
+| mask3_eye.obj | 119 | 192 |
+| test_surface_triang.obj | 289 | 512 |
+| 'ô╩8x8.obj'（文件名乱码；cp932 下 ﾃｴ笊ｩ） | 81 | 64 |
+
+### 6.4 对照结论
+
+- 原版 0.47 的菜单/流程 = 论文 TVCG10 的流水线（cut→develop（迭代优化 + 罚函数）→CP→split tuck）—— 与 `open-origamizer` 的 cut/molecules/layout 三段对上号
+- 原版比 open 实现多了交互式「Explode / Split ETM / Move」；open 实现做了 M1–M2 的布局（LP/QP + HiGHS），并未覆盖交互

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.169.0] - 2026-12-27
+
+### docs(research): Origamizer 0.47 原版实物实测（/home/rayna/下载/Origamizer047）
+
+- exe 2.4MB 2008-08-29 PE32 GUI · imports OPENGL32/GLU32 · 字符串里有 wxWidgets 类名
+- Readme 工作流：Open OBJ → Flood/Cut（剪盘）→ Develop（迭代优化）→ Angle Condition（充分条件）→ CP Generation → Split ETM → DXF
+- exe UTF-16 字符串：Penalty for Angle Condition (2D and 3D) · Avoid Intersection Penalty · Split too wide edge tucks according to 2D width condition · Draw Tuck Proxy/Real Tuck · Flood from a face
+- Model/ 8 个 .obj（bell8x8 81V/64F · bunny170 171V/327F · donut 128V/128F · double_donut 238V/240F · hypar8x8 81V/64F · mask3_eye 119V/192F · test_surface_triang 289V/512F · 乱码名 81V/64F）
+- 无 wine → 跑不了 exe，只静态看；docs 加「6. Origamizer 0.47 原版实物」段 · v2.169.0
+
 ## [2.168.0] - 2026-12-27
 
 ### docs(research): 深挖 Origamizer 0.47 / Freeform Origami 1.1 / Origami Editor 3D 1.3.5
