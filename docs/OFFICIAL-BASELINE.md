@@ -14,11 +14,11 @@
 | validate 通过 | 25/25 |
 | kawasaki（有检查的 17 个文件） | 全过 8 · 合计 809/891 |
 | maekawa（有检查的 20 个文件） | 全过 9 · 合计 866/1383 |
-| solve-mv feasible | 5/25 |
+| solve-mv feasible | 6/25 |
 | layer-order ok | 4/25 |
 | layer-order `--search` ok | 6/25 |
 | pipeline PASS / FAIL | **20 / 5** |
-| pipeline `--auto-solve` PASS / FAIL | 22 / 3 |
+| pipeline `--auto-solve` PASS / FAIL | 23 / 2 |
 
 ## 各门通过数（pipeline，25 个文件）
 
@@ -188,11 +188,11 @@ snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要�
 | validate | 25/25 | 77/77 | 84/84 |
 | kawasaki 合计通过 | 809/891 | 7913/9307（22 文件全过） | 8823/10562（21 文件全过） |
 | maekawa 合计通过 | 866/1383 | 10201/11651（19 文件全过） | 11506/13231（21 文件全过） |
-| solve-mv feasible | 5/25 | 14/77 | 13/84 |
+| solve-mv feasible | 6/25 | 15/77 | 14/84 |
 | layer-order ok | 4/25 | 11/77 | 11/84 |
 | layer-order --search ok | 6/25 | 14/77 | 13/84 |
 | **pipeline PASS** | 20/25 | 67/77 | 73/84 |
-| pipeline --auto-solve PASS | 22/25 | 68/77 | 74/84 |
+| pipeline --auto-solve PASS | 23/25 | 69/77 | 75/84 |
 
 77 例 FAIL（10）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b，真重叠）·
 Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
@@ -264,3 +264,18 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
   只有 `overlapArea > 1e-9` **且** `overlapArea / min(faceAreaA, faceAreaB) > 1e-10` 才算重叠
   （噪声实测最大 2.65e-12 → 1e-10 留 ~38 倍余量；真重叠 1e-3 或 1.0 远大于它）
 - 结果：pipeline PASS 25例 19→20 · 77例 66→67 · 84例 71→73；auto-solve 21→22 / 67→68 / 72→74
+
+## v2.171.0：奇数度广义 Maekawa（solve-mv 支持奇数价顶点）
+
+- 问题：`boxpleat/assignment.js` 的 `enumerateVertexPatterns` 对奇数度顶点直接判
+  `odd-degree-maekawa-unsatisfiable` → `solve-mv` 对这些顶点一律标 infeasible
+  （kirigami-triangle 有 139 个奇数度顶点 → solve-mv infeasible:139 → 全图 maekawa 0/130 过）
+- 但 FoldAnalyzer 的 `analyzeMaekawa` 对奇数价用的就是广义 Maekawa |M−V|=1（kawasaki test 已锁）→ 两边口径不一致
+- 修：`enumerateVertexPatterns` 奇数度改为 targets = (d+1)/2、（d−1)/2（Kawasaki 只在偶数度查）；
+  self-check 也改成奇数度期望 |M−V|=1
+- 结果：kirigami-triangle solve-mv **feasible: true**（maekawa 270 checked 0 violation，kawasaki 131 checked 0 violation）
+  · `pipeline --auto-solve` PASS
+- 基线：solve-mv feasible 25例 5→6 · 77例 14→15 · 84例 13→14；
+  auto-solve PASS 22→23 / 68→69 / 74→75（pipeline 默认 PASS 不变 20/67/73）
+- ⚠️ 副作用：`layer-order --search` 变慢（奇数度顶点现在有 patterns → 搜索空间变大）——
+  77 例基线整跑从 ~10 min 变 ~42 min（2516s）

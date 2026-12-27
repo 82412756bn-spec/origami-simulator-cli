@@ -154,14 +154,14 @@ function kawasakiCheck(sectors) {
 function enumerateVertexPatterns(info) {
   const d = info.creaseEdges.length;
   if (d === 0) return { patterns: [], reason: 'no-crease' };
-  if (d % 2 !== 0) return { patterns: [], reason: 'odd-degree-maekawa-unsatisfiable' };
-
-  // Kawasaki（几何前提，不依赖赋值）
-  const kawa = kawasakiCheck(info.sectors);
-  if (!kawa.ok) return { patterns: [], reason: `kawasaki-violation(${kawa.deviation.toFixed(4)}deg)` };
+  // 奇数价顶点（剪纸 / 折痕终止）：广义 Maekawa |M − V| = 1，Kawasaki 不适用（偶数价才查 Kawasaki）
+  if (d % 2 === 0) {
+    const kawa = kawasakiCheck(info.sectors);
+    if (!kawa.ok) return { patterns: [], reason: `kawasaki-violation(${kawa.deviation.toFixed(4)}deg)` };
+  }
 
   const patterns = [];
-  const targets = [(d + 2) / 2, (d - 2) / 2];
+  const targets = (d % 2 !== 0) ? [(d + 1) / 2, (d - 1) / 2] : [(d + 2) / 2, (d - 2) / 2];
   for (const mCount of targets) {
     // 枚举所有「恰好 mCount 条为 M」的组合
     const idxs = [];
@@ -406,7 +406,8 @@ function solveAssignment(cp, options = {}) {
       if (edgeValues[e] === M) m++;
       else if (edgeValues[e] === V) v++;
     }
-    selfCheck.push({ vertex: vIdx, M: m, V: v, maekawaOK: Math.abs(m - v) === 2 });
+    const oddDeg = info.creaseEdges.length % 2 !== 0;
+    selfCheck.push({ vertex: vIdx, M: m, V: v, maekawaOK: Math.abs(m - v) === (oddDeg ? 1 : 2) });
   }
   const selfCheckFail = selfCheck.filter((s) => !s.maekawaOK).length;
 

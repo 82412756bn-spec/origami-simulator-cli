@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.171.0] - 2026-12-27
+
+### fix(assignment): 奇数度顶点用广义 Maekawa |M−V|=1 → kirigami-triangle solve-mv 可解
+
+- `enumerateVertexPatterns`：奇数度顶点不再直接判 `odd-degree-maekawa-unsatisfiable`；
+  targets = (d±1)/2；Kawasaki 只在偶数度查；self-check 也改奇数度期望 |M−V|=1
+  （与 FoldAnalyzer.analyzeMaekawa 的口径一致）
+- kirigami-triangle：solve-mv feasible:true（maekawa 270 checked / 0 violation；kawasaki 131 / 0）·
+  `pipeline --auto-solve` PASS
+- 基线：solve-mv feasible 5→6 (25) · 14→15 (77) · 13→14 (84)；
+  auto-solve PASS 22→23 · 68→69 · 74→75；pipeline 默认 PASS 不变（20/67/73）
+- 测试更新：boxpleat-assignment 奇数度用例改为「可解 |M−V|=1」；
+  boxpleat-survivor-baseline 数字 51=51+0（原 43+8）→ 109 suites / 1175 tests 全过
+- ⚠️ 副作用：`layer-order --search` 变慢（77 例基线 2516s）
+- v2.171.0
+
 ## [2.170.0] - 2026-12-27
 
 ### fix(face-overlap): G5b 加相对重叠阈值（浮点 sliver 不再算重叠）

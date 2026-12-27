@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T03:18:58.254Z",
+  "generatedAt": "2026-12-27T11:35:55.372Z",
   "source": "origami_svgs/ (25 official SVGs, sha256 == origamisimulator.org assets)",
   "converter": "/home/rayna/文档/Unbuntu_system/evolution/svg_to_fold.py",
   "files": 25,
@@ -18,7 +18,7 @@
     "totalChecked": 1383,
     "totalWithin": 866
   },
-  "solveMvFeasible": 5,
+  "solveMvFeasible": 6,
   "layerOrderOk": 4,
   "layerOrderSearchOk": 6,
   "pipelineVerdicts": {
@@ -26,8 +26,8 @@
     "FAIL": 5
   },
   "pipelineAutoSolveVerdicts": {
-    "PASS": 22,
-    "FAIL": 3
+    "PASS": 23,
+    "FAIL": 2
   },
   "rows": [
     {
@@ -86,7 +86,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/airplane.fold (24V / 61E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/airplane.fold (24V / 61E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -172,7 +172,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/bird-base.fold (13V / 28E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/bird-base.fold (13V / 28E)",
           "G2 analyze": "checked 5 · pass 4 · fail 1 (80.0%)",
           "G3 kawasaki": "checked 5 · outOfTolerance 0",
           "G4 maekawa": "checked 5 · outOfTolerance 1",
@@ -258,7 +258,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/bistable-curved.fold (40V / 72E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/bistable-curved.fold (40V / 72E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -344,7 +344,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/boat-base.fold (14V / 25E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/boat-base.fold (14V / 25E)",
           "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 4 · outOfTolerance 0",
           "G4 maekawa": "checked 4 · outOfTolerance 0",
@@ -402,8 +402,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:92",
-        "infeasible": 92
+        "reason": "infeasible-vertices:89",
+        "infeasible": 89
       },
       "layerOrder": {
         "ok": false,
@@ -430,7 +430,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/cranes.fold (129V / 205E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/cranes.fold (129V / 205E)",
           "G2 analyze": "N/A (curved: 30 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -516,7 +516,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/flapping-bird.fold (30V / 53E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/flapping-bird.fold (30V / 53E)",
           "G2 analyze": "checked 14 · pass 8 · fail 6 (57.1%)",
           "G3 kawasaki": "checked 14 · outOfTolerance 6",
           "G4 maekawa": "checked 14 · outOfTolerance 6",
@@ -574,8 +574,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:47",
-        "infeasible": 47
+        "reason": "infeasible-vertices:39",
+        "infeasible": 39
       },
       "layerOrder": {
         "ok": false,
@@ -602,7 +602,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/flat-crane.fold (64V / 133E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/flat-crane.fold (64V / 133E)",
           "G2 analyze": "checked 42 · pass 42 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 42 · outOfTolerance 0",
           "G4 maekawa": "checked 42 · outOfTolerance 0",
@@ -660,8 +660,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:428",
-        "infeasible": 428
+        "reason": "infeasible-vertices:426",
+        "infeasible": 426
       },
       "layerOrder": {
         "ok": false,
@@ -688,7 +688,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/flower-tower.fold (513V / 821E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/flower-tower.fold (513V / 821E)",
           "G2 analyze": "N/A (curved: 62 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -774,7 +774,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/frog-base.fold (30V / 60E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/frog-base.fold (30V / 60E)",
           "G2 analyze": "checked 10 · pass 8 · fail 2 (80.0%)",
           "G3 kawasaki": "checked 10 · outOfTolerance 1",
           "G4 maekawa": "checked 10 · outOfTolerance 2",
@@ -832,8 +832,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:350",
-        "infeasible": 350
+        "reason": "infeasible-vertices:238",
+        "infeasible": 238
       },
       "layerOrder": {
         "ok": false,
@@ -860,7 +860,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/huffman-extruded.fold (991V / 1625E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/huffman-extruded.fold (991V / 1625E)",
           "G2 analyze": "N/A (curved: 14 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -918,8 +918,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:2",
-        "infeasible": 2
+        "reason": "infeasible-vertices:1",
+        "infeasible": 1
       },
       "layerOrder": {
         "ok": false,
@@ -946,7 +946,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/hypar.fold (98V / 284E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/hypar.fold (98V / 284E)",
           "G2 analyze": "checked 44 · pass 44 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 44 · outOfTolerance 0",
           "G4 maekawa": "checked 44 · outOfTolerance 0",
@@ -1003,9 +1003,9 @@
         "out": 148
       },
       "solveMv": {
-        "feasible": false,
-        "reason": "infeasible-vertices:139",
-        "infeasible": 139
+        "feasible": true,
+        "reason": "ok",
+        "infeasible": 0
       },
       "layerOrder": {
         "ok": false,
@@ -1032,7 +1032,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/kirigami-triangle.fold (291V / 900E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/kirigami-triangle.fold (291V / 900E)",
           "G2 analyze": "checked 130 · pass 0 · fail 130 (0.0%)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 130 · outOfTolerance 130",
@@ -1044,18 +1044,18 @@
         "facesNormalized": true
       },
       "pipelineAutoSolve": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
-          "G2 analyze": false,
+          "G2 analyze": true,
           "G3 kawasaki": true,
-          "G4 maekawa": false,
+          "G4 maekawa": true,
           "G5 faces": true,
           "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
-        "mvFeasible": false,
+        "mvFeasible": true,
         "faceOrders": {
           "ok": false,
           "count": null
@@ -1090,8 +1090,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:295",
-        "infeasible": 295
+        "reason": "infeasible-vertices:268",
+        "infeasible": 268
       },
       "layerOrder": {
         "ok": false,
@@ -1099,11 +1099,9 @@
         "error": "vf-undefined"
       },
       "layerOrderSearch": {
-        "ok": false,
-        "searched": false,
-        "tried": null,
-        "stage": "folded-state",
-        "error": "vf-undefined"
+        "fail": true,
+        "status": null,
+        "err": "ETIMEDOUT"
       },
       "pipeline": {
         "verdict": "PASS",
@@ -1118,7 +1116,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/lang-cardinal.fold (488V / 742E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/lang-cardinal.fold (488V / 742E)",
           "G2 analyze": "N/A (curved: 66 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1176,8 +1174,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:865",
-        "infeasible": 865
+        "reason": "infeasible-vertices:706",
+        "infeasible": 706
       },
       "layerOrder": {
         "ok": false,
@@ -1204,7 +1202,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/lang-honeycomb.fold (1170V / 2032E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/lang-honeycomb.fold (1170V / 2032E)",
           "G2 analyze": "N/A (curved: 84 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1262,8 +1260,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:325",
-        "infeasible": 325
+        "reason": "infeasible-vertices:310",
+        "infeasible": 310
       },
       "layerOrder": {
         "ok": false,
@@ -1290,7 +1288,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/lang-orchid.fold (589V / 767E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/lang-orchid.fold (589V / 767E)",
           "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1348,8 +1346,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:374",
-        "infeasible": 374
+        "reason": "infeasible-vertices:366",
+        "infeasible": 366
       },
       "layerOrder": {
         "ok": false,
@@ -1376,7 +1374,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/leafy-opus.fold (483V / 621E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/leafy-opus.fold (483V / 621E)",
           "G2 analyze": "N/A (curved: 290 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1462,7 +1460,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/miura-ori.fold (182V / 333E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/miura-ori.fold (182V / 333E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1520,8 +1518,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:36",
-        "infeasible": 36
+        "reason": "infeasible-vertices:32",
+        "infeasible": 32
       },
       "layerOrder": {
         "ok": false,
@@ -1548,7 +1546,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/polygami-cross.fold (144V / 278E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/polygami-cross.fold (144V / 278E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1634,7 +1632,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/popup-simple.fold (97V / 168E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/popup-simple.fold (97V / 168E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1692,8 +1690,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:149",
-        "infeasible": 149
+        "reason": "infeasible-vertices:148",
+        "infeasible": 148
       },
       "layerOrder": {
         "ok": false,
@@ -1720,7 +1718,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/rotating-star.fold (178V / 198E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/rotating-star.fold (178V / 198E)",
           "G2 analyze": "N/A (curved: 142 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1778,8 +1776,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:1286",
-        "infeasible": 1286
+        "reason": "infeasible-vertices:735",
+        "infeasible": 735
       },
       "layerOrder": {
         "ok": false,
@@ -1806,7 +1804,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/shell14.fold (1381V / 2771E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/shell14.fold (1381V / 2771E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1892,7 +1890,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/square-base.fold (9V / 14E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/square-base.fold (9V / 14E)",
           "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 1 · outOfTolerance 0",
           "G4 maekawa": "checked 1 · outOfTolerance 0",
@@ -1978,7 +1976,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/square-twist.fold (16V / 24E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/square-twist.fold (16V / 24E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2064,7 +2062,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/waterbomb-base.fold (9V / 16E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/waterbomb-base.fold (9V / 16E)",
           "G2 analyze": "checked 1 · pass 0 · fail 1 (0.0%)",
           "G3 kawasaki": "checked 1 · outOfTolerance 0",
           "G4 maekawa": "checked 1 · outOfTolerance 1",
@@ -2122,8 +2120,8 @@
       },
       "solveMv": {
         "feasible": false,
-        "reason": "infeasible-vertices:280",
-        "infeasible": 280
+        "reason": "infeasible-vertices:277",
+        "infeasible": 277
       },
       "layerOrder": {
         "ok": false,
@@ -2150,7 +2148,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-Jyf56p/folds/waterbomb.fold (432V / 813E)",
+          "G1 input": "/tmp/official-baseline-DLhkgX/folds/waterbomb.fold (432V / 813E)",
           "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",

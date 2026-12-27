@@ -114,7 +114,7 @@ describe('boxpleat/assignment — M/V 求解器', () => {
       expect(res.infeasibleVertices[0].reason).toMatch(/kawasaki-violation/);
     });
 
-    test('奇数度内部顶点：Maekawa 无解 → 报告 odd-degree', () => {
+    test('奇数度内部顶点（Y 形）：广义 Maekawa |M−V|=1 → 可解（v2.171.0）', () => {
       // 中心 3 条折痕，120° 均匀（Y 形），无共线对 → 不是 T 型交点
       const cp = {
         vertices_coords: [[0, 0], [1, 0], [-0.5, 0.866], [-0.5, -0.866]],
@@ -122,8 +122,11 @@ describe('boxpleat/assignment — M/V 求解器', () => {
         edges_kind: ['ridge', 'ridge', 'ridge'],
       };
       const res = solveAssignment(cp);
-      expect(res.feasible).toBe(false);
-      expect(res.infeasibleVertices[0].reason).toMatch(/odd-degree/);
+      expect(res.feasible).toBe(true);
+      const a = applyAssignment(cp, res).edges_assignment;
+      const mCount = a.filter((x) => x === 'M').length;
+      const vCount = a.filter((x) => x === 'V').length;
+      expect(Math.abs(mCount - vCount)).toBe(1);
     });
 
     test('relaxUnsatisfiable=false 时直接判整图不可行', () => {

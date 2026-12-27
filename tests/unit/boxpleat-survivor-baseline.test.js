@@ -106,7 +106,7 @@ describe('口径 B 端到端：survivor 检查集 == after 检查集，拆分数
     expect(survivor.kawasakiChecked).toBe(after.kawasakiChecked);
   });
 
-  test('整批拆分：Maekawa 51 = 43 真修复 + 8 消失；Kawasaki 40 = 0 + 40', () => {
+  test('整批拆分：Maekawa 51 = 51 真修复 + 0 消失；Kawasaki 40 = 0 + 40（v2.171.0 奇数度可解后）', () => {
     let beforeM = 0, fixedM = 0, goneM = 0, beforeK = 0, fixedK = 0, goneK = 0;
     for (const [, make] of samples) {
       const fold = make();
@@ -121,8 +121,8 @@ describe('口径 B 端到端：survivor 检查集 == after 检查集，拆分数
       goneK += before.kawasakiBad - survivor.kawasakiBad;
     }
     expect(beforeM).toBe(51);
-    expect(fixedM).toBe(43);
-    expect(goneM).toBe(8);
+    expect(fixedM).toBe(51);
+    expect(goneM).toBe(0);
     expect(beforeK).toBe(40);
     expect(fixedK).toBe(0);
     expect(goneK).toBe(40);
