@@ -108,17 +108,21 @@ function detectFaceOverlaps(foldData, options = {}) {
   const V = foldData.vertices_coords || [];
   const faces = (foldData.faces_vertices || []).filter((f) => f && f.length >= 3);
   const minOverlapArea = options.minOverlapArea || 1e-9;
+  const relativeOverlapEpsilon = options.relativeOverlapEpsilon !== undefined ? options.relativeOverlapEpsilon : 1e-10;
   const maxPairs = options.maxPairs || 200000;
 
   const polys = [];
   const boxes = [];
+  const faceAreas = [];
   let sumArea = 0;
   for (const f of faces) {
     const poly = f.map((vi) => V[vi]).filter(Boolean);
     if (poly.length < 3) continue;
     polys.push(poly);
     boxes.push(bboxOf(f, V));
-    sumArea += polyArea(poly);
+    const a = polyArea(poly);
+    faceAreas.push(a);
+    sumArea += a;
   }
 
   // 面积和 vs 凸包面积
@@ -135,7 +139,9 @@ function detectFaceOverlaps(foldData, options = {}) {
       if (!boxesOverlap(boxes[i], boxes[j])) continue;
       const inter = clipPolygon(polys[i], polys[j]);
       const area = inter.length >= 3 ? polyArea(inter) : 0;
-      if (area > minOverlapArea) {
+      // 相对阈值：重叠面积 / 较小面面积 ≤ relativeOverlapEpsilon → 浮点噪声（不是真重叠）
+      const rel = Math.min(faceAreas[i], faceAreas[j]) > 0 ? area / Math.min(faceAreas[i], faceAreas[j]) : 0;
+      if (area > minOverlapArea && rel > relativeOverlapEpsilon) {
         overlaps.push({ a: i, b: j, area });
         if (overlaps.length >= 20) break outer;
       }

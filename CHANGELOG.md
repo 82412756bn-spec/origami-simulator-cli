@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.170.0] - 2026-12-27
+
+### fix(face-overlap): G5b 加相对重叠阈值（浮点 sliver 不再算重叠）
+
+- `detectFaceOverlaps`：新增 `relativeOverlapEpsilon`（默认 1e-10）—— 只有
+  `area > minOverlapArea(1e-9)` **且** `area / min(faceAreaA, faceAreaB) > 1e-10` 才算重叠
+- 实测依据：flower-tower / Tessellations/FTpoly7 的 17 处「重叠」面积 1.4e-9…7.5e-9、面面积 ~1e6 → 相对 1.7e-15…2.65e-12（浮点噪声）；
+  Crossing_curves 那 1 处 area 5509 = 小面 100% → 真重叠仍 FAIL
+- 基线：pipeline PASS 25例 19→20 · 77例 66→67 · 84例 71→73；auto-solve 21→22 / 67→68 / 72→74
+- 测试：face-overlap.test.js +2 例（浮点噪声 sliver 不算 · 真重叠仍算）→ 109 suites / 1175 tests 全过
+- docs/OFFICIAL-BASELINE.md 更新数字 + 加「v2.170.0」段
+- v2.170.0
+
 ## [2.169.0] - 2026-12-27
 
 ### docs(research): Origamizer 0.47 原版实物实测（/home/rayna/下载/Origamizer047）

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:14:46.153Z",
+  "generatedAt": "2026-12-27T04:31:04.518Z",
   "source": "corpus: /home/rayna/.origami/simulator/assets (84 svg)",
   "converter": "/home/rayna/文档/Unbuntu_system/evolution/svg_to_fold.py",
   "files": 84,
@@ -22,12 +22,12 @@
   "layerOrderOk": 11,
   "layerOrderSearchOk": 13,
   "pipelineVerdicts": {
-    "PASS": 71,
-    "FAIL": 13
+    "PASS": 73,
+    "FAIL": 11
   },
   "pipelineAutoSolveVerdicts": {
-    "PASS": 72,
-    "FAIL": 11
+    "PASS": 74,
+    "FAIL": 9
   },
   "rows": [
     {
@@ -86,7 +86,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/birdBase.fold (13V / 28E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/birdBase.fold (13V / 28E)",
           "G2 analyze": "checked 5 · pass 4 · fail 1 (80.0%)",
           "G3 kawasaki": "checked 5 · outOfTolerance 0",
           "G4 maekawa": "checked 5 · outOfTolerance 1",
@@ -172,7 +172,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/boatBase.fold (14V / 25E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/boatBase.fold (14V / 25E)",
           "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 4 · outOfTolerance 0",
           "G4 maekawa": "checked 4 · outOfTolerance 0",
@@ -258,7 +258,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/frogBase.fold (30V / 60E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/frogBase.fold (30V / 60E)",
           "G2 analyze": "checked 10 · pass 8 · fail 2 (80.0%)",
           "G3 kawasaki": "checked 10 · outOfTolerance 1",
           "G4 maekawa": "checked 10 · outOfTolerance 2",
@@ -344,7 +344,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/openSinkBase.fold (13V / 24E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/openSinkBase.fold (13V / 24E)",
           "G2 analyze": "checked 7 · pass 7 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 7 · outOfTolerance 0",
           "G4 maekawa": "checked 7 · outOfTolerance 0",
@@ -430,7 +430,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/pinwheelBase.fold (12V / 20E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/pinwheelBase.fold (12V / 20E)",
           "G2 analyze": "checked 4 · pass 4 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 4 · outOfTolerance 0",
           "G4 maekawa": "checked 4 · outOfTolerance 0",
@@ -516,7 +516,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/squareBase.fold (9V / 14E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/squareBase.fold (9V / 14E)",
           "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 1 · outOfTolerance 0",
           "G4 maekawa": "checked 1 · outOfTolerance 0",
@@ -602,7 +602,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bases/waterbombBase.fold (9V / 16E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bases/waterbombBase.fold (9V / 16E)",
           "G2 analyze": "checked 1 · pass 0 · fail 1 (0.0%)",
           "G3 kawasaki": "checked 1 · outOfTolerance 0",
           "G4 maekawa": "checked 1 · outOfTolerance 1",
@@ -688,7 +688,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Bistable/curvedPleatSimple.fold (40V / 72E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Bistable/curvedPleatSimple.fold (40V / 72E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -774,7 +774,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Carved_Cylinder.fold (282V / 302E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Carved_Cylinder.fold (282V / 302E)",
           "G2 analyze": "N/A (curved: 221 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -858,7 +858,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/CircularPleat-antiFacet.fold (4290V / 8634E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/CircularPleat-antiFacet.fold (4290V / 8634E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -944,7 +944,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Crossing_curves.fold (180V / 230E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Crossing_curves.fold (180V / 230E)",
           "G2 analyze": "N/A (curved: 97 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1030,7 +1030,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/HexSpiralTess.fold (2969V / 2978E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/HexSpiralTess.fold (2969V / 2978E)",
           "G2 analyze": "N/A (curved: 2738 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1116,7 +1116,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Improvisation-62.fold (700V / 724E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Improvisation-62.fold (700V / 724E)",
           "G2 analyze": "N/A (curved: 508 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1202,7 +1202,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Leafy_Opus_T-69.fold (483V / 621E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Leafy_Opus_T-69.fold (483V / 621E)",
           "G2 analyze": "N/A (curved: 290 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1286,7 +1286,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Origami_Sphere_16Flaps.fold (1204V / 1800E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Origami_Sphere_16Flaps.fold (1204V / 1800E)",
           "G2 analyze": "N/A (curved: 40 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1372,7 +1372,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Rotating_Star.fold (178V / 198E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Rotating_Star.fold (178V / 198E)",
           "G2 analyze": "N/A (curved: 142 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1458,7 +1458,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Sweet_Dreams_Opus_T-41.fold (940V / 1137E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Sweet_Dreams_Opus_T-41.fold (940V / 1137E)",
           "G2 analyze": "N/A (curved: 458 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1544,7 +1544,7 @@
           "G6 deliver": false
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Treble_Clef.fold (241V / 241E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Treble_Clef.fold (241V / 241E)",
           "G2 analyze": "N/A (curved: 169 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1630,7 +1630,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/Tri-Wing_Boomerang_Tiling.fold (590V / 633E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/Tri-Wing_Boomerang_Tiling.fold (590V / 633E)",
           "G2 analyze": "N/A (curved: 499 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1716,7 +1716,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/comet.fold (2846V / 2854E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/comet.fold (2846V / 2854E)",
           "G2 analyze": "N/A (curved: 626 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1802,7 +1802,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/curvedcrease2.fold (46V / 105E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/curvedcrease2.fold (46V / 105E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -1888,7 +1888,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/huffmanTower.fold (768V / 1317E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/huffmanTower.fold (768V / 1317E)",
           "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -1974,7 +1974,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/scale.fold (735V / 865E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/scale.fold (735V / 865E)",
           "G2 analyze": "N/A (curved: 508 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2060,7 +2060,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/shell14.fold (1381V / 2771E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/shell14.fold (1381V / 2771E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2146,7 +2146,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/shell6.fold (1233V / 2430E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/shell6.fold (1233V / 2430E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2232,7 +2232,7 @@
           "G6 deliver": false
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Curved/wavy_pleats.fold (74V / 74E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Curved/wavy_pleats.fold (74V / 74E)",
           "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2318,7 +2318,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Kirigami/auxetic_triangle.fold (291V / 900E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Kirigami/auxetic_triangle.fold (291V / 900E)",
           "G2 analyze": "checked 130 · pass 0 · fail 130 (0.0%)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 130 · outOfTolerance 130",
@@ -2402,7 +2402,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Kirigami/honeycombKiri.fold (312V / 587E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Kirigami/honeycombKiri.fold (312V / 587E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2475,7 +2475,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Kirigami/miyamotoTower.fold (143V / 292E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Kirigami/miyamotoTower.fold (143V / 292E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -2561,7 +2561,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Kirigami/triPerfTess.fold (727V / 1075E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Kirigami/triPerfTess.fold (727V / 1075E)",
           "G2 analyze": "N/A (curved: 61 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2647,7 +2647,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/6ptHypar-anti.fold (294V / 631E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/6ptHypar-anti.fold (294V / 631E)",
           "G2 analyze": "N/A (curved: 21 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2731,7 +2731,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/MoosersTrainRigid-Gardner.fold (531V / 1014E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/MoosersTrainRigid-Gardner.fold (531V / 1014E)",
           "G2 analyze": "N/A (curved: 7 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -2817,7 +2817,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/airplane.fold (24V / 61E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/airplane.fold (24V / 61E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -2903,7 +2903,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/flappingBird.fold (30V / 53E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/flappingBird.fold (30V / 53E)",
           "G2 analyze": "checked 14 · pass 8 · fail 6 (57.1%)",
           "G3 kawasaki": "checked 14 · outOfTolerance 6",
           "G4 maekawa": "checked 14 · outOfTolerance 6",
@@ -2989,7 +2989,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/flat_crane.fold (64V / 133E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/flat_crane.fold (64V / 133E)",
           "G2 analyze": "checked 42 · pass 42 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 42 · outOfTolerance 0",
           "G4 maekawa": "checked 42 · outOfTolerance 0",
@@ -3075,7 +3075,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/hypar.fold (98V / 284E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/hypar.fold (98V / 284E)",
           "G2 analyze": "checked 44 · pass 44 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 44 · outOfTolerance 0",
           "G4 maekawa": "checked 44 · outOfTolerance 0",
@@ -3161,7 +3161,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/langCardinal.fold (488V / 742E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/langCardinal.fold (488V / 742E)",
           "G2 analyze": "N/A (curved: 66 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3247,7 +3247,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/langKnlDragon.fold (485V / 694E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/langKnlDragon.fold (485V / 694E)",
           "G2 analyze": "N/A (curved: 32 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3333,7 +3333,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/langOrchid.fold (589V / 767E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/langOrchid.fold (589V / 767E)",
           "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3419,7 +3419,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/randlettflappingbird.fold (35V / 51E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/randlettflappingbird.fold (35V / 51E)",
           "G2 analyze": "N/A (curved: 3 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3505,7 +3505,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/singlesquaretwist.fold (16V / 24E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/singlesquaretwist.fold (16V / 24E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3591,7 +3591,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/squaretwistManyAngles.fold (144V / 216E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/squaretwistManyAngles.fold (144V / 216E)",
           "G2 analyze": "N/A (curved: 36 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3677,7 +3677,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Origami/traditionalCrane.fold (129V / 205E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Origami/traditionalCrane.fold (129V / 205E)",
           "G2 analyze": "N/A (curved: 30 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3761,7 +3761,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Polygami/polygami.fold (2056V / 4134E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Polygami/polygami.fold (2056V / 4134E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3847,7 +3847,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Polygami/polygamiCross.fold (144V / 278E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Polygami/polygamiCross.fold (144V / 278E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -3933,7 +3933,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/PolygonUnfolding/cubeunwrapping.fold (14V / 19E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/PolygonUnfolding/cubeunwrapping.fold (14V / 19E)",
           "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4019,7 +4019,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Popup/castlePopup.fold (227V / 478E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Popup/castlePopup.fold (227V / 478E)",
           "G2 analyze": "N/A (curved: 3 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4105,7 +4105,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Popup/geometricPopup.fold (328V / 689E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Popup/geometricPopup.fold (328V / 689E)",
           "G2 analyze": "N/A (curved: 25 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4191,7 +4191,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Popup/housePopup.fold (157V / 357E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Popup/housePopup.fold (157V / 357E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
@@ -4277,7 +4277,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Popup/popupSimple.fold (97V / 168E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Popup/popupSimple.fold (97V / 168E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4363,7 +4363,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/SimpleFolds/brochurefold.fold (15V / 22E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/SimpleFolds/brochurefold.fold (15V / 22E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4449,7 +4449,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/SimpleFolds/mapfold.fold (15V / 22E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/SimpleFolds/mapfold.fold (15V / 22E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4535,7 +4535,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/SimpleFolds/russianTriangle.fold (8V / 14E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/SimpleFolds/russianTriangle.fold (8V / 14E)",
           "G2 analyze": "checked 1 · pass 1 · fail 0 (100.0%)",
           "G3 kawasaki": "checked 1 · outOfTolerance 0",
           "G4 maekawa": "checked 1 · outOfTolerance 0",
@@ -4621,7 +4621,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/SimpleFolds/simpleVertex.fold (10V / 13E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/SimpleFolds/simpleVertex.fold (10V / 13E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4707,7 +4707,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Squaremaze/cross.fold (484V / 941E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Squaremaze/cross.fold (484V / 941E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4791,7 +4791,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Squaremaze/helloworld.fold (1331V / 2807E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Squaremaze/helloworld.fold (1331V / 2807E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4875,7 +4875,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Squaremaze/origamisimulator.fold (2374V / 5010E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Squaremaze/origamisimulator.fold (2374V / 5010E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -4949,38 +4949,38 @@
         "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/FTpoly7.fold (513V / 821E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/FTpoly7.fold (513V / 821E)",
           "G2 analyze": "N/A (curved: 62 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
           "G5 faces": "faces 304 · missing 0 · degenerate 0",
-          "G5b overlap": "17 overlap(s) detected (areaRatio=88.1%)",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
           "G5c faceOrders": "N/A (no faceOrders)",
           "G6 deliver": "animation 344823B · steps 170882B · stepsMd 2918B · preview 3494B"
         },
         "facesNormalized": true
       },
       "pipelineAutoSolve": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
@@ -5047,7 +5047,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/HexTriFlatFoldableTess.fold (1432V / 2026E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/HexTriFlatFoldableTess.fold (1432V / 2026E)",
           "G2 analyze": "N/A (curved: 560 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5133,7 +5133,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/huffmanExdentedBoxes.fold (730V / 1525E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/huffmanExdentedBoxes.fold (730V / 1525E)",
           "G2 analyze": "N/A (curved: 16 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5219,7 +5219,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/huffmanExtrudedBoxes.fold (991V / 1625E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/huffmanExtrudedBoxes.fold (991V / 1625E)",
           "G2 analyze": "N/A (curved: 14 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5303,7 +5303,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/huffmanRectangularWeave.fold (1329V / 1904E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/huffmanRectangularWeave.fold (1329V / 1904E)",
           "G2 analyze": "N/A (curved: 136 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5389,7 +5389,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/huffmanStarsTriangles.fold (634V / 1245E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/huffmanStarsTriangles.fold (634V / 1245E)",
           "G2 analyze": "N/A (curved: 48 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5475,7 +5475,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/huffmanWaterbomb.fold (1200V / 2072E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/huffmanWaterbomb.fold (1200V / 2072E)",
           "G2 analyze": "N/A (curved: 5 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5561,7 +5561,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/langHoneycomb.fold (1170V / 2032E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/langHoneycomb.fold (1170V / 2032E)",
           "G2 analyze": "N/A (curved: 84 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5647,7 +5647,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/langHyperbolicLimit.fold (1166V / 1889E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/langHyperbolicLimit.fold (1166V / 1889E)",
           "G2 analyze": "N/A (curved: 72 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5733,7 +5733,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/langOvalTessellation.fold (182V / 307E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/langOvalTessellation.fold (182V / 307E)",
           "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5819,7 +5819,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/langRattanWeave.fold (595V / 734E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/langRattanWeave.fold (595V / 734E)",
           "G2 analyze": "N/A (curved: 112 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -5905,7 +5905,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/langWedgeDoubleFaced.fold (264V / 560E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/langWedgeDoubleFaced.fold (264V / 560E)",
           "G2 analyze": "checked 200 · pass 0 · fail 200 (0.0%)",
           "G3 kawasaki": "checked 100 · outOfTolerance 100",
           "G4 maekawa": "checked 200 · outOfTolerance 100",
@@ -5991,7 +5991,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/miura-ori.fold (182V / 333E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/miura-ori.fold (182V / 333E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6077,7 +6077,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/miura_sharpangle.fold (348V / 612E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/miura_sharpangle.fold (348V / 612E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6163,7 +6163,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/reschBarbell.fold (669V / 1748E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/reschBarbell.fold (669V / 1748E)",
           "G2 analyze": "checked 593 · pass 0 · fail 593 (0.0%)",
           "G3 kawasaki": "checked 432 · outOfTolerance 360",
           "G4 maekawa": "checked 593 · outOfTolerance 233",
@@ -6249,7 +6249,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/reschTriTessellation.fold (474V / 934E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/reschTriTessellation.fold (474V / 934E)",
           "G2 analyze": "N/A (curved: 12 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6335,7 +6335,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/test.fold (40V / 68E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/test.fold (40V / 68E)",
           "G2 analyze": "N/A (curved: 3 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6421,7 +6421,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/waterbomb.fold (432V / 813E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/waterbomb.fold (432V / 813E)",
           "G2 analyze": "N/A (curved: 54 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6507,7 +6507,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/Tessellations/whirlpool.fold (836V / 1450E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/Tessellations/whirlpool.fold (836V / 1450E)",
           "G2 analyze": "N/A (curved: 141 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6581,38 +6581,38 @@
         "error": "vf-undefined"
       },
       "pipeline": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/cuts.fold (499V / 1093E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/cuts.fold (499V / 1093E)",
           "G2 analyze": "checked 0 · pass 0 · fail 0 (N/A)",
           "G3 kawasaki": "checked 0 · outOfTolerance 0",
           "G4 maekawa": "checked 0 · outOfTolerance 0",
           "G5 faces": "faces 596 · missing 0 · degenerate 0",
-          "G5b overlap": "2 overlap(s) detected (areaRatio=91.9%)",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
           "G5c faceOrders": "N/A (no faceOrders)",
           "G6 deliver": "animation 475286B · steps 235061B · stepsMd 1188B · preview 3446B"
         },
         "facesNormalized": true
       },
       "pipelineAutoSolve": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "gates": {
           "G1 input": true,
           "G2 analyze": true,
           "G3 kawasaki": true,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
@@ -6674,17 +6674,17 @@
           "G3 kawasaki": false,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/hinges.fold (248V / 728E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/hinges.fold (248V / 728E)",
           "G2 analyze": "checked 113 · pass 111 · fail 2 (98.2%)",
           "G3 kawasaki": "checked 113 · outOfTolerance 2",
           "G4 maekawa": "checked 113 · outOfTolerance 0",
           "G5 faces": "faces 482 · missing 0 · degenerate 0",
-          "G5b overlap": "1 overlap(s) detected (areaRatio=86.0%)",
+          "G5b overlap": "0 overlaps · all faces non-intersecting",
           "G5c faceOrders": "N/A (no faceOrders)",
           "G6 deliver": "animation 322477B · steps 159288B · stepsMd 1163B · preview 3480B"
         },
@@ -6698,7 +6698,7 @@
           "G3 kawasaki": false,
           "G4 maekawa": true,
           "G5 faces": true,
-          "G5b overlap": false,
+          "G5b overlap": true,
           "G5c faceOrders": true,
           "G6 deliver": true
         },
@@ -6765,7 +6765,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/opacityExamples.fold (639V / 1247E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/opacityExamples.fold (639V / 1247E)",
           "G2 analyze": "N/A (curved: 10 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6851,7 +6851,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/simplePatterns.fold (324V / 727E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/simplePatterns.fold (324V / 727E)",
           "G2 analyze": "N/A (curved: 8 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -6937,7 +6937,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/triangulations.fold (331V / 779E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/triangulations.fold (331V / 779E)",
           "G2 analyze": "N/A (curved: 4 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -7023,7 +7023,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/doc/triangulationsCurved.fold (525V / 1146E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/doc/triangulationsCurved.fold (525V / 1146E)",
           "G2 analyze": "N/A (curved: 7 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -7107,7 +7107,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/needsCollisions/byu solar driven.fold (128V / 248E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/needsCollisions/byu solar driven.fold (128V / 248E)",
           "G2 analyze": "N/A (curved: 6 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",
@@ -7193,7 +7193,7 @@
           "G6 deliver": true
         },
         "gateDetails": {
-          "G1 input": "/tmp/official-baseline-pW13k8/folds/needsCollisions/rose.fold (6936V / 13462E)",
+          "G1 input": "/tmp/official-baseline-tZp8QB/folds/needsCollisions/rose.fold (6936V / 13462E)",
           "G2 analyze": "N/A (curved: 50 deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)",
           "G3 kawasaki": "N/A (curved)",
           "G4 maekawa": "N/A (curved)",

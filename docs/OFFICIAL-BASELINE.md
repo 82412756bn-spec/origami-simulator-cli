@@ -4,7 +4,7 @@
 > 输入：仓库内官方原件 `origami_svgs/` 25 个 SVG（sha256 == origamisimulator.org assets）
 > 转换：`~/文档/Unbuntu_system/evolution/svg_to_fold.py`（主项目转换器，25/25 成功）
 
-## 汇总（v2.153.0：读入时 faces 规范化之后）
+## 汇总（v2.170.0：G5b 加了相对重叠阈值之后）
 
 | 指标 | 结果 |
 |---|---|
@@ -17,8 +17,8 @@
 | solve-mv feasible | 5/25 |
 | layer-order ok | 4/25 |
 | layer-order `--search` ok | 6/25 |
-| pipeline PASS / FAIL | **19 / 6** |
-| pipeline `--auto-solve` PASS / FAIL | 21 / 4 |
+| pipeline PASS / FAIL | **20 / 5** |
+| pipeline `--auto-solve` PASS / FAIL | 22 / 3 |
 
 ## 各门通过数（pipeline，25 个文件）
 
@@ -29,17 +29,16 @@
 | G3 kawasaki | 23/25 |
 | G4 maekawa | 20/25 |
 | G5 faces | 25/25 |
-| G5b overlap | 24/25 |
+| G5b overlap | 25/25 |
 | G5c faceOrders | 25/25 |
 | G6 deliver | 25/25 |
 
-## 仍有 FAIL 的文件（6/25）
+## 仍有 FAIL 的文件（5/25）
 
 | 文件 | 未过的门 | 原因（gate detail）|
 |---|---|---|
 | bird-base | G2 analyze, G4 maekawa | G2 analyze: checked 5 · pass 4 · fail 1 (80.0%) ｜ G4 maekawa: checked 5 · outOfTolerance 1 |
 | flapping-bird | G2 analyze, G3 kawasaki, G4 maekawa | G2 analyze: checked 14 · pass 8 · fail 6 (57.1%) ｜ G3 kawasaki: checked 14 · outOfTolerance 6 ｜ G4 maekawa: checked 14 · outOfTolerance 6 |
-| flower-tower | G5b overlap | G5b overlap: 17 overlap(s) detected (areaRatio=88.1%) |
 | frog-base | G2 analyze, G3 kawasaki, G4 maekawa | G2 analyze: checked 10 · pass 8 · fail 2 (80.0%) ｜ G3 kawasaki: checked 10 · outOfTolerance 1 ｜ G4 maekawa: checked 10 · outOfTolerance 2 |
 | kirigami-triangle | G2 analyze, G4 maekawa | G2 analyze: checked 130 · pass 0 · fail 130 (0.0%) ｜ G4 maekawa: checked 130 · outOfTolerance 130 |
 | waterbomb-base | G2 analyze, G4 maekawa | G2 analyze: checked 1 · pass 0 · fail 1 (0.0%) ｜ G4 maekawa: checked 1 · outOfTolerance 1 |
@@ -55,7 +54,7 @@
 | cranes | 74/88/60 | 4/5 | 5/5 | infeasible-vertices:92 | folded-state:vf-undefined | PASS |
 | flapping-bird | 23/32/27 | 7/7 | 7/7 | infeasible-vertices:16 | constraints:Cannot read properties of undefined (reading '1') | FAIL |
 | flat-crane | 64/133/118 | 42/42 | 42/42 | infeasible-vertices:47 | presolve:assign-error | PASS |
-| flower-tower | 419/576/563 | 137/151 | 153/153 | infeasible-vertices:428 | folded-state:vf-undefined | FAIL |
+| flower-tower | 419/576/563 | 137/151 | 153/153 | infeasible-vertices:428 | folded-state:vf-undefined | PASS |
 | frog-base | 29/44/33 | 8/9 | 12/13 | infeasible-vertices:9 | folded-state:vf-undefined | FAIL |
 | huffman-extruded | 522/405/264 | 0/0 | 0/112 | infeasible-vertices:350 | folded-state:vf-undefined | PASS |
 | hypar | 97/282/244 | 44/44 | 44/44 | infeasible-vertices:2 | folded-state:vf-undefined | PASS |
@@ -101,7 +100,8 @@ node scripts/official-baseline.js --compare benchmarks/official-25-baseline.json
 ## 已知缺口（基线里读出来的）
 
 - `origami import`：25/25（v2.154.0，通用 SVG 解析：<line>/<polyline>/<polygon>/<rect>/<path> + CSS class 颜色）
-- 剩余 6 个 pipeline FAIL：5 个是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base），1 个是 flower-tower 面重叠（G5b）
+- 剩余 5 个 pipeline FAIL：全是 kawasaki/maekawa 几何违例（bird-base · flapping-bird · frog-base · kirigami-triangle · waterbomb-base）
+  （v2.170.0 前还有 flower-tower 的 G5b 17 处「重叠」= 浮点噪声，已消）
 - layer-order 仍 21/25 失败：folded-state:vf-undefined ×15 · presolve:assign-error ×4 · constraints:Cannot read properties of unde ×2
 - Step 3 诊断：剩余 6 FAIL 里 2 个是 M/V 赋值（bird-base · waterbomb-base → `pipeline --auto-solve` 后 PASS）；4 个是几何级 Kawasaki 违例（flapping-bird 6 顶点 · frog-base 1 · flower-tower 73 · kirigami-triangle 130 顶点全 Maekawa 违例）
 - 已修（v2.157.0）：square-twist `--auto-solve` 的 G5c cyclic → autoSolve 在把 FO 交给门之前先过 `analyzeFaceOrders`；不自洽就按「没拿到 FO」记（autoSolve.faceOrders.ok=false, stage=validate）→ pipeline 回到 PASS，auto-solve PASS 20→21/25
@@ -191,15 +191,16 @@ snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要�
 | solve-mv feasible | 5/25 | 14/77 | 13/84 |
 | layer-order ok | 4/25 | 11/77 | 11/84 |
 | layer-order --search ok | 6/25 | 14/77 | 13/84 |
-| **pipeline PASS** | 19/25 | 66/77 | 71/84 |
-| pipeline --auto-solve PASS | 21/25 | 67/77 | 72/84 |
+| **pipeline PASS** | 20/25 | 67/77 | 73/84 |
+| pipeline --auto-solve PASS | 22/25 | 68/77 | 74/84 |
 
-77 例 FAIL（11）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b）·
+77 例 FAIL（10）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b，真重叠）·
 Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
-Origami/flappingBird · Tessellations/FTpoly7（G5b）· Tessellations/langWedgeDoubleFaced · Tessellations/reschBarbell
+Origami/flappingBird · Tessellations/langWedgeDoubleFaced · Tessellations/reschBarbell
+（v2.170.0：`Tessellations/FTpoly7` 已 PASS —— 原来 17 处「重叠」是浮点噪声）
 
 **新增的失败类**（25 例里没出现）：`Curved/Treble_Clef` · `Curved/wavy_pleats` → G5 faces + G6 deliver 挂（另有 doc/hinges in 84）。
-84 例 vs 77 例（不是包含关系）：assets 独有 10 个（`doc/` 6 · `needsCollisions/` 2 · `Tessellations/` 2）· goods 独有 3 个（`miura_v3` · `test_bird_base_v5` · `test_miura_v5`）→ 交集 74。84 比 77 多出 `doc/cuts`（G5b FAIL）与 `doc/hinges`（G2/G3/G5b FAIL）两个 FAIL。
+84 例 vs 77 例（不是包含关系）：assets 独有 10 个（`doc/` 6 · `needsCollisions/` 2 · `Tessellations/` 2）· goods 独有 3 个（`miura_v3` · `test_bird_base_v5` · `test_miura_v5`）→ 交集 74。84 比 77 多出 `doc/hinges`（G2/G3 FAIL）一个 FAIL（`doc/cuts` v2.170.0 后 PASS）。
 
 ### 拆交点近邻顶点阈值实验（v2.165.0，未成功）
 
@@ -250,3 +251,16 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
 前面看到的 1e-3 近邻坐标（271.7650146484375 vs 271.76597595214844）是 DEFOX 扫描过程里
 **交点被算出后 push 进 V 的点**，不是输入顶点 → 事后对输入做量化管不到它们。
 → 量化这条路也不通；下一步只能从 DEFOX 的 arrangement（`L_eps_2_V_EV_EL`）本身想办法。
+
+## v2.170.0：G5b 相对重叠阈值（flower-tower / FTpoly7 / doc/cuts 修好）
+
+- 现象：flower-tower（25）· Tessellations/FTpoly7（77）· doc/cuts（84）G5b 报 17/17/1 处重叠；
+  Crossing_curves（77）报 1 处重叠
+- 诊断：
+  - flower-tower / FTpoly7：17 处重叠面积 1.4e-9…7.5e-9，**面面积 ~1e6** → 相对比例 1.7e-15…2.7e-12
+    → 纯浮点噪声（之前只看绝对阈值 minOverlapArea=1e-9，刚好放过）
+  - Crossing_curves：1 处重叠 area 5509 = 较小面的 **100%**（小面整个落在另一面里）→ 真重叠，仍 FAIL
+- 修：`detectFaceOverlaps` 加 **相对阈值** `relativeOverlapEpsilon`（默认 1e-10）：
+  只有 `overlapArea > 1e-9` **且** `overlapArea / min(faceAreaA, faceAreaB) > 1e-10` 才算重叠
+  （噪声实测最大 2.65e-12 → 1e-10 留 ~38 倍余量；真重叠 1e-3 或 1.0 远大于它）
+- 结果：pipeline PASS 25例 19→20 · 77例 66→67 · 84例 71→73；auto-solve 21→22 / 67→68 / 72→74
