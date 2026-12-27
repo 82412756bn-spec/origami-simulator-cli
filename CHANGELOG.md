@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.167.0] - 2026-12-26
+
+### chore(diag): 坐标量化（round 2 位）实验 —— 未成功；1e-3 近邻是 DEFOX 交点不是输入顶点
+
+- 实验：normalize 后加 `quantizeVertices(decimals)`（round → 合并 → 重映射边）→ rebuildFaces → computeFaceOrders
+  - cranes：decimals 2 → vf-undefined · decimals 1 → presolve:assign-error
+  - polygami：decimals 2 → V 仍 2056 → precision-error；decimals 1 → constraints 崩
+  - cross：decimals 2 → constraints 崩；decimals 1 → precision-error
+- 关键发现：polygami 输入顶点本来就是转换器 round(2) 的 → 再量化不变；
+  之前看到的 271.7650146484375 vs 271.76597595214844 是 DEFOX 扫描交点 push 进 V 的点 → 事后量化管不到
+- 结论：量化 / snap / 近邻阈值三条路都不通；下一步只能动 DEFOX `L_eps_2_V_EV_EL` 的 arrangement
+- docs/OFFICIAL-BASELINE.md 增段；指标不变 · 109 suites / 1173 tests 全过 · v2.167.0
+
 ## [2.166.0] - 2026-12-26
 
 ### chore(diag): precision-error 第二条路径（crossings=0）—— 同源 sliver（转换器 round 2 位产生 1e-3 近邻）

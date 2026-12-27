@@ -235,3 +235,18 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
   （转换器 `round(x,2)` 把近邻坐标分成了两个顶点: 271.765 → 271.76 · 271.76598 → 271.77）
 - 结论：两条路径**同源** —— DEFOX 的 arrangement 对 ~1e-3 的 sliver 敏感；
   要修得在「转换器/规范化」阶段做坐标量化（或合并近邻），不是 DEFOX 侧
+
+### 坐标量化（round 2 位）实验（v2.167.0，未成功）
+
+在 normalize 后加一步 `quantizeVertices(decimals)`：坐标 round 到 N 位小数 → 同 key 合并顶点 → 重映射边 → rebuildFaces → computeFaceOrders。
+
+| 文件 | decimals 2 | decimals 1 |
+|---|---|---|
+| cranes（25） | V 129→89 · vf-undefined | V 70 · presolve:assign-error |
+| polygami（77） | V 2056（没变）· precision-error | V 2056 · constraints 崩 |
+| cross（77） | V 484 · constraints 崩 | V 484 · precision-error |
+
+注：polygami 的输入顶点本来就是转换器 round(2 位) 的产物，再量化不改变任何东西（V 仍 2056）——
+前面看到的 1e-3 近邻坐标（271.7650146484375 vs 271.76597595214844）是 DEFOX 扫描过程里
+**交点被算出后 push 进 V 的点**，不是输入顶点 → 事后对输入做量化管不到它们。
+→ 量化这条路也不通；下一步只能从 DEFOX 的 arrangement（`L_eps_2_V_EV_EL`）本身想办法。
