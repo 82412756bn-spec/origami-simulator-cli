@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.166.0] - 2026-12-26
+
+### chore(diag): precision-error 第二条路径（crossings=0）—— 同源 sliver（转换器 round 2 位产生 1e-3 近邻）
+
+- Polygami/polygami（2056V/4134E）：crossings 0 · tSplits 0 · minEdge 3.53 · 无重复坐标 · 无面内共线 · 无 non-adjacent overlap
+- `DEFOX_DEBUG_T=1` 日志：T 残留 47 / 38 / 18 / 28 / 29 / 108 / 152 / 238 / 301 / … 段（全 ep:[vi,null]）
+- v0 坐标显示 ~1e-3 近重复簇（271.7650146484375 vs 271.76597595214844）→ 转换器 round(x,2) 把近邻坐标分成两顶点
+- 结论：两条 precision-error 路径同源 —— DEFOX arrangement 对 ~1e-3 sliver 敏感；得在「转换器/规范化」阶段量化/吸附
+- docs/OFFICIAL-BASELINE.md 增「precision-error 第二条路径」段；指标不变 · 109 suites / 1173 tests 全过 · v2.166.0
+
 ## [2.165.0] - 2026-12-26
 
 ### feat(2d): splitCreasesAtCrossings 加 nearVertexTolerance（默认 0）；cranes 实验未成功

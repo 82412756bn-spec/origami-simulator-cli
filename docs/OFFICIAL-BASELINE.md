@@ -222,3 +222,16 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
 
 结论：near-vertex 阈值没有解决问题；precision-error 至少两条路径：
 ① cranes 型（拆交点 sliver）· ② grid 型（无 crossings，extractPlanarFaces 重算面后仍残留）。
+
+### precision-error 第二条路径（crossings=0，2026-12-26 调查）
+
+对象：Polygami/polygami（2056V / 4134E / 3901F → normalize 后 2079F）。
+
+- 无 crossings（0）· tSplits 0 → normalize 只是 extractPlanarFaces 重算面；重算后仍 `cell:precision-error`
+- 无微小边（minEdge 3.53）· 无重复坐标 · 面内无共线连续顶点 · 无 non-adjacent collinear-overlap
+- 打 `DEFOX_DEBUG_T=1` 日志：T 残留 **47 / 38 / 18 / 28 / 29 / 108 / 152 / 238 / 301 / … / 0** 段（很多），全 `ep:[vi,null]`
+- 残段 v0 坐标仍是 **~1e-3 近重复簇**（例 `271.7650146484375` vs `271.76597595214844`；
+  `275.2970275878906` vs `275.29705810546875`）→ 同源 sliver，只是来源不是拆交点
+  （转换器 `round(x,2)` 把近邻坐标分成了两个顶点: 271.765 → 271.76 · 271.76598 → 271.77）
+- 结论：两条路径**同源** —— DEFOX 的 arrangement 对 ~1e-3 的 sliver 敏感；
+  要修得在「转换器/规范化」阶段做坐标量化（或合并近邻），不是 DEFOX 侧
