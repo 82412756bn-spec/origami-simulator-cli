@@ -89,11 +89,11 @@ async function runPipeline(foldData, inputPath, options = {}) {
   if (options.autoSolve) {
     const mv = solveAssignment(foldData, { relaxUnsatisfiable: true });
     if (mv.feasible) foldData = applyAssignment(foldData, mv);
-    let fo = computeFaceOrders(foldData);
+    let fo = computeFaceOrders(foldData, { limit: 1 });
     let search = null;
     if (!fo.ok && options.search) {
       // --search：solve-mv 的首解不一定全局可平折 → 在本地合法 M/V 赋值里再找（G-SOLVER-GLOBAL）
-      const s = findFlatFoldableAssignment(foldData, { limitSolutions: 200 });
+      const s = findFlatFoldableAssignment(foldData, { limitSolutions: 200, timeLimitMs: 30000 });
       if (s.ok) {
         foldData = s.foldData;
         fo = { ok: true, faceOrders: s.faceOrders };

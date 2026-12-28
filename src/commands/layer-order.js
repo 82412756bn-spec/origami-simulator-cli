@@ -47,18 +47,20 @@ function registerLayerOrderCommand(program) {
     .description('Solve face layer order (faceOrders) for a crease pattern via DEFOX flat-folder')
     .option('--json', 'Output machine-readable JSON')
     .option('--out <file>', 'Write .fold with faceOrders')
-    .option('--limit <n>', 'Max solutions per component (default: all)', (v) => Number(v))
+    .option('--limit <n>', 'Max solutions per component (default: 1; use a big number to enumerate all)', (v) => Number(v))
     .option('--side <sign>', 'DEFOX side (+/-)', '+')
     .option('--from-fo <json>', 'Infer faceOrders from a partial faceOrders JSON (array or file path)')
     .option('--verify <json>', 'Verify a faceOrders JSON against the CSP (conflict → exit 1)')
     .option('--search', 'when layer-order fails, search alternative M/V assignments (global flat-foldability)')
     .option('--search-limit <n>', 'max consistent assignments to try with --search (default 200)', (v) => Number(v))
+    .option('--search-time <sec>', 'time budget for --search in seconds (default 30)', (v) => Number(v))
     .option('--drop-f', 'drop F (facet) edges before solving (DEFOX does not handle F lines)')
     .option('--rebuild-faces', 'when faces are incomplete (vf-undefined): prune dangling + rebuild faces, then retry')
     .action((file, options) => {
       runWithFold(file, options, (analyzer, fullPath, foldData) => {
         const side = String(options.side || '+') !== '-';
-        const limit = options.limit === undefined ? Infinity : options.limit;
+        // 默认只取首解（limit=1）—— 枚举「全部解」在大图上会爆炸（honeycombKiri：Infinity 卡死 >260s，limit=1 只要 8.7s）
+      const limit = options.limit === undefined ? 1 : options.limit;
         if (options.dropF) foldData = dropFacetEdges(foldData);
 
         // faces 不一致（面边不在 edges_vertices）→ 重建面（官方 SVG 转换产物常见）
@@ -113,7 +115,8 @@ function registerLayerOrderCommand(program) {
         }
 
         if (!r.ok && options.search) {
-          const s = findFlatFoldableAssignment(foldData, { limitSolutions: options.searchLimit || 200 });
+          const s = findFlatFoldableAssignment(foldData, { limitSolutions: options.searchLimit || 200,
+            timeLimitMs: (options.searchTime !== undefined ? Number(options.searchTime) : 30) * 1000 });
           if (s.ok) {
             searchedFold = s.foldData;
             r = { ok: true, faceOrders: s.faceOrders, numSolutions: 'search', searched: true, tried: s.tried };

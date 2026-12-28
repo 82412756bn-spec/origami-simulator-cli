@@ -192,7 +192,7 @@ snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要�
 | layer-order ok | 4/25 | 11/77 | 11/84 |
 | layer-order --search ok | 6/25 | 14/77 | 13/84 |
 | **pipeline PASS** | 20/25 | 67/77 | 73/84 |
-| pipeline --auto-solve PASS | 23/25 | 69/77 | 75/84 |
+| pipeline --auto-solve PASS | 23/25 | 70/77 | 76/84 |
 
 77 例 FAIL（10）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b，真重叠）·
 Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
@@ -279,3 +279,17 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
   auto-solve PASS 22→23 / 68→69 / 74→75（pipeline 默认 PASS 不变 20/67/73）
 - ⚠️ 副作用：`layer-order --search` 变慢（奇数度顶点现在有 patterns → 搜索空间变大）——
   77 例基线整跑从 ~10 min 变 ~42 min（2516s）
+
+## v2.172.0：layer-order 默认 --limit=1 + --search 时间预算
+
+- 现象：77 例基线整跑 2516s（当时误记为「奇数度 Maekawa 的副作用」）；实测定位：
+  `layer-order` 自己在某些大图上卡死——honeycombKiri 单跑 >260s（`computeFaceOrders` 默认 `limit=Infinity` = 枚举全部解）
+  · `layer-order --search` 在 polygami 上 130s 超时（limitSolutions=200 × 每个解都调 computeFaceOrders）
+- 修：
+  1. `layer-order` 默认 `--limit 1`（只要首解）；`pipeline --auto-solve` / `global-flatfold` 的 `computeFaceOrders` 也都传 `limit:1`
+     → honeycombKiri `layer-order` 260s+ → **8.8s**（`limit=1` 结果 ok，37950 条 faceOrders）
+  2. `findFlatFoldableAssignment` 加 `timeLimitMs`（0=不限）；`layer-order --search` 默认 **30s** 预算（新选项 `--search-time <sec>`）；
+     `pipeline --search` 也传 30s → 超时返回 `reason:'time-limit'`（`inconclusive:true`）而不是无限跑
+- 效果：77 例基线 **2516s → 1189s**（19.8min）；84 例 1492s；25 例 411s
+- 结果变化（顺带）：auto-solve PASS 77 例 69→**70** · 84 例 75→**76**（`limit:1` 让一些 DEFOX 解能算出来）
+- 更正：上一版把「--search 变慢」归因于奇数度 Maekawa 修（v2.171.0）——**归因错了**，实为 `limit=Infinity` + 无时间预算（与奇数度无关）

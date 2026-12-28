@@ -51,11 +51,15 @@ function localVars(foldData) {
  * @param {object} foldData
  * @param {object} [options]
  * @param {number} [options.limitSolutions=200]  最多试多少个一致解
+ * @param {number} [options.timeLimitMs=0]  时间预算（毫秒，0=不限）；超时返回 inconclusive
  * @returns {{ok:true, faceOrders:Array, foldData:object, tried:number}
  *          | {ok:false, tried:number, reason:string, inconclusive?:boolean}}
  */
 function findFlatFoldableAssignment(foldData, options = {}) {
   const limitSolutions = options.limitSolutions || 200;
+  const timeLimitMs = options.timeLimitMs || 0;   // 0 = 不限时；>0 超时即停（返回 inconclusive）
+  const __t0 = Date.now();
+  let __timedOut = false;
   const vars = localVars(foldData);
   const E = ((/** @type {any} */ (foldData)).edges_vertices || []).length;
   const edgeVal = new Array(E).fill(null);
@@ -69,7 +73,7 @@ function findFlatFoldableAssignment(foldData, options = {}) {
     const ea = baseAssign.slice();
     for (let i = 0; i < E; i++) if (edgeVal[i]) ea[i] = edgeVal[i];
     const f2 = { ...foldData, edges_assignment: ea };
-    const fo = computeFaceOrders(f2);
+    const fo = computeFaceOrders(f2, { limit: 1 });
     if (fo.ok) {
       found = { faceOrders: fo.faceOrders, foldData: { ...f2, faceOrders: fo.faceOrders } };
       return true;
@@ -79,6 +83,7 @@ function findFlatFoldableAssignment(foldData, options = {}) {
 
   function dfs(k) {
     if (found || tried >= limitSolutions) return;
+    if (timeLimitMs && (Date.now() - __t0) > timeLimitMs) { __timedOut = true; return; }
     if (k === vars.length) { testSolution(); return; }
     const { ce, patterns } = vars[k];
     for (const p of patterns) {
@@ -104,8 +109,9 @@ function findFlatFoldableAssignment(foldData, options = {}) {
 
   if (found) return { ok: true, tried, ...found };
   const limitHit = tried >= limitSolutions;
-  // limitHit → 「不知道」（没搜完，不能当不存在）；否则才是真的不存在
-  return { ok: false, tried, reason: limitHit ? 'solution-limit' : 'no-flat-foldable-assignment', inconclusive: limitHit };
+  const timedOut = __timedOut;
+  // limitHit / timedOut → 「不知道」（没搜完，不能当不存在）；否则才是真的不存在
+  return { ok: false, tried, reason: (limitHit || timedOut) ? (timedOut && !limitHit ? 'time-limit' : 'solution-limit') : 'no-flat-foldable-assignment', inconclusive: limitHit || timedOut };
 }
 
 module.exports = { findFlatFoldableAssignment, localVars };

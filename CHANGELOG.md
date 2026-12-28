@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.172.0] - 2026-12-27
+
+### perf(layer-order): 默认 --limit 1 + --search 时间预算（30s）→ 77 例基线 2516s → 1189s
+
+- `layer-order` 默认 `--limit 1`（原 Infinity = 枚举全部解 → honeycombKiri 单跑 >260s；limit=1 现在 8.8s）；
+  `pipeline --auto-solve` / `global-flatfold` 内 `computeFaceOrders` 也传 `limit:1`
+- `findFlatFoldableAssignment` 加 `timeLimitMs`；`layer-order --search` 默认 30s 预算（新选项 `--search-time <sec>`）；
+  `pipeline --search` 也 30s → 超时返回 `reason:'time-limit'` + `inconclusive:true`
+- 实测：77 例基线 2516s → **1189s**；84 例 1492s；25 例 411s
+- 结果变化：auto-solve PASS 77 例 69→70 · 84 例 75→76
+- 更正：上版把 --search 慢归因于「奇数度 Maekawa」——归因错，实为 limit=Infinity + 无时间预算
+- 109 suites / 1175 tests 全过 · doc-check ✅ · v2.172.0
+
 ## [2.171.0] - 2026-12-27
 
 ### fix(assignment): 奇数度顶点用广义 Maekawa |M−V|=1 → kirigami-triangle solve-mv 可解
