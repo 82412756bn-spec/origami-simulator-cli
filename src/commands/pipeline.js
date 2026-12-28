@@ -198,7 +198,9 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
     gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
-    gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0 ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)` : '0 overlaps · all faces non-intersecting'),
+    gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0
+      ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)`
+      : `0 overlaps · all faces non-intersecting${overlapResult.nested && overlapResult.nested.length ? ` · nested ${overlapResult.nested.length} (face-with-hole; 不算 overlap)` : ''}`),
     gate('G5c faceOrders', faceOrdersOk, fo.length > 0
       ? `faceOrders ${fo.length} entries · invalid ${foCheck.invalid} · self ${foCheck.self} · conflict ${foCheck.conflict} · cyclic ${foCheck.cycle}`
       : (autoSolve && !autoSolve.faceOrders.ok

@@ -54,4 +54,17 @@ describe('面片重叠检测', () => {
     expect(r.overlaps.length).toBe(1);
     expect(r.ok).toBe(false);
   });
+
+  test('小面整个落在大面里（nested）→ 不算 overlap，记入 nested（v2.173.0）', () => {
+    // 外方块 100×100，内方块 10×10 完全在内（FOLD 简单多边形表示不了带洞的面）
+    const fold = {
+      vertices_coords: [[0, 0], [100, 0], [100, 100], [0, 100], [40, 40], [50, 40], [50, 50], [40, 50]],
+      faces_vertices: [[0, 1, 2, 3], [4, 5, 6, 7]],
+    };
+    const r = detectFaceOverlaps(fold);
+    expect(r.overlaps).toHaveLength(0);
+    expect(r.nested).toHaveLength(1);
+    expect(r.nested[0].inner).toBe(1);
+    expect(r.nested[0].outer).toBe(0);
+  });
 });

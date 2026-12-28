@@ -102,7 +102,7 @@ function convexHull(points) {
 
 /**
  * 检测 FOLD 的面片重叠。
- * @returns {{faces:number, overlaps:Array, sumArea:number, hullArea:number, areaRatio:number, ok:boolean, nonSimple?:any, orphanEdges?:any, eulerExpected?:any, eulerActual?:any, connectedComponents?:any, badIncidence?:any}}
+ * @returns {{faces:number, overlaps:Array, nested:Array, sumArea:number, hullArea:number, areaRatio:number, ok:boolean, nonSimple?:any, orphanEdges?:any, eulerExpected?:any, eulerActual?:any, connectedComponents?:any, badIncidence?:any}}
  */
 function detectFaceOverlaps(foldData, options = {}) {
   const V = foldData.vertices_coords || [];
@@ -131,6 +131,7 @@ function detectFaceOverlaps(foldData, options = {}) {
 
   // 两两重叠（bbox 预筛）
   const overlaps = [];
+  const nested = [];   // 面完全被另一面包含（face-with-hole 的表示限制，不算 overlap）
   let pairs = 0;
   outer:
   for (let i = 0; i < polys.length; i++) {
@@ -140,10 +141,17 @@ function detectFaceOverlaps(foldData, options = {}) {
       const inter = clipPolygon(polys[i], polys[j]);
       const area = inter.length >= 3 ? polyArea(inter) : 0;
       // 相对阈值：重叠面积 / 较小面面积 ≤ relativeOverlapEpsilon → 浮点噪声（不是真重叠）
-      const rel = Math.min(faceAreas[i], faceAreas[j]) > 0 ? area / Math.min(faceAreas[i], faceAreas[j]) : 0;
+      const minA = Math.min(faceAreas[i], faceAreas[j]);
+      const maxA = Math.max(faceAreas[i], faceAreas[j]);
+      const rel = minA > 0 ? area / minA : 0;
       if (area > minOverlapArea && rel > relativeOverlapEpsilon) {
-        overlaps.push({ a: i, b: j, area });
-        if (overlaps.length >= 20) break outer;
+        // 「小面整个落在大面里」且两面明显不同（面积差 >1%）→ nested（不是部分重叠）
+        if (minA > 0 && area >= minA * (1 - 1e-6) && maxA > minA * 1.01) {
+          nested.push({ a: i, b: j, area, inner: faceAreas[i] <= faceAreas[j] ? i : j, outer: faceAreas[i] <= faceAreas[j] ? j : i });
+        } else {
+          overlaps.push({ a: i, b: j, area });
+          if (overlaps.length >= 20) break outer;
+        }
       }
     }
   }
@@ -240,6 +248,7 @@ function detectFaceOverlaps(foldData, options = {}) {
   return {
     faces: polys.length,
     overlaps,
+    nested,
     sumArea,
     hullArea,
     areaRatio,

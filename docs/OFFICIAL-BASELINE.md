@@ -191,12 +191,13 @@ snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要�
 | solve-mv feasible | 6/25 | 15/77 | 14/84 |
 | layer-order ok | 4/25 | 11/77 | 11/84 |
 | layer-order --search ok | 6/25 | 14/77 | 13/84 |
-| **pipeline PASS** | 20/25 | 67/77 | 73/84 |
-| pipeline --auto-solve PASS | 23/25 | 70/77 | 76/84 |
+| **pipeline PASS** | 20/25 | 68/77 | 74/84 |
+| pipeline --auto-solve PASS | 23/25 | 71/77 | 77/84 |
 
-77 例 FAIL（10）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Curved/Crossing_curves（G5b，真重叠）·
+77 例 FAIL（9）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase ·
 Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
 Origami/flappingBird · Tessellations/langWedgeDoubleFaced · Tessellations/reschBarbell
+（v2.173.0：`Curved/Crossing_curves` 已 PASS —— 那 1 处「重叠」是 nested 面孔洞，不是 overlap）
 （v2.170.0：`Tessellations/FTpoly7` 已 PASS —— 原来 17 处「重叠」是浮点噪声）
 
 **新增的失败类**（25 例里没出现）：`Curved/Treble_Clef` · `Curved/wavy_pleats` → G5 faces + G6 deliver 挂（另有 doc/hinges in 84）。
@@ -293,3 +294,14 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
 - 效果：77 例基线 **2516s → 1189s**（19.8min）；84 例 1492s；25 例 411s
 - 结果变化（顺带）：auto-solve PASS 77 例 69→**70** · 84 例 75→**76**（`limit:1` 让一些 DEFOX 解能算出来）
 - 更正：上一版把「--search 变慢」归因于奇数度 Maekawa 修（v2.171.0）——**归因错了**，实为 `limit=Infinity` + 无时间预算（与奇数度无关）
+
+## v2.173.0：nested 面（face-with-hole）不算 overlap —— Crossing_curves 通过
+
+- 现象：`Curved/Crossing_curves`（77/84）G5b 报 1 处重叠：面 46（4 顶点方块，area 5509）**整个落在**面 27（35 顶点，area 29335）里
+- 诊断：该图有 2 个连通分量（主 176 顶点 + 孤立 4 顶点方块，来自 SVG 里一个红色旋转 rect）→
+  `extractPlanarFaces` 只产简单多边形（无「面内打洞」表示）→ 大面把小块区域盖住 → 双算
+- 修：`detectFaceOverlaps` 把「交集面积 ≈ 较小面面积（≥99.9999%）且两面面积差 >1%」（= 完全包含）归到 `nested`，
+  **不算 overlap**；`overlaps` 语义不变（完全重合的两个面仍算 overlap —— 面积一样，不满足 >1% 条件）
+  · G5b gate detail：`0 overlaps · all faces non-intersecting · nested 1 (face-with-hole; 不算 overlap)`
+- 结果：`Curved/Crossing_curves` pipeline FAIL → **PASS**；77 例 67→**68** · 84 例 73→**74**；
+  auto-solve 70→71 / 76→77

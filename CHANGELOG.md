@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.173.0] - 2026-12-27
+
+### fix(face-overlap): nested 面（face-with-hole）不算 overlap → Crossing_curves PASS
+
+- `detectFaceOverlaps`：交集面积 ≈ 较小面面积（≥99.9999%）且两面面积差 >1% → 记入 `nested`，
+  不算 `overlaps`（完全重合的两个面仍算 overlap）
+- 来源：Curved/Crossing_curves 的 2 个连通分量（主 + 孤立 4 顶点方块）→ 简单多边形表示不了「带洞的面」→ 大面盖住小面
+- 结果：Crossing_curves pipeline FAIL → PASS；77 例 67→68 · 84 例 73→74；auto-solve 70→71 / 76→77
+- 测试：face-overlap.test.js +1（nested 例）→ 109 suites / 1176 tests 全过
+- docs/OFFICIAL-BASELINE.md 更新 + 加 v2.173.0 段
+- v2.173.0
 ## [2.172.0] - 2026-12-27
 
 ### perf(layer-order): 默认 --limit 1 + --search 时间预算（30s）→ 77 例基线 2516s → 1189s
