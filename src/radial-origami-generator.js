@@ -284,6 +284,23 @@ class RadialOrigamiGenerator {
       faces.push([0, allLayers[0][i], allLayers[0][nextI]]);
     }
 
+    // snowflake 孤立点（v2.175.0）：上面的实现只用到 allLayers[0]（「简化：只生成6臂雪花」），
+    // 后续层（layers 1..）的顶点没被任何边/面引用 → 18 个 deg-0 孤立点。清掉它们（重编号）。
+    {
+      const __used = new Set();
+      for (const [x, y] of edges) { __used.add(x); __used.add(y); }
+      for (const f of faces) for (const v of f) __used.add(v);
+      if (__used.size < vertices.length) {
+        const __order = [...__used].sort((a, b) => a - b);
+        const __map = new Map(__order.map((v, i) => [v, i]));
+        const __newV = __order.map((v) => vertices[v]);
+        const __newE = edges.map(([a, b]) => [__map.get(a), __map.get(b)]);
+        const __newF = faces.map((f) => f.map((v) => __map.get(v)));
+        vertices.length = 0; for (const v of __newV) vertices.push(v);
+        edges.length = 0; for (const e of __newE) edges.push(e);
+        faces.length = 0; for (const f of __newF) faces.push(f);
+      }
+    }
     return this.createFoldResult(vertices, edges, faces, edges_assignment, edges_foldAngle, {
       title: `Snowflake (${arms}-fold)`,
       type: 'snowflake'
@@ -359,9 +376,10 @@ class RadialOrigamiGenerator {
     const centerIdx = 0;
 
     // 生成同心环顶点 - 每环有 arms 个顶点
-    const ringVertsList = [];
+    // ring 0 = 中心点本身（原来给 ring 0 也生成 arms 个点 → r=0 全与中心重合 → 8 个重复点 + 16 条零长边）
+    const ringVertsList = [new Array(arms).fill(centerIdx)];
 
-    for (let ring = 0; ring <= rings; ring++) {
+    for (let ring = 1; ring <= rings; ring++) {
       const r = (ring / rings) * radius;
       const ringVerts = [];
 
@@ -373,15 +391,10 @@ class RadialOrigamiGenerator {
       ringVertsList.push(ringVerts);
     }
 
-    // 1. 中心到第一环的放射线
-    for (let i = 0; i < arms; i++) {
-      edges.push([centerIdx, ringVertsList[0][i]]);
-      edges_assignment.push('M');
-      edges_foldAngle.push(180);
-    }
+    // 1. （已删）中心→ring0 的放射线：ring0 就是中心（自环）；中心→ring1 由第 3 段生成
 
-    // 2. 每环的相邻顶点连接 (形成环)
-    for (let ring = 0; ring <= rings; ring++) {
+    // 2. 每环的相邻顶点连接 (形成环) —— ring 1..rings（ring 0 是中心，无环）
+    for (let ring = 1; ring <= rings; ring++) {
       for (let i = 0; i < arms; i++) {
         const nextI = (i + 1) % arms;
         edges.push([ringVertsList[ring][i], ringVertsList[ring][nextI]]);
@@ -402,6 +415,8 @@ class RadialOrigamiGenerator {
         edges_assignment.push('M');
         edges_foldAngle.push(180);
 
+        if (ring === 0) continue;   // ring0=中心：斜向边与放射边是同一对顶点 → 跳过（否则重复边+冲突赋值）
+
         // 斜向连接: 形成三角形
         edges.push([currRing[nextI], nextRing[i]]);
         edges_assignment.push('V');
@@ -416,6 +431,10 @@ class RadialOrigamiGenerator {
         const currRing = ringVertsList[ring];
         const nextRing = ringVertsList[ring + 1];
 
+        if (ring === 0) {   // ring0=中心：扇区只有一个三角形
+          faces.push([centerIdx, nextRing[i], nextRing[nextI]]);
+          continue;
+        }
         // 外层三角形
         faces.push([currRing[i], currRing[nextI], nextRing[i]]);
         // 内层三角形

@@ -43,12 +43,16 @@ describe('bug#2 深拷贝必须保留 -0 符号', () => {
     expect(Object.is(viaJson.v[0][0], -0)).toBe(false);
   });
 
-  test('rings8 样本坐标里确实存在 -0（否则本回归无意义）', () => {
+  test('rings8 修掉 ring0 退化后（v2.175.0）：无重复坐标 / 无零长边 / 无孤立点（也不再产出 -0）', () => {
     const g = new RadialOrigamiGenerator();
     const fold = g.generateRings8({ arms: 8, rings: 5 });
-    let negZeros = 0;
-    fold.vertices_coords.forEach((c) => c.forEach((x) => { if (Object.is(x, -0)) negZeros++; }));
-    expect(negZeros).toBeGreaterThan(0);
+    const V = fold.vertices_coords; const E = fold.edges_vertices;
+    const keys = new Set(V.map((v) => v[0].toFixed(6) + ',' + v[1].toFixed(6)));
+    expect(keys.size).toBe(V.length);
+    const zeroLen = E.filter(([a, b]) => Math.hypot(V[a][0] - V[b][0], V[a][1] - V[b][1]) < 1e-12).length;
+    expect(zeroLen).toBe(0);
+    const used = new Set(); for (const [a, b] of E) { used.add(a); used.add(b); }
+    expect(used.size).toBe(V.length);
   });
 
   test('applyAssignment 不使用 JSON 深拷贝（不会毁 -0）', () => {
@@ -106,7 +110,7 @@ describe('口径 B 端到端：survivor 检查集 == after 检查集，拆分数
     expect(survivor.kawasakiChecked).toBe(after.kawasakiChecked);
   });
 
-  test('整批拆分：Maekawa 51 = 51 真修复 + 0 消失；Kawasaki 40 = 0 + 40（v2.171.0 奇数度可解后）', () => {
+  test('整批拆分：Maekawa 43 = 43 真修复 + 0 消失；Kawasaki 32 = 0 + 32（v2.175.0 rings8 退化修复后）', () => {
     let beforeM = 0, fixedM = 0, goneM = 0, beforeK = 0, fixedK = 0, goneK = 0;
     for (const [, make] of samples) {
       const fold = make();
@@ -120,11 +124,11 @@ describe('口径 B 端到端：survivor 检查集 == after 检查集，拆分数
       fixedK += Math.max(0, survivor.kawasakiBad - after.kawasakiBad);
       goneK += before.kawasakiBad - survivor.kawasakiBad;
     }
-    expect(beforeM).toBe(51);
-    expect(fixedM).toBe(51);
+    expect(beforeM).toBe(43);
+    expect(fixedM).toBe(43);
     expect(goneM).toBe(0);
-    expect(beforeK).toBe(40);
+    expect(beforeK).toBe(32);
     expect(fixedK).toBe(0);
-    expect(goneK).toBe(40);
+    expect(goneK).toBe(32);
   });
 });

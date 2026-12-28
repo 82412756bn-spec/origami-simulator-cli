@@ -138,12 +138,11 @@ describe('报告脚本：结论行必须算出来，不能写死', () => {
     expect(out).toContain('口径闭合性');
   });
 
-  test('实跑脚本：几何保真探针抓 -0 污染（rings8 必须被判为敏感）', () => {
+  test('实跑脚本：几何保真探针仍打印（v2.175.0 起 rings8 不再含 -0 → 敏感样本=无）', () => {
     const out = execFileSync('node', [script], { cwd: ROOT, encoding: 'utf8' });
     expect(out).toContain('几何保真探针');
     expect(out).toContain('对 -0 敏感');
-    // | rings8 | 6 | 0 | 1 | **是** |
-    expect(out).toMatch(/\|\s*rings8\s*\|\s*6\s*\|\s*0\s*\|\s*1\s*\|\s*\*\*是\*\*/);
-    // 大副 M1 变异（深拷贝毁 -0）若发生 ⇒ 保 -0 列 == JSON 列 ⇒ 这行会变成「否」⇒ 本测试打穿
+    // | rings8 | 0 | 0 | 0 | 否 |
+    expect(out).toMatch(/\|\s*rings8\s*\|\s*0\s*\|\s*0\s*\|\s*0\s*\|\s*否\s*\|/);
   });
 });

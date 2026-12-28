@@ -149,15 +149,15 @@ describe('atan2 机制锁死（第十三轮 R2 + 本轮 V8 实测复核）', () 
   });
 });
 
-describe('端到端：rings8 的 -0 必须保留（JSON 往返会改判据）', () => {
-  test('保留 -0 → Kawasaki 违规 40；JSON 往返 → 41', () => {
+describe('端到端：rings8（v2.175.0 修掉 ring0 退化后）—— Kawasaki 33/32，JSON 往返不再改判据', () => {
+  test('Kawasaki checked 33 · outOfTolerance 32；JSON 往返后仍是 32（已无 -0 来源）', () => {
     const gen = new RadialOrigamiGenerator();
     const fold = gen.generateRings8({ arms: 8, rings: 5 });
     const a = new FoldAnalyzer(fold).strictKawasaki(9999);
     const b = new FoldAnalyzer(JSON.parse(JSON.stringify(fold))).strictKawasaki(9999);
-    expect(a.totalChecked).toBe(41);
-    expect(a.outOfTolerance).toBe(40);
-    expect(b.outOfTolerance).toBe(41);
+    expect(a.totalChecked).toBe(33);
+    expect(a.outOfTolerance).toBe(32);
+    expect(b.outOfTolerance).toBe(32);
   });
 
   test('deepCopyPreservingSignedZero 真的保住了 -0', () => {

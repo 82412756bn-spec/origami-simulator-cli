@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.175.0] - 2026-12-27
+
+### fix(generator): rings8 ring0 退化 + snowflake6 孤立点（P7）
+
+- `generateRings8`：ring 0 的 r=0 生成 8 个与中心重合的顶点（+16 条零长边）→ ring0 直接引用中心顶点；
+  跳过 ring0 的环边/斜向边，ring0 扇区改为单个三角形 → V 49→41 · 无重复坐标 · 无零长边
+- `generateSnowflake`：只用到 allLayers[0]，其余 18 个顶点无人引用（deg-0 孤立点）→ 清掉未用顶点并重编号（V 25→7）
+- 仍存在（设计层，未改）：rings8 8 个 deg5 奇价顶点 · snowflake6 6 个 deg3 奇价顶点（原样）
+- 测试更新 3 个文件（survivor-baseline / strict / report-verdict）到新数字：
+  Maekawa 43=43+0 · Kawasaki 32=0+32 · rings8 Kawasaki 33/32（JSON 往返仍是 32）· 探针 -0 敏感=无（rings8 不再产 -0）
+- 109 suites / 1176 tests 全过 · doc-check ✅ · typecheck OK · v2.175.0
 ## [2.174.0] - 2026-12-27
 
 ### fix(pipeline/deliver): curved 1D（无闭合面）→ G5 faces N/A + deliver 静态帧
