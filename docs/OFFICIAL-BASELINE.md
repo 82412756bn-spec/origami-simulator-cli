@@ -314,3 +314,17 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
   1. `pipeline` G5 faces：`curved && facesCount === 0` → **N/A**（与 G2–G4 的 curved N/A 同一口径）；detail `N/A (curved: 无闭合面 · faces 0)`
   2. `deliver` 的 `makeFrameFn`：`faces_vertices` 空 → 返回「静态帧」（每帧同一张平面图，不做折叠模拟）→ animation/steps/preview 照出
 - 结果：两个文件 pipeline FAIL → **PASS**；77 例 68→**70** · 84 例 74→**76**；auto-solve 71→73 / 77→79
+
+## P1/P2 二次尝试（v2.177.0，无果）
+
+| 尝试 | 对象 | 结果 |
+|---|---|---|
+| `side=false` 走另一面 | polygami · Squaremaze/cross | 仍 `cell:precision-error` |
+| 全 eps 扫描（i=3..40）| polygami | 每个 eps 的 arrangement 都 V=0 |
+| 抖动 Vf（±1e-12 … ±1e-4）| polygami | P 仍 0 |
+| rebuildFaces → solve-mv → computeFaceOrders | 15 个 vf-undefined 文件 | 没有新的 ok（换到另一类错） |
+| presolve assign-error → solve-mv → 重试 | bird-base · flat-crane · popup-simple · waterbomb-base | 只有 waterbomb-base OK（--search 本来就能救）|
+
+结论：P1（precision-error）与 P2（layer-order 剩余）在这一轮没有可推进的入口；
+记录的失败路径到此为止：若还想动，只剩改 vendored `L_eps_2_V_EV_EL` 的 arrangement 本身（高风险），
+或改变 `pipeline` 的 gate 语义（如 G2–G4 失败时自动回退 solve-mv）—— 需要 rayna 裁定。

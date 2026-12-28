@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.177.0] - 2026-12-27
+
+### chore(diag): P1/P2 二次尝试（无果）—— 记录 5 条失败路径
+
+- `side=false`（polygami/cross）→ 仍 precision-error
+- 全 eps 扫描（i=3..40）→ 每个 eps V=0
+- 抖动 Vf（1e-12…1e-4）→ P 仍 0
+- rebuildFaces → solve-mv → computeFaceOrders（15 个 vf-undefined）→ 无新 ok
+- presolve assign-error → solve-mv 重试（4 文件）→ 只有 waterbomb-base OK（--search 本来就能救）
+- docs/OFFICIAL-BASELINE.md 追加「P1/P2 二次尝试」段；无代码改动
+- 109 suites / 1176 tests 全过 · doc-check ✅ · v2.177.0
 ## [2.176.0] - 2026-12-27
 
 ### chore(vendor): defox-revendor 自动重打本地补丁（dry-run 9/9 same）+ 关闭 stale 的 P2 条目（P9）
