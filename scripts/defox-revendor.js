@@ -38,6 +38,11 @@ const SRC = si >= 0 ? argv[si + 1] : path.join(os.homedir(), '文档', 'defox-so
 const LOCAL_PATCHES = {
   'conversion.js': [
     [
+      '            if (Math.abs(dj) < eps) {               // so can order locally\n                const pi = SV[si][1];\n                if ((pi != undefined) && on_line(pi, sj)) { return 0; }\n                return (SA[sj] - SA[si] > 0) ? 1 : -1;\n            }',
+      '            if (Math.abs(dj) < eps) {               // so can order locally\n                if (si === sj) { return 0; }\n                const pi = SV[si][1];\n                if ((pi != null) && on_line(pi, sj)) { return 0; }\n                return (SA[sj] - SA[si] > 0) ? 1 : -1;\n            }',
+    ],
+
+    [
       '        if (T.length != 0) { return [[], [], []]; }',
       [
         '        if (T.length != 0) {',

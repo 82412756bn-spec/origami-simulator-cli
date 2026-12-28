@@ -88,8 +88,9 @@ const X = {     // CONVERSION
         const seg_comp = (si, sj) => {
             const dj = point_seg_dist(curr, sj);    // only search near curr,
             if (Math.abs(dj) < eps) {               // so can order locally
+                if (si === sj) { return 0; }
                 const pi = SV[si][1];
-                if ((pi != undefined) && on_line(pi, sj)) { return 0; }
+                if ((pi != null) && on_line(pi, sj)) { return 0; }
                 return (SA[sj] - SA[si] > 0) ? 1 : -1;
             }
             return ((-dj) > 0) ? 1 : -1;

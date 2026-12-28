@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.178.0] - 2026-12-27
+
+### fix(defox): seg_comp 自反性（self-compare 0 + null 判断）—— 对 6 张 precision-error 无净效果
+
+- `L_eps_2_V_EV_EL` 的 `seg_comp`：加 `if (si === sj) return 0;`；`pi != undefined` → `pi != null`
+  （SV[si][1] 是 null 时 null != undefined 为 false → 跳过 return 0 分支 → self-compare 返回 -1）
+- 实测（Squaremaze/cross，self-find 探针）：最小修改后首败 ev=1 → ev=2（target 4, path [3,6]），
+  fails 117 千→116 千，TlenEnd 仍 214 → 6 张图的 precision-error 未解决
+- 109 suites / 1176 tests 全过 · doc-check ✅ · v2.178.0
 ## [2.177.0] - 2026-12-27
 
 ### chore(diag): P1/P2 二次尝试（无果）—— 记录 5 条失败路径
