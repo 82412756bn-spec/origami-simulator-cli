@@ -191,16 +191,16 @@ snap 之后 rebuildFaces 会重新 T-split，又造出近邻点；下一步要�
 | solve-mv feasible | 6/25 | 15/77 | 14/84 |
 | layer-order ok | 4/25 | 11/77 | 11/84 |
 | layer-order --search ok | 6/25 | 14/77 | 13/84 |
-| **pipeline PASS** | 20/25 | 68/77 | 74/84 |
-| pipeline --auto-solve PASS | 23/25 | 71/77 | 77/84 |
+| **pipeline PASS** | 20/25 | 70/77 | 76/84 |
+| pipeline --auto-solve PASS | 23/25 | 73/77 | 79/84 |
 
-77 例 FAIL（9）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase ·
-Curved/Treble_Clef（G5 faces, G6 deliver）· Curved/wavy_pleats（G5 faces, G6 deliver）· Kirigami/auxetic_triangle ·
+77 例 FAIL（7）：Bases/birdBase · Bases/frogBase · Bases/waterbombBase · Kirigami/auxetic_triangle ·
 Origami/flappingBird · Tessellations/langWedgeDoubleFaced · Tessellations/reschBarbell
+（v2.174.0：`Curved/Treble_Clef` · `Curved/wavy_pleats` 已 PASS —— curved 1D 无闭合面 → G5 faces N/A；deliver 静态帧）
 （v2.173.0：`Curved/Crossing_curves` 已 PASS —— 那 1 处「重叠」是 nested 面孔洞，不是 overlap）
 （v2.170.0：`Tessellations/FTpoly7` 已 PASS —— 原来 17 处「重叠」是浮点噪声）
 
-**新增的失败类**（25 例里没出现）：`Curved/Treble_Clef` · `Curved/wavy_pleats` → G5 faces + G6 deliver 挂（另有 doc/hinges in 84）。
+**v2.174.0 后 84 例 FAIL（8）** = 77 例那 7 个 + `doc/hinges`（G2/G3 FAIL）。
 84 例 vs 77 例（不是包含关系）：assets 独有 10 个（`doc/` 6 · `needsCollisions/` 2 · `Tessellations/` 2）· goods 独有 3 个（`miura_v3` · `test_bird_base_v5` · `test_miura_v5`）→ 交集 74。84 比 77 多出 `doc/hinges`（G2/G3 FAIL）一个 FAIL（`doc/cuts` v2.170.0 后 PASS）。
 
 ### 拆交点近邻顶点阈值实验（v2.165.0，未成功）
@@ -305,3 +305,12 @@ normalize 只是重算面（tSplits 0）→ **与拆交点无关**（另一条�
   · G5b gate detail：`0 overlaps · all faces non-intersecting · nested 1 (face-with-hole; 不算 overlap)`
 - 结果：`Curved/Crossing_curves` pipeline FAIL → **PASS**；77 例 67→**68** · 84 例 73→**74**；
   auto-solve 70→71 / 76→77
+
+## v2.174.0：curved 1D（无闭合面）→ G5 faces N/A + deliver 静态帧
+
+- 对象：`Curved/Treble_Clef`（241V/241E，全 deg2 · 1 个 deg4）· `Curved/wavy_pleats`（74V/74E）—— 曲线折痕采样出的 1D 折线，
+  `extractPlanarFaces` 给 0 个面 → G5 faces 失败 + G6 deliver 抛 `Cannot simulate: FOLD has no faces_vertices`
+- 修：
+  1. `pipeline` G5 faces：`curved && facesCount === 0` → **N/A**（与 G2–G4 的 curved N/A 同一口径）；detail `N/A (curved: 无闭合面 · faces 0)`
+  2. `deliver` 的 `makeFrameFn`：`faces_vertices` 空 → 返回「静态帧」（每帧同一张平面图，不做折叠模拟）→ animation/steps/preview 照出
+- 结果：两个文件 pipeline FAIL → **PASS**；77 例 68→**70** · 84 例 74→**76**；auto-solve 71→73 / 77→79

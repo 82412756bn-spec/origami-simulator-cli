@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.174.0] - 2026-12-27
+
+### fix(pipeline/deliver): curved 1D（无闭合面）→ G5 faces N/A + deliver 静态帧
+
+- `pipeline` G5 faces：`curved && faces 0` → N/A（detail `N/A (curved: 无闭合面 · faces 0)`）——与 G2–G4 的 curved 口径一致
+- `deliver` `makeFrameFn`：无 `faces_vertices` → 静态帧（不调模拟器，animation/steps/stepsMd/preview 照出）
+- 结果：`Curved/Treble_Clef` · `Curved/wavy_pleats` FAIL → PASS；77 例 68→70 · 84 例 74→76；auto-solve 71→73 / 77→79
+- 测试：109 suites / 1176 tests 全过（没改测试）· doc-check ✅ · v2.174.0
 ## [2.173.0] - 2026-12-27
 
 ### fix(face-overlap): nested 面（face-with-hole）不算 overlap → Crossing_curves PASS

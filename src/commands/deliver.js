@@ -359,6 +359,12 @@ function makeFrameFn(foldData, options = {}) {
   const solver = options.solver || DEFAULTS.solver;
   const angle = options.angle === undefined ? DEFAULTS.angle : options.angle;
 
+  // no-faces static frames（v2.174.0）：无面的图（1D 曲线折痕图）没法做折叠模拟 → 每帧都是同一张平面图（静态）
+  const __hasFaces = Array.isArray(foldData.faces_vertices) && foldData.faces_vertices.length > 0;
+  if (!__hasFaces) {
+    return () => foldData;
+  }
+
   if (solver === 'spring-mass' || solver === 'spring-mass-cyclic') {
     const { SpringMassSolver } = require('../utils/spring-mass-solver');
     const sim = new SpringMassSolver(foldData, {

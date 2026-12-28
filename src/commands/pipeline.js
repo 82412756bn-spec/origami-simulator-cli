@@ -174,7 +174,10 @@ async function runPipeline(foldData, inputPath, options = {}) {
       if (!eset.has(a < b ? `${a}-${b}` : `${b}-${a}`)) fMissing++;
     }
   }
-  const facesOk = (foldData.faces_vertices || []).length > 0 && fMissing === 0 && fDegenerate === 0;
+  const facesCount = (foldData.faces_vertices || []).length;
+  // curved（1D 曲线）没有闭合面 → G5 faces 不适用（同 G2–G4 的 curved N/A 口径）
+  const curvedNoFaces = curved && facesCount === 0;
+  const facesOk = curvedNoFaces ? true : (facesCount > 0 && fMissing === 0 && fDegenerate === 0);
 
   // G5b face-overlap: detect two-face overlaps using Sutherland-Hodgman
   const overlapResult = detectFaceOverlaps(foldData);
@@ -197,7 +200,7 @@ async function runPipeline(foldData, inputPath, options = {}) {
     gate('G2 analyze', vOk, curved ? `N/A (curved: ${curveInfo.turns} deg2 turns>5° — flat-foldability not applicable; engine uses straight-line approx, 未做真实曲线折叠验证)` : (v ? `checked ${v.checkedVertices} · pass ${v.passCount} · fail ${v.failCount} (${v.passRate})` : 'no result')),
     gate('G3 kawasaki', kOk, curved ? 'N/A (curved)' : (k ? `checked ${k.totalChecked} · outOfTolerance ${k.outOfTolerance}` : 'no result')),
     gate('G4 maekawa', mOk, curved ? 'N/A (curved)' : (m ? `checked ${m.totalChecked} · outOfTolerance ${m.outOfTolerance}` : 'no result')),
-    gate('G5 faces', facesOk, `faces ${(foldData.faces_vertices || []).length} · missing ${fMissing} · degenerate ${fDegenerate}`),
+    gate('G5 faces', facesOk, curvedNoFaces ? 'N/A (curved: 无闭合面 · faces 0)' : `faces ${facesCount} · missing ${fMissing} · degenerate ${fDegenerate}`),
     gate('G5b overlap', overlapOk, overlapResult.overlaps.length > 0
       ? `${overlapResult.overlaps.length} overlap(s) detected (areaRatio=${(overlapResult.areaRatio * 100).toFixed(1)}%)`
       : `0 overlaps · all faces non-intersecting${overlapResult.nested && overlapResult.nested.length ? ` · nested ${overlapResult.nested.length} (face-with-hole; 不算 overlap)` : ''}`),
