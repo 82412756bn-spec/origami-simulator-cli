@@ -9,7 +9,7 @@
 
 | 键 | 值 |
 |---|---:|
-| version | 2.175.0 |
+| version | 2.176.0 |
 | commands | 49 |
 | srcFiles | 173 |
 | srcLines | 45188 |
@@ -62,7 +62,7 @@
 
 - **P0**：~~faceOrders 无独立 oracle~~ → ✅ ORIPA 对照一致（v2.145.1，见 docs/research/2026-12-26-oripa-cli-verification.md）
 - **P1**：e2e **22/22** 通过（本地 sim，72s；含新增 `pipeline-chain` 2 条全链）；`E2E_OFFLINE=1` 11 passed / 9 skipped· 文档 `docs/PROJECT.md` / `ARCHITECTURE.md` / `TESTS.md` / `COMMAND-REFERENCE.md` 部分为 11-26 快照（已在头部标注）· ✅ **TS 类型层**（v2.145.4）：全量 src `checkJs` **0 errors**（`tsconfig include = src/**` · `npm run typecheck` 全绿）
-- **P2**：`computeJunctions`「点 flaps 返回 0」**未复现**（dinosaur 点 flap 布局：6 junction / 4 valid，v2.146.1 实测）· vendor 手转 → `scripts/defox-revendor.js` 可重放（dry-run 9/9 same）
+- **P2**：~~`computeJunctions`「点 flaps 返回 0」~~ → 未复现（dinosaur 点 flap 布局 6 junction / 4 valid；threeFlap 点 flap 测试 3 valid）· vendor 手转 → `scripts/defox-revendor.js` 可重放并自动重打本地补丁（dry-run 9/9 same，v2.176.0）
 
 ## 待决策阻塞
 

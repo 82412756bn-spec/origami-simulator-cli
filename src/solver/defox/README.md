@@ -64,4 +64,5 @@ const v = inferFaceOrders(foldData, partialFaceOrders);   // 部分 FO → CSP �
 
 - **v2.149.0** — `conversion.js` 的 `V_FV_2_VV` 两个 `while` 循环加 visited guard：
   malformed faces（朝向不一致）→ next/prev 图成环 → 原版会无限 `push`（V8 fatal invalid size error）。
-- ⚠️ `scripts/defox-revendor.js --write` 会按上游重转、**覆盖这个补丁** —— 重转后要重新打。
+- **v2.176.0** — `scripts/defox-revendor.js` 的 `LOCAL_PATCHES` 会在重转后**自动重打**本地补丁（DEFOX_DEBUG_T 诊断 + V_FV_2_VV visited guard）；dry-run 9/9 same。
+- `DEFOX_DEBUG_T=1`：`L_eps_2_V_EV_EL` 的 `T.length != 0` 分支倒出残留段（诊断用，env 开关）。

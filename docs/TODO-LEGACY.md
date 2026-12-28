@@ -60,7 +60,7 @@
 
 | 项目 | 状态 | 影响 |
 |---|---|---|
-| `computeJunctions` 对点 flaps 返回 0 | 已知 | 边缘情况，不影响主流使用 |
+| `computeJunctions` 对点 flaps 返回 0 | ✅ 未复现（dinosaur 点 flap 布局 6 junction / 4 valid；threeFlap 点 flap 3 valid）| — |
 | npm 未发布 | 历史决策 | 11-26 裁定"不走 npm" |
 | dinosaur-cp 面重叠（原 20 处） | ✅ 已归零 | 根因 = bbox 伪面 face 173（`e6ea5d9` 删掉 → 0） |
 | dinosaur-cp 36 个不可行顶点 | 已知（设计层） | `solve-mv` 判 infeasible；需补线/改几何 |

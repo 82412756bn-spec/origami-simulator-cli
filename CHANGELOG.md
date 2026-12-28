@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.176.0] - 2026-12-27
+
+### chore(vendor): defox-revendor 自动重打本地补丁（dry-run 9/9 same）+ 关闭 stale 的 P2 条目（P9）
+
+- `scripts/defox-revendor.js` 加 `LOCAL_PATCHES`：重转后自动重打两个本地补丁
+  （`DEFOX_DEBUG_T` 诊断 + `V_FV_2_VV` visited guard）→ dry-run 9/9 same（之前 8 same + conversion.js DIFF）
+- `STATUS.md` P2 / `TODO-LEGACY.md`：`computeJunctions`「点 flaps 返回 0」标未复现（v2.146.1 已记；threeFlap 点 flap 测试 3 valid）
+- `src/solver/defox/README.md` 本地补丁段更新
+- 109 suites / 1176 tests 全过 · doc-check ✅ · typecheck OK · v2.176.0
 ## [2.175.0] - 2026-12-27
 
 ### fix(generator): rings8 ring0 退化 + snowflake6 孤立点（P7）
