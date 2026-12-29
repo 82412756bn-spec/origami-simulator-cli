@@ -1,0 +1,26 @@
+{
+ "run": "FULL_BENCHMARK (3 rounds x rule4=0/1) via scripts/run-perf-regression.js --mode full",
+ "memory_json": {
+  "miura-ori": 89,
+  "reschTriTessellation_maxIter40": 150
+ },
+ "baseline": {
+  "miura-ori": 91.5,
+  "reschTriTessellation_maxIter40": 154.5
+ },
+ "delta_pct": {
+  "miura-ori": -2.7,
+  "reschTriTessellation_maxIter40": -2.9
+ },
+ "unknown_memory_issues": 0,
+ "final_status": {
+  "rule4=0": "PASS",
+  "rule4=1": "WARNING"
+ },
+ "semantics": {
+  "unit": "MB (VmHWM, /proc/self/status, peak RSS)",
+  "baseline_source": "M6-28 VmHWM 2 runs avg (same /proc/self/status method)",
+  "worker_failure": "spawnSync timeout 10min; parse fail or peakRssMB<=0 -> key omitted -> compareConfig sees missing -> UNKNOWN (never 0-filled)",
+  "quick_vs_full": "memory worker is mode-independent; measurementProtocol.mode records it"
+ }
+}

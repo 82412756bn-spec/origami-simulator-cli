@@ -1,26 +1,26 @@
 {
   "rule4": "1",
   "success": 82,
-  "total_ms_median": 222430,
+  "total_ms_median": 219983,
   "tSplitTotal": 4681,
   "tSplit2Total": 12,
   "repairTiesPasses": 179,
   "repairTiesSplits": 7,
   "per_file": {
     "Bases__birdBase.fold": {
-      "ms_median": 6,
+      "ms_median": 8,
       "tSplitTotal": 0
     },
     "Bases__boatBase.fold": {
-      "ms_median": 3,
+      "ms_median": 4,
       "tSplitTotal": 0
     },
     "Bases__frogBase.fold": {
-      "ms_median": 6,
+      "ms_median": 7,
       "tSplitTotal": 0
     },
     "Bases__openSinkBase.fold": {
-      "ms_median": 2,
+      "ms_median": 3,
       "tSplitTotal": 0
     },
     "Bases__pinwheelBase.fold": {
@@ -28,7 +28,7 @@
       "tSplitTotal": 0
     },
     "Bases__squareBase.fold": {
-      "ms_median": 1,
+      "ms_median": 2,
       "tSplitTotal": 0
     },
     "Bases__waterbombBase.fold": {
@@ -36,15 +36,15 @@
       "tSplitTotal": 0
     },
     "Bistable__curvedPleatSimple.fold": {
-      "ms_median": 5,
+      "ms_median": 4,
       "tSplitTotal": 0
     },
     "Curved__Carved_Cylinder.fold": {
-      "ms_median": 44,
+      "ms_median": 52,
       "tSplitTotal": 0
     },
     "Curved__CircularPleat-antiFacet.fold": {
-      "ms_median": 27829,
+      "ms_median": 29219,
       "tSplitTotal": 187
     },
     "Curved__Crossing_curves.fold": {
@@ -52,63 +52,63 @@
       "tSplitTotal": 0
     },
     "Curved__HexSpiralTess.fold": {
-      "ms_median": 881,
+      "ms_median": 920,
       "tSplitTotal": 0
     },
     "Curved__Improvisation-62.fold": {
-      "ms_median": 161,
+      "ms_median": 140,
       "tSplitTotal": 0
     },
     "Curved__Leafy_Opus_T-69.fold": {
-      "ms_median": 51,
+      "ms_median": 44,
       "tSplitTotal": 0
     },
     "Curved__Origami_Sphere_16Flaps.fold": {
-      "ms_median": 292,
+      "ms_median": 295,
       "tSplitTotal": 0
     },
     "Curved__Rotating_Star.fold": {
-      "ms_median": 13,
+      "ms_median": 15,
       "tSplitTotal": 0
     },
     "Curved__Sweet_Dreams_Opus_T-41.fold": {
-      "ms_median": 102,
+      "ms_median": 88,
       "tSplitTotal": 0
     },
     "Curved__Treble_Clef.fold": {
-      "ms_median": 25,
+      "ms_median": 21,
       "tSplitTotal": 0
     },
     "Curved__Tri-Wing_Boomerang_Tiling.fold": {
-      "ms_median": 101,
+      "ms_median": 72,
       "tSplitTotal": 0
     },
     "Curved__comet.fold": {
-      "ms_median": 697,
+      "ms_median": 705,
       "tSplitTotal": 0
     },
     "Curved__curvedcrease2.fold": {
-      "ms_median": 12,
+      "ms_median": 11,
       "tSplitTotal": 0
     },
     "Curved__huffmanTower.fold": {
-      "ms_median": 187,
+      "ms_median": 197,
       "tSplitTotal": 1
     },
     "Curved__scale.fold": {
-      "ms_median": 224,
+      "ms_median": 210,
       "tSplitTotal": 1
     },
     "Curved__shell14.fold": {
-      "ms_median": 647,
+      "ms_median": 616,
       "tSplitTotal": 0
     },
     "Curved__shell6.fold": {
-      "ms_median": 541,
+      "ms_median": 564,
       "tSplitTotal": 0
     },
     "Curved__wavy_pleats.fold": {
-      "ms_median": 5,
+      "ms_median": 4,
       "tSplitTotal": 0
     },
     "Kirigami__auxetic_triangle.fold": {
@@ -120,19 +120,19 @@
       "tSplitTotal": 0
     },
     "Kirigami__miyamotoTower.fold": {
-      "ms_median": 102,
+      "ms_median": 66,
       "tSplitTotal": 0
     },
     "Kirigami__triPerfTess.fold": {
-      "ms_median": 897,
+      "ms_median": 904,
       "tSplitTotal": 0
     },
     "Origami__6ptHypar-anti.fold": {
-      "ms_median": 9210,
+      "ms_median": 8005,
       "tSplitTotal": 9
     },
     "Origami__MoosersTrainRigid-Gardner.fold": {
-      "ms_median": 123,
+      "ms_median": 119,
       "tSplitTotal": 0
     },
     "Origami__airplane.fold": {
@@ -140,51 +140,51 @@
       "tSplitTotal": 0
     },
     "Origami__flappingBird.fold": {
-      "ms_median": 4,
+      "ms_median": 5,
       "tSplitTotal": 0
     },
     "Origami__flat_crane.fold": {
-      "ms_median": 41,
+      "ms_median": 42,
       "tSplitTotal": 0
     },
     "Origami__hypar.fold": {
-      "ms_median": 45,
-      "tSplitTotal": 0
-    },
-    "Origami__langCardinal.fold": {
-      "ms_median": 61,
-      "tSplitTotal": 0
-    },
-    "Origami__langKnlDragon.fold": {
       "ms_median": 53,
       "tSplitTotal": 0
     },
+    "Origami__langCardinal.fold": {
+      "ms_median": 62,
+      "tSplitTotal": 0
+    },
+    "Origami__langKnlDragon.fold": {
+      "ms_median": 38,
+      "tSplitTotal": 0
+    },
     "Origami__langOrchid.fold": {
-      "ms_median": 47,
+      "ms_median": 31,
       "tSplitTotal": 0
     },
     "Origami__randlettflappingbird.fold": {
-      "ms_median": 5,
+      "ms_median": 3,
       "tSplitTotal": 2
     },
     "Origami__singlesquaretwist.fold": {
-      "ms_median": 4,
+      "ms_median": 3,
       "tSplitTotal": 0
     },
     "Origami__squaretwistManyAngles.fold": {
-      "ms_median": 32,
+      "ms_median": 18,
       "tSplitTotal": 0
     },
     "Origami__traditionalCrane.fold": {
-      "ms_median": 60,
+      "ms_median": 35,
       "tSplitTotal": 8
     },
     "Polygami__polygami.fold": {
-      "ms_median": 2822,
+      "ms_median": 2588,
       "tSplitTotal": 10
     },
     "Polygami__polygamiCross.fold": {
-      "ms_median": 46,
+      "ms_median": 38,
       "tSplitTotal": 0
     },
     "PolygonUnfolding__cubeunwrapping.fold": {
@@ -192,27 +192,27 @@
       "tSplitTotal": 0
     },
     "Popup__castlePopup.fold": {
-      "ms_median": 111,
+      "ms_median": 106,
       "tSplitTotal": 0
     },
     "Popup__geometricPopup.fold": {
-      "ms_median": 166,
+      "ms_median": 169,
       "tSplitTotal": 7
     },
     "Popup__housePopup.fold": {
-      "ms_median": 65,
+      "ms_median": 69,
       "tSplitTotal": 3
     },
     "Popup__popupSimple.fold": {
-      "ms_median": 12,
+      "ms_median": 13,
       "tSplitTotal": 0
     },
     "SimpleFolds__brochurefold.fold": {
-      "ms_median": 0,
+      "ms_median": 1,
       "tSplitTotal": 0
     },
     "SimpleFolds__mapfold.fold": {
-      "ms_median": 0,
+      "ms_median": 1,
       "tSplitTotal": 0
     },
     "SimpleFolds__russianTriangle.fold": {
@@ -220,106 +220,106 @@
       "tSplitTotal": 0
     },
     "SimpleFolds__simpleVertex.fold": {
-      "ms_median": 0,
+      "ms_median": 1,
       "tSplitTotal": 0
     },
     "Squaremaze__cross.fold": {
-      "ms_median": 222,
+      "ms_median": 179,
       "tSplitTotal": 8
     },
     "Squaremaze__helloworld.fold": {
-      "ms_median": 9766,
+      "ms_median": 11115,
       "tSplitTotal": 573
     },
     "Squaremaze__origamisimulator.fold": {
-      "ms_median": 18830,
+      "ms_median": 16613,
       "tSplitTotal": 372
     },
     "Tessellations__FTpoly7.fold": {
-      "ms_median": 63626,
+      "ms_median": 64642,
       "tSplitTotal": 28
     },
     "Tessellations__HexTriFlatFoldableTess.fold": {
-      "ms_median": 5211,
+      "ms_median": 6029,
       "tSplitTotal": 0
     },
     "Tessellations__huffmanExdentedBoxes.fold": {
-      "ms_median": 8881,
+      "ms_median": 9468,
       "tSplitTotal": 387
     },
     "Tessellations__huffmanExtrudedBoxes.fold": {
-      "ms_median": 94,
+      "ms_median": 73,
       "tSplitTotal": 1
     },
     "Tessellations__huffmanRectangularWeave.fold": {
-      "ms_median": 194,
+      "ms_median": 164,
       "tSplitTotal": 0
     },
     "Tessellations__huffmanStarsTriangles.fold": {
-      "ms_median": 1248,
+      "ms_median": 1242,
       "tSplitTotal": 489
     },
     "Tessellations__huffmanWaterbomb.fold": {
-      "ms_median": 58,
+      "ms_median": 76,
       "tSplitTotal": 0
     },
     "Tessellations__langHoneycomb.fold": {
-      "ms_median": 1692,
+      "ms_median": 1639,
       "tSplitTotal": 76
     },
     "Tessellations__langHyperbolicLimit.fold": {
-      "ms_median": 529,
+      "ms_median": 467,
       "tSplitTotal": 0
     },
     "Tessellations__langOvalTessellation.fold": {
-      "ms_median": 45,
+      "ms_median": 41,
       "tSplitTotal": 0
     },
     "Tessellations__langRattanWeave.fold": {
-      "ms_median": 58,
+      "ms_median": 47,
       "tSplitTotal": 0
     },
     "Tessellations__langWedgeDoubleFaced.fold": {
-      "ms_median": 465,
+      "ms_median": 486,
       "tSplitTotal": 0
     },
     "Tessellations__miura-ori.fold": {
-      "ms_median": 197,
+      "ms_median": 213,
       "tSplitTotal": 1359
     },
     "Tessellations__miura_sharpangle.fold": {
-      "ms_median": 94,
+      "ms_median": 96,
       "tSplitTotal": 353
     },
     "Tessellations__reschBarbell.fold": {
-      "ms_median": 13473,
+      "ms_median": 11937,
       "tSplitTotal": 580
     },
     "Tessellations__reschTriTessellation.fold": {
-      "ms_median": 5443
+      "ms_median": 4738
     },
     "Tessellations__test.fold": {
-      "ms_median": 4,
+      "ms_median": 3,
       "tSplitTotal": 0
     },
     "Tessellations__waterbomb.fold": {
-      "ms_median": 245,
+      "ms_median": 236,
       "tSplitTotal": 141
     },
     "Tessellations__whirlpool.fold": {
-      "ms_median": 209,
+      "ms_median": 213,
       "tSplitTotal": 0
     },
     "doc__cuts.fold": {
-      "ms_median": 217,
+      "ms_median": 206,
       "tSplitTotal": 1
     },
     "doc__hinges.fold": {
-      "ms_median": 15959,
+      "ms_median": 15780,
       "tSplitTotal": 31
     },
     "doc__opacityExamples.fold": {
-      "ms_median": 211,
+      "ms_median": 223,
       "tSplitTotal": 0
     },
     "doc__simplePatterns.fold": {
@@ -327,33 +327,33 @@
       "tSplitTotal": 0
     },
     "doc__triangulations.fold": {
-      "ms_median": 746,
+      "ms_median": 826,
       "tSplitTotal": 3
     },
     "doc__triangulationsCurved.fold": {
-      "ms_median": 142,
+      "ms_median": 145,
       "tSplitTotal": 0
     },
     "needsCollisions__byu solar driven.fold": {
-      "ms_median": 82
+      "ms_median": 81
     },
     "needsCollisions__rose.fold": {
-      "ms_median": 28530,
+      "ms_median": 27543,
       "tSplitTotal": 51
     }
   },
   "memory": {
-    "miura-ori": 93,
+    "miura-ori": 89,
     "reschTriTessellation_maxIter40": 150
   },
   "measurementProtocol": {
-    "rounds": 1,
+    "rounds": 3,
     "aggregation": "median",
     "rule4": "1",
-    "mode": "QUICK_CHECK",
-    "timestamp": "2026-12-29T14:52:48.852Z",
+    "mode": "FULL_BENCHMARK",
+    "timestamp": "2026-12-29T15:25:54.392Z",
     "corpusFingerprint": "40af17220a5aabe189eeab842854e2b60bb1daee",
-    "gitCommit": "39c1e8a0a3bc91d8c6ee687d60a1d89b1b46fba6",
+    "gitCommit": "b1452f1b053950944afc21a1e1cd5ab604c396e3",
     "version": "2.181.0",
     "node": "v20.20.2",
     "platform": "linux",

@@ -345,3 +345,23 @@ describe('perf-regression state matrix end-to-end (M6-39)', () => {
     expect(run(c, tiered(['ALARM']))).toBe('MEMORY_WARNING');
   });
 });
+
+describe('perf-regression memory matrix (M6-42)', () => {
+  const { compareConfig } = require(path.join(__dirname, '../../scripts/perf-regression.js'));
+  const base = () => mk({ memory: { 'miura-ori': 90 } });
+
+  test('memory +5% → no MEMORY_WARNING', () => {
+    const r = compareConfig(base(), mk({ memory: { 'miura-ori': 90 * 1.05 } }));
+    expect(r.status).toBe('PASS');
+  });
+
+  test('memory +11% → MEMORY_WARNING', () => {
+    expect(compareConfig(base(), mk({ memory: { 'miura-ori': 90 * 1.11 } })).status).toBe('MEMORY_WARNING');
+  });
+
+  test('missing memory model → UNKNOWN (not 0-filled)', () => {
+    const r = compareConfig(base(), mk({ memory: {} }));
+    expect(r.issues.join(' ')).toMatch(/UNKNOWN memory/);
+    expect(r.status).toBe('UNKNOWN');
+  });
+});
