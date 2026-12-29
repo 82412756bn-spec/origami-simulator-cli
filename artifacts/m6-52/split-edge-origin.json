@@ -1,0 +1,14 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "splitEdgesAtVertices": {"edgesBefore": 288, "edgesAfter": 292, "splits": 4},
+ "new_edges_after_tsplits": [{"i": 20, "k": "26_122"}, {"i": 33, "k": "15_59"}, {"i": 34, "k": "40_59"}, {"i": 38, "k": "9_53"}, {"i": 39, "k": "43_53"}, {"i": 58, "k": "15_46"}, {"i": 59, "k": "15_59"}],
+ "note": "15_59 被生成两次（idx 33 与 59），都是新边；其余新边只出现一次",
+ "edges_before_tsplits_touching_15_or_59": [[8, 15, 16], [32, 15, 40], [55, 46, 59], [69, 15, 60]],
+ "vertex_coords": {"15": [124.379, 621.253], "59": [124.379, 621.258], "dist": 0.005},
+ "interpretation": "15 与 59 是近重复顶点（5e-3）：T-split 把 59 插进 15 的边、又把 15 插进 59 的边 → 两份 15_59 重复边",
+ "dup_edges_after_tsplits": [
+  {"pair": "17_18", "idx": [9, 194], "EA": ["U", "U"], "first_Seen": "original", "vertex_dist": 145.2},
+  {"pair": "27_122", "idx": [21, 196], "EA": ["U", "U"], "first_Seen": "afterTSplits", "vertex_dist": 145.2},
+  {"pair": "15_59", "idx": [33, 59], "EA": ["U", "U"], "first_Seen": "afterTSplits", "vertex_dist": 0.005}
+ ]
+}

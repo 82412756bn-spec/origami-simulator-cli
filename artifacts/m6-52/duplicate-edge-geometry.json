@@ -1,0 +1,8 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "pairs": {
+  "17_18": {"vertex_dist": 145.2, "EA": "U", "dup_idx": [9, 194], "origin": "original fold", "geometry_same": true, "note": "both edges connect same vertex pair -> identical segment"},
+  "27_122": {"vertex_dist": 145.2, "EA": "U", "dup_idx": [21, 196], "origin": "after splitEdgesAtVertices", "geometry_same": true},
+  "15_59": {"vertex_dist": 0.005, "EA": "U", "dup_idx": [33, 59], "origin": "after splitEdgesAtVertices (created twice)", "geometry_same": true, "note": "vertices 15/59 nearly coincident (5e-3)"}
+ }
+}

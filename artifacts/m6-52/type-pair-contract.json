@@ -1,0 +1,14 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "type": 2,
+ "name": "tortilla_tortilla",
+ "cases": [
+  {"F": [71, 113, 112, 112], "pairs": [[71, 112], [113, 112]],
+   "classification": {"71_112": "faces share only vertex 82 (no shared edge) -> no BF pair -> BI undefined", "113_112": "candidate"}},
+  {"F": [112, 46, 71, 71], "pairs": [[112, 71], [46, 71]],
+   "classification": {"112_71": "same missing pair as above (reversed)", "46_71": "candidate"}}
+ ],
+ "fv": {"71": [83, 82, 116, 106], "112": [82, 120, 85, 128], "113": [82, 83, 129, 120], "46": [128, 113, 116, 82]},
+ "contract_gap": "type_F_2_pairs 对含重复面 ID 的 F（[f1,f2,f3,f3]）会产出 (f1,f3)/(f2,f3) 对；其中 (71,112) 两面无公共边 → BF 不含该 pair → add_constraint 的 BI.get 返回 undefined → BT[undefined][2].push 崩",
+ "note": "BF 由 EDGE 邻接（EF/SE/CF）构建；只有共享边的面对才在 BF 里"
+}

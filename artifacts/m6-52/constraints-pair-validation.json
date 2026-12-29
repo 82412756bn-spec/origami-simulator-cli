@@ -1,0 +1,17 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "missing_pairs": [[71, 112], [112, 71]],
+ "validation": {
+  "in_BF": false,
+  "in_BI": false,
+  "cause": "faces 71 and 112 share only vertex 82 (FV[71]=[83,82,116,106], FV[112]=[82,120,85,128]) - no shared edge -> not edge-adjacent -> BF omits (71,112)",
+  "generator": "ExF_fill_BT: cons=[T.tortilla_tortilla, [f1,f2,f3,f3]] from an edge with EF[e].length==2 ({f1,f2}) and a third face f3 in cell F",
+  "crash": "add_constraint: i=BI.get(encode(pair))=undefined -> BT[i][type].push (conversion.js:624)"
+ },
+ "rule_check": {
+  "shared_edge_pairs_should_be_in_BI": true,
+  "vertex_only_pairs_should_not_assume_BI": "missing guard",
+  "no_unconditional_skip_allowed": true
+ },
+ "note": "skipping these 2 constraints lets BF_BI_EF_SE_CF_SC_2_BT finish; not allowed as a fix"
+}
