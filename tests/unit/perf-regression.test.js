@@ -296,3 +296,52 @@ describe('perf-regression combineStatus (M6-38)', () => {
     expect(combineStatus('INCOMPARABLE', tiered(['RECORD_ONLY']), 'QUICK_CHECK').status).toBe('INCOMPARABLE');
   });
 });
+
+describe('perf-regression state matrix end-to-end (M6-39)', () => {
+  const { compareConfig, combineStatus } = require(path.join(__dirname, '../../scripts/perf-regression.js'));
+
+  const protocol = (over = {}) => Object.assign({ rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't',
+    corpusFingerprint: 'abc', maxIter: 20, node: 'v20.20.2', platform: 'linux', arch: 'x64', gitCommit: 'c0', version: '1' }, over);
+  const base = () => mk({ measurementProtocol: protocol() });
+  const cur = (over = {}) => mk(Object.assign({ measurementProtocol: protocol() }, over));
+  const tiered = (statuses) => ({ perFile: statuses.map((s, i) => ({ file: 'f' + i, status: s })) });
+
+  const run = (c, t, mode = 'FULL_BENCHMARK') => combineStatus(compareConfig(base(), c), t, mode).status;
+
+  test('1) total +6%, no per-file alarm → WARNING', () => {
+    expect(run(cur({ total_ms_median: 200000 * 1.06 }), tiered(['IGNORED', 'IGNORED']))).toBe('WARNING');
+  });
+
+  test('2) total normal, long-file ALARM → WARNING', () => {
+    expect(run(cur(), tiered(['ALARM', 'IGNORED']))).toBe('WARNING');
+  });
+
+  test('3) QUICK_CHECK with tiered ALARM → not WARNING', () => {
+    const mode = 'QUICK_CHECK';
+    const c = mk({ measurementProtocol: protocol({ round: 3, mode }) });
+    const r = compareConfig(base(), c);
+    expect(combineStatus(r, tiered(['ALARM']), mode).status).not.toBe('WARNING');
+  });
+
+  test('4) all IGNORED / UNKNOWN → UNKNOWN', () => {
+    expect(run(cur(), tiered(['IGNORED', 'UNKNOWN']))).toBe('UNKNOWN');
+  });
+
+  test('5) effective (=0) with no alarms → UNKNOWN', () => {
+    expect(run(cur(), tiered([])).status === undefined ? run(cur(), tiered([])) : run(cur(), tiered([]))).toBe('UNKNOWN');
+  });
+
+  test('6) INCOMPARABLE with no higher-priority issue → INCOMPARABLE', () => {
+    const c = cur({ measurementProtocol: protocol({ corpusFingerprint: 'other' }) });
+    expect(run(c, tiered(['RECORD_ONLY']))).toBe('INCOMPARABLE');
+  });
+
+  test('7) FAIL + tiered ALARM → FAIL', () => {
+    expect(run(cur({ success: 81 }), tiered(['ALARM']))).toBe('FAIL');
+  });
+
+  test('8) MEMORY_WARNING + tiered ALARM → MEMORY_WARNING', () => {
+    const c = cur({ memory: { 'miura-ori': 90 * 1.2 } });
+    expect(run(c, tiered(['ALARM']))).toBe('MEMORY_WARNING');
+  });
+});
