@@ -1,0 +1,9 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "duplicate_pairs_after_rebuildFaces": [
+  {"key": "15_57 (=15_59)", "EF": [[null], [39, 20]], "origin": "splitEdgesAtVertices bidirectional (near-dup vertices 15/59 dist 5e-3)", "EA": ["U", "U"]},
+  {"key": "17_18", "EF": [[null], [24, 38]], "origin": "original fold", "EA": ["U", "U"]},
+  {"key": "27_119 (=27_122)", "EF": [[null], [35, 25]], "origin": "after splitEdgesAtVertices", "EA": ["U", "U"]}
+ ],
+ "note": "each pair = one faceless edge (EF=[undefined]) + one 2-face edge; no dedupe applied; no rotation-system diff computed"
+}

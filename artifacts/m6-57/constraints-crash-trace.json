@@ -1,0 +1,9 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "after": "A1/A2 (EF undefined removed / zero-face edges removed)",
+ "error": "Cannot read properties of undefined (reading '2')",
+ "where": "conversion.js:624  BT[i][type].push(M.encode(F))  (add_constraint, called from ExF_fill_BT line 711)",
+ "missing_pairs": [{"type": 2, "F": [71, 113, 112, 112], "pair": [71, 112]}, {"type": 2, "F": [112, 46, 71, 71], "pair": [112, 71]}],
+ "same_as_M6_50": true,
+ "note": "skip 2 constraints -> BF_BI_EF_SE_CF_SC_2_BT completes (not a fix)"
+}

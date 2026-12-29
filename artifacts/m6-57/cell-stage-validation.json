@@ -1,0 +1,8 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "stage": "cell",
+ "A0": "crash at conversion.js:538 FC[f].push(ci) (f undefined)",
+ "A1": "pass (CF/FC built)",
+ "A2": "pass (CF/FC built; E 289 -> 286)",
+ "A3": "not executed"
+}

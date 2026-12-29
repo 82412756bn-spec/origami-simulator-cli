@@ -1,0 +1,6 @@
+{
+ "file": "Kirigami/miyamotoTower (rebuildFaces)",
+ "A0": {"EF": "包含 3 条 [undefined]（edges [17,18] [27,119] [15,57] 的无面副本）", "SF_map": "sF 含 undefined", "CF": "含 undefined", "FC": "FC[undefined] -> crash"},
+ "A1": {"EF": "[undefined] -> []", "SF_map": "无 undefined", "CF": "无 undefined", "FC": "OK (cell pass)", "result": "constraints reading '2'"},
+ "A2": {"EF": "三条零面边被删", "result": "同 A1"}
+}

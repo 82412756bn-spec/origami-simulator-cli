@@ -1,0 +1,10 @@
+{
+ "file": "Kirigami/miyamotoTower (rebuildFaces 后: V140 E289 F147)",
+ "experiments": {
+  "A0_original_EF": {"result": "cell: Cannot read properties of undefined (reading 'push')"},
+  "A1_undefined_to_empty": {"result": "cell PASS -> constraints: Cannot read properties of undefined (reading '2')"},
+  "A2_remove_zero_face_edges (dedupe all 3 dups)": {"E": 286, "result": "cell PASS -> constraints: reading '2'"},
+  "A3_keep_edge_block_SF_map": {"status": "not executed (equivalent to A1 in effect: undefined never enters sF)"}
+ },
+ "note": "zero-face edge ([undefined]) is what breaks cell; removing/replacing it moves the failure to constraints (same missing pair (71,112))"
+}
