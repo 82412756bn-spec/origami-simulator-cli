@@ -2,75 +2,10 @@
   "alarms": [],
   "records": [
     {
-      "file": "Tessellations__huffmanStarsTriangles.fold",
+      "file": "Kirigami__triPerfTess.fold",
       "tier": "200ms-1s",
       "pcts": [
-        0.158,
-        0.146,
-        -0.009
-      ]
-    },
-    {
-      "file": "Curved__shell6.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        0.068,
-        0.015,
-        0.206
-      ]
-    },
-    {
-      "file": "Tessellations__langHyperbolicLimit.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        -0.091,
-        0.22,
-        -0.22
-      ]
-    },
-    {
-      "file": "Tessellations__langWedgeDoubleFaced.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        0.094,
-        0.257,
-        0.005
-      ]
-    },
-    {
-      "file": "Curved__scale.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        -0.071,
-        0.033,
-        0.444
-      ]
-    },
-    {
-      "file": "Tessellations__whirlpool.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        0.506,
-        0.243,
-        0.128
-      ]
-    },
-    {
-      "file": "doc__cuts.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        0.509,
-        -0.005,
-        -0.005
-      ]
-    },
-    {
-      "file": "Curved__huffmanTower.fold",
-      "tier": "200ms-1s",
-      "pcts": [
-        0.17,
-        0.009,
-        0.019
+        0.175
       ]
     }
   ],
@@ -82,9 +17,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        -0.0273286372674445,
-        -0.008724201180695723,
-        0.04058449065154068
+        -0.08613221943061489
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -97,9 +30,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.020978792822186065,
-        0.0015986949429036557,
-        0.0076672104404567065
+        0.042707993474714545
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -112,9 +43,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.0790567606378958,
-        0.04995843095759955,
-        0.016703197037261086
+        0.012243972488851895
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -127,9 +56,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.055562759336099665,
-        0.07929201244813289,
-        0.024507261410788406
+        0.0671680497925311
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -142,9 +69,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.03290381960423372,
-        -0.020938794293603347,
-        0.022702868538119425
+        -0.0438717594723117
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -157,9 +82,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.01990256038146576,
-        0.03358557064372336,
-        0.043018554991189006
+        0.007359800974396258
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -172,9 +95,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.020315765033666056,
-        -0.045391223589505425,
-        0.002902252147666484
+        -0.13338750870675642
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -187,9 +108,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        -0.009234047590860661,
-        -0.12572510950633364,
-        -0.05031372084763819
+        -0.09305078726174976
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -202,9 +121,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        0.0018867924528302993,
-        -0.05820029027576201,
-        -0.055152394775036306
+        0.0650217706821481
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -217,9 +134,7 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        -0.08957013187189589,
-        -0.10549751669806473,
-        0.06336701489981156
+        -0.11286179140263741
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -232,14 +147,10 @@
       "action": "warn1",
       "threshold": 0.15,
       "pcts": [
-        null,
-        null,
         null
       ],
       "missingRounds": [
-        0,
-        1,
-        2
+        0
       ],
       "status": "IGNORED",
       "triggerRounds": []
@@ -251,9 +162,7 @@
       "action": "warn2",
       "threshold": 0.25,
       "pcts": [
-        -0.06474820143884896,
-        -0.0543165467625899,
-        -0.025539568345323782
+        -0.07086330935251794
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -266,9 +175,7 @@
       "action": "warn2",
       "threshold": 0.25,
       "pcts": [
-        0.08639308855291583,
-        0.2834773218142548,
-        -0.011879049676025932
+        0.01673866090712739
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -281,9 +188,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.03476482617586907,
-        0.12065439672801626,
-        0.002044989775051187
+        0.14621676891615532
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -296,15 +201,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.15816857440166499,
-        0.14568158168574397,
-        -0.009365244536940653
+        0.08949011446409982
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        0
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Kirigami__triPerfTess.fold",
@@ -313,13 +214,13 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.08755274261603374,
-        -0.04641350210970463,
-        -0.11497890295358648
+        0.17510548523206748
       ],
       "missingRounds": [],
-      "status": "IGNORED",
-      "triggerRounds": []
+      "status": "RECORD_ONLY",
+      "triggerRounds": [
+        0
+      ]
     },
     {
       "file": "Curved__comet.fold",
@@ -328,9 +229,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.034220532319391594,
-        -0.03802281368821292,
-        0.013941698352344822
+        -0.040557667934093766
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -343,9 +242,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.046936114732724965,
-        0.11212516297262054,
-        0.06779661016949157
+        0.024771838331160367
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -358,9 +255,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.04111842105263164,
-        0,
-        0.02960526315789469
+        0.044407894736842035
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -373,15 +268,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.06801470588235303,
-        0.014705882352941124,
-        0.2058823529411764
+        0.06066176470588225
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        2
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Tessellations__langHyperbolicLimit.fold",
@@ -390,15 +281,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.09071274298056153,
-        0.22030237580993517,
-        -0.22030237580993517
+        0.10799136069114468
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        1
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Tessellations__langWedgeDoubleFaced.fold",
@@ -407,15 +294,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.09443099273607758,
-        0.2566585956416465,
-        0.004842615012106588
+        0.08232445520581111
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        1
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Curved__Origami_Sphere_16Flaps.fold",
@@ -424,9 +307,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.052631578947368474,
-        0.08479532163742687,
-        -0.014619883040935644
+        -0.04678362573099415
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -439,15 +320,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.0705394190871369,
-        0.03319502074688807,
-        0.44398340248962653
+        0.03734439834024905
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        2
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Tessellations__whirlpool.fold",
@@ -456,16 +333,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.5063829787234042,
-        0.24255319148936172,
-        0.12765957446808507
+        0.03404255319148941
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        0,
-        1
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Tessellations__waterbomb.fold",
@@ -474,9 +346,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.1415929203539823,
-        0.10619469026548667,
-        -0.03539823008849563
+        -0.05752212389380529
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -489,15 +359,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.5090090090090089,
-        -0.0045045045045044585,
-        -0.0045045045045044585
+        -0.13963963963963966
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        0
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "doc__opacityExamples.fold",
@@ -506,9 +372,7 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        -0.022831050228310557,
-        0.041095890410958846,
-        0.10502283105022836
+        0.013698630136986356
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -521,15 +385,11 @@
       "action": "record",
       "threshold": null,
       "pcts": [
-        0.16981132075471694,
-        0.009433962264151052,
-        0.018867924528301883
+        0.04716981132075482
       ],
       "missingRounds": [],
-      "status": "RECORD_ONLY",
-      "triggerRounds": [
-        0
-      ]
+      "status": "IGNORED",
+      "triggerRounds": []
     },
     {
       "file": "Squaremaze__cross.fold",
@@ -538,9 +398,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.04166666666666674,
-        0.109375,
-        0.09895833333333326
+        0.11458333333333326
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -553,9 +411,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.048913043478260976,
-        -0.13586956521739135,
-        0.005434782608695565
+        -0.09782608695652173
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -568,9 +424,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.18888888888888888,
-        0.1166666666666667,
-        -0.02777777777777779
+        -0.011111111111111072
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -583,9 +437,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.11309523809523814,
-        0.09523809523809534,
-        -0.0892857142857143
+        -0.029761904761904767
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -598,9 +450,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.03571428571428581,
-        0.1785714285714286,
-        0.08928571428571419
+        0.14880952380952372
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -613,9 +463,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.25,
-        0.23076923076923084,
-        0.05128205128205132
+        0.14102564102564097
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -628,9 +476,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.14166666666666672,
-        0.10000000000000009,
-        -0.14166666666666672
+        0.2583333333333333
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -643,9 +489,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.22608695652173916,
-        0.13913043478260878,
-        -0.11304347826086958
+        -0.09565217391304348
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -658,9 +502,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.5098039215686274,
-        0.16666666666666674,
-        -0.0490196078431373
+        0.2549019607843137
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -673,9 +515,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.13684210526315788,
-        -0.010526315789473717,
-        -0.10526315789473684
+        0.11578947368421044
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -688,14 +528,10 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        null,
-        null,
         null
       ],
       "missingRounds": [
-        0,
-        1,
-        2
+        0
       ],
       "status": "IGNORED",
       "triggerRounds": []
@@ -707,9 +543,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.04444444444444451,
-        0.8888888888888888,
-        -0.0444444444444444
+        0.16666666666666674
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -722,9 +556,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.3595505617977528,
-        0.12359550561797761,
-        -0.0786516853932584
+        0.1797752808988764
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -737,9 +569,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.09459459459459463,
-        0.10810810810810811,
-        0.3918918918918919
+        0.14864864864864868
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -752,9 +582,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.014084507042253502,
-        0.028169014084507005,
-        0.08450704225352124
+        0.15492957746478875
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -767,9 +595,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.04225352112676051,
-        0.23943661971830976,
-        0.14084507042253525
+        0.15492957746478875
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -782,9 +608,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.014285714285714235,
-        -0.08571428571428574,
-        0.19999999999999996
+        0.5857142857142856
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -797,9 +621,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.6142857142857143,
-        -0.042857142857142816,
-        0.04285714285714293
+        -0.08571428571428574
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -812,9 +634,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.046875,
-        -0.0625,
-        -0.15625
+        0.09375
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -827,9 +647,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.17543859649122806,
-        -0.26315789473684215,
-        -0.3508771929824561
+        0.07017543859649122
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -842,9 +660,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.11764705882352944,
-        0.392156862745098,
-        -0.05882352941176472
+        0.0980392156862746
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -857,9 +673,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.11764705882352944,
-        -0.05882352941176472,
-        0.03921568627450989
+        -0.019607843137254943
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -872,9 +686,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.08000000000000007,
-        -0.19999999999999996,
-        -0.16000000000000003
+        -0.21999999999999997
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -887,9 +699,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.0625,
-        0.14583333333333326,
-        -0.02083333333333337
+        0.08333333333333326
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -902,9 +712,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.0652173913043479,
-        0.19565217391304346,
-        0.0652173913043479
+        0.17391304347826098
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -917,9 +725,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.11111111111111116,
-        0.5555555555555556,
-        -0.0444444444444444
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -932,8 +738,6 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.08571428571428574,
-        -0.37142857142857144,
         -0.2857142857142857
       ],
       "missingRounds": [],
@@ -947,9 +751,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.08571428571428563,
-        0,
-        0.02857142857142847
+        -0.08571428571428574
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -962,9 +764,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.05714285714285716,
-        -0.17142857142857137,
-        -0.05714285714285716
+        0.48571428571428577
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -977,9 +777,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.05882352941176472,
-        -0.08823529411764708,
-        -0.05882352941176472
+        0.2058823529411764
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -992,9 +790,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.09677419354838712,
-        -0.032258064516129004,
-        -0.06451612903225812
+        0.35483870967741926
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1007,9 +803,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0.4761904761904763,
-        -0.19047619047619047
+        -0.2857142857142857
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1022,9 +816,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.10526315789473684,
-        -0.1578947368421053,
-        -0.052631578947368474
+        0.21052631578947367
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1037,9 +829,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.08333333333333326,
-        0,
-        0.16666666666666674
+        0.08333333333333326
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1052,9 +842,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.2727272727272727,
-        0,
-        0.18181818181818188
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1067,8 +855,6 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0.1428571428571428,
         0
       ],
       "missingRounds": [],
@@ -1082,8 +868,6 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        1,
         0
       ],
       "missingRounds": [],
@@ -1097,9 +881,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.16666666666666663,
-        0,
-        -0.16666666666666663
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1112,9 +894,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0.19999999999999996,
-        -0.19999999999999996
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1127,9 +907,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.19999999999999996,
-        0,
-        0
+        -0.19999999999999996
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1142,9 +920,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.25,
-        -0.25,
-        0
+        0.5
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1157,9 +933,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.25,
-        0.25,
-        -0.25
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1172,9 +946,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.25,
-        0.25,
-        0.25
+        -0.25
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1187,9 +959,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0.33333333333333326,
-        0.6666666666666667
+        -0.33333333333333337
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1202,9 +972,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.6666666666666667,
-        -0.33333333333333337,
-        0
+        -0.33333333333333337
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1217,9 +985,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.33333333333333326,
-        0,
-        -0.33333333333333337
+        0.33333333333333326
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1232,9 +998,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        -0.33333333333333337,
-        0
+        -0.33333333333333337
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1247,8 +1011,6 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0,
         0
       ],
       "missingRounds": [],
@@ -1262,9 +1024,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0.5,
-        0.5,
-        -0.5
+        0.5
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1277,9 +1037,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        -0.5,
-        0,
-        0
+        0.5
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1292,9 +1050,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        1,
-        0
+        1
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1307,8 +1063,6 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        1,
-        -1,
         0
       ],
       "missingRounds": [],
@@ -1322,9 +1076,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0,
-        0
+        -1
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1337,9 +1089,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        1,
-        0,
-        -1
+        0
       ],
       "missingRounds": [],
       "status": "IGNORED",
@@ -1352,9 +1102,7 @@
       "action": "ignore",
       "threshold": null,
       "pcts": [
-        0,
-        0,
-        0
+        -1
       ],
       "missingRounds": [],
       "status": "IGNORED",

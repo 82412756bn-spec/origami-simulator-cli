@@ -121,6 +121,9 @@ function main() {
   fs.mkdirSync(LATEST_DIR, { recursive: true });
 
   if (!noRun) {
+    // M6-41: 关键模型峰值内存采集（独立进程）→ latest/memory.json
+    const memRun = spawnSync(process.execPath, [path.join(__dirname, 'perf-memory.js')], { cwd: REPO, stdio: 'inherit', timeout: 20 * 60 * 1000 });
+    if (memRun.status !== 0) console.error('perf-memory failed:', memRun.status);
     for (const cfg of ['0', '1']) {
       const allRows = [];
       for (let i = 0; i < rounds; i++) {

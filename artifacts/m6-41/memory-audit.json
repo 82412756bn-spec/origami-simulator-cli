@@ -1,0 +1,13 @@
+{
+ "root_cause": "run-perf-regression.js reads latest/memory.json but nothing ever wrote it (only old memory-rule4-{0,1}.json existed) -> compareConfig saw missing memory keys -> UNKNOWN",
+ "fix": "added scripts/perf-memory-worker.js (VmHWM via /proc/self/status per model, separate process) + scripts/perf-memory.js (spawns worker for miura-ori and reschTriTessellation_maxIter40 -> latest/memory.json); wired into run-perf-regression when !noRun",
+ "observed": {
+  "miura-ori": 93,
+  "reschTriTessellation_maxIter40": 150,
+  "baseline": {
+   "miura-ori": 91.5,
+   "reschTriTessellation_maxIter40": 154.5
+  }
+ },
+ "status_after": "no more 'UNKNOWN memory' issues in quick run"
+}

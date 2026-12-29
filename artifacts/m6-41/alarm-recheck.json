@@ -1,0 +1,32 @@
+{
+ "Squaremaze__helloworld.fold": {
+  "baseline_ms": 9860,
+  "rounds": [
+   10500,
+   9373,
+   10743,
+   9307,
+   10306
+  ],
+  "median": 10306,
+  "mad": 437,
+  "pct_vs_baseline": 4.5,
+  "min": 9307,
+  "max": 10743
+ },
+ "Tessellations__huffmanExdentedBoxes.fold": {
+  "baseline_ms": 9395,
+  "rounds": [
+   8415,
+   9364,
+   8825,
+   9569,
+   8204
+  ],
+  "median": 8825,
+  "mad": 539,
+  "pct_vs_baseline": -6.1,
+  "min": 8204,
+  "max": 9569
+ }
+}

@@ -1,45 +1,104 @@
 {
   "rule4=0": {
-    "status": "WARNING",
+    "status": "INCOMPARABLE",
     "issues": [
-      "WARNING: 7 file(s) degraded >15%",
-      "UNKNOWN memory miura-ori",
-      "UNKNOWN memory reschTriTessellation_maxIter40"
+      "INCOMPARABLE: rounds 3 vs 1",
+      "reference: 19 file(s) degraded >15% (not a warning)"
     ],
     "perFile": {
       "degraded": [
         {
-          "file": "Tessellations__whirlpool.fold",
-          "base": 235,
-          "cur": 292,
-          "pct": 24.3
+          "file": "Kirigami__triPerfTess.fold",
+          "base": 948,
+          "cur": 1114,
+          "pct": 17.5
         },
         {
-          "file": "doc__triangulationsCurved.fold",
-          "base": 156,
-          "cur": 192,
-          "pct": 23.1
+          "file": "Popup__castlePopup.fold",
+          "base": 120,
+          "cur": 151,
+          "pct": 25.8
         },
         {
           "file": "Origami__MoosersTrainRigid-Gardner.fold",
           "base": 102,
-          "cur": 119,
+          "cur": 128,
+          "pct": 25.5
+        },
+        {
+          "file": "needsCollisions__byu solar driven.fold",
+          "base": 93,
+          "cur": 120,
+          "pct": 29
+        },
+        {
+          "file": "Tessellations__miura_sharpangle.fold",
+          "base": 90,
+          "cur": 105,
           "pct": 16.7
         },
         {
-          "file": "Popup__popupSimple.fold",
-          "base": 11,
-          "cur": 13,
-          "pct": 18.2
+          "file": "Tessellations__huffmanExtrudedBoxes.fold",
+          "base": 89,
+          "cur": 105,
+          "pct": 18
         },
         {
-          "file": "Tessellations__test.fold",
+          "file": "Kirigami__auxetic_triangle.fold",
+          "base": 71,
+          "cur": 82,
+          "pct": 15.5
+        },
+        {
+          "file": "Tessellations__huffmanWaterbomb.fold",
+          "base": 71,
+          "cur": 82,
+          "pct": 15.5
+        },
+        {
+          "file": "Kirigami__miyamotoTower.fold",
+          "base": 70,
+          "cur": 111,
+          "pct": 58.6
+        },
+        {
+          "file": "Tessellations__langRattanWeave.fold",
+          "base": 46,
+          "cur": 54,
+          "pct": 17.4
+        },
+        {
+          "file": "Origami__langKnlDragon.fold",
+          "base": 35,
+          "cur": 52,
+          "pct": 48.6
+        },
+        {
+          "file": "Origami__traditionalCrane.fold",
+          "base": 34,
+          "cur": 41,
+          "pct": 20.6
+        },
+        {
+          "file": "Origami__langOrchid.fold",
+          "base": 31,
+          "cur": 42,
+          "pct": 35.5
+        },
+        {
+          "file": "Origami__squaretwistManyAngles.fold",
+          "base": 19,
+          "cur": 23,
+          "pct": 21.1
+        },
+        {
+          "file": "Origami__flappingBird.fold",
           "base": 4,
-          "cur": 5,
-          "pct": 25
+          "cur": 6,
+          "pct": 50
         },
         {
-          "file": "Bases__boatBase.fold",
+          "file": "Origami__airplane.fold",
           "base": 3,
           "cur": 4,
           "pct": 33.3
@@ -49,6 +108,18 @@
           "base": 2,
           "cur": 3,
           "pct": 50
+        },
+        {
+          "file": "PolygonUnfolding__cubeunwrapping.fold",
+          "base": 2,
+          "cur": 3,
+          "pct": 50
+        },
+        {
+          "file": "Bases__waterbombBase.fold",
+          "base": 1,
+          "cur": 2,
+          "pct": 100
         }
       ],
       "unknown": []
@@ -58,57 +129,80 @@
       "algo": false,
       "memWarn": false,
       "totalWarn": false,
-      "perFileWarn": true,
-      "incomparable": false,
-      "unknown": true
+      "perFileWarn": false,
+      "incomparable": true,
+      "unknown": false
     },
-    "finalStatus": "UNKNOWN",
+    "finalStatus": "INCOMPARABLE",
     "tierCounts": {
       "ALARM": 0,
-      "RECORD_ONLY": 8,
-      "IGNORED": 76,
+      "RECORD_ONLY": 1,
+      "IGNORED": 83,
       "UNKNOWN": 0
     },
-    "effective": 8
+    "effective": 1
   },
   "rule4=1": {
-    "status": "WARNING",
+    "status": "INCOMPARABLE",
     "issues": [
-      "WARNING: 9 file(s) degraded >15%",
-      "UNKNOWN memory miura-ori",
-      "UNKNOWN memory reschTriTessellation_maxIter40"
+      "INCOMPARABLE: rounds 3 vs 1",
+      "reference: 14 file(s) degraded >15% (not a warning)"
     ],
     "perFile": {
       "degraded": [
         {
-          "file": "Tessellations__miura_sharpangle.fold",
-          "base": 92,
-          "cur": 136,
-          "pct": 47.8
+          "file": "Squaremaze__origamisimulator.fold",
+          "base": 16046,
+          "cur": 18830,
+          "pct": 17.4
         },
         {
-          "file": "Origami__langCardinal.fold",
-          "base": 66,
-          "cur": 82,
-          "pct": 24.2
+          "file": "Tessellations__reschBarbell.fold",
+          "base": 11161,
+          "cur": 13473,
+          "pct": 20.7
         },
         {
-          "file": "Curved__Carved_Cylinder.fold",
-          "base": 51,
-          "cur": 72,
-          "pct": 41.2
+          "file": "Curved__shell14.fold",
+          "base": 540,
+          "cur": 647,
+          "pct": 19.8
         },
         {
-          "file": "Curved__Crossing_curves.fold",
-          "base": 48,
-          "cur": 56,
-          "pct": 16.7
+          "file": "doc__cuts.fold",
+          "base": 183,
+          "cur": 217,
+          "pct": 18.6
         },
         {
-          "file": "Bases__birdBase.fold",
-          "base": 7,
-          "cur": 11,
-          "pct": 57.1
+          "file": "Kirigami__miyamotoTower.fold",
+          "base": 63,
+          "cur": 102,
+          "pct": 61.9
+        },
+        {
+          "file": "Tessellations__langRattanWeave.fold",
+          "base": 47,
+          "cur": 58,
+          "pct": 23.4
+        },
+        {
+          "file": "Origami__traditionalCrane.fold",
+          "base": 40,
+          "cur": 60,
+          "pct": 50
+        },
+        {
+          "file": "Origami__langOrchid.fold",
+          "base": 31,
+          "cur": 47,
+          "pct": 51.6
+        },
+        {
+          "file": "Origami__squaretwistManyAngles.fold",
+          "base": 18,
+          "cur": 32,
+          "pct": 77.8
         },
         {
           "file": "Bistable__curvedPleatSimple.fold",
@@ -117,22 +211,28 @@
           "pct": 25
         },
         {
-          "file": "Origami__flappingBird.fold",
+          "file": "Curved__wavy_pleats.fold",
           "base": 4,
-          "cur": 6,
-          "pct": 50
+          "cur": 5,
+          "pct": 25
         },
         {
-          "file": "Bases__boatBase.fold",
+          "file": "Origami__randlettflappingbird.fold",
+          "base": 3,
+          "cur": 5,
+          "pct": 66.7
+        },
+        {
+          "file": "Origami__singlesquaretwist.fold",
           "base": 3,
           "cur": 4,
           "pct": 33.3
         },
         {
-          "file": "SimpleFolds__mapfold.fold",
-          "base": 0,
-          "cur": 1,
-          "pct": null
+          "file": "Bases__waterbombBase.fold",
+          "base": 1,
+          "cur": 2,
+          "pct": 100
         }
       ],
       "unknown": []
@@ -142,17 +242,17 @@
       "algo": false,
       "memWarn": false,
       "totalWarn": false,
-      "perFileWarn": true,
-      "incomparable": false,
-      "unknown": true
+      "perFileWarn": false,
+      "incomparable": true,
+      "unknown": false
     },
-    "finalStatus": "WARNING",
+    "finalStatus": "INCOMPARABLE",
     "tierCounts": {
       "ALARM": 2,
-      "RECORD_ONLY": 5,
-      "IGNORED": 76,
+      "RECORD_ONLY": 1,
+      "IGNORED": 80,
       "UNKNOWN": 1
     },
-    "effective": 7
+    "effective": 3
   }
 }

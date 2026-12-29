@@ -44,6 +44,10 @@ FAIL > ALGORITHM_CHANGE > MEMORY_WARNING
 - 可比性字段（不同 → INCOMPARABLE，跳过 timing）：rounds / aggregation / corpusFingerprint / maxIter / rule4 / node / platform / arch
 - 只记录：gitCommit / version / timestamp
 
+## 内存采集
+
+`scripts/perf-memory.js`（→ `perf-memory-worker.js`，独立进程读 VmHWM）→ `artifacts/performance/latest/memory.json`；`run-perf-regression` 在非 `--no-run` 时自动调用。
+
 ## baseline 保护
 
 - 默认只读；`--update-baseline` 才写
