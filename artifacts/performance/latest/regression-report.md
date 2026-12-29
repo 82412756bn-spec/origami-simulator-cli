@@ -1,6 +1,6 @@
 # Performance regression report
 
-mode: FULL_BENCHMARK · rounds: 3
+mode: QUICK_CHECK · rounds: 1
 
-- **rule4=0**: UNKNOWN — INCOMPARABLE: measurementProtocol mismatch (baseline rounds=3 vs current 1) — timing skipped; reference: 19 file(s) degraded >15% (QUICK_CHECK, not a warning); UNKNOWN memory miura-ori; UNKNOWN memory reschTriTessellation_maxIter40
-- **rule4=1**: UNKNOWN — INCOMPARABLE: measurementProtocol mismatch (baseline rounds=3 vs current 1) — timing skipped; reference: 12 file(s) degraded >15% (QUICK_CHECK, not a warning); UNKNOWN memory miura-ori; UNKNOWN memory reschTriTessellation_maxIter40
+- **rule4=0**: INCOMPARABLE — INCOMPARABLE: rounds 3 vs 1; reference: 9 file(s) degraded >15% (not a warning); UNKNOWN memory miura-ori; UNKNOWN memory reschTriTessellation_maxIter40
+- **rule4=1**: INCOMPARABLE — INCOMPARABLE: rounds 3 vs 1; reference: 13 file(s) degraded >15% (not a warning); UNKNOWN memory miura-ori; UNKNOWN memory reschTriTessellation_maxIter40

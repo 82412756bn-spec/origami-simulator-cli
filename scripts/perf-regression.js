@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * perf-regression.js —— M6-29 性能回归比较器（不改生产算法）
+ * perf-regression.js —— M6-29~M6-32 性能回归比较器
  *
- * 用法：
- *   node scripts/perf-regression.js --baseline <dir> --current <dir> --out <dir>
- * 目录里放 rule4-0.json / rule4-1.json（缺少 → UNKNOWN）
+ * 状态优先级（高 → 低）：
+ *   FAIL > ALGORITHM_CHANGE > MEMORY_WARNING > WARNING > INCOMPARABLE > UNKNOWN > PASS
  *
- * 阈值（初始工程值）：
- *   total_ms_median 退化 > 5%      → WARNING
- *   per-file ms_median 退化 > 15%  → WARNING
+ * 阈值：
+ *   total_ms_median 退化 > 5%      → WARNING（仅 FULL_BENCHMARK & 协议一致时）
+ *   per-file ms_median 退化 > 15%  → WARNING（同上）
  *   tSplitTotal 变化               → ALGORITHM_CHANGE
- *   memory peak 增长 > 10%         → MEMORY_WARNING
+ *   memory 增长 > 10%              → MEMORY_WARNING
  *   success < 82                   → FAIL
+ *   协议/指纹不一致                → INCOMPARABLE（timing 跳过，但 success/tSplit 仍检查）
  *   缺失数据                       → UNKNOWN
  */
 'use strict';
@@ -23,55 +23,76 @@ const TH = { totalMs: 0.05, perFile: 0.15, memory: 0.10, minSuccess: 82 };
 function pctDelta(base, cur) { return (cur - base) / base; }
 
 function compareConfig(baseline, current) {
-  const out = { status: 'PASS', issues: [] };
-  if (!baseline || !current) { out.status = 'UNKNOWN'; out.issues.push('missing baseline or current'); return out; }
+  if (!baseline || !current) return { status: 'UNKNOWN', issues: ['missing baseline or current'], perFile: { degraded: [], unknown: [] } };
+  const issues = [];
+  const F = { fail: false, algo: false, memWarn: false, warn: false, incomparable: false, unknown: false };
   const bp = baseline.measurementProtocol || {}; const cp = current.measurementProtocol || {};
-  let timingIncomparable = false;
-  if (bp.rounds !== undefined && cp.rounds !== undefined && bp.rounds !== cp.rounds) {
-    timingIncomparable = true;
-    out.issues.push('INCOMPARABLE: measurementProtocol mismatch (baseline rounds=' + bp.rounds + ' vs current ' + cp.rounds + ') — timing skipped');
-  }
-  const quick = (cp.mode === 'QUICK_CHECK') || (bp.mode === 'QUICK_CHECK') || timingIncomparable;
 
-  if (typeof current.success !== 'number') { out.status = 'UNKNOWN'; out.issues.push('missing success'); }
-  else if (current.success < TH.minSuccess) { out.status = 'FAIL'; out.issues.push(`success ${current.success} < ${TH.minSuccess}`); }
+  // 1) protocol / fingerprint consistency
+  const mism = [];
+  if (bp.rounds !== undefined && cp.rounds !== undefined && bp.rounds !== cp.rounds) mism.push(`rounds ${bp.rounds} vs ${cp.rounds}`);
+  if (bp.corpusFingerprint && cp.corpusFingerprint && bp.corpusFingerprint !== cp.corpusFingerprint) mism.push('corpusFingerprint');
+  if (bp.gitCommit && cp.gitCommit && bp.gitCommit !== cp.gitCommit) mism.push(`gitCommit ${String(bp.gitCommit).slice(0, 7)} vs ${String(cp.gitCommit).slice(0, 7)}`);
+  if (bp.maxIter !== undefined && cp.maxIter !== undefined && bp.maxIter !== cp.maxIter) mism.push(`maxIter ${bp.maxIter} vs ${cp.maxIter}`);
+  if (bp.rule4 !== undefined && cp.rule4 !== undefined && String(bp.rule4) !== String(cp.rule4)) mism.push(`rule4 ${bp.rule4} vs ${cp.rule4}`);
+  const timingIncomparable = mism.length > 0;
+  if (timingIncomparable) { F.incomparable = true; issues.push('INCOMPARABLE: ' + mism.join('; ')); }
+  const quick = cp.mode === 'QUICK_CHECK' || bp.mode === 'QUICK_CHECK' || timingIncomparable;
 
+  // 2) success
+  if (typeof current.success !== 'number') { F.unknown = true; issues.push('UNKNOWN: success missing'); }
+  else if (current.success < TH.minSuccess) { F.fail = true; issues.push(`success ${current.success} < ${TH.minSuccess}`); }
+
+  // 3) total ms (only when comparable & not quick)
   if (typeof baseline.total_ms_median !== 'number' || typeof current.total_ms_median !== 'number') {
-    out.issues.push('UNKNOWN: total_ms_median missing');
-    if (out.status === 'PASS') out.status = 'UNKNOWN';
+    F.unknown = true; issues.push('UNKNOWN: total_ms_median missing');
   } else {
     const d = pctDelta(baseline.total_ms_median, current.total_ms_median);
-    if (d > TH.totalMs) { if (quick) out.issues.push(`reference: total_ms_median +${(d * 100).toFixed(1)}% (QUICK_CHECK, not a warning)`); else { out.issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); if (out.status === 'PASS') out.status = 'WARNING'; } }
+    if (d > TH.totalMs) {
+      if (quick) issues.push(`reference: total_ms_median +${(d * 100).toFixed(1)}% (not a warning)`);
+      else { F.warn = true; issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); }
+    }
   }
 
-  // per-file
+  // 4) per-file
   const pf = { degraded: [], unknown: [] };
   const bf = baseline.per_file || {}; const cf = current.per_file || {};
   for (const f of Object.keys(bf)) {
-    if (!cf[f]) { pf.unknown.push(f); continue; }
+    if (!cf[f]) { pf.unknown.push(f); F.unknown = true; continue; }
     const d = pctDelta(bf[f].ms_median, cf[f].ms_median);
-    if (d > TH.perFile) pf.degraded.push({ file: f, base: bf[f].ms_median, cur: cf[f].ms_median, pct: +(d * 100).toFixed(1) });
+    if (d > TH.perFile) {
+      pf.degraded.push({ file: f, base: bf[f].ms_median, cur: cf[f].ms_median, pct: +(d * 100).toFixed(1) });
+    }
   }
-  if (pf.degraded.length) { if (quick) out.issues.push(`reference: ${pf.degraded.length} file(s) degraded >15% (QUICK_CHECK, not a warning)`); else { out.issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); if (out.status === 'PASS') out.status = 'WARNING'; } }
-  if (pf.unknown.length) out.issues.push(`UNKNOWN: ${pf.unknown.length} file(s) missing in current`);
-  out.perFile = pf;
+  if (pf.degraded.length) {
+    if (quick) issues.push(`reference: ${pf.degraded.length} file(s) degraded >15% (not a warning)`);
+    else { F.warn = true; issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); }
+  }
+  if (pf.unknown.length) issues.push(`UNKNOWN: ${pf.unknown.length} file(s) missing in current`);
 
-  // algorithm stats
+  // 5) algorithm stats
   if (typeof baseline.tSplitTotal === 'number' && typeof current.tSplitTotal === 'number') {
-    if (baseline.tSplitTotal !== current.tSplitTotal) { out.issues.push(`ALGORITHM_CHANGE: tSplitTotal ${baseline.tSplitTotal} → ${current.tSplitTotal}`); if (out.status === 'PASS') out.status = 'ALGORITHM_CHANGE'; }
-  } else if (out.status === 'PASS') out.status = 'UNKNOWN';
+    if (baseline.tSplitTotal !== current.tSplitTotal) { F.algo = true; issues.push(`ALGORITHM_CHANGE: tSplitTotal ${baseline.tSplitTotal} → ${current.tSplitTotal}`); }
+  } else { F.unknown = true; issues.push('UNKNOWN: tSplitTotal missing'); }
 
-  // memory
+  // 6) memory
   const bm = baseline.memory || {}; const cm = current.memory || {};
-  const memIssues = [];
   for (const k of Object.keys(bm)) {
-    if (typeof cm[k] !== 'number') { memIssues.push(`UNKNOWN memory ${k}`); continue; }
+    if (typeof cm[k] !== 'number') { F.unknown = true; issues.push(`UNKNOWN memory ${k}`); continue; }
     const d = pctDelta(bm[k], cm[k]);
-    if (d > TH.memory) memIssues.push(`MEMORY_WARNING: ${k} +${(d * 100).toFixed(1)}%`);
+    if (d > TH.memory) { F.memWarn = true; issues.push(`MEMORY_WARNING: ${k} +${(d * 100).toFixed(1)}%`); }
   }
-  if (memIssues.length) { out.issues.push(...memIssues); if (out.status === 'PASS') out.status = memIssues.some((x) => x.startsWith('MEMORY_WARNING')) ? 'MEMORY_WARNING' : 'UNKNOWN'; }
-  if (out.status === 'PASS' && timingIncomparable) out.status = 'INCOMPARABLE';
-  return out;
+
+  // final status by priority
+  let status = 'PASS';
+  if (F.fail) status = 'FAIL';
+  else if (F.algo) status = 'ALGORITHM_CHANGE';
+  else if (F.memWarn) status = 'MEMORY_WARNING';
+  else if (F.warn) status = 'WARNING';
+  else if (F.incomparable) status = 'INCOMPARABLE';
+  else if (F.unknown) status = 'UNKNOWN';
+
+  return { status, issues, perFile: pf };
 }
 
 function compareAll(baselineByCfg, currentByCfg) {

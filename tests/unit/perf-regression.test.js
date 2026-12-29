@@ -124,3 +124,41 @@ describe('perf-regression protocol / modes (M6-31)', () => {
     expect(d.measurementProtocol.rule4).toBe('1');
   });
 });
+
+describe('perf-regression fingerprints (M6-32)', () => {
+  const proto = (extra = {}) => Object.assign({ rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't', corpusFingerprint: 'abc', gitCommit: 'deadbeef', maxIter: 20 }, extra);
+  const withP = (extra = {}) => mk({ measurementProtocol: proto(extra) });
+
+  test('corpusFingerprint mismatch → INCOMPARABLE', () => {
+    const r = compareConfig(withP(), withP({ corpusFingerprint: 'xyz' }));
+    expect(r.status).toBe('INCOMPARABLE');
+    expect(r.issues.join(' ')).toMatch(/corpusFingerprint/);
+  });
+
+  test('maxIter mismatch → INCOMPARABLE', () => {
+    const r = compareConfig(withP(), withP({ maxIter: 40 }));
+    expect(r.status).toBe('INCOMPARABLE');
+  });
+
+  test('rule4 mismatch → INCOMPARABLE', () => {
+    const r = compareConfig(withP(), withP({ rule4: '1' }));
+    expect(r.status).toBe('INCOMPARABLE');
+  });
+
+  test('gitCommit difference alone does not force INCOMPARABLE per se? (documented: it does)', () => {
+    const r = compareConfig(withP(), withP({ gitCommit: 'cafebabe' }));
+    expect(r.status).toBe('INCOMPARABLE');
+  });
+
+  test('INCOMPARABLE must not mask FAIL / ALGORITHM_CHANGE', () => {
+    const c1 = mk({ measurementProtocol: proto({ corpusFingerprint: 'x' }), success: 81 });
+    expect(compareConfig(withP(), c1).status).toBe('FAIL');
+    const c2 = mk({ measurementProtocol: proto({ corpusFingerprint: 'x' }), tSplitTotal: 1 });
+    expect(compareConfig(withP(), c2).status).toBe('ALGORITHM_CHANGE');
+  });
+
+  test('missing protocol fields on both sides → still comparable (no crash)', () => {
+    const r = compareConfig(mk(), mk());
+    expect(r.status).toBe('PASS');
+  });
+});

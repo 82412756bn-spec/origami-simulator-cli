@@ -353,6 +353,13 @@
   "aggregation": "median",
   "rule4": "1",
   "mode": "FULL_BENCHMARK",
-  "timestamp": "2026-12-29"
+  "timestamp": "2026-12-29",
+  "corpusFingerprint": "40af17220a5aabe189eeab842854e2b60bb1daee",
+  "gitCommit": "a7a86777bf3d5a4b37f76e8e52b99e4897cfdc24",
+  "version": "2.181.0",
+  "node": "v20.20.2",
+  "platform": "linux",
+  "arch": "x64",
+  "maxIter": 20
  }
 }

@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const crypto = require('crypto');
 const { compareAll } = require('./perf-regression.js');
 
 const REPO = path.join(__dirname, '..');
@@ -53,8 +54,32 @@ function buildConfigData(rows, cfg, memory) {
     repairTiesPasses, repairTiesSplits, per_file, memory: memory || {} };
 }
 
-function attachProtocol(data, cfg, rounds, mode) {
-  data.measurementProtocol = { rounds, aggregation: 'median', rule4: String(cfg), mode, timestamp: new Date().toISOString() };
+function corpusFingerprint(dir) {
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.fold')).sort();
+  const h = crypto.createHash('sha1');
+  for (const f of files) {
+    const buf = fs.readFileSync(path.join(dir, f));
+    h.update(f); h.update(':'); h.update(String(buf.length)); h.update(':'); h.update(crypto.createHash('sha1').update(buf).digest('hex'));
+  }
+  return h.digest('hex');
+}
+
+function gitCommit() {
+  try { return spawnSync('git', ['rev-parse', 'HEAD'], { cwd: REPO, encoding: 'utf8' }).stdout.trim(); } catch (_) { return null; }
+}
+
+function fingerprintEnv(corpusDir) {
+  let version = null; try { version = require(path.join(REPO, 'package.json')).version; } catch (_) {}
+  return {
+    corpusFingerprint: corpusFingerprint(corpusDir),
+    gitCommit: gitCommit(),
+    version, node: process.version, platform: process.platform, arch: process.arch,
+    maxIter: 20,
+  };
+}
+
+function attachProtocol(data, cfg, rounds, mode, env) {
+  data.measurementProtocol = Object.assign({ rounds, aggregation: 'median', rule4: String(cfg), mode, timestamp: new Date().toISOString() }, env || {});
   return data;
 }
 
@@ -111,7 +136,7 @@ function main() {
       fs.writeFileSync(path.join(LATEST_DIR, 'raw-rule4-' + cfg + '.jsonl'), allRows.map((x) => JSON.stringify(x)).join('\n') + '\n');
       const memPath = path.join(LATEST_DIR, 'memory.json');
       const memory = fs.existsSync(memPath) ? JSON.parse(fs.readFileSync(memPath)) : {};
-      const data = attachProtocol(buildConfigData(allRows, cfg, memory), cfg, rounds, mode);
+      const data = attachProtocol(buildConfigData(allRows, cfg, memory), cfg, rounds, mode, fingerprintEnv(process.env.CORPUS_DIR || '/tmp/hw84'));
       fs.writeFileSync(path.join(LATEST_DIR, 'rule4-' + cfg + '.json'), JSON.stringify(data, null, 2));
     }
   }
@@ -131,4 +156,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { buildConfigData, loadBaseline, updateBaseline, attachProtocol, median, BASELINE_DIR, LATEST_DIR, HISTORY_DIR };
+module.exports = { buildConfigData, loadBaseline, updateBaseline, attachProtocol, corpusFingerprint, fingerprintEnv, median, BASELINE_DIR, LATEST_DIR, HISTORY_DIR };
