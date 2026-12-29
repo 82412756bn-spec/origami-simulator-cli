@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.179.0] - 2026-12-29
+
+### fix(planarize): splitInteriorHits —— 每条边的多个内部交点一次切完（miura-ori genus 10 → 0）
+
+- 新增 `splitInteriorHits(P, SP, eps, scale)`（`src/solver/defox/planarize-pipeline.js`）：
+  收集全部 `interiorIntersections` → 交点 eps 聚类（共点复用一个顶点）→ 按原始边 ID 聚合 → 按 t 排序 → 每条边只替换一次，生成完整分段链
+- 修掉旧内联逻辑的 bug：同一条边被多个 hit 命中时，`dropSet` 的 `if (dropSet.has(k)) continue` 跳过后续 hit，
+  但 `P.push` 仍执行 → 留下 deg-0 孤立交点顶点，交叉未切分
+- miura-ori：inter 11 → 0 · pinch orbit 8 → 1 · deg0 16 → 3 · V 1661 · E 2554 · orbits 895 · Euler 2 · genus 10 → 0
+- 84 例回归：81 ok（全部 genus 0、inter 0、ties 0）/ 3 err 不变（langHoneycomb ties 2、reschTriTessellation、byu solar driven）
+- 独立置换验证：darts 5108（twin 5108/5108）、独立 faces 895 = orbits 895
+- 45 hits → 29 clusters（min centre 1.03 eps）· 40 条含交点边（21 条 multi-hit）
+- doc-check ✅ · v2.179.0
+
 ## [2.178.0] - 2026-12-27
 
 ### fix(defox): seg_comp 自反性（self-compare 0 + null 判断）—— 对 6 张 precision-error 无净效果
