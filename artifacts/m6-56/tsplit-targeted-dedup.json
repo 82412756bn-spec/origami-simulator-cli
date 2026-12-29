@@ -1,0 +1,6 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "target": "15_59 (in normalizeFaces numbering) / 15_57 (after rebuildFaces renumbering)",
+ "status": "not implemented this round (experiment pending)",
+ "observed": "removing 15_57 alone on rebuildFaces output: undefVf stays [], still cell crash (push) - no improvement observed"
+}

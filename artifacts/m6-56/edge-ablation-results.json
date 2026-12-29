@@ -1,0 +1,18 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "correction": "M6-55 的「去重后 undefVf 0→3」不成立：normalizeFaces 输出本身 undefVf=3（顶点 37/50/110）；undefVf=0 只在 rebuildFaces 之后。去重（在 normalizeFaces 上）与不去的 undefVf 相同。",
+ "normalizeFaces": {
+  "E": 292, "F": 144, "dups": ["17_18", "27_122", "15_59"], "undefVf": [37, 50, 110],
+  "remove_17_18": {"E": 291, "undefVf": [37, 50, 110], "layerOrder": "folded-state:vf-undefined"},
+  "remove_27_122": {"E": 291, "undefVf": [37, 50, 110], "layerOrder": "folded-state:vf-undefined"},
+  "remove_15_59": {"E": 291, "undefVf": [37, 50, 110], "layerOrder": "folded-state:vf-undefined"},
+  "remove_ALL": {"E": 289, "undefVf": [37, 50, 110], "layerOrder": "folded-state:vf-undefined"}
+ },
+ "rebuildFaces": {
+  "E": 289, "F": 147, "dups": ["17_18", "27_119", "15_57"], "undefVf": [],
+  "remove_17_18": {"E": 288, "undefVf": [], "layerOrder": "cell:Cannot read properties of undefined (reading 'push')"},
+  "remove_27_119": {"E": 288, "undefVf": [], "layerOrder": "cell:Cannot read properties of undefined (reading 'push')"},
+  "remove_15_57": {"E": 288, "undefVf": [], "layerOrder": "cell:Cannot read properties of undefined (reading 'push')"},
+  "remove_ALL": {"E": 286, "undefVf": [], "layerOrder": "constraints:Cannot read properties of undefined (reading '2')"}
+ }
+}

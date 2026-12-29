@@ -1,0 +1,10 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "note": "per-edge face associations for the duplicate pairs (EF after rebuildFaces, from M6-50 trace) :",
+ "edges": {
+  "15_57(15_59)": {"EF": [[null], [39, 20]]},
+  "17_18": {"EF": [[null], [24, 38]]},
+  "27_119(27_122)": {"EF": [[null], [35, 25]]}
+ },
+ "observation": "each duplicate pair has one faceless edge ([undefined]) and one 2-face edge; removing either keeps faces intact but does not change the cell crash outcome"
+}

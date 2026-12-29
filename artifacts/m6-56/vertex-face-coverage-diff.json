@@ -1,0 +1,11 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "normalizeFaces": {
+  "undefVf": [37, 50, 110],
+  "vertex_deg": {"37": 1, "50": 1, "110": 1},
+  "covered_by_faces": false,
+  "note": "degree-1 dangling vertices (see M6-48); removing duplicate edges does not change their undefVf status"
+ },
+ "rebuildFaces": {"undefVf": [], "note": "_pruneDangling removes them (V 143→140)"},
+ "diff": "undefVf [37,50,110] -> [] 只在 rebuildFaces 阶段发生，与 duplicate edge 删除无关"
+}
