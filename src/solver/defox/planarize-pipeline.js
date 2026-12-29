@@ -687,7 +687,7 @@ function repairTies(P, SP, eps, maxPass = 200) {
       stat.deleted++; changed = true;
       break;
     }
-    if (!changed) break;
+    if (changed) continue; // A/B 有变化就进下一 pass（重建 adjS/VV）；无变化也继续到阶段 C
     // 阶段 C: 短端点落在长边内部 → 把长边在短端点处切开
     for (const { v, a, b } of ties) {
       const lva = Math.hypot(P[a][0] - P[v][0], P[a][1] - P[v][1]);

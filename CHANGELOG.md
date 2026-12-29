@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.180.0] - 2026-12-29
+
+### fix(planarize): repairTies Phase C 可达性 —— A/B 无变化时不再提前 break（langHoneycomb 通过）
+
+- `repairTies`：A（contract）/B（delete）有变化 → `continue` 进入下一 pass（重建 adjS/VV）；
+  A/B 都没变化 → 继续跑阶段 C（split 短端点落在长边内部），不再提前 `break`
+- 修复「只剩靠 Phase C 才能解的 tie 时，循环提前 break 永远跑不到 C」的控制流缺陷
+- langHoneycomb：ties 2 → 0，V 6923 · E 13343 · orbits 6422 · Euler 2 · genus 0（DFG_RULE4=0）
+- 84 例回归（planarize）四组口径：
+  - 原版 8337c2c · rule4 关：81 ok / 3 err · rule4 开：81 ok / 3 err
+  - 本次 · rule4 关：**82 ok / 2 err** · rule4 开：**82 ok / 2 err**
+  - 成功案例全部 genus 0 / inter 0 / ties 0；ReschTriTessellation、byu solar driven 仍 err
+- 口径注：`DFG_RULE4=0` 关闭 rule4（历史基线），未设置/`1` 开启 rule4（默认行为）；
+  6 个文件的 V/E/orbits 在两种 rule4 下有差异（genus 均 0），reschBarbell 在 rule4 开时 V 30224→30223
+- 109 suites / 1176 tests 全过 · doc-check ✅ · v2.180.0
+
 ## [2.179.0] - 2026-12-29
 
 ### fix(planarize): splitInteriorHits —— 每条边的多个内部交点一次切完（miura-ori genus 10 → 0）
