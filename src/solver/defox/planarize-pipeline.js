@@ -512,6 +512,8 @@ function tSplit4(P, SP, eps, scale, maxIter = 20, T) {
     }
     const toRemove = new Set(); const toAdd = [];
     let splits = 0;
+    // S1: fresh 边（本轮前序候选新增）在本轮跳过，下一轮重新扫描
+    const freshPairs = new Set(); const pKey = (x, y) => (x < y ? x + '_' + y : y + '_' + x);
     for (let e = 0; e < SP.length; e++) {
       if (toRemove.has(e)) continue;
       const [a, b] = SP[e];
@@ -536,6 +538,8 @@ function tSplit4(P, SP, eps, scale, maxIter = 20, T) {
         const l1 = Math.hypot(P[hitV][0] - ax, P[hitV][1] - ay);
         const l2 = Math.hypot(bx - P[hitV][0], by - P[hitV][1]);
         if (Math.min(l1, l2) < TT) { rejected++; continue; }
+        if (freshPairs.has(pKey(a, b))) continue;
+        freshPairs.add(pKey(a, hitV)); freshPairs.add(pKey(hitV, b));
         toRemove.add(e); toAdd.push([a, hitV], [hitV, b]); splits++;
       }
     }

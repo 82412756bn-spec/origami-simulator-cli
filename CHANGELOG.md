@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.181.0] - 2026-12-29
+
+### perf(planarize): tSplit4 fresh-edge skip（同轮生成的边本轮不再被切，下一轮重扫）
+
+- `tSplit4`：每轮 iteration 内记录 `freshPairs`（本轮先序候选新增的边，端点对 pKey 归一）；
+  后续候选若命中 fresh 边则跳过（同轮不切），下一轮 iteration 重新扫描时仍可评估
+- 修掉 M6-20 发现的生成-消费冲突（it4: `(1014,6730)@990` 生成 `990–6730`，同轮 `(990,6730)@694` 又切它 → ping-pong）
+- 84 例回归（planarize，DFG_RULE4=0/1 两配置）：82 ok / 2 err，与 S0 基线逐文件 `(V_eff,E,orbits,genus)` **diff 0**
+- 6 个代表模型最终结构等价：边集合 common=E、adjacency diff 0、rotation diff 0（helloworld / origamisimulator / miura-ori / reschBarbell / waterbomb / langHoneycomb）
+- reschTri（收敛实验）：S0 16636 → S1 14772（−1864，−11.2%）；20 轮中途差 2 边/2 face，23 轮收敛后完全一致
+- 新增单测 `tests/unit/planarize-tSplit4-s1.test.js`（S1 == S0 最终边集）
+- 110 suites / 1178 tests 全过 · doc-check ✅ · v2.181.0
+
 ## [2.180.0] - 2026-12-29
 
 ### fix(planarize): repairTies Phase C 可达性 —— A/B 无变化时不再提前 break（langHoneycomb 通过）
