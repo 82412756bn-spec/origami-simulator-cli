@@ -1,0 +1,94 @@
+{
+ "original": {
+  "tag": "original",
+  "V": 135,
+  "E": 272,
+  "F": 121,
+  "edges": {},
+  "ioErr": "Cannot set properties of undefined (setting '0')"
+ },
+ "normalizeFaces": {
+  "tag": "normalize",
+  "V": 143,
+  "E": 292,
+  "F": 144,
+  "edges": {
+   "17-18": {
+    "idxs": [
+     9,
+     194
+    ],
+    "ef": [
+     [
+      null
+     ],
+     [
+      22,
+      36
+     ]
+    ]
+   },
+   "27-119": {
+    "idxs": [],
+    "ef": []
+   },
+   "15-57": {
+    "idxs": [],
+    "ef": []
+   }
+  }
+ },
+ "rebuildFaces": {
+  "tag": "rebuild",
+  "V": 140,
+  "E": 289,
+  "F": 147,
+  "edges": {
+   "17-18": {
+    "idxs": [
+     9,
+     191
+    ],
+    "ef": [
+     [
+      null
+     ],
+     [
+      24,
+      38
+     ]
+    ]
+   },
+   "27-119": {
+    "idxs": [
+     21,
+     193
+    ],
+    "ef": [
+     [
+      null
+     ],
+     [
+      35,
+      25
+     ]
+    ]
+   },
+   "15-57": {
+    "idxs": [
+     32,
+     57
+    ],
+    "ef": [
+     [
+      null
+     ],
+     [
+      39,
+      20
+     ]
+    ]
+   }
+  }
+ }
+}

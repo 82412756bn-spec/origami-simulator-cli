@@ -1,0 +1,25 @@
+{
+ "EF_producer": "src/solver/defox/conversion.js EV_FV_2_EF_FE (line ~435-445): EF[i] = [F[0]] or [F[1]]; when both are undefined -> EF[i] = [undefined]",
+ "semantics_after_rebuildFaces": {
+  "internal_edge": "EF[i].length == 2 (two valid face ids)",
+  "one_side_boundary": "EF[i].length == 1",
+  "zero_face_dangling": "EF[i] = [undefined]  (NOT [] - this is the contract break)"
+ },
+ "dup_edges_after_rebuildFaces": [
+  {"pair": [17, 18], "ef": [[null], [24, 38]], "idx": [9, 191]},
+  {"pair": [27, 119], "ef": [[null], [35, 25]], "idx": [21, 193]},
+  {"pair": [15, 57], "ef": [[null], [39, 20]], "idx": [32, 57]}
+ ],
+ "consumers": [
+  {"line": 442, "note": "producer: EF[i] = [F[c]] with c=1 when F[0] undefined -> [undefined]"},
+  {"line": 472, "note": "SF_map build: for (const f of EF[ei]) -> pushes undefined into sF -> CF gets undefined"},
+  {"line": 562, "note": "same pattern (BF build via SF)"},
+  {"line": 642, "note": "ExE_fill_BT: guard EF[e].length != 2 -> skips 0/1-face edges (no crash)"},
+  {"line": 701, "note": "ExF_fill_BT: guard EF[e].length != 2 -> skips (no crash)"},
+  {"line": 833, "note": "destructure const [fi, fj] = EF[ei] (assumes 2-face edge)"}
+ ],
+ "crashes": {
+  "cell": "FC[f].push(ci) at conversion.js:538 - f=undefined (comes from EF[ei]=[undefined] via SF_map)",
+  "constraints": "BT[i][type].push at conversion.js:624 - i=BI.get(encode(pair))=undefined; missing pairs [71,112] / [112,71] type=2 from F=[71,113,112,112] and [112,46,71,71] (after EF sanitize)"
+ }
+}
