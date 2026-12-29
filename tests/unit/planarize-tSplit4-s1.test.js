@@ -74,3 +74,35 @@ describe('tSplit4 S1 fresh-edge skip', () => {
     expect(r.SP.length).toBeGreaterThan(0);
   });
 });
+
+describe('tSplit4 S1 fresh-edge boundary', () => {
+  const P = [[0, 0], [10, 0], [5, 0], [7.5, 0]];
+  const SP0 = [[0, 1], [2, 1]]; // (A,B), (C,B) — 注意 (C,B) 是反向书写
+
+  test('final edges: skipped candidate is re-evaluated in the next iteration', () => {
+    const r = pipeline.tSplit4(P.map((x) => x.slice()), SP0.map((e) => e.slice()), 0.5, 10, 20, 1.0);
+    const keys = r.SP.map(([a, b]) => (a < b ? a + '_' + b : b + '_' + a)).sort();
+    expect(keys).toEqual(['0_2', '1_3', '2_3']);
+  });
+
+  test('fresh skip defers the second split by one iteration (iters = 2)', () => {
+    const r = pipeline.tSplit4(P.map((x) => x.slice()), SP0.map((e) => e.slice()), 0.5, 10, 20, 1.0);
+    expect(r.iters).toBe(2);
+    expect(r.total).toBe(2);
+  });
+
+  test('no duplicates and no self-loops after fresh-edge skip', () => {
+    const r = pipeline.tSplit4(P.map((x) => x.slice()), SP0.map((e) => e.slice()), 0.5, 10, 20, 1.0);
+    const set = new Set(r.SP.map(([a, b]) => (a < b ? a + '_' + b : b + '_' + a)));
+    expect(set.size).toBe(r.SP.length);
+    expect(r.SP.every(([a, b]) => a !== b)).toBe(true);
+  });
+
+  test('pKey normalisation: reversed endpoint pair still matches a fresh edge', () => {
+    // (C,B) is written [2,1] (reversed); splitting (A,B) at C creates fresh pair (2,1)
+    const r = pipeline.tSplit4(P.map((x) => x.slice()), SP0.map((e) => e.slice()), 0.5, 10, 20, 1.0);
+    const has2_1 = r.SP.some(([a, b]) => (a === 2 && b === 1) || (a === 1 && b === 2));
+    // the original (C,B) edge is gone (split at D in the next iteration)
+    expect(has2_1).toBe(false);
+  });
+});

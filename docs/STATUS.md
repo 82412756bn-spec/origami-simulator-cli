@@ -14,7 +14,7 @@
 | srcFiles | 175 |
 | srcLines | 46208 |
 | unitSuites | 110 |
-| unitTests | 1178 |
+| unitTests | 1182 |
 
 - `commands` = `origami --help` 的顶层命令数；`srcFiles/srcLines` = `src/**/*.js` 实测
 - `unitSuites/unitTests` = 2026-12-26 `npx jest --testPathIgnorePatterns tests/e2e tests/playwright`
