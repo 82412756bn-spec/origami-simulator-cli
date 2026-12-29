@@ -25,7 +25,7 @@ function pctDelta(base, cur) { return (cur - base) / base; }
 function compareConfig(baseline, current) {
   if (!baseline || !current) return { status: 'UNKNOWN', issues: ['missing baseline or current'], perFile: { degraded: [], unknown: [] } };
   const issues = [];
-  const F = { fail: false, algo: false, memWarn: false, warn: false, incomparable: false, unknown: false };
+  const F = { fail: false, algo: false, memWarn: false, totalWarn: false, perFileWarn: false, incomparable: false, unknown: false };
   const bp = baseline.measurementProtocol || {}; const cp = current.measurementProtocol || {};
 
   // 1) protocol / fingerprint consistency
@@ -53,7 +53,7 @@ function compareConfig(baseline, current) {
     const d = pctDelta(baseline.total_ms_median, current.total_ms_median);
     if (d > TH.totalMs) {
       if (quick) issues.push(`reference: total_ms_median +${(d * 100).toFixed(1)}% (not a warning)`);
-      else { F.warn = true; issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); }
+      else { F.totalWarn = true; issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); }
     }
   }
 
@@ -69,7 +69,7 @@ function compareConfig(baseline, current) {
   }
   if (pf.degraded.length) {
     if (quick) issues.push(`reference: ${pf.degraded.length} file(s) degraded >15% (not a warning)`);
-    else { F.warn = true; issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); }
+    else { F.perFileWarn = true; issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); }
   }
   if (pf.unknown.length) issues.push(`UNKNOWN: ${pf.unknown.length} file(s) missing in current`);
 
@@ -91,11 +91,11 @@ function compareConfig(baseline, current) {
   if (F.fail) status = 'FAIL';
   else if (F.algo) status = 'ALGORITHM_CHANGE';
   else if (F.memWarn) status = 'MEMORY_WARNING';
-  else if (F.warn) status = 'WARNING';
+  else if (F.totalWarn || F.perFileWarn) status = 'WARNING';
   else if (F.incomparable) status = 'INCOMPARABLE';
   else if (F.unknown) status = 'UNKNOWN';
 
-  return { status, issues, perFile: pf };
+  return { status, issues, perFile: pf, _flags: F };
 }
 
 function compareAll(baselineByCfg, currentByCfg) {
@@ -185,3 +185,38 @@ function evaluatePerFileTiered(baselinePerFile, rounds, opts) {
 module.exports.TIERS = TIERS;
 module.exports.fileTier = fileTier;
 module.exports.evaluatePerFileTiered = evaluatePerFileTiered;
+
+// ---------------------------------------------------------------------------
+// M6-38：把 tiered 结果与 compareConfig 状态合并成最终状态
+//   优先级：FAIL > ALGORITHM_CHANGE > MEMORY_WARNING > WARNING > INCOMPARABLE > UNKNOWN > PASS
+//   - QUICK_CHECK：不使用 tiered per-file 报警
+//   - 所有文件都是 IGNORED / UNKNOWN → 有效数据不足 → UNKNOWN（不给 PASS）
+// ---------------------------------------------------------------------------
+function combineStatus(compareRes, tiered, mode) {
+  const counts = { ALARM: 0, RECORD_ONLY: 0, IGNORED: 0, UNKNOWN: 0 };
+  const pf = (tiered && tiered.perFile) || [];
+  for (const x of pf) counts[x.status] = (counts[x.status] || 0) + 1;
+  const effective = counts.ALARM + counts.RECORD_ONLY;
+
+  let F, compareStatus;
+  if (typeof compareRes === 'string') {
+    compareStatus = compareRes;
+    F = { fail: compareRes === 'FAIL', algo: compareRes === 'ALGORITHM_CHANGE', memWarn: compareRes === 'MEMORY_WARNING',
+      totalWarn: compareRes === 'WARNING', perFileWarn: false, incomparable: compareRes === 'INCOMPARABLE', unknown: compareRes === 'UNKNOWN' };
+  } else {
+    compareStatus = compareRes.status;
+    F = compareRes._flags || { fail: false, algo: false, memWarn: false, totalWarn: compareStatus === 'WARNING', perFileWarn: false, incomparable: compareStatus === 'INCOMPARABLE', unknown: compareStatus === 'UNKNOWN' };
+  }
+
+  if (F.fail) return { status: 'FAIL', counts, effective };
+  if (F.algo) return { status: 'ALGORITHM_CHANGE', counts, effective };
+  if (F.memWarn) return { status: 'MEMORY_WARNING', counts, effective };
+  if (F.totalWarn) return { status: 'WARNING', counts, effective };            // 总耗时 5% 独立规则
+  if (mode !== 'QUICK_CHECK' && counts.ALARM > 0) return { status: 'WARNING', counts, effective }; // 分层单文件
+  if (F.incomparable || compareStatus === 'INCOMPARABLE') return { status: 'INCOMPARABLE', counts, effective };
+  if (F.unknown || compareStatus === 'UNKNOWN') return { status: 'UNKNOWN', counts, effective };
+  if (effective === 0) return { status: 'UNKNOWN', counts, effective };
+  return { status: 'PASS', counts, effective };
+}
+
+module.exports.combineStatus = combineStatus;

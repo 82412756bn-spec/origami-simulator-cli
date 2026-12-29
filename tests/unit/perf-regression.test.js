@@ -266,3 +266,33 @@ describe('perf-regression tiered statuses / missing rounds (M6-37)', () => {
     expect(r.extraFiles).toEqual(['newf']);
   });
 });
+
+describe('perf-regression combineStatus (M6-38)', () => {
+  const { combineStatus } = require(path.join(__dirname, '../../scripts/perf-regression.js'));
+  const tiered = (statuses) => ({ perFile: statuses.map((s, i) => ({ file: 'f' + i, status: s })) });
+
+  test('tiered ALARM + compare PASS → WARNING', () => {
+    const r = combineStatus('PASS', tiered(['IGNORED', 'ALARM']), 'FULL_BENCHMARK');
+    expect(r.status).toBe('WARNING');
+  });
+
+  test('all IGNORED / UNKNOWN → UNKNOWN (not PASS)', () => {
+    expect(combineStatus('PASS', tiered(['IGNORED', 'UNKNOWN']), 'FULL_BENCHMARK').status).toBe('UNKNOWN');
+    expect(combineStatus('PASS', tiered(['IGNORED', 'IGNORED']), 'FULL_BENCHMARK').status).toBe('UNKNOWN');
+  });
+
+  test('compare FAIL / ALGORITHM_CHANGE / MEMORY_WARNING not masked by tiered', () => {
+    expect(combineStatus('FAIL', tiered(['ALARM']), 'FULL_BENCHMARK').status).toBe('FAIL');
+    expect(combineStatus('ALGORITHM_CHANGE', tiered(['ALARM']), 'FULL_BENCHMARK').status).toBe('ALGORITHM_CHANGE');
+    expect(combineStatus('MEMORY_WARNING', tiered(['ALARM']), 'FULL_BENCHMARK').status).toBe('MEMORY_WARNING');
+  });
+
+  test('QUICK_CHECK ignores tiered ALARM', () => {
+    const r = combineStatus('PASS', tiered(['ALARM', 'RECORD_ONLY']), 'QUICK_CHECK');
+    expect(r.status).toBe('PASS');
+  });
+
+  test('INCOMPARABLE preserved when no alarms', () => {
+    expect(combineStatus('INCOMPARABLE', tiered(['RECORD_ONLY']), 'QUICK_CHECK').status).toBe('INCOMPARABLE');
+  });
+});

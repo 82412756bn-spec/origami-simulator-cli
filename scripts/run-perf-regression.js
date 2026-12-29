@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const crypto = require('crypto');
-const { compareAll } = require('./perf-regression.js');
+const { compareAll, combineStatus, evaluatePerFileTiered } = require('./perf-regression.js');
 
 const REPO = path.join(__dirname, '..');
 const PERF_DIR = path.join(REPO, 'artifacts/performance');
@@ -145,9 +145,28 @@ function main() {
   const c = { '0': fs.existsSync(path.join(LATEST_DIR, 'rule4-0.json')) ? JSON.parse(fs.readFileSync(path.join(LATEST_DIR, 'rule4-0.json'))) : null,
               '1': fs.existsSync(path.join(LATEST_DIR, 'rule4-1.json')) ? JSON.parse(fs.readFileSync(path.join(LATEST_DIR, 'rule4-1.json'))) : null };
   const res = compareAll(b, c);
+  // M6-38: tiered per-file evaluation + final status
+  for (const cfg of ['0', '1']) {
+    const rds = [];
+    for (let i = 0; i < rounds; i++) {
+      const rp = path.join(LATEST_DIR, 'raw-rule4-' + cfg + '-r' + i + '.jsonl');
+      if (!fs.existsSync(rp)) continue;
+      const m = {};
+      for (const r of readJsonl(rp)) if (!r.err) m[r.file] = r.ms;
+      rds.push(m);
+    }
+    if (b[cfg] && b[cfg].per_file) {
+      const t = evaluatePerFileTiered(b[cfg].per_file, rds);
+      fs.writeFileSync(path.join(LATEST_DIR, 'tiered-rule4-' + cfg + '.json'), JSON.stringify(t, null, 2));
+      const comb = combineStatus(res['rule4=' + cfg], t, mode);
+      res['rule4=' + cfg].finalStatus = comb.status;
+      res['rule4=' + cfg].tierCounts = comb.counts;
+      res['rule4=' + cfg].effective = comb.effective;
+    }
+  }
   fs.writeFileSync(path.join(LATEST_DIR, 'summary.json'), JSON.stringify(res, null, 2));
   const lines = ['# Performance regression report', '', 'mode: ' + mode + ' · rounds: ' + rounds, ''];
-  for (const k of Object.keys(res)) lines.push('- **' + k + '**: ' + res[k].status + ' — ' + (res[k].issues.join('; ') || 'ok'));
+  for (const k of Object.keys(res)) { const r = res[k]; lines.push('- **' + k + '**: ' + r.status + (r.finalStatus && r.finalStatus !== r.status ? ' → final ' + r.finalStatus : '') + ' — ' + (r.issues.join('; ') || 'ok') + (r.tierCounts ? ' | tiers ' + JSON.stringify(r.tierCounts) : '')); }
   fs.writeFileSync(path.join(LATEST_DIR, 'regression-report.md'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
 

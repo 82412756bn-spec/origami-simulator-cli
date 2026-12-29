@@ -76,7 +76,24 @@
         }
       ],
       "unknown": []
-    }
+    },
+    "_flags": {
+      "fail": false,
+      "algo": false,
+      "memWarn": false,
+      "totalWarn": false,
+      "perFileWarn": true,
+      "incomparable": false,
+      "unknown": true
+    },
+    "finalStatus": "UNKNOWN",
+    "tierCounts": {
+      "ALARM": 0,
+      "RECORD_ONLY": 2,
+      "IGNORED": 82,
+      "UNKNOWN": 0
+    },
+    "effective": 2
   },
   "rule4=1": {
     "status": "WARNING",
@@ -179,6 +196,23 @@
         }
       ],
       "unknown": []
-    }
+    },
+    "_flags": {
+      "fail": false,
+      "algo": false,
+      "memWarn": false,
+      "totalWarn": false,
+      "perFileWarn": true,
+      "incomparable": false,
+      "unknown": true
+    },
+    "finalStatus": "WARNING",
+    "tierCounts": {
+      "ALARM": 1,
+      "RECORD_ONLY": 9,
+      "IGNORED": 73,
+      "UNKNOWN": 1
+    },
+    "effective": 10
   }
 }
