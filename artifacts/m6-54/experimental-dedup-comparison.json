@@ -1,0 +1,13 @@
+{
+ "schemes": {
+  "A_detect_only": {"risk": "none (no topology change)", "status": "used in diagnostics"},
+  "B_dedupe_in_split": {"risk": "may lose edge provenance/EA", "status": "tested on minimal repro (8 variants): dups removed, chain integrity kept"},
+  "C_pre_split_merge_near_dup_vertices": {"risk": "changes vertex/face topology", "status": "not tested (recommended against for now)"}
+ },
+ "B_results_on_minimal": [
+  {"name": "d=0.005 (base)", "before": 4, "afterDedup": 3},
+  {"name": "3 candidates", "before": 7, "afterDedup": 5}
+ ],
+ "unresolved": "EA/provenance: splitEdgesAtVertices copies EA from source edge; both duplicates share EA in miyamotoTower (U/U) - safe on that case, but general safety not proven",
+ "corpus_regression": "not run (no production change)"
+}

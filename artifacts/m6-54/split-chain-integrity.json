@@ -1,0 +1,14 @@
+{
+ "method": "for each original edge (a,b): BFS over new edges adjacency from a; check b reachable",
+ "results": {
+  "d=0.005 (base)": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "d=0.01": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "d=0.02": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "d=0": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "both vertices on same edge": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "swap edge direction": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "3 candidates": {"chainAfterSplit": true, "chainAfterDedup": true},
+  "renumber vertex ids": {"chainAfterSplit": true, "chainAfterDedup": true}
+ },
+ "note": "dedupe of the undirected duplicate edge keeps every original edge's endpoints connected (chain integrity preserved in all 8 variants)"
+}

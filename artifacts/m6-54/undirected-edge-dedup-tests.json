@@ -1,0 +1,9 @@
+{
+ "rule": "edgeKey(a,b) = a<b ? a_b : b_a  (undirected)",
+ "checks": [
+  {"case": "[0,1] vs [1,0]", "expected": "same undirected edge", "result": true},
+  {"case": "different endpoints", "expected": "not same", "result": true},
+  {"case": "same endpoints different provenance", "expected": "keep provenance, detect dup", "result": "detected by key; provenance not tracked in splitEdgesAtVertices output (EA copied from source)"},
+  {"case": "normal chain segments", "expected": "not deleted", "result": "chain integrity kept: orig edges still connected (chainSplit true)"}
+ ]
+}

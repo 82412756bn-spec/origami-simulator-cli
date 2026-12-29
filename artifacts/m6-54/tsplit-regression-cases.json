@@ -1,0 +1,13 @@
+{
+ "cases": [
+  {"name": "d=0.005 (base)", "before": 2, "after": 4, "dups": ["0_1"], "afterDedup": 3},
+  {"name": "d=0.01", "before": 2, "after": 4, "dups": ["0_1"], "afterDedup": 3},
+  {"name": "d=0.02", "before": 2, "after": 4, "dups": ["0_1"], "afterDedup": 3},
+  {"name": "d=0 (coincident)", "before": 2, "after": 2, "dups": [], "afterDedup": 2},
+  {"name": "both vertices on same edge", "before": 1, "after": 3, "dups": [], "afterDedup": 3},
+  {"name": "swap edge direction", "before": 2, "after": 4, "dups": ["0_1"], "afterDedup": 3},
+  {"name": "3 candidates", "before": 3, "after": 7, "dups": ["0_1", "2_3"], "afterDedup": 5},
+  {"name": "renumber vertex ids", "before": 2, "after": 4, "dups": ["0_1"], "afterDedup": 3}
+ ],
+ "note": "d=0 (coincident vertices) yields no split; d>0 near-dup yields 2 duplicate edges (0_1) — chain still connected"
+}
