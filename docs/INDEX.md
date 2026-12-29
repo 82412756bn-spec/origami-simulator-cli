@@ -21,6 +21,7 @@
 | 语料健康 | [CORPUS-HEALTH.md](CORPUS-HEALTH.md) |
 | 官方 25 例全量基线（A 方案）| [OFFICIAL-BASELINE.md](OFFICIAL-BASELINE.md) · `benchmarks/official-25-baseline.json` |
 | 性能回归机制（阈值 / baseline / 状态优先级） | [PERF-REGRESSION.md](PERF-REGRESSION.md) · `scripts/run-perf-regression.js` · `artifacts/performance/` |
+| 性能回归稳定版发布说明（M6-43 封版） | [PERF-REGRESSION-RELEASE.md](PERF-REGRESSION-RELEASE.md) |
 | 跨平台 canvas 取证 | [CANVAS-PLATFORM.md](CANVAS-PLATFORM.md) |
 | agent skill 说明 | [AGENT-SKILL.md](AGENT-SKILL.md) |
 | 快速上手 | [README.md](../README.md) |
