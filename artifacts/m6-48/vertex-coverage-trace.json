@@ -1,0 +1,181 @@
+{
+ "input": {
+  "tag": "input",
+  "V": 135,
+  "E": 272,
+  "F": 121,
+  "per": {
+   "37": {
+    "faces": [
+     10,
+     16,
+     31,
+     34,
+     54
+    ],
+    "nFaces": 5,
+    "edges": [
+     26
+    ],
+    "nEdges": 1
+   },
+   "50": {
+    "faces": [
+     20,
+     38,
+     45,
+     117
+    ],
+    "nFaces": 4,
+    "edges": [
+     40
+    ],
+    "nEdges": 1
+   },
+   "110": {
+    "faces": [
+     114
+    ],
+    "nFaces": 1,
+    "edges": [
+     154
+    ],
+    "nEdges": 1
+   }
+  }
+ },
+ "afterCrossings": {
+  "tag": "after splitCreasesAtCrossings",
+  "V": 143,
+  "E": 288,
+  "F": 121,
+  "per": {
+   "37": {
+    "faces": [
+     10,
+     16,
+     31,
+     34,
+     54
+    ],
+    "nFaces": 5,
+    "edges": [
+     30
+    ],
+    "nEdges": 1
+   },
+   "50": {
+    "faces": [
+     20,
+     38,
+     45,
+     117
+    ],
+    "nFaces": 4,
+    "edges": [
+     44
+    ],
+    "nEdges": 1
+   },
+   "110": {
+    "faces": [
+     114
+    ],
+    "nFaces": 1,
+    "edges": [
+     163
+    ],
+    "nEdges": 1
+   }
+  }
+ },
+ "afterTSplits": {
+  "tag": "after splitEdgesAtVertices",
+  "V": 143,
+  "E": 292,
+  "F": 121,
+  "per": {
+   "37": {
+    "faces": [
+     10,
+     16,
+     31,
+     34,
+     54
+    ],
+    "nFaces": 5,
+    "edges": [
+     31
+    ],
+    "nEdges": 1
+   },
+   "50": {
+    "faces": [
+     20,
+     38,
+     45,
+     117
+    ],
+    "nFaces": 4,
+    "edges": [
+     47
+    ],
+    "nEdges": 1
+   },
+   "110": {
+    "faces": [
+     114
+    ],
+    "nFaces": 1,
+    "edges": [
+     167
+    ],
+    "nEdges": 1
+   }
+  }
+ },
+ "afterExtract": {
+  "tag": "after extractPlanarFaces",
+  "V": 143,
+  "E": 292,
+  "F": 144,
+  "per": {
+   "37": {
+    "faces": [],
+    "nFaces": 0,
+    "edges": [
+     31
+    ],
+    "nEdges": 1
+   },
+   "50": {
+    "faces": [],
+    "nFaces": 0,
+    "edges": [
+     47
+    ],
+    "nEdges": 1
+   },
+   "110": {
+    "faces": [],
+    "nFaces": 0,
+    "edges": [
+     167
+    ],
+    "nEdges": 1
+   }
+  }
+ },
+ "crossReport": {
+  "detected": 8,
+  "split": 16,
+  "verticesAdded": 8,
+  "edgesBefore": 272,
+  "edgesAfter": 288
+ },
+ "tSplitReport": {
+  "splits": 4,
+  "edgesBefore": 288,
+  "edgesAfter": 292
+ }
+}

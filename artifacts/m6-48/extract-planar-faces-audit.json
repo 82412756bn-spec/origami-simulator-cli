@@ -1,0 +1,36 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "vertices": [
+  37,
+  50,
+  110
+ ],
+ "degree": {
+  "original": [
+   1,
+   1,
+   1
+  ],
+  "afterCrossings": [
+   1,
+   1,
+   1
+  ],
+  "afterTSplits": [
+   1,
+   1,
+   1
+  ],
+  "afterExtract": [
+   1,
+   1,
+   1
+  ]
+ },
+ "facesInExtract": {
+  "37": 0,
+  "50": 0,
+  "110": 0
+ },
+ "note": "degree-1 dangling vertices: not on any cycle → extractPlanarFaces (cycle scan) yields no face containing them; original faces covering them came from the buggy converter traversal"
+}

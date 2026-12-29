@@ -1,0 +1,19 @@
+{
+ "note": "no code change applied (M6-48 is diagnostic only); baseline unchanged",
+ "layer_order_ok": 13,
+ "files_ok": [
+  "Bases/boatBase",
+  "Bases/openSinkBase",
+  "Bases/pinwheelBase",
+  "Bases/squareBase",
+  "Bistable/curvedPleatSimple",
+  "Curved/Treble_Clef",
+  "Origami/flat_crane",
+  "Origami/singlesquaretwist",
+  "PolygonUnfolding/cubeunwrapping",
+  "SimpleFolds/brochurefold",
+  "SimpleFolds/mapfold",
+  "SimpleFolds/russianTriangle",
+  "SimpleFolds/simpleVertex"
+ ]
+}
