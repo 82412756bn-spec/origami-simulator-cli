@@ -226,3 +226,43 @@ describe('perf-regression tiered per-file thresholds (M6-35)', () => {
     expect(r.alarms[0].rule).toMatch(/single > 15%/);
   });
 });
+
+describe('perf-regression tiered statuses / missing rounds (M6-37)', () => {
+  const { evaluatePerFileTiered } = require(path.join(__dirname, '../../scripts/perf-regression.js'));
+
+  test('per-file status: ALARM / RECORD_ONLY / IGNORED with tier + triggerRounds', () => {
+    const base = { short: { ms_median: 100 }, mid: { ms_median: 2000 }, long: { ms_median: 10000 } };
+    const rounds = [
+      { short: 400, mid: 2600, long: 11600 },
+      { short: 400, mid: 2600, long: 11600 },
+    ];
+    const r = evaluatePerFileTiered(base, rounds);
+    const by = Object.fromEntries(r.perFile.map((x) => [x.file, x]));
+    expect(by.short.status).toBe('IGNORED');
+    expect(by.mid.status).toBe('ALARM');
+    expect(by.mid.triggerRounds).toEqual([1]);
+    expect(by.mid.tier).toBe('1s-5s');
+    expect(by.long.status).toBe('ALARM');
+    expect(by.long.triggerRounds).toEqual([0, 1]);
+    expect(by.long.tier).toBe('>=5s');
+  });
+
+  test('RECORD_ONLY for 200ms–1s files above 15%', () => {
+    const r = evaluatePerFileTiered({ mid2: { ms_median: 500 } }, [{ mid2: 700 }, { mid2: 700 }]);
+    expect(r.perFile[0].status).toBe('RECORD_ONLY');
+    expect(r.alarms.length).toBe(0);
+  });
+
+  test('missing middle round breaks "2 consecutive" (null is not a hit)', () => {
+    const base = { mid: { ms_median: 2000 } };
+    const rounds = [{ mid: 2600 }, {}, { mid: 2600 }];
+    const r = evaluatePerFileTiered(base, rounds);
+    expect(r.alarms.length).toBe(0);
+    expect(r.perFile[0].missingRounds).toEqual([1]);
+  });
+
+  test('extra files (in rounds, not in baseline) are reported, not silently dropped', () => {
+    const r = evaluatePerFileTiered({ a: { ms_median: 1000 } }, [{ a: 1000, newf: 50 }]);
+    expect(r.extraFiles).toEqual(['newf']);
+  });
+});

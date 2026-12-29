@@ -1,0 +1,1389 @@
+{
+ "alarms": [
+  {
+   "file": "Squaremaze__origamisimulator.fold",
+   "tier": ">=5s",
+   "rule": "single > 15%",
+   "triggerRounds": [
+    2
+   ],
+   "pcts": [
+    0.143,
+    -0.043,
+    0.173
+   ]
+  }
+ ],
+ "records": [
+  {
+   "file": "Curved__comet.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.019,
+    0.157,
+    -0.098
+   ]
+  },
+  {
+   "file": "Curved__shell6.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    -0.022,
+    0.212,
+    -0.125
+   ]
+  },
+  {
+   "file": "Curved__shell14.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.041,
+    0.233,
+    -0.031
+   ]
+  },
+  {
+   "file": "Tessellations__langWedgeDoubleFaced.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.173,
+    -0.073,
+    0.27
+   ]
+  },
+  {
+   "file": "Curved__Origami_Sphere_16Flaps.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    -0.072,
+    0.308,
+    -0.014
+   ]
+  },
+  {
+   "file": "Tessellations__waterbomb.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.098,
+    0.527,
+    0.143
+   ]
+  },
+  {
+   "file": "doc__opacityExamples.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.048,
+    0.197,
+    -0.044
+   ]
+  },
+  {
+   "file": "Tessellations__whirlpool.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    -0.023,
+    -0.1,
+    0.2
+   ]
+  },
+  {
+   "file": "Curved__scale.fold",
+   "tier": "200ms-1s",
+   "pcts": [
+    0.074,
+    0.396,
+    0.297
+   ]
+  }
+ ],
+ "perFile": [
+  {
+   "file": "Tessellations__FTpoly7.fold",
+   "baseMs": 62559,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.06700874374590393,
+    0.039946290701577736,
+    0.07399414952285044
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__CircularPleat-antiFacet.fold",
+   "baseMs": 29562,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.059975644408362117,
+    -0.011602733238617158,
+    -0.04935390027738318
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "needsCollisions__rose.fold",
+   "baseMs": 28951,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.019343027874684893,
+    -0.013781907360712942,
+    0.005181168180719231
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Squaremaze__origamisimulator.fold",
+   "baseMs": 16046,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.14277701607877358,
+    -0.042876729402966496,
+    0.17256637168141586
+   ],
+   "missingRounds": [],
+   "status": "ALARM",
+   "triggerRounds": [
+    2
+   ]
+  },
+  {
+   "file": "doc__hinges.fold",
+   "baseMs": 15789,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.04186458927101144,
+    -0.00513015390461713,
+    -0.00525682437139785
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__reschBarbell.fold",
+   "baseMs": 11161,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.04730758892572351,
+    -0.06881103843741598,
+    0.04981632470208752
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Squaremaze__helloworld.fold",
+   "baseMs": 9860,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.020588235294117574,
+    0.08002028397565919,
+    0.003752535496957421
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__huffmanExdentedBoxes.fold",
+   "baseMs": 9395,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    -0.013304949441192093,
+    0.046301224055348644,
+    0.0037253858435337683
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__6ptHypar-anti.fold",
+   "baseMs": 8636,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    0.08117183881426593,
+    -0.06970819823992591,
+    0.03508568781843446
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__HexTriFlatFoldableTess.fold",
+   "baseMs": 6039,
+   "tier": ">=5s",
+   "action": "warn1",
+   "threshold": 0.15,
+   "pcts": [
+    -0.06888557708229837,
+    -0.060440470276535874,
+    -0.11342937572445766
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__reschTriTessellation.fold",
+   "baseMs": 4843,
+   "tier": "1s-5s",
+   "action": "warn2",
+   "threshold": 0.25,
+   "pcts": [
+    null,
+    null,
+    null
+   ],
+   "missingRounds": [
+    0,
+    1,
+    2
+   ],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Polygami__polygami.fold",
+   "baseMs": 2855,
+   "tier": "1s-5s",
+   "action": "warn2",
+   "threshold": 0.25,
+   "pcts": [
+    0.05919439579684771,
+    -0.02626970227670755,
+    -0.007705779334500895
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__langHoneycomb.fold",
+   "baseMs": 1584,
+   "tier": "1s-5s",
+   "action": "warn2",
+   "threshold": 0.25,
+   "pcts": [
+    0.1515151515151516,
+    -0.08459595959595956,
+    0.08838383838383845
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__huffmanStarsTriangles.fold",
+   "baseMs": 1223,
+   "tier": "1s-5s",
+   "action": "warn2",
+   "threshold": 0.25,
+   "pcts": [
+    0.12346688470973022,
+    -0.08503679476696646,
+    0.038430089942763646
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Kirigami__triPerfTess.fold",
+   "baseMs": 940,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.04893617021276597,
+    -0.044680851063829796,
+    -0.18617021276595747
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "doc__triangulations.fold",
+   "baseMs": 938,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.18123667377398722,
+    -0.15245202558635396,
+    -0.12260127931769726
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__HexSpiralTess.fold",
+   "baseMs": 894,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.04026845637583887,
+    0.0727069351230425,
+    -0.07046979865771807
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__comet.fold",
+   "baseMs": 726,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.019283746556473913,
+    0.15702479338842967,
+    -0.09779614325068875
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "Curved__shell6.fold",
+   "baseMs": 553,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.02169981916817365,
+    0.21157323688969254,
+    -0.12477396021699816
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "Curved__shell14.fold",
+   "baseMs": 540,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.040740740740740744,
+    0.2333333333333334,
+    -0.031481481481481444
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "Tessellations__langHyperbolicLimit.fold",
+   "baseMs": 518,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.02895752895752901,
+    -0.0791505791505791,
+    -0.07528957528957525
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__langWedgeDoubleFaced.fold",
+   "baseMs": 411,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.17274939172749382,
+    -0.07299270072992703,
+    0.27007299270072993
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "Curved__Origami_Sphere_16Flaps.fold",
+   "baseMs": 292,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.07191780821917804,
+    0.3082191780821917,
+    -0.013698630136986356
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "Tessellations__waterbomb.fold",
+   "baseMs": 245,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.09795918367346945,
+    0.526530612244898,
+    0.1428571428571428
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "doc__opacityExamples.fold",
+   "baseMs": 229,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.048034934497816595,
+    0.19650655021834051,
+    -0.04366812227074235
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1
+   ]
+  },
+  {
+   "file": "doc__triangulationsCurved.fold",
+   "baseMs": 223,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.3228699551569507,
+    -0.15695067264573992,
+    -0.17040358744394624
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__whirlpool.fold",
+   "baseMs": 220,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.022727272727272707,
+    -0.09999999999999998,
+    0.19999999999999996
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    2
+   ]
+  },
+  {
+   "file": "Curved__huffmanTower.fold",
+   "baseMs": 216,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    -0.11111111111111116,
+    0.01388888888888884,
+    -0.07870370370370372
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__miura-ori.fold",
+   "baseMs": 213,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.0938967136150235,
+    -0.07511737089201875,
+    0.136150234741784
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Squaremaze__cross.fold",
+   "baseMs": 205,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.1073170731707318,
+    -0.009756097560975618,
+    0.039024390243902474
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__scale.fold",
+   "baseMs": 202,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.07425742574257432,
+    0.39603960396039595,
+    0.29702970297029707
+   ],
+   "missingRounds": [],
+   "status": "RECORD_ONLY",
+   "triggerRounds": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "Popup__geometricPopup.fold",
+   "baseMs": 201,
+   "tier": "200ms-1s",
+   "action": "record",
+   "threshold": null,
+   "pcts": [
+    0.004975124378109541,
+    -0.01990049751243783,
+    -0.11940298507462688
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "doc__cuts.fold",
+   "baseMs": 183,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.08743169398907114,
+    0.1092896174863387,
+    0.29508196721311486
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__huffmanRectangularWeave.fold",
+   "baseMs": 173,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.040462427745664775,
+    -0.046242774566473965,
+    0.07514450867052025
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Improvisation-62.fold",
+   "baseMs": 153,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.326797385620915,
+    0.07189542483660127,
+    -0.065359477124183
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Popup__castlePopup.fold",
+   "baseMs": 130,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.023076923076923106,
+    -0.05384615384615388,
+    -0.08461538461538465
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__MoosersTrainRigid-Gardner.fold",
+   "baseMs": 122,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.3770491803278688,
+    0.05737704918032782,
+    0.25409836065573765
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "needsCollisions__byu solar driven.fold",
+   "baseMs": 107,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    null,
+    null,
+    null
+   ],
+   "missingRounds": [
+    0,
+    1,
+    2
+   ],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "doc__simplePatterns.fold",
+   "baseMs": 105,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.07619047619047614,
+    -0.16190476190476188,
+    -0.4571428571428572
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__huffmanExtrudedBoxes.fold",
+   "baseMs": 97,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.05154639175257736,
+    -0.17525773195876293,
+    0.07216494845360821
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Tri-Wing_Boomerang_Tiling.fold",
+   "baseMs": 95,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.2210526315789474,
+    0.06315789473684208,
+    -0.2947368421052632
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Sweet_Dreams_Opus_T-41.fold",
+   "baseMs": 92,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.021739130434782705,
+    0.14130434782608692,
+    -0.03260869565217395
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__miura_sharpangle.fold",
+   "baseMs": 92,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.3152173913043479,
+    0.13043478260869557,
+    1.0543478260869565
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Popup__housePopup.fold",
+   "baseMs": 90,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.03333333333333344,
+    0.011111111111111072,
+    -0.19999999999999996
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__huffmanWaterbomb.fold",
+   "baseMs": 70,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.5285714285714285,
+    -0.19999999999999996,
+    -0.11428571428571432
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Kirigami__auxetic_triangle.fold",
+   "baseMs": 69,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0.21739130434782616,
+    -0.1159420289855072
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__langCardinal.fold",
+   "baseMs": 66,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.1212121212121211,
+    -0.1515151515151515,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Kirigami__miyamotoTower.fold",
+   "baseMs": 63,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.015873015873015928,
+    0.3015873015873016,
+    -0.12698412698412698
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Leafy_Opus_T-69.fold",
+   "baseMs": 53,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.07547169811320753,
+    -0.05660377358490565,
+    -0.05660377358490565
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Carved_Cylinder.fold",
+   "baseMs": 51,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.11764705882352944,
+    0.11764705882352944,
+    0.05882352941176472
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Polygami__polygamiCross.fold",
+   "baseMs": 51,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.05882352941176472,
+    -0.17647058823529416,
+    -0.13725490196078427
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Crossing_curves.fold",
+   "baseMs": 48,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.125,
+    0.16666666666666674,
+    0.25
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__hypar.fold",
+   "baseMs": 47,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.021276595744680882,
+    -0.12765957446808507,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__langKnlDragon.fold",
+   "baseMs": 47,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.19148936170212771,
+    -0.276595744680851,
+    -0.21276595744680848
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__langRattanWeave.fold",
+   "baseMs": 47,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.12765957446808507,
+    -0.021276595744680882,
+    0.25531914893617014
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__langOvalTessellation.fold",
+   "baseMs": 43,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.023255813953488413,
+    -0.13953488372093026,
+    0.023255813953488413
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__flat_crane.fold",
+   "baseMs": 41,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.7073170731707317,
+    -0.1707317073170732,
+    0.24390243902439024
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__traditionalCrane.fold",
+   "baseMs": 40,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.07499999999999996,
+    -0.09999999999999998,
+    0.07499999999999996
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__langOrchid.fold",
+   "baseMs": 31,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.06451612903225801,
+    0,
+    0.16129032258064524
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Treble_Clef.fold",
+   "baseMs": 27,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.11111111111111116,
+    0.18518518518518512,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__Rotating_Star.fold",
+   "baseMs": 20,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.30000000000000004,
+    -0.19999999999999996,
+    -0.35
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__squaretwistManyAngles.fold",
+   "baseMs": 18,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.11111111111111116,
+    -0.11111111111111116,
+    0.11111111111111116
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__curvedcrease2.fold",
+   "baseMs": 15,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.19999999999999996,
+    -0.19999999999999996,
+    -0.2666666666666667
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Popup__popupSimple.fold",
+   "baseMs": 13,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.15384615384615374,
+    0.23076923076923084,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__birdBase.fold",
+   "baseMs": 7,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.1428571428571428,
+    0,
+    0.1428571428571428
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__frogBase.fold",
+   "baseMs": 7,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.4285714285714286,
+    0.5714285714285714,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Kirigami__honeycombKiri.fold",
+   "baseMs": 5,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0.3999999999999999,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Tessellations__test.fold",
+   "baseMs": 5,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.4,
+    0.19999999999999996,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bistable__curvedPleatSimple.fold",
+   "baseMs": 4,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.75,
+    0.25,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Curved__wavy_pleats.fold",
+   "baseMs": 4,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.25,
+    0.25,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__flappingBird.fold",
+   "baseMs": 4,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    1,
+    0,
+    0.25
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__boatBase.fold",
+   "baseMs": 3,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.33333333333333326,
+    0.6666666666666667,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__airplane.fold",
+   "baseMs": 3,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.33333333333333326,
+    -0.33333333333333337,
+    0.33333333333333326
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__randlettflappingbird.fold",
+   "baseMs": 3,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.6666666666666667,
+    0,
+    0.6666666666666667
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Origami__singlesquaretwist.fold",
+   "baseMs": 3,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0,
+    0.33333333333333326
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__openSinkBase.fold",
+   "baseMs": 2,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0.5,
+    0.5
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__pinwheelBase.fold",
+   "baseMs": 2,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__squareBase.fold",
+   "baseMs": 2,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0.5,
+    0,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "PolygonUnfolding__cubeunwrapping.fold",
+   "baseMs": 2,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    -0.5,
+    -0.5,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "Bases__waterbombBase.fold",
+   "baseMs": 1,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    1,
+    0,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "SimpleFolds__brochurefold.fold",
+   "baseMs": 1,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "SimpleFolds__russianTriangle.fold",
+   "baseMs": 1,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    -1,
+    0
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "SimpleFolds__simpleVertex.fold",
+   "baseMs": 1,
+   "tier": "<200ms",
+   "action": "ignore",
+   "threshold": null,
+   "pcts": [
+    0,
+    0,
+    -1
+   ],
+   "missingRounds": [],
+   "status": "IGNORED",
+   "triggerRounds": []
+  },
+  {
+   "file": "SimpleFolds__mapfold.fold",
+   "baseMs": 0,
+   "tier": null,
+   "action": "unknown",
+   "threshold": null,
+   "pcts": [],
+   "missingRounds": [],
+   "status": "UNKNOWN",
+   "triggerRounds": []
+  }
+ ],
+ "extraFiles": []
+}

@@ -145,26 +145,40 @@ function fileTier(baseMs) {
   return TIERS[TIERS.length - 1];
 }
 
-function evaluatePerFileTiered(baselinePerFile, rounds) {
-  const out = { alarms: [], records: [] };
+function evaluatePerFileTiered(baselinePerFile, rounds, opts) {
+  const out = { alarms: [], records: [], perFile: [], extraFiles: [] };
+  const seen = new Set();
   for (const f of Object.keys(baselinePerFile)) {
     const base = baselinePerFile[f].ms_median;
-    if (!(base > 0)) continue;
+    seen.add(f);
+    if (!(base > 0)) { out.perFile.push({ file: f, baseMs: base, tier: null, action: 'unknown', threshold: null, pcts: [], missingRounds: [], status: 'UNKNOWN', triggerRounds: [] }); continue; }
     const tier = fileTier(base);
     const pcts = rounds.map((rd) => (rd[f] != null ? rd[f] / base - 1 : null));
-    if (tier.action === 'ignore') continue;
+    const missingRounds = [];
+    pcts.forEach((p, i) => { if (p === null) missingRounds.push(i); });
+    const rec = { file: f, baseMs: base, tier: tier.tier, action: tier.action,
+      threshold: tier.threshold === undefined ? null : tier.threshold, pcts, missingRounds, status: 'IGNORED', triggerRounds: [] };
+
     if (tier.action === 'record') {
-      if (pcts.some((p) => p !== null && p > 0.15)) out.records.push({ file: f, tier: tier.tier, pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
-      continue;
-    }
-    if (tier.action === 'warn1') {
-      if (pcts.some((p) => p !== null && p > tier.threshold)) out.alarms.push({ file: f, tier: tier.tier, rule: 'single > ' + (tier.threshold * 100) + '%', pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
+      const hit = pcts.map((p, i) => (p !== null && p > 0.15 ? i : -1)).filter((i) => i >= 0);
+      if (hit.length) { rec.status = 'RECORD_ONLY'; rec.triggerRounds = hit; out.records.push({ file: f, tier: tier.tier, pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) }); }
+    } else if (tier.action === 'warn1') {
+      const hit = pcts.map((p, i) => (p !== null && p > tier.threshold ? i : -1)).filter((i) => i >= 0);
+      if (hit.length) { rec.status = 'ALARM'; rec.triggerRounds = hit; out.alarms.push({ file: f, tier: tier.tier, rule: 'single > ' + (tier.threshold * 100) + '%', triggerRounds: hit, pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) }); }
     } else if (tier.action === 'warn2') {
-      let consec = false;
-      for (let i = 1; i < pcts.length; i++) if (pcts[i] !== null && pcts[i - 1] !== null && pcts[i] > tier.threshold && pcts[i - 1] > tier.threshold) { consec = true; break; }
-      if (consec) out.alarms.push({ file: f, tier: tier.tier, rule: '2 consecutive > ' + (tier.threshold * 100) + '%', pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
+      const hits = [];
+      for (let i = 1; i < pcts.length; i++) {
+        // 连续两轮都必须有值（缺轮不算连续）
+        if (pcts[i] !== null && pcts[i - 1] !== null && pcts[i] > tier.threshold && pcts[i - 1] > tier.threshold) hits.push(i);
+      }
+      if (hits.length) { rec.status = 'ALARM'; rec.triggerRounds = hits; out.alarms.push({ file: f, tier: tier.tier, rule: '2 consecutive > ' + (tier.threshold * 100) + '%', triggerRounds: hits, pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) }); }
     }
+    out.perFile.push(rec);
   }
+  // files in rounds but not in baseline (new files)
+  const extras = new Set();
+  for (const rd of rounds) for (const k of Object.keys(rd)) if (!seen.has(k)) extras.add(k);
+  out.extraFiles = [...extras];
   return out;
 }
 
