@@ -126,7 +126,7 @@ describe('perf-regression protocol / modes (M6-31)', () => {
 });
 
 describe('perf-regression fingerprints (M6-32)', () => {
-  const proto = (extra = {}) => Object.assign({ rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't', corpusFingerprint: 'abc', gitCommit: 'deadbeef', maxIter: 20 }, extra);
+  const proto = (extra = {}) => Object.assign({ rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't', corpusFingerprint: 'abc', gitCommit: 'deadbeef', maxIter: 20, node: 'v20.20.2', platform: 'linux', arch: 'x64', version: '2.181.0' }, extra);
   const withP = (extra = {}) => mk({ measurementProtocol: proto(extra) });
 
   test('corpusFingerprint mismatch → INCOMPARABLE', () => {
@@ -145,9 +145,35 @@ describe('perf-regression fingerprints (M6-32)', () => {
     expect(r.status).toBe('INCOMPARABLE');
   });
 
-  test('gitCommit difference alone does not force INCOMPARABLE per se? (documented: it does)', () => {
-    const r = compareConfig(withP(), withP({ gitCommit: 'cafebabe' }));
-    expect(r.status).toBe('INCOMPARABLE');
+  test('gitCommit / version differences are record-only (do not trigger INCOMPARABLE)', () => {
+    expect(compareConfig(withP(), withP({ gitCommit: 'cafebabe' })).status).toBe('PASS');
+    expect(compareConfig(withP(), withP({ version: '9.9.9' })).status).toBe('PASS');
+  });
+
+  test('gitCommit different + 6% timing degradation → WARNING', () => {
+    const c = mk({ measurementProtocol: proto({ gitCommit: 'cafebabe' }), total_ms_median: 200000 * 1.06 });
+    expect(compareConfig(withP(), c).status).toBe('WARNING');
+  });
+
+  test('version different + 6% timing degradation → WARNING', () => {
+    const c = mk({ measurementProtocol: proto({ version: '9.9.9' }), total_ms_median: 200000 * 1.06 });
+    expect(compareConfig(withP(), c).status).toBe('WARNING');
+  });
+
+  test('node / platform / arch mismatch → INCOMPARABLE', () => {
+    expect(compareConfig(withP(), withP({ node: 'v18.0.0' })).status).toBe('INCOMPARABLE');
+    expect(compareConfig(withP(), withP({ platform: 'darwin' })).status).toBe('INCOMPARABLE');
+    expect(compareConfig(withP(), withP({ arch: 'arm64' })).status).toBe('INCOMPARABLE');
+  });
+
+  test('corpus mismatch + success 81 → FAIL (not INCOMPARABLE)', () => {
+    const c = mk({ measurementProtocol: proto({ corpusFingerprint: 'x' }), success: 81 });
+    expect(compareConfig(withP(), c).status).toBe('FAIL');
+  });
+
+  test('maxIter mismatch + tSplitTotal change → ALGORITHM_CHANGE', () => {
+    const c = mk({ measurementProtocol: proto({ maxIter: 40 }), tSplitTotal: 1 });
+    expect(compareConfig(withP(), c).status).toBe('ALGORITHM_CHANGE');
   });
 
   test('INCOMPARABLE must not mask FAIL / ALGORITHM_CHANGE', () => {

@@ -31,9 +31,12 @@ function compareConfig(baseline, current) {
   // 1) protocol / fingerprint consistency
   const mism = [];
   if (bp.rounds !== undefined && cp.rounds !== undefined && bp.rounds !== cp.rounds) mism.push(`rounds ${bp.rounds} vs ${cp.rounds}`);
+  if (bp.aggregation && cp.aggregation && bp.aggregation !== cp.aggregation) mism.push(`aggregation ${bp.aggregation} vs ${cp.aggregation}`);
   if (bp.corpusFingerprint && cp.corpusFingerprint && bp.corpusFingerprint !== cp.corpusFingerprint) mism.push('corpusFingerprint');
-  if (bp.gitCommit && cp.gitCommit && bp.gitCommit !== cp.gitCommit) mism.push(`gitCommit ${String(bp.gitCommit).slice(0, 7)} vs ${String(cp.gitCommit).slice(0, 7)}`);
   if (bp.maxIter !== undefined && cp.maxIter !== undefined && bp.maxIter !== cp.maxIter) mism.push(`maxIter ${bp.maxIter} vs ${cp.maxIter}`);
+  if (bp.node && cp.node && bp.node !== cp.node) mism.push(`node ${bp.node} vs ${cp.node}`);
+  if (bp.platform && cp.platform && bp.platform !== cp.platform) mism.push(`platform ${bp.platform} vs ${cp.platform}`);
+  if (bp.arch && cp.arch && bp.arch !== cp.arch) mism.push(`arch ${bp.arch} vs ${cp.arch}`);
   if (bp.rule4 !== undefined && cp.rule4 !== undefined && String(bp.rule4) !== String(cp.rule4)) mism.push(`rule4 ${bp.rule4} vs ${cp.rule4}`);
   const timingIncomparable = mism.length > 0;
   if (timingIncomparable) { F.incomparable = true; issues.push('INCOMPARABLE: ' + mism.join('; ')); }
