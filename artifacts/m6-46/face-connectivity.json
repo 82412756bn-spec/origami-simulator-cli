@@ -1,0 +1,1734 @@
+[
+ {
+  "file": "Origami/hypar",
+  "V": 97,
+  "E": 282,
+  "F_valid": 132,
+  "ve_components": 1,
+  "face_components": 21,
+  "face_comp_detail": [
+   {
+    "faces": 2,
+    "vertices": 4,
+    "face_ids": [
+     0,
+     1
+    ]
+   },
+   {
+    "faces": 21,
+    "vertices": 18,
+    "face_ids": [
+     2,
+     45,
+     10,
+     110,
+     46,
+     77,
+     15,
+     14,
+     55,
+     111,
+     8,
+     11,
+     44,
+     76,
+     13,
+     94,
+     79,
+     12,
+     109,
+     9,
+     3
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     4,
+     54,
+     5,
+     118,
+     112,
+     130
+    ]
+   },
+   {
+    "faces": 8,
+    "vertices": 9,
+    "face_ids": [
+     6,
+     63,
+     129,
+     92,
+     7,
+     116,
+     113,
+     131
+    ]
+   },
+   {
+    "faces": 4,
+    "vertices": 6,
+    "face_ids": [
+     16,
+     47,
+     108,
+     17
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 9,
+    "face_ids": [
+     18,
+     19,
+     95,
+     81,
+     56,
+     122,
+     78
+    ]
+   },
+   {
+    "faces": 4,
+    "vertices": 6,
+    "face_ids": [
+     20,
+     21,
+     106,
+     49
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 9,
+    "face_ids": [
+     22,
+     23,
+     97,
+     85,
+     58,
+     124,
+     82
+    ]
+   },
+   {
+    "faces": 4,
+    "vertices": 6,
+    "face_ids": [
+     24,
+     107,
+     25,
+     48
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 9,
+    "face_ids": [
+     26,
+     27,
+     96,
+     83,
+     57,
+     123,
+     80
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 500,
+  "undefVf": 93
+ },
+ {
+  "file": "Origami/squaretwistManyAngles",
+  "V": 144,
+  "E": 216,
+  "F_valid": 61,
+  "ve_components": 9,
+  "face_components": 9,
+  "face_comp_detail": [
+   {
+    "faces": 7,
+    "vertices": 16,
+    "face_ids": [
+     0,
+     16,
+     17,
+     15,
+     14,
+     13,
+     12
+    ]
+   },
+   {
+    "faces": 5,
+    "vertices": 16,
+    "face_ids": [
+     1,
+     21,
+     20,
+     19,
+     18
+    ]
+   },
+   {
+    "faces": 8,
+    "vertices": 16,
+    "face_ids": [
+     2,
+     5,
+     57,
+     23,
+     24,
+     22,
+     4,
+     3
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 16,
+    "face_ids": [
+     6,
+     29,
+     28,
+     27,
+     26,
+     25
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 16,
+    "face_ids": [
+     7,
+     8,
+     31,
+     33,
+     30,
+     58,
+     32
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 16,
+    "face_ids": [
+     9,
+     59,
+     37,
+     38,
+     36,
+     35,
+     34
+    ]
+   },
+   {
+    "faces": 5,
+    "vertices": 16,
+    "face_ids": [
+     10,
+     39,
+     42,
+     41,
+     40
+    ]
+   },
+   {
+    "faces": 9,
+    "vertices": 16,
+    "face_ids": [
+     11,
+     49,
+     50,
+     48,
+     47,
+     46,
+     45,
+     44,
+     43
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 16,
+    "face_ids": [
+     51,
+     54,
+     55,
+     60,
+     52,
+     56,
+     53
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 39,
+  "undefVf": 128
+ },
+ {
+  "file": "Polygami/polygami",
+  "V": 2056,
+  "E": 4134,
+  "F_valid": 1594,
+  "ve_components": 1,
+  "face_components": 28,
+  "face_comp_detail": [
+   {
+    "faces": 1567,
+    "vertices": 2050,
+    "face_ids": [
+     0,
+     6,
+     599,
+     1371,
+     7,
+     1174,
+     1372,
+     1370,
+     19,
+     609,
+     610,
+     994,
+     580,
+     405,
+     407,
+     1464,
+     23,
+     615,
+     616,
+     885,
+     335,
+     334,
+     859,
+     581,
+     995,
+     15,
+     605,
+     606,
+     14,
+     886
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     5
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     71
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     130
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     141
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     159
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     170
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     209
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     303
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     319
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 2755,
+  "undefVf": 6
+ },
+ {
+  "file": "Popup/housePopup",
+  "V": 157,
+  "E": 357,
+  "F_valid": 152,
+  "ve_components": 1,
+  "face_components": 6,
+  "face_comp_detail": [
+   {
+    "faces": 146,
+    "vertices": 155,
+    "face_ids": [
+     0,
+     111,
+     18,
+     141,
+     140,
+     55,
+     115,
+     54,
+     116,
+     53,
+     122,
+     52,
+     137,
+     16,
+     15,
+     109,
+     136,
+     51,
+     13,
+     108,
+     135,
+     20,
+     50,
+     134,
+     21,
+     98,
+     49,
+     133,
+     79,
+     36
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     43
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     61
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     65
+    ]
+   },
+   {
+    "faces": 2,
+    "vertices": 4,
+    "face_ids": [
+     66,
+     131
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     67
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 456,
+  "undefVf": 2
+ },
+ {
+  "file": "Squaremaze/cross",
+  "V": 484,
+  "E": 941,
+  "F_valid": 333,
+  "ve_components": 1,
+  "face_components": 5,
+  "face_comp_detail": [
+   {
+    "faces": 328,
+    "vertices": 483,
+    "face_ids": [
+     0,
+     2,
+     254,
+     100,
+     102,
+     103,
+     256,
+     255,
+     104,
+     110,
+     108,
+     207,
+     111,
+     206,
+     76,
+     243,
+     317,
+     77,
+     239,
+     78,
+     313,
+     44,
+     45,
+     225,
+     47,
+     314,
+     46,
+     52,
+     86,
+     53
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     19
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     84
+    ]
+   },
+   {
+    "faces": 2,
+    "vertices": 4,
+    "face_ids": [
+     146,
+     213
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     186
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 491,
+  "undefVf": 1
+ },
+ {
+  "file": "Squaremaze/helloworld",
+  "V": 1331,
+  "E": 2807,
+  "F_valid": 1017,
+  "ve_components": 1,
+  "face_components": 81,
+  "face_comp_detail": [
+   {
+    "faces": 735,
+    "vertices": 1057,
+    "face_ids": [
+     0,
+     2,
+     509,
+     500,
+     171,
+     172,
+     175,
+     505,
+     481,
+     478,
+     475,
+     474,
+     842,
+     471,
+     451,
+     844,
+     724,
+     155,
+     845,
+     483,
+     826,
+     827,
+     447,
+     443,
+     1008,
+     103,
+     711,
+     419,
+     102,
+     424
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     23
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     24
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     45
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     46
+    ]
+   },
+   {
+    "faces": 151,
+    "vertices": 225,
+    "face_ids": [
+     51,
+     52,
+     55,
+     371,
+     961,
+     965,
+     807,
+     372,
+     57,
+     374,
+     697,
+     58,
+     1007,
+     84,
+     407,
+     85,
+     88,
+     962,
+     93,
+     61,
+     700,
+     62,
+     94,
+     996,
+     379,
+     798,
+     65,
+     963,
+     415,
+     67
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     53
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     54
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     68
+    ]
+   },
+   {
+    "faces": 10,
+    "vertices": 18,
+    "face_ids": [
+     80,
+     406,
+     806,
+     89,
+     808,
+     405,
+     398,
+     400,
+     403,
+     81
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 1924,
+  "undefVf": 274
+ },
+ {
+  "file": "Squaremaze/origamisimulator",
+  "V": 2374,
+  "E": 5010,
+  "F_valid": 1842,
+  "ve_components": 1,
+  "face_components": 130,
+  "face_comp_detail": [
+   {
+    "faces": 1695,
+    "vertices": 2326,
+    "face_ids": [
+     0,
+     2,
+     508,
+     3,
+     511,
+     4,
+     7,
+     1529,
+     1015,
+     502,
+     1368,
+     500,
+     503,
+     1370,
+     505,
+     1371,
+     507,
+     1722,
+     506,
+     1372,
+     1374,
+     510,
+     8,
+     9,
+     549,
+     1397,
+     24,
+     543,
+     1396,
+     1398
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     5
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     6
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     12
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     13
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     16
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     23
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     27
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     28
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     31
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 3485,
+  "undefVf": 48
+ },
+ {
+  "file": "Tessellations/FTpoly7",
+  "V": 419,
+  "E": 576,
+  "F_valid": 118,
+  "ve_components": 1,
+  "face_components": 36,
+  "face_comp_detail": [
+   {
+    "faces": 8,
+    "vertices": 11,
+    "face_ids": [
+     0,
+     2,
+     56,
+     40,
+     39,
+     38,
+     37,
+     1
+    ]
+   },
+   {
+    "faces": 10,
+    "vertices": 15,
+    "face_ids": [
+     3,
+     22,
+     18,
+     21,
+     20,
+     19,
+     43,
+     42,
+     41,
+     4
+    ]
+   },
+   {
+    "faces": 12,
+    "vertices": 18,
+    "face_ids": [
+     5,
+     26,
+     7,
+     27,
+     8,
+     25,
+     24,
+     47,
+     46,
+     45,
+     44,
+     6
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     9
+    ]
+   },
+   {
+    "faces": 4,
+    "vertices": 10,
+    "face_ids": [
+     10,
+     29,
+     12,
+     11
+    ]
+   },
+   {
+    "faces": 19,
+    "vertices": 22,
+    "face_ids": [
+     13,
+     31,
+     55,
+     17,
+     54,
+     53,
+     52,
+     16,
+     15,
+     36,
+     35,
+     34,
+     51,
+     50,
+     49,
+     48,
+     14,
+     33,
+     32
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 7,
+    "face_ids": [
+     23
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 7,
+    "face_ids": [
+     28
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 7,
+    "face_ids": [
+     30
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 36,
+    "face_ids": [
+     57
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 231,
+  "undefVf": 195
+ },
+ {
+  "file": "Tessellations/reschBarbell",
+  "V": 669,
+  "E": 1748,
+  "F_valid": 803,
+  "ve_components": 1,
+  "face_components": 22,
+  "face_comp_detail": [
+   {
+    "faces": 696,
+    "vertices": 611,
+    "face_ids": [
+     0,
+     796,
+     798,
+     579,
+     580,
+     581,
+     799,
+     582,
+     771,
+     511,
+     40,
+     767,
+     512,
+     563,
+     519,
+     517,
+     518,
+     459,
+     460,
+     461,
+     743,
+     390,
+     443,
+     740,
+     739,
+     444,
+     442,
+     719,
+     391,
+     30
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     14
+    ]
+   },
+   {
+    "faces": 3,
+    "vertices": 6,
+    "face_ids": [
+     15,
+     651,
+     214
+    ]
+   },
+   {
+    "faces": 40,
+    "vertices": 42,
+    "face_ids": [
+     21,
+     677,
+     282,
+     333,
+     334,
+     335,
+     407,
+     408,
+     410,
+     31,
+     724,
+     402,
+     470,
+     469,
+     749,
+     468,
+     530,
+     774,
+     531,
+     41,
+     773,
+     524,
+     575,
+     777,
+     523,
+     529,
+     528,
+     456,
+     748,
+     403
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     32
+    ]
+   },
+   {
+    "faces": 31,
+    "vertices": 33,
+    "face_ids": [
+     35,
+     742,
+     458,
+     508,
+     509,
+     510,
+     526,
+     527,
+     772,
+     746,
+     525,
+     584,
+     583,
+     585,
+     776,
+     769,
+     457,
+     465,
+     463,
+     462,
+     389,
+     717,
+     388,
+     405,
+     406,
+     720,
+     336,
+     723,
+     404,
+     464
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     70
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     80
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     98
+    ]
+   },
+   {
+    "faces": 13,
+    "vertices": 16,
+    "face_ids": [
+     158,
+     226,
+     225,
+     655,
+     224,
+     288,
+     287,
+     286,
+     212,
+     652,
+     211,
+     289,
+     290
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 2722,
+  "undefVf": 58
+ },
+ {
+  "file": "doc/cuts",
+  "V": 499,
+  "E": 1093,
+  "F_valid": 444,
+  "ve_components": 3,
+  "face_components": 18,
+  "face_comp_detail": [
+   {
+    "faces": 146,
+    "vertices": 155,
+    "face_ids": [
+     0,
+     111,
+     45,
+     141,
+     46,
+     140,
+     15,
+     115,
+     14,
+     116,
+     13,
+     122,
+     12,
+     137,
+     43,
+     42,
+     109,
+     136,
+     11,
+     40,
+     108,
+     135,
+     47,
+     10,
+     134,
+     48,
+     98,
+     9,
+     133,
+     79
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     3
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     21
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     25
+    ]
+   },
+   {
+    "faces": 2,
+    "vertices": 4,
+    "face_ids": [
+     26,
+     131
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     27
+    ]
+   },
+   {
+    "faces": 74,
+    "vertices": 103,
+    "face_ids": [
+     152,
+     228,
+     173,
+     226,
+     218,
+     225,
+     223,
+     172,
+     250,
+     165,
+     201,
+     236,
+     164,
+     198,
+     189,
+     197,
+     237,
+     163,
+     252,
+     180,
+     244,
+     157,
+     245,
+     156,
+     179,
+     178,
+     159,
+     240,
+     187,
+     166
+    ]
+   },
+   {
+    "faces": 24,
+    "vertices": 41,
+    "face_ids": [
+     153,
+     229,
+     171,
+     220,
+     212,
+     219,
+     217,
+     205,
+     195,
+     194,
+     239,
+     193,
+     191,
+     238,
+     190,
+     160,
+     177,
+     161,
+     162,
+     185,
+     170,
+     249,
+     233,
+     221
+    ]
+   },
+   {
+    "faces": 3,
+    "vertices": 6,
+    "face_ids": [
+     203,
+     247,
+     246
+    ]
+   },
+   {
+    "faces": 182,
+    "vertices": 215,
+    "face_ids": [
+     253,
+     254,
+     414,
+     430,
+     255,
+     321,
+     277,
+     427,
+     276,
+     367,
+     366,
+     319,
+     368,
+     428,
+     320,
+     291,
+     420,
+     303,
+     421,
+     318,
+     317,
+     267,
+     257,
+     295,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 1119,
+  "undefVf": 344
+ },
+ {
+  "file": "doc/hinges",
+  "V": 248,
+  "E": 728,
+  "F_valid": 354,
+  "ve_components": 2,
+  "face_components": 55,
+  "face_comp_detail": [
+   {
+    "faces": 19,
+    "vertices": 18,
+    "face_ids": [
+     0,
+     85,
+     3,
+     4,
+     182,
+     110,
+     185,
+     97,
+     5,
+     6,
+     159,
+     111,
+     186,
+     73,
+     1,
+     2,
+     171,
+     109,
+     184
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     7,
+     187,
+     169,
+     112,
+     74,
+     8
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     9,
+     86,
+     188,
+     183,
+     113,
+     10
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     11,
+     189,
+     157,
+     114,
+     12,
+     98
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     13,
+     14,
+     168,
+     115,
+     190,
+     75
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     15,
+     191,
+     181,
+     116,
+     87,
+     16
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     17,
+     99,
+     18,
+     156,
+     117,
+     192
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     19,
+     76,
+     20,
+     167,
+     118,
+     193
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     21,
+     22,
+     180,
+     119,
+     194,
+     88
+    ]
+   },
+   {
+    "faces": 6,
+    "vertices": 7,
+    "face_ids": [
+     23,
+     100,
+     195,
+     155,
+     120,
+     24
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 1399,
+  "undefVf": 230
+ },
+ {
+  "file": "doc/opacityExamples",
+  "V": 635,
+  "E": 1237,
+  "F_valid": 440,
+  "ve_components": 3,
+  "face_components": 13,
+  "face_comp_detail": [
+   {
+    "faces": 17,
+    "vertices": 25,
+    "face_ids": [
+     0,
+     16,
+     15,
+     17,
+     14,
+     13,
+     20,
+     12,
+     11,
+     19,
+     10,
+     9,
+     18,
+     8,
+     6,
+     4,
+     2
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     1
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     3
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     5
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     7
+    ]
+   },
+   {
+    "faces": 84,
+    "vertices": 126,
+    "face_ids": [
+     21,
+     79,
+     102,
+     104,
+     59,
+     103,
+     71,
+     92,
+     66,
+     97,
+     27,
+     26,
+     98,
+     34,
+     35,
+     80,
+     37,
+     36,
+     64,
+     63,
+     56,
+     55,
+     45,
+     44,
+     23,
+     22,
+     43,
+     81,
+     52,
+     53
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 6,
+    "face_ids": [
+     78
+    ]
+   },
+   {
+    "faces": 328,
+    "vertices": 483,
+    "face_ids": [
+     106,
+     108,
+     127,
+     378,
+     368,
+     172,
+     174,
+     175,
+     207,
+     382,
+     206,
+     208,
+     239,
+     392,
+     238,
+     240,
+     273,
+     408,
+     272,
+     410,
+     277,
+     413,
+     275,
+     411,
+     278,
+     409,
+     333,
+     243,
+     328,
+     247
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     125
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     178
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 682,
+  "undefVf": 610
+ },
+ {
+  "file": "doc/triangulations",
+  "V": 331,
+  "E": 779,
+  "F_valid": 298,
+  "ve_components": 3,
+  "face_components": 57,
+  "face_comp_detail": [
+   {
+    "faces": 37,
+    "vertices": 55,
+    "face_ids": [
+     0,
+     55,
+     106,
+     65,
+     77,
+     64,
+     83,
+     60,
+     96,
+     66,
+     82,
+     50,
+     49,
+     14,
+     78,
+     13,
+     86,
+     12,
+     98,
+     74,
+     11,
+     79,
+     6,
+     44,
+     81,
+     95,
+     73,
+     61,
+     72,
+     43
+    ]
+   },
+   {
+    "faces": 3,
+    "vertices": 5,
+    "face_ids": [
+     2,
+     85,
+     97
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     3
+    ]
+   },
+   {
+    "faces": 7,
+    "vertices": 10,
+    "face_ids": [
+     4,
+     84,
+     5,
+     18,
+     9,
+     16,
+     17
+    ]
+   },
+   {
+    "faces": 2,
+    "vertices": 4,
+    "face_ids": [
+     7,
+     20
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     8
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 4,
+    "face_ids": [
+     10
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     15
+    ]
+   },
+   {
+    "faces": 3,
+    "vertices": 5,
+    "face_ids": [
+     19,
+     100,
+     27
+    ]
+   },
+   {
+    "faces": 1,
+    "vertices": 3,
+    "face_ids": [
+     21
+    ]
+   }
+  ],
+  "vertex_only_contact_pairs": 834,
+  "undefVf": 276
+ }
+]

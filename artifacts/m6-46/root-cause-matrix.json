@@ -1,0 +1,422 @@
+[
+ {
+  "file": "Bases/birdBase",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Bases/boatBase",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Bases/frogBase",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Bases/openSinkBase",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Bases/pinwheelBase",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Bases/squareBase",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Bases/waterbombBase",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Bistable/curvedPleatSimple",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Curved/Carved_Cylinder",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/CircularPleat-antiFacet",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/Crossing_curves",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/HexSpiralTess",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/Improvisation-62",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Curved/Leafy_Opus_T-69",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/Origami_Sphere_16Flaps",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ },
+ {
+  "file": "Curved/Rotating_Star",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/Sweet_Dreams_Opus_T-41",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/Treble_Clef",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Curved/Tri-Wing_Boomerang_Tiling",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ },
+ {
+  "file": "Curved/comet",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/curvedcrease2",
+  "vf_undefined": true,
+  "category": "C_downstream"
+ },
+ {
+  "file": "Curved/huffmanTower",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/scale",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/shell14",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/shell6",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Curved/wavy_pleats",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Kirigami/auxetic_triangle",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Kirigami/honeycombKiri",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Kirigami/miyamotoTower",
+  "vf_undefined": true,
+  "category": "C_downstream"
+ },
+ {
+  "file": "Kirigami/triPerfTess",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ },
+ {
+  "file": "Origami/6ptHypar-anti",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Origami/MoosersTrainRigid-Gardner",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Origami/airplane",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Origami/flappingBird",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "Origami/flat_crane",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Origami/hypar",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Origami/langCardinal",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Origami/langKnlDragon",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Origami/langOrchid",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Origami/randlettflappingbird",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Origami/singlesquaretwist",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Origami/squaretwistManyAngles",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Origami/traditionalCrane",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Polygami/polygami",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Polygami/polygamiCross",
+  "vf_undefined": true,
+  "category": "C_downstream"
+ },
+ {
+  "file": "PolygonUnfolding/cubeunwrapping",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Popup/castlePopup",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Popup/geometricPopup",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Popup/housePopup",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Popup/popupSimple",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "SimpleFolds/brochurefold",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "SimpleFolds/mapfold",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "SimpleFolds/russianTriangle",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "SimpleFolds/simpleVertex",
+  "vf_undefined": false,
+  "layer_ok": true
+ },
+ {
+  "file": "Squaremaze/cross",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Squaremaze/helloworld",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Squaremaze/origamisimulator",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Tessellations/FTpoly7",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Tessellations/HexTriFlatFoldableTess",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/huffmanExdentedBoxes",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/huffmanExtrudedBoxes",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/huffmanRectangularWeave",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/huffmanStarsTriangles",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/huffmanWaterbomb",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/langHoneycomb",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ },
+ {
+  "file": "Tessellations/langHyperbolicLimit",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ },
+ {
+  "file": "Tessellations/langOvalTessellation",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/langRattanWeave",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/langWedgeDoubleFaced",
+  "vf_undefined": true,
+  "category": "C_downstream"
+ },
+ {
+  "file": "Tessellations/miura-ori",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/miura_sharpangle",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/reschBarbell",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "Tessellations/reschTriTessellation",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/test",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/waterbomb",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "Tessellations/whirlpool",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "doc/cuts",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "doc/hinges",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "doc/opacityExamples",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "doc/simplePatterns",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "doc/triangulations",
+  "vf_undefined": true,
+  "category": "B_face_graph"
+ },
+ {
+  "file": "doc/triangulationsCurved",
+  "vf_undefined": true,
+  "category": "A_dangling"
+ },
+ {
+  "file": "needsCollisions/byu solar driven",
+  "vf_undefined": false,
+  "layer_ok": false
+ },
+ {
+  "file": "needsCollisions/rose",
+  "vf_undefined": true,
+  "category": "A_bridging"
+ }
+]

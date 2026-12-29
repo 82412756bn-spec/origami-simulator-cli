@@ -1,0 +1,60 @@
+[
+ {
+  "file": "Curved_curvedcrease2",
+  "stage": null,
+  "rawUndef": 0,
+  "afterNormalize": {
+   "changed": false,
+   "F": 48,
+   "E": 105
+  },
+  "afterIO": {
+   "FV": 47,
+   "dropped": 1,
+   "undefVf": 2
+  }
+ },
+ {
+  "file": "Kirigami_miyamotoTower",
+  "stage": null,
+  "rawUndef": 0,
+  "afterNormalize": {
+   "changed": true,
+   "F": 144,
+   "E": 292
+  },
+  "afterIO": {
+   "err": "Cannot set properties of undefined (setting '0')"
+  }
+ },
+ {
+  "file": "Polygami_polygamiCross",
+  "stage": null,
+  "rawUndef": 0,
+  "afterNormalize": {
+   "changed": false,
+   "F": 105,
+   "E": 278
+  },
+  "afterIO": {
+   "FV": 104,
+   "dropped": 1,
+   "undefVf": 4
+  }
+ },
+ {
+  "file": "Tessellations_langWedgeDoubleFaced",
+  "stage": null,
+  "rawUndef": 0,
+  "afterNormalize": {
+   "changed": false,
+   "F": 231,
+   "E": 560
+  },
+  "afterIO": {
+   "FV": 230,
+   "dropped": 1,
+   "undefVf": 19
+  }
+ }
+]
