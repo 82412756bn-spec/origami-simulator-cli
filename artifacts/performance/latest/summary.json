@@ -1,0 +1,18 @@
+{
+  "rule4=0": {
+    "status": "PASS",
+    "issues": [],
+    "perFile": {
+      "degraded": [],
+      "unknown": []
+    }
+  },
+  "rule4=1": {
+    "status": "PASS",
+    "issues": [],
+    "perFile": {
+      "degraded": [],
+      "unknown": []
+    }
+  }
+}
