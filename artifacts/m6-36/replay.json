@@ -1,0 +1,48 @@
+{
+ "origamisimulator_review": {
+  "baseline_ms": 16046,
+  "m6_33_rounds": [
+   18337,
+   15358,
+   18815
+  ],
+  "m6_33_pct": [
+   14.3,
+   -4.3,
+   17.3
+  ],
+  "m6_28_rounds": [
+   15924,
+   16046,
+   16767
+  ],
+  "m6_28_pct": [
+   -0.8,
+   0.0,
+   4.5
+  ],
+  "note": "batch difference; median of M6-33 rounds 18337 = +14.3% < 15%"
+ },
+ "injections": {
+  "long>=5s": {
+   "file": "Tessellations__FTpoly7.fold",
+   "baseline_ms": 62559,
+   "10%": 0,
+   "16%": 1,
+   "20%": 1,
+   "26%": 1,
+   "30%": 1
+  },
+  "mid 1-5s": {
+   "file": "Tessellations__reschTriTessellation.fold",
+   "baseline_ms": 4843,
+   "26%_1round": 0,
+   "26%_2rounds": 1
+  },
+  "short<200ms": {
+   "file": "doc__cuts.fold",
+   "baseline_ms": 183,
+   "300%": 0
+  }
+ }
+}
