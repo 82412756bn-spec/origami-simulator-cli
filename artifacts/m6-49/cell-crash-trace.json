@@ -1,0 +1,11 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "after": "normalizeFaces -> rebuildFaces",
+ "error": "Cannot read properties of undefined (reading 'push')",
+ "where": "src/solver/defox/conversion.js:538  FC[f].push(ci)   in EF_FV_P_SP_SE_CP_SC_2_CF_FC",
+ "stack": ["EF_FV_P_SP_SE_CP_SC_2_CF_FC (conversion.js:538:23)"],
+ "variable": "FC（= FV.map(()=>[]) 长度 147）",
+ "face_id_used": "undefined",
+ "upstream": "SF_map 中 sF 含 undefined ← EF[ei] = [undefined]（EV_FV_2_EF_FE 对无界面：F[0]=F[1]=undefined → EF[i]=[F[1]]=[undefined]）",
+ "affected_edges_after_rebuild": [[17, 18], [27, 119], [15, 57]]
+}

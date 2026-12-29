@@ -1,0 +1,8 @@
+{
+ "stages": {
+  "original": {"V": 135, "E": 272, "F": 121, "note": "EV_FV_2_EF_FE throws (setting '0') on raw fold: faces reference missing edges (missing 16)"},
+  "normalizeFaces": {"V": 143, "E": 292, "F": 144, "undefVf": 3, "note": "vf-undefined"},
+  "rebuildFaces": {"V": 140, "E": 289, "F": 147, "undefVf": 0, "EF_hist": {"1": 7, "2": 282, "undefined_only": 3}, "EF_undefined_entries": 3, "P": 776, "SP": 1557, "SE": 1557, "CP": 782, "SC": 1557, "FV_degenerate": 0},
+  "rebuildFaces_EF_sanitized_diagnostic": {"cell": "passed", "next_error": "constraints: Cannot read properties of undefined (reading '2') @ conversion.js:624 add_constraint"}
+ }
+}
