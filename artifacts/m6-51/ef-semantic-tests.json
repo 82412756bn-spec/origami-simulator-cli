@@ -1,0 +1,11 @@
+{
+ "status": "designed, not yet implemented as unit tests",
+ "cases": [
+  {"name": "internal_edge_two_faces", "expected": "EF[i].length == 2 with valid face ids"},
+  {"name": "one_sided_boundary_edge", "expected": "EF[i].length == 1 with valid face id"},
+  {"name": "dangling_no_face_edge", "expected": "EF[i] == [] (empty) - current code yields [undefined] (BUG)"},
+  {"name": "parallel_duplicate_edges_one_unfaced", "expected": "each edge keeps its own EF (unfaced vs two-face)"},
+  {"name": "undefined_face_id_detected_as_invalid", "expected": "consumer rejects / guards instead of crashing"}
+ ],
+ "notes": "current producer EV_FV_2_EF_FE sets EF[i]=[F[1]] when both F[0],F[1] undefined -> [undefined]; consumers SF_map (conversion.js:472/562) push undefined into CF; ExE_fill_BT/ExF_fill_BT guard by EF[e].length!=2; conversion.js:833 destructures [fi,fj]"
+}

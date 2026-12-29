@@ -1,0 +1,11 @@
+{
+ "status": "designed, not yet implemented as unit tests",
+ "cases": [
+  {"name": "BI.get returns valid id", "expected": "BT[i][type].push called"},
+  {"name": "BI.get returns undefined", "expected": "current code crashes at BT[undefined][type].push (conversion.js:624); expected: explicit error/guard"},
+  {"name": "type_F_2_pairs produces duplicate pairs", "expected": "dedupe or single push"},
+  {"name": "face vertex list with consecutive duplicate vertices", "expected": "detect/handle without generating invalid BF pair"},
+  {"name": "two faces sharing only a vertex (no shared edge)", "expected": "should NOT require tortilla_tortilla pair (71,112)"}
+ ],
+ "finding": "missing pairs (71,112)/(112,71) from ExF_fill_BT; faces 71=[83,82,116,106], 112=[82,120,85,128] share only vertex 82 -> no BF pair"
+}

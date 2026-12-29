@@ -1,0 +1,11 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "dup_by_stage": {
+  "original": {"E": 272, "dups": ["17_18"]},
+  "afterCrossings": {"E": 288, "dups": ["17_18"]},
+  "afterTSplits": {"E": 292, "dups": ["15_59", "17_18", "27_122"]},
+  "normalizeFaces": {"E": 292, "dups": ["15_59", "17_18", "27_122"]},
+  "rebuildFaces": {"E": 289, "dups": ["15_57", "17_18", "27_119"]}
+ },
+ "note": "17_18 duplicated from the original fold; 15_59 and 27_122 appear after splitEdgesAtVertices (T-splits); rebuildFaces._pruneDangling renumbers vertices (15_59->15_57, 27_122->27_119)"
+}

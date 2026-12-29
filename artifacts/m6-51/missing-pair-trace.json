@@ -1,0 +1,13 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "constraint": {"type": 2, "name": "tortilla_tortilla"},
+ "missing_pairs": [{"pair": [71, 112], "from_F": [71, 113, 112, 112]}, {"pair": [112, 71], "from_F": [112, 46, 71, 71]}],
+ "faces_involved": {
+  "71": [83, 82, 116, 106],
+  "112": [82, 120, 85, 128],
+  "113": [82, 83, 129, 120],
+  "46": [128, 113, 116, 82]
+ },
+ "observation": "faces 71 and 112 share only vertex 82 (no shared edge) -> BF/BI has no (71,112) pair; constraint generator (ExF_fill_BT) assumes EF[e].length==2 and builds tortilla_tortilla F=[f1,f2,f3,f3]",
+ "note": "after skipping the 2 missing constraints, BF_BI_EF_SE_CF_SC_2_BT completes (BT ok with skip)"
+}
