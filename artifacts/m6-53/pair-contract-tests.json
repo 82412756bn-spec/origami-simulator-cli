@@ -1,0 +1,12 @@
+{
+ "status": "designed (not implemented)",
+ "type": 2,
+ "type2_map": "([A,B,C,D]) => [[A,C],[B,D]]",
+ "cases": [
+  {"name": "A share_edge", "shared_vertex": true, "shared_edge": true, "expect": "pair in BF/BI (constraint should apply)"},
+  {"name": "B share_vertex_only", "shared_vertex": true, "shared_edge": false, "expect": "pair NOT in BF/BI; tortilla_tortilla must not require it (this is the (71,112) case)"},
+  {"name": "C disjoint", "shared_vertex": false, "shared_edge": false, "expect": "not in BI; should not be generated"},
+  {"name": "D multiple/degenerate shared edge", "shared_vertex": true, "shared_edge": "multiple", "expect": "dedupe/normalize pair; check encode_order_pair consistency"}
+ ],
+ "finding": "type_F_2_pairs(2,[71,113,112,112]) = [[71,112],[113,112]]; (71,112) has no shared edge -> BI.get undefined -> add_constraint crashes (conversion.js:624)"
+}

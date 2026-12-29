@@ -1,0 +1,8 @@
+{
+ "file": "minimal-repro + miyamotoTower",
+ "experiment": "post-split dedupe of duplicate edges (undirected pair key) - experimental only",
+ "minimal_repro": {"before_dedupe": 4, "after_dedupe": 3, "edges": [[0, 1], [1, 2], [0, 3]], "removed": ["0_1 (dup copy)"]},
+ "miyamotoTower": {"note": "not executed in this round; after normalizeFaces dup pairs are 15_59, 17_18, 27_122 (see M6-52)"},
+ "risk": "dedupe removes one of the two parallel edges; must confirm both carry same provenance/EA (both EA=U in miyamotoTower) before treating as safe",
+ "status": "experiment only - NOT applied to production"
+}

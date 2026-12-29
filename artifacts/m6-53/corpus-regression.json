@@ -1,0 +1,5 @@
+{
+ "status": "not run in this round (no production change)",
+ "baseline": {"layer_order_ok": 13, "source": "/tmp/fix84_result.json (post M6-44 converter fix)"},
+ "experimental_branch": "post-split dedupe of T-split duplicates - only tested on minimal repro (4 -> 3 edges)"
+}

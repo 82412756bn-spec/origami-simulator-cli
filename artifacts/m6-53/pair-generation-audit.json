@@ -1,0 +1,9 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "type2_rule": "CON.pair_maps[2] = ([A,B,C,D]) => [[A,C],[B,D]]",
+ "instances": [
+  {"F": [71, 113, 112, 112], "pairs": [[71, 112], [113, 112]], "in_BI": [false, null]},
+  {"F": [112, 46, 71, 71], "pairs": [[112, 71], [46, 71]], "in_BI": [false, null]}
+ ],
+ "note": "F built as [f1,f2,f3,f3] by ExF_fill_BT (from edge with EF[e].length==2 and a third face f3 in cell F); (71,112) not edge-adjacent"
+}
