@@ -1,0 +1,722 @@
+{
+ "versions": {
+  "rule4=0": {
+   "v2.180": {
+    "rounds_ms": [
+     205300,
+     210622,
+     210775
+    ],
+    "median_ms": 210622,
+    "tSplitTotal": 4742
+   },
+   "v2.181": {
+    "rounds_ms": [
+     208826,
+     214953,
+     212818
+    ],
+    "median_ms": 212818,
+    "tSplitTotal": 4504
+   }
+  },
+  "rule4=1": {
+   "v2.180": {
+    "rounds_ms": [
+     219541,
+     228045,
+     226479
+    ],
+    "median_ms": 226479,
+    "tSplitTotal": 4922
+   },
+   "v2.181": {
+    "rounds_ms": [
+     219197,
+     226067,
+     218707
+    ],
+    "median_ms": 219197,
+    "tSplitTotal": 4681
+   }
+  }
+ },
+ "per_file": {
+  "rule4=0": {
+   "Bases__birdBase.fold": {
+    "v180_ms": 11,
+    "v181_ms": 6
+   },
+   "Bases__boatBase.fold": {
+    "v180_ms": 4,
+    "v181_ms": 3
+   },
+   "Bases__frogBase.fold": {
+    "v180_ms": 11,
+    "v181_ms": 7
+   },
+   "Bases__openSinkBase.fold": {
+    "v180_ms": 3,
+    "v181_ms": 3
+   },
+   "Bases__pinwheelBase.fold": {
+    "v180_ms": 3,
+    "v181_ms": 2
+   },
+   "Bases__squareBase.fold": {
+    "v180_ms": 3,
+    "v181_ms": 2
+   },
+   "Bases__waterbombBase.fold": {
+    "v180_ms": 2,
+    "v181_ms": 1
+   },
+   "Bistable__curvedPleatSimple.fold": {
+    "v180_ms": 7,
+    "v181_ms": 5
+   },
+   "Curved__Carved_Cylinder.fold": {
+    "v180_ms": 55,
+    "v181_ms": 48
+   },
+   "Curved__CircularPleat-antiFacet.fold": {
+    "v180_ms": 30537,
+    "v181_ms": 30650
+   },
+   "Curved__Crossing_curves.fold": {
+    "v180_ms": 50,
+    "v181_ms": 57
+   },
+   "Curved__HexSpiralTess.fold": {
+    "v180_ms": 971,
+    "v181_ms": 978
+   },
+   "Curved__Improvisation-62.fold": {
+    "v180_ms": 162,
+    "v181_ms": 168
+   },
+   "Curved__Leafy_Opus_T-69.fold": {
+    "v180_ms": 54,
+    "v181_ms": 51
+   },
+   "Curved__Origami_Sphere_16Flaps.fold": {
+    "v180_ms": 333,
+    "v181_ms": 342
+   },
+   "Curved__Rotating_Star.fold": {
+    "v180_ms": 16,
+    "v181_ms": 21
+   },
+   "Curved__Sweet_Dreams_Opus_T-41.fold": {
+    "v180_ms": 103,
+    "v181_ms": 115
+   },
+   "Curved__Treble_Clef.fold": {
+    "v180_ms": 23,
+    "v181_ms": 35
+   },
+   "Curved__Tri-Wing_Boomerang_Tiling.fold": {
+    "v180_ms": 76,
+    "v181_ms": 95
+   },
+   "Curved__comet.fold": {
+    "v180_ms": 694,
+    "v181_ms": 789
+   },
+   "Curved__curvedcrease2.fold": {
+    "v180_ms": 11,
+    "v181_ms": 12
+   },
+   "Curved__huffmanTower.fold": {
+    "v180_ms": 189,
+    "v181_ms": 212
+   },
+   "Curved__scale.fold": {
+    "v180_ms": 211,
+    "v181_ms": 241
+   },
+   "Curved__shell14.fold": {
+    "v180_ms": 578,
+    "v181_ms": 608
+   },
+   "Curved__shell6.fold": {
+    "v180_ms": 538,
+    "v181_ms": 544
+   },
+   "Curved__wavy_pleats.fold": {
+    "v180_ms": 3,
+    "v181_ms": 5
+   },
+   "Kirigami__auxetic_triangle.fold": {
+    "v180_ms": 80,
+    "v181_ms": 71
+   },
+   "Kirigami__honeycombKiri.fold": {
+    "v180_ms": 6,
+    "v181_ms": 6
+   },
+   "Kirigami__miyamotoTower.fold": {
+    "v180_ms": 61,
+    "v181_ms": 70
+   },
+   "Kirigami__triPerfTess.fold": {
+    "v180_ms": 817,
+    "v181_ms": 948
+   },
+   "Origami__6ptHypar-anti.fold": {
+    "v180_ms": 9542,
+    "v181_ms": 8447
+   },
+   "Origami__MoosersTrainRigid-Gardner.fold": {
+    "v180_ms": 159,
+    "v181_ms": 102
+   },
+   "Origami__airplane.fold": {
+    "v180_ms": 3,
+    "v181_ms": 3
+   },
+   "Origami__flappingBird.fold": {
+    "v180_ms": 4,
+    "v181_ms": 4
+   },
+   "Origami__flat_crane.fold": {
+    "v180_ms": 38,
+    "v181_ms": 35
+   },
+   "Origami__hypar.fold": {
+    "v180_ms": 48,
+    "v181_ms": 50
+   },
+   "Origami__langCardinal.fold": {
+    "v180_ms": 58,
+    "v181_ms": 64
+   },
+   "Origami__langKnlDragon.fold": {
+    "v180_ms": 36,
+    "v181_ms": 35
+   },
+   "Origami__langOrchid.fold": {
+    "v180_ms": 32,
+    "v181_ms": 31
+   },
+   "Origami__randlettflappingbird.fold": {
+    "v180_ms": 3,
+    "v181_ms": 4
+   },
+   "Origami__singlesquaretwist.fold": {
+    "v180_ms": 3,
+    "v181_ms": 3
+   },
+   "Origami__squaretwistManyAngles.fold": {
+    "v180_ms": 21,
+    "v181_ms": 19
+   },
+   "Origami__traditionalCrane.fold": {
+    "v180_ms": 34,
+    "v181_ms": 34
+   },
+   "Polygami__polygami.fold": {
+    "v180_ms": 2692,
+    "v181_ms": 2780
+   },
+   "Polygami__polygamiCross.fold": {
+    "v180_ms": 41,
+    "v181_ms": 51
+   },
+   "PolygonUnfolding__cubeunwrapping.fold": {
+    "v180_ms": 1,
+    "v181_ms": 2
+   },
+   "Popup__castlePopup.fold": {
+    "v180_ms": 113,
+    "v181_ms": 120
+   },
+   "Popup__geometricPopup.fold": {
+    "v180_ms": 170,
+    "v181_ms": 184
+   },
+   "Popup__housePopup.fold": {
+    "v180_ms": 89,
+    "v181_ms": 70
+   },
+   "Popup__popupSimple.fold": {
+    "v180_ms": 12,
+    "v181_ms": 11
+   },
+   "SimpleFolds__brochurefold.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "SimpleFolds__mapfold.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "SimpleFolds__russianTriangle.fold": {
+    "v180_ms": 0,
+    "v181_ms": 1
+   },
+   "SimpleFolds__simpleVertex.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "Squaremaze__cross.fold": {
+    "v180_ms": 178,
+    "v181_ms": 192
+   },
+   "Squaremaze__helloworld.fold": {
+    "v180_ms": 8815,
+    "v181_ms": 9647
+   },
+   "Squaremaze__origamisimulator.fold": {
+    "v180_ms": 13870,
+    "v181_ms": 13038
+   },
+   "Tessellations__FTpoly7.fold": {
+    "v180_ms": 62239,
+    "v181_ms": 64877
+   },
+   "Tessellations__HexTriFlatFoldableTess.fold": {
+    "v180_ms": 5939,
+    "v181_ms": 5839
+   },
+   "Tessellations__huffmanExdentedBoxes.fold": {
+    "v180_ms": 7342,
+    "v181_ms": 8614
+   },
+   "Tessellations__huffmanExtrudedBoxes.fold": {
+    "v180_ms": 87,
+    "v181_ms": 89
+   },
+   "Tessellations__huffmanRectangularWeave.fold": {
+    "v180_ms": 161,
+    "v181_ms": 180
+   },
+   "Tessellations__huffmanStarsTriangles.fold": {
+    "v180_ms": 953,
+    "v181_ms": 961
+   },
+   "Tessellations__huffmanWaterbomb.fold": {
+    "v180_ms": 82,
+    "v181_ms": 71
+   },
+   "Tessellations__langHoneycomb.fold": {
+    "v180_ms": 1964,
+    "v181_ms": 1852
+   },
+   "Tessellations__langHyperbolicLimit.fold": {
+    "v180_ms": 525,
+    "v181_ms": 463
+   },
+   "Tessellations__langOvalTessellation.fold": {
+    "v180_ms": 44,
+    "v181_ms": 45
+   },
+   "Tessellations__langRattanWeave.fold": {
+    "v180_ms": 50,
+    "v181_ms": 46
+   },
+   "Tessellations__langWedgeDoubleFaced.fold": {
+    "v180_ms": 500,
+    "v181_ms": 413
+   },
+   "Tessellations__miura-ori.fold": {
+    "v180_ms": 177,
+    "v181_ms": 168
+   },
+   "Tessellations__miura_sharpangle.fold": {
+    "v180_ms": 94,
+    "v181_ms": 90
+   },
+   "Tessellations__reschBarbell.fold": {
+    "v180_ms": 7385,
+    "v181_ms": 6890
+   },
+   "Tessellations__reschTriTessellation.fold": {
+    "v180_ms": 4702,
+    "v181_ms": 5063
+   },
+   "Tessellations__test.fold": {
+    "v180_ms": 4,
+    "v181_ms": 4
+   },
+   "Tessellations__waterbomb.fold": {
+    "v180_ms": 218,
+    "v181_ms": 226
+   },
+   "Tessellations__whirlpool.fold": {
+    "v180_ms": 191,
+    "v181_ms": 235
+   },
+   "doc__cuts.fold": {
+    "v180_ms": 245,
+    "v181_ms": 222
+   },
+   "doc__hinges.fold": {
+    "v180_ms": 15573,
+    "v181_ms": 15424
+   },
+   "doc__opacityExamples.fold": {
+    "v180_ms": 241,
+    "v181_ms": 219
+   },
+   "doc__simplePatterns.fold": {
+    "v180_ms": 59,
+    "v181_ms": 74
+   },
+   "doc__triangulations.fold": {
+    "v180_ms": 831,
+    "v181_ms": 767
+   },
+   "doc__triangulationsCurved.fold": {
+    "v180_ms": 161,
+    "v181_ms": 156
+   },
+   "needsCollisions__byu solar driven.fold": {
+    "v180_ms": 96,
+    "v181_ms": 93
+   },
+   "needsCollisions__rose.fold": {
+    "v180_ms": 26904,
+    "v181_ms": 26462
+   }
+  },
+  "rule4=1": {
+   "Bases__birdBase.fold": {
+    "v180_ms": 6,
+    "v181_ms": 7
+   },
+   "Bases__boatBase.fold": {
+    "v180_ms": 3,
+    "v181_ms": 3
+   },
+   "Bases__frogBase.fold": {
+    "v180_ms": 6,
+    "v181_ms": 7
+   },
+   "Bases__openSinkBase.fold": {
+    "v180_ms": 2,
+    "v181_ms": 2
+   },
+   "Bases__pinwheelBase.fold": {
+    "v180_ms": 2,
+    "v181_ms": 2
+   },
+   "Bases__squareBase.fold": {
+    "v180_ms": 2,
+    "v181_ms": 2
+   },
+   "Bases__waterbombBase.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "Bistable__curvedPleatSimple.fold": {
+    "v180_ms": 4,
+    "v181_ms": 4
+   },
+   "Curved__Carved_Cylinder.fold": {
+    "v180_ms": 47,
+    "v181_ms": 51
+   },
+   "Curved__CircularPleat-antiFacet.fold": {
+    "v180_ms": 29183,
+    "v181_ms": 29562
+   },
+   "Curved__Crossing_curves.fold": {
+    "v180_ms": 49,
+    "v181_ms": 48
+   },
+   "Curved__HexSpiralTess.fold": {
+    "v180_ms": 979,
+    "v181_ms": 894
+   },
+   "Curved__Improvisation-62.fold": {
+    "v180_ms": 155,
+    "v181_ms": 153
+   },
+   "Curved__Leafy_Opus_T-69.fold": {
+    "v180_ms": 51,
+    "v181_ms": 53
+   },
+   "Curved__Origami_Sphere_16Flaps.fold": {
+    "v180_ms": 306,
+    "v181_ms": 292
+   },
+   "Curved__Rotating_Star.fold": {
+    "v180_ms": 17,
+    "v181_ms": 20
+   },
+   "Curved__Sweet_Dreams_Opus_T-41.fold": {
+    "v180_ms": 100,
+    "v181_ms": 92
+   },
+   "Curved__Treble_Clef.fold": {
+    "v180_ms": 26,
+    "v181_ms": 27
+   },
+   "Curved__Tri-Wing_Boomerang_Tiling.fold": {
+    "v180_ms": 86,
+    "v181_ms": 95
+   },
+   "Curved__comet.fold": {
+    "v180_ms": 720,
+    "v181_ms": 726
+   },
+   "Curved__curvedcrease2.fold": {
+    "v180_ms": 13,
+    "v181_ms": 15
+   },
+   "Curved__huffmanTower.fold": {
+    "v180_ms": 200,
+    "v181_ms": 216
+   },
+   "Curved__scale.fold": {
+    "v180_ms": 190,
+    "v181_ms": 202
+   },
+   "Curved__shell14.fold": {
+    "v180_ms": 562,
+    "v181_ms": 540
+   },
+   "Curved__shell6.fold": {
+    "v180_ms": 557,
+    "v181_ms": 553
+   },
+   "Curved__wavy_pleats.fold": {
+    "v180_ms": 6,
+    "v181_ms": 4
+   },
+   "Kirigami__auxetic_triangle.fold": {
+    "v180_ms": 75,
+    "v181_ms": 69
+   },
+   "Kirigami__honeycombKiri.fold": {
+    "v180_ms": 7,
+    "v181_ms": 5
+   },
+   "Kirigami__miyamotoTower.fold": {
+    "v180_ms": 63,
+    "v181_ms": 63
+   },
+   "Kirigami__triPerfTess.fold": {
+    "v180_ms": 875,
+    "v181_ms": 940
+   },
+   "Origami__6ptHypar-anti.fold": {
+    "v180_ms": 8864,
+    "v181_ms": 8636
+   },
+   "Origami__MoosersTrainRigid-Gardner.fold": {
+    "v180_ms": 125,
+    "v181_ms": 122
+   },
+   "Origami__airplane.fold": {
+    "v180_ms": 3,
+    "v181_ms": 3
+   },
+   "Origami__flappingBird.fold": {
+    "v180_ms": 3,
+    "v181_ms": 4
+   },
+   "Origami__flat_crane.fold": {
+    "v180_ms": 32,
+    "v181_ms": 41
+   },
+   "Origami__hypar.fold": {
+    "v180_ms": 47,
+    "v181_ms": 47
+   },
+   "Origami__langCardinal.fold": {
+    "v180_ms": 58,
+    "v181_ms": 66
+   },
+   "Origami__langKnlDragon.fold": {
+    "v180_ms": 32,
+    "v181_ms": 47
+   },
+   "Origami__langOrchid.fold": {
+    "v180_ms": 29,
+    "v181_ms": 31
+   },
+   "Origami__randlettflappingbird.fold": {
+    "v180_ms": 4,
+    "v181_ms": 3
+   },
+   "Origami__singlesquaretwist.fold": {
+    "v180_ms": 2,
+    "v181_ms": 3
+   },
+   "Origami__squaretwistManyAngles.fold": {
+    "v180_ms": 16,
+    "v181_ms": 18
+   },
+   "Origami__traditionalCrane.fold": {
+    "v180_ms": 33,
+    "v181_ms": 40
+   },
+   "Polygami__polygami.fold": {
+    "v180_ms": 2904,
+    "v181_ms": 2855
+   },
+   "Polygami__polygamiCross.fold": {
+    "v180_ms": 53,
+    "v181_ms": 51
+   },
+   "PolygonUnfolding__cubeunwrapping.fold": {
+    "v180_ms": 2,
+    "v181_ms": 2
+   },
+   "Popup__castlePopup.fold": {
+    "v180_ms": 116,
+    "v181_ms": 130
+   },
+   "Popup__geometricPopup.fold": {
+    "v180_ms": 166,
+    "v181_ms": 201
+   },
+   "Popup__housePopup.fold": {
+    "v180_ms": 74,
+    "v181_ms": 90
+   },
+   "Popup__popupSimple.fold": {
+    "v180_ms": 11,
+    "v181_ms": 13
+   },
+   "SimpleFolds__brochurefold.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "SimpleFolds__mapfold.fold": {
+    "v180_ms": 1,
+    "v181_ms": 0
+   },
+   "SimpleFolds__russianTriangle.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "SimpleFolds__simpleVertex.fold": {
+    "v180_ms": 1,
+    "v181_ms": 1
+   },
+   "Squaremaze__cross.fold": {
+    "v180_ms": 174,
+    "v181_ms": 205
+   },
+   "Squaremaze__helloworld.fold": {
+    "v180_ms": 11136,
+    "v181_ms": 9860
+   },
+   "Squaremaze__origamisimulator.fold": {
+    "v180_ms": 17322,
+    "v181_ms": 16046
+   },
+   "Tessellations__FTpoly7.fold": {
+    "v180_ms": 66220,
+    "v181_ms": 62559
+   },
+   "Tessellations__HexTriFlatFoldableTess.fold": {
+    "v180_ms": 5942,
+    "v181_ms": 6039
+   },
+   "Tessellations__huffmanExdentedBoxes.fold": {
+    "v180_ms": 8863,
+    "v181_ms": 9395
+   },
+   "Tessellations__huffmanExtrudedBoxes.fold": {
+    "v180_ms": 94,
+    "v181_ms": 97
+   },
+   "Tessellations__huffmanRectangularWeave.fold": {
+    "v180_ms": 188,
+    "v181_ms": 173
+   },
+   "Tessellations__huffmanStarsTriangles.fold": {
+    "v180_ms": 1290,
+    "v181_ms": 1223
+   },
+   "Tessellations__huffmanWaterbomb.fold": {
+    "v180_ms": 64,
+    "v181_ms": 70
+   },
+   "Tessellations__langHoneycomb.fold": {
+    "v180_ms": 1602,
+    "v181_ms": 1584
+   },
+   "Tessellations__langHyperbolicLimit.fold": {
+    "v180_ms": 485,
+    "v181_ms": 518
+   },
+   "Tessellations__langOvalTessellation.fold": {
+    "v180_ms": 39,
+    "v181_ms": 43
+   },
+   "Tessellations__langRattanWeave.fold": {
+    "v180_ms": 49,
+    "v181_ms": 47
+   },
+   "Tessellations__langWedgeDoubleFaced.fold": {
+    "v180_ms": 467,
+    "v181_ms": 411
+   },
+   "Tessellations__miura-ori.fold": {
+    "v180_ms": 200,
+    "v181_ms": 213
+   },
+   "Tessellations__miura_sharpangle.fold": {
+    "v180_ms": 138,
+    "v181_ms": 92
+   },
+   "Tessellations__reschBarbell.fold": {
+    "v180_ms": 11845,
+    "v181_ms": 11161
+   },
+   "Tessellations__reschTriTessellation.fold": {
+    "v180_ms": 4512,
+    "v181_ms": 4843
+   },
+   "Tessellations__test.fold": {
+    "v180_ms": 4,
+    "v181_ms": 5
+   },
+   "Tessellations__waterbomb.fold": {
+    "v180_ms": 227,
+    "v181_ms": 245
+   },
+   "Tessellations__whirlpool.fold": {
+    "v180_ms": 233,
+    "v181_ms": 220
+   },
+   "doc__cuts.fold": {
+    "v180_ms": 232,
+    "v181_ms": 183
+   },
+   "doc__hinges.fold": {
+    "v180_ms": 16634,
+    "v181_ms": 15789
+   },
+   "doc__opacityExamples.fold": {
+    "v180_ms": 229,
+    "v181_ms": 229
+   },
+   "doc__simplePatterns.fold": {
+    "v180_ms": 91,
+    "v181_ms": 105
+   },
+   "doc__triangulations.fold": {
+    "v180_ms": 772,
+    "v181_ms": 938
+   },
+   "doc__triangulationsCurved.fold": {
+    "v180_ms": 152,
+    "v181_ms": 223
+   },
+   "needsCollisions__byu solar driven.fold": {
+    "v180_ms": 85,
+    "v181_ms": 107
+   },
+   "needsCollisions__rose.fold": {
+    "v180_ms": 28105,
+    "v181_ms": 28951
+   }
+  }
+ }
+}

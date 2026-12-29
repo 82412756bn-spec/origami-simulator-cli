@@ -1,0 +1,46 @@
+{
+ "miura": {
+  "v2181": [
+   {
+    "ms": 302,
+    "peakRssMB": 92
+   },
+   {
+    "ms": 312,
+    "peakRssMB": 91
+   }
+  ],
+  "v2180": [
+   {
+    "ms": 286,
+    "peakRssMB": 88
+   },
+   {
+    "ms": 272,
+    "peakRssMB": 86
+   }
+  ]
+ },
+ "reschTri40": {
+  "v2181": [
+   {
+    "ms": 6895,
+    "peakRssMB": 154
+   },
+   {
+    "ms": 7699,
+    "peakRssMB": 155
+   }
+  ],
+  "v2180": [
+   {
+    "ms": 7568,
+    "peakRssMB": 156
+   },
+   {
+    "ms": 6757,
+    "peakRssMB": 153
+   }
+  ]
+ }
+}
