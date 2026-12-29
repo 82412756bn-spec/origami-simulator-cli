@@ -85,3 +85,42 @@ describe('perf-regression compareAll', () => {
     expect(TH.minSuccess).toBe(82);
   });
 });
+
+describe('perf-regression protocol / modes (M6-31)', () => {
+  const withProto = (over = {}) => mk(Object.assign({ measurementProtocol: { rounds: 1, aggregation: 'median', rule4: '0', mode: 'QUICK_CHECK', timestamp: 't' } }, over));
+
+  test('QUICK_CHECK: no timing WARNING (reference only)', () => {
+    const r = compareConfig(withProto(), withProto({ total_ms_median: 200000 * 1.2, per_file: { 'a.fold': { ms_median: 1500 }, 'b.fold': { ms_median: 500 } } }));
+    expect(r.status).toBe('PASS');
+    expect(r.issues.join(' ')).toMatch(/reference/);
+  });
+
+  test('FULL_BENCHMARK: timing thresholds still apply', () => {
+    const b = mk({ measurementProtocol: { rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't' } });
+    const c = mk({ measurementProtocol: { rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't' }, total_ms_median: 200000 * 1.2 });
+    const r = compareConfig(b, c);
+    expect(r.status).toBe('WARNING');
+  });
+
+  test('protocol mismatch (rounds) → INCOMPARABLE', () => {
+    const b = mk({ measurementProtocol: { rounds: 3, aggregation: 'median', rule4: '0', mode: 'FULL_BENCHMARK', timestamp: 't' } });
+    const c = mk({ measurementProtocol: { rounds: 1, aggregation: 'median', rule4: '0', mode: 'QUICK_CHECK', timestamp: 't' } });
+    const r = compareConfig(b, c);
+    expect(r.status).toBe('INCOMPARABLE');
+  });
+
+  test('QUICK_CHECK still checks success and tSplitTotal', () => {
+    const r = compareConfig(withProto(), withProto({ success: 81 }));
+    expect(r.status).toBe('FAIL');
+    const r2 = compareConfig(withProto(), withProto({ tSplitTotal: 1 }));
+    expect(r2.status).toBe('ALGORITHM_CHANGE');
+  });
+
+  test('attachProtocol sets rounds/mode/rule4', () => {
+    const { attachProtocol } = require(path.join(__dirname, '../../scripts/run-perf-regression.js'));
+    const d = attachProtocol({ rule4: '1', success: 82 }, '1', 3, 'FULL_BENCHMARK');
+    expect(d.measurementProtocol.rounds).toBe(3);
+    expect(d.measurementProtocol.mode).toBe('FULL_BENCHMARK');
+    expect(d.measurementProtocol.rule4).toBe('1');
+  });
+});

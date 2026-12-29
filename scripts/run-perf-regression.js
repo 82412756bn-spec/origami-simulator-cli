@@ -53,6 +53,11 @@ function buildConfigData(rows, cfg, memory) {
     repairTiesPasses, repairTiesSplits, per_file, memory: memory || {} };
 }
 
+function attachProtocol(data, cfg, rounds, mode) {
+  data.measurementProtocol = { rounds, aggregation: 'median', rule4: String(cfg), mode, timestamp: new Date().toISOString() };
+  return data;
+}
+
 function readJsonl(p) { return fs.readFileSync(p, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); }
 
 function loadBaseline(dir = BASELINE_DIR) {
@@ -83,27 +88,32 @@ function updateBaseline(latestDir = LATEST_DIR, baselineDir = BASELINE_DIR, hist
 
 function main() {
   const argv = process.argv.slice(2);
-  const cfgList = argv.includes('--no-run') ? [] : ['0', '1'];
+  const modeArg = argv.includes('--mode') ? argv[argv.indexOf('--mode') + 1] : 'full';
+  const mode = modeArg === 'quick' ? 'QUICK_CHECK' : 'FULL_BENCHMARK';
+  const rounds = mode === 'QUICK_CHECK' ? 1 : 3;
+  const noRun = argv.includes('--no-run');
   const update = argv.includes('--update-baseline');
   fs.mkdirSync(LATEST_DIR, { recursive: true });
 
-  for (const cfg of cfgList) {
-    const out = path.join(LATEST_DIR, `raw-rule4-${cfg}.jsonl`);
-    const r = spawnSync(process.execPath, [path.join(__dirname, 'perf-runner-84.js')], {
-      cwd: REPO, stdio: 'inherit',
-      env: Object.assign({}, process.env, { DFG_RULE4: cfg, OUT_JSONL: out }),
-      timeout: 30 * 60 * 1000,
-    });
-    if (r.status !== 0) { console.error('runner failed for rule4=' + cfg, r.status); process.exit(1); }
-  }
-
-  // 汇总（每次只跑 1 轮 → total_ms_median = 这一轮总耗时）
-  for (const cfg of ['0', '1']) {
-    const raw = path.join(LATEST_DIR, `raw-rule4-${cfg}.jsonl`);
-    if (!fs.existsSync(raw)) continue;
-    const rows = readJsonl(raw);
-    const data = buildConfigData(rows, cfg, {});
-    fs.writeFileSync(path.join(LATEST_DIR, `rule4-${cfg}.json`), JSON.stringify(data, null, 2));
+  if (!noRun) {
+    for (const cfg of ['0', '1']) {
+      const allRows = [];
+      for (let i = 0; i < rounds; i++) {
+        const out = path.join(LATEST_DIR, 'raw-rule4-' + cfg + '-r' + i + '.jsonl');
+        const r = spawnSync(process.execPath, [path.join(__dirname, 'perf-runner-84.js')], {
+          cwd: REPO, stdio: 'inherit',
+          env: Object.assign({}, process.env, { DFG_RULE4: cfg, OUT_JSONL: out }),
+          timeout: 30 * 60 * 1000,
+        });
+        if (r.status !== 0) { console.error('runner failed for rule4=' + cfg, r.status); process.exit(1); }
+        allRows.push(...readJsonl(out));
+      }
+      fs.writeFileSync(path.join(LATEST_DIR, 'raw-rule4-' + cfg + '.jsonl'), allRows.map((x) => JSON.stringify(x)).join('\n') + '\n');
+      const memPath = path.join(LATEST_DIR, 'memory.json');
+      const memory = fs.existsSync(memPath) ? JSON.parse(fs.readFileSync(memPath)) : {};
+      const data = attachProtocol(buildConfigData(allRows, cfg, memory), cfg, rounds, mode);
+      fs.writeFileSync(path.join(LATEST_DIR, 'rule4-' + cfg + '.json'), JSON.stringify(data, null, 2));
+    }
   }
 
   const b = loadBaseline();
@@ -111,8 +121,8 @@ function main() {
               '1': fs.existsSync(path.join(LATEST_DIR, 'rule4-1.json')) ? JSON.parse(fs.readFileSync(path.join(LATEST_DIR, 'rule4-1.json'))) : null };
   const res = compareAll(b, c);
   fs.writeFileSync(path.join(LATEST_DIR, 'summary.json'), JSON.stringify(res, null, 2));
-  const lines = ['# Performance regression report', ''];
-  for (const k of Object.keys(res)) lines.push(`- **${k}**: ${res[k].status} — ${res[k].issues.join('; ') || 'ok'}`);
+  const lines = ['# Performance regression report', '', 'mode: ' + mode + ' · rounds: ' + rounds, ''];
+  for (const k of Object.keys(res)) lines.push('- **' + k + '**: ' + res[k].status + ' — ' + (res[k].issues.join('; ') || 'ok'));
   fs.writeFileSync(path.join(LATEST_DIR, 'regression-report.md'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
 
@@ -121,4 +131,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { buildConfigData, loadBaseline, updateBaseline, median, BASELINE_DIR, LATEST_DIR, HISTORY_DIR };
+module.exports = { buildConfigData, loadBaseline, updateBaseline, attachProtocol, median, BASELINE_DIR, LATEST_DIR, HISTORY_DIR };

@@ -25,6 +25,13 @@ function pctDelta(base, cur) { return (cur - base) / base; }
 function compareConfig(baseline, current) {
   const out = { status: 'PASS', issues: [] };
   if (!baseline || !current) { out.status = 'UNKNOWN'; out.issues.push('missing baseline or current'); return out; }
+  const bp = baseline.measurementProtocol || {}; const cp = current.measurementProtocol || {};
+  let timingIncomparable = false;
+  if (bp.rounds !== undefined && cp.rounds !== undefined && bp.rounds !== cp.rounds) {
+    timingIncomparable = true;
+    out.issues.push('INCOMPARABLE: measurementProtocol mismatch (baseline rounds=' + bp.rounds + ' vs current ' + cp.rounds + ') — timing skipped');
+  }
+  const quick = (cp.mode === 'QUICK_CHECK') || (bp.mode === 'QUICK_CHECK') || timingIncomparable;
 
   if (typeof current.success !== 'number') { out.status = 'UNKNOWN'; out.issues.push('missing success'); }
   else if (current.success < TH.minSuccess) { out.status = 'FAIL'; out.issues.push(`success ${current.success} < ${TH.minSuccess}`); }
@@ -34,7 +41,7 @@ function compareConfig(baseline, current) {
     if (out.status === 'PASS') out.status = 'UNKNOWN';
   } else {
     const d = pctDelta(baseline.total_ms_median, current.total_ms_median);
-    if (d > TH.totalMs) { out.issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); if (out.status === 'PASS') out.status = 'WARNING'; }
+    if (d > TH.totalMs) { if (quick) out.issues.push(`reference: total_ms_median +${(d * 100).toFixed(1)}% (QUICK_CHECK, not a warning)`); else { out.issues.push(`WARNING: total_ms_median +${(d * 100).toFixed(1)}%`); if (out.status === 'PASS') out.status = 'WARNING'; } }
   }
 
   // per-file
@@ -45,7 +52,7 @@ function compareConfig(baseline, current) {
     const d = pctDelta(bf[f].ms_median, cf[f].ms_median);
     if (d > TH.perFile) pf.degraded.push({ file: f, base: bf[f].ms_median, cur: cf[f].ms_median, pct: +(d * 100).toFixed(1) });
   }
-  if (pf.degraded.length) { out.issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); if (out.status === 'PASS') out.status = 'WARNING'; }
+  if (pf.degraded.length) { if (quick) out.issues.push(`reference: ${pf.degraded.length} file(s) degraded >15% (QUICK_CHECK, not a warning)`); else { out.issues.push(`WARNING: ${pf.degraded.length} file(s) degraded >15%`); if (out.status === 'PASS') out.status = 'WARNING'; } }
   if (pf.unknown.length) out.issues.push(`UNKNOWN: ${pf.unknown.length} file(s) missing in current`);
   out.perFile = pf;
 
@@ -63,6 +70,7 @@ function compareConfig(baseline, current) {
     if (d > TH.memory) memIssues.push(`MEMORY_WARNING: ${k} +${(d * 100).toFixed(1)}%`);
   }
   if (memIssues.length) { out.issues.push(...memIssues); if (out.status === 'PASS') out.status = memIssues.some((x) => x.startsWith('MEMORY_WARNING')) ? 'MEMORY_WARNING' : 'UNKNOWN'; }
+  if (out.status === 'PASS' && timingIncomparable) out.status = 'INCOMPARABLE';
   return out;
 }
 
