@@ -1,0 +1,7 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "after_normalizeFaces": {"V": 143, "E": 292, "F": 144, "dups": ["15_59", "17_18", "27_122"]},
+ "after_undirected_dedupe": {"V": 143, "E": 289, "F": 144, "removed": ["15_59", "17_18", "27_122"], "EA_of_kept": "first occurrence (U)"},
+ "computeFaceOrders_after_dedupe": {"ok": false, "stage": "folded-state", "error": "vf-undefined", "undefVf": 3},
+ "note": "dedupe on normalizeFaces output reverts to vf-undefined (same as before rebuildFaces); does not reach cell/constraints"
+}

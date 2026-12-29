@@ -1,0 +1,6 @@
+{
+ "finding": "splitEdgesAtVertices 没有记录 provenance（sourceEdgeId）；新段的 EA/foldAngle 从源边复制，无法从输出追溯来源",
+ "minimal_repro": {"seg 0_1 from": "[0,2] split at 1  AND  [1,3] split at 0 (two sources, one edge key)"},
+ "what_dedup_would_lose": "两条来源不同、EA 相同的重复边中，一条被删；无 provenance 字段可记录",
+ "recommended_diag_struct": {"edgeKey": "0_1", "sourceEdgeIds": ["[0,2]", "[1,3]"], "sourceAssignments": ["U", "U"], "splitVertexIds": [1, 0], "dedupDecision": "keep-first"}
+}

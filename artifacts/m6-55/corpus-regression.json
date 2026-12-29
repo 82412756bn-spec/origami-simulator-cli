@@ -1,0 +1,5 @@
+{
+ "status": "not run (no production change; experimental dedupe only on minimal + miyamotoTower)",
+ "baseline_layer_order_ok": 13,
+ "note": "84-case regression with experimental dedupe not executed in this round"
+}

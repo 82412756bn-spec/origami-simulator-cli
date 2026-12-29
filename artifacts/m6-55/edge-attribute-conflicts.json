@@ -1,0 +1,10 @@
+{
+ "cases": [
+  {"name": "duplicate edges same EA", "status": "seen in miyamotoTower (both U/U) -> dedupe looks safe but not general"},
+  {"name": "duplicate edges different EA", "status": "not tested (needs a constructed fold where the two splits copy different source EA)"},
+  {"name": "same endpoints different geometry", "status": "impossible unless vertices coincide (same vertex ids -> same coords) -> n/a"},
+  {"name": "same endpoints different source edge", "status": "in minimal repro: both dups come from different original edges ([0,2]->[0,1] and [1,3]->[1,0]); same EA (U) copied from source"},
+  {"name": "same edge multiple vertex hits", "status": "covered by 3-candidates variant (M6-54)"}
+ ],
+ "note": "splitEdgesAtVertices copies EA from the source edge to every new segment; dedupe keeps the first copy's EA; differing-EA duplicates would lose one assignment"
+}
