@@ -1,17 +1,159 @@
 {
   "rule4=0": {
-    "status": "PASS",
-    "issues": [],
+    "status": "WARNING",
+    "issues": [
+      "WARNING: 6 file(s) degraded >15%",
+      "UNKNOWN memory miura-ori",
+      "UNKNOWN memory reschTriTessellation_maxIter40"
+    ],
     "perFile": {
-      "degraded": [],
+      "degraded": [
+        {
+          "file": "Squaremaze__cross.fold",
+          "base": 192,
+          "cur": 234,
+          "pct": 21.9
+        },
+        {
+          "file": "Tessellations__miura-ori.fold",
+          "base": 168,
+          "cur": 196,
+          "pct": 16.7
+        },
+        {
+          "file": "doc__triangulationsCurved.fold",
+          "base": 156,
+          "cur": 198,
+          "pct": 26.9
+        },
+        {
+          "file": "Origami__MoosersTrainRigid-Gardner.fold",
+          "base": 102,
+          "cur": 119,
+          "pct": 16.7
+        },
+        {
+          "file": "Tessellations__miura_sharpangle.fold",
+          "base": 90,
+          "cur": 127,
+          "pct": 41.1
+        },
+        {
+          "file": "Origami__flappingBird.fold",
+          "base": 4,
+          "cur": 5,
+          "pct": 25
+        }
+      ],
       "unknown": []
     }
   },
   "rule4=1": {
-    "status": "PASS",
-    "issues": [],
+    "status": "WARNING",
+    "issues": [
+      "WARNING: 16 file(s) degraded >15%",
+      "UNKNOWN memory miura-ori",
+      "UNKNOWN memory reschTriTessellation_maxIter40"
+    ],
     "perFile": {
-      "degraded": [],
+      "degraded": [
+        {
+          "file": "Tessellations__huffmanStarsTriangles.fold",
+          "base": 1223,
+          "cur": 1440,
+          "pct": 17.7
+        },
+        {
+          "file": "Tessellations__langWedgeDoubleFaced.fold",
+          "base": 411,
+          "cur": 496,
+          "pct": 20.7
+        },
+        {
+          "file": "Tessellations__whirlpool.fold",
+          "base": 220,
+          "cur": 263,
+          "pct": 19.5
+        },
+        {
+          "file": "doc__cuts.fold",
+          "base": 183,
+          "cur": 214,
+          "pct": 16.9
+        },
+        {
+          "file": "Tessellations__miura_sharpangle.fold",
+          "base": 92,
+          "cur": 128,
+          "pct": 39.1
+        },
+        {
+          "file": "Tessellations__huffmanWaterbomb.fold",
+          "base": 70,
+          "cur": 82,
+          "pct": 17.1
+        },
+        {
+          "file": "Curved__Carved_Cylinder.fold",
+          "base": 51,
+          "cur": 73,
+          "pct": 43.1
+        },
+        {
+          "file": "Bases__birdBase.fold",
+          "base": 7,
+          "cur": 11,
+          "pct": 57.1
+        },
+        {
+          "file": "Bases__frogBase.fold",
+          "base": 7,
+          "cur": 12,
+          "pct": 71.4
+        },
+        {
+          "file": "Bistable__curvedPleatSimple.fold",
+          "base": 4,
+          "cur": 7,
+          "pct": 75
+        },
+        {
+          "file": "Bases__boatBase.fold",
+          "base": 3,
+          "cur": 4,
+          "pct": 33.3
+        },
+        {
+          "file": "Bases__openSinkBase.fold",
+          "base": 2,
+          "cur": 4,
+          "pct": 100
+        },
+        {
+          "file": "Bases__pinwheelBase.fold",
+          "base": 2,
+          "cur": 3,
+          "pct": 50
+        },
+        {
+          "file": "Bases__squareBase.fold",
+          "base": 2,
+          "cur": 3,
+          "pct": 50
+        },
+        {
+          "file": "Bases__waterbombBase.fold",
+          "base": 1,
+          "cur": 2,
+          "pct": 100
+        },
+        {
+          "file": "SimpleFolds__mapfold.fold",
+          "base": 0,
+          "cur": 1,
+          "pct": null
+        }
+      ],
       "unknown": []
     }
   }
