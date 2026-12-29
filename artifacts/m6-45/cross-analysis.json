@@ -1,0 +1,111 @@
+{
+ "vf_and_pinch": {
+  "count": 27,
+  "files": [
+   "Bases/frogBase",
+   "Bases/waterbombBase",
+   "Curved/CircularPleat-antiFacet",
+   "Curved/Leafy_Opus_T-69",
+   "Curved/Rotating_Star",
+   "Curved/Sweet_Dreams_Opus_T-41",
+   "Curved/huffmanTower",
+   "Curved/shell14",
+   "Curved/shell6",
+   "Kirigami/miyamotoTower",
+   "Origami/6ptHypar-anti",
+   "Origami/langCardinal",
+   "Origami/randlettflappingbird",
+   "Origami/traditionalCrane",
+   "Popup/castlePopup",
+   "Tessellations/FTpoly7",
+   "Tessellations/HexTriFlatFoldableTess",
+   "Tessellations/huffmanRectangularWeave",
+   "Tessellations/huffmanStarsTriangles",
+   "Tessellations/langHoneycomb",
+   "Tessellations/langHyperbolicLimit",
+   "Tessellations/langRattanWeave",
+   "Tessellations/reschTriTessellation",
+   "Tessellations/waterbomb",
+   "Tessellations/whirlpool",
+   "doc/opacityExamples",
+   "needsCollisions/rose"
+  ]
+ },
+ "vf_no_pinch": {
+  "count": 35,
+  "files": [
+   "Curved/Carved_Cylinder",
+   "Curved/Crossing_curves",
+   "Curved/HexSpiralTess",
+   "Curved/Origami_Sphere_16Flaps",
+   "Curved/Tri-Wing_Boomerang_Tiling",
+   "Curved/comet",
+   "Curved/curvedcrease2",
+   "Curved/scale",
+   "Kirigami/auxetic_triangle",
+   "Kirigami/triPerfTess",
+   "Origami/hypar",
+   "Origami/langKnlDragon",
+   "Origami/langOrchid",
+   "Origami/squaretwistManyAngles",
+   "Polygami/polygami",
+   "Polygami/polygamiCross",
+   "Popup/geometricPopup",
+   "Popup/housePopup",
+   "Squaremaze/cross",
+   "Squaremaze/helloworld",
+   "Squaremaze/origamisimulator",
+   "Tessellations/huffmanExdentedBoxes",
+   "Tessellations/huffmanExtrudedBoxes",
+   "Tessellations/huffmanWaterbomb",
+   "Tessellations/langOvalTessellation",
+   "Tessellations/langWedgeDoubleFaced",
+   "Tessellations/miura-ori",
+   "Tessellations/miura_sharpangle",
+   "Tessellations/reschBarbell",
+   "Tessellations/test",
+   "doc/cuts",
+   "doc/hinges",
+   "doc/simplePatterns",
+   "doc/triangulations",
+   "doc/triangulationsCurved"
+  ]
+ },
+ "pinch_and_ok": {
+  "count": 1,
+  "files": [
+   "Bases/openSinkBase"
+  ]
+ },
+ "neither": {
+  "count": 18,
+  "files": [
+   "Bases/boatBase",
+   "Bases/pinwheelBase",
+   "Bases/squareBase",
+   "Bistable/curvedPleatSimple",
+   "Curved/Improvisation-62",
+   "Curved/Treble_Clef",
+   "Curved/wavy_pleats",
+   "Kirigami/honeycombKiri",
+   "Origami/airplane",
+   "Origami/flappingBird",
+   "Origami/flat_crane",
+   "Origami/singlesquaretwist",
+   "PolygonUnfolding/cubeunwrapping",
+   "Popup/popupSimple",
+   "SimpleFolds/brochurefold",
+   "SimpleFolds/mapfold",
+   "SimpleFolds/russianTriangle",
+   "SimpleFolds/simpleVertex"
+  ]
+ },
+ "full_crosstab": {
+  "pinch, fail": 3,
+  "clean, ok": 12,
+  "vf+pinch, fail": 27,
+  "pinch, ok": 1,
+  "vf only, fail": 35,
+  "clean, fail": 6
+ }
+}

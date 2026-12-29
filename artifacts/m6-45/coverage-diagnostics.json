@@ -1,0 +1,8471 @@
+[
+ {
+  "file": "Bases/birdBase",
+  "V": 12,
+  "E": 20,
+  "F": 14,
+  "F_valid": 8,
+  "F_degen": 6,
+  "uncovered": 2,
+  "uncovered_deg": {
+   "1": 2
+  },
+  "vertex_coverage_all": 0.8333,
+  "vertex_coverage_valid": 0.8333,
+  "covered_edges": 20,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 12
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 12
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Bases/boatBase",
+  "V": 14,
+  "E": 19,
+  "F": 7,
+  "F_valid": 7,
+  "F_degen": 0,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9286,
+  "vertex_coverage_valid": 0.9286,
+  "covered_edges": 20,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 14
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0526
+ },
+ {
+  "file": "Bases/frogBase",
+  "V": 29,
+  "E": 44,
+  "F": 25,
+  "F_valid": 15,
+  "F_degen": 10,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9655,
+  "vertex_coverage_valid": 0.8276,
+  "covered_edges": 44,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 27,
+    "deg": 1,
+    "comp_size": 29
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Bases/openSinkBase",
+  "V": 12,
+  "E": 17,
+  "F": 7,
+  "F_valid": 6,
+  "F_degen": 1,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9167,
+  "vertex_coverage_valid": 0.9167,
+  "covered_edges": 15,
+  "components": 2,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 4
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.8824
+ },
+ {
+  "file": "Bases/pinwheelBase",
+  "V": 12,
+  "E": 16,
+  "F": 7,
+  "F_valid": 7,
+  "F_degen": 0,
+  "uncovered": 2,
+  "uncovered_deg": {
+   "1": 2
+  },
+  "vertex_coverage_all": 0.8333,
+  "vertex_coverage_valid": 0.8333,
+  "covered_edges": 17,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 12
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 12
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0625
+ },
+ {
+  "file": "Bases/squareBase",
+  "V": 8,
+  "E": 7,
+  "F": 2,
+  "F_valid": 2,
+  "F_degen": 0,
+  "uncovered": 4,
+  "uncovered_deg": {
+   "1": 4
+  },
+  "vertex_coverage_all": 0.5,
+  "vertex_coverage_valid": 0.5,
+  "covered_edges": 5,
+  "components": 3,
+  "components_no_face": 2,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.7143
+ },
+ {
+  "file": "Bases/waterbombBase",
+  "V": 8,
+  "E": 8,
+  "F": 4,
+  "F_valid": 0,
+  "F_degen": 4,
+  "uncovered": 4,
+  "uncovered_deg": {
+   "1": 4
+  },
+  "vertex_coverage_all": 0.5,
+  "vertex_coverage_valid": 0.0,
+  "covered_edges": 0,
+  "components": 3,
+  "components_no_face": 3,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.0
+ },
+ {
+  "file": "Bistable/curvedPleatSimple",
+  "V": 17,
+  "E": 16,
+  "F": 6,
+  "F_valid": 6,
+  "F_degen": 0,
+  "uncovered": 10,
+  "uncovered_deg": {
+   "1": 10
+  },
+  "vertex_coverage_all": 0.4118,
+  "vertex_coverage_valid": 0.4118,
+  "covered_edges": 12,
+  "components": 5,
+  "components_no_face": 4,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 9
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 9
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.75
+ },
+ {
+  "file": "Curved/Carved_Cylinder",
+  "V": 277,
+  "E": 284,
+  "F": 82,
+  "F_valid": 82,
+  "F_degen": 0,
+  "uncovered": 11,
+  "uncovered_deg": {
+   "1": 11
+  },
+  "vertex_coverage_all": 0.9603,
+  "vertex_coverage_valid": 0.9603,
+  "covered_edges": 346,
+  "components": 7,
+  "components_no_face": 4,
+  "uncovered_in_components": [
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 133
+   },
+   {
+    "v": 64,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 74,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 134,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 135,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 143,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 144,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 248,
+    "deg": 1,
+    "comp_size": 133
+   },
+   {
+    "v": 272,
+    "deg": 1,
+    "comp_size": 132
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.2183
+ },
+ {
+  "file": "Curved/CircularPleat-antiFacet",
+  "V": 1601,
+  "E": 3200,
+  "F": 1451,
+  "F_valid": 1251,
+  "F_degen": 200,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9994,
+  "vertex_coverage_valid": 0.9057,
+  "covered_edges": 2701,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 594,
+    "deg": 1,
+    "comp_size": 1601
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.8441
+ },
+ {
+  "file": "Curved/Crossing_curves",
+  "V": 138,
+  "E": 140,
+  "F": 97,
+  "F_valid": 97,
+  "F_degen": 0,
+  "uncovered": 5,
+  "uncovered_deg": {
+   "1": 5
+  },
+  "vertex_coverage_all": 0.9638,
+  "vertex_coverage_valid": 0.9638,
+  "covered_edges": 225,
+  "components": 3,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 116
+   },
+   {
+    "v": 126,
+    "deg": 1,
+    "comp_size": 116
+   },
+   {
+    "v": 131,
+    "deg": 1,
+    "comp_size": 116
+   },
+   {
+    "v": 132,
+    "deg": 1,
+    "comp_size": 116
+   },
+   {
+    "v": 137,
+    "deg": 1,
+    "comp_size": 18
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.6071
+ },
+ {
+  "file": "Curved/HexSpiralTess",
+  "V": 2926,
+  "E": 2892,
+  "F": 2766,
+  "F_valid": 2766,
+  "F_degen": 0,
+  "uncovered": 48,
+  "uncovered_deg": {
+   "1": 48
+  },
+  "vertex_coverage_all": 0.9836,
+  "vertex_coverage_valid": 0.9836,
+  "covered_edges": 5609,
+  "components": 34,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 26,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 84
+   },
+   {
+    "v": 182,
+    "deg": 1,
+    "comp_size": 130
+   },
+   {
+    "v": 209,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 262,
+    "deg": 1,
+    "comp_size": 209
+   },
+   {
+    "v": 289,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 393,
+    "deg": 1,
+    "comp_size": 130
+   },
+   {
+    "v": 446,
+    "deg": 1,
+    "comp_size": 105
+   },
+   {
+    "v": 473,
+    "deg": 1,
+    "comp_size": 157
+   },
+   {
+    "v": 544,
+    "deg": 1,
+    "comp_size": 84
+   },
+   {
+    "v": 571,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 732,
+    "deg": 1,
+    "comp_size": 130
+   },
+   {
+    "v": 759,
+    "deg": 1,
+    "comp_size": 159
+   },
+   {
+    "v": 826,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 856,
+    "deg": 1,
+    "comp_size": 162
+   },
+   {
+    "v": 907,
+    "deg": 1,
+    "comp_size": 130
+   },
+   {
+    "v": 962,
+    "deg": 1,
+    "comp_size": 34
+   },
+   {
+    "v": 1014,
+    "deg": 1,
+    "comp_size": 159
+   },
+   {
+    "v": 1015,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 1063,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 1096,
+    "deg": 1,
+    "comp_size": 159
+   },
+   {
+    "v": 1208,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 1262,
+    "deg": 1,
+    "comp_size": 19
+   },
+   {
+    "v": 1302,
+    "deg": 1,
+    "comp_size": 162
+   },
+   {
+    "v": 1373,
+    "deg": 1,
+    "comp_size": 136
+   },
+   {
+    "v": 1425,
+    "deg": 1,
+    "comp_size": 209
+   },
+   {
+    "v": 1446,
+    "deg": 1,
+    "comp_size": 162
+   },
+   {
+    "v": 1497,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 1545,
+    "deg": 1,
+    "comp_size": 162
+   },
+   {
+    "v": 1588,
+    "deg": 1,
+    "comp_size": 130
+   },
+   {
+    "v": 1720,
+    "deg": 1,
+    "comp_size": 157
+   },
+   {
+    "v": 1866,
+    "deg": 1,
+    "comp_size": 79
+   },
+   {
+    "v": 1946,
+    "deg": 1,
+    "comp_size": 105
+   },
+   {
+    "v": 2000,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 2104,
+    "deg": 1,
+    "comp_size": 162
+   },
+   {
+    "v": 2181,
+    "deg": 1,
+    "comp_size": 121
+   },
+   {
+    "v": 2211,
+    "deg": 1,
+    "comp_size": 30
+   },
+   {
+    "v": 2242,
+    "deg": 1,
+    "comp_size": 8
+   },
+   {
+    "v": 2269,
+    "deg": 1,
+    "comp_size": 19
+   },
+   {
+    "v": 2314,
+    "deg": 1,
+    "comp_size": 136
+   },
+   {
+    "v": 2442,
+    "deg": 1,
+    "comp_size": 121
+   },
+   {
+    "v": 2565,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 2707,
+    "deg": 1,
+    "comp_size": 147
+   },
+   {
+    "v": 2739,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 2743,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 2799,
+    "deg": 1,
+    "comp_size": 34
+   },
+   {
+    "v": 2878,
+    "deg": 1,
+    "comp_size": 108
+   },
+   {
+    "v": 2905,
+    "deg": 1,
+    "comp_size": 107
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.9395
+ },
+ {
+  "file": "Curved/Improvisation-62",
+  "V": 700,
+  "E": 676,
+  "F": 625,
+  "F_valid": 625,
+  "F_degen": 0,
+  "uncovered": 24,
+  "uncovered_deg": {
+   "1": 24
+  },
+  "vertex_coverage_all": 0.9657,
+  "vertex_coverage_valid": 0.9657,
+  "covered_edges": 1276,
+  "components": 25,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 87,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 116,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 145,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 174,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 203,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 232,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 261,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 290,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 319,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 348,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 377,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 406,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 435,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 464,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 493,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 522,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 551,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 580,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 609,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 638,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 667,
+    "deg": 1,
+    "comp_size": 29
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.8876
+ },
+ {
+  "file": "Curved/Leafy_Opus_T-69",
+  "V": 402,
+  "E": 418,
+  "F": 279,
+  "F_valid": 268,
+  "F_degen": 11,
+  "uncovered": 17,
+  "uncovered_deg": {
+   "1": 17
+  },
+  "vertex_coverage_all": 0.9577,
+  "vertex_coverage_valid": 0.9403,
+  "covered_edges": 640,
+  "components": 11,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 9
+   },
+   {
+    "v": 49,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 76,
+    "deg": 1,
+    "comp_size": 9
+   },
+   {
+    "v": 80,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 161,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 170,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 179,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 187,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 193,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 201,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 282,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 291,
+    "deg": 1,
+    "comp_size": 129
+   },
+   {
+    "v": 304,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 308,
+    "deg": 1,
+    "comp_size": 220
+   },
+   {
+    "v": 345,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 354,
+    "deg": 1,
+    "comp_size": 5
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.5311
+ },
+ {
+  "file": "Curved/Origami_Sphere_16Flaps",
+  "V": 1204,
+  "E": 1592,
+  "F": 632,
+  "F_valid": 632,
+  "F_degen": 0,
+  "uncovered": 209,
+  "uncovered_deg": {
+   "1": 179,
+   "3": 17,
+   "2": 12,
+   "4": 1
+  },
+  "vertex_coverage_all": 0.8264,
+  "vertex_coverage_valid": 0.8264,
+  "covered_edges": 1735,
+  "components": 13,
+  "components_no_face": 4,
+  "uncovered_in_components": [
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 27,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 76,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 82,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 96,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 113,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 141,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 149,
+    "deg": 3,
+    "comp_size": 207
+   },
+   {
+    "v": 154,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 159,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 162,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 166,
+    "deg": 3,
+    "comp_size": 241
+   },
+   {
+    "v": 167,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 168,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 172,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 178,
+    "deg": 3,
+    "comp_size": 241
+   },
+   {
+    "v": 179,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 182,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 184,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 198,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 202,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 203,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 208,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 210,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 216,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 219,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 224,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 231,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 236,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 240,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 241,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 242,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 256,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 262,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 270,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 275,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 278,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 279,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 282,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 290,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 309,
+    "deg": 1,
+    "comp_size": 207
+   },
+   {
+    "v": 314,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 318,
+    "deg": 1,
+    "comp_size": 241
+   },
+   {
+    "v": 321,
+    "deg": 1,
+    "comp_size": 497
+   },
+   {
+    "v": 355,
+    "deg": 4,
+    "comp_size": 497
+   },
+   {
+    "v": 358,
+    "deg": 1,
+    "comp_size": 497
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0898
+ },
+ {
+  "file": "Curved/Rotating_Star",
+  "V": 163,
+  "E": 168,
+  "F": 84,
+  "F_valid": 63,
+  "F_degen": 21,
+  "uncovered": 3,
+  "uncovered_deg": {
+   "1": 3
+  },
+  "vertex_coverage_all": 0.9816,
+  "vertex_coverage_valid": 0.9509,
+  "covered_edges": 214,
+  "components": 3,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 136,
+    "deg": 1,
+    "comp_size": 153
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.2738
+ },
+ {
+  "file": "Curved/Sweet_Dreams_Opus_T-41",
+  "V": 697,
+  "E": 640,
+  "F": 496,
+  "F_valid": 492,
+  "F_degen": 4,
+  "uncovered": 98,
+  "uncovered_deg": {
+   "2": 1,
+   "1": 97
+  },
+  "vertex_coverage_all": 0.8594,
+  "vertex_coverage_valid": 0.8537,
+  "covered_edges": 1047,
+  "components": 65,
+  "components_no_face": 30,
+  "uncovered_in_components": [
+   {
+    "v": 6,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 54,
+    "deg": 1,
+    "comp_size": 47
+   },
+   {
+    "v": 69,
+    "deg": 1,
+    "comp_size": 7
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 19
+   },
+   {
+    "v": 74,
+    "deg": 1,
+    "comp_size": 47
+   },
+   {
+    "v": 77,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 78,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 99,
+    "deg": 1,
+    "comp_size": 12
+   },
+   {
+    "v": 128,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 142,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 143,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 161,
+    "deg": 1,
+    "comp_size": 15
+   },
+   {
+    "v": 171,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 182,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 201,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 202,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 206,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 207,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 217,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 227,
+    "deg": 1,
+    "comp_size": 15
+   },
+   {
+    "v": 248,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 260,
+    "deg": 1,
+    "comp_size": 12
+   },
+   {
+    "v": 267,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 268,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 269,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 272,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 273,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 294,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 325,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 328,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 329,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 338,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 339,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 367,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 378,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 390,
+    "deg": 1,
+    "comp_size": 57
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.6359
+ },
+ {
+  "file": "Curved/Treble_Clef",
+  "V": 240,
+  "E": 239,
+  "F": 69,
+  "F_valid": 69,
+  "F_degen": 0,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9958,
+  "vertex_coverage_valid": 0.9958,
+  "covered_edges": 306,
+  "components": 2,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 169,
+    "deg": 1,
+    "comp_size": 71
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.2803
+ },
+ {
+  "file": "Curved/Tri-Wing_Boomerang_Tiling",
+  "V": 577,
+  "E": 596,
+  "F": 343,
+  "F_valid": 343,
+  "F_degen": 0,
+  "uncovered": 20,
+  "uncovered_deg": {
+   "1": 19,
+   "2": 1
+  },
+  "vertex_coverage_all": 0.9653,
+  "vertex_coverage_valid": 0.9653,
+  "covered_edges": 906,
+  "components": 6,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 94,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 103,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 115,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 167,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 196,
+    "deg": 2,
+    "comp_size": 557
+   },
+   {
+    "v": 205,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 213,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 214,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 267,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 275,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 279,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 280,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 316,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 337,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 355,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 378,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 474,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 504,
+    "deg": 1,
+    "comp_size": 557
+   },
+   {
+    "v": 529,
+    "deg": 1,
+    "comp_size": 557
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.5201
+ },
+ {
+  "file": "Curved/comet",
+  "V": 2747,
+  "E": 2656,
+  "F": 2451,
+  "F_valid": 2451,
+  "F_degen": 0,
+  "uncovered": 95,
+  "uncovered_deg": {
+   "1": 95
+  },
+  "vertex_coverage_all": 0.9654,
+  "vertex_coverage_valid": 0.9654,
+  "covered_edges": 5008,
+  "components": 92,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 45
+   },
+   {
+    "v": 32,
+    "deg": 1,
+    "comp_size": 15
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 31
+   },
+   {
+    "v": 124,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 163,
+    "deg": 1,
+    "comp_size": 32
+   },
+   {
+    "v": 164,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 185,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 201,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 241,
+    "deg": 1,
+    "comp_size": 199
+   },
+   {
+    "v": 260,
+    "deg": 1,
+    "comp_size": 15
+   },
+   {
+    "v": 261,
+    "deg": 1,
+    "comp_size": 23
+   },
+   {
+    "v": 284,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 299,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 375,
+    "deg": 1,
+    "comp_size": 199
+   },
+   {
+    "v": 376,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 415,
+    "deg": 1,
+    "comp_size": 18
+   },
+   {
+    "v": 416,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 437,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 453,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 492,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 538,
+    "deg": 1,
+    "comp_size": 31
+   },
+   {
+    "v": 569,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 604,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 625,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 650,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 702,
+    "deg": 1,
+    "comp_size": 45
+   },
+   {
+    "v": 741,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 787,
+    "deg": 1,
+    "comp_size": 31
+   },
+   {
+    "v": 818,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 858,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 879,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 895,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 920,
+    "deg": 1,
+    "comp_size": 9
+   },
+   {
+    "v": 943,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 1020,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 1054,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 1055,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 1076,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 1101,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 1135,
+    "deg": 1,
+    "comp_size": 59
+   },
+   {
+    "v": 1145,
+    "deg": 1,
+    "comp_size": 36
+   },
+   {
+    "v": 1155,
+    "deg": 1,
+    "comp_size": 36
+   },
+   {
+    "v": 1156,
+    "deg": 1,
+    "comp_size": 15
+   },
+   {
+    "v": 1171,
+    "deg": 1,
+    "comp_size": 46
+   },
+   {
+    "v": 1217,
+    "deg": 1,
+    "comp_size": 31
+   },
+   {
+    "v": 1248,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 1287,
+    "deg": 1,
+    "comp_size": 21
+   },
+   {
+    "v": 1308,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 1333,
+    "deg": 1,
+    "comp_size": 25
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.8855
+ },
+ {
+  "file": "Curved/curvedcrease2",
+  "V": 46,
+  "E": 105,
+  "F": 48,
+  "F_valid": 48,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 95,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Curved/huffmanTower",
+  "V": 678,
+  "E": 1113,
+  "F": 523,
+  "F_valid": 491,
+  "F_degen": 32,
+  "uncovered": 52,
+  "uncovered_deg": {
+   "1": 52
+  },
+  "vertex_coverage_all": 0.9233,
+  "vertex_coverage_valid": 0.9174,
+  "covered_edges": 1204,
+  "components": 21,
+  "components_no_face": 9,
+  "uncovered_in_components": [
+   {
+    "v": 33,
+    "deg": 1,
+    "comp_size": 50
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 51
+   },
+   {
+    "v": 56,
+    "deg": 1,
+    "comp_size": 51
+   },
+   {
+    "v": 59,
+    "deg": 1,
+    "comp_size": 51
+   },
+   {
+    "v": 80,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 81,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 127,
+    "deg": 1,
+    "comp_size": 51
+   },
+   {
+    "v": 150,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 151,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 152,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 167,
+    "deg": 1,
+    "comp_size": 55
+   },
+   {
+    "v": 174,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 175,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 270,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 273,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 293,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 298,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 366,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 448,
+    "deg": 1,
+    "comp_size": 53
+   },
+   {
+    "v": 559,
+    "deg": 1,
+    "comp_size": 52
+   },
+   {
+    "v": 572,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 573,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 574,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 575,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 576,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 581,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 594,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 596,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 600,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 604,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 614,
+    "deg": 1,
+    "comp_size": 50
+   },
+   {
+    "v": 626,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 638,
+    "deg": 1,
+    "comp_size": 55
+   },
+   {
+    "v": 644,
+    "deg": 1,
+    "comp_size": 52
+   },
+   {
+    "v": 647,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 648,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 652,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 653,
+    "deg": 1,
+    "comp_size": 55
+   },
+   {
+    "v": 654,
+    "deg": 1,
+    "comp_size": 55
+   },
+   {
+    "v": 658,
+    "deg": 1,
+    "comp_size": 183
+   },
+   {
+    "v": 659,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 660,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 661,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 662,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 663,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 664,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 665,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 666,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 667,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0818
+ },
+ {
+  "file": "Curved/scale",
+  "V": 642,
+  "E": 665,
+  "F": 626,
+  "F_valid": 626,
+  "F_degen": 0,
+  "uncovered": 18,
+  "uncovered_deg": {
+   "1": 18
+  },
+  "vertex_coverage_all": 0.972,
+  "vertex_coverage_valid": 0.972,
+  "covered_edges": 1272,
+  "components": 10,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 240,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 244,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 248,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 252,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 256,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 260,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 264,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 268,
+    "deg": 1,
+    "comp_size": 29
+   },
+   {
+    "v": 387,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 429,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 554,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 558,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 562,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 566,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 610,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 614,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 618,
+    "deg": 1,
+    "comp_size": 406
+   },
+   {
+    "v": 622,
+    "deg": 1,
+    "comp_size": 406
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.9128
+ },
+ {
+  "file": "Curved/shell14",
+  "V": 1155,
+  "E": 2254,
+  "F": 1132,
+  "F_valid": 687,
+  "F_degen": 445,
+  "uncovered": 9,
+  "uncovered_deg": {
+   "1": 9
+  },
+  "vertex_coverage_all": 0.9922,
+  "vertex_coverage_valid": 0.8823,
+  "covered_edges": 1783,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 1086,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1094,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1098,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1122,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1126,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1134,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1138,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1146,
+    "deg": 1,
+    "comp_size": 1155
+   },
+   {
+    "v": 1154,
+    "deg": 1,
+    "comp_size": 1155
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.791
+ },
+ {
+  "file": "Curved/shell6",
+  "V": 1007,
+  "E": 1926,
+  "F": 888,
+  "F_valid": 620,
+  "F_degen": 268,
+  "uncovered": 14,
+  "uncovered_deg": {
+   "1": 14
+  },
+  "vertex_coverage_all": 0.9861,
+  "vertex_coverage_valid": 0.8947,
+  "covered_edges": 1599,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 858,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 866,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 874,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 886,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 918,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 922,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 930,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 934,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 954,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 958,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 966,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 978,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 994,
+    "deg": 1,
+    "comp_size": 1007
+   },
+   {
+    "v": 1006,
+    "deg": 1,
+    "comp_size": 1007
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.8302
+ },
+ {
+  "file": "Curved/wavy_pleats",
+  "V": 69,
+  "E": 64,
+  "F": 51,
+  "F_valid": 51,
+  "F_degen": 0,
+  "uncovered": 5,
+  "uncovered_deg": {
+   "1": 5
+  },
+  "vertex_coverage_all": 0.9275,
+  "vertex_coverage_valid": 0.9275,
+  "covered_edges": 109,
+  "components": 6,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 56,
+    "deg": 1,
+    "comp_size": 13
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.7031
+ },
+ {
+  "file": "Kirigami/auxetic_triangle",
+  "V": 291,
+  "E": 846,
+  "F": 185,
+  "F_valid": 185,
+  "F_degen": 0,
+  "uncovered": 35,
+  "uncovered_deg": {
+   "3": 35
+  },
+  "vertex_coverage_all": 0.8797,
+  "vertex_coverage_valid": 0.8797,
+  "covered_edges": 432,
+  "components": 9,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 4,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 22,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 23,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 25,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 29,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 51,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 52,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 54,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 58,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 84,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 85,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 87,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 91,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 121,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 122,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 124,
+    "deg": 3,
+    "comp_size": 43
+   },
+   {
+    "v": 128,
+    "deg": 3,
+    "comp_size": 43
+   },
+   {
+    "v": 165,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 169,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 199,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 200,
+    "deg": 3,
+    "comp_size": 37
+   },
+   {
+    "v": 202,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 206,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 232,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 233,
+    "deg": 3,
+    "comp_size": 33
+   },
+   {
+    "v": 235,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 239,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 261,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 262,
+    "deg": 3,
+    "comp_size": 29
+   },
+   {
+    "v": 264,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 268,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 286,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 287,
+    "deg": 3,
+    "comp_size": 25
+   },
+   {
+    "v": 289,
+    "deg": 3,
+    "comp_size": 43
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.5319
+ },
+ {
+  "file": "Kirigami/honeycombKiri",
+  "V": 191,
+  "E": 158,
+  "F": 111,
+  "F_valid": 111,
+  "F_degen": 0,
+  "uncovered": 55,
+  "uncovered_deg": {
+   "1": 55
+  },
+  "vertex_coverage_all": 0.712,
+  "vertex_coverage_valid": 0.712,
+  "covered_edges": 235,
+  "components": 34,
+  "components_no_face": 22,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 1,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 2,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 3,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 33,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 57,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 81,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 82,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 105,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 106,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 129,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 130,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 153,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 154,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 155,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 156,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 157,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 158,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 159,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 160,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 161,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 162,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 163,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 164,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 165,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 166,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 167,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 168,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 169,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 170,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.4873
+ },
+ {
+  "file": "Kirigami/miyamotoTower",
+  "V": 135,
+  "E": 272,
+  "F": 121,
+  "F_valid": 120,
+  "F_degen": 1,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 285,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0517
+ },
+ {
+  "file": "Kirigami/triPerfTess",
+  "V": 665,
+  "E": 828,
+  "F": 320,
+  "F_valid": 320,
+  "F_degen": 0,
+  "uncovered": 111,
+  "uncovered_deg": {
+   "4": 1,
+   "1": 105,
+   "3": 5
+  },
+  "vertex_coverage_all": 0.8331,
+  "vertex_coverage_valid": 0.8331,
+  "covered_edges": 891,
+  "components": 8,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 17,
+    "deg": 4,
+    "comp_size": 465
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 74,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 161,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 162,
+    "deg": 3,
+    "comp_size": 22
+   },
+   {
+    "v": 163,
+    "deg": 1,
+    "comp_size": 22
+   },
+   {
+    "v": 176,
+    "deg": 3,
+    "comp_size": 465
+   },
+   {
+    "v": 177,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 199,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 201,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 204,
+    "deg": 3,
+    "comp_size": 141
+   },
+   {
+    "v": 207,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 218,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 266,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 278,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 282,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 292,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 298,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 313,
+    "deg": 3,
+    "comp_size": 465
+   },
+   {
+    "v": 333,
+    "deg": 3,
+    "comp_size": 465
+   },
+   {
+    "v": 334,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 335,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 357,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 365,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 367,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 410,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 416,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 468,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 472,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 476,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 492,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 513,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 519,
+    "deg": 1,
+    "comp_size": 13
+   },
+   {
+    "v": 533,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 538,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 548,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 553,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 555,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 562,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 571,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 572,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 574,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 575,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 576,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 577,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 579,
+    "deg": 1,
+    "comp_size": 465
+   },
+   {
+    "v": 581,
+    "deg": 1,
+    "comp_size": 141
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0761
+ },
+ {
+  "file": "Origami/6ptHypar-anti",
+  "V": 201,
+  "E": 441,
+  "F": 234,
+  "F_valid": 200,
+  "F_degen": 34,
+  "uncovered": 3,
+  "uncovered_deg": {
+   "1": 2,
+   "2": 1
+  },
+  "vertex_coverage_all": 0.9851,
+  "vertex_coverage_valid": 0.7761,
+  "covered_edges": 379,
+  "components": 2,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 173,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 174,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 175,
+    "deg": 1,
+    "comp_size": 3
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.8594
+ },
+ {
+  "file": "Origami/MoosersTrainRigid-Gardner",
+  "V": 526,
+  "E": 710,
+  "F": 314,
+  "F_valid": 252,
+  "F_degen": 62,
+  "uncovered": 40,
+  "uncovered_deg": {
+   "2": 2,
+   "1": 38
+  },
+  "vertex_coverage_all": 0.924,
+  "vertex_coverage_valid": 0.8688,
+  "covered_edges": 741,
+  "components": 7,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 2,
+    "comp_size": 467
+   },
+   {
+    "v": 38,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 94,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 95,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 147,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 150,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 155,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 167,
+    "deg": 2,
+    "comp_size": 467
+   },
+   {
+    "v": 178,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 181,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 184,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 201,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 202,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 205,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 240,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 272,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 294,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 323,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 324,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 327,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 328,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 329,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 342,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 346,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 418,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 419,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 422,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 423,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 428,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 429,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 432,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 433,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 434,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 438,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 442,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 446,
+    "deg": 1,
+    "comp_size": 11
+   },
+   {
+    "v": 502,
+    "deg": 1,
+    "comp_size": 467
+   },
+   {
+    "v": 504,
+    "deg": 1,
+    "comp_size": 467
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.0437
+ },
+ {
+  "file": "Origami/airplane",
+  "V": 20,
+  "E": 29,
+  "F": 2,
+  "F_valid": 2,
+  "F_degen": 0,
+  "uncovered": 16,
+  "uncovered_deg": {
+   "2": 6,
+   "21": 1,
+   "1": 9
+  },
+  "vertex_coverage_all": 0.2,
+  "vertex_coverage_valid": 0.2,
+  "covered_edges": 4,
+  "components": 2,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 5,
+    "deg": 21,
+    "comp_size": 16
+   },
+   {
+    "v": 6,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 7,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 8,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 9,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 10,
+    "deg": 2,
+    "comp_size": 16
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 16
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 16
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 0.2105
+ },
+ {
+  "file": "Origami/flappingBird",
+  "V": 23,
+  "E": 32,
+  "F": 15,
+  "F_valid": 15,
+  "F_degen": 0,
+  "uncovered": 3,
+  "uncovered_deg": {
+   "2": 1,
+   "1": 2
+  },
+  "vertex_coverage_all": 0.8696,
+  "vertex_coverage_valid": 0.8696,
+  "covered_edges": 36,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 13,
+    "deg": 2,
+    "comp_size": 23
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 23
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 23
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.125
+ },
+ {
+  "file": "Origami/flat_crane",
+  "V": 64,
+  "E": 133,
+  "F": 53,
+  "F_valid": 53,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 133,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Origami/hypar",
+  "V": 97,
+  "E": 282,
+  "F": 132,
+  "F_valid": 132,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 282,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Origami/langCardinal",
+  "V": 252,
+  "E": 243,
+  "F": 100,
+  "F_valid": 95,
+  "F_degen": 5,
+  "uncovered": 96,
+  "uncovered_deg": {
+   "2": 7,
+   "1": 89
+  },
+  "vertex_coverage_all": 0.619,
+  "vertex_coverage_valid": 0.6151,
+  "covered_edges": 252,
+  "components": 46,
+  "components_no_face": 38,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 10,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 13,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 124
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 50,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 55,
+    "deg": 1,
+    "comp_size": 124
+   },
+   {
+    "v": 62,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 63,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 64,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 68,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 71,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 72,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 76,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 82,
+    "deg": 1,
+    "comp_size": 124
+   },
+   {
+    "v": 83,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 84,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 85,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 86,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 87,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 88,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 89,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 91,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 92,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 94,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 95,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 96,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 97,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 98,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 99,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 100,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 101,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 102,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 103,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 104,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 105,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 106,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 107,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.037
+ },
+ {
+  "file": "Origami/langKnlDragon",
+  "V": 232,
+  "E": 182,
+  "F": 53,
+  "F_valid": 53,
+  "F_degen": 0,
+  "uncovered": 140,
+  "uncovered_deg": {
+   "1": 134,
+   "4": 2,
+   "2": 4
+  },
+  "vertex_coverage_all": 0.3966,
+  "vertex_coverage_valid": 0.3966,
+  "covered_edges": 136,
+  "components": 59,
+  "components_no_face": 50,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 17
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 17
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 17
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 32,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 38,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 39,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 40,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 41,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 45,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 46,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 51,
+    "deg": 4,
+    "comp_size": 5
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 54,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 55,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 57,
+    "deg": 1,
+    "comp_size": 28
+   },
+   {
+    "v": 61,
+    "deg": 1,
+    "comp_size": 26
+   },
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 68,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 69,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 12
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 74,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 77,
+    "deg": 1,
+    "comp_size": 7
+   },
+   {
+    "v": 81,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 82,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 86,
+    "deg": 1,
+    "comp_size": 18
+   },
+   {
+    "v": 89,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 91,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 92,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 18
+   },
+   {
+    "v": 99,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 100,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 103,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.7473
+ },
+ {
+  "file": "Origami/langOrchid",
+  "V": 330,
+  "E": 234,
+  "F": 52,
+  "F_valid": 52,
+  "F_degen": 0,
+  "uncovered": 237,
+  "uncovered_deg": {
+   "1": 226,
+   "3": 8,
+   "2": 3
+  },
+  "vertex_coverage_all": 0.2818,
+  "vertex_coverage_valid": 0.2818,
+  "covered_edges": 132,
+  "components": 102,
+  "components_no_face": 87,
+  "uncovered_in_components": [
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 27
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 27
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 23,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 26,
+    "deg": 1,
+    "comp_size": 27
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 32,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 33,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 39,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 40,
+    "deg": 1,
+    "comp_size": 27
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 48,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 49,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 50,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 54,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 55,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 56,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 57,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 59,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 62,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 63,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 64,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 66,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 69,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 72,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 74,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.5641
+ },
+ {
+  "file": "Origami/randlettflappingbird",
+  "V": 27,
+  "E": 30,
+  "F": 13,
+  "F_valid": 12,
+  "F_degen": 1,
+  "uncovered": 11,
+  "uncovered_deg": {
+   "1": 10,
+   "2": 1
+  },
+  "vertex_coverage_all": 0.5926,
+  "vertex_coverage_valid": 0.5926,
+  "covered_edges": 28,
+  "components": 4,
+  "components_no_face": 3,
+  "uncovered_in_components": [
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 20
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 11,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 20
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 20
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 20
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 26,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.9333
+ },
+ {
+  "file": "Origami/singlesquaretwist",
+  "V": 16,
+  "E": 24,
+  "F": 7,
+  "F_valid": 7,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 24,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Origami/squaretwistManyAngles",
+  "V": 144,
+  "E": 216,
+  "F": 61,
+  "F_valid": 61,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 216,
+  "components": 9,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Origami/traditionalCrane",
+  "V": 74,
+  "E": 88,
+  "F": 45,
+  "F_valid": 37,
+  "F_degen": 8,
+  "uncovered": 14,
+  "uncovered_deg": {
+   "1": 14
+  },
+  "vertex_coverage_all": 0.8108,
+  "vertex_coverage_valid": 0.7973,
+  "covered_edges": 98,
+  "components": 6,
+  "components_no_face": 4,
+  "uncovered_in_components": [
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 38,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 39,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 46,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 48,
+    "deg": 1,
+    "comp_size": 9
+   },
+   {
+    "v": 57,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 57
+   },
+   {
+    "v": 68,
+    "deg": 1,
+    "comp_size": 57
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.1136
+ },
+ {
+  "file": "Polygami/polygami",
+  "V": 2056,
+  "E": 4134,
+  "F": 1594,
+  "F_valid": 1594,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 4134,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Polygami/polygamiCross",
+  "V": 144,
+  "E": 278,
+  "F": 105,
+  "F_valid": 105,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 278,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "PolygonUnfolding/cubeunwrapping",
+  "V": 14,
+  "E": 19,
+  "F": 5,
+  "F_valid": 5,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 19,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Popup/castlePopup",
+  "V": 222,
+  "E": 464,
+  "F": 187,
+  "F_valid": 184,
+  "F_degen": 3,
+  "uncovered": 1,
+  "uncovered_deg": {
+   "1": 1
+  },
+  "vertex_coverage_all": 0.9955,
+  "vertex_coverage_valid": 0.9955,
+  "covered_edges": 465,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 160,
+    "deg": 1,
+    "comp_size": 222
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0022
+ },
+ {
+  "file": "Popup/geometricPopup",
+  "V": 256,
+  "E": 509,
+  "F": 210,
+  "F_valid": 210,
+  "F_degen": 0,
+  "uncovered": 8,
+  "uncovered_deg": {
+   "1": 8
+  },
+  "vertex_coverage_all": 0.9688,
+  "vertex_coverage_valid": 0.9688,
+  "covered_edges": 524,
+  "components": 6,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 169,
+    "deg": 1,
+    "comp_size": 226
+   },
+   {
+    "v": 170,
+    "deg": 1,
+    "comp_size": 226
+   },
+   {
+    "v": 222,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 228,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 234,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 240,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 246,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 251,
+    "deg": 1,
+    "comp_size": 226
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0315
+ },
+ {
+  "file": "Popup/housePopup",
+  "V": 157,
+  "E": 357,
+  "F": 152,
+  "F_valid": 152,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 358,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0028
+ },
+ {
+  "file": "Popup/popupSimple",
+  "V": 97,
+  "E": 111,
+  "F": 61,
+  "F_valid": 61,
+  "F_degen": 0,
+  "uncovered": 12,
+  "uncovered_deg": {
+   "1": 12
+  },
+  "vertex_coverage_all": 0.8763,
+  "vertex_coverage_valid": 0.8763,
+  "covered_edges": 143,
+  "components": 4,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 19
+   },
+   {
+    "v": 59,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 63,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 65,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 69,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 77,
+    "deg": 1,
+    "comp_size": 72
+   },
+   {
+    "v": 96,
+    "deg": 1,
+    "comp_size": 72
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 1.2883
+ },
+ {
+  "file": "SimpleFolds/brochurefold",
+  "V": 15,
+  "E": 11,
+  "F": 3,
+  "F_valid": 3,
+  "F_degen": 0,
+  "uncovered": 7,
+  "uncovered_deg": {
+   "1": 7
+  },
+  "vertex_coverage_all": 0.5333,
+  "vertex_coverage_valid": 0.5333,
+  "covered_edges": 9,
+  "components": 5,
+  "components_no_face": 3,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 5
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.8182
+ },
+ {
+  "file": "SimpleFolds/mapfold",
+  "V": 15,
+  "E": 11,
+  "F": 3,
+  "F_valid": 3,
+  "F_degen": 0,
+  "uncovered": 7,
+  "uncovered_deg": {
+   "1": 7
+  },
+  "vertex_coverage_all": 0.5333,
+  "vertex_coverage_valid": 0.5333,
+  "covered_edges": 9,
+  "components": 5,
+  "components_no_face": 3,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 5
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.8182
+ },
+ {
+  "file": "SimpleFolds/russianTriangle",
+  "V": 8,
+  "E": 10,
+  "F": 2,
+  "F_valid": 2,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 10,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "SimpleFolds/simpleVertex",
+  "V": 9,
+  "E": 7,
+  "F": 1,
+  "F_valid": 1,
+  "F_degen": 0,
+  "uncovered": 5,
+  "uncovered_deg": {
+   "1": 4,
+   "2": 1
+  },
+  "vertex_coverage_all": 0.4444,
+  "vertex_coverage_valid": 0.4444,
+  "covered_edges": 4,
+  "components": 3,
+  "components_no_face": 2,
+  "uncovered_in_components": [
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 7,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 3
+   }
+  ],
+  "vf_undefined": false,
+  "layer_ok": true,
+  "edge_coverage": 0.5714
+ },
+ {
+  "file": "Squaremaze/cross",
+  "V": 484,
+  "E": 941,
+  "F": 333,
+  "F_valid": 333,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 941,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Squaremaze/helloworld",
+  "V": 1331,
+  "E": 2807,
+  "F": 1017,
+  "F_valid": 1017,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 2807,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Squaremaze/origamisimulator",
+  "V": 2374,
+  "E": 5010,
+  "F": 1842,
+  "F_valid": 1842,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 5010,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Tessellations/FTpoly7",
+  "V": 419,
+  "E": 576,
+  "F": 282,
+  "F_valid": 118,
+  "F_degen": 164,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 0.9236,
+  "covered_edges": 567,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.9844
+ },
+ {
+  "file": "Tessellations/HexTriFlatFoldableTess",
+  "V": 1394,
+  "E": 1950,
+  "F": 723,
+  "F_valid": 634,
+  "F_degen": 89,
+  "uncovered": 56,
+  "uncovered_deg": {
+   "1": 51,
+   "2": 5
+  },
+  "vertex_coverage_all": 0.9598,
+  "vertex_coverage_valid": 0.9469,
+  "covered_edges": 2146,
+  "components": 12,
+  "components_no_face": 5,
+  "uncovered_in_components": [
+   {
+    "v": 98,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 190,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 313,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 316,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 395,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 405,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 406,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 407,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 426,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 429,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 433,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 434,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 435,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 437,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 439,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 521,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 524,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 573,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 606,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 625,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 630,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 633,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 711,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 714,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 794,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 813,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 819,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 822,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 900,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 903,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 986,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1005,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1010,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1013,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1091,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1094,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1163,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1173,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 1174,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 1175,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 1195,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1200,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1203,
+    "deg": 1,
+    "comp_size": 1339
+   },
+   {
+    "v": 1271,
+    "deg": 1,
+    "comp_size": 10
+   },
+   {
+    "v": 1282,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 1283,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 1284,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 1286,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 1288,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 1299,
+    "deg": 1,
+    "comp_size": 1339
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.1005
+ },
+ {
+  "file": "Tessellations/huffmanExdentedBoxes",
+  "V": 684,
+  "E": 1431,
+  "F": 581,
+  "F_valid": 581,
+  "F_degen": 0,
+  "uncovered": 11,
+  "uncovered_deg": {
+   "1": 11
+  },
+  "vertex_coverage_all": 0.9839,
+  "vertex_coverage_valid": 0.9839,
+  "covered_edges": 1454,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 540,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 587,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 598,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 618,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 655,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 658,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 660,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 662,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 664,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 666,
+    "deg": 1,
+    "comp_size": 684
+   },
+   {
+    "v": 676,
+    "deg": 1,
+    "comp_size": 684
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0161
+ },
+ {
+  "file": "Tessellations/huffmanExtrudedBoxes",
+  "V": 522,
+  "E": 405,
+  "F": 108,
+  "F_valid": 108,
+  "F_degen": 0,
+  "uncovered": 275,
+  "uncovered_deg": {
+   "1": 255,
+   "3": 17,
+   "2": 3
+  },
+  "vertex_coverage_all": 0.4732,
+  "vertex_coverage_valid": 0.4732,
+  "covered_edges": 298,
+  "components": 122,
+  "components_no_face": 66,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 1,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 44,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 45,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 46,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 50,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 59,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 61,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 8
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 72,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 73,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 74,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 76,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 78,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 85,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 87,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 88,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 89,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 96,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 102,
+    "deg": 1,
+    "comp_size": 12
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.7358
+ },
+ {
+  "file": "Tessellations/huffmanRectangularWeave",
+  "V": 918,
+  "E": 986,
+  "F": 497,
+  "F_valid": 495,
+  "F_degen": 2,
+  "uncovered": 134,
+  "uncovered_deg": {
+   "1": 120,
+   "2": 14
+  },
+  "vertex_coverage_all": 0.854,
+  "vertex_coverage_valid": 0.854,
+  "covered_edges": 1276,
+  "components": 55,
+  "components_no_face": 27,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 1,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 2,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 3,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 20,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 23,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 44,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 53,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 54,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 55,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 61,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 62,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 66,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 76,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 78,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 84,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 85,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 86,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 87,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 92,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 95,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 98,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 99,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 108,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 109,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 112,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 113,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 114,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 115,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 133,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 171,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 197,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 198,
+    "deg": 1,
+    "comp_size": 298
+   },
+   {
+    "v": 259,
+    "deg": 1,
+    "comp_size": 141
+   },
+   {
+    "v": 316,
+    "deg": 1,
+    "comp_size": 298
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.2941
+ },
+ {
+  "file": "Tessellations/huffmanStarsTriangles",
+  "V": 405,
+  "E": 731,
+  "F": 372,
+  "F_valid": 263,
+  "F_degen": 109,
+  "uncovered": 23,
+  "uncovered_deg": {
+   "3": 1,
+   "1": 22
+  },
+  "vertex_coverage_all": 0.9432,
+  "vertex_coverage_valid": 0.8889,
+  "covered_edges": 688,
+  "components": 5,
+  "components_no_face": 4,
+  "uncovered_in_components": [
+   {
+    "v": 119,
+    "deg": 3,
+    "comp_size": 397
+   },
+   {
+    "v": 135,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 210,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 244,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 251,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 252,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 287,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 288,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 336,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 337,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 338,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 341,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 342,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 343,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 345,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 346,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 357,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 372,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 381,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 384,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 386,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 392,
+    "deg": 1,
+    "comp_size": 397
+   },
+   {
+    "v": 403,
+    "deg": 1,
+    "comp_size": 397
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.9412
+ },
+ {
+  "file": "Tessellations/huffmanWaterbomb",
+  "V": 391,
+  "E": 217,
+  "F": 9,
+  "F_valid": 9,
+  "F_degen": 0,
+  "uncovered": 370,
+  "uncovered_deg": {
+   "1": 355,
+   "2": 8,
+   "3": 7
+  },
+  "vertex_coverage_all": 0.0537,
+  "vertex_coverage_valid": 0.0537,
+  "covered_edges": 23,
+  "components": 175,
+  "components_no_face": 169,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 1,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 3,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 4,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 14,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 22,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 24,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 26,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 27,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 32,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 33,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 34,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 40,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 41,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 44,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 45,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 46,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 48,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 49,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 50,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 54,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 55,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 56,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 57,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 58,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.106
+ },
+ {
+  "file": "Tessellations/langHoneycomb",
+  "V": 821,
+  "E": 1320,
+  "F": 635,
+  "F_valid": 583,
+  "F_degen": 52,
+  "uncovered": 85,
+  "uncovered_deg": {
+   "1": 78,
+   "3": 3,
+   "4": 1,
+   "2": 3
+  },
+  "vertex_coverage_all": 0.8965,
+  "vertex_coverage_valid": 0.8843,
+  "covered_edges": 1441,
+  "components": 12,
+  "components_no_face": 10,
+  "uncovered_in_components": [
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 38,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 84,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 90,
+    "deg": 3,
+    "comp_size": 4
+   },
+   {
+    "v": 91,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 92,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 4
+   },
+   {
+    "v": 97,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 104,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 118,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 132,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 153,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 159,
+    "deg": 3,
+    "comp_size": 791
+   },
+   {
+    "v": 163,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 164,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 169,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 188,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 202,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 218,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 219,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 230,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 237,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 244,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 268,
+    "deg": 4,
+    "comp_size": 791
+   },
+   {
+    "v": 269,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 270,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 272,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 281,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 288,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 298,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 316,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 326,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 347,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 360,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 370,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 374,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 421,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 424,
+    "deg": 2,
+    "comp_size": 791
+   },
+   {
+    "v": 426,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 430,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 438,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 459,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 462,
+    "deg": 2,
+    "comp_size": 791
+   },
+   {
+    "v": 472,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 473,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 480,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 481,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 487,
+    "deg": 1,
+    "comp_size": 791
+   },
+   {
+    "v": 488,
+    "deg": 1,
+    "comp_size": 791
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0917
+ },
+ {
+  "file": "Tessellations/langHyperbolicLimit",
+  "V": 1093,
+  "E": 1743,
+  "F": 775,
+  "F_valid": 762,
+  "F_degen": 13,
+  "uncovered": 30,
+  "uncovered_deg": {
+   "1": 26,
+   "2": 4
+  },
+  "vertex_coverage_all": 0.9726,
+  "vertex_coverage_valid": 0.9671,
+  "covered_edges": 1999,
+  "components": 2,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 44,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 51,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 373,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 506,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 611,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 680,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 681,
+    "deg": 2,
+    "comp_size": 1091
+   },
+   {
+    "v": 700,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 767,
+    "deg": 2,
+    "comp_size": 1091
+   },
+   {
+    "v": 783,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 806,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 807,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 813,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 815,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 943,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 949,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 992,
+    "deg": 2,
+    "comp_size": 1091
+   },
+   {
+    "v": 998,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1001,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1061,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1065,
+    "deg": 2,
+    "comp_size": 1091
+   },
+   {
+    "v": 1070,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1072,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1079,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1080,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1084,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1088,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1089,
+    "deg": 1,
+    "comp_size": 1091
+   },
+   {
+    "v": 1092,
+    "deg": 1,
+    "comp_size": 1091
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.1469
+ },
+ {
+  "file": "Tessellations/langOvalTessellation",
+  "V": 173,
+  "E": 289,
+  "F": 116,
+  "F_valid": 116,
+  "F_degen": 0,
+  "uncovered": 2,
+  "uncovered_deg": {
+   "1": 2
+  },
+  "vertex_coverage_all": 0.9884,
+  "vertex_coverage_valid": 0.9884,
+  "covered_edges": 315,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 95,
+    "deg": 1,
+    "comp_size": 173
+   },
+   {
+    "v": 100,
+    "deg": 1,
+    "comp_size": 173
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.09
+ },
+ {
+  "file": "Tessellations/langRattanWeave",
+  "V": 478,
+  "E": 500,
+  "F": 236,
+  "F_valid": 227,
+  "F_degen": 9,
+  "uncovered": 139,
+  "uncovered_deg": {
+   "1": 139
+  },
+  "vertex_coverage_all": 0.7092,
+  "vertex_coverage_valid": 0.6987,
+  "covered_edges": 569,
+  "components": 51,
+  "components_no_face": 42,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 1,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 40,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 41,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 60,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 61,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 62,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 63,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 64,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 68,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 69,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 75,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 80,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 81,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 84,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 85,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 91,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 93,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 94,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 95,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 98,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 99,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 104,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 105,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 107,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 108,
+    "deg": 1,
+    "comp_size": 6
+   },
+   {
+    "v": 110,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 111,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 112,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 128,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 129,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 130,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 141,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 144,
+    "deg": 1,
+    "comp_size": 346
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.138
+ },
+ {
+  "file": "Tessellations/langWedgeDoubleFaced",
+  "V": 264,
+  "E": 560,
+  "F": 231,
+  "F_valid": 231,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 560,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Tessellations/miura-ori",
+  "V": 182,
+  "E": 315,
+  "F": 111,
+  "F_valid": 111,
+  "F_degen": 0,
+  "uncovered": 10,
+  "uncovered_deg": {
+   "1": 10
+  },
+  "vertex_coverage_all": 0.9451,
+  "vertex_coverage_valid": 0.9451,
+  "covered_edges": 317,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 113,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 127,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 131,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 143,
+    "deg": 1,
+    "comp_size": 182
+   },
+   {
+    "v": 168,
+    "deg": 1,
+    "comp_size": 182
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0063
+ },
+ {
+  "file": "Tessellations/miura_sharpangle",
+  "V": 348,
+  "E": 590,
+  "F": 229,
+  "F_valid": 229,
+  "F_degen": 0,
+  "uncovered": 13,
+  "uncovered_deg": {
+   "1": 13
+  },
+  "vertex_coverage_all": 0.9626,
+  "vertex_coverage_valid": 0.9626,
+  "covered_edges": 630,
+  "components": 2,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 3,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 94,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 97,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 100,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 250,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 252,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 264,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 265,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 339,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 340,
+    "deg": 1,
+    "comp_size": 346
+   },
+   {
+    "v": 341,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 342,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0678
+ },
+ {
+  "file": "Tessellations/reschBarbell",
+  "V": 669,
+  "E": 1748,
+  "F": 803,
+  "F_valid": 803,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 1748,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "Tessellations/reschTriTessellation",
+  "V": 276,
+  "E": 500,
+  "F": 209,
+  "F_valid": 108,
+  "F_degen": 101,
+  "uncovered": 13,
+  "uncovered_deg": {
+   "1": 13
+  },
+  "vertex_coverage_all": 0.9529,
+  "vertex_coverage_valid": 0.808,
+  "covered_edges": 305,
+  "components": 2,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 67,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 72,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 88,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 89,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 90,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 138,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 160,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 213,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 245,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 265,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 267,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 270,
+    "deg": 1,
+    "comp_size": 274
+   },
+   {
+    "v": 271,
+    "deg": 1,
+    "comp_size": 274
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.61
+ },
+ {
+  "file": "Tessellations/test",
+  "V": 25,
+  "E": 23,
+  "F": 6,
+  "F_valid": 6,
+  "F_degen": 0,
+  "uncovered": 8,
+  "uncovered_deg": {
+   "1": 6,
+   "2": 2
+  },
+  "vertex_coverage_all": 0.68,
+  "vertex_coverage_valid": 0.68,
+  "covered_edges": 20,
+  "components": 6,
+  "components_no_face": 3,
+  "uncovered_in_components": [
+   {
+    "v": 2,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 3,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 4,
+    "deg": 2,
+    "comp_size": 3
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 3
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.8696
+ },
+ {
+  "file": "Tessellations/waterbomb",
+  "V": 171,
+  "E": 183,
+  "F": 98,
+  "F_valid": 95,
+  "F_degen": 3,
+  "uncovered": 26,
+  "uncovered_deg": {
+   "1": 26
+  },
+  "vertex_coverage_all": 0.848,
+  "vertex_coverage_valid": 0.848,
+  "covered_edges": 237,
+  "components": 15,
+  "components_no_face": 11,
+  "uncovered_in_components": [
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 50
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 25
+   },
+   {
+    "v": 98,
+    "deg": 1,
+    "comp_size": 37
+   },
+   {
+    "v": 135,
+    "deg": 1,
+    "comp_size": 37
+   },
+   {
+    "v": 149,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 150,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 151,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 152,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 153,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 154,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 155,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 156,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 157,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 158,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 159,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 160,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 161,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 162,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 163,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 164,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 165,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 166,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 167,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 168,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 169,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 170,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.2951
+ },
+ {
+  "file": "Tessellations/whirlpool",
+  "V": 365,
+  "E": 505,
+  "F": 307,
+  "F_valid": 178,
+  "F_degen": 129,
+  "uncovered": 26,
+  "uncovered_deg": {
+   "1": 26
+  },
+  "vertex_coverage_all": 0.9288,
+  "vertex_coverage_valid": 0.8575,
+  "covered_edges": 472,
+  "components": 34,
+  "components_no_face": 13,
+  "uncovered_in_components": [
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 52,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 53,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 70,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 71,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 85,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 86,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 102,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 103,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 120,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 121,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 138,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 139,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 155,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 156,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 173,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 174,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 188,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 189,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 218,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 219,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 350,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 351,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.9402
+ },
+ {
+  "file": "doc/cuts",
+  "V": 499,
+  "E": 1093,
+  "F": 444,
+  "F_valid": 444,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 1095,
+  "components": 3,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0018
+ },
+ {
+  "file": "doc/hinges",
+  "V": 248,
+  "E": 728,
+  "F": 354,
+  "F_valid": 354,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 728,
+  "components": 2,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "doc/opacityExamples",
+  "V": 635,
+  "E": 1237,
+  "F": 455,
+  "F_valid": 440,
+  "F_degen": 15,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 1234,
+  "components": 3,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.9976
+ },
+ {
+  "file": "doc/simplePatterns",
+  "V": 258,
+  "E": 595,
+  "F": 251,
+  "F_valid": 251,
+  "F_degen": 0,
+  "uncovered": 4,
+  "uncovered_deg": {
+   "1": 4
+  },
+  "vertex_coverage_all": 0.9845,
+  "vertex_coverage_valid": 0.9845,
+  "covered_edges": 627,
+  "components": 4,
+  "components_no_face": 0,
+  "uncovered_in_components": [
+   {
+    "v": 193,
+    "deg": 1,
+    "comp_size": 126
+   },
+   {
+    "v": 197,
+    "deg": 1,
+    "comp_size": 126
+   },
+   {
+    "v": 215,
+    "deg": 1,
+    "comp_size": 126
+   },
+   {
+    "v": 246,
+    "deg": 1,
+    "comp_size": 126
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0538
+ },
+ {
+  "file": "doc/triangulations",
+  "V": 331,
+  "E": 779,
+  "F": 298,
+  "F_valid": 298,
+  "F_degen": 0,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 779,
+  "components": 3,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0
+ },
+ {
+  "file": "doc/triangulationsCurved",
+  "V": 525,
+  "E": 1144,
+  "F": 514,
+  "F_valid": 514,
+  "F_degen": 0,
+  "uncovered": 2,
+  "uncovered_deg": {
+   "1": 2
+  },
+  "vertex_coverage_all": 0.9962,
+  "vertex_coverage_valid": 0.9962,
+  "covered_edges": 1185,
+  "components": 3,
+  "components_no_face": 1,
+  "uncovered_in_components": [
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 32,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 1.0358
+ },
+ {
+  "file": "needsCollisions/byu solar driven",
+  "V": 126,
+  "E": 240,
+  "F": 100,
+  "F_valid": 85,
+  "F_degen": 15,
+  "uncovered": 0,
+  "uncovered_deg": {},
+  "vertex_coverage_all": 1.0,
+  "vertex_coverage_valid": 1.0,
+  "covered_edges": 237,
+  "components": 1,
+  "components_no_face": 0,
+  "uncovered_in_components": [],
+  "vf_undefined": false,
+  "layer_ok": false,
+  "edge_coverage": 0.9875
+ },
+ {
+  "file": "needsCollisions/rose",
+  "V": 472,
+  "E": 480,
+  "F": 159,
+  "F_valid": 143,
+  "F_degen": 16,
+  "uncovered": 259,
+  "uncovered_deg": {
+   "1": 258,
+   "2": 1
+  },
+  "vertex_coverage_all": 0.4513,
+  "vertex_coverage_valid": 0.4428,
+  "covered_edges": 389,
+  "components": 126,
+  "components_no_face": 121,
+  "uncovered_in_components": [
+   {
+    "v": 0,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 1,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 2,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 3,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 4,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 5,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 6,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 7,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 8,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 9,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 10,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 11,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 12,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 13,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 14,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 15,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 16,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 17,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 18,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 19,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 20,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 21,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 22,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 23,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 24,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 25,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 26,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 27,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 28,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 29,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 30,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 31,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 32,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 33,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 34,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 35,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 36,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 37,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 38,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 39,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 40,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 41,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 42,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 43,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 44,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 45,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 46,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 47,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 48,
+    "deg": 1,
+    "comp_size": 2
+   },
+   {
+    "v": 49,
+    "deg": 1,
+    "comp_size": 2
+   }
+  ],
+  "vf_undefined": true,
+  "layer_ok": false,
+  "edge_coverage": 0.8104
+ }
+]
