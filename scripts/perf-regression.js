@@ -125,3 +125,49 @@ function main() {
 
 if (require.main === module) main();
 module.exports = { compareConfig, compareAll, TH, pctDelta };
+
+// ---------------------------------------------------------------------------
+// M6-35 分层单文件阈值（实验分支，默认不改变 TH 的旧行为）
+//   <200ms     → ignore
+//   200ms–1s   → record only
+//   1s–5s      → threshold 25%，需连续 2 轮超阈值
+//   ≥5s        → threshold 15%，单轮触发
+// ---------------------------------------------------------------------------
+const TIERS = [
+  { maxMs: 200, tier: '<200ms', action: 'ignore' },
+  { maxMs: 1000, tier: '200ms-1s', action: 'record' },
+  { maxMs: 5000, tier: '1s-5s', action: 'warn2', threshold: 0.25 },
+  { maxMs: Infinity, tier: '>=5s', action: 'warn1', threshold: 0.15 },
+];
+
+function fileTier(baseMs) {
+  for (const t of TIERS) if (baseMs < t.maxMs) return t;
+  return TIERS[TIERS.length - 1];
+}
+
+function evaluatePerFileTiered(baselinePerFile, rounds) {
+  const out = { alarms: [], records: [] };
+  for (const f of Object.keys(baselinePerFile)) {
+    const base = baselinePerFile[f].ms_median;
+    if (!(base > 0)) continue;
+    const tier = fileTier(base);
+    const pcts = rounds.map((rd) => (rd[f] != null ? rd[f] / base - 1 : null));
+    if (tier.action === 'ignore') continue;
+    if (tier.action === 'record') {
+      if (pcts.some((p) => p !== null && p > 0.15)) out.records.push({ file: f, tier: tier.tier, pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
+      continue;
+    }
+    if (tier.action === 'warn1') {
+      if (pcts.some((p) => p !== null && p > tier.threshold)) out.alarms.push({ file: f, tier: tier.tier, rule: 'single > ' + (tier.threshold * 100) + '%', pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
+    } else if (tier.action === 'warn2') {
+      let consec = false;
+      for (let i = 1; i < pcts.length; i++) if (pcts[i] !== null && pcts[i - 1] !== null && pcts[i] > tier.threshold && pcts[i - 1] > tier.threshold) { consec = true; break; }
+      if (consec) out.alarms.push({ file: f, tier: tier.tier, rule: '2 consecutive > ' + (tier.threshold * 100) + '%', pcts: pcts.map((x) => x === null ? null : +x.toFixed(3)) });
+    }
+  }
+  return out;
+}
+
+module.exports.TIERS = TIERS;
+module.exports.fileTier = fileTier;
+module.exports.evaluatePerFileTiered = evaluatePerFileTiered;

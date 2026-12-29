@@ -188,3 +188,41 @@ describe('perf-regression fingerprints (M6-32)', () => {
     expect(r.status).toBe('PASS');
   });
 });
+
+describe('perf-regression tiered per-file thresholds (M6-35)', () => {
+  const { fileTier, evaluatePerFileTiered } = require(path.join(__dirname, '../../scripts/perf-regression.js'));
+
+  test('fileTier boundaries', () => {
+    expect(fileTier(199).action).toBe('ignore');
+    expect(fileTier(200).action).toBe('record');
+    expect(fileTier(999).action).toBe('record');
+    expect(fileTier(1000).action).toBe('warn2');
+    expect(fileTier(4999).action).toBe('warn2');
+    expect(fileTier(5000).action).toBe('warn1');
+  });
+
+  test('<200ms never alarms even with a 200% jump', () => {
+    const r = evaluatePerFileTiered({ a: { ms_median: 100 } }, [{ a: 300 }, { a: 300 }]);
+    expect(r.alarms.length).toBe(0);
+  });
+
+  test('200ms–1s is record-only', () => {
+    const r = evaluatePerFileTiered({ a: { ms_median: 500 } }, [{ a: 700 }, { a: 700 }]);
+    expect(r.alarms.length).toBe(0);
+    expect(r.records.length).toBe(1);
+  });
+
+  test('1s–5s: single round >25% is not an alarm; two consecutive is', () => {
+    const single = evaluatePerFileTiered({ a: { ms_median: 2000 } }, [{ a: 2600 }, { a: 2000 }]);
+    expect(single.alarms.length).toBe(0);
+    const two = evaluatePerFileTiered({ a: { ms_median: 2000 } }, [{ a: 2600 }, { a: 2600 }]);
+    expect(two.alarms.length).toBe(1);
+    expect(two.alarms[0].rule).toMatch(/2 consecutive/);
+  });
+
+  test('>=5s: single round >15% alarms', () => {
+    const r = evaluatePerFileTiered({ a: { ms_median: 10000 } }, [{ a: 11600 }]);
+    expect(r.alarms.length).toBe(1);
+    expect(r.alarms[0].rule).toMatch(/single > 15%/);
+  });
+});
