@@ -1,0 +1,18 @@
+{
+ "file": "Kirigami/miyamotoTower (rebuildFaces)",
+ "ef_three_states": {
+  "internal_edge": "EF[i].length == 2 [f1,f2]",
+  "single_side_boundary": "EF[i].length == 1 [f1]",
+  "zero_face_edge": "current producer: [undefined]  (should be [] per A1 experiment)"
+ },
+ "consumers": [
+  {"line": 442, "where": "EV_FV_2_EF_FE producer", "note": "EF[i]=[F[c]] with both undefined -> [undefined]"},
+  {"line": 472, "where": "SF_map build", "note": "for (const f of EF[ei]) push -> undefined enters CF (A0 crash path)"},
+  {"line": 562, "where": "BF via SF", "note": "same pattern"},
+  {"line": 642, "where": "ExE_fill_BT", "note": "guard EF[e].length != 2 -> skips 0/1-face edges"},
+  {"line": 701, "where": "ExF_fill_BT", "note": "guard EF[e].length != 2 -> skips"},
+  {"line": 833, "where": "destructure [fi,fj] = EF[ei]", "note": "assumes 2-face edge"}
+ ],
+ "A3": "not executed (keep zero-face edge but block from SF_map) — equivalent effect to A1",
+ "status": "audit only"
+}

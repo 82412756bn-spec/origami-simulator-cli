@@ -1,0 +1,14 @@
+{
+ "file": "Kirigami/miyamotoTower (rebuildFaces)",
+ "generator": "ExF_fill_BT: when EF[e].length==2 ([f1,f2]) and ExF[e] has f3 not in {f1,f2}: if check_overlap([f1,f2],BI)!=1 -> tortilla_tortilla [f1,f2,f3,f3] -> type_F_2_pairs(2) = [[f1,f3],[f2,f3]]",
+ "instance": {
+  "edge": 138, "EV": [82, 83], "EF": [71, 113],
+  "BI_has_71_113": false,
+  "cells_with_112": {"cell119": [2,4,11,13,25,27,47,112,113], "cell694": [2,4,11,13,25,27,47,71,112]},
+  "f3": 112,
+  "missing_pairs": [[71, 112], [112, 71]]
+ },
+ "faces": {"71": [83, 82, 116, 106], "112": [82, 120, 85, 128], "113": [82, 83, 129, 120]},
+ "shared": {"71_112": "vertex 82 only (no shared edge)", "71_113": "vertex 82 (and 83?) see FV", "113_112": "edge 82-120?"},
+ "open_question": "whether tortilla_tortilla is valid for faces sharing only a vertex"
+}
