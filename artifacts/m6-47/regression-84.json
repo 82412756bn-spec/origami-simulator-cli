@@ -1,0 +1,72 @@
+{
+ "okNew": 2,
+ "okOld": 13,
+ "changed": [
+  {
+   "name": "Bases/boatBase",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "Bases/openSinkBase",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "Bases/pinwheelBase",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "Bases/squareBase",
+   "ok": false,
+   "err": "vf-undefined",
+   "oldOk": true
+  },
+  {
+   "name": "Bistable/curvedPleatSimple",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "Curved/Treble_Clef",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "Origami/flat_crane",
+   "ok": false,
+   "err": "assign-error",
+   "oldOk": true
+  },
+  {
+   "name": "PolygonUnfolding/cubeunwrapping",
+   "ok": false,
+   "err": "vf-undefined",
+   "oldOk": true
+  },
+  {
+   "name": "SimpleFolds/brochurefold",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "SimpleFolds/mapfold",
+   "ok": false,
+   "err": "face-edge-missing",
+   "oldOk": true
+  },
+  {
+   "name": "SimpleFolds/simpleVertex",
+   "ok": false,
+   "err": "vf-undefined",
+   "oldOk": true
+  }
+ ]
+}

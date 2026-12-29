@@ -1,0 +1,92 @@
+[
+ {
+  "file": "Curved_curvedcrease2",
+  "mode": "orig",
+  "F": 47,
+  "undefVf": 2,
+  "layerOrderOk": false,
+  "error": "vf-undefined",
+  "undefVfReported": 2,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Curved_curvedcrease2",
+  "mode": "keep",
+  "F": 48,
+  "undefVf": 0,
+  "layerOrderOk": false,
+  "error": "Cannot read properties of undefined (reading 'push')",
+  "undefVfReported": null,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Curved_curvedcrease2",
+  "mode": "diag",
+  "F": 47,
+  "undefVf": 2,
+  "layerOrderOk": false,
+  "error": "vf-undefined",
+  "undefVfReported": 2,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Polygami_polygamiCross",
+  "mode": "orig",
+  "F": 104,
+  "undefVf": 4,
+  "layerOrderOk": false,
+  "error": "vf-undefined",
+  "undefVfReported": 4,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Polygami_polygamiCross",
+  "mode": "keep",
+  "F": 105,
+  "undefVf": 0,
+  "layerOrderOk": false,
+  "error": "Cannot read properties of undefined (reading '1')",
+  "undefVfReported": null,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Polygami_polygamiCross",
+  "mode": "diag",
+  "F": 105,
+  "undefVf": 0,
+  "layerOrderOk": false,
+  "error": "Cannot read properties of undefined (reading '1')",
+  "undefVfReported": null,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Tessellations_langWedgeDoubleFaced",
+  "mode": "orig",
+  "F": 230,
+  "undefVf": 19,
+  "layerOrderOk": false,
+  "error": "vf-undefined",
+  "undefVfReported": 19,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Tessellations_langWedgeDoubleFaced",
+  "mode": "keep",
+  "F": 231,
+  "undefVf": 0,
+  "layerOrderOk": false,
+  "error": "precision-error",
+  "undefVfReported": null,
+  "hasFaceOrders": false
+ },
+ {
+  "file": "Tessellations_langWedgeDoubleFaced",
+  "mode": "diag",
+  "F": 230,
+  "undefVf": 19,
+  "layerOrderOk": false,
+  "error": "vf-undefined",
+  "undefVfReported": 19,
+  "hasFaceOrders": false
+ }
+]

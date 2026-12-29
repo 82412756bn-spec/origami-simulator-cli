@@ -1,0 +1,63 @@
+{
+ "file": "Kirigami/miyamotoTower",
+ "before": {
+  "V": 135,
+  "E": 272,
+  "F": 121
+ },
+ "after": {
+  "V": 143,
+  "E": 292,
+  "F": 144
+ },
+ "undefVf": [
+  37,
+  50,
+  110
+ ],
+ "coverageBefore": {
+  "37": [
+   10,
+   16,
+   31,
+   34,
+   54
+  ],
+  "50": [
+   20,
+   38,
+   45,
+   117
+  ],
+  "110": [
+   114
+  ]
+ },
+ "coverageAfter": {},
+ "report": {
+  "before": {
+   "missing": 16,
+   "degenerate": 0
+  },
+  "after": {
+   "missing": 0,
+   "degenerate": 0
+  },
+  "crossings": {
+   "detected": 8,
+   "split": 16,
+   "verticesAdded": 8,
+   "edgesBefore": 272,
+   "edgesAfter": 288
+  },
+  "tSplits": {
+   "splits": 4,
+   "edgesBefore": 288,
+   "edgesAfter": 292
+  },
+  "faces": 144
+ },
+ "dupEdges": 3,
+ "zeroLenEdges": 0,
+ "degenerateFaces": 0
+}
