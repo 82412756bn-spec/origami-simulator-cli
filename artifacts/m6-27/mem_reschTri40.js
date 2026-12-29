@@ -1,0 +1,22 @@
+'use strict';
+const fs = require('fs');
+const REPO = '/home/rayna/文档/origami-simulator-cli/';
+const pipeline = require(REPO + 'src/solver/defox/planarize-pipeline.js');
+const { planarizeLines } = require(REPO + 'src/solver/defox/planarize-bruteforce.js');
+const { normalizeFaces } = require(REPO + 'src/utils/normalize-faces');
+
+const fold = normalizeFaces(JSON.parse(fs.readFileSync('/tmp/hw84/Tessellations__reschTriTessellation.fold', 'utf8'))).foldData;
+const L = pipeline.foldToLines(fold);
+const scale = pipeline.bboxScale(L); const eps = scale * Math.pow(2, -20);
+const t0 = Date.now();
+const Lm = pipeline.mergeCollinear(L, eps);
+const [P, SP0] = planarizeLines(Lm, eps);
+let SP = SP0;
+SP = pipeline.repairSnap(P, SP, eps, scale).SP; SP = pipeline.dedupeEdges(SP).SP;
+SP = pipeline.sliverCollapse(P, SP, eps, scale, 2).SP; SP = pipeline.dedupeEdges(SP).SP;
+SP = pipeline.tSplit4(P, SP.map((e) => e.slice()), eps, scale, 40, 2 * eps).SP; SP = pipeline.dedupeEdges(SP).SP;
+SP = pipeline.splitInteriorHits(P, SP, eps, scale).SP; SP = pipeline.dedupeEdges(SP).SP;
+SP = pipeline.tSplit4(P, SP.map((e) => e.slice()), eps, scale, 40, 2 * eps).SP; SP = pipeline.dedupeEdges(SP).SP;
+SP = pipeline.repairTies(P, SP, eps).SP;
+const m = process.memoryUsage();
+console.log(JSON.stringify({ model: 'reschTriTessellation(maxIter=40)', ms: Date.now() - t0, rssMB: Math.round(m.rss / 1048576), heapMB: Math.round(m.heapUsed / 1048576), E: SP.length, V: P.length }));

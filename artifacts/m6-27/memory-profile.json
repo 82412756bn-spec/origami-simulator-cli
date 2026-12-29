@@ -1,0 +1,42 @@
+{
+  "miura-ori": [
+    {
+      "ms": 278,
+      "rssMB": 86,
+      "heapMB": 23
+    },
+    {
+      "ms": 278,
+      "rssMB": 91,
+      "heapMB": 9
+    },
+    {
+      "ms": 280,
+      "rssMB": 89,
+      "heapMB": 21
+    }
+  ],
+  "reschTriTessellation(maxIter=40)": [
+    {
+      "ms": 7581,
+      "rssMB": 120,
+      "heapMB": 30,
+      "E": 12128,
+      "V": 7902
+    },
+    {
+      "ms": 6918,
+      "rssMB": 123,
+      "heapMB": 41,
+      "E": 12128,
+      "V": 7902
+    },
+    {
+      "ms": 7664,
+      "rssMB": 133,
+      "heapMB": 11,
+      "E": 12128,
+      "V": 7902
+    }
+  ]
+}

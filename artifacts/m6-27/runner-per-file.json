@@ -1,0 +1,1014 @@
+{
+  "rule4=0": [
+    {
+      "file": "Tessellations__FTpoly7.fold",
+      "ms_median": 64877,
+      "tSplitTotal": 28,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__CircularPleat-antiFacet.fold",
+      "ms_median": 30650,
+      "tSplitTotal": 183,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "needsCollisions__rose.fold",
+      "ms_median": 26462,
+      "tSplitTotal": 46,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__hinges.fold",
+      "ms_median": 15424,
+      "tSplitTotal": 31,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Squaremaze__origamisimulator.fold",
+      "ms_median": 13038,
+      "tSplitTotal": 371,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Squaremaze__helloworld.fold",
+      "ms_median": 9647,
+      "tSplitTotal": 570,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanExdentedBoxes.fold",
+      "ms_median": 8614,
+      "tSplitTotal": 366,
+      "tSplit2Total": 2
+    },
+    {
+      "file": "Origami__6ptHypar-anti.fold",
+      "ms_median": 8447,
+      "tSplitTotal": 9,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__reschBarbell.fold",
+      "ms_median": 6890,
+      "tSplitTotal": 533,
+      "tSplit2Total": 5
+    },
+    {
+      "file": "Tessellations__HexTriFlatFoldableTess.fold",
+      "ms_median": 5839,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__reschTriTessellation.fold",
+      "ms_median": 5063,
+      "tSplitTotal": null,
+      "tSplit2Total": null
+    },
+    {
+      "file": "Polygami__polygami.fold",
+      "ms_median": 2780,
+      "tSplitTotal": 10,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langHoneycomb.fold",
+      "ms_median": 1852,
+      "tSplitTotal": 62,
+      "tSplit2Total": 1
+    },
+    {
+      "file": "Curved__HexSpiralTess.fold",
+      "ms_median": 978,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanStarsTriangles.fold",
+      "ms_median": 961,
+      "tSplitTotal": 448,
+      "tSplit2Total": 1
+    },
+    {
+      "file": "Kirigami__triPerfTess.fold",
+      "ms_median": 948,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__comet.fold",
+      "ms_median": 789,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__triangulations.fold",
+      "ms_median": 767,
+      "tSplitTotal": 3,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__shell14.fold",
+      "ms_median": 608,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__shell6.fold",
+      "ms_median": 544,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langHyperbolicLimit.fold",
+      "ms_median": 463,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langWedgeDoubleFaced.fold",
+      "ms_median": 413,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Origami_Sphere_16Flaps.fold",
+      "ms_median": 342,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__scale.fold",
+      "ms_median": 241,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__whirlpool.fold",
+      "ms_median": 235,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__waterbomb.fold",
+      "ms_median": 226,
+      "tSplitTotal": 127,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__cuts.fold",
+      "ms_median": 222,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__opacityExamples.fold",
+      "ms_median": 219,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__huffmanTower.fold",
+      "ms_median": 212,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Squaremaze__cross.fold",
+      "ms_median": 192,
+      "tSplitTotal": 8,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__geometricPopup.fold",
+      "ms_median": 184,
+      "tSplitTotal": 7,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanRectangularWeave.fold",
+      "ms_median": 180,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Improvisation-62.fold",
+      "ms_median": 168,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__miura-ori.fold",
+      "ms_median": 168,
+      "tSplitTotal": 1333,
+      "tSplit2Total": 2
+    },
+    {
+      "file": "doc__triangulationsCurved.fold",
+      "ms_median": 156,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__castlePopup.fold",
+      "ms_median": 120,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Sweet_Dreams_Opus_T-41.fold",
+      "ms_median": 115,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__MoosersTrainRigid-Gardner.fold",
+      "ms_median": 102,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Tri-Wing_Boomerang_Tiling.fold",
+      "ms_median": 95,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "needsCollisions__byu solar driven.fold",
+      "ms_median": 93,
+      "tSplitTotal": null,
+      "tSplit2Total": null
+    },
+    {
+      "file": "Tessellations__miura_sharpangle.fold",
+      "ms_median": 90,
+      "tSplitTotal": 352,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanExtrudedBoxes.fold",
+      "ms_median": 89,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__simplePatterns.fold",
+      "ms_median": 74,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__auxetic_triangle.fold",
+      "ms_median": 71,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanWaterbomb.fold",
+      "ms_median": 71,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__miyamotoTower.fold",
+      "ms_median": 70,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__housePopup.fold",
+      "ms_median": 70,
+      "tSplitTotal": 3,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langCardinal.fold",
+      "ms_median": 64,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Crossing_curves.fold",
+      "ms_median": 57,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Leafy_Opus_T-69.fold",
+      "ms_median": 51,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Polygami__polygamiCross.fold",
+      "ms_median": 51,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__hypar.fold",
+      "ms_median": 50,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Carved_Cylinder.fold",
+      "ms_median": 48,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langRattanWeave.fold",
+      "ms_median": 46,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langOvalTessellation.fold",
+      "ms_median": 45,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Treble_Clef.fold",
+      "ms_median": 35,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__flat_crane.fold",
+      "ms_median": 35,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langKnlDragon.fold",
+      "ms_median": 35,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__traditionalCrane.fold",
+      "ms_median": 34,
+      "tSplitTotal": 8,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langOrchid.fold",
+      "ms_median": 31,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Rotating_Star.fold",
+      "ms_median": 21,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__squaretwistManyAngles.fold",
+      "ms_median": 19,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__curvedcrease2.fold",
+      "ms_median": 12,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__popupSimple.fold",
+      "ms_median": 11,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__frogBase.fold",
+      "ms_median": 7,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__birdBase.fold",
+      "ms_median": 6,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__honeycombKiri.fold",
+      "ms_median": 6,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bistable__curvedPleatSimple.fold",
+      "ms_median": 5,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__wavy_pleats.fold",
+      "ms_median": 5,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__flappingBird.fold",
+      "ms_median": 4,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__randlettflappingbird.fold",
+      "ms_median": 4,
+      "tSplitTotal": 2,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__test.fold",
+      "ms_median": 4,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__boatBase.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__openSinkBase.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__airplane.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__singlesquaretwist.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__pinwheelBase.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__squareBase.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "PolygonUnfolding__cubeunwrapping.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__waterbombBase.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__brochurefold.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__mapfold.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__russianTriangle.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__simpleVertex.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    }
+  ],
+  "rule4=1": [
+    {
+      "file": "Tessellations__FTpoly7.fold",
+      "ms_median": 62559,
+      "tSplitTotal": 28,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__CircularPleat-antiFacet.fold",
+      "ms_median": 29562,
+      "tSplitTotal": 187,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "needsCollisions__rose.fold",
+      "ms_median": 28951,
+      "tSplitTotal": 51,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Squaremaze__origamisimulator.fold",
+      "ms_median": 16046,
+      "tSplitTotal": 372,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__hinges.fold",
+      "ms_median": 15789,
+      "tSplitTotal": 31,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__reschBarbell.fold",
+      "ms_median": 11161,
+      "tSplitTotal": 580,
+      "tSplit2Total": 6
+    },
+    {
+      "file": "Squaremaze__helloworld.fold",
+      "ms_median": 9860,
+      "tSplitTotal": 573,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanExdentedBoxes.fold",
+      "ms_median": 9395,
+      "tSplitTotal": 387,
+      "tSplit2Total": 2
+    },
+    {
+      "file": "Origami__6ptHypar-anti.fold",
+      "ms_median": 8636,
+      "tSplitTotal": 9,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__HexTriFlatFoldableTess.fold",
+      "ms_median": 6039,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__reschTriTessellation.fold",
+      "ms_median": 4843,
+      "tSplitTotal": null,
+      "tSplit2Total": null
+    },
+    {
+      "file": "Polygami__polygami.fold",
+      "ms_median": 2855,
+      "tSplitTotal": 10,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langHoneycomb.fold",
+      "ms_median": 1584,
+      "tSplitTotal": 76,
+      "tSplit2Total": 1
+    },
+    {
+      "file": "Tessellations__huffmanStarsTriangles.fold",
+      "ms_median": 1223,
+      "tSplitTotal": 489,
+      "tSplit2Total": 1
+    },
+    {
+      "file": "Kirigami__triPerfTess.fold",
+      "ms_median": 940,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__triangulations.fold",
+      "ms_median": 938,
+      "tSplitTotal": 3,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__HexSpiralTess.fold",
+      "ms_median": 894,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__comet.fold",
+      "ms_median": 726,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__shell6.fold",
+      "ms_median": 553,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__shell14.fold",
+      "ms_median": 540,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langHyperbolicLimit.fold",
+      "ms_median": 518,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langWedgeDoubleFaced.fold",
+      "ms_median": 411,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Origami_Sphere_16Flaps.fold",
+      "ms_median": 292,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__waterbomb.fold",
+      "ms_median": 245,
+      "tSplitTotal": 141,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__opacityExamples.fold",
+      "ms_median": 229,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__triangulationsCurved.fold",
+      "ms_median": 223,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__whirlpool.fold",
+      "ms_median": 220,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__huffmanTower.fold",
+      "ms_median": 216,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__miura-ori.fold",
+      "ms_median": 213,
+      "tSplitTotal": 1359,
+      "tSplit2Total": 2
+    },
+    {
+      "file": "Squaremaze__cross.fold",
+      "ms_median": 205,
+      "tSplitTotal": 8,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__scale.fold",
+      "ms_median": 202,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__geometricPopup.fold",
+      "ms_median": 201,
+      "tSplitTotal": 7,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "doc__cuts.fold",
+      "ms_median": 183,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanRectangularWeave.fold",
+      "ms_median": 173,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Improvisation-62.fold",
+      "ms_median": 153,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__castlePopup.fold",
+      "ms_median": 130,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__MoosersTrainRigid-Gardner.fold",
+      "ms_median": 122,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "needsCollisions__byu solar driven.fold",
+      "ms_median": 107,
+      "tSplitTotal": null,
+      "tSplit2Total": null
+    },
+    {
+      "file": "doc__simplePatterns.fold",
+      "ms_median": 105,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanExtrudedBoxes.fold",
+      "ms_median": 97,
+      "tSplitTotal": 1,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Tri-Wing_Boomerang_Tiling.fold",
+      "ms_median": 95,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Sweet_Dreams_Opus_T-41.fold",
+      "ms_median": 92,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__miura_sharpangle.fold",
+      "ms_median": 92,
+      "tSplitTotal": 353,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__housePopup.fold",
+      "ms_median": 90,
+      "tSplitTotal": 3,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__huffmanWaterbomb.fold",
+      "ms_median": 70,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__auxetic_triangle.fold",
+      "ms_median": 69,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langCardinal.fold",
+      "ms_median": 66,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__miyamotoTower.fold",
+      "ms_median": 63,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Leafy_Opus_T-69.fold",
+      "ms_median": 53,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Carved_Cylinder.fold",
+      "ms_median": 51,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Polygami__polygamiCross.fold",
+      "ms_median": 51,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Crossing_curves.fold",
+      "ms_median": 48,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__hypar.fold",
+      "ms_median": 47,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langKnlDragon.fold",
+      "ms_median": 47,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langRattanWeave.fold",
+      "ms_median": 47,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__langOvalTessellation.fold",
+      "ms_median": 43,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__flat_crane.fold",
+      "ms_median": 41,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__traditionalCrane.fold",
+      "ms_median": 40,
+      "tSplitTotal": 8,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__langOrchid.fold",
+      "ms_median": 31,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Treble_Clef.fold",
+      "ms_median": 27,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__Rotating_Star.fold",
+      "ms_median": 20,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__squaretwistManyAngles.fold",
+      "ms_median": 18,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__curvedcrease2.fold",
+      "ms_median": 15,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Popup__popupSimple.fold",
+      "ms_median": 13,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__birdBase.fold",
+      "ms_median": 7,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__frogBase.fold",
+      "ms_median": 7,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Kirigami__honeycombKiri.fold",
+      "ms_median": 5,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Tessellations__test.fold",
+      "ms_median": 5,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bistable__curvedPleatSimple.fold",
+      "ms_median": 4,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Curved__wavy_pleats.fold",
+      "ms_median": 4,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__flappingBird.fold",
+      "ms_median": 4,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__boatBase.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__airplane.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__randlettflappingbird.fold",
+      "ms_median": 3,
+      "tSplitTotal": 2,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Origami__singlesquaretwist.fold",
+      "ms_median": 3,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__openSinkBase.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__pinwheelBase.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__squareBase.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "PolygonUnfolding__cubeunwrapping.fold",
+      "ms_median": 2,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "Bases__waterbombBase.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__brochurefold.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__russianTriangle.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__simpleVertex.fold",
+      "ms_median": 1,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    },
+    {
+      "file": "SimpleFolds__mapfold.fold",
+      "ms_median": 0,
+      "tSplitTotal": 0,
+      "tSplit2Total": 0
+    }
+  ]
+}
