@@ -1,14 +1,14 @@
 {
   "rule4": "1",
   "success": 82,
-  "total_ms_median": 224909,
+  "total_ms_median": 222638,
   "tSplitTotal": 4681,
   "tSplit2Total": 12,
   "repairTiesPasses": 179,
   "repairTiesSplits": 7,
   "per_file": {
     "Bases__birdBase.fold": {
-      "ms_median": 8,
+      "ms_median": 11,
       "tSplitTotal": 0
     },
     "Bases__boatBase.fold": {
@@ -16,11 +16,11 @@
       "tSplitTotal": 0
     },
     "Bases__frogBase.fold": {
-      "ms_median": 10,
+      "ms_median": 7,
       "tSplitTotal": 0
     },
     "Bases__openSinkBase.fold": {
-      "ms_median": 3,
+      "ms_median": 2,
       "tSplitTotal": 0
     },
     "Bases__pinwheelBase.fold": {
@@ -40,11 +40,11 @@
       "tSplitTotal": 0
     },
     "Curved__Carved_Cylinder.fold": {
-      "ms_median": 57,
+      "ms_median": 72,
       "tSplitTotal": 0
     },
     "Curved__CircularPleat-antiFacet.fold": {
-      "ms_median": 29219,
+      "ms_median": 29135,
       "tSplitTotal": 187
     },
     "Curved__Crossing_curves.fold": {
@@ -52,59 +52,59 @@
       "tSplitTotal": 0
     },
     "Curved__HexSpiralTess.fold": {
-      "ms_median": 930,
+      "ms_median": 894,
       "tSplitTotal": 0
     },
     "Curved__Improvisation-62.fold": {
-      "ms_median": 164,
+      "ms_median": 147,
       "tSplitTotal": 0
     },
     "Curved__Leafy_Opus_T-69.fold": {
-      "ms_median": 50,
+      "ms_median": 55,
       "tSplitTotal": 0
     },
     "Curved__Origami_Sphere_16Flaps.fold": {
-      "ms_median": 288,
+      "ms_median": 304,
       "tSplitTotal": 0
     },
     "Curved__Rotating_Star.fold": {
-      "ms_median": 14,
+      "ms_median": 17,
       "tSplitTotal": 0
     },
     "Curved__Sweet_Dreams_Opus_T-41.fold": {
-      "ms_median": 94,
+      "ms_median": 103,
       "tSplitTotal": 0
     },
     "Curved__Treble_Clef.fold": {
-      "ms_median": 27,
+      "ms_median": 26,
       "tSplitTotal": 0
     },
     "Curved__Tri-Wing_Boomerang_Tiling.fold": {
-      "ms_median": 74,
+      "ms_median": 76,
       "tSplitTotal": 0
     },
     "Curved__comet.fold": {
-      "ms_median": 740,
+      "ms_median": 697,
       "tSplitTotal": 0
     },
     "Curved__curvedcrease2.fold": {
-      "ms_median": 12,
+      "ms_median": 11,
       "tSplitTotal": 0
     },
     "Curved__huffmanTower.fold": {
-      "ms_median": 199,
+      "ms_median": 209,
       "tSplitTotal": 1
     },
     "Curved__scale.fold": {
-      "ms_median": 262,
+      "ms_median": 200,
       "tSplitTotal": 1
     },
     "Curved__shell14.fold": {
-      "ms_median": 562,
+      "ms_median": 577,
       "tSplitTotal": 0
     },
     "Curved__shell6.fold": {
-      "ms_median": 541,
+      "ms_median": 556,
       "tSplitTotal": 0
     },
     "Curved__wavy_pleats.fold": {
@@ -112,7 +112,7 @@
       "tSplitTotal": 0
     },
     "Kirigami__auxetic_triangle.fold": {
-      "ms_median": 69,
+      "ms_median": 71,
       "tSplitTotal": 0
     },
     "Kirigami__honeycombKiri.fold": {
@@ -124,47 +124,47 @@
       "tSplitTotal": 0
     },
     "Kirigami__triPerfTess.fold": {
-      "ms_median": 894,
+      "ms_median": 889,
       "tSplitTotal": 0
     },
     "Origami__6ptHypar-anti.fold": {
-      "ms_median": 8939,
+      "ms_median": 8543,
       "tSplitTotal": 9
     },
     "Origami__MoosersTrainRigid-Gardner.fold": {
-      "ms_median": 153,
+      "ms_median": 120,
       "tSplitTotal": 0
     },
     "Origami__airplane.fold": {
-      "ms_median": 4,
+      "ms_median": 3,
       "tSplitTotal": 0
     },
     "Origami__flappingBird.fold": {
-      "ms_median": 5,
+      "ms_median": 6,
       "tSplitTotal": 0
     },
     "Origami__flat_crane.fold": {
-      "ms_median": 51,
+      "ms_median": 39,
       "tSplitTotal": 0
     },
     "Origami__hypar.fold": {
-      "ms_median": 46,
+      "ms_median": 44,
       "tSplitTotal": 0
     },
     "Origami__langCardinal.fold": {
-      "ms_median": 66,
+      "ms_median": 82,
       "tSplitTotal": 0
     },
     "Origami__langKnlDragon.fold": {
-      "ms_median": 37,
+      "ms_median": 39,
       "tSplitTotal": 0
     },
     "Origami__langOrchid.fold": {
-      "ms_median": 33,
+      "ms_median": 31,
       "tSplitTotal": 0
     },
     "Origami__randlettflappingbird.fold": {
-      "ms_median": 5,
+      "ms_median": 3,
       "tSplitTotal": 2
     },
     "Origami__singlesquaretwist.fold": {
@@ -172,39 +172,39 @@
       "tSplitTotal": 0
     },
     "Origami__squaretwistManyAngles.fold": {
-      "ms_median": 20,
+      "ms_median": 19,
       "tSplitTotal": 0
     },
     "Origami__traditionalCrane.fold": {
-      "ms_median": 43,
+      "ms_median": 39,
       "tSplitTotal": 8
     },
     "Polygami__polygami.fold": {
-      "ms_median": 2833,
+      "ms_median": 2831,
       "tSplitTotal": 10
     },
     "Polygami__polygamiCross.fold": {
-      "ms_median": 44,
+      "ms_median": 43,
       "tSplitTotal": 0
     },
     "PolygonUnfolding__cubeunwrapping.fold": {
-      "ms_median": 1,
+      "ms_median": 2,
       "tSplitTotal": 0
     },
     "Popup__castlePopup.fold": {
-      "ms_median": 123,
+      "ms_median": 94,
       "tSplitTotal": 0
     },
     "Popup__geometricPopup.fold": {
-      "ms_median": 197,
+      "ms_median": 166,
       "tSplitTotal": 7
     },
     "Popup__housePopup.fold": {
-      "ms_median": 91,
+      "ms_median": 65,
       "tSplitTotal": 3
     },
     "Popup__popupSimple.fold": {
-      "ms_median": 15,
+      "ms_median": 12,
       "tSplitTotal": 0
     },
     "SimpleFolds__brochurefold.fold": {
@@ -216,7 +216,7 @@
       "tSplitTotal": 0
     },
     "SimpleFolds__russianTriangle.fold": {
-      "ms_median": 1,
+      "ms_median": 0,
       "tSplitTotal": 0
     },
     "SimpleFolds__simpleVertex.fold": {
@@ -224,51 +224,51 @@
       "tSplitTotal": 0
     },
     "Squaremaze__cross.fold": {
-      "ms_median": 213,
+      "ms_median": 201,
       "tSplitTotal": 8
     },
     "Squaremaze__helloworld.fold": {
-      "ms_median": 10063,
+      "ms_median": 11174,
       "tSplitTotal": 573
     },
     "Squaremaze__origamisimulator.fold": {
-      "ms_median": 18337,
+      "ms_median": 18140,
       "tSplitTotal": 372
     },
     "Tessellations__FTpoly7.fold": {
-      "ms_median": 66751,
+      "ms_median": 65914,
       "tSplitTotal": 28
     },
     "Tessellations__HexTriFlatFoldableTess.fold": {
-      "ms_median": 5623,
+      "ms_median": 6321,
       "tSplitTotal": 0
     },
     "Tessellations__huffmanExdentedBoxes.fold": {
-      "ms_median": 9430,
+      "ms_median": 9016,
       "tSplitTotal": 387
     },
     "Tessellations__huffmanExtrudedBoxes.fold": {
-      "ms_median": 102,
+      "ms_median": 97,
       "tSplitTotal": 1
     },
     "Tessellations__huffmanRectangularWeave.fold": {
-      "ms_median": 166,
+      "ms_median": 181,
       "tSplitTotal": 0
     },
     "Tessellations__huffmanStarsTriangles.fold": {
-      "ms_median": 1270,
+      "ms_median": 1337,
       "tSplitTotal": 489
     },
     "Tessellations__huffmanWaterbomb.fold": {
-      "ms_median": 62,
+      "ms_median": 67,
       "tSplitTotal": 0
     },
     "Tessellations__langHoneycomb.fold": {
-      "ms_median": 1724,
+      "ms_median": 1485,
       "tSplitTotal": 76
     },
     "Tessellations__langHyperbolicLimit.fold": {
-      "ms_median": 479,
+      "ms_median": 484,
       "tSplitTotal": 0
     },
     "Tessellations__langOvalTessellation.fold": {
@@ -276,69 +276,69 @@
       "tSplitTotal": 0
     },
     "Tessellations__langRattanWeave.fold": {
-      "ms_median": 53,
+      "ms_median": 47,
       "tSplitTotal": 0
     },
     "Tessellations__langWedgeDoubleFaced.fold": {
-      "ms_median": 482,
+      "ms_median": 425,
       "tSplitTotal": 0
     },
     "Tessellations__miura-ori.fold": {
-      "ms_median": 233,
+      "ms_median": 220,
       "tSplitTotal": 1359
     },
     "Tessellations__miura_sharpangle.fold": {
-      "ms_median": 121,
+      "ms_median": 136,
       "tSplitTotal": 353
     },
     "Tessellations__reschBarbell.fold": {
-      "ms_median": 11689,
+      "ms_median": 12168,
       "tSplitTotal": 580
     },
     "Tessellations__reschTriTessellation.fold": {
-      "ms_median": 4991
+      "ms_median": 4780
     },
     "Tessellations__test.fold": {
-      "ms_median": 5,
+      "ms_median": 4,
       "tSplitTotal": 0
     },
     "Tessellations__waterbomb.fold": {
-      "ms_median": 280,
+      "ms_median": 257,
       "tSplitTotal": 141
     },
     "Tessellations__whirlpool.fold": {
-      "ms_median": 215,
+      "ms_median": 213,
       "tSplitTotal": 0
     },
     "doc__cuts.fold": {
-      "ms_median": 203,
+      "ms_median": 197,
       "tSplitTotal": 1
     },
     "doc__hinges.fold": {
-      "ms_median": 15708,
+      "ms_median": 16161,
       "tSplitTotal": 31
     },
     "doc__opacityExamples.fold": {
-      "ms_median": 240,
+      "ms_median": 253,
       "tSplitTotal": 0
     },
     "doc__simplePatterns.fold": {
-      "ms_median": 88,
+      "ms_median": 54,
       "tSplitTotal": 0
     },
     "doc__triangulations.fold": {
-      "ms_median": 795,
+      "ms_median": 845,
       "tSplitTotal": 3
     },
     "doc__triangulationsCurved.fold": {
-      "ms_median": 185,
+      "ms_median": 164,
       "tSplitTotal": 0
     },
     "needsCollisions__byu solar driven.fold": {
-      "ms_median": 90
+      "ms_median": 107
     },
     "needsCollisions__rose.fold": {
-      "ms_median": 29101,
+      "ms_median": 28002,
       "tSplitTotal": 51
     }
   },
@@ -348,9 +348,9 @@
     "aggregation": "median",
     "rule4": "1",
     "mode": "FULL_BENCHMARK",
-    "timestamp": "2026-12-29T12:13:07.766Z",
+    "timestamp": "2026-12-29T12:51:04.827Z",
     "corpusFingerprint": "40af17220a5aabe189eeab842854e2b60bb1daee",
-    "gitCommit": "36ce1b858128d2c4c97fc3ff680a6f80070a810d",
+    "gitCommit": "afff057e25a68d3632b311803f37af6a09dba314",
     "version": "2.181.0",
     "node": "v20.20.2",
     "platform": "linux",
