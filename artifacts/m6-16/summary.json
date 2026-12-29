@@ -1,0 +1,67 @@
+{
+  "A": {
+    "A0": {
+      "V": 7566,
+      "E": 11680,
+      "faces": 3768,
+      "ties": 178,
+      "zero": 0,
+      "dup": 0,
+      "deg694": 8,
+      "deg1005": 3,
+      "iters": 23,
+      "total": 16636,
+      "converged": true
+    },
+    "A1": {
+      "V": 7566,
+      "E": 13915,
+      "faces": 5475,
+      "ties": 276,
+      "zero": 0,
+      "dup": 0,
+      "deg694": 9,
+      "deg1005": 3,
+      "iters": 18,
+      "total": 9609,
+      "converged": true
+    },
+    "A2": {
+      "V": 7566,
+      "E": 13381,
+      "faces": 5067,
+      "ties": 251,
+      "zero": 0,
+      "dup": 0,
+      "deg694": 9,
+      "deg1005": 3,
+      "iters": 18,
+      "total": 10858,
+      "converged": true
+    }
+  },
+  "B": {
+    "B0": {
+      "V": 7844,
+      "E": 12128,
+      "faces": 4282,
+      "ties": 0,
+      "zero": 15,
+      "dup": 0,
+      "deg694": 0,
+      "deg1005": 6,
+      "passes": 139
+    },
+    "B1": {
+      "V": 7844,
+      "E": 12128,
+      "faces": 4282,
+      "ties": 0,
+      "zero": 15,
+      "dup": 0,
+      "deg694": 5,
+      "deg1005": 0,
+      "passes": 139
+    }
+  }
+}

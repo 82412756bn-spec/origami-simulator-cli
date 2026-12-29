@@ -1,0 +1,28 @@
+{
+  "sensitive": 25,
+  "extraHits": 48,
+  "classByThr": {
+    "1": {
+      "NEAR_ENDPOINT_CROSSING": 32,
+      "PROPER_CROSSING": 16
+    },
+    "0.01": {
+      "PROPER_CROSSING": 48
+    },
+    "0.05": {
+      "PROPER_CROSSING": 48
+    },
+    "0.1": {
+      "NEAR_ENDPOINT_CROSSING": 4,
+      "PROPER_CROSSING": 44
+    },
+    "0.25": {
+      "NEAR_ENDPOINT_CROSSING": 10,
+      "PROPER_CROSSING": 38
+    },
+    "0.5": {
+      "NEAR_ENDPOINT_CROSSING": 21,
+      "PROPER_CROSSING": 27
+    }
+  }
+}

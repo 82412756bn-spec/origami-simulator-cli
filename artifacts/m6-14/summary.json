@@ -1,0 +1,53 @@
+{
+  "stages": [
+    {
+      "tag": "after planarizeLines",
+      "V": 7566,
+      "E": 15983,
+      "has694": true,
+      "deg694": 2
+    },
+    {
+      "tag": "after repairSnap",
+      "V": 7566,
+      "E": 16600,
+      "has694": true,
+      "deg694": 2
+    },
+    {
+      "tag": "after sliverCollapse",
+      "V": 7566,
+      "E": 15964,
+      "has694": true,
+      "deg694": 2
+    },
+    {
+      "tag": "after tSplit4#1",
+      "V": 7566,
+      "E": 11680,
+      "has694": true,
+      "deg694": 8
+    },
+    {
+      "tag": "after splitInteriorHits",
+      "V": 7902,
+      "E": 12368,
+      "has694": true,
+      "deg694": 8
+    },
+    {
+      "tag": "after tSplit4#2",
+      "V": 7902,
+      "E": 12313,
+      "has694": true,
+      "deg694": 8
+    },
+    {
+      "tag": "after repairTies",
+      "V": 7902,
+      "E": 12128,
+      "has694": true,
+      "deg694": 0
+    }
+  ]
+}

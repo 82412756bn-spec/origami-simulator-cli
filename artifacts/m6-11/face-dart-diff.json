@@ -1,0 +1,302 @@
+[
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-x",
+      0.01
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-x",
+      0.05
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-x",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-x",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "+y",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4332,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-y",
+      0.01
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 2
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-y",
+      0.05
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-y",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 2
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-y",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 3,
+    "mergedOrbits": 2
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "+n",
+      0.01
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "+n",
+      0.05
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "+n",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "+n",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 3,
+    "mergedOrbits": 3
+  },
+  {
+    "sample": [
+      "E2-1",
+      1005,
+      "-n",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4332,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "+x",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "+x",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "+y",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "+y",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "-n",
+      0.05
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "-n",
+      0.1
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-1",
+      7702,
+      "-n",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4329,
+    "splitOrbits": 2,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-2",
+      5205,
+      "-x",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 0,
+    "mergedOrbits": 1
+  },
+  {
+    "sample": [
+      "E2-2",
+      5205,
+      "+n",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 4,
+    "mergedOrbits": 5
+  },
+  {
+    "sample": [
+      "E2-2",
+      7863,
+      "+x",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 4,
+    "mergedOrbits": 5
+  },
+  {
+    "sample": [
+      "E2-2",
+      7863,
+      "-n",
+      0.25
+    ],
+    "baseFaces": 4328,
+    "curFaces": 4327,
+    "splitOrbits": 4,
+    "mergedOrbits": 5
+  }
+]

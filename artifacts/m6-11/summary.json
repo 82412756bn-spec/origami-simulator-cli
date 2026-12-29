@@ -1,0 +1,11 @@
+{
+  "total": 25,
+  "ID_ONLY": 0,
+  "CLUSTER_SPLIT": 21,
+  "CLUSTER_MERGE": 4,
+  "TRUE_ADJACENCY_CHANGE": 25,
+  "TRUE_ROTATION_CHANGE": 0,
+  "tieCausal": 12,
+  "zeroCausal": 20,
+  "faceDartReassign": 25
+}

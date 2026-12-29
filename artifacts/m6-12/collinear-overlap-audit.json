@@ -1,0 +1,10 @@
+{
+  "canonical": {
+    "sinAngle": 2.334e-13,
+    "angleDeg": 0,
+    "overlapLen_eps": 2.98,
+    "L1_eps": 3,
+    "L2_eps": 6.5
+  },
+  "shorts": []
+}

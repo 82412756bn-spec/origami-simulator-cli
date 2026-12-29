@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "E2-1": {
+      "vertices": 7905,
+      "edges": 12319,
+      "darts": 24638,
+      "twinOk": true,
+      "faces": 4328,
+      "orbits": 4328,
+      "ties": 190,
+      "dup": 0,
+      "zero": 15,
+      "inter": 0,
+      "newVertices": [
+        {
+          "v": 7902,
+          "rot": [
+            6729,
+            338,
+            7702,
+            1005
+          ]
+        },
+        {
+          "v": 7903,
+          "rot": [
+            7904,
+            3443,
+            5205,
+            7863
+          ]
+        },
+        {
+          "v": 7904,
+          "rot": [
+            4414,
+            3578,
+            7903,
+            7863
+          ]
+        }
+      ]
+    },
+    "E2-2": {
+      "vertices": 7905,
+      "edges": 12319,
+      "darts": 24638,
+      "twinOk": true,
+      "faces": 4328,
+      "orbits": 4328,
+      "ties": 190,
+      "dup": 0,
+      "zero": 15,
+      "inter": 0,
+      "newVertices": [
+        {
+          "v": 7902,
+          "rot": [
+            6729,
+            338,
+            7702,
+            1005
+          ]
+        },
+        {
+          "v": 7903,
+          "rot": [
+            7904,
+            3443,
+            5205,
+            7863
+          ]
+        },
+        {
+          "v": 7904,
+          "rot": [
+            4414,
+            3578,
+            7903,
+            7863
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "E2-1": {
+      "total": 96,
+      "facesChange": 21,
+      "tieChange": 10,
+      "dupGt0": 0,
+      "zeroChange": 16,
+      "interChange": 0,
+      "facesDist": {
+        "4327": 11,
+        "4328": 75,
+        "4329": 8,
+        "4332": 2
+      },
+      "lostCrossings": 0
+    },
+    "E2-2": {
+      "total": 120,
+      "facesChange": 4,
+      "tieChange": 0,
+      "dupGt0": 0,
+      "zeroChange": 4,
+      "interChange": 0,
+      "facesDist": {
+        "4327": 4,
+        "4328": 116
+      },
+      "lostCrossings": 0
+    }
+  }
+}

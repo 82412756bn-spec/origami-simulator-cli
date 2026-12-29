@@ -1,0 +1,89 @@
+{
+  "vertex": 694,
+  "u": [
+    0.8121730902516962,
+    -0.5834165505631548
+  ],
+  "intervals": [
+    {
+      "w": 6928,
+      "proj_eps": -5.28,
+      "perp_eps": 0,
+      "len_eps": 5.3,
+      "interval": [
+        0,
+        -5.28
+      ]
+    },
+    {
+      "w": 6959,
+      "proj_eps": -1.98,
+      "perp_eps": 0,
+      "len_eps": 2,
+      "interval": [
+        0,
+        -1.98
+      ]
+    },
+    {
+      "w": 1005,
+      "proj_eps": 1.5,
+      "perp_eps": 0,
+      "len_eps": 1.5,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 6730,
+      "proj_eps": 2.98,
+      "perp_eps": 0,
+      "len_eps": 3,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 6872,
+      "proj_eps": 6.5,
+      "perp_eps": 0,
+      "len_eps": 6.5,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 7704,
+      "proj_eps": 9.73,
+      "perp_eps": 1.168,
+      "len_eps": 9.8,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 7703,
+      "proj_eps": 22.22,
+      "perp_eps": 2.415,
+      "len_eps": 22.4,
+      "interval": [
+        0,
+        0
+      ]
+    },
+    {
+      "w": 7702,
+      "proj_eps": 27.52,
+      "perp_eps": 2.943,
+      "len_eps": 27.7,
+      "interval": [
+        0,
+        0
+      ]
+    }
+  ]
+}

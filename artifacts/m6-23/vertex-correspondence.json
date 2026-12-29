@@ -1,0 +1,3 @@
+{
+  "note": "same P base; no id renumbering since both start from same sliver state and no new vertices created by tSplit4"
+}
