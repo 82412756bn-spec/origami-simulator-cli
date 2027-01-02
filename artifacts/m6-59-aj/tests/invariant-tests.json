@@ -1,0 +1,121 @@
+{
+ "phase": "M6-59-AJ/invariants",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AI frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 538,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AJ1 525 clusters with composition 289/22/214",
+   "pass": true,
+   "detail": {
+    "endpoint_only": 289,
+    "mixed": 214,
+    "intersection_only": 22
+   }
+  },
+  {
+   "name": "AJ2 class counts sum 525",
+   "pass": true,
+   "detail": {
+    "same_event_repeated_records": 289,
+    "evidence_insufficient_to_distinguish": 40,
+    "multiple_independent_events_coincident": 196
+   }
+  },
+  {
+   "name": "AJ3 merge counts sum 525",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "name": "AJ3 merge matrix distinguishes identity/topology/fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AJ4 fail-closed partial status",
+   "pass": true,
+   "detail": "MULTI_SOURCE_MERGE_ELIGIBILITY_PARTIALLY_CLASSIFIED_FAIL_CLOSED"
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

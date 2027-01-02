@@ -1,0 +1,252 @@
+{
+ "phase": "M6-59-BD/BD2",
+ "components_total": 9,
+ "events_total": 86,
+ "coherence_class_counts": {
+  "MIXED_PROVENANCE_CLUSTERS": 1,
+  "COHERENT_SHARED_SOURCE_LINES": 5,
+  "GRAPH_ONLY_NO_SHARED_SOURCE": 2,
+  "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE": 1
+ },
+ "coherence_class_event_counts": {
+  "MIXED_PROVENANCE_CLUSTERS": 32,
+  "COHERENT_SHARED_SOURCE_LINES": 36,
+  "GRAPH_ONLY_NO_SHARED_SOURCE": 11,
+  "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE": 7
+ },
+ "coherence_components": [
+  {
+   "component": 1,
+   "class": "MIXED_PROVENANCE_CLUSTERS",
+   "events": 32,
+   "nodes": [
+    62,
+    2272,
+    3456,
+    7628
+   ],
+   "provenance_clusters": 2,
+   "p_count": 2
+  },
+  {
+   "component": 2,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "events": 19,
+   "nodes": [
+    2599,
+    3034,
+    3775
+   ],
+   "provenance_clusters": 1,
+   "p_count": 0
+  },
+  {
+   "component": 3,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "events": 10,
+   "nodes": [
+    427,
+    6011
+   ],
+   "provenance_clusters": 2,
+   "p_count": 1
+  },
+  {
+   "component": 4,
+   "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "events": 7,
+   "nodes": [
+    50,
+    682
+   ],
+   "provenance_clusters": 1,
+   "p_count": 2
+  },
+  {
+   "component": 5,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "events": 7,
+   "nodes": [
+    602,
+    1789,
+    2372
+   ],
+   "provenance_clusters": 1,
+   "p_count": 1
+  },
+  {
+   "component": 6,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "events": 7,
+   "nodes": [
+    2742,
+    3836
+   ],
+   "provenance_clusters": 1,
+   "p_count": 1
+  },
+  {
+   "component": 7,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "events": 2,
+   "nodes": [
+    2627,
+    5097
+   ],
+   "provenance_clusters": 1,
+   "p_count": 0
+  },
+  {
+   "component": 8,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "events": 1,
+   "nodes": [
+    850,
+    1839
+   ],
+   "provenance_clusters": 1,
+   "p_count": 0
+  },
+  {
+   "component": 9,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "events": 1,
+   "nodes": [
+    97,
+    11764
+   ],
+   "provenance_clusters": 2,
+   "p_count": 1
+  }
+ ],
+ "graph_only_or_mixed_event_count": 43,
+ "partial_event_count": 7,
+ "coherent_event_count": 36,
+ "final_P_identities_total": 8,
+ "components_with_P": [
+  {
+   "component": 1,
+   "p_count": 2,
+   "Ps": [
+    11182,
+    11181
+   ]
+  },
+  {
+   "component": 3,
+   "p_count": 1,
+   "Ps": [
+    6372
+   ]
+  },
+  {
+   "component": 4,
+   "p_count": 2,
+   "Ps": [
+    8712,
+    8711
+   ]
+  },
+  {
+   "component": 5,
+   "p_count": 1,
+   "Ps": [
+    1959
+   ]
+  },
+  {
+   "component": 6,
+   "p_count": 1,
+   "Ps": [
+    11308
+   ]
+  },
+  {
+   "component": 9,
+   "p_count": 1,
+   "Ps": [
+    11165
+   ]
+  }
+ ],
+ "components_without_P": [
+  2,
+  7,
+  8
+ ],
+ "P_identity_pairs": [
+  {
+   "component": 1,
+   "id": 62,
+   "final_P": 11182,
+   "phase": "line_endpoint",
+   "incident_SP": 2,
+   "incident_faces": 4,
+   "cells_via_FC": 3180
+  },
+  {
+   "component": 1,
+   "id": 7628,
+   "final_P": 11181,
+   "phase": "intersection",
+   "incident_SP": 3,
+   "incident_faces": 4,
+   "cells_via_FC": 3180
+  },
+  {
+   "component": 3,
+   "id": 427,
+   "final_P": 6372,
+   "phase": "line_endpoint",
+   "incident_SP": 4,
+   "incident_faces": 4,
+   "cells_via_FC": 2552
+  },
+  {
+   "component": 4,
+   "id": 50,
+   "final_P": 8712,
+   "phase": "line_endpoint",
+   "incident_SP": 3,
+   "incident_faces": 8,
+   "cells_via_FC": 1228
+  },
+  {
+   "component": 4,
+   "id": 682,
+   "final_P": 8711,
+   "phase": "intersection",
+   "incident_SP": 7,
+   "incident_faces": 8,
+   "cells_via_FC": 1228
+  },
+  {
+   "component": 5,
+   "id": 602,
+   "final_P": 1959,
+   "phase": "intersection",
+   "incident_SP": 3,
+   "incident_faces": 3,
+   "cells_via_FC": 550
+  },
+  {
+   "component": 6,
+   "id": 3836,
+   "final_P": 11308,
+   "phase": "intersection",
+   "incident_SP": 3,
+   "incident_faces": 2,
+   "cells_via_FC": 3166
+  },
+  {
+   "component": 9,
+   "id": 97,
+   "final_P": 11165,
+   "phase": "line_endpoint",
+   "incident_SP": 4,
+   "incident_faces": 4,
+   "cells_via_FC": 2385
+  }
+ ],
+ "conclusion": "Component provenance is heterogeneous. Only 5 components (36 events) are coherent shared-source-line clusters; component1 is mixed (32 events), component3/9 are graph-only (11 events), component4 is partial shared-line different-phase (7 events). Graph connectivity in BC is therefore not equivalent to provenance coherence and must not be collapsed into a single canonical identity."
+}

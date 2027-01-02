@@ -1,0 +1,95 @@
+{
+ "phase": "M6-59-N/N3",
+ "unresolved_count": 7,
+ "items": [
+  {
+   "semantic_id": "U-SELFINTERSECT-GEOMETRY",
+   "known_facts": "FaceHealth self-intersect invalid; geometry relation only sampling-estimate ambiguous (65,926 constraints; exact proof 0)",
+   "missing_evidence": "exact simple-polygon decomposition/higher precision",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "quarantine (with geometry unresolved flag)",
+   "forbidden_transitions": [
+    "quarantine -> admit",
+    "FaceHealth invalid -> geometry fact false auto-reject"
+   ]
+  },
+  {
+   "semantic_id": "U-FACEHEALTH-GEOM-OVERLAP",
+   "known_facts": "M3 3,746 shared underlying cause (zero-area), 2,814 geometry derived from FaceHealth (sliver), 467 causal unknown",
+   "missing_evidence": "causal policy confirmation; no label co-occurrence inference",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "quarantine",
+   "forbidden_transitions": [
+    "shared -> double count as two independent invalidations",
+    "unknown -> inferred causal direction"
+   ]
+  },
+  {
+   "semantic_id": "U-EPS-SENSITIVE",
+   "known_facts": "flat_crane edge104/face8 proper-crossing eps<=1e-2, endpoint-touch eps=0.1; contradiction depends on it",
+   "missing_evidence": "independent eps-sensitive policy; exact intersection/precision analysis",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "review_required, keep all 4 eps classes",
+   "forbidden_transitions": [
+    "erase smaller-eps proper-crossing",
+    "auto admit"
+   ]
+  },
+  {
+   "semantic_id": "U-STRICT-INSIDE",
+   "known_facts": "7,259 unique constraints with strict-inside premise; exact edge measure but semantics undecided",
+   "missing_evidence": "type1/type2 semantic approval",
+   "geometry_oracle_needed": false,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "review_required",
+   "forbidden_transitions": [
+    "strict-inside -> proper-crossing",
+    "auto admit"
+   ]
+  },
+  {
+   "semantic_id": "U-BOUNDARY-ENDPOINT",
+   "known_facts": "boundary-touch 129 constraints + endpoint-touch/related labels; contact relations kept distinct",
+   "missing_evidence": "type-specific boundary/endpoint semantics",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "reject or quarantine per health/derived; review if semantics needed",
+   "forbidden_transitions": [
+    "boundary/endpoint -> proper-crossing"
+   ]
+  },
+  {
+   "semantic_id": "U-FOLDED-AREA",
+   "known_facts": "F6 folded-area-inconsistent 549 faces; Polygami 121-133 and shell6 958 area ratios 1.85e-5/6477",
+   "missing_evidence": "unit/triangulation/area-definition validation; FaceHealth policy",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "quarantine pending review",
+   "forbidden_transitions": [
+    "folded-area-inconsistent -> valid without proof",
+    "auto admit"
+   ]
+  },
+  {
+   "semantic_id": "U-CAUSAL-UNKNOWN-467",
+   "known_facts": "M3 467 constraints with geometry + FaceHealth labels but no explicit causal evidence",
+   "missing_evidence": "causal evidence beyond label co-occurrence",
+   "geometry_oracle_needed": true,
+   "topology_validation_needed": false,
+   "manual_semantics_needed": true,
+   "allowed_shadow_decision": "quarantine with causal_unknown unresolved tag",
+   "forbidden_transitions": [
+    "co-occurrence -> independent causal reject"
+   ]
+  }
+ ]
+}

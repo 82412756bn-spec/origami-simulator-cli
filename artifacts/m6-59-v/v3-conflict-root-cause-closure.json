@@ -1,0 +1,411 @@
+{
+ "phase": "M6-59-V/V3",
+ "conflict_faces": 8,
+ "all_have_micro_segment": true,
+ "all_have_duplicate_face_incidence": true,
+ "valid_simple_conflict_faces": [
+  45,
+  46,
+  48,
+  58,
+  61,
+  64
+ ],
+ "self_intersect_conflict_faces": [
+  1,
+  104
+ ],
+ "faces": [
+  {
+   "face": 1,
+   "face_health": "self-intersecting",
+   "face_simple": false,
+   "conflict_core_length": 2,
+   "core_nodes": [
+    203,
+    3516,
+    203
+   ],
+   "core_edges": [
+    {
+     "from": 203,
+     "to": 3516,
+     "seg": 3425,
+     "toggle": 0,
+     "segment_length": 155.52191504478893,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 3516,
+     "to": 203,
+     "seg": 3455,
+     "toggle": 1,
+     "segment_length": 0.09697830420238467,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 0.09697830420238467,
+   "micro_segment_segs": [
+    3455
+   ],
+   "duplicate_face_segs": [
+    3455
+   ],
+   "min_core_cell_area": 14.211066711694002,
+   "primary_root_cause": "near_degenerate_micro_segment_parallel_boundary_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 45,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 3,
+   "core_nodes": [
+    8923,
+    9594,
+    5764,
+    8923
+   ],
+   "core_edges": [
+    {
+     "from": 8923,
+     "to": 9594,
+     "seg": 17399,
+     "toggle": 0,
+     "segment_length": 0.399058419399632,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9594,
+     "to": 5764,
+     "seg": 17404,
+     "toggle": 0,
+     "segment_length": 0.23035776984165923,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 5764,
+     "to": 8923,
+     "seg": 17403,
+     "toggle": 1,
+     "segment_length": 3.6197067056845726e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.6197067056845726e-8,
+   "micro_segment_segs": [
+    17403
+   ],
+   "duplicate_face_segs": [
+    17403
+   ],
+   "min_core_cell_area": 0.022999949753284454,
+   "primary_root_cause": "near_degenerate_micro_segment_triangle_cycle_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 46,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 3,
+   "core_nodes": [
+    8923,
+    9594,
+    5764,
+    8923
+   ],
+   "core_edges": [
+    {
+     "from": 8923,
+     "to": 9594,
+     "seg": 17399,
+     "toggle": 0,
+     "segment_length": 0.399058419399632,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9594,
+     "to": 5764,
+     "seg": 17404,
+     "toggle": 0,
+     "segment_length": 0.23035776984165923,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 5764,
+     "to": 8923,
+     "seg": 17403,
+     "toggle": 1,
+     "segment_length": 3.6197067056845726e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.6197067056845726e-8,
+   "micro_segment_segs": [
+    17403
+   ],
+   "duplicate_face_segs": [
+    17403
+   ],
+   "min_core_cell_area": 0.022999949753284454,
+   "primary_root_cause": "near_degenerate_micro_segment_triangle_cycle_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 48,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 2,
+   "core_nodes": [
+    1485,
+    9709,
+    1485
+   ],
+   "core_edges": [
+    {
+     "from": 1485,
+     "to": 9709,
+     "seg": 22226,
+     "toggle": 0,
+     "segment_length": 0.19214266747307776,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9709,
+     "to": 1485,
+     "seg": 22225,
+     "toggle": 1,
+     "segment_length": 3.1535822240135364e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.1535822240135364e-8,
+   "micro_segment_segs": [
+    22225
+   ],
+   "duplicate_face_segs": [
+    22225
+   ],
+   "min_core_cell_area": 0.01914002001285553,
+   "primary_root_cause": "near_degenerate_micro_segment_parallel_boundary_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 58,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 2,
+   "core_nodes": [
+    1485,
+    9709,
+    1485
+   ],
+   "core_edges": [
+    {
+     "from": 1485,
+     "to": 9709,
+     "seg": 22226,
+     "toggle": 0,
+     "segment_length": 0.19214266747307776,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9709,
+     "to": 1485,
+     "seg": 22225,
+     "toggle": 1,
+     "segment_length": 3.1535822240135364e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.1535822240135364e-8,
+   "micro_segment_segs": [
+    22225
+   ],
+   "duplicate_face_segs": [
+    22225
+   ],
+   "min_core_cell_area": 0.01914002001285553,
+   "primary_root_cause": "near_degenerate_micro_segment_parallel_boundary_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 61,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 3,
+   "core_nodes": [
+    8923,
+    9594,
+    5764,
+    8923
+   ],
+   "core_edges": [
+    {
+     "from": 8923,
+     "to": 9594,
+     "seg": 17399,
+     "toggle": 0,
+     "segment_length": 0.399058419399632,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9594,
+     "to": 5764,
+     "seg": 17404,
+     "toggle": 0,
+     "segment_length": 0.23035776984165923,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 5764,
+     "to": 8923,
+     "seg": 17403,
+     "toggle": 1,
+     "segment_length": 3.6197067056845726e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.6197067056845726e-8,
+   "micro_segment_segs": [
+    17403
+   ],
+   "duplicate_face_segs": [
+    17403
+   ],
+   "min_core_cell_area": 0.022999949753284454,
+   "primary_root_cause": "near_degenerate_micro_segment_triangle_cycle_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 64,
+   "face_health": "valid",
+   "face_simple": true,
+   "conflict_core_length": 3,
+   "core_nodes": [
+    8923,
+    9594,
+    5764,
+    8923
+   ],
+   "core_edges": [
+    {
+     "from": 8923,
+     "to": 9594,
+     "seg": 17399,
+     "toggle": 0,
+     "segment_length": 0.399058419399632,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 9594,
+     "to": 5764,
+     "seg": 17404,
+     "toggle": 0,
+     "segment_length": 0.23035776984165923,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 5764,
+     "to": 8923,
+     "seg": 17403,
+     "toggle": 1,
+     "segment_length": 3.6197067056845726e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 3.6197067056845726e-8,
+   "micro_segment_segs": [
+    17403
+   ],
+   "duplicate_face_segs": [
+    17403
+   ],
+   "min_core_cell_area": 0.022999949753284454,
+   "primary_root_cause": "near_degenerate_micro_segment_triangle_cycle_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  },
+  {
+   "face": 104,
+   "face_health": "self-intersecting",
+   "face_simple": false,
+   "conflict_core_length": 3,
+   "core_nodes": [
+    6259,
+    8,
+    10483,
+    6259
+   ],
+   "core_edges": [
+    {
+     "from": 6259,
+     "to": 8,
+     "seg": 22159,
+     "toggle": 0,
+     "segment_length": 34.444447783972166,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 8,
+     "to": 10483,
+     "seg": 22215,
+     "toggle": 0,
+     "segment_length": 0.07826149520687377,
+     "SF_face_occurrences": 0
+    },
+    {
+     "from": 10483,
+     "to": 6259,
+     "seg": 22217,
+     "toggle": 1,
+     "segment_length": 5.682451516615951e-8,
+     "SF_face_occurrences": 2
+    }
+   ],
+   "min_core_segment_length": 5.682451516615951e-8,
+   "micro_segment_segs": [
+    22215,
+    22217
+   ],
+   "duplicate_face_segs": [
+    22217
+   ],
+   "min_core_cell_area": 0.002640239894390106,
+   "primary_root_cause": "near_degenerate_micro_segment_triangle_cycle_conflict",
+   "mechanism": "near_coincident_vertices_collapse_multiple_EF_edges_into_micro_segment_with_mixed_face_incidence",
+   "not_bfs_propagation_evidence": "conflict edges derive from static SP/SC/SF_map constraints, independent of BFS assignment",
+   "not_face_identity_error_evidence": "EF/SE/SF_map face ids are coherent; duplicate face entries come from multiple SE edges collapsed onto a micro-segment",
+   "not_simple_edge_deletion": "do not delete a cycle edge; upstream near-coincident vertex/micro-segment normalization is required",
+   "root_cause_status": "localized_not_repaired"
+  }
+ ],
+ "conclusion": "All 8 conflict cores localize to micro-segments (<0.1 length, many ~1e-8) with multiple EF edges collapsed into one SP segment and mixed face incidence; this is an upstream near-degenerate vertex/segment topology propagation defect, not a BFS-only or face-id error."
+}

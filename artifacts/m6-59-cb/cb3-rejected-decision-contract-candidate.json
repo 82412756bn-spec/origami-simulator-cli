@@ -1,0 +1,318 @@
+{
+ "phase": "M6-59-CB/CB3",
+ "contract_id": "R1_REJECTED_DECISION_LOG_CONTRACT_V0_CANDIDATE",
+ "source_candidate": "CA3 recommendation R1",
+ "formal_contract": false,
+ "approved": false,
+ "fields": [
+  {
+   "field": "rejection_record_id",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "rejected log append envelope/generator",
+   "authenticity_requirement": "must be signed/hash-chained in rejected log",
+   "retention_requirement": "permanent append-only audit retention",
+   "privacy_security_consideration": "non-PII unique identifier; access-controlled log",
+   "unresolved_policy_question": "namespace/prefix and global uniqueness rule need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "decision_id",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "known decision registry / decision definitions",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "links to policy decision domain",
+   "unresolved_policy_question": "behavior when decision_id unknown needs formal rule",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "requirement_id",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "decision-to-requirement registry",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "low sensitivity",
+   "unresolved_policy_question": "must exactly match decision requirement mapping? approve",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "proposed_option_id",
+   "type": "string|null",
+   "required": true,
+   "optional": false,
+   "nullable": true,
+   "source_of_truth": "proposal submitter / proposal record",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "may reveal draft policy intent; access controlled",
+   "unresolved_policy_question": "whether invalid/unknown option ids are allowed in rejected proposal",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "proposed_decision_status",
+   "type": "enum",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "proposal state machine",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "low sensitivity",
+   "unresolved_policy_question": "final enum values and accepted-status prohibition need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "submitted_by",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "external identity provider (not fixture)",
+   "authenticity_requirement": "must be identity-verified and signed",
+   "retention_requirement": "retention per identity/audit policy",
+   "privacy_security_consideration": "identity PII/principal reference; privacy classification needed",
+   "unresolved_policy_question": "EVIDENCE DEPENDENCY: real identity source and binding unavailable",
+   "evidence_dependency": true,
+   "fixture_or_mock_cannot_fill_as_real_evidence": true
+  },
+  {
+   "field": "submitted_at",
+   "type": "string-iso8601",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "trusted clock/timestamp authority (not fixture)",
+   "authenticity_requirement": "must be bound to signed payload or trusted timestamp",
+   "retention_requirement": "retention per audit policy",
+   "privacy_security_consideration": "timestamp may be operational metadata",
+   "unresolved_policy_question": "EVIDENCE DEPENDENCY: trusted clock/timezone authority unavailable",
+   "evidence_dependency": true,
+   "fixture_or_mock_cannot_fill_as_real_evidence": true
+  },
+  {
+   "field": "rejected_at",
+   "type": "string-iso8601",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "trusted clock/timestamp authority (not fixture)",
+   "authenticity_requirement": "must be bound to signed payload or trusted timestamp",
+   "retention_requirement": "retention per audit policy",
+   "privacy_security_consideration": "timestamp may be operational metadata",
+   "unresolved_policy_question": "EVIDENCE DEPENDENCY: trusted clock and ordering rule unavailable",
+   "evidence_dependency": true,
+   "fixture_or_mock_cannot_fill_as_real_evidence": true
+  },
+  {
+   "field": "rejection_reason",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "rejection authority record",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "may contain sensitive governance rationale; access control",
+   "unresolved_policy_question": "reason taxonomy/coded values and minimum text need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "rejection_scope",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "rejection authority record",
+   "authenticity_requirement": "signed payload field",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "low/medium sensitivity",
+   "unresolved_policy_question": "allowed scope enum needs approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "evidence_refs",
+   "type": "array",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "frozen evidence artifact store",
+   "authenticity_requirement": "references must be integrity-verified",
+   "retention_requirement": "retention per evidence policy",
+   "privacy_security_consideration": "may point to sensitive artifacts; reference-only minimization",
+   "unresolved_policy_question": "allowed URI/reference schemes and access control need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "review_reference",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "real review/approval system (not fixture)",
+   "authenticity_requirement": "must reference verifiable review evidence",
+   "retention_requirement": "retention per review policy",
+   "privacy_security_consideration": "may expose reviewer identity/rationale",
+   "unresolved_policy_question": "EVIDENCE DEPENDENCY: real review system reference unavailable",
+   "evidence_dependency": true,
+   "fixture_or_mock_cannot_fill_as_real_evidence": true
+  },
+  {
+   "field": "source_record_hash",
+   "type": "string|null",
+   "required": false,
+   "optional": true,
+   "nullable": true,
+   "source_of_truth": "accepted ledger record hash if applicable",
+   "authenticity_requirement": "must be hash-verified against accepted record",
+   "retention_requirement": "permanent or per linkage policy",
+   "privacy_security_consideration": "links governance records; low sensitivity",
+   "unresolved_policy_question": "optional linkage semantics and cross-ledger hash domain need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  },
+  {
+   "field": "rejection_schema_version",
+   "type": "string",
+   "required": true,
+   "optional": false,
+   "nullable": false,
+   "source_of_truth": "schema registry",
+   "authenticity_requirement": "must identify approved schema version",
+   "retention_requirement": "permanent",
+   "privacy_security_consideration": "low sensitivity",
+   "unresolved_policy_question": "versioning/migration and unknown-version fail-closed rule need approval",
+   "evidence_dependency": false,
+   "fixture_or_mock_cannot_fill_as_real_evidence": false
+  }
+ ],
+ "evidence_dependencies": [
+  {
+   "field": "submitted_by",
+   "unresolved": "real identity provider binding",
+   "cannot_use": [
+    "mock identity",
+    "fixture string"
+   ]
+  },
+  {
+   "field": "submitted_at",
+   "unresolved": "trusted clock/timestamp authority",
+   "cannot_use": [
+    "system clock fixture"
+   ]
+  },
+  {
+   "field": "rejected_at",
+   "unresolved": "trusted clock/timestamp authority",
+   "cannot_use": [
+    "system clock fixture"
+   ]
+  },
+  {
+   "field": "review_reference",
+   "unresolved": "real review/approval system reference",
+   "cannot_use": [
+    "fixture reference"
+   ]
+  }
+ ],
+ "lifecycle_contract_candidate": {
+  "status": "CANDIDATE_NOT_APPROVED",
+  "formal_status_approved": false,
+  "entities": [
+   {
+    "name": "PROPOSED",
+    "kind": "STATE",
+    "formal_candidate": true,
+    "description": "proposal exists before rejection decision",
+    "allowed_transitions": [
+     "REJECTED",
+     "WITHDRAWN"
+    ],
+    "append_only": true
+   },
+   {
+    "name": "REJECTED",
+    "kind": "STATE",
+    "formal_candidate": true,
+    "description": "terminal rejection record in R1 log; immutable",
+    "allowed_transitions": [
+     "RESUBMITTED",
+     "SUPERSEDED",
+     "CORRECTION_RECORDED"
+    ],
+    "append_only": true
+   },
+   {
+    "name": "RESUBMITTED",
+    "kind": "EVENT",
+    "formal_candidate": true,
+    "description": "new proposal references prior rejection; does not mutate rejected record",
+    "allowed_transitions": [
+     "PROPOSED"
+    ],
+    "append_only": true
+   },
+   {
+    "name": "SUPERSEDED",
+    "kind": "STATE",
+    "formal_candidate": true,
+    "description": "later rejection/correction record supersedes prior rejected record by explicit reference; prior stays immutable",
+    "allowed_transitions": [
+     "CORRECTION_RECORDED"
+    ],
+    "append_only": true
+   },
+   {
+    "name": "WITHDRAWN",
+    "kind": "STATE",
+    "formal_candidate": true,
+    "description": "proposal withdrawn before/without rejection; audit event retained",
+    "allowed_transitions": [
+     "PROPOSED"
+    ],
+    "append_only": true
+   },
+   {
+    "name": "CORRECTION_RECORDED",
+    "kind": "EVENT",
+    "formal_candidate": true,
+    "description": "append-only correction event referencing prior record; never overwrites history",
+    "allowed_transitions": [
+     "REJECTED",
+     "SUPERSEDED"
+    ],
+    "append_only": true
+   }
+  ],
+  "rules": {
+   "rejected_record_mutable": false,
+   "corrections_only_append": true,
+   "resubmit_linkage": "new proposal references prior rejection_record_id/source_record_hash; old rejected record remains",
+   "accepted_ledger_linkage": "source_record_hash optional; cross-ledger reference requires approved hash/domain policy and must not alter accepted lifecycle",
+   "missing_rejected_log_behavior": "candidate rule: gate must close or report rejected_history_unavailable; exact gate behavior requires owner approval",
+   "deletion_rollback_detection": "append-only hash chain + external count/root anchor; formal retention anchor requires owner/infra approval",
+   "formal_policy_not_implied": true
+  }
+ },
+ "approval_status": "PENDING_OWNER_APPROVAL",
+ "bu_written": false,
+ "accepted_ledger_modified": false
+}

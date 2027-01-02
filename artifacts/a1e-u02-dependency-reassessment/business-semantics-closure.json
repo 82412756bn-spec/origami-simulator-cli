@@ -1,0 +1,47 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "scope": "U07 business semantics closure relative to U02",
+ "u07_summary": {
+  "total_commands": 49,
+  "audited_commands": 8,
+  "unaudited_commands": 41,
+  "verified_partial_business_path_count": 0,
+  "candidate_partial_source_path_commands": [
+   "deliver",
+   "pipeline"
+  ],
+  "formally_approved_primary_artifact_count": 0,
+  "unverified_primary_candidate_count": 8,
+  "artifact_role_inventory_count": 13,
+  "diagnostic_artifact_count": 5,
+  "primary_suboperation_boundary_defined": false,
+  "u07_internal_decision": "DEFER"
+ },
+ "required_checks": [
+  {
+   "requirement": "primary artifact verifiable definition",
+   "status": "NOT_CLOSED",
+   "evidence": "0 formally approved primary artifacts; 8 unverified role candidates; no per-command artifact contract"
+  },
+  {
+   "requirement": "optional sub-operation verifiable definition",
+   "status": "NOT_CLOSED",
+   "evidence": "49 commands: 8 audited, 41 unaudited; no per-command required/optional declarations"
+  },
+  {
+   "requirement": "per-command partial conditions",
+   "status": "NOT_CLOSED",
+   "evidence": "verified partial business path count = 0; candidate source paths only deliver/pipeline"
+  },
+  {
+   "requirement": "primary sub-operation failure operable boundary",
+   "status": "NOT_CLOSED",
+   "evidence": "no primary vs localized declaration; pipeline videoError lost; SB-01 video optional/required ambiguous"
+  }
+ ],
+ "conclusion": "Business semantics for U02 are NOT CLOSED. U07 remains DEFER/OPEN; source-visible candidates cannot be promoted to verified per-command rules.",
+ "impact_on_u02_branches": {
+  "partial_null_error_branch": "blocked: cannot prove localized/optional failure semantics or diagnostic sufficiency",
+  "partial_nonnull_error_branch": "blocked: primary sub-operation failure boundary is undefined"
+ }
+}

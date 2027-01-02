@@ -1,0 +1,108 @@
+{
+ "phase": "M6-59-Q/Q2",
+ "layers": {
+  "layer1_geometry_fact": {
+   "contract_version": "q2-geometry-fact-v1",
+   "layer": "Geometry Fact",
+   "allowed_values": [
+    "exact_positive",
+    "exact_non_positive",
+    "ambiguous",
+    "sampling_only",
+    "eps_sensitive",
+    "unknown",
+    "missing_evidence"
+   ],
+   "required_fields": [
+    "relation",
+    "proof_level",
+    "proof_source",
+    "independent_from_facehealth",
+    "causal_relation",
+    "eps_context",
+    "evidence_labels",
+    "missing_evidence"
+   ],
+   "invariants": [
+    "geometry fact must not be overwritten by FaceHealth status",
+    "proof_level exact cannot be inferred from artifact-level policy proof",
+    "shared-cause or derived geometry cannot be relabelled independent exact geometry",
+    "deleting evidence cannot increase proof strength"
+   ]
+  },
+  "layer2_facehealth_status": {
+   "contract_version": "q2-facehealth-v1",
+   "layer": "FaceHealth Status",
+   "allowed_values": [
+    "valid",
+    "self_intersect",
+    "zero_area",
+    "sliver_or_degenerate",
+    "collapsed",
+    "folded_area_inconsistent",
+    "unknown"
+   ],
+   "required_fields": [
+    "status",
+    "invalid",
+    "unknown",
+    "basis",
+    "evidence_labels",
+    "missing_evidence"
+   ],
+   "invariants": [
+    "FaceHealth invalid never proves geometry fact false",
+    "FaceHealth valid never converts ambiguous geometry to exact",
+    "unknown remains unknown"
+   ]
+  },
+  "layer3_policy_action": {
+   "contract_version": "q2-policy-action-v1",
+   "layer": "Policy Action",
+   "allowed_values": [
+    "reject",
+    "quarantine",
+    "review_required",
+    "defer",
+    "admit_candidate"
+   ],
+   "required_fields": [
+    "action",
+    "rule_family",
+    "reason",
+    "precedence_status",
+    "primary_action",
+    "secondary_action",
+    "dual_status",
+    "conflict_evidence",
+    "conditions",
+    "unresolved_semantics"
+   ],
+   "invariants": [
+    "policy action never overwrites underlying evidence layers",
+    "unapproved precedence cannot force a fixed priority",
+    "admit_candidate is candidate-only",
+    "unknown/missing evidence fails closed to review_required"
+   ]
+  }
+ },
+ "observed_170": {
+  "geometry_fact": {
+   "shared_cause": 48,
+   "derived_from_facehealth": 14,
+   "causal_unknown": 108,
+   "independent": 0,
+   "insufficient": 0
+  },
+  "facehealth_status": {
+   "degenerate_sliver": 14,
+   "self_intersect": 108,
+   "zero_area": 48
+  },
+  "policy_action": {
+   "quarantine": 152,
+   "reject": 18
+  }
+ },
+ "separation_rule": "Three layers are stored independently. policy_action references evidence from layers 1/2; it never mutates them."
+}

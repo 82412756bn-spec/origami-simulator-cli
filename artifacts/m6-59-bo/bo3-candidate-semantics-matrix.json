@@ -1,0 +1,93 @@
+{
+ "phase": "M6-59-BO/BO3",
+ "candidates_count": 7,
+ "candidates": [
+  {
+   "id": "C1",
+   "name": "KEEP_FIRST_PATH_SURVIVOR",
+   "description": "Current implementation behavior: Q.insert returns first equivalent node hit on AVL path",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": false,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": false,
+   "requires_independent_oracle": true,
+   "current_evidence": "AQ/AR/AU/BM",
+   "status": "IMPLEMENTATION_BEHAVIOR_NOT_NORMATIVE_POLICY"
+  },
+  {
+   "id": "C2",
+   "name": "CANONICAL_TRANSITIVE_CLUSTER_REPRESENTATIVE",
+   "description": "Define transitive equivalence/snap clusters and choose a canonical representative (e.g. lexicographic/canonical key or cluster-first)",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": true,
+   "preserves_provenance_choice": true,
+   "requires_independent_oracle": true,
+   "current_evidence": "AP/AX/BB; experimental planarize cluster-first is not policy",
+   "status": "CANDIDATE_UNVALIDATED_REQUIRES_EQUIVALENCE_CONTRACT"
+  },
+  {
+   "id": "C3",
+   "name": "PROVENANCE_PRIORITY_ENDPOINT_OR_INTERSECTION",
+   "description": "Prefer a construction provenance class (line endpoint vs target-line intersection)",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": true,
+   "requires_independent_oracle": true,
+   "current_evidence": "BB: z target lines80, survivor subset51; 26/29 endpoint non-target",
+   "status": "CANDIDATE_UNVALIDATED_NO_SEMANTIC_WINNER"
+  },
+  {
+   "id": "C4",
+   "name": "NEAREST_EXACT_INTERSECTION",
+   "description": "Choose candidate with smaller distance to exact source intersection",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": false,
+   "requires_independent_oracle": true,
+   "current_evidence": "AY exact-x classes BOTH65/SURV11/Z10; closer47/39",
+   "status": "CANDIDATE_UNVALIDATED_MIXED_EVIDENCE"
+  },
+  {
+   "id": "C5",
+   "name": "STABLE_CANONICAL_COORDINATE_KEY",
+   "description": "Choose representative by stable coordinate key/rounded lexicographic ordering",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": false,
+   "requires_independent_oracle": true,
+   "current_evidence": "BN: no canonical key exists; AB/AC epsilon semantics not transitive",
+   "status": "CANDIDATE_UNVALIDATED_ARBITRARY_KEY_RISK"
+  },
+  {
+   "id": "C6",
+   "name": "FAIL_CLOSED_AMBIGUOUS_RETAIN_BOTH",
+   "description": "When multiple equivalent active identities exist, do not merge; retain ambiguity/quarantine pending policy",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": true,
+   "requires_independent_oracle": true,
+   "current_evidence": "BM no winner; BL unresolved; policy semantic still needed",
+   "status": "SAFE_FAIL_CLOSED_CANDIDATE_NOT_WINNER"
+  },
+  {
+   "id": "C7",
+   "name": "TOPOLOGY_BOUNDARY_PRESERVING_REPRESENTATIVE",
+   "description": "Choose only representatives with proved boundary/topology correspondence",
+   "deterministic_fixed_order": true,
+   "permutation_invariant": true,
+   "requires_transitive_equivalence": false,
+   "preserves_provenance_choice": true,
+   "requires_independent_oracle": true,
+   "current_evidence": "BJ/BK/BL: boundary correspondence not established/closed V1",
+   "status": "UNAVAILABLE_NO_BOUNDARY_CORRESPONDENCE"
+  }
+ ],
+ "non_equivalence_note": "Candidates differ in equivalence relation, provenance, invariance, and downstream acceptance; they are not interchangeable and cannot be silently combined.",
+ "winner_candidate_approved": null,
+ "conclusion": "No candidate is currently approved; C1 is current behavior, C2-C7 are unvalidated policy choices or unavailable."
+}

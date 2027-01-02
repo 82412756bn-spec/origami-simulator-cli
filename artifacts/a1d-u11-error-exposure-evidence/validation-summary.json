@@ -1,0 +1,88 @@
+{
+ "phase": "A1D-U11/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "error-exposure-surface-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "sensitive-information-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "error-flow-and-compatibility-audit.json",
+   "exists": true
+  },
+  {
+   "file": "candidate-option-comparison.json",
+   "exists": true
+  },
+  {
+   "file": "remaining-security-gaps.md",
+   "exists": true
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "exists": true
+  },
+  {
+   "file": "source-callchain-evidence.json",
+   "exists": true
+  },
+  {
+   "file": "baseline-and-boundary-check.json",
+   "exists": true
+  }
+ ],
+ "baseline": {
+  "original_u11_open": true,
+  "formal_dependency_only_u05": true,
+  "u05_status_open": true,
+  "fb02_blocked": true,
+  "m6_state_external_handoff_pending": true
+ },
+ "callchain": {
+  "chains_recorded": 19,
+  "cli_rest_mcp_ws_covered": true,
+  "internal_logs_covered": true,
+  "all_have_source_and_output": true,
+  "stack_exposure_sites_verified": true,
+  "rest_raw_stderr_flow_verified": true,
+  "mcp_raw_stderr_flow_verified": true,
+  "ws_fixed_safe_messages": true
+ },
+ "sensitive_matrix": {
+  "rows": 11,
+  "stack_verified_exposure": true,
+  "absolute_path_verified_exposure": true,
+  "json_parse_potential": true,
+  "no_evedence_secret_fields": true,
+  "no_real_secret_copied": true
+ },
+ "flow_compatibility": {
+  "flows_recorded": 7,
+  "verified_test_dependencies": true,
+  "outputfile_path_tested": true,
+  "no_stack_legacy_test_found": true,
+  "no_adapter_changed": true
+ },
+ "candidates": {
+  "three_options": true,
+  "none_selected": true,
+  "recommendation_defer": true,
+  "option_a_partial_support": true,
+  "option_b_no_consumer": true,
+  "option_c_no_infra": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_tests_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "u11_open": true,
+  "formal_dependency_unchanged": true,
+  "fb02_blocked": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

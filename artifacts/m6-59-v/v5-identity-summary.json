@@ -1,0 +1,35 @@
+{
+ "phase": "M6-59-V/V5",
+ "total": 144,
+ "added": 102,
+ "removed": 42,
+ "unique_identity_keys": 144,
+ "all_single_primary_classification": true,
+ "all_unresolved": true,
+ "primary_classification_counts": {
+  "unresolved_add_invalid_face_boundary_supported": 21,
+  "unresolved_add_invalid_face_boundary_absent": 66,
+  "unresolved_add_partial_near_full_boundary_supported": 5,
+  "unresolved_add_partial_overlap_boundary_supported": 9,
+  "unresolved_add_partial_boundary_absent": 1,
+  "unresolved_remove_partial_near_zero_boundary_supported": 2,
+  "unresolved_remove_invalid_face_boundary_absent": 28,
+  "unresolved_remove_invalid_face_boundary_supported": 12
+ },
+ "directional_counts": {
+  "added": {
+   "unresolved_add_invalid_face_boundary_supported": 21,
+   "unresolved_add_invalid_face_boundary_absent": 66,
+   "unresolved_add_partial_near_full_boundary_supported": 5,
+   "unresolved_add_partial_overlap_boundary_supported": 9,
+   "unresolved_add_partial_boundary_absent": 1
+  },
+  "removed": {
+   "unresolved_remove_partial_near_zero_boundary_supported": 2,
+   "unresolved_remove_invalid_face_boundary_absent": 28,
+   "unresolved_remove_invalid_face_boundary_supported": 12
+  }
+ },
+ "duplicate_count": 0,
+ "conclusion": "144 unresolved memberships are enumerated exactly once by direction|cell|face; no duplicate and no omission; no membership is promoted to resolved without sufficient joint evidence."
+}

@@ -1,0 +1,28 @@
+{
+ "phase": "M6-59-N/N6-B",
+ "b_cases": 3,
+ "all_still_B": true,
+ "cases": {
+  "SimpleFolds_brochurefold.fold": {
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solution_verification_violations": 0,
+   "b_condition_still_satisfied": true
+  },
+  "SimpleFolds_mapfold.fold": {
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solution_verification_violations": 0,
+   "b_condition_still_satisfied": true
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solution_verification_violations": 0,
+   "b_condition_still_satisfied": true
+  }
+ }
+}

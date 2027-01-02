@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AX/AX5",
+ "proven": [
+  "2/143 turns flip exact orientation sign; these are cell9319 seq2746/4334 pos4 vertex1959",
+  "production double orientation matches exact sign on all 143 turns (0 exact-vs-double mismatches)",
+  "exact convex predicate and production isConvex both classify baseline false -> candidate true for both flips",
+  "cell10470 minimum |orient| 4.64e-12 (~4.6x threshold) without sign flip; cell9319 flip candidate |orient| 2.43e-11 (~24x threshold)",
+  "flip disappears if threshold > ~4.43e-10; robust at production 1e-12 but threshold-sensitive"
+ ],
+ "not_proven": [
+  "semantic correctness of candidate vs survivor representative",
+  "production output corruption or production fix",
+  "whether alternate threshold should be used; threshold contract is a separate policy decision"
+ ],
+ "boundary": "AX proves the two convex flips are real exact turn-sign changes, not merely a production threshold artifact; it does not approve changing the threshold or any production fix, and does not determine survivor/z semantic correctness.",
+ "approval_status": "CONVEX_FLIP_EXACT_TURN_SIGN_CHANGE_2_OF_143_TURNS_NOT_THRESHOLD_ONLY_THRESHOLD_SENSITIVE_NO_PRODUCTION_FIX_APPROVED"
+}

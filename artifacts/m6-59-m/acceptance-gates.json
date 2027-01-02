@@ -1,0 +1,78 @@
+{
+ "phase": "M6-59-M/gates",
+ "generated_at_utc": "2026-12-30T05:04:31.675Z",
+ "checks": {
+  "M1_denominator_and_overlap": {
+   "pass": true,
+   "summary": {
+    "rule_overlap_facehealth_vs_ambiguous": 65926,
+    "rule_overlap_geometry_vs_facehealth": 7027,
+    "both_groups": 0,
+    "either_group_union": 72953
+   }
+  },
+  "M2_facehealth_ambiguous": {
+   "pass": true,
+   "case_counts": {
+    "A_health_invalid_geometry_explicit_invalid": 0,
+    "B_health_invalid_geometry_undetermined": 65926,
+    "C_health_valid_geometry_ambiguous": 0,
+    "D_both_insufficient": 0,
+    "E_conflict_or_source_error": 0,
+    "F_other": 0
+   }
+  },
+  "M3_geometry_facehealth_causality": {
+   "pass": true,
+   "causal_counts": {
+    "independent": 0,
+    "geometry_derived_from_facehealth": 2814,
+    "facehealth_derived_from_geometry": 0,
+    "shared_underlying_cause": 3746,
+    "unknown": 467,
+    "geometry_invalid_only": 0
+   }
+  },
+  "M4_relation_eps": {
+   "pass": true,
+   "taxonomy_count": 11,
+   "flat_crane_eps": {
+    "0.0001": "proper-crossing",
+    "0.001": "proper-crossing",
+    "0.01": "proper-crossing",
+    "0.1": "endpoint-touch"
+   }
+  },
+  "M5_policy_semantics_v2": {
+   "pass": true,
+   "rules": 7,
+   "unresolved": 6
+  },
+  "M6_candidate_replay": {
+   "pass": true,
+   "candidate_decisions": {
+    "reject": 60711,
+    "review_required": 9198,
+    "quarantine": 24660,
+    "defer": 2
+   },
+   "k2_vs_candidate": {
+    "reject -> reject": 60711,
+    "review_required -> review_required": 9198,
+    "review_required -> quarantine": 20658,
+    "reject -> quarantine": 1853,
+    "defer -> quarantine": 2149,
+    "defer -> defer": 1,
+    "reject -> defer": 1
+   }
+  },
+  "M7_invariants": {
+   "pass": true,
+   "tests": "11/11"
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G/H/I/J/K/L hashes unchanged"
+  }
+ }
+}

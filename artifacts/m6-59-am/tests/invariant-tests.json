@@ -1,0 +1,123 @@
+{
+ "phase": "M6-59-AM/invariants",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AL frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 563,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AM1 18 events/50 clusters/405 occurrences/15 mapped/35 unmapped",
+   "pass": true,
+   "detail": {
+    "e": 18,
+    "c": 50,
+    "o": 405,
+    "m": 15,
+    "u": 35
+   }
+  },
+  {
+   "name": "AM1 event status 0P9/1P4/multiP5",
+   "pass": true,
+   "detail": {
+    "zero": 9,
+    "one": 4,
+    "multi": 5
+   }
+  },
+  {
+   "name": "AM3 multi-P comparisons all nonequivalent",
+   "pass": true,
+   "detail": {
+    "not_equivalent_distinct_incidence_signature": 7
+   }
+  },
+  {
+   "name": "AM4 alias/gap recorded",
+   "pass": true,
+   "detail": [
+    "I:175|214"
+   ]
+  },
+  {
+   "name": "AM5 status fail-closed and unresolved items",
+   "pass": true,
+   "detail": "INTERSECTION_OCCURRENCE_IDENTITY_RECONSTRUCTED_MAPPING_UNRESOLVED_FAIL_CLOSED"
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

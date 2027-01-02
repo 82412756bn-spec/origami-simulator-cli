@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-N/N5-unresolved",
+ "unresolved_tag_counts": {
+  "strict_inside_semantics_unresolved": 9953,
+  "self_intersect_geometry_unresolved": 67529,
+  "premise_invalid_cooccurrence_not_independent": 48177,
+  "geometry_derived_or_shared_from_facehealth": 6560,
+  "causal_unknown_geometry_health": 467,
+  "topology_pending": 2
+ },
+ "n_decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "unresolved_or_review_constraints": 82037,
+ "eps_context_constraints": 0,
+ "note": "unresolved tags retained per decision; no auto-resolution"
+}

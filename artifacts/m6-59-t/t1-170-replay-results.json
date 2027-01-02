@@ -1,0 +1,5463 @@
+{
+ "phase": "M6-59-T/T1",
+ "total": 170,
+ "relation_match": 170,
+ "method_match": 170,
+ "fail_closed": 0,
+ "health_input_absent": true,
+ "relation_counts": {
+  "boundary-touch": 67,
+  "disjoint": 103
+ },
+ "method_counts": {
+  "triangulation+clip": 105,
+  "convex-clip": 65
+ },
+ "dispatch_basis_counts": {
+  "convex_a": 87,
+  "nonconvex_a": 83
+ },
+ "conclusion": "geometry-only candidate matches source relation/method 170/170 with no FaceHealth input and no fail-closed cases",
+ "results": [
+  {
+   "constraint_id": "Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+   "pair": [
+    144,
+    127
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3e3e723001560873",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+   "pair": [
+    188,
+    403
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "331e6d280118ec5b",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|145,58,108",
+   "pair": [
+    145,
+    108
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "4128cef8011377e3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,108",
+   "pair": [
+    108,
+    152
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "6044aed001137655",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,4",
+   "pair": [
+    4,
+    152
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3240a598011f7cf1",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+   "pair": [
+    28,
+    54
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "225a4628013d0879",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+   "pair": [
+    326,
+    54
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "c475a588011f749d",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+   "pair": [
+    187,
+    148
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "534901d801ad0e8e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+   "pair": [
+    187,
+    148
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "534901d801ad0e8e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+   "pair": [
+    83,
+    71
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0d65d4c0013b6190",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExF|1|41,112,285",
+   "pair": [
+    285,
+    112
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "865d354801475359",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|115,136,14",
+   "pair": [
+    14,
+    136
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "52ee88880199f8aa",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|115,192,14",
+   "pair": [
+    14,
+    192
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "74756a180165b816",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|117,152,14",
+   "pair": [
+    14,
+    152
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f208b8ef017502fe",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|117,199,14",
+   "pair": [
+    14,
+    199
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a7c3c8d8015631dd",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,129,14",
+   "pair": [
+    14,
+    129
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0628c5c801857e4d",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,151,14",
+   "pair": [
+    14,
+    151
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fc6a65100174d99e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,202,14",
+   "pair": [
+    14,
+    202
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "702816a001562de1",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|122,157,14",
+   "pair": [
+    14,
+    157
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "630f3bc0015644a2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|123,158,14",
+   "pair": [
+    14,
+    158
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e8a33e6001556fe4",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|123,208,14",
+   "pair": [
+    14,
+    208
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "46978de8016544b6",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|125,204,14",
+   "pair": [
+    125,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3ab93fc801ad210e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|126,160,14",
+   "pair": [
+    14,
+    160
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0b036dc80156d823",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|129,123,14",
+   "pair": [
+    129,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "c12cbb9f0185818d",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|130,122,14",
+   "pair": [
+    130,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "ea48a1b00187cee3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|134,119,14",
+   "pair": [
+    134,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "506bc9480199a8ec",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|136,117,14",
+   "pair": [
+    136,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e96ea608019a283e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|141,80,14",
+   "pair": [
+    141,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e29646980165ca04",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|162,115,14",
+   "pair": [
+    162,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d4463108019a0ce8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|166,135,209",
+   "pair": [
+    166,
+    209
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "7abe74c001835125",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,136,14",
+   "pair": [
+    14,
+    136
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "52ee88880199f8aa",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,182,14",
+   "pair": [
+    14,
+    182
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "adad72b80186db4a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,256,14",
+   "pair": [
+    14,
+    256
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a11a7417015685fd",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|170,179,14",
+   "pair": [
+    170,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "27e4ca2b01999a80",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|175,187,14",
+   "pair": [
+    175,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f9bafed80185eefe",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|178,167,14",
+   "pair": [
+    178,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "df9fc82801aebf81",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|178,238,14",
+   "pair": [
+    178,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "df9fc82801aebf81",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|179,213,14",
+   "pair": [
+    14,
+    213
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "ff9034180199fd4a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|181,239,14",
+   "pair": [
+    181,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a88bb1b8019a2308",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|183,171,14",
+   "pair": [
+    183,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "6b3a44870186e49c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|187,206,14",
+   "pair": [
+    14,
+    206
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a4ed74640164ef37",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|195,204,14",
+   "pair": [
+    195,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a011102801563911",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|196,205,14",
+   "pair": [
+    196,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "4e4ece40015578db",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|197,203,14",
+   "pair": [
+    197,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cf9f58ff0155e7f6",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|199,167,14",
+   "pair": [
+    199,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "5b85bdd80156354f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|204,125,14",
+   "pair": [
+    14,
+    125
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "c4eafed001ad1c14",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|205,168,14",
+   "pair": [
+    14,
+    168
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "b609b4e801860df6",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|208,123,14",
+   "pair": [
+    208,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a796d408016516bd",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|21,12,14",
+   "pair": [
+    14,
+    12
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "afb800800188924f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,263,14",
+   "pair": [
+    210,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3db0c6d00389e8a8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,265,14",
+   "pair": [
+    210,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3db0c6d00389e8a8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,267,14",
+   "pair": [
+    210,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3db0c6d00389e8a8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,270,14",
+   "pair": [
+    210,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3db0c6d00389e8a8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|214,229,14",
+   "pair": [
+    14,
+    229
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "4a681844019a0f4a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|214,252,14",
+   "pair": [
+    14,
+    252
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "aa2c8f28016568f7",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|215,223,14",
+   "pair": [
+    215,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f7c0a0a001987cec",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,14",
+   "pair": [
+    14,
+    231
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "91a939d80187da9d",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,221",
+   "pair": [
+    221,
+    231
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "6bca1c6001972759",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,233",
+   "pair": [
+    233,
+    231
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0dd2477f01972ecc",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,258,14",
+   "pair": [
+    14,
+    258
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3bd580f801566eda",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|235,223,14",
+   "pair": [
+    235,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cb3c617701558202",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|238,227,14",
+   "pair": [
+    14,
+    227
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "daccad300186fb72",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|239,181,14",
+   "pair": [
+    14,
+    181
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "03c736d80199ec5a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|256,238,14",
+   "pair": [
+    256,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "2b6c1c58015648bb",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|258,239,14",
+   "pair": [
+    258,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "914372b80156461c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|261,281,14",
+   "pair": [
+    261,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f66c13880186ceaa",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|262,283,14",
+   "pair": [
+    262,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "28b05eb40186eff7",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|263,290,14",
+   "pair": [
+    14,
+    290
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a6bb3b100155f8ad",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|264,289,14",
+   "pair": [
+    14,
+    289
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "ff7b7eb0015611e9",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|264,289,221",
+   "pair": [
+    221,
+    289
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fa5b8bf601626b24",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|266,274,14",
+   "pair": [
+    266,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "38446f800185f915",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|267,286,14",
+   "pair": [
+    14,
+    286
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fec3ef780155953f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|268,285,14",
+   "pair": [
+    14,
+    285
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fbfe23200155eb76",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|269,294,14",
+   "pair": [
+    269,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e88ec8480186c569",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|270,210,14",
+   "pair": [
+    14,
+    210
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0e5cfde0038923f0",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|272,232,14",
+   "pair": [
+    14,
+    232
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "ae9133800185b79f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|272,269,14",
+   "pair": [
+    14,
+    269
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a749c5c001868556",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,234,14",
+   "pair": [
+    14,
+    234
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d305167601859ca5",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,261,14",
+   "pair": [
+    14,
+    261
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "147247e00186a96b",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,266,14",
+   "pair": [
+    14,
+    266
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a7128c400185e29c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|276,259,14",
+   "pair": [
+    14,
+    259
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "41acd3470187cb1f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|280,265,14",
+   "pair": [
+    280,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "b2c8707801754d65",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|281,261,14",
+   "pair": [
+    14,
+    261
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "147247e00186a96b",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|282,264,14",
+   "pair": [
+    282,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "10f4db0001877549",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|282,264,221",
+   "pair": [
+    282,
+    221
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0d03fb680196c856",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|283,224,14",
+   "pair": [
+    14,
+    224
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "299eea7801ac550d",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|283,306,14",
+   "pair": [
+    14,
+    306
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "c7eb8cc00164d52c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|290,301,14",
+   "pair": [
+    290,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "bccbc5500155dab2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|295,276,14",
+   "pair": [
+    295,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "91458daf01649da8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|297,277,14",
+   "pair": [
+    297,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e5520b880155d568",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|297,277,221",
+   "pair": [
+    297,
+    221
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "889a30f801622daf",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|298,278,14",
+   "pair": [
+    298,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "673683e00155786e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|303,272,14",
+   "pair": [
+    303,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cba161e001655eaf",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|304,273,14",
+   "pair": [
+    304,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "26b0a5c001663596",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|305,274,14",
+   "pair": [
+    305,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fc70fcf80164ecc3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|37,30,14",
+   "pair": [
+    14,
+    30
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "183ea9f7019ad74a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|44,37,14",
+   "pair": [
+    44,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "2c93b0a001656951",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|80,141,124",
+   "pair": [
+    124,
+    141
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3c4a27a30183c546",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|80,141,14",
+   "pair": [
+    14,
+    141
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "99b88d180165a6ef",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|203,162,14,14",
+   "pair": [
+    162,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d4463108019a0ce8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|204,169,14,14",
+   "pair": [
+    169,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "60d5cc9f01874841",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|207,171,124,124",
+   "pair": [
+    207,
+    124
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "ee7ea67801837883",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|223,217,14,14",
+   "pair": [
+    217,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f54412f8019919a1",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|223,284,14,14",
+   "pair": [
+    284,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "2434256001649424",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|265,288,14,14",
+   "pair": [
+    288,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "e3bf0f9801557646",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|284,223,14,14",
+   "pair": [
+    284,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "2434256001649424",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|293,304,14,14",
+   "pair": [
+    304,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "26b0a5c001663596",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|294,303,14,14",
+   "pair": [
+    303,
+    14
+   ],
+   "source_relation": "disjoint",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cba161e001655eaf",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|189,88,19,2",
+   "pair": [
+    19,
+    88
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "70538168011f7709",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|189,88,213,132",
+   "pair": [
+    213,
+    88
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "46b776900117f06a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|189,88,221,42",
+   "pair": [
+    221,
+    88
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "aa6bbec00117f06a",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|189,88,9,116",
+   "pair": [
+    9,
+    88
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "88fb6bcc011f75b1",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|189,88,99,98",
+   "pair": [
+    88,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cb626b67011a5997",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|268,423,432,269",
+   "pair": [
+    432,
+    423
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "1fa69520011166bc",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|53,78,79,63",
+   "pair": [
+    79,
+    63
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": false,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d844ae08011b5ab8",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,1,4",
+   "pair": [
+    1,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3842b44f011a5cc5",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,17,0",
+   "pair": [
+    17,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "07c1a81f011b3fdc",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,209,128",
+   "pair": [
+    209,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "168369a80113d800",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,217,38",
+   "pair": [
+    217,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "9b0b34d80113d9c2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,402,187",
+   "pair": [
+    402,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "6a6cd79801137808",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,81,168",
+   "pair": [
+    81,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "916a41a8011a6225",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|78,77,91,90",
+   "pair": [
+    91,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "9c2af3900115a95e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|99,98,130,211",
+   "pair": [
+    130,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cf61cc4e0117f6b3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|99,98,17,0",
+   "pair": [
+    17,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "9e138a30011b3aea",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|99,98,4,1",
+   "pair": [
+    4,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "5a6d8460011f764e",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|99,98,40,219",
+   "pair": [
+    40,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "edfd9e700115a46b",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|10,117,107",
+   "pair": [
+    107,
+    117
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "8a64b6d00117f311",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|113,10,107",
+   "pair": [
+    113,
+    107
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "1b5f2200011161a7",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|117,10,107",
+   "pair": [
+    117,
+    107
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cc443a240117faa9",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|117,10,114",
+   "pair": [
+    117,
+    114
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "694dafc8011f7e01",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|193,99,108",
+   "pair": [
+    193,
+    108
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "1b391960011377e3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|268,423,266",
+   "pair": [
+    266,
+    423
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "2501043001138060",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|278,464,399",
+   "pair": [
+    399,
+    464
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "fb1d9aae01117115",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|284,466,442",
+   "pair": [
+    442,
+    466
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "7073bc9001116eaf",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|285,370,435",
+   "pair": [
+    435,
+    370
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d22c043001138e60",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|286,364,436",
+   "pair": [
+    436,
+    364
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "542be62001138654",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|287,469,445",
+   "pair": [
+    445,
+    469
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a1d18f50011170d9",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|288,470,446",
+   "pair": [
+    446,
+    470
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "1de2f59401116f0b",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|290,366,399",
+   "pair": [
+    399,
+    366
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a7ebf62f01138bf2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|290,366,440",
+   "pair": [
+    440,
+    366
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a7ebf62f01138bf2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|290,440,464",
+   "pair": [
+    464,
+    440
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "aaf9dbd001117310",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|291,473,449",
+   "pair": [
+    449,
+    473
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0f40b5a001116ce1",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|362,278,400",
+   "pair": [
+    362,
+    400
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "b191597801266fa9",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|363,284,442",
+   "pair": [
+    363,
+    442
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "caf5f92201138f34",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|371,287,445",
+   "pair": [
+    371,
+    445
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "af2c43300113903c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|373,291,449",
+   "pair": [
+    373,
+    449
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "aa1d352801138cd2",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|448,290,464",
+   "pair": [
+    448,
+    464
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "206d0ad8011170eb",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|465,279,399",
+   "pair": [
+    465,
+    399
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "df158a0f01117276",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|467,285,435",
+   "pair": [
+    467,
+    435
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "d8bb8ff801117444",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|468,286,436",
+   "pair": [
+    468,
+    436
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "8f1985d801116f34",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|472,290,399",
+   "pair": [
+    472,
+    399
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "df158a0f01117276",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|472,290,440",
+   "pair": [
+    472,
+    440
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "df158a0f01117276",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|78,77,107",
+   "pair": [
+    107,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "c44e2ca001137684",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|78,77,114",
+   "pair": [
+    114,
+    77
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a5ce94b0011a5fbc",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|99,98,109",
+   "pair": [
+    109,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f0b5da0f011372be",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|99,98,115",
+   "pair": [
+    115,
+    98
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "96f7fc6f011a58f3",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|1|1311,653,412",
+   "pair": [
+    412,
+    653
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "a480bfb80152043f",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|1275,301,412,412",
+   "pair": [
+    301,
+    412
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "aa01ef700149bcdc",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|1275,301,653,653",
+   "pair": [
+    301,
+    653
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "f34e65cc01533448",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|1275,998,412,412",
+   "pair": [
+    998,
+    412
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "b0fba26001528710",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|1275,998,653,653",
+   "pair": [
+    998,
+    653
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "1615c200015c8204",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|259,1275,412,412",
+   "pair": [
+    259,
+    412
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "acff0bc80147ed31",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|259,1275,653,653",
+   "pair": [
+    259,
+    653
+   ],
+   "source_relation": "disjoint",
+   "source_method": "convex-clip",
+   "candidate_relation": "disjoint",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "bf34f95801514936",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|354,1311,412,412",
+   "pair": [
+    354,
+    412
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "3606c01001489731",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Curved_shell14.fold|ExF|2|354,1311,653,653",
+   "pair": [
+    354,
+    653
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "0b583a800151fe2c",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_6ptHypar-anti.fold|ExE|0|314,249,235,318",
+   "pair": [
+    235,
+    318
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "9d69373001482508",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_6ptHypar-anti.fold|ExE|0|320,177,163,322",
+   "pair": [
+    163,
+    322
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "abfc6ba00147e9e4",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_6ptHypar-anti.fold|ExE|0|334,105,91,335",
+   "pair": [
+    91,
+    335
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "triangulation+clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "triangulation+clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": false,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "057729080147cfef",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|274,460,384",
+   "pair": [
+    384,
+    460
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "20078b48013c91ed",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|360,274,384",
+   "pair": [
+    360,
+    384
+   ],
+   "source_relation": "boundary-touch",
+   "source_method": "convex-clip",
+   "candidate_relation": "boundary-touch",
+   "candidate_method": "convex-clip",
+   "candidate_proof": "exact",
+   "relation_match": true,
+   "method_match": true,
+   "health_input": "absent",
+   "dispatch_basis": {
+    "simple_a": true,
+    "simple_b": true,
+    "convex_a": true,
+    "convex_b": true,
+    "source": "raw_geometry_only"
+   },
+   "area": 0,
+   "ratio": 0,
+   "fingerprint": "cfa285d00149d931",
+   "eps_context": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "boundaryEps": 0.001,
+    "zeroAreaTol": 1e-7
+   },
+   "fail_closed": false
+  }
+ ]
+}

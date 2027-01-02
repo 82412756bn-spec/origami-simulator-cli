@@ -1,0 +1,121 @@
+{
+ "phase": "A1D-U11-VERIFICATION",
+ "status": "READ_ONLY_FLOW_COMPATIBILITY_AUDIT",
+ "flows": [
+  {
+   "flow_id": "FLOW-01",
+   "source": "CLI stderr (error.message/debug stack/path)",
+   "path": "CLI process stderr -> REST spawn capture (src/api/server.js:402-410) -> REST JSON response stderr; MCP runCli capture (src/mcp/server.js:277-280) -> MCP content[].text",
+   "user_visible": true,
+   "note": "Same CLI error text can reach CLI/REST/MCP clients; current REST COMMAND_FLAGS and MCP tool schemas do not forward --debug, so debug stack currently direct CLI only, but raw stderr flow is verified."
+  },
+  {
+   "flow_id": "FLOW-02",
+   "source": "CLI stdout",
+   "path": "CLI stdout -> REST spawn stdout field; MCP content text JSON",
+   "user_visible": true,
+   "note": "Could include command-specific JSON/error-ish output or paths; no secret values verified."
+  },
+  {
+   "flow_id": "FLOW-03",
+   "source": "REST errors",
+   "path": "server catch/parse/validation -> HTTP JSON body error field; 404/400/500; completed CLI returns OK 200 with stderr field",
+   "user_visible": true,
+   "note": "No stack except error.message; raw stderr path noted."
+  },
+  {
+   "flow_id": "FLOW-04",
+   "source": "MCP errors",
+   "path": "JSON-RPC error / content text / isError / catch err.message",
+   "user_visible": true,
+   "note": "No stack; raw CLI stderr in text; logs metadata only."
+  },
+  {
+   "flow_id": "FLOW-05",
+   "source": "WS errors",
+   "path": "fixed parse/validation messages or session err.message -> error frame",
+   "user_visible": true,
+   "note": "No stack/path fixed validation; session message potential."
+  },
+  {
+   "flow_id": "FLOW-06",
+   "source": "serve signals log",
+   "path": "HTTP request metadata -> ~/.origami/signals/rest.jsonl (route/method/status/ms/peer_ip)",
+   "user_visible": false,
+   "note": "Internal log; no body/query/error.message/stack; peer_ip/route internal."
+  },
+  {
+   "flow_id": "FLOW-07",
+   "source": "MCP signals log",
+   "path": "tools/call metadata -> ~/.origami/signals/mcp.jsonl (tool/args_len/ok/ms/peer)",
+   "user_visible": false,
+   "note": "Args values never written; log failure err.message to stderr potential path."
+  }
+ ],
+ "compatibility_dependencies": [
+  {
+   "id": "COMP-01",
+   "source": "tests/e2e/commands.test.js:24-35,158-169",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects stderr contains File not found / Unsupported file format"
+  },
+  {
+   "id": "COMP-02",
+   "source": "tests/unit/mcp-server.test.js:239-265",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects JSON-RPC error messages Unknown tool/Missing required argument, isError true, tool result stderr contains File not found"
+  },
+  {
+   "id": "COMP-03",
+   "source": "tests/unit/api-server.test.js:164-191",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects error messages for requires foldA/foldB, Unknown command, missing fold, Invalid JSON 400"
+  },
+  {
+   "id": "COMP-04",
+   "source": "tests/unit/api-server.test.js:206-213",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects outputFile absolute path and actual file for stl output"
+  },
+  {
+   "id": "COMP-05",
+   "source": "tests/unit/dieline-exporters.test.js:233-236",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects stderr contains Invalid format"
+  },
+  {
+   "id": "COMP-06",
+   "source": "tests/unit/fold-batch.test.js:291-297",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "expects stderr contains No .fold files found / Invalid action"
+  },
+  {
+   "id": "COMP-07",
+   "source": "tests/unit/mcp-server.test.js:33-40,229-265",
+   "evidence_type": "VERIFIED_TEST",
+   "dependency": "mcp error paths asserted via JSON-RPC/isError/text"
+  },
+  {
+   "id": "COMP-08",
+   "source": "docs/OFFICIAL-BASELINE.md:132",
+   "evidence_type": "DOCUMENTED",
+   "dependency": "notes DEFOX constraints error object includes stack field (first 6 lines) for locating errors"
+  }
+ ],
+ "speculative_risks": [
+  "External scripts may parse error.message / stderr text even where tests do not assert it (POTENTIAL, not verified).",
+  "REST clients may rely on outputFile absolute path; tests directly assert it (VERIFIED_TEST).",
+  "MCP clients may parse content[].text JSON / stderr; tests assert tool result shape/stderr (VERIFIED_TEST).",
+  "CLI users may depend on --debug stack presence for diagnostics; no test asserting exact stack format found but source branch exists (VERIFIED_SOURCE_FLOW).",
+  "Removing cause/details/stack from legacy protocol output could break diagnostic workflows; cause field absent in current source, stack exposed only debug/layer-order JSON."
+ ],
+ "summary": {
+  "flows": 7,
+  "verified_test_dependencies": 7,
+  "documented_dependencies": 1,
+  "protocol_facing_error_text_tested": true,
+  "stack_legacy_test_dependency_found": false,
+  "outputFile_path_tested": true,
+  "no_adapter_changed": true
+ }
+}

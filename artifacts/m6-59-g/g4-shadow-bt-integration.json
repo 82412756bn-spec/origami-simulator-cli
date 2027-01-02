@@ -1,0 +1,652 @@
+{
+ "phase": "M6-59-G/G4",
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "core_BF": 120,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 110,
+   "accepted": 110,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExF": 64,
+    "ExE": 46
+   },
+   "bt_duplicates": 0
+  },
+  "Bases_boatBase.fold": {
+   "core_BF": 50,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 31,
+   "accepted": 21,
+   "blocked": 10,
+   "blocked_by_reason": {
+    "premise_invalid": 10
+   },
+   "accepted_by_source": {
+    "ExF": 6,
+    "ExE": 15
+   },
+   "bt_duplicates": 0
+  },
+  "Bases_openSinkBase.fold": {
+   "core_BF": 50,
+   "pending": 0,
+   "quarantine": 16,
+   "constraints_considered": 49,
+   "accepted": 41,
+   "blocked": 8,
+   "blocked_by_reason": {
+    "premise_invalid": 8
+   },
+   "accepted_by_source": {
+    "ExF": 24,
+    "ExE": 17
+   },
+   "bt_duplicates": 0
+  },
+  "Bases_pinwheelBase.fold": {
+   "core_BF": 20,
+   "pending": 0,
+   "quarantine": 8,
+   "constraints_considered": 16,
+   "accepted": 9,
+   "blocked": 7,
+   "blocked_by_reason": {
+    "premise_invalid": 7
+   },
+   "accepted_by_source": {
+    "ExF": 9
+   },
+   "bt_duplicates": 0
+  },
+  "Bases_squareBase.fold": {
+   "core_BF": 1,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 0,
+   "accepted": 0,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {},
+   "bt_duplicates": 0
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "core_BF": 34,
+   "pending": 0,
+   "quarantine": 109,
+   "constraints_considered": 55,
+   "accepted": 6,
+   "blocked": 49,
+   "blocked_by_reason": {
+    "premise_needs_review_strict_inside": 2,
+    "premise_invalid": 47
+   },
+   "accepted_by_source": {
+    "ExF": 6
+   },
+   "bt_duplicates": 0
+  },
+  "Curved_Improvisation-62.fold": {
+   "core_BF": 0,
+   "pending": 0,
+   "quarantine": 300,
+   "constraints_considered": 4260,
+   "accepted": 0,
+   "blocked": 4260,
+   "blocked_by_reason": {
+    "premise_invalid": 4260,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 8520
+   },
+   "accepted_by_source": {},
+   "bt_duplicates": 0
+  },
+  "Curved_curvedcrease2.fold": {
+   "core_BF": 231,
+   "pending": 0,
+   "quarantine": 209,
+   "constraints_considered": 456,
+   "accepted": 365,
+   "blocked": 91,
+   "blocked_by_reason": {
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 116,
+    "premise_invalid": 39,
+    "premise_needs_review_strict_inside": 19,
+    "premise_needs_review_ambiguous": 6
+   },
+   "accepted_by_source": {
+    "ExF": 365
+   },
+   "bt_duplicates": 0
+  },
+  "Curved_shell14.fold": {
+   "core_BF": 0,
+   "pending": 0,
+   "quarantine": 5639,
+   "constraints_considered": 58,
+   "accepted": 0,
+   "blocked": 58,
+   "blocked_by_reason": {
+    "premise_invalid": 57,
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 88,
+    "required_pair_quarantine:boundary-touch": 23,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 9,
+    "premise_invalid_non_collinear_edges": 1
+   },
+   "accepted_by_source": {},
+   "bt_duplicates": 0
+  },
+  "Curved_shell6.fold": {
+   "core_BF": 1154,
+   "pending": 0,
+   "quarantine": 7316,
+   "constraints_considered": 3499,
+   "accepted": 1846,
+   "blocked": 1653,
+   "blocked_by_reason": {
+    "premise_invalid": 515,
+    "required_pair_quarantine:ambiguous": 35,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 1433,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 977,
+    "premise_needs_review_strict_inside": 113,
+    "required_pair_quarantine:degenerate-contact": 18,
+    "premise_invalid_non_unique_quad": 4,
+    "required_pair_not_variable:relation:self": 4,
+    "premise_invalid_non_collinear_edges": 3
+   },
+   "accepted_by_source": {
+    "ExF": 1846
+   },
+   "bt_duplicates": 0
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "core_BF": 37950,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 33300,
+   "accepted": 33300,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExE": 33300
+   },
+   "bt_duplicates": 0
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "core_BF": 976,
+   "pending": 0,
+   "quarantine": 882,
+   "constraints_considered": 2322,
+   "accepted": 1141,
+   "blocked": 1181,
+   "blocked_by_reason": {
+    "premise_invalid": 460,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 722,
+    "premise_needs_review_strict_inside": 368,
+    "premise_needs_review_ambiguous": 88,
+    "required_pair_quarantine:ambiguous": 87,
+    "required_pair_quarantine:degenerate-contact": 79,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 104
+   },
+   "accepted_by_source": {
+    "ExF": 1138,
+    "ExE": 3
+   },
+   "bt_duplicates": 0
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "core_BF": 20274,
+   "pending": 0,
+   "quarantine": 3357,
+   "constraints_considered": 42325,
+   "accepted": 36574,
+   "blocked": 5751,
+   "blocked_by_reason": {
+    "premise_invalid": 2490,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 1046,
+    "required_pair_quarantine:ambiguous": 816,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 3208,
+    "required_pair_quarantine:degenerate-contact": 984,
+    "premise_needs_review_strict_inside": 1051,
+    "premise_needs_review_ambiguous": 60,
+    "premise_invalid_non_collinear_edges": 35,
+    "premise_invalid_non_unique_quad": 17,
+    "required_pair_not_variable:relation:self": 9,
+    "required_pair_quarantine:boundary-touch": 10
+   },
+   "accepted_by_source": {
+    "ExF": 36572,
+    "ExE": 2
+   },
+   "bt_duplicates": 96
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "core_BF": 11033,
+   "pending": 0,
+   "quarantine": 14719,
+   "constraints_considered": 23874,
+   "accepted": 9592,
+   "blocked": 14282,
+   "blocked_by_reason": {
+    "premise_invalid": 8759,
+    "premise_needs_review_strict_inside": 1421,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 7378,
+    "premise_needs_review_ambiguous": 366,
+    "required_pair_quarantine:ambiguous": 2174,
+    "required_pair_quarantine:zero-area-face": 3840,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 64,
+    "required_pair_quarantine:boundary-touch": 105,
+    "premise_invalid_non_unique_quad": 82,
+    "required_pair_not_variable:relation:self": 49
+   },
+   "accepted_by_source": {
+    "ExF": 8294,
+    "ExE": 1298
+   },
+   "bt_duplicates": 208
+  },
+  "Origami_airplane.fold": {
+   "core_BF": 21,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 9,
+   "accepted": 6,
+   "blocked": 3,
+   "blocked_by_reason": {
+    "premise_invalid": 1,
+    "premise_invalid_non_collinear_edges": 2
+   },
+   "accepted_by_source": {
+    "ExF": 2,
+    "ExE": 4
+   },
+   "bt_duplicates": 0
+  },
+  "Origami_flappingBird.fold": {
+   "core_BF": 196,
+   "pending": 0,
+   "quarantine": 16,
+   "constraints_considered": 321,
+   "accepted": 210,
+   "blocked": 111,
+   "blocked_by_reason": {
+    "premise_invalid": 107,
+    "premise_needs_review_strict_inside": 2,
+    "premise_invalid_non_unique_quad": 2,
+    "required_pair_not_variable:relation:self": 2
+   },
+   "accepted_by_source": {
+    "ExF": 197,
+    "ExE": 13
+   },
+   "bt_duplicates": 0
+  },
+  "Origami_flat_crane.fold": {
+   "core_BF": 1151,
+   "pending": 69,
+   "quarantine": 474,
+   "constraints_considered": 1889,
+   "accepted": 1203,
+   "blocked": 686,
+   "blocked_by_reason": {
+    "premise_invalid": 428,
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 485,
+    "required_pair_quarantine:degenerate-contact": 99,
+    "premise_needs_review_strict_inside": 160,
+    "required_pair_quarantine:boundary-touch": 24,
+    "premise_invalid_non_collinear_edges": 78
+   },
+   "accepted_by_source": {
+    "ExF": 994,
+    "ExE": 209
+   },
+   "bt_duplicates": 0
+  },
+  "Origami_hypar.fold": {
+   "core_BF": 15244,
+   "pending": 0,
+   "quarantine": 35,
+   "constraints_considered": 25260,
+   "accepted": 24970,
+   "blocked": 290,
+   "blocked_by_reason": {
+    "premise_invalid": 216,
+    "premise_needs_review_strict_inside": 42,
+    "required_pair_quarantine:ambiguous": 48
+   },
+   "accepted_by_source": {
+    "ExF": 24664,
+    "ExE": 306
+   },
+   "bt_duplicates": 0
+  },
+  "Origami_singlesquaretwist.fold": {
+   "core_BF": 28,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 36,
+   "accepted": 28,
+   "blocked": 8,
+   "blocked_by_reason": {
+    "premise_invalid": 8
+   },
+   "accepted_by_source": {
+    "ExF": 28
+   },
+   "bt_duplicates": 0
+  },
+  "Polygami_polygamiCross.fold": {
+   "core_BF": 2052,
+   "pending": 2,
+   "quarantine": 1297,
+   "constraints_considered": 4206,
+   "accepted": 2195,
+   "blocked": 2011,
+   "blocked_by_reason": {
+    "premise_invalid": 1418,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 1509,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 266,
+    "premise_needs_review_strict_inside": 91,
+    "required_pair_quarantine:zero-area-face": 214,
+    "premise_needs_review_ambiguous": 10,
+    "required_pair_quarantine:ambiguous": 36,
+    "premise_invalid_non_unique_quad": 18,
+    "required_pair_not_variable:relation:self": 6,
+    "premise_invalid_non_collinear_edges": 1,
+    "required_pair_quarantine:boundary-touch": 1
+   },
+   "accepted_by_source": {
+    "ExF": 1709,
+    "ExE": 486
+   },
+   "bt_duplicates": 16
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "core_BF": 15,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 1,
+   "accepted": 1,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExE": 1
+   },
+   "bt_duplicates": 0
+  },
+  "Popup_castlePopup.fold": {
+   "core_BF": 1489,
+   "pending": 0,
+   "quarantine": 2455,
+   "constraints_considered": 4795,
+   "accepted": 1844,
+   "blocked": 2951,
+   "blocked_by_reason": {
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 4158,
+    "required_pair_quarantine:degenerate-contact": 34,
+    "premise_needs_review_ambiguous": 358,
+    "premise_needs_review_strict_inside": 334,
+    "premise_invalid": 1563,
+    "required_pair_quarantine:ambiguous": 24,
+    "required_pair_quarantine:zero-area-face": 40
+   },
+   "accepted_by_source": {
+    "ExF": 1844
+   },
+   "bt_duplicates": 0
+  },
+  "Popup_geometricPopup.fold": {
+   "core_BF": 3839,
+   "pending": 0,
+   "quarantine": 4262,
+   "constraints_considered": 11075,
+   "accepted": 5072,
+   "blocked": 6003,
+   "blocked_by_reason": {
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 6270,
+    "premise_needs_review_strict_inside": 701,
+    "premise_invalid": 3218,
+    "required_pair_quarantine:degenerate-contact": 162,
+    "required_pair_quarantine:ambiguous": 213,
+    "premise_needs_review_ambiguous": 562,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 1073,
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 1,
+    "premise_invalid_non_unique_quad": 10,
+    "required_pair_quarantine:boundary-touch": 10,
+    "required_pair_not_variable:relation:self": 6,
+    "premise_invalid_non_collinear_edges": 2
+   },
+   "accepted_by_source": {
+    "ExF": 5049,
+    "ExE": 23
+   },
+   "bt_duplicates": 2
+  },
+  "Popup_popupSimple.fold": {
+   "core_BF": 1189,
+   "pending": 0,
+   "quarantine": 1143,
+   "constraints_considered": 2781,
+   "accepted": 888,
+   "blocked": 1893,
+   "blocked_by_reason": {
+    "premise_invalid": 1391,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 1751,
+    "premise_needs_review_strict_inside": 14,
+    "required_pair_quarantine:ambiguous": 220,
+    "premise_needs_review_ambiguous": 28,
+    "required_pair_quarantine:zero-area-face": 386,
+    "premise_invalid_non_unique_quad": 1
+   },
+   "accepted_by_source": {
+    "ExF": 325,
+    "ExE": 563
+   },
+   "bt_duplicates": 0
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "core_BF": 28,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 13,
+   "accepted": 13,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExE": 13
+   },
+   "bt_duplicates": 0
+  },
+  "SimpleFolds_mapfold.fold": {
+   "core_BF": 28,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 13,
+   "accepted": 13,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExE": 13
+   },
+   "bt_duplicates": 0
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "core_BF": 20,
+   "pending": 0,
+   "quarantine": 1,
+   "constraints_considered": 6,
+   "accepted": 6,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {
+    "ExE": 6
+   },
+   "bt_duplicates": 0
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "core_BF": 0,
+   "pending": 0,
+   "quarantine": 0,
+   "constraints_considered": 0,
+   "accepted": 0,
+   "blocked": 0,
+   "blocked_by_reason": {},
+   "accepted_by_source": {},
+   "bt_duplicates": 0
+  },
+  "Tessellations_FTpoly7.fold": {
+   "core_BF": 8866,
+   "pending": 1,
+   "quarantine": 10643,
+   "constraints_considered": 37311,
+   "accepted": 10811,
+   "blocked": 26500,
+   "blocked_by_reason": {
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 32739,
+    "required_pair_quarantine:degenerate-contact": 855,
+    "premise_invalid": 16407,
+    "required_pair_quarantine:ambiguous": 717,
+    "premise_needs_review_strict_inside": 4800,
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 425,
+    "premise_needs_review_ambiguous": 816,
+    "required_pair_quarantine:boundary-touch": 3,
+    "required_pair_V_topology_pending:cell_support_absent": 2,
+    "premise_invalid_non_unique_quad": 26,
+    "premise_invalid_non_collinear_edges": 19,
+    "required_pair_not_variable:relation:self": 22
+   },
+   "accepted_by_source": {
+    "ExF": 10808,
+    "ExE": 3
+   },
+   "bt_duplicates": 450
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "core_BF": 976,
+   "pending": 0,
+   "quarantine": 3274,
+   "constraints_considered": 6252,
+   "accepted": 1173,
+   "blocked": 5079,
+   "blocked_by_reason": {
+    "premise_invalid": 3330,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 8488,
+    "premise_needs_review_strict_inside": 81,
+    "required_pair_quarantine:ambiguous": 21,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 158,
+    "premise_needs_review_ambiguous": 651,
+    "required_pair_quarantine:degenerate-contact": 5
+   },
+   "accepted_by_source": {
+    "ExF": 1173
+   },
+   "bt_duplicates": 30
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "core_BF": 7500,
+   "pending": 0,
+   "quarantine": 3446,
+   "constraints_considered": 18219,
+   "accepted": 11100,
+   "blocked": 7119,
+   "blocked_by_reason": {
+    "premise_invalid": 4661,
+    "required_pair_quarantine:ambiguous": 187,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 8588,
+    "required_pair_quarantine:degenerate-contact": 125,
+    "premise_needs_review_strict_inside": 414,
+    "premise_needs_review_ambiguous": 274,
+    "premise_invalid_non_collinear_edges": 2,
+    "premise_invalid_non_unique_quad": 1,
+    "required_pair_quarantine:boundary-touch": 1
+   },
+   "accepted_by_source": {
+    "ExF": 11095,
+    "ExE": 5
+   },
+   "bt_duplicates": 0
+  },
+  "Tessellations_miura-ori.fold": {
+   "core_BF": 11175,
+   "pending": 0,
+   "quarantine": 301,
+   "constraints_considered": 17338,
+   "accepted": 14098,
+   "blocked": 3240,
+   "blocked_by_reason": {
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 1143,
+    "premise_needs_review_strict_inside": 110,
+    "premise_invalid": 2803,
+    "premise_invalid_non_collinear_edges": 101,
+    "premise_invalid_non_unique_quad": 4,
+    "required_pair_not_variable:relation:self": 2
+   },
+   "accepted_by_source": {
+    "ExF": 9468,
+    "ExE": 4630
+   },
+   "bt_duplicates": 0
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "core_BF": 6727,
+   "pending": 0,
+   "quarantine": 9006,
+   "constraints_considered": 26041,
+   "accepted": 8803,
+   "blocked": 17238,
+   "blocked_by_reason": {
+    "premise_invalid": 11748,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 24934,
+    "required_pair_quarantine:ambiguous": 201,
+    "required_pair_quarantine:degenerate-contact": 247,
+    "premise_needs_review_strict_inside": 786,
+    "premise_needs_review_ambiguous": 1280,
+    "premise_invalid_non_unique_quad": 1,
+    "premise_invalid_non_collinear_edges": 1
+   },
+   "accepted_by_source": {
+    "ExF": 8747,
+    "ExE": 56
+   },
+   "bt_duplicates": 0
+  }
+ },
+ "aggregate": {
+  "core_BF_total": 132437,
+  "pending_total": 72,
+  "quarantine_total": 68908,
+  "constraints_considered": 265921,
+  "accepted": 165439,
+  "blocked": 100482,
+  "blocked_by_reason": {
+   "premise_invalid": 63951,
+   "premise_needs_review_strict_inside": 10509,
+   "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 110957,
+   "premise_needs_review_ambiguous": 4499,
+   "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 999,
+   "required_pair_quarantine:boundary-touch": 177,
+   "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 3697,
+   "premise_invalid_non_collinear_edges": 245,
+   "required_pair_quarantine:ambiguous": 4779,
+   "required_pair_quarantine:degenerate-contact": 2608,
+   "premise_invalid_non_unique_quad": 166,
+   "required_pair_not_variable:relation:self": 100,
+   "required_pair_quarantine:zero-area-face": 4480,
+   "required_pair_V_topology_pending:cell_support_absent": 2
+  },
+  "by_source": {
+   "ExF": {
+    "considered": 223385,
+    "accepted": 124427,
+    "blocked": 98958
+   },
+   "ExE": {
+    "considered": 42536,
+    "accepted": 41012,
+    "blocked": 1524
+   }
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "READ_ONLY_ADAPTER_COMPATIBILITY_AUDIT",
+ "note": "No protocol change; source-observed adapter surfaces.",
+ "adapters": [
+  {
+   "protocol": "CLI",
+   "existing_surface": "exitCode 0/nonzero, stdout/stderr, command-specific --json; no transport/execution/operation fields",
+   "internal_status_mapping_candidate": "CLI local transport UNVERIFIED/NOT_APPLICABLE; execution completed/timeout/crashed map from process; operation cannot be inferred from exitCode alone (deliver videoError/exit1, generate warning/exit0)",
+   "lossless_mapping": false,
+   "legacy_constraint": "preserve exitCode/stdout/stderr and command-specific JSON; no new visible envelope by default",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "REST",
+   "existing_surface": "HTTP status + {ok:true/false, exitCode, stdout, stderr, outputFile...}; no body status/operation_status",
+   "internal_status_mapping_candidate": "transport ok if HTTP response sent; execution from CLI exitCode; operation not represented; legacy HTTP 200+ok:true+nonzero/-1 must not be promoted",
+   "lossless_mapping": false,
+   "legacy_constraint": "preserve HTTP status/envelope; known 200+ok:true debt and outputFile path debt; versioned API needed for new fields",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "MCP",
+   "existing_surface": "JSON-RPC error / content text {stdout,stderr,exitCode} / isError=(exitCode!==0); protocolVersion 2024-11-05",
+   "internal_status_mapping_candidate": "transport JSON-RPC response; execution subprocess exit; operation isError only, partial/dependency indistinguishable",
+   "lossless_mapping": false,
+   "legacy_constraint": "preserve tool names/inputSchema/isError/text; MCP protocolVersion not contract status",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "WebSocket",
+   "existing_surface": "ack/frame/done/error; done=frame loop complete; abort no terminal done",
+   "internal_status_mapping_candidate": "transport connection/frame; execution done/cancelled; operation not represented; done must not map to operation ok",
+   "lossless_mapping": false,
+   "legacy_constraint": "preserve streaming message types; no one-shot status envelope",
+   "evidence_status": "VERIFIED"
+  }
+ ],
+ "summary": {
+  "protocols_checked": 4,
+  "no_lossless_current_mapping": true,
+  "adapter_mapping_required": true,
+  "no_protocol_changes": true,
+  "transport_success_not_operation_success": true,
+  "ws_done_not_operation_success": true
+ }
+}

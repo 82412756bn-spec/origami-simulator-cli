@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-BI/BI4",
+ "rebuilt_pair_count": 48,
+ "bh_B_pair_count": 48,
+ "rebuilt_sf_coverage": 12,
+ "bh_sf_coverage": 12,
+ "rebuilt_wedge_coverage": 8,
+ "bh_wedge_coverage": 8,
+ "exact_pair_key_set_equal": true,
+ "only_in_rebuilt": [],
+ "only_in_bh": [],
+ "per_identity_counts_equal": true,
+ "per_sp_counts_equal": true,
+ "per_sf_matches_equal": true,
+ "edge_reference_multiplicity_separate": true,
+ "conclusion": "BH4 48 B-level pairs independently reproduced from BH2 SF occurrence registry + raw CP edge references + SP endpoint incidence; exact pair-key sets match."
+}

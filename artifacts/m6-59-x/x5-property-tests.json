@@ -1,0 +1,76 @@
+{
+ "phase": "M6-59-X/X5-property",
+ "total": 10,
+ "passed": 10,
+ "properties": [
+  {
+   "name": "P1 provenance reconstruction deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 union face incidence invariant under leaf split",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 leaf split increases multiplicity without changing cells",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 parity conflict persists after leaf split",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "P5 exact unsnapped decomposition not claimed unique",
+   "pass": true,
+   "detail": "partially_preserved_edge_identity_and_incidence_snapping_and_clipping_irreversible"
+  },
+  {
+   "name": "P6 snap cluster mapping not present in artifacts",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 per-line clipped intervals not stored",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no source mutation from X",
+   "pass": true,
+   "detail": {
+    "sp_sha256": "f656e6ca817a31652a554728e6ae91e810ef17232715e0b6bb038fa34a5662ff",
+    "se_sha256": "4efefec2271361e05542a960e4d10f11d0a0067a770e0ca0485aa6734f862ba6",
+    "sf_sha256": "2778598ecd28122c2587c534fa6d1cf559f4e811019383e873a060b7465f7b5e",
+    "sp_count": 22489,
+    "se_count": 22489,
+    "p_count": 11333
+   }
+  },
+  {
+   "name": "P9 preservation 149/R4",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "P10 no new true miss / false-positive mapping",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

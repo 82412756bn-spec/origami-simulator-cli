@@ -1,0 +1,442 @@
+{
+ "phase": "M6-59-AO/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 canonical vertices 11261/11503 distinct",
+   "pass": true,
+   "detail": {
+    "coord_11261": [
+     8787.675655562782,
+     9344.141043071293
+    ],
+    "coord_11503": [
+     8787.675655601257,
+     9344.141043061674
+    ],
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "distance": 3.9659394220991436e-8,
+    "point_comp_11261_11503": -1,
+    "distinct_canonical_vertices": true
+   }
+  },
+  {
+   "name": "U2 11261 finalP11006 / 11503 finalP11007",
+   "pass": true,
+   "detail": {
+    "a": 11006,
+    "b": 11007
+   }
+  },
+  {
+   "name": "U3 raw events 7",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U4 11261 members3 / 11503 members3",
+   "pass": true,
+   "detail": {
+    "a": 3,
+    "b": 3
+   }
+  },
+  {
+   "name": "U5 11261 all 175/214; 11503 mix 1×175 +2×174",
+   "pass": true,
+   "detail": {
+    "a": [
+     {
+      "type": "intersection",
+      "left_lines": [
+       175
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655562782,
+       9344.141043071293
+      ]
+     },
+     {
+      "type": "intersection",
+      "left_lines": [
+       175
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655570181,
+       9344.141043070184
+      ],
+      "merged_from_vertex": 11439
+     },
+     {
+      "type": "intersection",
+      "left_lines": [
+       175
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655565741,
+       9344.141043070924
+      ],
+      "merged_from_vertex": 11449
+     }
+    ],
+    "b": [
+     {
+      "type": "intersection",
+      "left_lines": [
+       175
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655601257,
+       9344.141043061674
+      ]
+     },
+     {
+      "type": "intersection",
+      "left_lines": [
+       174
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655596346,
+       9344.141043062566
+      ],
+      "merged_from_vertex": 11575
+     },
+     {
+      "type": "intersection",
+      "left_lines": [
+       174
+      ],
+      "right_lines": [
+       214
+      ],
+      "raw_coord": [
+       8787.675655599305,
+       9344.141043062566
+      ],
+      "merged_from_vertex": 11579
+     }
+    ]
+   }
+  },
+  {
+   "name": "U6 point_comp 11261 vs11503 -1 due dx>eps",
+   "pass": true,
+   "detail": {
+    "coord_11261": [
+     8787.675655562782,
+     9344.141043071293
+    ],
+    "coord_11503": [
+     8787.675655601257,
+     9344.141043061674
+    ],
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "distance": 3.9659394220991436e-8,
+    "point_comp_11261_11503": -1,
+    "distinct_canonical_vertices": true
+   }
+  },
+  {
+   "name": "U7 event0 vs3 pc -1 / dx>eps",
+   "pass": true,
+   "detail": {
+    "i": 0,
+    "j": 3,
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "distance": 3.9659394220991436e-8,
+    "distance_over_eps": 1.287823181990073,
+    "abs_dx_gt_eps": true,
+    "abs_dy_gt_eps": false,
+    "point_comp": -1,
+    "box_class": "ordered_by_x_gap_gt_eps"
+   }
+  },
+  {
+   "name": "U8 event0 vs1 /0 vs2 pc0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 event3 vs4 /3 vs5 pc0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 actual non-transitive triples exist",
+   "pass": true,
+   "detail": [
+    {
+     "i": 4,
+     "j": 1,
+     "k": 0,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 5,
+     "j": 1,
+     "k": 0,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 4,
+     "j": 2,
+     "k": 0,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 3,
+     "j": 4,
+     "k": 1,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 6,
+     "j": 4,
+     "k": 1,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 3,
+     "j": 5,
+     "k": 1,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 6,
+     "j": 5,
+     "k": 1,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 5,
+     "j": 1,
+     "k": 2,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 3,
+     "j": 4,
+     "k": 2,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 5,
+     "j": 4,
+     "k": 2,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    },
+    {
+     "i": 6,
+     "j": 4,
+     "k": 2,
+     "ab": 0,
+     "bc": 0,
+     "ac": 1
+    }
+   ]
+  },
+  {
+   "name": "U11 triple includes 2,3,4",
+   "pass": true,
+   "detail": [
+    [
+     4,
+     1,
+     0
+    ],
+    [
+     5,
+     1,
+     0
+    ],
+    [
+     4,
+     2,
+     0
+    ],
+    [
+     3,
+     4,
+     1
+    ],
+    [
+     6,
+     4,
+     1
+    ],
+    [
+     3,
+     5,
+     1
+    ],
+    [
+     6,
+     5,
+     1
+    ],
+    [
+     5,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     2
+    ],
+    [
+     5,
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "U12 event2~event4, event4~event3, event2≁event3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 event6 skip action",
+   "pass": true,
+   "detail": {
+    "event_index": 6,
+    "left_lines": [
+     214
+    ],
+    "right_lines": [
+     174
+    ],
+    "raw_point": [
+     8787.675655602265,
+     9344.141043061085
+    ],
+    "action": "skip_behind_within_eps",
+    "target_canonical_vertex": null,
+    "target_finalP": null,
+    "target_snapped_coord": null,
+    "source_pair_label": "214|174"
+   }
+  },
+  {
+   "name": "U14 max raw offset ~1.24 eps (>eps, <1.3eps)",
+   "pass": true,
+   "detail": 3.8228439954582766e-8
+  },
+  {
+   "name": "U15 fixed replay production_match true",
+   "pass": true,
+   "detail": {
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true,
+    "production_eps_i": 22,
+    "replay_eps_i": 22,
+    "eps_equal": true,
+    "production_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    },
+    "replay_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    }
+   }
+  },
+  {
+   "name": "U16 P11006/P11007 signatures distinct",
+   "pass": true,
+   "detail": {
+    "incidence_signatures_identical": false,
+    "status": "not_equivalent_distinct_incidence_signature",
+    "conclusion": "11261/P11006 and 11503/P11007 are distinct production vertices with distinct incidence signatures; topological equivalence is not proven."
+   }
+  },
+  {
+   "name": "U17 P11006/P11007 incident lines both 174,214",
+   "pass": true,
+   "detail": {
+    "a": [
+     174,
+     214
+    ],
+    "b": [
+     174,
+     214
+    ]
+   }
+  },
+  {
+   "name": "U18 AO4 status fail-closed",
+   "pass": true,
+   "detail": "CANONICAL_VERTEX_SPLIT_MECHANISM_EXPLAINED_TOPOLOGY_UNRESOLVED_FAIL_CLOSED"
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AN frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

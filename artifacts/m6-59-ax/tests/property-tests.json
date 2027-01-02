@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AX/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 flip is exact sign change 2/143",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 double matches exact all 143",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 convex flip both predicates agree",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 not threshold-only at 1e-12",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 threshold sensitivity recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 near-threshold 10470 margin recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no semantic survivor/z claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 G-AW frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 cell9319 only convex flip",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 exact flip seqs 2746/4334",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 normalized margin documented",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 thresholdSweep entries 8",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "P19 flip candidate margin >24x threshold",
+   "pass": true,
+   "detail": 24.34315713070066
+  },
+  {
+   "name": "P20 10470 no exact sign flip",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

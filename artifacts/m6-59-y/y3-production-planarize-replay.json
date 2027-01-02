@@ -1,0 +1,1519 @@
+{
+ "phase": "M6-59-Y/Y3",
+ "status": "ok",
+ "production_match": {
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true,
+  "production_eps_i": 22,
+  "replay_eps_i": 22,
+  "eps_equal": true,
+  "production_counts": {
+   "P": 11333,
+   "SP": 22489,
+   "SE": 22489
+  },
+  "replay_counts": {
+   "P": 11333,
+   "SP": 22489,
+   "SE": 22489
+  }
+ },
+ "eps_selection_log": [
+  {
+   "i": 3,
+   "eps": 0.01614580694626402,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 4,
+   "eps": 0.00807290347313201,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 5,
+   "eps": 0.004036451736566005,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 6,
+   "eps": 0.0020182258682830026,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 7,
+   "eps": 0.0010091129341415013,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 8,
+   "eps": 0.0005045564670707506,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 9,
+   "eps": 0.0002522782335353753,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 10,
+   "eps": 0.00012613911676768766,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 11,
+   "eps": 0.00006306955838384383,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 12,
+   "eps": 0.000031534779191921915,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 13,
+   "eps": 0.000015767389595960958,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 14,
+   "eps": 0.000007883694797980479,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 15,
+   "eps": 0.000003941847398990239,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 16,
+   "eps": 0.0000019709236994951197,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 17,
+   "eps": 9.854618497475599e-7,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 18,
+   "eps": 4.927309248737799e-7,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 19,
+   "eps": 2.4636546243688996e-7,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 20,
+   "eps": 1.2318273121844498e-7,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 21,
+   "eps": 6.159136560922249e-8,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 22,
+   "eps": 3.0795682804611245e-8,
+   "nV": 11333,
+   "nE": 22489,
+   "count": 1,
+   "selected": true
+  },
+  {
+   "i": 23,
+   "eps": 1.5397841402305623e-8,
+   "nV": 11334,
+   "nE": 22490,
+   "count": 1,
+   "selected": false
+  },
+  {
+   "i": 24,
+   "eps": 7.698920701152811e-9,
+   "nV": 11340,
+   "nE": 22496,
+   "count": 1,
+   "selected": false
+  },
+  {
+   "i": 25,
+   "eps": 3.849460350576406e-9,
+   "nV": 11354,
+   "nE": 22510,
+   "count": 1,
+   "selected": false
+  },
+  {
+   "i": 26,
+   "eps": 1.924730175288203e-9,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  },
+  {
+   "i": 27,
+   "eps": 9.623650876441014e-10,
+   "nV": 0,
+   "nE": 0,
+   "count": 0,
+   "selected": false
+  }
+ ],
+ "raw_inputs": {
+  "raw_line_count": 815,
+  "original_EV_count": 815
+ },
+ "provenance_completeness": {
+  "endpoint_snap_events_expected": 1630,
+  "endpoint_snap_events_recorded": 1630,
+  "intersection_candidates_recorded": 22628,
+  "on_line_calls": 56587,
+  "on_line_hits": 23008,
+  "on_line_hits_recorded": 23008,
+  "on_line_truncated": false,
+  "sl_new_segments": 22540,
+  "sl_merge_events": 69,
+  "redundant_sp_merges": 2,
+  "snap_clusters": 11906,
+  "clipped_intervals_recorded": 22560,
+  "final_sp_provenance_rows": 22489,
+  "all_internal_stages_observed": true,
+  "all_stage_event_files": [
+   "y3-intersection-candidates.jsonl",
+   "y3-snap-clusters.jsonl",
+   "y3-online-hits.jsonl",
+   "y3-sl-merge-events.jsonl",
+   "y3-redundant-sp-merges.jsonl",
+   "y3-clipped-intervals.jsonl"
+  ]
+ },
+ "micro_segment_provenance": [
+  {
+   "seg": 3455,
+   "spProv": {
+    "sp_index": 3455,
+    "SP": [
+     1705,
+     1744
+    ],
+    "SP_points": [
+     [
+      7320.111929449698,
+      8659.525970239913
+     ],
+     [
+      7320.111949716834,
+      8659.622948541997
+     ]
+    ],
+    "SE_lines": [
+     76,
+     77
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 3456,
+      "lines": [
+       77,
+       76
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 76,
+      "t0": 1,
+      "t1": 0.9997298654479042,
+      "t_min": 0.9997298654479042,
+      "t_max": 1,
+      "perpendicular_distance_0": 0,
+      "perpendicular_distance_1": 1.8189894035458565e-12
+     },
+     {
+      "line": 77,
+      "t0": 0,
+      "t1": 0.0001252949666697477,
+      "t_min": 0,
+      "t_max": 0.0001252949666697477,
+      "perpendicular_distance_0": 0,
+      "perpendicular_distance_1": 1.8189894035458565e-12
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 76,
+     "side": 0,
+     "raw_coord": [
+      7320.111929449698,
+      8659.525970239913
+     ],
+     "canonical_vertex": 63,
+     "merged": true
+    },
+    {
+     "line": 76,
+     "side": 1,
+     "raw_coord": [
+      7320.186955531953,
+      9018.525962400201
+     ],
+     "canonical_vertex": 64,
+     "merged": false
+    },
+    {
+     "line": 77,
+     "side": 0,
+     "raw_coord": [
+      7320.111929449698,
+      8659.525970239913
+     ],
+     "canonical_vertex": 63,
+     "merged": true
+    },
+    {
+     "line": 77,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 223
+  },
+  {
+   "seg": 3958,
+   "spProv": {
+    "sp_index": 3958,
+    "SP": [
+     1959,
+     1961
+    ],
+    "SP_points": [
+     [
+      8660.003796050678,
+      8660.278435375249
+     ],
+     [
+      8660.003791300553,
+      8660.278438117242
+     ]
+    ],
+    "SE_lines": [
+     26,
+     35
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 3959,
+      "lines": [
+       26,
+       35
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 26,
+      "t0": 4.090240454575924e-9,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 4.090240454575924e-9,
+      "perpendicular_distance_0": 4.75541374586294e-9,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 35,
+      "t0": 3.544308555961548e-9,
+      "t1": 5.883734500830095e-16,
+      "t_min": 5.883734500830095e-16,
+      "t_max": 3.544308555961548e-9,
+      "perpendicular_distance_0": 3.899628629515139e-9,
+      "perpendicular_distance_1": 1.8189894035458565e-12
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 26,
+     "side": 0,
+     "raw_coord": [
+      9820.753127725233,
+      7988.897140035883
+     ],
+     "canonical_vertex": 27,
+     "merged": true
+    },
+    {
+     "line": 26,
+     "side": 1,
+     "raw_coord": [
+      8660.003791300553,
+      8660.278438117242
+     ],
+     "canonical_vertex": 2,
+     "merged": true
+    },
+    {
+     "line": 35,
+     "side": 0,
+     "raw_coord": [
+      9999.665122671551,
+      7885.6924085315795
+     ],
+     "canonical_vertex": 33,
+     "merged": false
+    },
+    {
+     "line": 35,
+     "side": 1,
+     "raw_coord": [
+      8660.003791300553,
+      8660.278438117244
+     ],
+     "canonical_vertex": 2,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 152
+  },
+  {
+   "seg": 3959,
+   "spProv": {
+    "sp_index": 3959,
+    "SP": [
+     1960,
+     1961
+    ],
+    "SP_points": [
+     [
+      8660.00379214673,
+      8660.27843665019
+     ],
+     [
+      8660.003791300553,
+      8660.278438117242
+     ]
+    ],
+    "SE_lines": [
+     0,
+     31,
+     37
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 3960,
+      "lines": [
+       0,
+       31,
+       37
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 0,
+      "t0": 1.263876209702112e-9,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 1.263876209702112e-9,
+      "perpendicular_distance_0": 5.166698435975465e-10,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 31,
+      "t0": 1.0946607214475093e-9,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 1.0946607214475093e-9,
+      "perpendicular_distance_0": 1.8501009093410092e-10,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 37,
+      "t0": 1.2638773397959494e-9,
+      "t1": 1.17615316198411e-15,
+      "t_min": 1.17615316198411e-15,
+      "t_max": 1.2638773397959494e-9,
+      "perpendicular_distance_0": 6.885902052219786e-10,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 0,
+     "side": 0,
+     "raw_coord": [
+      9329.86776448325,
+      7499.725872555522
+     ],
+     "canonical_vertex": 1,
+     "merged": false
+    },
+    {
+     "line": 0,
+     "side": 1,
+     "raw_coord": [
+      8660.003791300553,
+      8660.278438117242
+     ],
+     "canonical_vertex": 2,
+     "merged": false
+    },
+    {
+     "line": 31,
+     "side": 0,
+     "raw_coord": [
+      9433.15418078045,
+      7320.172875226388
+     ],
+     "canonical_vertex": 31,
+     "merged": false
+    },
+    {
+     "line": 31,
+     "side": 1,
+     "raw_coord": [
+      8660.003791300553,
+      8660.278438117242
+     ],
+     "canonical_vertex": 2,
+     "merged": true
+    },
+    {
+     "line": 37,
+     "side": 0,
+     "raw_coord": [
+      9329.04053788535,
+      7499.2487952057345
+     ],
+     "canonical_vertex": 34,
+     "merged": false
+    },
+    {
+     "line": 37,
+     "side": 1,
+     "raw_coord": [
+      8660.003791300553,
+      8660.278438117244
+     ],
+     "canonical_vertex": 2,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 196
+  },
+  {
+   "seg": 5842,
+   "spProv": {
+    "sp_index": 5842,
+    "SP": [
+     2907,
+     2908
+    ],
+    "SP_points": [
+     [
+      5668.78360370013,
+      8839.125179922
+     ],
+     [
+      5668.783602701001,
+      8839.1251805
+     ]
+    ],
+    "SE_lines": [
+     85,
+     86
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 5843,
+      "lines": [
+       85,
+       86
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 85,
+      "t0": 0.9999953828411052,
+      "t1": 1,
+      "t_min": 0.9999953828411052,
+      "t_max": 1,
+      "perpendicular_distance_0": 2.3241104534791953e-11,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 86,
+      "t0": 0.999999998506035,
+      "t1": 1,
+      "t_min": 0.999999998506035,
+      "t_max": 1,
+      "perpendicular_distance_0": 1.992445302383228e-9,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 85,
+     "side": 0,
+     "raw_coord": [
+      5669.000000000001,
+      8839
+     ],
+     "canonical_vertex": 69,
+     "merged": true
+    },
+    {
+     "line": 85,
+     "side": 1,
+     "raw_coord": [
+      5668.783602701001,
+      8839.1251805
+     ],
+     "canonical_vertex": 58,
+     "merged": true
+    },
+    {
+     "line": 86,
+     "side": 0,
+     "raw_coord": [
+      6338.226298376037,
+      8453.39196905428
+     ],
+     "canonical_vertex": 70,
+     "merged": false
+    },
+    {
+     "line": 86,
+     "side": 1,
+     "raw_coord": [
+      5668.783602701001,
+      8839.1251805
+     ],
+     "canonical_vertex": 58,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 8
+  },
+  {
+   "seg": 8645,
+   "spProv": {
+    "sp_index": 8645,
+    "SP": [
+     4312,
+     4313
+    ],
+    "SP_points": [
+     [
+      9284.955360116073,
+      9008.057758788977
+     ],
+     [
+      9284.955360049898,
+      9008.057759038691
+     ]
+    ],
+    "SE_lines": [
+     188,
+     206
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 8646,
+      "lines": [
+       188
+      ]
+     },
+     {
+      "sv_segment": 8647,
+      "lines": [
+       206
+      ]
+     }
+    ],
+    "redundant_merge": true,
+    "clipped_intervals": [
+     {
+      "line": 188,
+      "t0": 0.43585969272480185,
+      "t1": 0.43585969337099406,
+      "t_min": 0.43585969272480185,
+      "t_max": 0.43585969337099406,
+      "perpendicular_distance_0": 5.082895668832505e-10,
+      "perpendicular_distance_1": 4.897778860262864e-11
+     },
+     {
+      "line": 206,
+      "t0": 0.9799640968677571,
+      "t1": 0.9799640973084551,
+      "t_min": 0.9799640968677571,
+      "t_max": 0.9799640973084551,
+      "perpendicular_distance_0": 4.968072663478491e-10,
+      "perpendicular_distance_1": 1.129532370851668e-10
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 188,
+     "side": 0,
+     "raw_coord": [
+      9329.889939352337,
+      8839.704045677434
+     ],
+     "canonical_vertex": 133,
+     "merged": false
+    },
+    {
+     "line": 188,
+     "side": 1,
+     "raw_coord": [
+      9226.795801523574,
+      9225.960714788544
+     ],
+     "canonical_vertex": 132,
+     "merged": true
+    },
+    {
+     "line": 206,
+     "side": 0,
+     "raw_coord": [
+      9432.928118211232,
+      8452.996058572639
+     ],
+     "canonical_vertex": 144,
+     "merged": true
+    },
+    {
+     "line": 206,
+     "side": 1,
+     "raw_coord": [
+      9281.929975965366,
+      9019.406299509628
+     ],
+     "canonical_vertex": 145,
+     "merged": false
+    }
+   ],
+   "intersection_candidates_of_source_lines": 63
+  },
+  {
+   "seg": 17403,
+   "spProv": {
+    "sp_index": 17403,
+    "SP": [
+     8711,
+     8712
+    ],
+    "SP_points": [
+     [
+      6916.177001583965,
+      9087.172829505755
+     ],
+     [
+      6916.17700156759,
+      9087.172829538036
+     ]
+    ],
+    "SE_lines": [
+     56,
+     58,
+     60,
+     62,
+     154,
+     160
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 17405,
+      "lines": [
+       56,
+       58,
+       60,
+       62,
+       154,
+       160
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 56,
+      "t0": 2.3390553619650163e-11,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 2.3390553619650163e-11,
+      "perpendicular_distance_0": 2.3917462750408363e-10,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 58,
+      "t0": 2.3298496875774133e-11,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 2.3298496875774133e-11,
+      "perpendicular_distance_0": 1.8299113341911212e-8,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 60,
+      "t0": 2.033479947262225e-11,
+      "t1": 1.174356944036692e-15,
+      "t_min": 1.174356944036692e-15,
+      "t_max": 2.033479947262225e-11,
+      "perpendicular_distance_0": 1.7903991813596523e-8,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 62,
+      "t0": 2.701345542031515e-11,
+      "t1": 1.206904580292386e-15,
+      "t_min": 1.206904580292386e-15,
+      "t_max": 2.701345542031515e-11,
+      "perpendicular_distance_0": 2.1883886479409934e-10,
+      "perpendicular_distance_1": 9.094947017729282e-13
+     },
+     {
+      "line": 154,
+      "t0": 2.5160694171137985e-11,
+      "t1": 9.703876260433256e-16,
+      "t_min": 9.703876260433256e-16,
+      "t_max": 2.5160694171137985e-11,
+      "perpendicular_distance_0": 9.593271132448716e-9,
+      "perpendicular_distance_1": 9.094947017729282e-13
+     },
+     {
+      "line": 160,
+      "t0": 1.8324806727503264e-11,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 1.8324806727503264e-11,
+      "perpendicular_distance_0": 2.5767347421815797e-8,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 56,
+     "side": 0,
+     "raw_coord": [
+      7625.324190135426,
+      7711.750616199043
+     ],
+     "canonical_vertex": 49,
+     "merged": false
+    },
+    {
+     "line": 56,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538036
+     ],
+     "canonical_vertex": 50,
+     "merged": false
+    },
+    {
+     "line": 58,
+     "side": 0,
+     "raw_coord": [
+      8043.732880893978,
+      8362.301435089748
+     ],
+     "canonical_vertex": 51,
+     "merged": false
+    },
+    {
+     "line": 58,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538036
+     ],
+     "canonical_vertex": 50,
+     "merged": true
+    },
+    {
+     "line": 60,
+     "side": 0,
+     "raw_coord": [
+      6841.9628045258005,
+      7541.813098795265
+     ],
+     "canonical_vertex": 52,
+     "merged": false
+    },
+    {
+     "line": 60,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538038
+     ],
+     "canonical_vertex": 50,
+     "merged": true
+    },
+    {
+     "line": 62,
+     "side": 0,
+     "raw_coord": [
+      7529.528649585577,
+      7895.787184218429
+     ],
+     "canonical_vertex": 53,
+     "merged": false
+    },
+    {
+     "line": 62,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538038
+     ],
+     "canonical_vertex": 50,
+     "merged": true
+    },
+    {
+     "line": 154,
+     "side": 0,
+     "raw_coord": [
+      7849.1508551580155,
+      8060.507943357238
+     ],
+     "canonical_vertex": 73,
+     "merged": true
+    },
+    {
+     "line": 154,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538038
+     ],
+     "canonical_vertex": 50,
+     "merged": true
+    },
+    {
+     "line": 160,
+     "side": 0,
+     "raw_coord": [
+      8237.646090425265,
+      8665.034881476426
+     ],
+     "canonical_vertex": 75,
+     "merged": true
+    },
+    {
+     "line": 160,
+     "side": 1,
+     "raw_coord": [
+      6916.17700156759,
+      9087.172829538036
+     ],
+     "canonical_vertex": 50,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 446
+  },
+  {
+   "seg": 21897,
+   "spProv": {
+    "sp_index": 21897,
+    "SP": [
+     11006,
+     11007
+    ],
+    "SP_points": [
+     [
+      8787.675655562782,
+      9344.141043071293
+     ],
+     [
+      8787.675655601257,
+      9344.141043061674
+     ]
+    ],
+    "SE_lines": [
+     174,
+     214
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 21899,
+      "lines": [
+       174
+      ]
+     },
+     {
+      "sv_segment": 21900,
+      "lines": [
+       214
+      ]
+     }
+    ],
+    "redundant_merge": true,
+    "clipped_intervals": [
+     {
+      "line": 174,
+      "t0": 0.13941671487106538,
+      "t1": 0.13941671477198972,
+      "t_min": 0.13941671477198972,
+      "t_max": 0.13941671487106538,
+      "perpendicular_distance_0": 9.742874704207697e-10,
+      "perpendicular_distance_1": 2.2239330742126806e-10
+     },
+     {
+      "line": 214,
+      "t0": 0.223533109348403,
+      "t1": 0.22353310941610963,
+      "t_min": 0.223533109348403,
+      "t_max": 0.22353310941610963,
+      "perpendicular_distance_0": 9.72057113118475e-10,
+      "perpendicular_distance_1": 2.5988642014576256e-10
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 174,
+     "side": 0,
+     "raw_coord": [
+      8841.54160801979,
+      9329.586242584914
+     ],
+     "canonical_vertex": 124,
+     "merged": false
+    },
+    {
+     "line": 174,
+     "side": 1,
+     "raw_coord": [
+      8455.17507724498,
+      9433.9840581609
+     ],
+     "canonical_vertex": 123,
+     "merged": true
+    },
+    {
+     "line": 214,
+     "side": 0,
+     "raw_coord": [
+      9226.795801523574,
+      9225.960714788544
+     ],
+     "canonical_vertex": 132,
+     "merged": true
+    },
+    {
+     "line": 214,
+     "side": 1,
+     "raw_coord": [
+      8661.259587104903,
+      9378.163377524765
+     ],
+     "canonical_vertex": 149,
+     "merged": false
+    }
+   ],
+   "intersection_candidates_of_source_lines": 40
+  },
+  {
+   "seg": 22217,
+   "spProv": {
+    "sp_index": 22217,
+    "SP": [
+     11174,
+     11175
+    ],
+    "SP_points": [
+     [
+      8867.4665039288,
+      9432.920953587438
+     ],
+     [
+      8867.46650394348,
+      9432.920953642333
+     ]
+    ],
+    "SE_lines": [
+     129,
+     250
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 22220,
+      "lines": [
+       129,
+       250
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 129,
+      "t0": 0.9999999999290888,
+      "t1": 1,
+      "t_min": 0.9999999999290888,
+      "t_max": 1,
+      "perpendicular_distance_0": 6.573577047526723e-11,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 250,
+      "t0": 0.999999923601957,
+      "t1": 1,
+      "t_min": 0.999999923601957,
+      "t_max": 1,
+      "perpendicular_distance_0": 7.147494290398208e-11,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 129,
+     "side": 0,
+     "raw_coord": [
+      8661.342571597232,
+      8658.536375751428
+     ],
+     "canonical_vertex": 92,
+     "merged": false
+    },
+    {
+     "line": 129,
+     "side": 1,
+     "raw_coord": [
+      8867.46650394348,
+      9432.920953642333
+     ],
+     "canonical_vertex": 93,
+     "merged": false
+    },
+    {
+     "line": 250,
+     "side": 0,
+     "raw_coord": [
+      8867.273442077967,
+      9432.202651550931
+     ],
+     "canonical_vertex": 167,
+     "merged": true
+    },
+    {
+     "line": 250,
+     "side": 1,
+     "raw_coord": [
+      8867.46650394348,
+      9432.920953642333
+     ],
+     "canonical_vertex": 93,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 136
+  },
+  {
+   "seg": 22224,
+   "spProv": {
+    "sp_index": 22224,
+    "SP": [
+     11180,
+     11181
+    ],
+    "SP_points": [
+     [
+      7320.273684847059,
+      9433.52595315992
+     ],
+     [
+      7320.273684847107,
+      9433.525953306045
+     ]
+    ],
+    "SE_lines": [
+     77,
+     78
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 22227,
+      "lines": [
+       77,
+       78
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 77,
+      "t0": 0.9999999997704643,
+      "t1": 0.9999999999592561,
+      "t_min": 0.9999999997704643,
+      "t_max": 0.9999999999592561,
+      "perpendicular_distance_0": 2.7284841053187847e-12,
+      "perpendicular_distance_1": 2.000888343900442e-11
+     },
+     {
+      "line": 78,
+      "t0": 1.5686495774975966e-10,
+      "t1": 2.7844448070984368e-11,
+      "t_min": 2.7844448070984368e-11,
+      "t_max": 1.5686495774975966e-10,
+      "perpendicular_distance_0": 2.091837814077735e-11,
+      "perpendicular_distance_1": 2.3646862246096134e-11
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 77,
+     "side": 0,
+     "raw_coord": [
+      7320.111929449698,
+      8659.525970239913
+     ],
+     "canonical_vertex": 63,
+     "merged": true
+    },
+    {
+     "line": 77,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": true
+    },
+    {
+     "line": 78,
+     "side": 0,
+     "raw_coord": [
+      7319.922123213207,
+      8300.955038822989
+     ],
+     "canonical_vertex": 65,
+     "merged": false
+    },
+    {
+     "line": 78,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 393
+  },
+  {
+   "seg": 22225,
+   "spProv": {
+    "sp_index": 22225,
+    "SP": [
+     11181,
+     11182
+    ],
+    "SP_points": [
+     [
+      7320.273684847107,
+      9433.525953306045
+     ],
+     [
+      7320.273684847093,
+      9433.525953337581
+     ]
+    ],
+    "SE_lines": [
+     73,
+     77,
+     78
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 22228,
+      "lines": [
+       73,
+       77,
+       78
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 73,
+      "t0": 0.9999999999897958,
+      "t1": 1,
+      "t_min": 0.9999999999897958,
+      "t_max": 1,
+      "perpendicular_distance_0": 2.7297154651887007e-8,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 77,
+      "t0": 0.9999999999592561,
+      "t1": 1,
+      "t_min": 0.9999999999592561,
+      "t_max": 1,
+      "perpendicular_distance_0": 2.000888343900442e-11,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 78,
+      "t0": 2.7844448070984368e-11,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 2.7844448070984368e-11,
+      "perpendicular_distance_0": 2.3646862246096134e-11,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 73,
+     "side": 0,
+     "raw_coord": [
+      8660.111900187265,
+      8659.245928595845
+     ],
+     "canonical_vertex": 59,
+     "merged": true
+    },
+    {
+     "line": 73,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": false
+    },
+    {
+     "line": 77,
+     "side": 0,
+     "raw_coord": [
+      7320.111929449698,
+      8659.525970239913
+     ],
+     "canonical_vertex": 63,
+     "merged": true
+    },
+    {
+     "line": 77,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": true
+    },
+    {
+     "line": 78,
+     "side": 0,
+     "raw_coord": [
+      7319.922123213207,
+      8300.955038822989
+     ],
+     "canonical_vertex": 65,
+     "merged": false
+    },
+    {
+     "line": 78,
+     "side": 1,
+     "raw_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "canonical_vertex": 62,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 543
+  },
+  {
+   "seg": 22459,
+   "spProv": {
+    "sp_index": 22459,
+    "SP": [
+     11308,
+     11309
+    ],
+    "SP_points": [
+     [
+      7990.433009446419,
+      9820.24998886699
+     ],
+     [
+      7990.433007859604,
+      9820.24999161218
+     ]
+    ],
+    "SE_lines": [
+     2,
+     3
+    ],
+    "source_sv_segments": [
+     {
+      "sv_segment": 22462,
+      "lines": [
+       2,
+       3
+      ]
+     }
+    ],
+    "redundant_merge": false,
+    "clipped_intervals": [
+     {
+      "line": 2,
+      "t0": 0.999999997632992,
+      "t1": 1,
+      "t_min": 0.999999997632992,
+      "t_max": 1,
+      "perpendicular_distance_0": 1.228954526467872e-9,
+      "perpendicular_distance_1": 0
+     },
+     {
+      "line": 3,
+      "t0": 2.3670022600106693e-9,
+      "t1": 0,
+      "t_min": 0,
+      "t_max": 2.3670022600106693e-9,
+      "perpendicular_distance_0": 2.249992286656412e-9,
+      "perpendicular_distance_1": 0
+     }
+    ]
+   },
+   "snap_events_of_source_lines": [
+    {
+     "line": 2,
+     "side": 0,
+     "raw_coord": [
+      8660.372257315421,
+      8660.218333562138
+     ],
+     "canonical_vertex": 3,
+     "merged": true
+    },
+    {
+     "line": 2,
+     "side": 1,
+     "raw_coord": [
+      7990.433007859604,
+      9820.24999161218
+     ],
+     "canonical_vertex": 4,
+     "merged": false
+    },
+    {
+     "line": 3,
+     "side": 0,
+     "raw_coord": [
+      8660,
+      8660,
+      0
+     ],
+     "canonical_vertex": 5,
+     "merged": false
+    },
+    {
+     "line": 3,
+     "side": 1,
+     "raw_coord": [
+      7990.433007859604,
+      9820.24999161218
+     ],
+     "canonical_vertex": 4,
+     "merged": true
+    }
+   ],
+   "intersection_candidates_of_source_lines": 226
+  }
+ ],
+ "note": "Instrumented replay is exact: P/SP/SE and eps_i match production. Full provenance event streams are written alongside this summary; no intermediate stage is marked unavailable."
+}

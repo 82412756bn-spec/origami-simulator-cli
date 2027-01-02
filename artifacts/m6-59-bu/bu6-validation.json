@@ -1,0 +1,201 @@
+{
+ "phase": "M6-59-BU/BU6",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "V1 current all 11 pending, no ledger entries",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V2 current evaluation incomplete gate",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   }
+  },
+  {
+   "name": "V3 valid fixture no conflicts and oracle eligible",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   }
+  },
+  {
+   "name": "V4 conflict fixture hard conflict non-transitive/invariance",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [],
+    "conflicts": [
+     {
+      "id": "CF-01",
+      "level": "HARD_CONFLICT",
+      "description": "non-transitive epsilon comparator cannot guarantee permutation/tree-shape invariant representative choice (AR/AU)",
+      "options": {
+       "D01": "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+       "D02": "EVENT_LOCAL_ACTIVE_SET",
+       "D03": "COORDINATE_POINT",
+       "D04": "STABLE_COORDINATE_KEY",
+       "D05": "PERMUTATION_INVARIANT",
+       "D06": "PLUS_CELL_POLYGON_GEOMETRY_AND_CONVEXITY",
+       "D07": "OWNER_DEFINED_ORACLE_RULES_WITH_EXPECTED_LABELS",
+       "D08": "QUARANTINE_PENDING_POLICY",
+       "D09": "PLUS_FINAL_P_BOUNDARY_SIGNATURE",
+       "D10": "PROJECT_POLICY_OWNER_SIGNOFF",
+       "D11": "BASELINE_149_R4_V144_CORE_BF_P3_PLUS_ROLLBACK"
+      }
+     }
+    ],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "GATE_CLOSED_CONFLICT_DETECTED"
+   }
+  },
+  {
+   "name": "V5 partial fixture incomplete",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   }
+  },
+  {
+   "name": "V6 missing rationale schema error",
+   "pass": true,
+   "detail": {
+    "errors": [
+     {
+      "decision_id": "D01",
+      "errors": [
+       "missing_rationale"
+      ]
+     }
+    ],
+    "missingDecisions": [],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "GATE_CLOSED_SCHEMA_ERRORS"
+   }
+  },
+  {
+   "name": "V7 topology oracle fixture evidence dependency blocked",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [
+     {
+      "id": "ED-01",
+      "required": "topology_boundary_correspondence_evidence",
+      "reason": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1"
+     }
+    ],
+    "gate": "GATE_CLOSED_EVIDENCE_DEPENDENCY"
+   }
+  },
+  {
+   "name": "V8 hash chain fixture valid",
+   "pass": true,
+   "detail": [
+    {
+     "decision_id": "D01",
+     "requirement_id": "RS-01",
+     "decision": "equivalence relation contract",
+     "selected_option_id": "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+     "decision_status": "ACCEPTED_OWNER_DECISION",
+     "owner": "FIXTURE_ONLY",
+     "rationale": "fixture only not owner decision",
+     "scope": "fixture",
+     "policy_version": "FIXTURE-V0",
+     "effective_date": "1970-01-01",
+     "exceptions": [],
+     "evidence_refs": [
+      "fixture"
+     ],
+     "agent_default": null,
+     "agent_choice": null,
+     "prev_hash": "GENESIS",
+     "record_hash": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d"
+    },
+    {
+     "decision_id": "D02",
+     "requirement_id": "RS-02",
+     "decision": "grouping scope / identity class",
+     "selected_option_id": "EVENT_LOCAL_ACTIVE_SET",
+     "decision_status": "ACCEPTED_OWNER_DECISION",
+     "owner": "FIXTURE_ONLY",
+     "rationale": "fixture only not owner decision",
+     "scope": "fixture",
+     "policy_version": "FIXTURE-V0",
+     "effective_date": "1970-01-01",
+     "exceptions": [],
+     "evidence_refs": [
+      "fixture"
+     ],
+     "agent_default": null,
+     "agent_choice": null,
+     "prev_hash": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d",
+     "record_hash": "627d8a4850644f71bec787f395b698b85de1b3442a24c1e65fdc8f1725f693f3"
+    }
+   ]
+  },
+  {
+   "name": "N1 local conflicting options cannot become complete policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 pending cannot auto-pass gate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 fixtures not accepted owner decisions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 missing scope/owner/version rejected",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

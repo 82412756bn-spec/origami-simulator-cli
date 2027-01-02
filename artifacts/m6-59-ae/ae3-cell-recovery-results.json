@@ -1,0 +1,92 @@
+{
+ "phase": "M6-59-AE/AE3",
+ "recovery_method": "relative-coordinate signed area (p_i - p0) with threshold >0; no absolute-coordinate cancellation; keep tiny positive cells",
+ "recovered_cell_count": 11157,
+ "production_cell_count": 11157,
+ "missing_production_cells": 0,
+ "extra_cells": 0,
+ "missing_keys": [],
+ "extra_keys": [],
+ "recovered_zero_abs_area_cells": [
+  {
+   "cell_id": 1302,
+   "vertex_key": "1260,1261,1262",
+   "area": 3.2032219286010686e-11
+  }
+ ],
+ "target_cell_recovered": true,
+ "target_cell": {
+  "cell_id": 1302,
+  "vertices": [
+   1260,
+   1261,
+   1262
+  ],
+  "segments": [
+   2562,
+   2565,
+   2563
+  ],
+  "polygon": [
+   [
+    8661.342571597232,
+    8658.536375751428
+   ],
+   [
+    8661.34258500835,
+    8658.536383556058
+   ],
+   [
+    8661.342582945164,
+    8658.536387132348
+   ]
+  ],
+  "area": 3.2032219286010686e-11,
+  "abs_area_formula": 0,
+  "vertex_key": "1260,1261,1262"
+ },
+ "calibrated_v2_incidence": {
+  "sp_se_structure": "exact_match",
+  "sf_union": "exact_match",
+  "cell_adjacency": "exact_match",
+  "face_boundary_signature": "exact_match"
+ },
+ "calibrated_v2_comparison": {
+  "sp_se": {
+   "independent_geometric_segments": 22489,
+   "production_sp": 22489,
+   "common_keys": 22489,
+   "missing_from_independent": 0,
+   "extra_in_independent": 0,
+   "missing_sample": [],
+   "extra_sample": [],
+   "se_line_sets": {
+    "exact": 22489,
+    "partial": 0,
+    "mismatch": 0,
+    "mismatch_samples": []
+   },
+   "sf_union": {
+    "exact": 22489,
+    "mismatch": 0,
+    "mismatch_samples": []
+   }
+  },
+  "cell_adjacency": {
+   "independent_cells": 11157,
+   "production_cells": 11157,
+   "matched_cell_vertex_keys": 11157,
+   "exact_boundary_segment_sets": 11157,
+   "mismatched_boundary_segment_sets": 0,
+   "mismatch_samples": []
+  },
+  "face_boundary": {
+   "faces": 309,
+   "exact": 309,
+   "mismatch": 0,
+   "mismatch_samples": []
+  }
+ },
+ "recovered_cells_exact_match_production": true,
+ "conclusion": "Relative-area cell traversal recovers the missing cell and yields 11,157 cells exactly matching production cell keys; calibrated v2 incidence is exact across SP/SE/SF/face-boundary/cell-adjacency."
+}

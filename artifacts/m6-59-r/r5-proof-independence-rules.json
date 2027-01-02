@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-R/R5",
+ "rules": [
+  "R5-1 exact proof requires recomputable geometry computation and explicit method",
+  "R5-2 sampling-estimate cannot be promoted to exact",
+  "R5-3 FaceHealth invalid is not geometry proof and cannot be an oracle input",
+  "R5-4 shared face is association only; shared cause requires upstream event evidence",
+  "R5-5 derived geometry must carry FaceHealth dependency edge and cannot be independent proof",
+  "R5-6 deleting provenance or exact proof cannot increase proof rank",
+  "R5-7 eps sensitivity must be preserved; eps_sensitive geometry cannot be admitted as exact independent",
+  "R5-8 unknown/missing evidence fails closed",
+  "R5-9 root-cause dedup must preserve distinct independent observation facts",
+  "R5-10 pending topology support certificate is read-only; cannot mutate production status"
+ ]
+}

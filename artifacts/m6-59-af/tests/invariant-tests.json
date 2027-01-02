@@ -1,0 +1,138 @@
+{
+ "phase": "M6-59-AF/invariants",
+ "total": 18,
+ "passed": 18,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AE frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 506,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AF1 Q/AVL operation counts recorded",
+   "pass": true,
+   "detail": {
+    "ins": 18690,
+    "merge": 6784,
+    "comp": 281295
+   }
+  },
+  {
+   "name": "AF1 86 non-transitive merge events confirmed",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "AF1 fixed-order replay exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AF3 survivor downstream exposure 33/5/19/20",
+   "pass": true,
+   "detail": {
+    "total_events": 86,
+    "survivor_coord_in_final_P": 33,
+    "inserted_coord_in_final_P": 0,
+    "z_coord_in_final_P": 42,
+    "unique_survivor_vertices": 14,
+    "unique_z_vertices": 13,
+    "max_coordinate_delta_vi_to_survivor": 3.598172715660254e-8,
+    "survivor_used_events_downstream": 33,
+    "downstream_used_survivors": 5,
+    "downstream_incident_SP_segments": 19,
+    "downstream_incident_faces": 20
+   }
+  },
+  {
+   "name": "AF3 actual event order sensitivity confirmed",
+   "pass": true,
+   "detail": {
+    "abc": [
+     "A"
+    ],
+    "bac": [
+     "C",
+     "B"
+    ]
+   }
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

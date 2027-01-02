@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-O/O3",
+ "total": 94571,
+ "v2_decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "reference_decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "exact_decision_match": 94571,
+ "decision_mismatch": 0,
+ "rule_family_match": 94571,
+ "rule_family_mismatch": 0,
+ "reason_consistency": 94571,
+ "proof_match": 22192,
+ "proof_mismatch": 72379,
+ "provenance_match": 94571,
+ "provenance_mismatch": 0,
+ "unresolved_semantics_match": 24439,
+ "unresolved_semantics_mismatch": 70132,
+ "eps_match": 94571,
+ "eps_mismatch": 0,
+ "missing_reference_evidence": 0,
+ "reference_unable_to_decide": 0,
+ "diff_rows": 72533,
+ "root_cause_counts": {
+  "unresolved_tag_representation_difference": 70132,
+  "proof_level_representation_difference": 2401
+ }
+}

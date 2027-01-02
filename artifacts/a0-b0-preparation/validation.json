@@ -1,0 +1,36 @@
+{
+ "phase": "A0+B0/VALIDATION",
+ "a0": {
+  "package_version_matches_status_machine_table": true,
+  "src_files_match_machine_table": true,
+  "src_lines_match_doc_check_method": true,
+  "commands_match_machine_table": true,
+  "docs_check_passed": true,
+  "src_git_clean": true,
+  "docs_git_clean": true,
+  "boundary_adr_present": true,
+  "module_map_suggestions_present": true,
+  "docs_drift_findings": [
+   "DRIFT-01",
+   "DRIFT-02",
+   "DRIFT-03",
+   "CONSISTENT-01"
+  ],
+  "typecheck_known_failure": true
+ },
+ "b0": {
+  "records": 14,
+  "all_required_fields": true,
+  "all_grades_allowed": true,
+  "no_missing_referenced_files": true,
+  "grades_present": {
+   "VERIFIED": 11,
+   "OPEN": 2,
+   "INFERRED": 1
+  },
+  "raw_metrics_preserved": true,
+  "no_new_fixture_or_simulation_executed": true,
+  "no_production_or_frozen_artifact_writes_by_builder": true
+ },
+ "overall_pass": true
+}

@@ -1,0 +1,136 @@
+{
+ "phase": "M6-59-AD/property",
+ "total": 22,
+ "passed": 22,
+ "properties": [
+  {
+   "name": "P1 point_comp not strict weak order",
+   "pass": true,
+   "detail": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     2.7716114524150127e-8,
+     0
+    ],
+    "C": [
+     5.5432229048300254e-8,
+     0
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "transitivity_violated": true
+   }
+  },
+  {
+   "name": "P2 calibration uses AC confirmed semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 P/SP/SE exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 SF union exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 face boundary exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 cell adjacency exact matched",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 AB differential all eliminated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 micro 11 presence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 boundary identity still unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 conflict faces unchanged 8",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 consistent faces 301",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 independent topological contradiction 0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 no conflict-count reduction as proof claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 one cell key difference recorded not hidden",
+   "pass": true,
+   "detail": [
+    "1260,1261,1262"
+   ]
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-AC frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 deterministic calibrated arrangement",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P21 calibration exact replay status ok",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P22 original8 classification includes representation/aggregation only",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

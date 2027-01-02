@@ -1,0 +1,238 @@
+{
+ "phase": "M6-59-BE/BE2",
+ "identities_total": 22,
+ "boundary_signature_present": 8,
+ "boundary_signature_missing": 14,
+ "both_role_identity_count": 5,
+ "both_role_details": [
+  {
+   "node_id": 50,
+   "component": 4,
+   "event_count": 7,
+   "survivor_count": 3,
+   "z_count": 4,
+   "both_roles": true,
+   "role_switch_count": 1,
+   "first_role": "S",
+   "last_role": "Z",
+   "role_sequence": "S@1858,S@2054,S@2746,Z@4225,Z@14575,Z@14597,Z@14707"
+  },
+  {
+   "node_id": 682,
+   "component": 4,
+   "event_count": 7,
+   "survivor_count": 4,
+   "z_count": 3,
+   "both_roles": true,
+   "role_switch_count": 1,
+   "first_role": "Z",
+   "last_role": "S",
+   "role_sequence": "Z@1858,Z@2054,Z@2746,S@4225,S@14575,S@14597,S@14707"
+  },
+  {
+   "node_id": 2272,
+   "component": 1,
+   "event_count": 17,
+   "survivor_count": 7,
+   "z_count": 10,
+   "both_roles": true,
+   "role_switch_count": 1,
+   "first_role": "Z",
+   "last_role": "S",
+   "role_sequence": "Z@6382,Z@6954,Z@7087,Z@7786,Z@7871,Z@7924,Z@7930,Z@8113,Z@8649,Z@8849,S@14326,S@15706,S@16221,S@17967,S@17985,S@18041,S@18133"
+  },
+  {
+   "node_id": 3034,
+   "component": 2,
+   "event_count": 19,
+   "survivor_count": 10,
+   "z_count": 9,
+   "both_roles": true,
+   "role_switch_count": 6,
+   "first_role": "Z",
+   "last_role": "Z",
+   "role_sequence": "Z@5294,S@6728,S@6769,S@6807,S@7356,Z@7447,Z@8535,S@9042,S@9134,S@9328,Z@9535,Z@10547,S@12921,S@14590,S@16896,Z@17750,Z@17832,Z@17912,Z@17971"
+  },
+  {
+   "node_id": 3775,
+   "component": 2,
+   "event_count": 14,
+   "survivor_count": 4,
+   "z_count": 10,
+   "both_roles": true,
+   "role_switch_count": 4,
+   "first_role": "Z",
+   "last_role": "Z",
+   "role_sequence": "Z@6728,Z@6769,Z@6807,Z@7356,S@7447,S@8535,Z@9042,Z@9134,Z@9328,S@9535,S@10547,Z@12921,Z@14590,Z@16896"
+  }
+ ],
+ "role_switch_distribution": {
+  "1": 3,
+  "4": 1,
+  "6": 1
+ },
+ "pair_count": 13,
+ "mixed_direction_pair_count": 2,
+ "fixed_direction_pair_count": 11,
+ "mixed_pairs": [
+  {
+   "pair": "50|682",
+   "component": 4,
+   "a_s_b_z": 3,
+   "b_s_a_z": 4,
+   "events": 7
+  },
+  {
+   "pair": "3034|3775",
+   "component": 2,
+   "a_s_b_z": 10,
+   "b_s_a_z": 4,
+   "events": 14
+  }
+ ],
+ "fixed_pairs": [
+  {
+   "pair": "602|1789",
+   "component": 5,
+   "survivor_identity": 1789,
+   "z_identity": 602,
+   "event_count": 6
+  },
+  {
+   "pair": "850|1839",
+   "component": 8,
+   "survivor_identity": 850,
+   "z_identity": 1839,
+   "event_count": 1
+  },
+  {
+   "pair": "1789|2372",
+   "component": 5,
+   "survivor_identity": 1789,
+   "z_identity": 2372,
+   "event_count": 1
+  },
+  {
+   "pair": "2599|3034",
+   "component": 2,
+   "survivor_identity": 2599,
+   "z_identity": 3034,
+   "event_count": 5
+  },
+  {
+   "pair": "2272|3456",
+   "component": 1,
+   "survivor_identity": 3456,
+   "z_identity": 2272,
+   "event_count": 10
+  },
+  {
+   "pair": "2627|5097",
+   "component": 7,
+   "survivor_identity": 2627,
+   "z_identity": 5097,
+   "event_count": 2
+  },
+  {
+   "pair": "427|6011",
+   "component": 3,
+   "survivor_identity": 427,
+   "z_identity": 6011,
+   "event_count": 10
+  },
+  {
+   "pair": "62|7628",
+   "component": 1,
+   "survivor_identity": 62,
+   "z_identity": 7628,
+   "event_count": 15
+  },
+  {
+   "pair": "2272|7628",
+   "component": 1,
+   "survivor_identity": 2272,
+   "z_identity": 7628,
+   "event_count": 7
+  },
+  {
+   "pair": "2742|3836",
+   "component": 6,
+   "survivor_identity": 2742,
+   "z_identity": 3836,
+   "event_count": 7
+  },
+  {
+   "pair": "97|11764",
+   "component": 9,
+   "survivor_identity": 97,
+   "z_identity": 11764,
+   "event_count": 1
+  }
+ ],
+ "component_boundary_status": [
+  {
+   "component": 1,
+   "class": "MIXED_PROVENANCE_CLUSTERS",
+   "p_present": 2,
+   "p_missing": 2,
+   "status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 2,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 3,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 3,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 4,
+   "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "p_present": 2,
+   "p_missing": 0,
+   "status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 5,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 1,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 6,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 7,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 8,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 9,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  }
+ ],
+ "conclusion": "5 both-role identities show role transitions (3 with 1 switch, one 6, one 4); 2/13 unordered pairs have mixed direction (50|682 and 3034|3775), 11 are fixed direction. Full SP/SE/SF/face/cell boundary signatures exist for 8/22 identities; 14 identities have no final-P boundary signature."
+}

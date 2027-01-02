@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-P/P6-baseline",
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "expected": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "differences": [],
+ "G_H_I_J_K_L_M_N_O_hashes_unchanged": true,
+ "shadow_policy_engine_v2_hash_unchanged": true,
+ "shadow_policy_engine_v2_hash": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca",
+ "O3_baseline_unchanged": true,
+ "no_production_changes": true
+}

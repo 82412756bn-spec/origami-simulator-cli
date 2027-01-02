@@ -1,0 +1,43 @@
+{
+ "phase": "M6-59-W/W3",
+ "conflict_faces_before": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "conflict_faces_after": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "conflict_faces_resolved": [],
+ "conflict_faces_remaining": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "consistent_faces_after": 301,
+ "consistent_face_parity_violations_after": {
+  "edges": 22448,
+  "violating_edges": 0,
+  "violating_face_edges": 0
+ },
+ "root_cause_preserved": "micro-segment-induced duplicate face incidence in SP/SE mapping",
+ "fail_closed": true,
+ "conclusion": "8 conflict faces remain because every micro-segment merge that would break the odd cycle also changes incident face/neighbor topology. Fail-closed preservation is the correct result; no parity solver change is applied."
+}

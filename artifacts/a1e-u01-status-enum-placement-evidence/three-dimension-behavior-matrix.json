@@ -1,0 +1,115 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "READ_ONLY_THREE_DIMENSION_BEHAVIOR_MATRIX",
+ "note": "Observations are source/artifact facts; candidate mappings are design-only, not implemented or approved. UNVERIFIED means the dimension cannot be determined from current evidence.",
+ "cases": [
+  {
+   "case_id": "TDB-01",
+   "source_ref": "U07 SB-01 / U02 SB-01",
+   "scenario": "deliver --video failure: non-video artifacts retained, CLI exit1, videoError string",
+   "transport_observed": "CLI process transport/exit not represented as status; transport_status UNVERIFIED/NOT_APPLICABLE for local CLI",
+   "execution_observed": "execution completed; exitCode=1; command process finished",
+   "operation_observed": "main non-video artifacts exist; requested video failed; partial vs failed business classification UNVERIFIED (U07)",
+   "candidate_mapping": "execution=completed; operation=partial/failed ambiguous; transport unverified",
+   "evidence_status": "VERIFIED",
+   "gap": "operation partial depends U07/U02; artifact roles unapproved"
+  },
+  {
+   "case_id": "TDB-02",
+   "source_ref": "U07 SB-02 / U02 SB-02",
+   "scenario": "pipeline --video: deliver videoError not propagated; other gates PASS may yield exit0",
+   "transport_observed": "CLI local; no transport_status field",
+   "execution_observed": "pipeline process completes; exitCode follows verdict",
+   "operation_observed": "verdict may PASS while video sub-operation failed and diagnostic lost; business completeness UNVERIFIED",
+   "candidate_mapping": "execution=completed; operation=ok?/partial? unresolved due lost diagnostic",
+   "evidence_status": "VERIFIED",
+   "gap": "status matrix alone cannot encode diagnostic loss"
+  },
+  {
+   "case_id": "TDB-03",
+   "source_ref": "U07 SB-03 / U02 SB-03",
+   "scenario": "pipeline validation gate FAIL returns non-null artifacts, exit1",
+   "transport_observed": "CLI local; no transport field",
+   "execution_observed": "execution completed; exitCode=1",
+   "operation_observed": "verdict FAIL; artifacts non-null; artifact role primary/diagnostic UNRESOLVED",
+   "candidate_mapping": "execution=completed; operation=failed; artifacts coexist (artifact invariant conflict/unresolved)",
+   "evidence_status": "UNRESOLVED_SEMANTIC_CONFLICT",
+   "gap": "UNRESOLVED_SEMANTIC_CONFLICT, not proven rule counterexample"
+  },
+  {
+   "case_id": "TDB-04",
+   "source_ref": "U07 SB-04 / U02 SB-04",
+   "scenario": "deliver informational validation failCount/error; exit0; artifacts present",
+   "transport_observed": "CLI local; no transport field",
+   "execution_observed": "execution completed; exit0",
+   "operation_observed": "main deliver artifacts generated; validation is informational non-gate",
+   "candidate_mapping": "execution=completed; operation=ok (warning/info diagnostics allowed)",
+   "evidence_status": "VERIFIED",
+   "gap": "warning vs error not structured; operation=ok requires artifact contract approved"
+  },
+  {
+   "case_id": "TDB-05",
+   "source_ref": "U07 SB-05 / U02 SB-05",
+   "scenario": "generate criteria A-F warnings; artifacts written; no criteria exitCode",
+   "transport_observed": "CLI local; no transport field",
+   "execution_observed": "execution completed; exit0",
+   "operation_observed": "artifacts written; criteria warnings print ⚠️; generation success per code path",
+   "candidate_mapping": "execution=completed; operation=ok candidate if criteria advisory; warning diagnostics required",
+   "evidence_status": "VERIFIED",
+   "gap": "criteria required/optional policy not declared; warning not structured"
+  },
+  {
+   "case_id": "TDB-06",
+   "source_ref": "U07 SB-07 / U02 SB-07",
+   "scenario": "REST HTTP 200 + ok:true + CLI exitCode nonzero/-1",
+   "transport_observed": "HTTP response delivered; transport_status=ok (candidate; exchange completed)",
+   "execution_observed": "CLI process completed or spawn error exitCode=-1; execution completed/crashed? source wraps exitCode field",
+   "operation_observed": "not represented; legacy ok:true does not imply operation success; nonzero exitCode suggests operation failure/unknown",
+   "candidate_mapping": "transport=ok; execution=completed (or source exitCode -1 case); operation=failed/unknown",
+   "evidence_status": "VERIFIED",
+   "gap": "legacy HTTP 200/ok:true cannot be conflated with operation ok; transport boundary vs adapter delivery needs clarification"
+  },
+  {
+   "case_id": "TDB-07",
+   "source_ref": "U07 SB-08",
+   "scenario": "MCP tools/call isError=(exitCode!==0), content text",
+   "transport_observed": "JSON-RPC response delivered; transport_status=ok (candidate)",
+   "execution_observed": "CLI subprocess exitCode nested; completed if process closes",
+   "operation_observed": "isError single boolean; partial vs failed vs dependency unknown",
+   "candidate_mapping": "transport=ok; execution=completed; operation=failed/partial/ok not distinguishable from single isError",
+   "evidence_status": "VERIFIED",
+   "gap": "MCP cannot losslessly map partial/error without adapter mapping"
+  },
+  {
+   "case_id": "TDB-08",
+   "source_ref": "U07 SB-09",
+   "scenario": "WS done/error/abort; first frame fold/options",
+   "transport_observed": "WS connection/frames; transport status not explicit; close/abort no terminal event",
+   "execution_observed": "done means frame loop completed; abort sets aborted without done",
+   "operation_observed": "not represented; done is not business validation success; error message only",
+   "candidate_mapping": "execution=completed on done; cancelled on abort; operation UNVERIFIED/unknown",
+   "evidence_status": "VERIFIED",
+   "gap": "streaming lifecycle separate; cannot force one-shot status; cancellation terminal mapping pending"
+  }
+ ],
+ "summary": {
+  "total_cases": 8,
+  "separation_principle_supported": true,
+  "transport_observed_in_real_cases": true,
+  "execution_observed_in_real_cases": true,
+  "operation_observed_but_not_structured": true,
+  "cases_with_unresolved_operation": [
+   "TDB-01",
+   "TDB-02",
+   "TDB-03",
+   "TDB-06",
+   "TDB-07",
+   "TDB-08"
+  ],
+  "cases_where_legacy_success_conflicts_with_operation_success": [
+   "TDB-06",
+   "TDB-08"
+  ],
+  "note": "Real behaviors require at least transport/execution/operation distinction; exact enum values/placement remain open."
+ }
+}

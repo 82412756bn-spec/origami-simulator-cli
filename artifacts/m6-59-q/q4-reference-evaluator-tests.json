@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-Q/Q4",
+ "total": 14,
+ "passed": 14,
+ "failed": 0,
+ "tests": [
+  {
+   "name": "170-case replay deterministic",
+   "pass": true,
+   "detail": {
+    "rows": 170
+   }
+  },
+  {
+   "name": "synthetic replay deterministic",
+   "pass": true,
+   "detail": {
+    "rows": 8
+   }
+  },
+  {
+   "name": "provenance deletion fails closed",
+   "pass": true,
+   "detail": {
+    "with_provenance": "reject",
+    "without_provenance": "review_required"
+   }
+  },
+  {
+   "name": "proof downgrade cannot remain reject",
+   "pass": true,
+   "detail": {
+    "exact": "reject",
+    "downgraded": "review_required"
+   }
+  },
+  {
+   "name": "shared-cause geometry is not promoted to independent reject",
+   "pass": true,
+   "detail": {
+    "decision": "quarantine",
+    "causal": "shared_cause"
+   }
+  },
+  {
+   "name": "derived geometry is not promoted to independent reject",
+   "pass": true,
+   "detail": {
+    "decision": "quarantine",
+    "causal": "derived_from_facehealth"
+   }
+  },
+  {
+   "name": "unknown label fails closed",
+   "pass": true,
+   "detail": {
+    "decision": "review_required",
+    "unknown_labels": [
+     "mystery_label_v9"
+    ]
+   }
+  },
+  {
+   "name": "unknown primary fails closed",
+   "pass": true,
+   "detail": {
+    "decision": "review_required"
+   }
+  },
+  {
+   "name": "topology + FaceHealth preserves dual status",
+   "pass": true,
+   "detail": {
+    "decision": "defer",
+    "dual_status": {
+     "topology_state": "V_topology_pending",
+     "facehealth_status": "self_intersect",
+     "secondary_action": "quarantine"
+    }
+   }
+  },
+  {
+   "name": "independent exact geometry + FaceHealth remains unresolved fail-safe",
+   "pass": true,
+   "detail": {
+    "decision": "quarantine",
+    "precedence_status": "unresolved"
+   }
+  },
+  {
+   "name": "all replay decisions in allowed domain",
+   "pass": true,
+   "detail": {
+    "real": 170,
+    "synthetic": 8
+   }
+  },
+  {
+   "name": "evaluator independent (no require/import of v2 or old evaluators)",
+   "pass": true,
+   "detail": {
+    "has_require": false
+   }
+  },
+  {
+   "name": "all 170 have exactly one primary Q1 classification",
+   "pass": true,
+   "detail": {
+    "geometry_derived_from_health": 14,
+    "causal_relation_unknown": 108,
+    "geometry_health_shared_cause": 48
+   }
+  },
+  {
+   "name": "no Q1 category was forced by preset quota",
+   "pass": true,
+   "detail": {
+    "independent": 0
+   }
+  }
+ ]
+}

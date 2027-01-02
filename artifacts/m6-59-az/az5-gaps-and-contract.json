@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-AZ/AZ5",
+ "confirmed": [
+  "per-side finite BOTH53/SURV11/NEITHER22/Z0",
+  "all-line strict BOTH45/SURV11/NEITHER30/Z0",
+  "11 survivor-only endpoint events; 22 neither extension events",
+  "exact x inside finite segments per-side53/all-line45"
+ ],
+ "not_proven": [
+  "semantic winner",
+  "extension-event contract",
+  "endpoint boundary policy",
+  "production fix"
+ ],
+ "required_next_work": [
+  "semantic/contract decision on extension-intersection events (22) vs finite-segment events",
+  "endpoint boundary policy for 11 survivor-endpoint events with exact x just outside",
+  "canonical representative/survivor rule only after geometric semantics clarified"
+ ],
+ "approval_status": "FINITE_SEGMENT_PER_SIDE_BOTH_53_SURV_ONLY_11_NEITHER_22_Z_ONLY_0_EXACT_X_INSIDE_53_NO_PRODUCTION_FIX_APPROVED"
+}

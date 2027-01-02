@@ -1,0 +1,29 @@
+{
+ "phase": "M6-59-N/N2",
+ "total_overlap_constraints": 72953,
+ "case_counts": {
+  "C_premise_invalid_and_facehealth_cooccur_no_independent_evidence": 45234,
+  "B_premise_valid_facehealth_invalid": 20658,
+  "D_geometry_derived_from_facehealth": 2790,
+  "A_premise_independent_invalid": 116,
+  "F_causal_unknown": 466,
+  "E_shared_underlying_cause": 3689
+ },
+ "case_definitions": {
+  "A": "premise independent invalid (structural evidence)",
+  "B": "premise valid + FaceHealth invalid",
+  "C": "premise invalid + FaceHealth invalid without independent evidence",
+  "D": "geometry derived from FaceHealth",
+  "E": "shared underlying cause",
+  "F": "causal unknown"
+ },
+ "decision_by_case": {
+  "A": "reject",
+  "B": "quarantine",
+  "C": "quarantine (premise unresolved flag)",
+  "D": "quarantine",
+  "E": "quarantine",
+  "F": "quarantine (unresolved causal tag)"
+ },
+ "conflict_result": "reject only when premise invalid has independent evidence (structural) and no health conflict or no health invalid; otherwise FaceHealth invalid takes quarantine; no label-only reject"
+}

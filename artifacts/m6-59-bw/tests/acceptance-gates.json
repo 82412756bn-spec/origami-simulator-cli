@@ -1,0 +1,225 @@
+{
+ "phase": "M6-59-BW",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "GOVERNANCE_CONTRACT_V2_SCHEMA_ENVELOPE_SEPARATED",
+  "LIFECYCLE_SUPERSEDES_AND_DEPENDENT_REVIEW_VALIDATED",
+  "GATE_INTEGRATION_VALIDATED",
+  "REAL_OWNER_DECISIONS_UNTOUCHED_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BW0 BU/BV freeze all checks",
+   "pass": true,
+   "detail": {
+    "bu_pending11_ledger_empty": true,
+    "bu_gates_closed": true,
+    "bv_gap7_confirmed": true,
+    "bv_v2_prototype_validated": true,
+    "bv_bu_unmodified": true,
+    "bm_winner_none": true,
+    "bs_not_oracle": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BW1 payload19 required fields vs envelope5 separate; hash-chain not authenticity",
+   "pass": true,
+   "detail": {
+    "payload": 19,
+    "envelope": [
+     "record_id",
+     "sequence_no",
+     "prev_hash",
+     "record_hash",
+     "ledger_version"
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BW3 empty ledger gate incomplete; complete fixture chain valid/gate eligible/prod closed",
+   "pass": true,
+   "detail": {
+    "empty": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "complete": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BW3 supersede D04 marks old superseded, new active, dependents D06/D07 review required, policy gate closed",
+   "pass": true,
+   "detail": {
+    "ledger_entries": 12,
+    "active_decision_count": 11,
+    "old_d04_status": "SUPERSEDED",
+    "new_d04_status": "ACTIVE",
+    "active_d04_hash": true,
+    "review_required": [
+     "D06",
+     "D07"
+    ],
+    "old_record_retained_immutable": true
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BW3 reapproval D06/D07 reopens policy gate; ledger14 entries/active11/superseded3/channel valid",
+   "pass": true,
+   "detail": {
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "states": {
+     "ACTIVE": 11,
+     "SUPERSEDED": 3
+    },
+    "entries": 14
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BW3 rejection/tamper checks all true",
+   "pass": true,
+   "detail": {
+    "duplicateRejected": true,
+    "badSupersedesRejected": true,
+    "missingGovernanceRejected": true,
+    "unknownDependentRejected": true,
+    "tamperVerify": {
+     "valid": false,
+     "at": 0,
+     "reason": "RECORD_HASH_MISMATCH"
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BW4 impact gates: oracle blocks, production requires review, topology evidence dependency; production never auto-open",
+   "pass": true,
+   "detail": {
+    "empty_ledger_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "complete_policy_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "after_supersede_gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07"
+     ]
+    },
+    "after_reapproval_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "oracle_blocks_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_CLOSED_POLICY_BLOCKS",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "production_review_requires_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED_REVIEW_REQUIRED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "topology_evidence_dependency_gate": {
+     "policyGate": "GATE_CLOSED_EVIDENCE_DEPENDENCY",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [],
+     "evidenceDependency": "ED-01"
+    }
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "BW6 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BW7 regression + G..BV frozen baseline unchanged; actual BU untouched; no fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

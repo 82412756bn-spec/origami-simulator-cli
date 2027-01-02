@@ -1,0 +1,114 @@
+{
+ "phase": "M6-59-AK/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 289/196/40 partition 525",
+   "pass": true,
+   "detail": {
+    "c": 289,
+    "co": 196,
+    "i": 40
+   }
+  },
+  {
+   "name": "P2 candidate incidence preservation proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 no EV vertex across multiple snap clusters",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 coincident merge blocked by topology proof",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 coincident status 191 shared-proof + 5 multiple-distinct, no disjoint claimed",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "name": "P6 shared incidence still requires proof",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 all coincident have status",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 insufficient clusters fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 multi-line/non-exact overlap accounted",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 identity candidates not production merge approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 coincident not merge eligible",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 unresolved isolated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 survivor priority unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 EV vertex map complete",
+   "pass": true,
+   "detail": 507
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AJ frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

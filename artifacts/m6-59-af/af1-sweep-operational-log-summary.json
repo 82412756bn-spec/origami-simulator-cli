@@ -1,0 +1,172 @@
+{
+ "phase": "M6-59-AF/AF1",
+ "sweep_operational_summary": {
+  "status": "ok",
+  "P_equal_production": true,
+  "SP_equal_production": true,
+  "SE_equal_production": true,
+  "q_insert_operations": 18690,
+  "q_remove_operations": 11906,
+  "q_new_vertex_inserts": 11906,
+  "q_merge_events": 6784,
+  "comparator_calls": 281295,
+  "non_transitive_merge_events": 86,
+  "missed_equivalent_active_events": 0,
+  "max_active_q_size": 521
+ },
+ "event_statistics": {
+  "total_events": 86,
+  "survivor_coord_in_final_P": 33,
+  "inserted_coord_in_final_P": 0,
+  "z_coord_in_final_P": 42,
+  "unique_survivor_vertices": 14,
+  "unique_z_vertices": 13,
+  "max_coordinate_delta_vi_to_survivor": 3.598172715660254e-8,
+  "survivor_used_events_downstream": 33,
+  "downstream_used_survivors": 5,
+  "downstream_incident_SP_segments": 19,
+  "downstream_incident_faces": 20
+ },
+ "local_actual_event_order_trial": {
+  "event_seq": 1858,
+  "points": {
+   "A_inserted": [
+    6916.177001583965,
+    9087.172829508212
+   ],
+   "B_survivor": [
+    6916.17700156759,
+    9087.172829538036
+   ],
+   "C_active_z": [
+    6916.177001583965,
+    9087.172829505755
+   ]
+  },
+  "trial": {
+   "A": {
+    "id": "A",
+    "c": [
+     6916.177001583965,
+     9087.172829508212
+    ]
+   },
+   "B": {
+    "id": "B",
+    "c": [
+     6916.17700156759,
+     9087.172829538036
+    ]
+   },
+   "C": {
+    "id": "C",
+    "c": [
+     6916.177001583965,
+     9087.172829505755
+    ]
+   },
+   "cmp_AB": 0,
+   "cmp_BC": 1,
+   "cmp_AC": 0,
+   "order_A_B_C": {
+    "final_size": 1,
+    "final_items": [
+     "A"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     }
+    ]
+   },
+   "order_B_A_C": {
+    "final_size": 2,
+    "final_items": [
+     "C",
+     "B"
+    ],
+    "steps": [
+     {
+      "insert": "B",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "A",
+      "merged_into": "B",
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": null,
+      "size": 2,
+      "iter": [
+       "C",
+       "B"
+      ]
+     }
+    ]
+   },
+   "order_A_C_B": {
+    "final_size": 1,
+    "final_items": [
+     "A"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "conclusion": "point_comp non-transitivity enters actual production Q/AVL operations: 86 merge events occur with an active non-transitive triple; 33 involve survivor vertices used in final P, covering 5 survivor vertices / 19 incident SP segments / 20 faces. Fixed input order replay still reproduces production exactly."
+}

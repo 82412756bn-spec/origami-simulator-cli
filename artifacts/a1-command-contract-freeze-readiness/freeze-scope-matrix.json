@@ -1,0 +1,490 @@
+{
+ "phase": "A1-G",
+ "status": "FREEZE_READINESS_REVIEW_NOT_APPROVED",
+ "classification_definitions": {
+  "APPROVED_DESIGN_PRINCIPLE_CANDIDATE": "Design principle accepted in A1 review, eligible for design-principle freeze approval (not schema/implementation approval).",
+  "CONDITIONAL_DESIGN_CANDIDATE": "Candidate design/rule with explicit prerequisites; cannot be frozen as normative until conditions/owner decisions close.",
+  "OWNER_DECISION_REQUIRED": "Requires explicit owner decision/approval evidence; remains blocked in normative scope.",
+  "IMPLEMENTATION_NOT_AUTHORIZED": "No implementation authorization exists and none is implied by design freeze."
+ },
+ "scope_items": [
+  {
+   "item_id": "FS-01",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "Normalized internal command semantics shared by CLI/REST/MCP/WS; protocol wire bytes remain protocol-specific",
+   "source_refs": [
+    "A1 protocol adapter mapping",
+    "A1-C result/error semantics",
+    "A1-D legacy mapping",
+    "A1-F final ADR"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "principle only",
+   "forbidden_freeze_scope": "wire implementation/protocol behavior change",
+   "note": "No protocol byte-equality requirement."
+  },
+  {
+   "item_id": "FS-02",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "CLI 49 commands, REST 12 routes, MCP 10 tools, WS ack/frame/done/error are compatibility assets; no silent wire behavior change",
+   "source_refs": [
+    "A1 inventory/adapter mapping",
+    "A1-D legacy-to-normalized mapping",
+    "A1-F compatibility review"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "compatibility constraint",
+   "forbidden_freeze_scope": "route/tool/protocol modification",
+   "note": "Known REST 200+ok:true+nonzero, absolute outputFile, dieline-* gap remain documented debt."
+  },
+  {
+   "item_id": "FS-03",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "Inputs carry positional resources/inline data; options carry named behavior modifiers; generic rules insufficient without per-command schemas",
+   "source_refs": [
+    "A1 request schema",
+    "A1-C request semantics",
+    "A1-D request delta"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [
+    "A1D-U12"
+   ],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "principle/required method",
+   "forbidden_freeze_scope": "final per-command schema definitions and normalization aliases",
+   "note": "Per-command schema registry remains owner decision A1D-U12."
+  },
+  {
+   "item_id": "FS-04",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "Request metadata, server-controlled execution context, and out-of-band cancellation handle are semantically separate; remote clients do not choose arbitrary local paths",
+   "source_refs": [
+    "A1-C request semantics",
+    "A1-D request delta",
+    "A1-F conditions"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [
+    "A1D-U02",
+    "A1D-U03",
+    "A1D-U04"
+   ],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "semantic separation principle",
+   "forbidden_freeze_scope": "exact wire schema/timeout caps/protocol cancel mechanism",
+   "note": "Exact field shape/caps/cancel protocol remain open."
+  },
+  {
+   "item_id": "FS-05",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "Transport, execution, and operation status are distinct dimensions; transport success never implies business success",
+   "source_refs": [
+    "A1-C result invariants",
+    "A1-D result delta",
+    "A1-E state matrix",
+    "A1-F review"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [
+    "A1D-U05",
+    "A1D-U06",
+    "A1E-U01"
+   ],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "three-dimension separation principle",
+   "forbidden_freeze_scope": "exact enum values/field placement/status alias schema freeze",
+   "note": "Exact statuses/aliases remain owner decisions."
+  },
+  {
+   "item_id": "FS-06",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "Artifact identity, internal storage location, external access capability, and content integrity (bytes/sha256) are distinct; remote adapters must not expose internal_location by default",
+   "source_refs": [
+    "A1-C artifact semantics",
+    "A1-D artifact delta",
+    "A1-E result-artifact invariants"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [
+    "A1D-U08",
+    "A1D-U09",
+    "A1E-U05"
+   ],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "identity/access/integrity separation principle",
+   "forbidden_freeze_scope": "final artifact schema/external reference format/authorization implementation",
+   "note": "Exact location split and external reference lifecycle remain owner decisions."
+  },
+  {
+   "item_id": "FS-07",
+   "category": "APPROVED_DESIGN_PRINCIPLE_CANDIDATE",
+   "design_item": "WebSocket streaming session (`ack/frame/done/error`) is separate from one-shot CommandResult; running is not a terminal one-shot result",
+   "source_refs": [
+    "A1 adapter mapping",
+    "A1-C/A1-E semantics",
+    "A1-F state review"
+   ],
+   "freeze_status": "CAN_FREEZE_AS_DESIGN_PRINCIPLE_CANDIDATE",
+   "linked_decision_ids": [
+    "A1E-U04"
+   ],
+   "can_freeze_now": true,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "streaming vs one-shot separation principle",
+   "forbidden_freeze_scope": "new WS event schema/contract_version fields",
+   "note": "Running applicability and future WS schema can require owner decisions."
+  },
+  {
+   "item_id": "FS-08",
+   "category": "CONDITIONAL_DESIGN_CANDIDATE",
+   "design_item": "63-combination transport x execution x operation status matrix with VALID/CONDITIONAL/INVALID/NOT_APPLICABLE",
+   "source_refs": [
+    "A1-E state-combination-matrix",
+    "A1-F state-and-error-review"
+   ],
+   "freeze_status": "CONDITIONAL_ON_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1E-U01",
+    "A1E-U04"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate matrix only after conditions",
+   "forbidden_freeze_scope": "normative combination table/enum freeze",
+   "note": "Conditions: define transport boundary; restrict not_applicable to declared non-executing commands; running only session."
+  },
+  {
+   "item_id": "FS-09",
+   "category": "CONDITIONAL_DESIGN_CANDIDATE",
+   "design_item": "Required/optional artifact semantics and result-artifact relation (per-command contract)",
+   "source_refs": [
+    "A1-E result-artifact-invariants",
+    "A1-F conflict CF-02"
+   ],
+   "freeze_status": "CONDITIONAL_ON_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U07",
+    "A1D-U12",
+    "A1E-U03"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate rule only pending per-command registry",
+   "forbidden_freeze_scope": "per-command required/optional classifications and partial policy",
+   "note": "Each command contract must declare artifact requirements; generic rule not enough."
+  },
+  {
+   "item_id": "FS-10",
+   "category": "CONDITIONAL_DESIGN_CANDIDATE",
+   "design_item": "Error taxonomy (9 codes) and legacy-to-normalized protocol mapping",
+   "source_refs": [
+    "A1-C error-protocol-mapping",
+    "A1-D result delta",
+    "A1-F review"
+   ],
+   "freeze_status": "CONDITIONAL_ON_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U11",
+    "A1D-U13"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate taxonomy/mapping as proposal",
+   "forbidden_freeze_scope": "normative protocol error/status mapping or sanitization schema",
+   "note": "Unconfirmed mappings (timeout/cancelled/permission etc) remain unconfirmed."
+  },
+  {
+   "item_id": "FS-11",
+   "category": "CONDITIONAL_DESIGN_CANDIDATE",
+   "design_item": "Partial business semantics (command-level partial, not exitCode-derived) and revised error/diagnostics split",
+   "source_refs": [
+    "A1-E partial-and-error-semantics",
+    "A1-F state-and-error review"
+   ],
+   "freeze_status": "CONDITIONAL_ON_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U07",
+    "A1E-U02"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate semantic rule pending owner approval",
+   "forbidden_freeze_scope": "normative partial/error invariant",
+   "note": "Requires approval of A1E-U02 and tightening of partial + null-error diagnostics."
+  },
+  {
+   "item_id": "FS-12",
+   "category": "CONDITIONAL_DESIGN_CANDIDATE",
+   "design_item": "Context/cwd/temp_dir/timeout/cancellation wire mapping and schema delta 1.1 candidate",
+   "source_refs": [
+    "A1-D request-schema-delta",
+    "A1-F consistency OC-04"
+   ],
+   "freeze_status": "CONDITIONAL_ON_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U02",
+    "A1D-U03",
+    "A1D-U04"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate delta as review artifact",
+   "forbidden_freeze_scope": "schema fields or version 1.1 freeze",
+   "note": "Original 1.0-draft remains; exact candidate wire representation unresolved."
+  },
+  {
+   "item_id": "FS-13",
+   "category": "OWNER_DECISION_REQUIRED",
+   "design_item": "Schema 1.1-draft-candidate version/negotiation and applied schema deltas",
+   "source_refs": [
+    "A1-D request/result/artifact deltas",
+    "A1-F owner traceability"
+   ],
+   "freeze_status": "BLOCKED_PENDING_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U01"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "none for schema version freeze",
+   "forbidden_freeze_scope": "1.1 schema serialization/freeze",
+   "note": "All deltas remain unapplied; original 1.0-draft untouched."
+  },
+  {
+   "item_id": "FS-14",
+   "category": "OWNER_DECISION_REQUIRED",
+   "design_item": "Revised partial/error invariant (partial may have null error with localized diagnostics)",
+   "source_refs": [
+    "A1-E partial-and-error-semantics",
+    "A1-F CF-01"
+   ],
+   "freeze_status": "BLOCKED_PENDING_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1E-U02"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "candidate only",
+   "forbidden_freeze_scope": "normative partial/error rule",
+   "note": "Supersedes A1-C blanket rule only pending owner approval; generic warnings insufficient."
+  },
+  {
+   "item_id": "FS-15",
+   "category": "OWNER_DECISION_REQUIRED",
+   "design_item": "Per-command artifact required/optional contract registry and artifact failure effect on operation status",
+   "source_refs": [
+    "A1-E result-artifact invariants",
+    "A1-F CF-02"
+   ],
+   "freeze_status": "BLOCKED_PENDING_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U07",
+    "A1D-U12",
+    "A1E-U03"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "none for normative per-command rules",
+   "forbidden_freeze_scope": "per-command artifact/partial classifications",
+   "note": "No command owner-approved registry exists."
+  },
+  {
+   "item_id": "FS-16",
+   "category": "OWNER_DECISION_REQUIRED",
+   "design_item": "External access reference authorization/revocation/expiry and artifact retention/cleanup policy ownership",
+   "source_refs": [
+    "A1-D artifact delta",
+    "A1-E artifacts"
+   ],
+   "freeze_status": "BLOCKED_PENDING_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U09",
+    "A1D-U10",
+    "A1E-U05",
+    "A1E-U06"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "principle that identity/access/integrity are distinct",
+   "forbidden_freeze_scope": "external reference schema/authorization/retention policy",
+   "note": "No storage/upload/cleanup implementation."
+  },
+  {
+   "item_id": "FS-17",
+   "category": "OWNER_DECISION_REQUIRED",
+   "design_item": "Per-command schema registry ownership/validation aliases and timeout/cancel policy details",
+   "source_refs": [
+    "A1-D/A1-E decisions"
+   ],
+   "freeze_status": "BLOCKED_PENDING_OWNER_DECISION",
+   "linked_decision_ids": [
+    "A1D-U03",
+    "A1D-U04",
+    "A1D-U12",
+    "A1E-U01",
+    "A1E-U04"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "none for exact fields/limits/protocol cancellation",
+   "forbidden_freeze_scope": "schema/per-command/validation/protocol policy",
+   "note": "Owner roles identified by category; no named approval or evidence yet."
+  },
+  {
+   "item_id": "FS-18",
+   "category": "IMPLEMENTATION_NOT_AUTHORIZED",
+   "design_item": "Any schema change, 1.1 serialization, adapter/shared execution service, directory creation, storage/external-reference implementation",
+   "source_refs": [
+    "A1-F review decision",
+    "all stage boundaries"
+   ],
+   "freeze_status": "NOT_AUTHORIZED",
+   "linked_decision_ids": [
+    "A1E-U07"
+   ],
+   "can_freeze_now": false,
+   "can_schema_freeze": false,
+   "can_implement": false,
+   "allowed_freeze_scope": "none",
+   "forbidden_freeze_scope": "all production implementation/schema edits/protocol changes",
+   "note": "Separate implementation authorization required; not derivable from design freeze."
+  }
+ ],
+ "category_counts": {
+  "APPROVED_DESIGN_PRINCIPLE_CANDIDATE": 7,
+  "CONDITIONAL_DESIGN_CANDIDATE": 5,
+  "OWNER_DECISION_REQUIRED": 5,
+  "IMPLEMENTATION_NOT_AUTHORIZED": 1
+ },
+ "freeze_boundaries": [
+  {
+   "boundary_id": "FB-01",
+   "boundary": "ADR design principle freeze",
+   "status": "PARTIALLY_READY_WITH_OWNER_DECISIONS_OPEN",
+   "can_freeze_now": "approved principle candidates only",
+   "not_freezable_now": [
+    "FS-08..FS-17 candidate/blocked items as normative rules"
+   ],
+   "approves_other_boundaries": false,
+   "note": "Can approve the accepted design principles; does not approve schema/protocol/implementation."
+  },
+  {
+   "boundary_id": "FB-02",
+   "boundary": "Schema version / delta freeze",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "can_freeze_now": "none",
+   "not_freezable_now": [
+    "all 1.1-draft-candidate deltas",
+    "field enums/aliases",
+    "artifact item schema",
+    "context split"
+   ],
+   "linked_decision_ids": [
+    "A1D-U01",
+    "A1D-U02",
+    "A1D-U03",
+    "A1D-U04",
+    "A1D-U05",
+    "A1D-U06",
+    "A1D-U08",
+    "A1D-U09",
+    "A1D-U11",
+    "A1D-U14",
+    "A1E-U01",
+    "A1E-U02",
+    "A1E-U03",
+    "A1E-U05",
+    "A1E-U06"
+   ],
+   "approves_other_boundaries": false,
+   "note": "Original 1.0-draft remains untouched; 1.1 is candidate only."
+  },
+  {
+   "boundary_id": "FB-03",
+   "boundary": "CLI/REST/MCP/WS compatibility approval",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "can_freeze_now": "principle of no silent wire change only",
+   "not_freezable_now": [
+    "REST status/body changes",
+    "MCP structuredContent/tools expansion",
+    "WS event schema changes",
+    "CLI output/exit changes"
+   ],
+   "linked_decision_ids": [
+    "A1D-U04",
+    "A1D-U13",
+    "A1D-U09"
+   ],
+   "approves_other_boundaries": false,
+   "note": "Legacy compatibility constraints are accepted; any behavior change requires separate API/protocol owner approval."
+  },
+  {
+   "boundary_id": "FB-04",
+   "boundary": "Per-command Artifact contract approval",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "can_freeze_now": "principle of required/optional/per-command contract",
+   "not_freezable_now": [
+    "per-command required/optional registry",
+    "artifact success criteria/partial policy",
+    "external reference/retention rules"
+   ],
+   "linked_decision_ids": [
+    "A1D-U07",
+    "A1D-U10",
+    "A1D-U12",
+    "A1E-U03",
+    "A1E-U05",
+    "A1E-U06"
+   ],
+   "approves_other_boundaries": false,
+   "note": "No per-command owner-approved artifact registry exists."
+  },
+  {
+   "boundary_id": "FB-05",
+   "boundary": "Implementation authorization",
+   "status": "NOT_AUTHORIZED",
+   "can_freeze_now": "none",
+   "not_freezable_now": [
+    "schema edits",
+    "src/input/src/output/src/adapters",
+    "shared execution service",
+    "protocol behavior change",
+    "storage/upload/cleanup implementation",
+    "A2/A3/A4/B1/B2/B4/B5"
+   ],
+   "linked_decision_ids": [
+    "A1E-U07"
+   ],
+   "approves_other_boundaries": false,
+   "note": "Design freeze cannot imply implementation authorization."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "phase": "M6-59-AJ",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "MULTI_SOURCE_CLUSTER_CLASSIFICATION_COMPLETE",
+  "SAME_EVENT_REPEATED_RECORDS_ENDPOINT_ONLY_PROVEN",
+  "COINCIDENT_INDEPENDENT_EVENTS_TOPOLOGY_UNPROVEN",
+  "MULTI_LINE_AND_NEAR_SPREAD_FAIL_CLOSED",
+  "MULTI_SOURCE_MERGE_ELIGIBILITY_PARTIALLY_CLASSIFIED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AJ1 all 525 multi-token clusters inventoried and partitioned (289/22/214)",
+   "pass": true,
+   "detail": {
+    "endpoint_only": 289,
+    "mixed": 214,
+    "intersection_only": 22
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AJ1 exact point equality 492 / non-exact spread 33 / multi-line 14 recorded",
+   "pass": true,
+   "detail": {
+    "exact": 492,
+    "non": 33,
+    "multiLine": 14
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AJ2 primary classification complete and partitioned",
+   "pass": true,
+   "detail": {
+    "same_event_repeated_records": 289,
+    "evidence_insufficient_to_distinguish": 40,
+    "multiple_independent_events_coincident": 196
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AJ2 same-event cases limited to same original EV vertex endpoint tokens",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "id": "G5",
+   "criterion": "AJ3 merge eligibility matrix separates identity candidate / topology proof / fail-closed",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AJ3 same-event candidate explicitly identity-layer only, not production merge",
+   "pass": true,
+   "detail": {
+    "merge_eligibility": "identity_merge_candidate_proven_downstream_policy_unapproved",
+    "proven_condition": "all tokens endpoint, same original EV vertex id, exact coordinate equality, no unresolved endpoint vid",
+    "allowed_scope": "identity-layer equivalence only; production cluster merge still requires downstream SP/SE/SF/face/survivor policy approval",
+    "count": 289
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AJ4 remaining identity gaps and survivor policy unresolved",
+   "pass": true,
+   "detail": {
+    "multi_line_token_clusters": 14,
+    "non_exact_spread_clusters": 33,
+    "coincident_independent_event_clusters": 196,
+    "endpoint_original_vertex_unresolved_clusters": 0
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AJ5 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AI frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

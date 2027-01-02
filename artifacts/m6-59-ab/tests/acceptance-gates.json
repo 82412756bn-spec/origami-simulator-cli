@@ -1,0 +1,201 @@
+{
+ "phase": "M6-59-AB",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "ARRANGEMENT_DIFFERENTIAL_EVENT_LOCALIZED",
+  "PRODUCTION_INDEPENDENT_SP_DIFFERENCE_CONFIRMED",
+  "DIFFERENTIAL_ROOT_CAUSE_PARTIALLY_CLOSED",
+  "CELL_MISMATCH_TRACEABLE_TO_VERTEX_SUBSTITUTION",
+  "PROVENANCE_GAP_REMAINS_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AB1 differential inventory exact 24 missing/4 extra/2 cell mismatch/-40 leaves",
+   "pass": true,
+   "detail": {
+    "missing_production_sp_segments": 24,
+    "extra_independent_segments": 4,
+    "cell_boundary_mismatches": 2,
+    "leaf_segment_count_difference": -40,
+    "common_sp_keys": 22465,
+    "missing_keys": [
+     "10651-10730",
+     "10887-10956",
+     "10917-11104",
+     "10960-11006",
+     "10962-11006",
+     "11007-11078",
+     "11007-11080",
+     "11043-11046",
+     "11048-11087",
+     "11296-11310",
+     "2175-2275",
+     "223-300",
+     "225-243",
+     "2873-3010",
+     "2912-3712",
+     "3471-3500",
+     "377-382",
+     "545-548",
+     "5897-6358",
+     "6335-6629",
+     "802-848",
+     "8166-8967",
+     "9960-10032",
+     "9994-10158"
+    ],
+    "extra_keys": [
+     "10960-11007",
+     "10962-11007",
+     "11006-11078",
+     "11006-11080"
+    ],
+    "cell_mismatch_keys": [
+     "10962,11006,11007,11080,11101,11163,11164,11166",
+     "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078"
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AB2/AB3 all segment events event-level localized and categorized",
+   "pass": true,
+   "detail": {
+    "projection_outside_line_interval_within_eps": 20,
+    "near_coincident_vertex_assignment_difference": 8
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AB3 20 endpoint-projection-outside-interval-within-eps + 8 near-coincident vertex assignment",
+   "pass": true,
+   "detail": {
+    "projection_outside_line_interval_within_eps": 20,
+    "near_coincident_vertex_assignment_difference": 8
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AB4 both cell mismatches traceable to differential segment substitutions",
+   "pass": true,
+   "detail": [
+    {
+     "event_id": "cell_mismatch:0",
+     "cell": "10962,11006,11007,11080,11101,11163,11164,11166",
+     "linked": [
+      "extra:10962-11007",
+      "extra:11006-11080",
+      "missing:10962-11006",
+      "missing:11007-11080"
+     ]
+    },
+    {
+     "event_id": "cell_mismatch:1",
+     "cell": "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078",
+     "linked": [
+      "extra:10960-11007",
+      "extra:11006-11078",
+      "missing:10960-11006",
+      "missing:11007-11078"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "AB4 near-coincident vertex pair evidence recorded",
+   "pass": true,
+   "detail": [
+    {
+     "a": 11006,
+     "b": 11007,
+     "coord_a": [
+      8787.675655562782,
+      9344.141043071293
+     ],
+     "coord_b": [
+      8787.675655601257,
+      9344.141043061674
+     ],
+     "distance": 3.9659394220991436e-8,
+     "distance_over_eps": 1.287823181990073
+    },
+    {
+     "a": 11078,
+     "b": 11080,
+     "coord_a": [
+      8662.0670096979,
+      9377.946076022885
+     ],
+     "coord_b": [
+      8662.317889725997,
+      9378.013223699623
+     ],
+     "distance": 0.2597106062323573,
+     "distance_over_eps": 8433344.630808739
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "AB5 provenance availability: endpoints in clusters, raw intersection/snap cluster missing = 0",
+   "pass": true,
+   "detail": {
+    "endpoints_all_in_y3_snap_clusters": true,
+    "production_source_line_ids_available": true,
+    "independent_leaf_intervals_available": true,
+    "raw_intersection_events_exist_y3": true,
+    "exact_per_endpoint_on_line_decision_for_all_missing_unavailable": true,
+    "exact_snap_cluster_decision_for_near_coincident_pairs_unavailable": true,
+    "provenance_gap": "Y3 provenance records snap clusters and on_line hits, but does not provide a one-to-one decision trace tying every production SP endpoint to the exact sweep on_line/active-segment decision; independent reconstruction uses an explicit eps distance predicate that differs at the boundary."
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AB5 all differences localized but exact correctness unresolved fail-closed",
+   "pass": true,
+   "detail": {
+    "all_differences_event_localized": true,
+    "all_differences_root_cause_proven": false,
+    "all_differences_resolved": false,
+    "fail_closed": true,
+    "reason": "Mechanism localized (eps boundary inclusion / near-coincident vertex assignment) but production-vs-independent correctness cannot be decided from available provenance."
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AB6 regression 149/R4/noise/V144/2 pending/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AA frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "24/24",
+    "property": "24/24",
+    "invariants": "20/20"
+   }
+  }
+ ]
+}

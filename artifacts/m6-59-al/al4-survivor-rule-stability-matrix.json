@@ -1,0 +1,54 @@
+{
+ "phase": "M6-59-AL/AL4",
+ "rules": {
+  "S1_current_production_path_survivor": {
+   "domain": "all production clusters",
+   "deterministic_fixed_tree": true,
+   "permutation_invariant": false,
+   "provenance_based": false,
+   "status": "rejected_insertion_tree_dependent"
+  },
+  "S2_endpoint_original_EV_vertex_identity": {
+   "domain": "289 endpoint identity candidates",
+   "deterministic": true,
+   "permutation_invariant": true,
+   "provenance_based": true,
+   "coordinate_source": "exact endpoint raw coordinate (equals production snapped coordinate for all 289)",
+   "status": "proven_for_endpoint_identity_domain_only"
+  },
+  "S3_exact_source_line_intersection_coordinate": {
+   "domain": "18 same-event line-pair events",
+   "deterministic": true,
+   "permutation_invariant": true,
+   "provenance_based": true,
+   "problem": "exact intersection may not be a production P vertex; selecting it changes production vertex/incidence",
+   "status": "deterministic_but_not_production_approved"
+  },
+  "S4_min_distance_to_exact_existing_cluster": {
+   "domain": "18 same-event line-pair events",
+   "deterministic": true,
+   "permutation_invariant": true,
+   "problem": "selected cluster has finalP=null in 10/18 events; changes production representation; ties possible",
+   "status": "not_approved_changes_downstream"
+  },
+  "S5_preserve_all_production_occurrences_fail_closed": {
+   "domain": "18 events + 196 coincident + 40 unresolved",
+   "deterministic": true,
+   "permutation_invariant": true,
+   "provenance_based": true,
+   "problem": "does not choose a single survivor; requires future topology/merge proof",
+   "status": "safe_fail_closed_reference_not_fix"
+  },
+  "S6_provenance_priority_rule": {
+   "domain": "multi-source clusters/intersections",
+   "required_basis": "canonical branch/line-pair identity + original vertex provenance + downstream incidence proof",
+   "status": "unresolved_missing_provenance_and_policy"
+  }
+ },
+ "matrix_summary": {
+  "endpoint_stable_rule_exists": true,
+  "intersection_multi_occurrence_rule_approved": false,
+  "preserve_all_occurrences_is_only_safe_reference": true
+ },
+ "conclusion": "Endpoint survivor selection is provenance-stable; intersection/multi-cluster survivor selection has deterministic geometric candidates but none approved because they change production representation or require missing identity/topology proof."
+}

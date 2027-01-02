@@ -1,0 +1,147 @@
+{
+ "phase": "A1D-U06-VERIFICATION",
+ "decision_id": "A1D-U06",
+ "decision_status": "OPEN",
+ "open_entry_source": "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+ "open_entry": {
+  "decision_id": "A1D-U06",
+  "source_stage": "A1-D",
+  "decision_question": "Approve status/operation_status alias/rename policy (keep status required or deprecate)",
+  "owner_role": "ARCHITECTURE_OWNER",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "KEEP_STATUS_REQUIRED_AND_OPERATION_STATUS_ALIAS",
+   "RENAME_STATUS_TO_OPERATION_STATUS_WITH_DEPRECATION",
+   "KEEP_STATUS_ONLY_NO_ALIAS"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Result",
+   "Adapter"
+  ],
+  "dependency_ids": [
+   "A1D-U05"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "ok==status==ok invariant for candidate"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "status/operation_status rename or alias schema freeze"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "verification_result": {
+  "recommendation": "DEFER",
+  "current_status_has_unique_semantics": false,
+  "current_ok_consistent_with_status_invariant": "NOT_IMPLEMENTED_OR_NOT_OBSERVABLE",
+  "operation_status_in_source": false,
+  "adapter_consumers_of_commandresult_status": 0,
+  "dual_field_alias_necessary_evidence": false,
+  "sufficient_to_freeze_alias_or_rename": false,
+  "option_assessment": {
+   "KEEP_STATUS_REQUIRED_AND_OPERATION_STATUS_ALIAS": "PRELIMINARY_TENDENCY_ONLY_NOT_ADOPTED; requires runtime single truth + invariant",
+   "RENAME_STATUS_TO_OPERATION_STATUS_WITH_DEPRECATION": "NOT_ADOPTED; version negotiation/legacy migration unresolved",
+   "KEEP_STATUS_ONLY_NO_ALIAS": "LOWEST_SCHEMA_CHURN; naming clarity weaker; not adopted"
+  },
+  "rationale": "Source audit shows no normalized CommandResult implementation, no operation_status usages, and status has many unrelated semantics; adapter legacy ok/status/exit signals are non-lossless. No evidence proves dual-field necessity or rename safety; wait for A1D-U05/A1D-U01 and consumer/migration evidence.",
+  "current_open_status_preserved": true,
+  "freeze_boundary_unchanged": "FB-02 BLOCKED_PENDING_OWNER_DECISION"
+ },
+ "evidence_summary": {
+  "source_status_hits": 29,
+  "source_ok_hits": 190,
+  "source_operation_status_hits": 0,
+  "test_status_hits": 125,
+  "test_operation_status_hits": 0,
+  "docs_operation_status_hits": 0,
+  "source_status_categories": [
+   "SWEEP_STATUS_STRUCTURE",
+   "FFMPEG_PROCESS_EXIT_STATUS",
+   "DISPLAY_STATUS_LABEL",
+   "HTTP_REQUEST_LOG_STATUS",
+   "PRESETS_ACTION_NAME",
+   "DESCRIPTION_TEXT_ONLY",
+   "BROWSER_WINDOW_STATUS",
+   "COMMENT_DOMAIN_STATUS",
+   "HTTP_RESPONSE_STATUS"
+  ],
+  "source_ok_categories": [
+   "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "MCP_LOG_OR_TOOL_RESULT_AUXILIARY",
+   "UTILITY_LOCAL_RESULT_BOOLEAN"
+  ],
+  "no_adapter_consumes_normalized_status": true,
+  "option_comparison_status": "DESIGN_ONLY_NOT_ADOPTED"
+ },
+ "affected_scopes": [
+  "Result",
+  "Adapter"
+ ],
+ "dependency_ids": [
+  "A1D-U05"
+ ],
+ "allowed_to_freeze_while_open": [
+  "ok==status==ok invariant for candidate"
+ ],
+ "forbidden_to_freeze_or_implement_while_open": [
+  "status/operation_status rename or alias schema freeze"
+ ],
+ "required_formal_evidence": [
+  "authenticated owner/role identity",
+  "selected option/decision record",
+  "rationale/scope/effective contract version",
+  "approval reference/audit record",
+  "explicit schema/protocol/implementation scope (no implicit grant)"
+ ],
+ "blocks_freeze_boundaries": [
+  "FB-02"
+ ],
+ "sources": {
+  "design": [
+   "artifacts/a1-command-contract-design/a1-command-result-contract.schema.json",
+   "artifacts/a1-command-contract-reconciliation/result-schema-delta.json",
+   "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+   "artifacts/a1-command-contract-overall-review/review-decision.md",
+   "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json"
+  ],
+  "source": [
+   "src/api/server.js",
+   "src/mcp/server.js",
+   "src/api/ws-fold.js",
+   "src/commands/deliver.js",
+   "src/commands/pipeline.js",
+   "src/commands/cp-edit.js",
+   "src/commands/fold-import.js",
+   "src/commands/likeness.js",
+   "src/index.js",
+   "src/utils/preset-cache.js",
+   "src/utils/commercial-renderer.js",
+   "src/solver/defox/index.js"
+  ]
+ },
+ "boundary": {
+  "no_src_changes": true,
+  "no_schema_changes": true,
+  "no_original_changes": true,
+  "no_implementation_authorization": true,
+  "m6_59_unchanged": true
+ }
+}

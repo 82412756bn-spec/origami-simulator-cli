@@ -1,0 +1,172 @@
+{
+ "phase": "M6-59-AD/invariants",
+ "total": 20,
+ "passed": 20,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AC frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 491,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AD1 point_comp non-transitivity confirmed",
+   "pass": true,
+   "detail": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     2.7716114524150127e-8,
+     0
+    ],
+    "C": [
+     5.5432229048300254e-8,
+     0
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "transitivity_violated": true
+   }
+  },
+  {
+   "name": "AD2 P/SP/SE exact after calibration",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AD2 incidence exact classifications",
+   "pass": true,
+   "detail": {
+    "sp_se_structure": "exact_match",
+    "sf_union": "exact_match",
+    "cell_adjacency": "exact_match",
+    "face_boundary_signature": "exact_match"
+   }
+  },
+  {
+   "name": "AD3 AB differential eliminated",
+   "pass": true,
+   "detail": {
+    "production_sp": 22489,
+    "independent_geometric_segments": 22489,
+    "common_sp_keys": 22489,
+    "missing_from_independent": 0,
+    "extra_in_independent": 0,
+    "production_se_total": 22560,
+    "independent_leaf_segments": 22560,
+    "independent_cells": 11156,
+    "production_cells": 11157,
+    "common_cell_vertex_keys": 11156,
+    "cell_boundary_mismatches": 0
+   }
+  },
+  {
+   "name": "AD4 micro 11 present",
+   "pass": true,
+   "detail": "11/11"
+  },
+  {
+   "name": "AD4 boundary identity unresolved",
+   "pass": true,
+   "detail": {
+    "same_cell_pair_boundary_identity_unknown": 29
+   }
+  },
+  {
+   "name": "AD4 conflict 8 / consistent 301 reproduced",
+   "pass": true,
+   "detail": {
+    "c": [
+     1,
+     45,
+     46,
+     48,
+     58,
+     61,
+     64,
+     104
+    ],
+    "consistent": 301
+   }
+  },
+  {
+   "name": "AD4 independent topo contradiction 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "AD6 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "AD6 V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "22/22"
+   }
+  }
+ ]
+}

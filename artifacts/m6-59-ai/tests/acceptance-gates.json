@@ -1,0 +1,118 @@
+{
+ "phase": "M6-59-AI",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "INTERSECTION_COLLISION_MECHANISMS_SEPARATED",
+  "SINGLE_LINE_PAIR_EVENTS_IDENTITY_PROVEN",
+  "MULTI_LINE_SET_TOKEN_IDENTITY_UNRESOLVED",
+  "CLUSTER_MERGE_POLICY_UNRESOLVED",
+  "INTERSECTION_EVENT_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AI1 all 19 I-token collisions reconstructed against source lines",
+   "pass": true,
+   "detail": 19
+  },
+  {
+   "id": "G2",
+   "criterion": "AI2 18 same-event unique line-pair duplicates, 1 line-set identity insufficient",
+   "pass": true,
+   "detail": {
+    "same_event_duplicate_occurrences_source_pair_proven": 18,
+    "line_pair_set_identity_insufficient": 1
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AI3 collision causes separated: numeric repeat vs multi-line-set token",
+   "pass": true,
+   "detail": [
+    "18/19 tokens identify a single non-parallel source line pair; the exact line intersection is unique, but near-parallel lines produce numerical scatter and repeated sweep computations across many events; when scatter exceeds eps, production snap clusters split the same source event into multiple clusters",
+    "1/19 token (I:78|76,77) aggregates two right-side lines; multiple source line pairs are folded into one token; their exact intersection points may nearly coincide but the token lacks line-pair/branch identity"
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "AI3 multi-line token shows two near-identical line-pair intersections but unresolved token identity",
+   "pass": true,
+   "detail": {
+    "spread": 2.02089743199621e-9,
+    "pairs": [
+     [
+      78,
+      76
+     ],
+     [
+      78,
+      77
+     ]
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AI3/AI5 multi-source cluster context recorded and merge unresolved",
+   "pass": true,
+   "detail": {
+    "total_multi_token": 525,
+    "mixed_endpoint_intersection": 214,
+    "intersection_only_multi": 22,
+    "endpoint_only_multi": 289,
+    "multi_spread_gt_eps": 5
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AI4 event identity partial and does not authorize cluster merge",
+   "pass": true,
+   "detail": "INTERSECTION_EVENT_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED"
+  },
+  {
+   "id": "G7",
+   "criterion": "AI3 downstream collision cluster impact recorded",
+   "pass": true,
+   "detail": {
+    "unique_collision_clusters": 50,
+    "finalP_clusters": 15,
+    "affected_unique_SP_segments": 49,
+    "affected_unique_faces": 35
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AI6 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AH frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "18/18"
+   }
+  }
+ ]
+}

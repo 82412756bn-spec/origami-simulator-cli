@@ -1,0 +1,263 @@
+{
+ "phase": "A1-F",
+ "review_input_stages": [
+  "A1",
+  "A1-C",
+  "A1-D",
+  "A1-E"
+ ],
+ "status": "OVERALL_REVIEW_CANDIDATE",
+ "consistency_rows": [
+  {
+   "id": "OC-01",
+   "topic": "Schema versioning / original vs candidate",
+   "sources": [
+    "A1 request/result schema",
+    "A1-C request/result semantics",
+    "A1-D request/result/artifact deltas",
+    "A1-E final ADR candidate"
+   ],
+   "findings": {
+    "a1": "1.0-draft schemas define context, status/ok, artifacts[].location",
+    "a1c": "semantic split/ invariants proposed; original schemas untouched",
+    "a1d": "1.1-draft-candidate deltas proposed, explicitly not applied; 14 OPEN decisions",
+    "a1e": "final ADR candidate retains candidate status; 21 OPEN decisions"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Candidate semantics and schema deltas are not applied; original 1.0-draft remains the only schema artifact. No schema freeze approval exists.",
+   "condition": "Owner approval of A1D-U01/versioning and explicit schema revision is required before any schema change."
+  },
+  {
+   "id": "OC-02",
+   "topic": "Command surface and protocol adapter coverage",
+   "sources": [
+    "A1 inventory",
+    "A1 adapter mapping",
+    "A1-E final ADR"
+   ],
+   "findings": {
+    "a1": "49 CLI commands; REST 12 routes; MCP 10 tools; WS fold streaming; REST FILE_OUTPUT_COMMANDS declares dieline-export/dieline-parse not in COMMAND_FLAGS",
+    "a1c": "protocol mapping preserves legacy envelopes; WS separate session model; no new protocol changes",
+    "a1d": "legacy-to-normalized mapping 11 request + 11 result + 4 protocol rows; no silent wire change rule",
+    "a1e": "compatibility constraints retained in final ADR candidate"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Counts are consistent, but REST declared-vs-accepted route gap and REST 200+ok:true+nonzero semantics are known compatibility debts; no silent protocol change is allowed.",
+   "condition": "Keep known gaps unmodified until versioned API approval; expand/repair routes only under separate approval."
+  },
+  {
+   "id": "OC-03",
+   "topic": "Inputs/options normalization and per-command schema ownership",
+   "sources": [
+    "A1 request schema",
+    "A1-C request semantics",
+    "A1-D request delta",
+    "A1-E final ADR"
+   ],
+   "findings": {
+    "a1": "inputs/options are generic objects with additionalProperties true",
+    "a1c": "positional resources map to inputs; named flags map to options; per-command schema required",
+    "a1d": "inputs/options retained with tighten-via-per-command-schema pending",
+    "a1e": "per-command schema registry remains owner decision A1D-U12"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Generic schema cannot validate 49 heterogeneous command signatures without per-command schemas; no per-command registry exists in the design artifacts.",
+   "condition": "Per-command schema registry and validation owner must be approved before normalized execution is implemented."
+  },
+  {
+   "id": "OC-04",
+   "topic": "Context split, path trust, timeout and cancellation",
+   "sources": [
+    "A1 request context",
+    "A1-C request semantics",
+    "A1-D request delta",
+    "A1-E final ADR"
+   ],
+   "findings": {
+    "a1": "single context with protocol/request_id/cwd/temp_dir/timeout_ms/abort",
+    "a1c": "request_metadata / execution_context / cancellation_handle split; remote cwd/temp_dir server-controlled; timeout cap; abort not JSON",
+    "a1d": "request delta proposes split, abort removal, timeout policy, compatibility mapping",
+    "a1e": "accepted design principle in final ADR candidate; unresolved A1D-U02/U03/U04"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Semantics align across A1-C/A1-D/A1-E, but A1 schema still has old context and wire representation/timeout caps/cancellation protocols are OPEN.",
+   "condition": "Do not implement; approve A1D-U02/U03/U04 and version negotiation."
+  },
+  {
+   "id": "OC-05",
+   "topic": "Result fields and three status dimensions",
+   "sources": [
+    "A1 result schema",
+    "A1-C result invariants",
+    "A1-D result delta",
+    "A1-E state matrix"
+   ],
+   "findings": {
+    "a1": "status ok/partial/failed + ok + meta; no transport/execution statuses",
+    "a1c": "transport/execution/operation dimensions; ok===status==\"ok\"; partial business-defined",
+    "a1d": "adds candidate fields/aliases; original schema untouched; A1D-U05/U06 open",
+    "a1e": "63-combination matrix classifies VALID/INVALID/CONDITIONAL/NOT_APPLICABLE; original behavior not claimed"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Candidate semantics are internally aligned, but candidate fields are not in original Schema and exact enum/field placement remains OPEN.",
+   "condition": "Approve A1D-U05/U06 and A1E-U01; keep original schema untouched until approved."
+  },
+  {
+   "id": "OC-06",
+   "topic": "State combination matrix and transport/execution boundaries",
+   "sources": [
+    "A1-E state-combination-matrix",
+    "A1-E review report",
+    "A1-C result invariants"
+   ],
+   "findings": {
+    "a1": "no state combo matrix in original schema",
+    "a1c": "three status dimensions defined semantically; no enumerated combos",
+    "a1d": "status fields proposed; matrix not yet present",
+    "a1e": "63 combos: {\"INVALID\":20,\"VALID\":8,\"CONDITIONAL\":28,\"NOT_APPLICABLE\":7}; transport ok + completed + failed VALID; not_started + ok INVALID; timeout/cancel/crash + ok INVALID; unknown + ok INVALID"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Matrix rules are coherent, but transport_status boundary (transport exchange vs adapter delivery capability) and execution_status=not_applicable eligibility need explicit command-class definition; running must stay session-only.",
+   "condition": "Add review conditions: define transport_status boundary; restrict not_applicable to declared non-executing commands; forbid running in terminal one-shot results."
+  },
+  {
+   "id": "OC-07",
+   "topic": "Partial and error invariant (A1-C vs A1-E)",
+   "sources": [
+    "A1-C result invariants",
+    "A1-E partial-and-error semantics",
+    "A1-D result delta"
+   ],
+   "findings": {
+    "a1": "error anyOf null/object; no iff invariant in schema",
+    "a1c": "candidate invariant error != null iff status != ok",
+    "a1d": "result delta adds candidate conditional error/status invariant",
+    "a1e": "revised candidate: failed requires error; ok requires error null; partial may have null error with localized diagnostics or non-null primary failure; supersedes A1-C blanket pending approval"
+   },
+   "status": "CONFLICT_RESOLVED_PENDING_APPROVAL",
+   "reason": "Original A1-C blanket rule conflicts with A1-E partial semantics; A1-E records an explicit candidate supersession, but it is not approved and A1-C file remains historical.",
+   "condition": "Owner must approve A1E-U02 revised partial/error rule; tighten partial+null-error diagnostics so generic warnings alone cannot justify partial."
+  },
+  {
+   "id": "OC-08",
+   "topic": "Required vs optional Artifact and partial result relation",
+   "sources": [
+    "A1-C result invariants",
+    "A1-D artifact delta",
+    "A1-E result-artifact invariants"
+   ],
+   "findings": {
+    "a1": "artifact item has id/kind/location; no required/optional concept",
+    "a1c": "partial artifact -> result partial/failed (blanket wording)",
+    "a1d": "artifact item delta adds generation_status/location split; no per-command required/optional registry",
+    "a1e": "required/optional declared per-command; operation ok forbids required artifact violation; optional failure effect per command contract; artifact status not one-to-one with result status"
+   },
+   "status": "CONFLICT_RESOLVED_PENDING_APPROVAL",
+   "reason": "A1-C blanket partial-artifact wording is superseded by A1-E required/optional model, but per-command artifact registry/owner rules are not yet defined.",
+   "condition": "Approve A1E-U03 and A1D-U12; every command must declare required/optional artifacts, success criteria, allowed generation_status, result impact, external-reference rules."
+  },
+  {
+   "id": "OC-09",
+   "topic": "Artifact identity, location, access and integrity",
+   "sources": [
+    "A1 artifact schema",
+    "A1-C artifact semantics",
+    "A1-D artifact delta",
+    "A1-E result-artifact invariants"
+   ],
+   "findings": {
+    "a1": "single required artifacts[].location",
+    "a1c": "internal_location vs external_access_reference; identity/integrity/access separated",
+    "a1d": "artifact delta replaces location candidate with internal/external + generation_status + cleanup_retention; legacy location compatibility-only",
+    "a1e": "identity != path; external ref is capability not identity; sha256 is integrity not authorization; cleanup policy owner unified"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Semantics align; schema delta not applied and external reference authorization/revocation/expiry/retention remains OPEN.",
+   "condition": "Approve A1D-U08/U09/U10 and A1E-U05/U06; keep legacy REST outputFile path compatibility-only."
+  },
+  {
+   "id": "OC-10",
+   "topic": "Error taxonomy and protocol mapping",
+   "sources": [
+    "A1-C error-protocol-mapping",
+    "A1 result error schema",
+    "A1-E partial/error semantics"
+   ],
+   "findings": {
+    "a1": "error object has code/category/message/retriable/details/cause",
+    "a1c": "9 error codes x CLI/REST/MCP/WS mapping; timeout/cancelled/permission unconfirmed; legacy behaviors preserved",
+    "a1d": "result delta retains error fields and adds sanitization/conditional candidate",
+    "a1e": "error/diagnostics split; partial may have null error; diagnostics error => status != ok"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Taxonomy and mapping matrix are internally consistent as proposals; several protocol mappings remain unconfirmed and cannot be treated as current behavior.",
+   "condition": "Approve A1D-U11/U13; keep unconfirmed mappings marked unconfirmed; no protocol behavior change."
+  },
+  {
+   "id": "OC-11",
+   "topic": "Legacy protocol compatibility constraints",
+   "sources": [
+    "A1 protocol adapter mapping",
+    "A1-D legacy mapping",
+    "A1-E final ADR"
+   ],
+   "findings": {
+    "a1": "CLI 49/REST 12/MCP 10/WS fold; REST current 200+ok:true+nonzero and declared dieline gap",
+    "a1c": "CLI/REST/MCP/WS legacy fields preserved; cancellation/timeout unconfirmed",
+    "a1d": "no silent wire change; legacy-to-normalized mapping directional not lossless",
+    "a1e": "compatibility constraints retained; no implementation authorized"
+   },
+   "status": "CONDITIONAL",
+   "reason": "Design consistently protects legacy behavior, but known REST inconsistency and legacy path exposure remain; adapters must not normalize legacy ok into operation success.",
+   "condition": "Separate API version/approval required for any REST change; retain known gaps documented."
+  },
+  {
+   "id": "OC-12",
+   "topic": "Owner decisions traceability (21 OPEN)",
+   "sources": [
+    "A1-D unresolved-contract-decisions",
+    "A1-E remaining-owner-decisions"
+   ],
+   "findings": {
+    "a1": "no owner decision registry in original A1",
+    "a1c": "12 open questions",
+    "a1d": "14 unresolved decisions A1D-U01..U14",
+    "a1e": "21 remaining decisions: 14 preserved + 7 added A1E-U01..U07; all OPEN"
+   },
+   "status": "CONSISTENT",
+   "reason": "All 14 A1-D decisions are preserved and traceable in A1-E remaining decisions; 7 new A1-E decisions are OPEN; none closed.",
+   "condition": "All 21 decisions remain OPEN; final freeze requires separate approval."
+  },
+  {
+   "id": "OC-13",
+   "topic": "Implementation / freeze boundary",
+   "sources": [
+    "all four stages validations",
+    "boundary checks"
+   ],
+   "findings": {
+    "a1": "design-only; no src/docs/frozen/BU changes",
+    "a1c": "design-only; no implementation",
+    "a1d": "design-only; original A1/A1-C unchanged",
+    "a1e": "audit complete; no implementation; 21 OPEN"
+   },
+   "status": "CONSISTENT",
+   "reason": "No stage authorized implementation, directory creation, protocol/schema changes, or M6-59/BU changes.",
+   "condition": "No implementation authorization; retain A1 as design candidate until overall freeze approval."
+  }
+ ],
+ "summary": {
+  "total_rows": 13,
+  "status_counts": {
+   "CONDITIONAL": 9,
+   "CONFLICT_RESOLVED_PENDING_APPROVAL": 2,
+   "CONSISTENT": 2
+  },
+  "fatal_contradictions": 0,
+  "unresolved_conflicts": [
+   "OC-07",
+   "OC-08"
+  ]
+ },
+ "conclusion": "No fatal contradiction remains in the integrated candidate; two A1-C vs A1-E blanket invariants are explicitly superseded as PENDING owner approval; several conditional gaps remain; PASS_WITH_CONDITIONS is appropriate, not unconditional freeze."
+}

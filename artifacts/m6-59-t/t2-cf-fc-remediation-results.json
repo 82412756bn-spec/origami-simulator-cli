@@ -1,0 +1,261 @@
+{
+ "phase": "M6-59-T/T2",
+ "case_file": "Tessellations_FTpoly7.fold",
+ "production_unchanged_during_prototype": true,
+ "stats": {
+  "faces": 309,
+  "cells": 11157,
+  "edges": 22448,
+  "consistent_faces": 301,
+  "conflict_faces": 8,
+  "conflict_face_list": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "conflict_details": [
+   {
+    "face": 1,
+    "conflict_edges": 132,
+    "samples": [
+     {
+      "seg": 3455,
+      "u": 203,
+      "v": 3516,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 3455,
+      "u": 3516,
+      "v": 203,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 3533,
+      "u": 9634,
+      "v": 2574,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 45,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 17403,
+      "u": 8923,
+      "v": 5764,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 17403,
+      "u": 5764,
+      "v": 8923,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 46,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 17403,
+      "u": 8923,
+      "v": 5764,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 17403,
+      "u": 5764,
+      "v": 8923,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 48,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 22225,
+      "u": 1485,
+      "v": 9709,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 22225,
+      "u": 9709,
+      "v": 1485,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 58,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 22225,
+      "u": 1485,
+      "v": 9709,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 22225,
+      "u": 9709,
+      "v": 1485,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 61,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 17403,
+      "u": 8923,
+      "v": 5764,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 17403,
+      "u": 5764,
+      "v": 8923,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 64,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 17403,
+      "u": 8923,
+      "v": 5764,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 17403,
+      "u": 5764,
+      "v": 8923,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   },
+   {
+    "face": 104,
+    "conflict_edges": 2,
+    "samples": [
+     {
+      "seg": 22217,
+      "u": 6259,
+      "v": 10483,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     },
+     {
+      "seg": 22217,
+      "u": 10483,
+      "v": 6259,
+      "val_u": 0,
+      "val_v": 0,
+      "toggle": true
+     }
+    ],
+    "action": "fail_closed_keep_production_flag_unresolved"
+   }
+  ],
+  "added_memberships": 1350,
+  "removed_memberships": 3237,
+  "changed_cells": 3699,
+  "production_parity_violations": {
+   "edges": 22448,
+   "violating_edges": 110,
+   "violating_face_edges": 157
+  },
+  "candidate_parity_violations": {
+   "edges": 22448,
+   "violating_edges": 34,
+   "violating_face_edges": 38
+  },
+  "candidate_parity_violations_consistent_faces": {
+   "edges": 22448,
+   "violating_edges": 0,
+   "violating_face_edges": 0
+  },
+  "fail_closed_faces": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ]
+ },
+ "changed_cells": 3699,
+ "added_memberships": 1350,
+ "removed_memberships": 3237,
+ "candidate_cf_sha256": "9772c3268863141ba7d4dee346c04316539bcb105d3cd44024f17ee67956c3eb",
+ "candidate_fc_sha256": "b4900fdf7e5e28db8c386c541f3c31ca11d938b674fdf818c701445bdb6aa4f8",
+ "production_cf_sha256": "22fd9cc3519b874c9af3cfdaebec4cd1d5be19731290d2c88db3c1f3a378b1aa",
+ "conflict_faces_fail_closed": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "note": "Prototype outputs exist only in memory/artifacts; production CF/FC untouched."
+}

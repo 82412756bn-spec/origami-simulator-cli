@@ -1,0 +1,445 @@
+{
+ "phase": "M6-59-J/J4",
+ "cases": {
+  "Bases_birdBase.fold": {
+   "raw_triples": 1680,
+   "eligible_triples": 1680,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "contradiction"
+  },
+  "Bases_boatBase.fold": {
+   "raw_triples": 324,
+   "eligible_triples": 324,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Bases_openSinkBase.fold": {
+   "raw_triples": 324,
+   "eligible_triples": 324,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Bases_pinwheelBase.fold": {
+   "raw_triples": 48,
+   "eligible_triples": 48,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Bases_squareBase.fold": {
+   "raw_triples": 0,
+   "eligible_triples": 0,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "no_constraints"
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "raw_triples": 57,
+   "eligible_triples": 57,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Curved_Improvisation-62.fold": {
+   "raw_triples": 0,
+   "eligible_triples": 0,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "no_constraints"
+  },
+  "Curved_curvedcrease2.fold": {
+   "raw_triples": 848,
+   "eligible_triples": 816,
+   "blocked_triples": 32,
+   "unique_blocked_triples": 32,
+   "unique_blocked_pairs_in_case": 26,
+   "by_cause_unique": {
+    "facehealth_invalid": 32
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 32
+   },
+   "solver_status": "contradiction"
+  },
+  "Curved_shell14.fold": {
+   "raw_triples": 0,
+   "eligible_triples": 0,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "no_constraints"
+  },
+  "Curved_shell6.fold": {
+   "raw_triples": 3712,
+   "eligible_triples": 2739,
+   "blocked_triples": 973,
+   "unique_blocked_triples": 961,
+   "unique_blocked_pairs_in_case": 516,
+   "by_cause_unique": {
+    "facehealth_invalid": 945,
+    "geometry_invalid": 3,
+    "ambiguous_evidence": 13
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 961
+   },
+   "solver_status": "contradiction"
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "raw_triples": 10398300,
+   "eligible_triples": 10398300,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "complexity_exceeded"
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "raw_triples": 9499,
+   "eligible_triples": 8226,
+   "blocked_triples": 1273,
+   "unique_blocked_triples": 1013,
+   "unique_blocked_pairs_in_case": 264,
+   "by_cause_unique": {
+    "facehealth_invalid": 722,
+    "geometry_invalid": 111,
+    "ambiguous_evidence": 180
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 1013
+   },
+   "solver_status": "contradiction"
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "raw_triples": 1059424,
+   "eligible_triples": 1031985,
+   "blocked_triples": 27439,
+   "unique_blocked_triples": 22439,
+   "unique_blocked_pairs_in_case": 1612,
+   "by_cause_unique": {
+    "facehealth_invalid": 15976,
+    "ambiguous_evidence": 3324,
+    "geometry_invalid": 3139
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 22439
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "raw_triples": 573442,
+   "eligible_triples": 501390,
+   "blocked_triples": 72052,
+   "unique_blocked_triples": 71052,
+   "unique_blocked_pairs_in_case": 2896,
+   "by_cause_unique": {
+    "facehealth_invalid": 52758,
+    "ambiguous_evidence": 18294
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 71052
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_airplane.fold": {
+   "raw_triples": 105,
+   "eligible_triples": 105,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Origami_flappingBird.fold": {
+   "raw_triples": 2856,
+   "eligible_triples": 2856,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "contradiction"
+  },
+  "Origami_flat_crane.fold": {
+   "raw_triples": 40540,
+   "eligible_triples": 33180,
+   "blocked_triples": 7360,
+   "unique_blocked_triples": 5824,
+   "unique_blocked_pairs_in_case": 272,
+   "by_cause_unique": {
+    "geometry_invalid": 5824
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 5824
+   },
+   "solver_status": "contradiction"
+  },
+  "Origami_hypar.fold": {
+   "raw_triples": 2350857,
+   "eligible_triples": 2348553,
+   "blocked_triples": 2304,
+   "unique_blocked_triples": 1184,
+   "unique_blocked_pairs_in_case": 16,
+   "by_cause_unique": {
+    "ambiguous_evidence": 1184
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 1184
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_singlesquaretwist.fold": {
+   "raw_triples": 108,
+   "eligible_triples": 108,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Polygami_polygamiCross.fold": {
+   "raw_triples": 61997,
+   "eligible_triples": 56952,
+   "blocked_triples": 5045,
+   "unique_blocked_triples": 5045,
+   "unique_blocked_pairs_in_case": 413,
+   "by_cause_unique": {
+    "facehealth_invalid": 5045
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 5045
+   },
+   "solver_status": "contradiction"
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "raw_triples": 60,
+   "eligible_triples": 60,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "Popup_castlePopup.fold": {
+   "raw_triples": 16744,
+   "eligible_triples": 11865,
+   "blocked_triples": 4879,
+   "unique_blocked_triples": 4823,
+   "unique_blocked_pairs_in_case": 963,
+   "by_cause_unique": {
+    "facehealth_invalid": 4760,
+    "ambiguous_evidence": 35,
+    "geometry_invalid": 28
+   },
+   "by_impact_unique": {
+    "potentially_solution_relevant": 4808,
+    "provably_irrelevant_to_current_constrained_solution": 15
+   },
+   "solver_status": "solved"
+  },
+  "Popup_geometricPopup.fold": {
+   "raw_triples": 72700,
+   "eligible_triples": 59307,
+   "blocked_triples": 13393,
+   "unique_blocked_triples": 12547,
+   "unique_blocked_pairs_in_case": 1656,
+   "by_cause_unique": {
+    "facehealth_invalid": 11596,
+    "ambiguous_evidence": 650,
+    "geometry_invalid": 301
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 12547
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Popup_popupSimple.fold": {
+   "raw_triples": 61910,
+   "eligible_triples": 50142,
+   "blocked_triples": 11768,
+   "unique_blocked_triples": 11500,
+   "unique_blocked_pairs_in_case": 626,
+   "by_cause_unique": {
+    "facehealth_invalid": 10071,
+    "ambiguous_evidence": 1429
+   },
+   "by_impact_unique": {
+    "potentially_solution_relevant": 11500
+   },
+   "solver_status": "solved"
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "raw_triples": 168,
+   "eligible_triples": 168,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "SimpleFolds_mapfold.fold": {
+   "raw_triples": 168,
+   "eligible_triples": 168,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "raw_triples": 90,
+   "eligible_triples": 90,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "solved"
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "raw_triples": 0,
+   "eligible_triples": 0,
+   "blocked_triples": 0,
+   "unique_blocked_triples": 0,
+   "unique_blocked_pairs_in_case": 0,
+   "by_cause_unique": {},
+   "by_impact_unique": {},
+   "solver_status": "no_constraints"
+  },
+  "Tessellations_FTpoly7.fold": {
+   "raw_triples": 659487,
+   "eligible_triples": 472485,
+   "blocked_triples": 187002,
+   "unique_blocked_triples": 177530,
+   "unique_blocked_pairs_in_case": 6607,
+   "by_cause_unique": {
+    "facehealth_invalid": 160834,
+    "geometry_invalid": 9905,
+    "ambiguous_evidence": 6791
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 177530
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "raw_triples": 28199,
+   "eligible_triples": 15669,
+   "blocked_triples": 12530,
+   "unique_blocked_triples": 12470,
+   "unique_blocked_pairs_in_case": 1548,
+   "by_cause_unique": {
+    "facehealth_invalid": 12408,
+    "ambiguous_evidence": 43,
+    "geometry_invalid": 19
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 12470
+   },
+   "solver_status": "contradiction"
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "raw_triples": 320526,
+   "eligible_triples": 280647,
+   "blocked_triples": 39879,
+   "unique_blocked_triples": 38418,
+   "unique_blocked_pairs_in_case": 2171,
+   "by_cause_unique": {
+    "facehealth_invalid": 36749,
+    "geometry_invalid": 547,
+    "ambiguous_evidence": 1122
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 38418
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_miura-ori.fold": {
+   "raw_triples": 1675106,
+   "eligible_triples": 1653042,
+   "blocked_triples": 22064,
+   "unique_blocked_triples": 22064,
+   "unique_blocked_pairs_in_case": 300,
+   "by_cause_unique": {
+    "facehealth_invalid": 22064
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 22064
+   },
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "raw_triples": 549483,
+   "eligible_triples": 403551,
+   "blocked_triples": 145932,
+   "unique_blocked_triples": 142809,
+   "unique_blocked_pairs_in_case": 5187,
+   "by_cause_unique": {
+    "facehealth_invalid": 139396,
+    "ambiguous_evidence": 1854,
+    "geometry_invalid": 1559
+   },
+   "by_impact_unique": {
+    "insufficient_evidence": 142809
+   },
+   "solver_status": "complexity_exceeded"
+  }
+ },
+ "summary": {
+  "occurrences": 553925,
+  "per_case_unique_triples": 529711,
+  "per_case_unique_pairs": 25073,
+  "unique_triples_note": "per-case unique blocked triples summed; cross-case ids not merged",
+  "by_cause_unique": {
+   "facehealth_invalid": 473356,
+   "geometry_invalid": 21436,
+   "ambiguous_evidence": 34919
+  },
+  "by_impact_unique": {
+   "insufficient_evidence": 513388,
+   "potentially_solution_relevant": 16308,
+   "provably_irrelevant_to_current_constrained_solution": 15
+  },
+  "cross_cause_impact_unique": {
+   "facehealth_invalid|insufficient_evidence": 458525,
+   "geometry_invalid|insufficient_evidence": 21408,
+   "ambiguous_evidence|insufficient_evidence": 33455,
+   "facehealth_invalid|potentially_solution_relevant": 14816,
+   "ambiguous_evidence|potentially_solution_relevant": 1464,
+   "geometry_invalid|potentially_solution_relevant": 28,
+   "facehealth_invalid|provably_irrelevant_to_current_constrained_solution": 15
+  }
+ }
+}

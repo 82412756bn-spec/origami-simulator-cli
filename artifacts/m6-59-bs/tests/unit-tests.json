@@ -1,0 +1,157 @@
+{
+ "phase": "M6-59-BS/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BS0 freeze checks all",
+   "pass": true,
+   "detail": {
+    "bp_fixtures_86": true,
+    "br_exact_x_86": true,
+    "br2_rows_86": true,
+    "bq_c4_gap": true,
+    "br4_contract_closed": true,
+    "bm_winner_none": true,
+    "bn_policy_absent": true
+   }
+  },
+  {
+   "name": "U2 BS1 exact-x class distribution 65/11/10",
+   "pass": true,
+   "detail": {
+    "Z_ONLY": 10,
+    "SURVIVOR_ONLY": 11,
+    "BOTH": 65
+   }
+  },
+  {
+   "name": "U3 BS1 AY class match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U4 BS1 closer flags match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U5 BS1 ties0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 BS1 x from BR context match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U7 BS2 manifest leaf fields count>0",
+   "pass": true,
+   "detail": 49
+  },
+  {
+   "name": "U8 BS2 unclassified0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U9 BS2 missing source0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U10 BS2 all present_count86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BS2 evidence fields not adapter input",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BS2 candidate outputs output-only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BS3 adapters7",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U14 BS3 C4 matchBP86/perturb86",
+   "pass": true,
+   "detail": {
+    "m": 86,
+    "s": 86
+   }
+  },
+  {
+   "name": "U15 BS3 C4 midpoint flip S/Z/TIE",
+   "pass": true,
+   "detail": {
+    "source_x_0_5": "SURVIVOR",
+    "source_x_1_5": "Z",
+    "source_x_1_tie": "TIE"
+   }
+  },
+  {
+   "name": "U16 BS3 C5 matchBP86/perturb86/flip",
+   "pass": true,
+   "detail": {
+    "original": "SURVIVOR",
+    "swapped_coords": "Z",
+    "source_x_perturbed": "SURVIVOR"
+   }
+  },
+  {
+   "name": "U17 BS3 frozen BP C4 AY dependency flagged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 BS3 no winner labels",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 BS4 closure all true",
+   "pass": true,
+   "detail": {
+    "exact_x_classification_recomputed_vs_ay_86": true,
+    "full_field_provenance_manifest_complete": true,
+    "no_unclassified_fields": true,
+    "evidence_only_fields_not_adapter_inputs": true,
+    "candidates_c1_c7_audited": true,
+    "c4_contract_closed": true,
+    "c5_metamorphic_ok": true,
+    "no_winner_label_leakage": true,
+    "frozen_bp_c4_dependency_flagged": true
+   }
+  },
+  {
+   "name": "U20 BS5 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U21 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U22 G-BR frozen unchanged + no production mod",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "src": "(clean)"
+   }
+  }
+ ]
+}

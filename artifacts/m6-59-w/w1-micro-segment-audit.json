@@ -1,0 +1,975 @@
+{
+ "phase": "M6-59-W/W1",
+ "micro_candidates": 11,
+ "safe_to_merge": 0,
+ "unsafe_preserved": 11,
+ "duplicate_face_incidence_candidates": 4,
+ "conflict_faces_linked": 8,
+ "conflict_links": [
+  {
+   "face": 1,
+   "core_length": 2,
+   "core_segments": [
+    3425,
+    3455
+   ],
+   "micro_segments_in_core": [
+    3455
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 3455,
+     "length": 0.09697830420238467,
+     "relative_length": 0.000623188483694336,
+     "duplicate_face_incidence": true,
+     "SE_count": 2,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 45,
+   "core_length": 3,
+   "core_segments": [
+    17399,
+    17404,
+    17403
+   ],
+   "micro_segments_in_core": [
+    17403
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 17403,
+     "length": 3.6197067056845726e-8,
+     "relative_length": 5.068190309506743e-8,
+     "duplicate_face_incidence": true,
+     "SE_count": 6,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 46,
+   "core_length": 3,
+   "core_segments": [
+    17399,
+    17404,
+    17403
+   ],
+   "micro_segments_in_core": [
+    17403
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 17403,
+     "length": 3.6197067056845726e-8,
+     "relative_length": 5.068190309506743e-8,
+     "duplicate_face_incidence": true,
+     "SE_count": 6,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 48,
+   "core_length": 2,
+   "core_segments": [
+    22226,
+    22225
+   ],
+   "micro_segments_in_core": [
+    22225
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 22225,
+     "length": 3.1535822240135364e-8,
+     "relative_length": 1.6412711791124704e-7,
+     "duplicate_face_incidence": true,
+     "SE_count": 3,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 58,
+   "core_length": 2,
+   "core_segments": [
+    22226,
+    22225
+   ],
+   "micro_segments_in_core": [
+    22225
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 22225,
+     "length": 3.1535822240135364e-8,
+     "relative_length": 1.6412711791124704e-7,
+     "duplicate_face_incidence": true,
+     "SE_count": 3,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 61,
+   "core_length": 3,
+   "core_segments": [
+    17399,
+    17404,
+    17403
+   ],
+   "micro_segments_in_core": [
+    17403
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 17403,
+     "length": 3.6197067056845726e-8,
+     "relative_length": 5.068190309506743e-8,
+     "duplicate_face_incidence": true,
+     "SE_count": 6,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 64,
+   "core_length": 3,
+   "core_segments": [
+    17399,
+    17404,
+    17403
+   ],
+   "micro_segments_in_core": [
+    17403
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 17403,
+     "length": 3.6197067056845726e-8,
+     "relative_length": 5.068190309506743e-8,
+     "duplicate_face_incidence": true,
+     "SE_count": 6,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  },
+  {
+   "face": 104,
+   "core_length": 3,
+   "core_segments": [
+    22159,
+    22215,
+    22217
+   ],
+   "micro_segments_in_core": [
+    22217
+   ],
+   "linked_to_unsafe_micro_segment": true,
+   "micro_details": [
+    {
+     "seg": 22217,
+     "length": 5.682451516615951e-8,
+     "relative_length": 1.6497438287456398e-9,
+     "duplicate_face_incidence": true,
+     "SE_count": 2,
+     "safe_to_merge": false,
+     "fail_closed_reasons": [
+      "incident_face_sets_differ",
+      "incident_neighbor_cells_differ"
+     ]
+    }
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "seg": 3455,
+   "SP": [
+    1705,
+    1744
+   ],
+   "length": 0.09697830420238467,
+   "relative_length": 0.000623188483694336,
+   "SE_count": 2,
+   "SF_map": [
+    1,
+    26,
+    1,
+    58
+   ],
+   "duplicate_face_incidence": true,
+   "endpoints": {
+    "u": 1705,
+    "v": 1744
+   },
+   "incident_other_segments": {
+    "u": [
+     3425
+    ],
+    "v": [
+     3502,
+     3532,
+     3533
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     26,
+     58
+    ],
+    "v": [
+     1,
+     26,
+     33,
+     50,
+     58
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     203,
+     3516
+    ],
+    "v": [
+     203,
+     2574,
+     3516,
+     9634
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 3958,
+   "SP": [
+    1959,
+    1961
+   ],
+   "length": 0.000005484726066759391,
+   "relative_length": 0.000013427325364592623,
+   "SE_count": 2,
+   "SF_map": [
+    8,
+    57,
+    47
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 1959,
+    "v": 1961
+   },
+   "incident_other_segments": {
+    "u": [
+     3951,
+     3952
+    ],
+    "v": [
+     3926,
+     3929,
+     3932,
+     3934,
+     3959,
+     3960,
+     3961
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     8,
+     47,
+     57
+    ],
+    "v": [
+     8,
+     15,
+     25,
+     29,
+     38,
+     39,
+     47,
+     51,
+     55,
+     57
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     9319,
+     10470,
+     11144
+    ],
+    "v": [
+     7164,
+     9319,
+     9440,
+     10420,
+     10470,
+     10545,
+     10598,
+     10618
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 3959,
+   "SP": [
+    1960,
+    1961
+   ],
+   "length": 0.0000016935941998683242,
+   "relative_length": 0.0000041461396759701645,
+   "SE_count": 3,
+   "SF_map": [
+    15,
+    55,
+    51,
+    29,
+    57
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 1960,
+    "v": 1961
+   },
+   "incident_other_segments": {
+    "u": [
+     3940,
+     3942,
+     3944
+    ],
+    "v": [
+     3926,
+     3929,
+     3932,
+     3934,
+     3958,
+     3960,
+     3961
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     15,
+     29,
+     51,
+     55,
+     57
+    ],
+    "v": [
+     8,
+     15,
+     25,
+     29,
+     38,
+     39,
+     47,
+     51,
+     55,
+     57
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     10470,
+     10618,
+     11131,
+     11145
+    ],
+    "v": [
+     7164,
+     9319,
+     9440,
+     10420,
+     10470,
+     10545,
+     10598,
+     10618
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 5842,
+   "SP": [
+    2907,
+    2908
+   ],
+   "length": 0.000001154270780418183,
+   "relative_length": 8.611035332888022e-10,
+   "SE_count": 2,
+   "SF_map": [
+    0,
+    32,
+    63,
+    14
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 2907,
+    "v": 2908
+   },
+   "incident_other_segments": {
+    "u": [
+     5816,
+     5839
+    ],
+    "v": [
+     5136,
+     5843
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     0,
+     14,
+     32,
+     63
+    ],
+    "v": [
+     0,
+     14,
+     32,
+     63
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     49,
+     10892
+    ],
+    "v": [
+     2,
+     49
+    ]
+   },
+   "same_incident_face_sets": true,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 8645,
+   "SP": [
+    4312,
+    4313
+   ],
+   "length": 2.583339735272787e-7,
+   "relative_length": 1.9030440546437644e-9,
+   "SE_count": 2,
+   "SF_map": [
+    29,
+    34,
+    93,
+    39
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 4312,
+    "v": 4313
+   },
+   "incident_other_segments": {
+    "u": [
+     6523,
+     6653
+    ],
+    "v": [
+     8646,
+     8647
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     29,
+     34,
+     39,
+     93
+    ],
+    "v": [
+     29,
+     34,
+     39,
+     93
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     155,
+     3147,
+     5405
+    ],
+    "v": [
+     155,
+     3147,
+     9804
+    ]
+   },
+   "same_incident_face_sets": true,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 17403,
+   "SP": [
+    8711,
+    8712
+   ],
+   "length": 3.6197067056845726e-8,
+   "relative_length": 5.068190309506743e-8,
+   "SE_count": 6,
+   "SF_map": [
+    61,
+    46,
+    24,
+    61,
+    64,
+    45,
+    27,
+    64,
+    45,
+    36,
+    46,
+    40
+   ],
+   "duplicate_face_incidence": true,
+   "endpoints": {
+    "u": 8711,
+    "v": 8712
+   },
+   "incident_other_segments": {
+    "u": [
+     17366,
+     17370,
+     17372,
+     17374,
+     17376,
+     17378
+    ],
+    "v": [
+     17399,
+     17404
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     24,
+     27,
+     36,
+     40,
+     45,
+     46,
+     61,
+     64
+    ],
+    "v": [
+     24,
+     27,
+     36,
+     40
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     5764,
+     8923,
+     9335,
+     9849,
+     9940,
+     10094,
+     11077
+    ],
+    "v": [
+     5764,
+     8923,
+     9594
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 21897,
+   "SP": [
+    11006,
+    11007
+   ],
+   "length": 3.9659394220991436e-8,
+   "relative_length": 3.048890945342484e-10,
+   "SE_count": 2,
+   "SF_map": [
+    28,
+    37,
+    34,
+    101
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 11006,
+    "v": 11007
+   },
+   "incident_other_segments": {
+    "u": [
+     21808,
+     21810
+    ],
+    "v": [
+     21898,
+     21899
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     28,
+     34,
+     37,
+     101
+    ],
+    "v": [
+     28,
+     34,
+     37,
+     101
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     165,
+     1369,
+     5976
+    ],
+    "v": [
+     165,
+     1369,
+     4046
+    ]
+   },
+   "same_incident_face_sets": true,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 22217,
+   "SP": [
+    11174,
+    11175
+   ],
+   "length": 5.682451516615951e-8,
+   "relative_length": 1.6497438287456398e-9,
+   "SE_count": 2,
+   "SF_map": [
+    102,
+    104,
+    104,
+    26
+   ],
+   "duplicate_face_incidence": true,
+   "endpoints": {
+    "u": 11174,
+    "v": 11175
+   },
+   "incident_other_segments": {
+    "u": [
+     22212,
+     22214
+    ],
+    "v": [
+     22159,
+     22215
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     26,
+     102,
+     104
+    ],
+    "v": [
+     3,
+     26,
+     102
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     6259,
+     10483,
+     11101
+    ],
+    "v": [
+     8,
+     6259,
+     10483
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 22224,
+   "SP": [
+    11180,
+    11181
+   ],
+   "length": 1.4612488370561303e-7,
+   "relative_length": 0.0000012710039881021637,
+   "SE_count": 2,
+   "SF_map": [
+    1,
+    58,
+    7,
+    48
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 11180,
+    "v": 11181
+   },
+   "incident_other_segments": {
+    "u": [
+     22219,
+     22221
+    ],
+    "v": [
+     22222,
+     22225
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     1,
+     7,
+     48,
+     58
+    ],
+    "v": [
+     1,
+     7,
+     48,
+     58
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     1485,
+     10234,
+     11147
+    ],
+    "v": [
+     1485,
+     9709,
+     10234
+    ]
+   },
+   "same_incident_face_sets": true,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 22225,
+   "SP": [
+    11181,
+    11182
+   ],
+   "length": 3.1535822240135364e-8,
+   "relative_length": 1.6412711791124704e-7,
+   "SE_count": 3,
+   "SF_map": [
+    58,
+    48,
+    1,
+    58,
+    7,
+    48
+   ],
+   "duplicate_face_incidence": true,
+   "endpoints": {
+    "u": 11181,
+    "v": 11182
+   },
+   "incident_other_segments": {
+    "u": [
+     22222,
+     22224
+    ],
+    "v": [
+     22226
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     1,
+     7,
+     48,
+     58
+    ],
+    "v": [
+     1,
+     7
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     1485,
+     9709,
+     10234
+    ],
+    "v": [
+     1485,
+     9709
+    ]
+   },
+   "same_incident_face_sets": false,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_face_sets_differ",
+    "incident_neighbor_cells_differ"
+   ]
+  },
+  {
+   "seg": 22459,
+   "SP": [
+    11308,
+    11309
+   ],
+   "length": 0.0000031708121471392818,
+   "relative_length": 3.0129273981692215e-7,
+   "SE_count": 2,
+   "SF_map": [
+    1,
+    7
+   ],
+   "duplicate_face_incidence": false,
+   "endpoints": {
+    "u": 11308,
+    "v": 11309
+   },
+   "incident_other_segments": {
+    "u": [
+     22452,
+     22453
+    ],
+    "v": [
+     22457
+    ]
+   },
+   "incident_face_sets": {
+    "u": [
+     1,
+     7
+    ],
+    "v": [
+     1,
+     7
+    ]
+   },
+   "incident_neighbor_cells": {
+    "u": [
+     40,
+     3296,
+     9747
+    ],
+    "v": [
+     40,
+     3296
+    ]
+   },
+   "same_incident_face_sets": true,
+   "same_incident_neighbor_cells": false,
+   "safe_to_merge": false,
+   "action": "preserve_original_fail_closed",
+   "fail_closed_reasons": [
+    "incident_neighbor_cells_differ"
+   ]
+  }
+ ],
+ "conclusion": "All conflict cores map to micro-segment candidates; every candidate fails strict endpoint equivalence (different incident face sets and neighbor cell sets), so none are safe to merge. Original structures are preserved fail-closed."
+}

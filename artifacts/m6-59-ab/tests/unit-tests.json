@@ -1,0 +1,184 @@
+{
+ "phase": "M6-59-AB/unit",
+ "total": 24,
+ "passed": 24,
+ "tests": [
+  {
+   "name": "U1 missing production SP = 24",
+   "pass": true,
+   "detail": 24
+  },
+  {
+   "name": "U2 extra independent segments = 4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U3 common SP keys = 22465",
+   "pass": true,
+   "detail": 22465
+  },
+  {
+   "name": "U4 leaf difference -40",
+   "pass": true,
+   "detail": 22520
+  },
+  {
+   "name": "U5 cell mismatches = 2",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U6 root category projection outside line interval within eps = 20",
+   "pass": true,
+   "detail": {
+    "projection_outside_line_interval_within_eps": 20,
+    "near_coincident_vertex_assignment_difference": 8
+   }
+  },
+  {
+   "name": "U7 root category near-coincident segment events = 8",
+   "pass": true,
+   "detail": {
+    "projection_outside_line_interval_within_eps": 20,
+    "near_coincident_vertex_assignment_difference": 8
+   }
+  },
+  {
+   "name": "U8 all 28 segment diff events localized",
+   "pass": true,
+   "detail": 28
+  },
+  {
+   "name": "U9 all interval-projection events have t/distance info",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 all near-coincident events have snap cluster provenance",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 cell mismatches linked to differential events",
+   "pass": true,
+   "detail": [
+    [
+     "extra:10962-11007",
+     "extra:11006-11080",
+     "missing:10962-11006",
+     "missing:11007-11080"
+    ],
+    [
+     "extra:10960-11007",
+     "extra:11006-11078",
+     "missing:10960-11006",
+     "missing:11007-11078"
+    ]
+   ]
+  },
+  {
+   "name": "U12 cell mismatch substitution keys present",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 near-coincident cluster distance 11006/11007 recorded",
+   "pass": true,
+   "detail": [
+    {
+     "a": 11006,
+     "b": 11007,
+     "coord_a": [
+      8787.675655562782,
+      9344.141043071293
+     ],
+     "coord_b": [
+      8787.675655601257,
+      9344.141043061674
+     ],
+     "distance": 3.9659394220991436e-8,
+     "distance_over_eps": 1.287823181990073
+    },
+    {
+     "a": 11078,
+     "b": 11080,
+     "coord_a": [
+      8662.0670096979,
+      9377.946076022885
+     ],
+     "coord_b": [
+      8662.317889725997,
+      9378.013223699623
+     ],
+     "distance": 0.2597106062323573,
+     "distance_over_eps": 8433344.630808739
+    }
+   ]
+  },
+  {
+   "name": "U14 all differential events unresolved fail-closed",
+   "pass": true,
+   "detail": 30
+  },
+  {
+   "name": "U15 all events event-level localized",
+   "pass": true,
+   "detail": 30
+  },
+  {
+   "name": "U16 endpoints all in y3 snap clusters",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 provenance gap explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 independent reconstruction deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 AA2 differential counts preserved",
+   "pass": true,
+   "detail": {
+    "arr": 22469,
+    "cells": 11136
+   }
+  },
+  {
+   "name": "U20 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 144 V unresolved preserved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "U22 2 topology pending preserved",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U23 G-AA frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U24 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

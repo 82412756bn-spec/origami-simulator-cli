@@ -1,0 +1,189 @@
+{
+ "phase": "M6-59-AN",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "SOURCE_LINE_174_175_COLLINEAR_CONSECUTIVE_EDGES_PROVEN",
+  "TOKEN_VS_FINAL_SE_MISMATCH_EXPLAINED",
+  "NO_TRUE_LINE_ALIAS_MAP",
+  "INCIDENCE_SEMANTICS_PROVEN",
+  "SURVIVOR_AND_MULTI_P_GAPS_UNRESOLVED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AN1 line174/175 distinct EV edges sharing vertex91, collinear, same EF faces",
+   "pass": true,
+   "detail": {
+    "sharedEv": [
+     91
+    ],
+    "rel": 3.9367640576685275e-16,
+    "ef174": [
+     28,
+     37
+    ],
+    "ef175": [
+     28,
+     37
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AN1 line175∩214 beyond line175 endpoint, line174∩214 inside line174, points differ 2.25e-11",
+   "pass": true,
+   "detail": {
+    "t175": 1.0464722382882101,
+    "t174": 0.1394167148646835,
+    "distance": 2.24996563280965e-11
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AN2 raw events 7: 175/214→P11006×3 + P11007×1; 174/214→P11007×2 + skipped",
+   "pass": true,
+   "detail": [
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "action": "new_intersection_vertex",
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "action": "merged_into_existing_vertex",
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "action": "merged_into_existing_vertex",
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "action": "new_intersection_vertex",
+     "p": 11007
+    },
+    {
+     "l": [
+      174
+     ],
+     "r": [
+      214
+     ],
+     "action": "merged_into_existing_vertex",
+     "p": 11007
+    },
+    {
+     "l": [
+      174
+     ],
+     "r": [
+      214
+     ],
+     "action": "merged_into_existing_vertex",
+     "p": 11007
+    },
+    {
+     "l": [
+      214
+     ],
+     "r": [
+      174
+     ],
+     "action": "skip_behind_within_eps",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "AN2 P11006/P11007 incident lines 174/214; line175 present in 16 SP segments and overlap21669 SE[174,175]",
+   "pass": true,
+   "detail": {
+    "pLines": [
+     [
+      174,
+      214
+     ],
+     [
+      174,
+      214
+     ]
+    ],
+    "line175Segments": 16,
+    "overlap": 21669
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AN3 cause classified as collinear consecutive edges + infinite-line sweep token mismatch, no true alias map",
+   "pass": true,
+   "detail": "collinear_consecutive_original_edges_plus_infinite_line_on_line_sweep_token_mismatch"
+  },
+  {
+   "id": "G6",
+   "criterion": "AN3 global 175→174 alias map explicitly forbidden",
+   "pass": true,
+   "detail": "Mapping 175→174 globally is invalid: it would erase original edge/vertex identity and contradict line175 own 16 SP segments and SE[174,175] overlap segment."
+  },
+  {
+   "id": "G7",
+   "criterion": "AN4 incidence semantics proven no identity loss",
+   "pass": true,
+   "detail": "incidence_semantics_proven_no_alias_map"
+  },
+  {
+   "id": "G8",
+   "criterion": "AN5 survivor/multi-P gaps preserved fail-closed",
+   "pass": true,
+   "detail": [
+    "why raw 175/214 occurrences split across canonical vertices 11261/11503 while 174/214 merges into 11503 (sweep epsilon/numerical occurrence issue; AM multi-P mapping unresolved)",
+    "survivor selection among P11006/P11007 remains unresolved",
+    "intersection event identity vs production P identity semantic bridge still partial",
+    "multi-P topological equivalence unproven"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "AN6 regression + G..AM frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "19/19"
+   }
+  }
+ ]
+}

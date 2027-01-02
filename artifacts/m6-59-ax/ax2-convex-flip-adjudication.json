@@ -1,0 +1,88 @@
+{
+ "phase": "M6-59-AX/AX2",
+ "flip_count_exact": 2,
+ "flip_count_production_threshold": 2,
+ "convex_flip_count_production": 2,
+ "convex_flip_count_exact": 2,
+ "exact_vs_double_sign_mismatches": 0,
+ "flip_turn": {
+  "seq": 2746,
+  "cell": 9319,
+  "pos": 4,
+  "vertex": 1959,
+  "orient_baseline_double": -4.4257766119047777e-10,
+  "orient_candidate_double": 2.434315713070066e-11,
+  "exact_sign_baseline": -1,
+  "exact_sign_candidate": 1,
+  "threshold_sign_baseline": -1,
+  "threshold_sign_candidate": 1,
+  "exact_sign_flip": true,
+  "threshold_sign_flip": true,
+  "exact_vs_double_sign_mismatch": false,
+  "margin_abs_baseline": 4.4257766119047777e-10,
+  "margin_abs_candidate": 2.434315713070066e-11,
+  "margin_to_threshold_baseline": 4.415776611904778e-10,
+  "margin_to_threshold_candidate": 2.334315713070066e-11,
+  "normalized_sin_baseline": -0.0007114095664684917,
+  "normalized_sin_candidate": 0.0000391127918508665
+ },
+ "convex_flip_runs": [
+  {
+   "seq": 2746,
+   "cell": 9319,
+   "baseline": false,
+   "candidate": true,
+   "exact_match": true
+  },
+  {
+   "seq": 4334,
+   "cell": 9319,
+   "baseline": false,
+   "candidate": true,
+   "exact_match": true
+  }
+ ],
+ "threshold_sweep_cell9319_seq2746": [
+  {
+   "threshold": 1e-12,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 1e-11,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 2.4e-11,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 5e-11,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 1e-10,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 4e-10,
+   "baseline_convex": false,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 4.5e-10,
+   "baseline_convex": true,
+   "candidate_convex": true
+  },
+  {
+   "threshold": 1e-9,
+   "baseline_convex": true,
+   "candidate_convex": true
+  }
+ ],
+ "adjudication": "Both convex flips are exact turn-sign changes at cell9319 vertex1959: baseline exact -1 vs candidate exact +1. Production double orient matches exact signs; no exact-vs-double mismatch in 143 turns. Therefore not a threshold-only flip at production threshold 1e-12. However the turn is near-collinear in absolute orientation terms: baseline -4.4258e-10, candidate +2.4343e-11; if threshold were >4.5e-10 both baseline/candidate convex true and flip disappears, so predicate remains threshold-sensitive."
+}

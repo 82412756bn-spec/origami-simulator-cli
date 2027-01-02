@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-BX/BX2",
+ "contract": "GOVERNANCE_V2_1_VERSION_PINNED_LIFECYCLE",
+ "payload_additions": [
+  "depends_on"
+ ],
+ "depends_on_schema": [
+  {
+   "decision_id": "Dxx",
+   "record_hash": "<active record_hash>",
+   "decision_version": "<active decision_version>"
+  }
+ ],
+ "invariants": [
+  "depends_on entries unique and no self-dependency",
+  "target decision must exist and be ACTIVE",
+  "pinned record_hash and decision_version must equal current ACTIVE target",
+  "target decision must not be REVIEW_REQUIRED/stale at approval time",
+  "on supersession, dependents pinned to old hash become stale",
+  "stale propagates transitively through dependency graph",
+  "stale/reviewRequired is deterministically derived by replaying immutable ledger entries",
+  "gate evaluator uses replayed state only"
+ ],
+ "lifecycle_replay": "replayLedger(entries) validates hash chain + payload schema, reconstructs ACTIVE/SUPERSEDED and stale fixed point; no mutable authoritative state"
+}

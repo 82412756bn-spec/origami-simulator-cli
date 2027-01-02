@@ -1,0 +1,112 @@
+{
+ "phase": "M6-59-BE/BE5",
+ "unresolved_components": [
+  {
+   "component": 1,
+   "class": "MIXED_PROVENANCE_CLUSTERS",
+   "events": 32,
+   "nodes": 4,
+   "boundary_present": 2,
+   "boundary_missing": 2,
+   "boundary_status": "P_SIGNATURES_DISTINCT",
+   "comparison": [
+    {
+     "a_id": 62,
+     "b_id": 7628,
+     "a_P": 11182,
+     "b_P": 11181,
+     "shared_SP_count": 1,
+     "shared_SE_count": 3,
+     "shared_SF_count": 4,
+     "shared_face_count": 4,
+     "shared_cell_count": 3180,
+     "signature_equal": false,
+     "SP_distinct": true,
+     "SF_distinct": true
+    }
+   ],
+   "missing_evidence": "P boundary signatures are distinct (shared faces/cells possible) and remaining identities lack final-P signatures; no topological equivalence proof"
+  },
+  {
+   "component": 3,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "events": 10,
+   "nodes": 2,
+   "boundary_present": 1,
+   "boundary_missing": 1,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES",
+   "comparison": [],
+   "missing_evidence": "fewer than two final-P boundary signatures; other identities have no P boundary signature; graph/source relation alone cannot establish boundary order correspondence"
+  },
+  {
+   "component": 4,
+   "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "events": 7,
+   "nodes": 2,
+   "boundary_present": 2,
+   "boundary_missing": 0,
+   "boundary_status": "P_SIGNATURES_DISTINCT",
+   "comparison": [
+    {
+     "a_id": 50,
+     "b_id": 682,
+     "a_P": 8712,
+     "b_P": 8711,
+     "shared_SP_count": 1,
+     "shared_SE_count": 6,
+     "shared_SF_count": 8,
+     "shared_face_count": 8,
+     "shared_cell_count": 1228,
+     "signature_equal": false,
+     "SP_distinct": true,
+     "SF_distinct": true
+    }
+   ],
+   "missing_evidence": "P boundary signatures are distinct (shared faces/cells possible) and remaining identities lack final-P signatures; no topological equivalence proof"
+  },
+  {
+   "component": 9,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "events": 1,
+   "nodes": 2,
+   "boundary_present": 1,
+   "boundary_missing": 1,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES",
+   "comparison": [],
+   "missing_evidence": "fewer than two final-P boundary signatures; other identities have no P boundary signature; graph/source relation alone cannot establish boundary order correspondence"
+  }
+ ],
+ "coherent_controls": [
+  {
+   "component": 2,
+   "p_present": 0,
+   "p_missing": 3,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 5,
+   "p_present": 1,
+   "p_missing": 2,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 6,
+   "p_present": 1,
+   "p_missing": 1,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 7,
+   "p_present": 0,
+   "p_missing": 2,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 8,
+   "p_present": 0,
+   "p_missing": 2,
+   "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  }
+ ],
+ "conclusion": "Boundary signature comparison confirms: comp1 and comp4 each have two distinct P signatures (some shared faces/cells but different SP/SF/SE sets); comp3 and comp9 have only one P signature and one missing signature. The 5 coherent controls also mostly lack complete boundary signature pairs (only source coherence, not topology correspondence). Unresolved components remain unresolved."
+}

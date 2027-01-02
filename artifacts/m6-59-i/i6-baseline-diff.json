@@ -1,0 +1,22 @@
+{
+ "phase": "M6-59-I/I6-baseline-diff",
+ "G_baseline_totals": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "recomputed_I_totals": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "G_g5_totals": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "G_H_file_hashes_unchanged": true,
+ "G_files": 15,
+ "H_files": 17,
+ "differences": []
+}

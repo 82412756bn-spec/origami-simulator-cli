@@ -1,0 +1,435 @@
+{
+ "phase": "M6-59-CC/CC2",
+ "source_requirements": "artifacts/m6-59-cb/cb1-readiness-requirement-inventory.json",
+ "work_packages": [
+  {
+   "work_package_id": "EP-A",
+   "name": "Canonical Signing Envelope",
+   "requirement_ids": [
+    "RD-01"
+   ],
+   "objective": "Define and prototype canonical serialization, payload/envelope hash binding, schema version binding, signature metadata, signing input canonicalization, and verification result normalization without selecting a real algorithm/provider.",
+   "scope": [
+    "canonical JSON/canonicalization spec",
+    "payload_hash and envelope_hash binding",
+    "schema_version binding",
+    "signature metadata container",
+    "verification result normalization",
+    "candidate signature envelope schema (cc5 interface 3)"
+   ],
+   "out_of_scope": [
+    "real signature algorithm selection",
+    "key generation/storage provider",
+    "production signing service",
+    "production code merge"
+   ],
+   "input_contract": "governance record payload + ledger envelope + domain identifier + schema version",
+   "output_contract": "unsigned/signed envelope candidate with canonical_payload_hash, envelope_hash, signer metadata, signature metadata, verification_result classification",
+   "dependency_ids": [],
+   "implementation_sequence": [
+    "freeze canonicalization test vectors",
+    "validate payload/envelope hash binding",
+    "add schema version binding",
+    "define signature metadata container",
+    "normalize verification results",
+    "cross-check with independent verifier"
+   ],
+   "failure_modes": [
+    "non-deterministic canonicalization",
+    "payload/envelope hash mismatch",
+    "schema version omission",
+    "signature metadata ambiguity",
+    "verification result conflates invalid and unavailable"
+   ],
+   "acceptance_tests": [
+    "canonicalization vector determinism (100 repeats)",
+    "hash changes on payload/envelope tamper",
+    "schema mismatch fail-closed",
+    "verification result contains no source-trust claim"
+   ],
+   "evidence_artifacts": [
+    "candidate schema JSON",
+    "canonicalization test vectors",
+    "independent verification trace"
+   ],
+   "production_integration_blockers": [
+    "RD-05 algorithm/migration policy pending",
+    "RB-01/RB-02 contract approval pending",
+    "real key provider pending"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": true,
+    "requires_infrastructure_acceptance": true
+   }
+  },
+  {
+   "work_package_id": "EP-B",
+   "name": "Identity / Signature / Authorization Adapter",
+   "requirement_ids": [
+    "RC-05",
+    "RD-04",
+    "RD-06",
+    "RE-06"
+   ],
+   "objective": "Define provider-agnostic adapter interfaces for identity verification, signature verification, key metadata, and authorization decisions with fail-closed behavior and strict layer separation.",
+   "scope": [
+    "identity adapter interface",
+    "signature verifier interface",
+    "key metadata interface",
+    "authorization decision interface",
+    "provider unavailable handling",
+    "identity/signature/authorization result isolation"
+   ],
+   "out_of_scope": [
+    "real identity provider integration",
+    "real key service integration",
+    "real authorization registry",
+    "choosing vendors"
+   ],
+   "input_contract": "cb4 identity assertion, signature envelope, authorization request with six binding fields",
+   "output_contract": "normalized adapter results: IDENTITY_*/SIGNATURE_*/KEY_REVOKED/AUTHORIZATION_* with fail-closed reasons",
+   "dependency_ids": [
+    "EP-A"
+   ],
+   "implementation_sequence": [
+    "define adapter interfaces",
+    "implement mock adapters",
+    "test unavailable/revoked/unauthorized cases",
+    "enforce result isolation",
+    "add cache/out-of-band bypass negative tests"
+   ],
+   "failure_modes": [
+    "identity verified treated as authorization",
+    "signature valid treated as source trusted",
+    "provider unavailable falls back to cache",
+    "adapter result collapse",
+    "missing binding field ignored"
+   ],
+   "acceptance_tests": [
+    "identity verified + authorization denied stays denied",
+    "signature valid without source trust field",
+    "provider unavailable -> fail closed",
+    "revoked/unknown key -> deny",
+    "missing binding field -> unverified"
+   ],
+   "evidence_artifacts": [
+    "adapter interface spec",
+    "mock adapter tests",
+    "separation assertions trace"
+   ],
+   "production_integration_blockers": [
+    "real identity provider",
+    "real key lifecycle service",
+    "real authorization registry",
+    "RC-04 binding policy",
+    "RE-01/02/03 roles"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": true,
+    "requires_infrastructure_acceptance": true
+   }
+  },
+  {
+   "work_package_id": "EP-C",
+   "name": "External Ledger Import",
+   "requirement_ids": [
+    "RF-03",
+    "RF-05"
+   ],
+   "objective": "Define domain-separated external ledger import with genesis/root context, source reference, provenance, duplicate/conflict detection, quarantine disposition, and replay boundary; extend CA4 validators without claiming real source trust.",
+   "scope": [
+    "ledger domain identity",
+    "genesis/root context format",
+    "source reference",
+    "import provenance record",
+    "duplicate/conflict detection",
+    "quarantine disposition",
+    "import replay boundary"
+   ],
+   "out_of_scope": [
+    "real trusted source registry",
+    "import authorization policy",
+    "production import service"
+   ],
+   "input_contract": "raw external ledger bytes + external metadata + local ledger context + source reference",
+   "output_contract": "import manifest candidate with independent schema/chain/source/signature/authz/duplicate/conflict/dependency/lineage results and disposition",
+   "dependency_ids": [
+    "EP-A",
+    "EP-B"
+   ],
+   "implementation_sequence": [
+    "define manifest schema",
+    "add domain/root context fields",
+    "port CA4 independent validators",
+    "add duplicate/conflict/quarantine normalization",
+    "cross-check disposition matrix",
+    "produce lineage fixture"
+   ],
+   "failure_modes": [
+    "chain valid mapped to accepted",
+    "missing genesis/root context",
+    "cross-ledger replay",
+    "duplicate import not detected",
+    "quarantine auto-promotion",
+    "stale snapshot overwrites newer"
+   ],
+   "acceptance_tests": [
+    "valid chain without source trust quarantined",
+    "duplicate import quarantined",
+    "conflict/old snapshot rejected",
+    "dependency pin stale quarantined",
+    "replay boundary closed",
+    "independent replay agrees"
+   ],
+   "evidence_artifacts": [
+    "import manifest schema",
+    "validator unit test results",
+    "CA4/CB5 cross-check matrix"
+   ],
+   "production_integration_blockers": [
+    "RF-01 trusted source registry",
+    "RF-02 import authorization",
+    "RF-04 disposition policy",
+    "RF-06 reconciliation policy"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": true,
+    "requires_infrastructure_acceptance": true
+   }
+  },
+  {
+   "work_package_id": "EP-D",
+   "name": "Recovery Journal & Snapshot",
+   "requirement_ids": [
+    "RG-01",
+    "RG-03",
+    "RG-06",
+    "RG-07"
+   ],
+   "objective": "Define durable append/recovery journal, versioned snapshot/replay checkpoint, cache invalidation, recovery idempotency, quarantine linkage, and lineage for non-production prototype.",
+   "scope": [
+    "recovery journal schema",
+    "snapshot version",
+    "replay checkpoint",
+    "cache invalidation",
+    "snapshot lineage",
+    "recovery idempotency",
+    "quarantine linkage",
+    "concurrency/disk-full/partial-write handling design"
+   ],
+   "out_of_scope": [
+    "real filesystem crash tests",
+    "production storage deployment",
+    "production recovery execution"
+   ],
+   "input_contract": "immutable ledger entries, append intent, previous commit marker, snapshot/cache version",
+   "output_contract": "journal entry + replay checkpoint + snapshot reference + recovery status (COMMITTED/NOT_COMMITTED/RECOVERY_REQUIRED/CORRUPT) + lineage descriptor",
+   "dependency_ids": [],
+   "implementation_sequence": [
+    "define journal state machine",
+    "define snapshot/checkpoint format",
+    "implement cache invalidation rules",
+    "add idempotent recovery prototype",
+    "add lineage descriptor generation",
+    "prepare real-test handoff"
+   ],
+   "failure_modes": [
+    "partial write reported committed",
+    "stale snapshot opens gate",
+    "duplicate recovery application",
+    "quarantine record lost/reintroduced",
+    "lineage overwrites original evidence",
+    "concurrent append loses accepted record"
+   ],
+   "acceptance_tests": [
+    "fault injection stage matrix no half-commit success",
+    "stale cache closes gate",
+    "recovery idempotent repeat",
+    "lineage hashes match original/quarantine/recovered",
+    "quarantine reintro rejected"
+   ],
+   "evidence_artifacts": [
+    "journal/snapshot schema",
+    "CA5/CA6 replay report",
+    "lineage descriptor samples"
+   ],
+   "production_integration_blockers": [
+    "RG-02 real crash/fsync tests",
+    "RG-04 backup/restore/DR",
+    "RG-05 recovery operator auth",
+    "real platform environment"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": false,
+    "requires_infrastructure_acceptance": true
+   }
+  },
+  {
+   "work_package_id": "EP-E",
+   "name": "Gate Provenance",
+   "requirement_ids": [
+    "RH-01",
+    "RH-04",
+    "RH-06"
+   ],
+   "objective": "Define gate input manifest, ledger/replay/dependency/evidence references, evaluator version, evaluation timestamp, decision trace, cache invalidation, and stale-cache fail-closed behavior.",
+   "scope": [
+    "gate input manifest",
+    "ledger hash reference",
+    "replay snapshot reference",
+    "dependency validation reference",
+    "evidence reference",
+    "gate evaluator version",
+    "evaluation timestamp",
+    "decision trace",
+    "cache stale recomputation"
+   ],
+   "out_of_scope": [
+    "production gate opening",
+    "production override implementation",
+    "real monitoring deployment"
+   ],
+   "input_contract": "inventory, dependency graph, work package status, evidence records, owner approval status, provider status, integration/crash-test status, replay snapshot",
+   "output_contract": "versioned gate result with blocking reasons, missing evidence, dependency paths, provenance references, cache recomputation flag",
+   "dependency_ids": [
+    "EP-A",
+    "EP-D"
+   ],
+   "implementation_sequence": [
+    "define manifest schema",
+    "bind ledger/replay/evidence hashes",
+    "record evaluator/version/timestamp",
+    "add cache version and invalidation tests",
+    "add decision trace output"
+   ],
+   "failure_modes": [
+    "out-of-band memory bypass",
+    "stale cache OPEN",
+    "missing provenance reference",
+    "mock evidence admitted",
+    "gate result lacks blocking explanation"
+   ],
+   "acceptance_tests": [
+    "tamper closes gate",
+    "out-of-band props ignored",
+    "cache stale recomputed and never trusted",
+    "every closed gate has reason/owner/missing evidence",
+    "mock/fixture readiness not claimed as real"
+   ],
+   "evidence_artifacts": [
+    "manifest schema",
+    "evaluator provenance digest",
+    "cache stale fixture results"
+   ],
+   "production_integration_blockers": [
+    "RH-02 audit infrastructure",
+    "RH-03 override authority",
+    "real identity/authorization providers",
+    "real persistence evidence"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": true,
+    "requires_infrastructure_acceptance": true
+   }
+  },
+  {
+   "work_package_id": "EP-F",
+   "name": "Audit & Observability",
+   "requirement_ids": [
+    "RH-05"
+   ],
+   "objective": "Define append-only audit event schemas and retention/immutability/backup implementation boundaries for append/import/rejection/recovery/gate evaluation events.",
+   "scope": [
+    "append audit event",
+    "import audit event",
+    "rejection audit reference",
+    "recovery audit event",
+    "gate evaluation history",
+    "integrity verification report",
+    "alert/monitoring event schema boundary",
+    "audit retention/immutability/backup implementation spec"
+   ],
+   "out_of_scope": [
+    "real monitoring platform deployment",
+    "production log retention infrastructure",
+    "real audit operator assignment"
+   ],
+   "input_contract": "append/import/rejection/recovery/gate events + evidence references + actor role category",
+   "output_contract": "append-only audit event records + monitoring event schema + retention/backup verification report",
+   "dependency_ids": [
+    "EP-E"
+   ],
+   "implementation_sequence": [
+    "define audit event classes",
+    "define retention/immutability contract",
+    "define backup/restore verification",
+    "integrate monitor alert schema boundary",
+    "prepare audit evidence checklist"
+   ],
+   "failure_modes": [
+    "missing audit event",
+    "mutable/deleted audit record",
+    "unsigned/unhashed evidence reference",
+    "alert schema drops gate reason",
+    "backup not restorable"
+   ],
+   "acceptance_tests": [
+    "all event classes have schema",
+    "mutating audit record detected",
+    "backup restore hash matches",
+    "gate result carries audit ref",
+    "retention policy fields present"
+   ],
+   "evidence_artifacts": [
+    "audit event schema",
+    "immutability/backup test spec",
+    "retention verification checklist"
+   ],
+   "production_integration_blockers": [
+    "RH-02 platform audit ops",
+    "RH-03 override policy",
+    "real provider/authorization evidence",
+    "real platform retention infrastructure"
+   ],
+   "readiness_classification": {
+    "can_implement_now_nonproduction": true,
+    "requires_owner_contract_approval": true,
+    "requires_real_provider": true,
+    "requires_infrastructure_acceptance": true
+   }
+  }
+ ],
+ "engineering_owned_requirement_ids": [
+  "RC-05",
+  "RD-01",
+  "RD-04",
+  "RD-06",
+  "RE-06",
+  "RF-03",
+  "RF-05",
+  "RG-01",
+  "RG-03",
+  "RG-06",
+  "RG-07",
+  "RH-01",
+  "RH-04",
+  "RH-05",
+  "RH-06"
+ ],
+ "coverage_check": {
+  "engineering_owned_count": 15,
+  "covered_engineering_count": 15,
+  "all_engineering_owned_covered": true,
+  "no_unknown_requirement_ids": true
+ }
+}

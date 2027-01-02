@@ -1,0 +1,102 @@
+{
+ "phase": "M6-59-CC/property",
+ "total": 13,
+ "passed": 13,
+ "properties": [
+  {
+   "name": "P1 all 47 reqs mapped/no new ids",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 all work packages valid requirement IDs",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 policy/governance handoffs pending/no selection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 all CC8 fixtures pass",
+   "pass": true,
+   "detail": 22
+  },
+  {
+   "name": "P5 CC8 fixture 21 fixture-only never real ready",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 CC9 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "P7 CC10 baseline/freeze pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 149/R4/V144/pending2/conflicts preserved",
+   "pass": true,
+   "detail": {
+    "core_BF": 132437,
+    "pending": 72,
+    "quarantine": 68908,
+    "perf_149": {
+     "preserved": 149,
+     "total": 149
+    },
+    "r4_20": {
+     "preserved": 20,
+     "total": 20,
+     "noise": 8,
+     "noise_false_positive": 0
+    },
+    "v_unresolved_identity_count": 144,
+    "v_unresolved_all_preserved": true,
+    "topology_pending": 2,
+    "original_8_conflicts": 8,
+    "x_20_conflicts": 20,
+    "y_model_B_extra_4": 4,
+    "consistent_faces": 301
+   }
+  },
+  {
+   "name": "P9 BU empty/owner0/fix0/gates closed",
+   "pass": true,
+   "detail": {
+    "accepted_entries": 0,
+    "pending_decisions": 11,
+    "ledger_empty": true,
+    "real_owner_decisions_written": 0,
+    "production_fixes_approved": 0
+   }
+  },
+  {
+   "name": "P10 no candidate marked approved or mock real",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 integration acceptance required for overall",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 work package completion cannot bypass owner approval",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 unit/property tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "15/15",
+    "property": "12/12"
+   }
+  }
+ ]
+}

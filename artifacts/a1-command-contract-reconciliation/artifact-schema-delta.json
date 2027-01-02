@@ -1,0 +1,183 @@
+{
+ "phase": "A1-D",
+ "original_schema_location": "artifacts/a1-command-contract-design/a1-command-result-contract.schema.json#properties.artifacts.items",
+ "source_semantics": "artifacts/a1-command-contract-supplement/artifact-contract-semantics.md",
+ "original_schema_version": "1.0-draft",
+ "proposed_schema_version": "1.1-draft-candidate",
+ "status": "PROPOSED_DELTA_NOT_APPLIED_NOT_APPROVED",
+ "summary": "Keep artifact id/kind/media_type/bytes/sha256/role/metadata; replace ambiguous location with internal_location + external_access_reference; add generation_status and cleanup_retention invariant fields.",
+ "fields": [
+  {
+   "field": "id",
+   "original": {
+    "type": "string",
+    "required": true
+   },
+   "semantics": "Artifact identity within result/session (semantic artifact_id)",
+   "delta_action": "RETAIN",
+   "candidate": "same; identity uniqueness invariant",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  },
+  {
+   "field": "kind",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "Artifact kind; current file, future stream/inline",
+   "delta_action": "RETAIN_ENUM_CANDIDATE",
+   "candidate": {
+    "enum": [
+     "file",
+     "stream_candidate",
+     "inline_candidate"
+    ]
+   },
+   "compatibility": "string retained; new enum policy pending",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "location",
+   "original": {
+    "type": "string",
+    "required": true
+   },
+   "semantics": "Ambiguous single location; split internal vs external",
+   "delta_action": "SPLIT_REPLACE_CANDIDATE",
+   "candidate": {
+    "removed": "location",
+    "added": [
+     "internal_location",
+     "external_access_reference"
+    ]
+   },
+   "compatibility": "legacy location accepted only by compatibility adapter as internal-only; never remote exposed in target",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "internal_location",
+   "original": "UNDEFINED",
+   "semantics": "Trusted internal path/storage key; never exposed to remote clients",
+   "delta_action": "ADD_CANDIDATE_REQUIRED",
+   "candidate": {
+    "type": "string",
+    "exposure": "internal_only"
+   },
+   "compatibility": "new field; maps from legacy location internally",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "external_access_reference",
+   "original": "UNDEFINED",
+   "semantics": "Opaque token/handle/URL or null; only remote-exposable reference",
+   "delta_action": "ADD_CANDIDATE_REQUIRED_NULLABLE",
+   "candidate": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "opaque": true,
+    "revocable": "proposed_pending_policy"
+   },
+   "compatibility": "new field; legacy REST outputFile path not mapped to this without auth/opaque layer",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "media_type",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "MIME/media type",
+   "delta_action": "RETAIN",
+   "candidate": "same; IANA-style when known",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  },
+  {
+   "field": "bytes",
+   "original": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "semantics": "Byte count; exact for complete; optional/partial with generation_status",
+   "delta_action": "RETAIN_ADD_CONDITIONAL_INVARIANT",
+   "candidate": "required when generation_status=complete if computable",
+   "compatibility": "preserved",
+   "approval": "REQUIRED (conditional invariant)"
+  },
+  {
+   "field": "sha256",
+   "original": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   },
+   "semantics": "Content digest; required when complete if computable; partial caveat",
+   "delta_action": "RETAIN_ADD_CONDITIONAL_INVARIANT",
+   "candidate": "required for complete if computable",
+   "compatibility": "preserved",
+   "approval": "REQUIRED (conditional invariant)"
+  },
+  {
+   "field": "generation_status",
+   "original": "UNDEFINED",
+   "semantics": "complete/partial/failed; complete requires existence/readability/hash; partial not complete; failed not usable",
+   "delta_action": "ADD_CANDIDATE_REQUIRED",
+   "candidate": {
+    "enum": [
+     "complete",
+     "partial",
+     "failed"
+    ]
+   },
+   "compatibility": "new field; no silent default in 1.1 except explicit failed/unknown pending",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "cleanup_retention",
+   "original": "UNDEFINED",
+   "semantics": "Retention policy/expiry/cleanup owner",
+   "delta_action": "ADD_CANDIDATE_OPTIONAL",
+   "candidate": {
+    "retention_policy": [
+     "request_temp",
+     "session",
+     "persistent_candidate"
+    ],
+    "expires_at": "optional",
+    "cleanup_owner": "required_if_applicable"
+   },
+   "compatibility": "new field; no cleanup implementation; values pending approval",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "role",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "Business artifact role e.g. primary/auxiliary/diagnostic",
+   "delta_action": "RETAIN",
+   "candidate": "same",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  },
+  {
+   "field": "metadata",
+   "original": {
+    "type": "object"
+   },
+   "semantics": "Non-sensitive command metadata",
+   "delta_action": "RETAIN",
+   "candidate": "same; no secrets/raw paths",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  }
+ ],
+ "invariants_to_add": [
+  "generation_status=complete => file exists/readable/bytes+sha256 match",
+  "generation_status=partial => result.status partial/failed, never ok",
+  "generation_status=failed => external_access_reference must be null/useless",
+  "artifact generation_status is per-artifact; result.status is whole-operation status; one complete SVG + failed MP4 yields completion/partial per artifact and result.status=partial",
+  "remote adapters never expose internal_location; only external_access_reference"
+ ],
+ "not_applied": true
+}

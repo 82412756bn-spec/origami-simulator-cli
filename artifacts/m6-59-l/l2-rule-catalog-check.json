@@ -1,0 +1,31 @@
+{
+ "phase": "M6-59-L/L2",
+ "rule_catalog_version": "rule-catalog-v1",
+ "engine_version": "shadow-policy-engine-v1",
+ "catalog_rule_ids": [
+  "PE-ADM-01",
+  "PE-REJ-01",
+  "PE-REJ-02",
+  "PE-REV-01",
+  "PE-REV-02",
+  "PE-QUA-01",
+  "PE-DEF-01",
+  "PE-REV-99"
+ ],
+ "expected_rule_ids": [
+  "PE-REJ-01",
+  "PE-REJ-02",
+  "PE-QUA-01",
+  "PE-DEF-01",
+  "PE-REV-01",
+  "PE-REV-02",
+  "PE-REV-99",
+  "PE-ADM-01"
+ ],
+ "checks": {
+  "unique_rule_ids": true,
+  "all_catalog_rules_implemented": true,
+  "versions_present": true,
+  "no_extra_permissive_rules": true
+ }
+}

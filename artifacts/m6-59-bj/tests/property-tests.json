@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BJ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 22 profiles /9 comps /18 pairs",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 field missing null not zero",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 source provenance present for all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 ordered compare only P-pairs",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 all P-pairs ordered distinct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 cycle lengths P50/682 3 vs7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 cycle lengths P62/7628 2 vs3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no winner/topology claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 G-BI frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 coherence controls all distinct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 unresolved components all topology unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 missing P not inferred",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 source-line shared not identity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 FC reachability labelled indirect",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 negative tests all pass",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

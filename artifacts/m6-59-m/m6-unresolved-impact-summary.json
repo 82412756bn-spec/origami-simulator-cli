@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-M/M6-unresolved",
+ "candidate_decisions": {
+  "reject": 60711,
+  "review_required": 9198,
+  "quarantine": 24660,
+  "defer": 2
+ },
+ "unresolved_semantics_classes": 6,
+ "unresolved_constraints_proxy": {
+  "quarantine": 24660,
+  "review_required": 9198,
+  "defer": 2
+ },
+ "b_cases_unchanged": true,
+ "a_cases_unchanged": true,
+ "note": "candidate replay is offline only; does not change core_BF/pending/quarantine or solver"
+}

@@ -1,0 +1,32 @@
+{
+ "phase": "M6-59-AK/AK4",
+ "proof_matrix": {
+  "same_original_EV_vertex_endpoint_tokens": {
+   "topological_identity_proven": true,
+   "basis": "identical original EV vertex id plus exact coordinate equality",
+   "incidence_preservation": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates",
+   "allowed_status": "identity_layer_candidate_not_production_merge_approved"
+  },
+  "coincident_independent_events": {
+   "topological_identity_proven": false,
+   "basis": "distinct original EV vertex ids and/or distinct source line-pair events; only coordinate coincidence proven",
+   "incidence_preservation": "191 shared-line cases lack vertex-incidence proof; 5 are multiple distinct intersection events; no disjoint-incidence counterexample claimed; topology proof required",
+   "allowed_status": "not_merge_eligible"
+  },
+  "evidence_insufficient": {
+   "topological_identity_proven": false,
+   "basis": "multi-line token or non-exact spread; no stable unique identity",
+   "allowed_status": "fail_closed_not_merge_eligible"
+  },
+  "survivor_priority": {
+   "status": "unresolved",
+   "reason": "identity-layer endpoint candidates do not settle intersection/multi-source survivor priority; downstream policy required"
+  }
+ },
+ "original_vertex_identity_map": {
+  "ev_vertices_total": 507,
+  "ev_vertices_mapped_to_multiple_snap_clusters": 0,
+  "multiple_mapping_sample": []
+ },
+ "conclusion": "Topological identity is proven only for endpoint tokens sharing one original EV vertex; coincident independent events are proven not to be safely mergeable on current evidence; unresolved clusters remain fail-closed."
+}

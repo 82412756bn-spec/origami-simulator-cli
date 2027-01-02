@@ -1,0 +1,55 @@
+{
+ "phase": "M6-59-I/I1",
+ "version": "shadow-transitivity-adapter-v1",
+ "triple_input_schema": {
+  "triple_id": "case|sorted(A,B,C)[,A,B,C]",
+  "source_case": "file",
+  "source_faces": [
+   "A",
+   "B",
+   "C"
+  ],
+  "required_pairs": [
+   "AB",
+   "BC",
+   "CA"
+  ],
+  "source": "FC∩CF",
+  "provenance": "variable_key/f3/generator",
+  "original_order": "array"
+ },
+ "pair_state_query": "ctx.getPairState(a,b) -> { v_state: core_BF|V_topology_pending|quarantine|not_variable|unknown|invalid, relation, proof, reason, bi_has, health? }",
+ "exclusive_statuses": [
+  "eligible",
+  "blocked_missing_pair",
+  "blocked_quarantine",
+  "blocked_pending",
+  "blocked_invalid_triple",
+  "blocked_contract_error"
+ ],
+ "priority_order": [
+  "blocked_invalid_triple",
+  "blocked_contract_error",
+  "blocked_pending",
+  "blocked_quarantine",
+  "blocked_missing_pair",
+  "eligible"
+ ],
+ "rules": {
+  "eligible": "all 3 required pairs v_state=core_BF and bi_has=true",
+  "blocked_contract_error": "any pair v_state=core_BF but bi_has=false (state/BI contradiction)",
+  "blocked_pending": "any pair v_state=V_topology_pending (no core BI)",
+  "blocked_quarantine": "any pair v_state=quarantine (record reason)",
+  "blocked_missing_pair": "any pair unknown/not_variable (preserve underlying relation status if any)",
+  "blocked_invalid_triple": "faces not length 3/distinct/non-negative integers"
+ },
+ "dedupe_policy": "canonical triple key = source_case|sorted faces; raw occurrences counted separately; unique triple used for BT constraint; original_order/source variables retained per unique entry",
+ "output_fields": [
+  "triple_id",
+  "source_case",
+  "faces",
+  "original_order",
+  "source",
+  "required_pairs[], status, blocked_pairs[], diagnosis_tags[]"
+ ]
+}

@@ -1,0 +1,7580 @@
+{
+ "phase": "M6-59-D/D5",
+ "files_scanned": 33,
+ "aggregate": {
+  "cases": 33,
+  "faces": 6156,
+  "cells": 68049,
+  "oracle_relation_counts": {
+   "positive-area-overlap": 132509,
+   "degenerate-contact": 2313,
+   "boundary-touch": 21071,
+   "disjoint": 38747,
+   "ambiguous": 39593,
+   "zero-area-face": 3069
+  },
+  "shadow_BF_total": 132509,
+  "BF_BFS_total": 161220,
+  "BF_CF2_total": 161245,
+  "quarantine_by_reason": {
+   "degenerate-contact": 1235,
+   "boundary-touch": 18731,
+   "face-health-invalid:self-intersecting (relation=ambiguous)": 37701,
+   "face-health-invalid:degenerate-sliver (relation=boundary-touch)": 2340,
+   "CF/BF pseudo-variable (geometry disjoint)": 408,
+   "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 1078,
+   "ambiguous": 1884,
+   "zero-area-face": 3069,
+   "face-health-invalid:degenerate-sliver (relation=ambiguous)": 8
+  },
+  "R1_mismatch": 0,
+  "R2_bad": 0,
+  "R4_gaps": 72,
+  "R5_dual_violations": 1532,
+  "orphan_faces": 0,
+  "R3_checked": 34092,
+  "R3_counts": {
+   "positive-area-overlap": 28608,
+   "ambiguous": 4906,
+   "disjoint": 168,
+   "boundary-touch": 19,
+   "degenerate-contact": 253,
+   "zero-area-face": 138
+  },
+  "exf_total": 223385,
+  "exf_by_status": {
+   "supported-proper-crossing": 178888,
+   "supported-proper-crossing+eps-sensitive": 12524,
+   "unsupported-boundary-contact+eps-sensitive": 2441,
+   "unsupported-boundary-contact": 10331,
+   "needs-review-strict-inside+eps-sensitive": 955,
+   "needs-review-strict-inside": 17478,
+   "unsupported-no-intersection": 632,
+   "unsupported-no-intersection+eps-sensitive": 136
+  },
+  "exf_by_type_status": {
+   "1": {
+    "supported-proper-crossing": 144226,
+    "supported-proper-crossing+eps-sensitive": 11725,
+    "unsupported-boundary-contact+eps-sensitive": 2182,
+    "unsupported-boundary-contact": 8239,
+    "needs-review-strict-inside+eps-sensitive": 785,
+    "needs-review-strict-inside": 14227,
+    "unsupported-no-intersection": 542,
+    "unsupported-no-intersection+eps-sensitive": 136
+   },
+   "2": {
+    "unsupported-boundary-contact": 2092,
+    "supported-proper-crossing+eps-sensitive": 799,
+    "supported-proper-crossing": 34662,
+    "unsupported-boundary-contact+eps-sensitive": 259,
+    "needs-review-strict-inside": 3251,
+    "unsupported-no-intersection": 90,
+    "needs-review-strict-inside+eps-sensitive": 170
+   }
+  },
+  "exf_missing_pair": 124474,
+  "exf_f1f2_mismatch": 52274,
+  "exe_total": 42536,
+  "exe_by_type": {
+   "0": 41257,
+   "1": 1115,
+   "2": 164
+  },
+  "exe_missing_pair": 3323,
+  "exe_non_unique_quads": 176,
+  "transitivity_raw_triples": 19406122,
+  "transitivity_mismatches": 0,
+  "transitivity_samples_checked": 1345,
+  "ambiguous_oracle_pairs": 39593,
+  "ambiguous_quarantined": 0
+ },
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "runtime_ms": 6,
+   "faces": 16,
+   "cells": 3,
+   "faces_invalid_health": {
+    "valid": 16
+   },
+   "candidateCount": 120,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 120
+   },
+   "shadow_BF": 120,
+   "BF_BFS": 120,
+   "BF_CF2": 120,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 32,
+     "counts": {
+      "positive-area-overlap": 32
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 64,
+    "by_status": {
+     "supported-proper-crossing": 64
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 46,
+    "by_type": {
+     "0": 46,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 120,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 1680,
+    "max_triples_per_var": 14,
+    "zero_triple_vars": 0
+   }
+  },
+  "Bases_boatBase.fold": {
+   "runtime_ms": 2,
+   "faces": 12,
+   "cells": 3,
+   "faces_invalid_health": {
+    "valid": 12
+   },
+   "candidateCount": 50,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 50
+   },
+   "shadow_BF": 50,
+   "BF_BFS": 50,
+   "BF_CF2": 50,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 20,
+     "counts": {
+      "positive-area-overlap": 20
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 16,
+    "by_status": {
+     "supported-proper-crossing+eps-sensitive": 6,
+     "unsupported-boundary-contact+eps-sensitive": 7,
+     "unsupported-boundary-contact": 3
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 15,
+    "by_type": {
+     "0": 15,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 50,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 324,
+    "max_triples_per_var": 10,
+    "zero_triple_vars": 0
+   }
+  },
+  "Bases_openSinkBase.fold": {
+   "runtime_ms": 2,
+   "faces": 12,
+   "cells": 4,
+   "faces_invalid_health": {
+    "valid": 12
+   },
+   "candidateCount": 66,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 50,
+    "degenerate-contact": 12,
+    "boundary-touch": 4
+   },
+   "shadow_BF": 50,
+   "BF_BFS": 50,
+   "BF_CF2": 50,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 16,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 24,
+     "counts": {
+      "positive-area-overlap": 24
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 32,
+    "by_status": {
+     "unsupported-boundary-contact": 8,
+     "supported-proper-crossing+eps-sensitive": 24
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 17,
+    "by_type": {
+     "0": 17,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 50,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 324,
+    "max_triples_per_var": 10,
+    "zero_triple_vars": 0
+   }
+  },
+  "Bases_pinwheelBase.fold": {
+   "runtime_ms": 3,
+   "faces": 9,
+   "cells": 12,
+   "faces_invalid_health": {
+    "valid": 9
+   },
+   "candidateCount": 28,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 20,
+    "degenerate-contact": 5,
+    "boundary-touch": 3
+   },
+   "shadow_BF": 20,
+   "BF_BFS": 20,
+   "BF_CF2": 20,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 8,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 32,
+     "counts": {
+      "positive-area-overlap": 32
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 16,
+    "by_status": {
+     "supported-proper-crossing": 8,
+     "unsupported-boundary-contact": 7,
+     "supported-proper-crossing+eps-sensitive": 1
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 20,
+    "sample_checked": 20,
+    "mismatches": [],
+    "raw_triples_total": 48,
+    "max_triples_per_var": 4,
+    "zero_triple_vars": 0
+   }
+  },
+  "Bases_squareBase.fold": {
+   "runtime_ms": 0,
+   "faces": 2,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 2
+   },
+   "candidateCount": 1,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 1
+   },
+   "shadow_BF": 1,
+   "BF_BFS": 1,
+   "BF_CF2": 1,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2,
+     "counts": {
+      "positive-area-overlap": 2
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 1,
+    "sample_checked": 1,
+    "mismatches": [],
+    "raw_triples_total": 0,
+    "max_triples_per_var": 0,
+    "zero_triple_vars": 1
+   }
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "runtime_ms": 9,
+   "faces": 33,
+   "cells": 48,
+   "faces_invalid_health": {
+    "valid": 33
+   },
+   "candidateCount": 159,
+   "oracle_relation_counts": {
+    "boundary-touch": 106,
+    "disjoint": 16,
+    "degenerate-contact": 3,
+    "positive-area-overlap": 34
+   },
+   "shadow_BF": 34,
+   "BF_BFS": 34,
+   "BF_CF2": 34,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 109,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 88,
+     "counts": {
+      "positive-area-overlap": 88
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 55,
+    "by_status": {
+     "needs-review-strict-inside+eps-sensitive": 2,
+     "unsupported-boundary-contact+eps-sensitive": 4,
+     "unsupported-boundary-contact": 43,
+     "supported-proper-crossing+eps-sensitive": 4,
+     "supported-proper-crossing": 2
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 34,
+    "sample_checked": 34,
+    "mismatches": [],
+    "raw_triples_total": 57,
+    "max_triples_per_var": 5,
+    "zero_triple_vars": 0
+   }
+  },
+  "Curved_Improvisation-62.fold": {
+   "runtime_ms": 60540,
+   "faces": 25,
+   "cells": 693,
+   "faces_invalid_health": {
+    "valid": 1,
+    "self-intersecting": 24
+   },
+   "candidateCount": 300,
+   "oracle_relation_counts": {
+    "ambiguous": 300
+   },
+   "shadow_BF": 0,
+   "BF_BFS": 297,
+   "BF_CF2": 297,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 297,
+   "CF2_not_shadow": 297,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 300,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "ambiguous": 1944,
+      "positive-area-overlap": 56
+     },
+     "samples": [
+      {
+       "cell": 0,
+       "face": 7,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 0,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 0,
+       "face": 22,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 0,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 1,
+       "face": 3,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 1,
+       "face": 9,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 1,
+       "face": 10,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 1,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 2,
+       "face": 6,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 2,
+       "face": 13,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 2,
+       "face": 17,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 2,
+       "face": 24,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 4,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 6,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 8,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 11,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 13,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 17,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 24,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 7,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 19,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 22,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 5,
+       "face": 3,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 6,
+       "face": 19,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 7,
+       "face": 1,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 4260,
+    "by_status": {
+     "needs-review-strict-inside": 2946,
+     "supported-proper-crossing": 1172,
+     "supported-proper-crossing+eps-sensitive": 73,
+     "needs-review-strict-inside+eps-sensitive": 69
+    },
+    "missing_required_pair": 8520,
+    "f1f2_expect_mismatch": 4260
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 297,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 5706,
+    "max_triples_per_var": 23,
+    "zero_triple_vars": 0
+   }
+  },
+  "Curved_curvedcrease2.fold": {
+   "runtime_ms": 583,
+   "faces": 50,
+   "cells": 257,
+   "faces_invalid_health": {
+    "valid": 46,
+    "self-intersecting": 4
+   },
+   "candidateCount": 543,
+   "oracle_relation_counts": {
+    "boundary-touch": 140,
+    "positive-area-overlap": 231,
+    "disjoint": 103,
+    "ambiguous": 69
+   },
+   "shadow_BF": 231,
+   "BF_BFS": 268,
+   "BF_CF2": 268,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 37,
+   "CF2_not_shadow": 37,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 209,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 788,
+     "counts": {
+      "positive-area-overlap": 737,
+      "ambiguous": 51
+     },
+     "samples": [
+      {
+       "cell": 13,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 15,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 52,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 64,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 112,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 115,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 117,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 124,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 129,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 131,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 131,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 132,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 134,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 140,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 143,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 147,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 154,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 154,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 162,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 163,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 164,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 164,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 165,
+       "face": 27,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 168,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 174,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 176,
+       "face": 26,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 176,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 185,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 456,
+    "by_status": {
+     "supported-proper-crossing": 432,
+     "unsupported-boundary-contact": 5,
+     "needs-review-strict-inside": 19
+    },
+    "missing_required_pair": 116,
+    "f1f2_expect_mismatch": 34
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 268,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 948,
+    "max_triples_per_var": 19,
+    "zero_triple_vars": 5
+   }
+  },
+  "Curved_shell14.fold": {
+   "runtime_ms": 731,
+   "faces": 1326,
+   "cells": 1326,
+   "faces_invalid_health": {
+    "valid": 1125,
+    "degenerate-sliver": 201
+   },
+   "candidateCount": 6120,
+   "oracle_relation_counts": {
+    "disjoint": 691,
+    "boundary-touch": 5387,
+    "degenerate-contact": 42
+   },
+   "shadow_BF": 0,
+   "BF_BFS": 51,
+   "BF_CF2": 51,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 51,
+   "CF2_not_shadow": 51,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 5471,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 52,
+    "R5_categories": {
+     "unexplained": 40,
+     "invalid-face": 11,
+     "small-adjacent-cell": 11,
+     "SE_len>1": 1
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 1376,
+     "counts": {
+      "positive-area-overlap": 1124,
+      "disjoint": 42,
+      "boundary-touch": 8,
+      "degenerate-contact": 202
+     },
+     "samples": [
+      {
+       "cell": 146,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 146,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 175,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 175,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 191,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 191,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 205,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 205,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 216,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 216,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 233,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 233,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 241,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 241,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 259,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 259,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 301,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 301,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 333,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 333,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 354,
+       "face": 412,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 354,
+       "face": 653,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 371,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 371,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 384,
+       "face": 412,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 384,
+       "face": 653,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 579,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 579,
+       "face": 653,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 654,
+       "face": 412,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 895,
+       "face": 412,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 57,
+    "by_status": {
+     "unsupported-no-intersection": 50,
+     "unsupported-boundary-contact": 7
+    },
+    "missing_required_pair": 114,
+    "f1f2_expect_mismatch": 3
+   },
+   "exe": {
+    "total": 1,
+    "by_type": {
+     "0": 1,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 6,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 1
+   },
+   "transitivity": {
+    "variables": 51,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 75,
+    "max_triples_per_var": 25,
+    "zero_triple_vars": 0
+   }
+  },
+  "Curved_shell6.fold": {
+   "runtime_ms": 7635,
+   "faces": 1143,
+   "cells": 2662,
+   "faces_invalid_health": {
+    "valid": 951,
+    "self-intersecting": 11,
+    "degenerate-sliver": 181
+   },
+   "candidateCount": 12614,
+   "oracle_relation_counts": {
+    "ambiguous": 1136,
+    "disjoint": 5558,
+    "boundary-touch": 4442,
+    "degenerate-contact": 324,
+    "positive-area-overlap": 1154
+   },
+   "shadow_BF": 1154,
+   "BF_BFS": 1796,
+   "BF_CF2": 1796,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 642,
+   "CF2_not_shadow": 642,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 5902,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 4,
+    "R5_categories": {
+     "invalid-face": 4,
+     "self-intersect-face": 3,
+     "SE_len>1": 4,
+     "small-adjacent-cell": 4
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1924,
+      "ambiguous": 76
+     },
+     "samples": [
+      {
+       "cell": 75,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 113,
+       "face": 401,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 120,
+       "face": 408,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 126,
+       "face": 432,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 127,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 135,
+       "face": 444,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 167,
+       "face": 474,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 218,
+       "face": 498,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 263,
+       "face": 516,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 304,
+       "face": 540,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 382,
+       "face": 582,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 462,
+       "face": 600,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 604,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 649,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 796,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 821,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 831,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 835,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 836,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 837,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 845,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 846,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 848,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 849,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 850,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 863,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 873,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 874,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 875,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 878,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 3495,
+    "by_status": {
+     "supported-proper-crossing": 3332,
+     "needs-review-strict-inside": 147,
+     "supported-proper-crossing+eps-sensitive": 1,
+     "needs-review-strict-inside+eps-sensitive": 4,
+     "unsupported-boundary-contact": 11
+    },
+    "missing_required_pair": 2447,
+    "f1f2_expect_mismatch": 509
+   },
+   "exe": {
+    "total": 4,
+    "by_type": {
+     "0": 3,
+     "1": 1,
+     "2": 0
+    },
+    "missing_required_pair": 20,
+    "non_unique_quads": 4,
+    "nonparallel_edges": 3
+   },
+   "transitivity": {
+    "variables": 1796,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 6840,
+    "max_triples_per_var": 36,
+    "zero_triple_vars": 174
+   }
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "runtime_ms": 548,
+   "faces": 276,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 276
+   },
+   "candidateCount": 37950,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 37950
+   },
+   "shadow_BF": 37950,
+   "BF_BFS": 37950,
+   "BF_CF2": 37950,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 276,
+     "counts": {
+      "positive-area-overlap": 276
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 33300,
+    "by_type": {
+     "0": 33300,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 37950,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 10398300,
+    "max_triples_per_var": 274,
+    "zero_triple_vars": 0
+   }
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "runtime_ms": 3220,
+   "faces": 147,
+   "cells": 782,
+   "faces_invalid_health": {
+    "valid": 129,
+    "self-intersecting": 15,
+    "degenerate-sliver": 3
+   },
+   "candidateCount": 2450,
+   "oracle_relation_counts": {
+    "boundary-touch": 333,
+    "positive-area-overlap": 976,
+    "disjoint": 608,
+    "ambiguous": 469,
+    "degenerate-contact": 64
+   },
+   "shadow_BF": 976,
+   "BF_BFS": 1244,
+   "BF_CF2": 1245,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 268,
+   "CF2_not_shadow": 269,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 866,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 14,
+    "R5_categories": {
+     "invalid-face": 14,
+     "self-intersect-face": 14,
+     "small-adjacent-cell": 9,
+     "SE_len>1": 1
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1839,
+      "ambiguous": 159,
+      "disjoint": 1,
+      "boundary-touch": 1
+     },
+     "samples": [
+      {
+       "cell": 15,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 18,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 91,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 46,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 49,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 57,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 59,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 63,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 69,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 81,
+       "face": 91,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 83,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 84,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 86,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 97,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 99,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 102,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 105,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 110,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 113,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 113,
+       "face": 41,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 114,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 116,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 117,
+       "face": 42,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 117,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 118,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 121,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 122,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 2310,
+    "by_status": {
+     "supported-proper-crossing": 1686,
+     "needs-review-strict-inside": 380,
+     "unsupported-boundary-contact": 123,
+     "needs-review-strict-inside+eps-sensitive": 44,
+     "unsupported-boundary-contact+eps-sensitive": 8,
+     "supported-proper-crossing+eps-sensitive": 68,
+     "unsupported-no-intersection": 1
+    },
+    "missing_required_pair": 982,
+    "f1f2_expect_mismatch": 341
+   },
+   "exe": {
+    "total": 12,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 12
+    },
+    "missing_required_pair": 10,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 1244,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 11420,
+    "max_triples_per_var": 45,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "runtime_ms": 39071,
+   "faces": 338,
+   "cells": 19680,
+   "faces_invalid_health": {
+    "valid": 326,
+    "self-intersecting": 5,
+    "degenerate-sliver": 7
+   },
+   "candidateCount": 36457,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 20274,
+    "ambiguous": 1684,
+    "degenerate-contact": 572,
+    "disjoint": 13219,
+    "boundary-touch": 708
+   },
+   "shadow_BF": 20274,
+   "BF_BFS": 21894,
+   "BF_CF2": 21897,
+   "shadow_not_BFS": 3,
+   "BFS_not_shadow": 1623,
+   "CF2_not_shadow": 1623,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 2964,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 20,
+    "R5_categories": {
+     "SE_len>1": 12,
+     "small-adjacent-cell": 20,
+     "invalid-face": 5,
+     "self-intersect-face": 2
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1957,
+      "ambiguous": 43
+     },
+     "samples": [
+      {
+       "cell": 43,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 52,
+       "face": 162,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 93,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 115,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 119,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 126,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 129,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 133,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 146,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 152,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 161,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 169,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 189,
+       "face": 162,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 195,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 203,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 212,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 226,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 231,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 232,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 241,
+       "face": 162,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 248,
+       "face": 234,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 259,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 261,
+       "face": 92,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 264,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 267,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 268,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 269,
+       "face": 234,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 272,
+       "face": 162,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 276,
+       "face": 162,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 279,
+       "face": 141,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 42276,
+    "by_status": {
+     "unsupported-boundary-contact": 375,
+     "supported-proper-crossing": 40326,
+     "supported-proper-crossing+eps-sensitive": 379,
+     "unsupported-boundary-contact+eps-sensitive": 123,
+     "needs-review-strict-inside+eps-sensitive": 187,
+     "needs-review-strict-inside": 886
+    },
+    "missing_required_pair": 5997,
+    "f1f2_expect_mismatch": 2040
+   },
+   "exe": {
+    "total": 49,
+    "by_type": {
+     "0": 30,
+     "1": 17,
+     "2": 2
+    },
+    "missing_required_pair": 76,
+    "non_unique_quads": 21,
+    "nonparallel_edges": 38
+   },
+   "transitivity": {
+    "variables": 21894,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 1100233,
+    "max_triples_per_var": 245,
+    "zero_triple_vars": 1
+   }
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "runtime_ms": 24397,
+   "faces": 484,
+   "cells": 1976,
+   "faces_invalid_health": {
+    "valid": 435,
+    "collapsed-zero-area": 23,
+    "self-intersecting": 25,
+    "degenerate-sliver": 1
+   },
+   "candidateCount": 29020,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 11033,
+    "boundary-touch": 7653,
+    "ambiguous": 4324,
+    "zero-area-face": 2686,
+    "disjoint": 3281,
+    "degenerate-contact": 43
+   },
+   "shadow_BF": 11033,
+   "BF_BFS": 14088,
+   "BF_CF2": 14091,
+   "shadow_not_BFS": 2,
+   "BFS_not_shadow": 3057,
+   "CF2_not_shadow": 3058,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 14706,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 234,
+    "R5_categories": {
+     "invalid-face": 233,
+     "self-intersect-face": 93,
+     "SE_len>1": 224,
+     "small-adjacent-cell": 76
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1852,
+      "ambiguous": 116,
+      "zero-area-face": 32
+     },
+     "samples": [
+      {
+       "cell": 1,
+       "face": 275,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 5,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 9,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 14,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 136,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 19,
+       "face": 12,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 23,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 24,
+       "face": 96,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 25,
+       "face": 136,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 3,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 229,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 235,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 121,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 170,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 12,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 3,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 42,
+       "face": 136,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 45,
+       "face": 121,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 49,
+       "face": 93,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 50,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 51,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 57,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 58,
+       "face": 3,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 21937,
+    "by_status": {
+     "unsupported-boundary-contact": 5640,
+     "supported-proper-crossing": 14758,
+     "needs-review-strict-inside": 1534,
+     "supported-proper-crossing+eps-sensitive": 4,
+     "needs-review-strict-inside+eps-sensitive": 1
+    },
+    "missing_required_pair": 11993,
+    "f1f2_expect_mismatch": 3604
+   },
+   "exe": {
+    "total": 1937,
+    "by_type": {
+     "0": 1296,
+     "1": 583,
+     "2": 58
+    },
+    "missing_required_pair": 1617,
+    "non_unique_quads": 85,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 14088,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 742722,
+    "max_triples_per_var": 215,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_airplane.fold": {
+   "runtime_ms": 2,
+   "faces": 7,
+   "cells": 5,
+   "faces_invalid_health": {
+    "valid": 7
+   },
+   "candidateCount": 21,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 21
+   },
+   "shadow_BF": 21,
+   "BF_BFS": 21,
+   "BF_CF2": 21,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 20,
+     "counts": {
+      "positive-area-overlap": 20
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 3,
+    "by_status": {
+     "supported-proper-crossing": 2,
+     "unsupported-boundary-contact": 1
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 6,
+    "by_type": {
+     "0": 6,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 2
+   },
+   "transitivity": {
+    "variables": 21,
+    "sample_checked": 21,
+    "mismatches": [],
+    "raw_triples_total": 105,
+    "max_triples_per_var": 5,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_flappingBird.fold": {
+   "runtime_ms": 18,
+   "faces": 24,
+   "cells": 89,
+   "faces_invalid_health": {
+    "valid": 24
+   },
+   "candidateCount": 236,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 196,
+    "disjoint": 24,
+    "boundary-touch": 16
+   },
+   "shadow_BF": 196,
+   "BF_BFS": 196,
+   "BF_CF2": 196,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 16,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 3,
+    "R5_categories": {
+     "SE_len>1": 2,
+     "small-adjacent-cell": 3
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 634,
+     "counts": {
+      "positive-area-overlap": 580,
+      "degenerate-contact": 46,
+      "boundary-touch": 4,
+      "zero-area-face": 4
+     },
+     "samples": [
+      {
+       "cell": 70,
+       "face": 2,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 70,
+       "face": 4,
+       "relation": "boundary-touch",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 70,
+       "face": 6,
+       "relation": "boundary-touch",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 70,
+       "face": 7,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 70,
+       "face": 9,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 70,
+       "face": 16,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 71,
+       "face": 3,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 71,
+       "face": 11,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 71,
+       "face": 15,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 71,
+       "face": 18,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 73,
+       "face": 2,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 73,
+       "face": 4,
+       "relation": "boundary-touch",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 73,
+       "face": 6,
+       "relation": "boundary-touch",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 73,
+       "face": 7,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 3,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 11,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 14,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 15,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 18,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 74,
+       "face": 19,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 0,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 1,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 2,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 3,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 5,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 7,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 10,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 11,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 12,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 75,
+       "face": 13,
+       "relation": "degenerate-contact",
+       "cell_validity": "degenerate-sliver",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 306,
+    "by_status": {
+     "unsupported-boundary-contact": 87,
+     "supported-proper-crossing": 194,
+     "supported-proper-crossing+eps-sensitive": 3,
+     "unsupported-boundary-contact+eps-sensitive": 20,
+     "needs-review-strict-inside": 2
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 15,
+    "by_type": {
+     "0": 13,
+     "1": 2,
+     "2": 0
+    },
+    "missing_required_pair": 2,
+    "non_unique_quads": 2,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 196,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 2856,
+    "max_triples_per_var": 22,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_flat_crane.fold": {
+   "runtime_ms": 101,
+   "faces": 70,
+   "cells": 33,
+   "faces_invalid_health": {
+    "valid": 70
+   },
+   "candidateCount": 1833,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 1220,
+    "degenerate-contact": 171,
+    "disjoint": 366,
+    "boundary-touch": 42,
+    "ambiguous": 34
+   },
+   "shadow_BF": 1220,
+   "BF_BFS": 1423,
+   "BF_CF2": 1423,
+   "shadow_not_BFS": 69,
+   "BFS_not_shadow": 272,
+   "CF2_not_shadow": 272,
+   "shadow_not_CF2": 69,
+   "quarantine_count": 474,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 69,
+    "R5_violations": 7,
+    "R5_categories": {
+     "SE_len>1": 7
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 692,
+     "counts": {
+      "positive-area-overlap": 563,
+      "disjoint": 120,
+      "boundary-touch": 4,
+      "degenerate-contact": 5
+     },
+     "samples": [
+      {
+       "cell": 1,
+       "face": 6,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 7,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 8,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 9,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 10,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 11,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 12,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 1,
+       "face": 13,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 6,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 7,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 8,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 9,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 10,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 11,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 12,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 3,
+       "face": 13,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 6,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 7,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 8,
+       "relation": "boundary-touch",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 9,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 10,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 11,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 12,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 13,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 6,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 7,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 8,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 9,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 10,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 9,
+       "face": 11,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "convex-clip",
+       "proof": "exact"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 1602,
+    "by_status": {
+     "supported-proper-crossing+eps-sensitive": 225,
+     "supported-proper-crossing": 789,
+     "unsupported-boundary-contact": 106,
+     "unsupported-no-intersection": 244,
+     "needs-review-strict-inside+eps-sensitive": 61,
+     "needs-review-strict-inside": 99,
+     "unsupported-no-intersection+eps-sensitive": 78
+    },
+    "missing_required_pair": 608,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 287,
+    "by_type": {
+     "0": 253,
+     "1": 32,
+     "2": 2
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 78
+   },
+   "transitivity": {
+    "variables": 1423,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 50652,
+    "max_triples_per_var": 66,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_hypar.fold": {
+   "runtime_ms": 2227,
+   "faces": 187,
+   "cells": 1036,
+   "faces_invalid_health": {
+    "valid": 187
+   },
+   "candidateCount": 16079,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 15244,
+    "disjoint": 800,
+    "ambiguous": 16,
+    "boundary-touch": 13,
+    "degenerate-contact": 6
+   },
+   "shadow_BF": 15244,
+   "BF_BFS": 15260,
+   "BF_CF2": 15260,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 16,
+   "CF2_not_shadow": 16,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 35,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 2000
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 24954,
+    "by_status": {
+     "supported-proper-crossing": 24696,
+     "unsupported-boundary-contact": 216,
+     "needs-review-strict-inside": 42
+    },
+    "missing_required_pair": 48,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 306,
+    "by_type": {
+     "0": 303,
+     "1": 2,
+     "2": 1
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 15260,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 2352105,
+    "max_triples_per_var": 184,
+    "zero_triple_vars": 0
+   }
+  },
+  "Origami_singlesquaretwist.fold": {
+   "runtime_ms": 3,
+   "faces": 9,
+   "cells": 25,
+   "faces_invalid_health": {
+    "valid": 9
+   },
+   "candidateCount": 28,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 28
+   },
+   "shadow_BF": 28,
+   "BF_BFS": 28,
+   "BF_CF2": 28,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 73,
+     "counts": {
+      "positive-area-overlap": 73
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 36,
+    "by_status": {
+     "supported-proper-crossing": 28,
+     "unsupported-boundary-contact": 8
+    },
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 28,
+    "sample_checked": 28,
+    "mismatches": [],
+    "raw_triples_total": 108,
+    "max_triples_per_var": 5,
+    "zero_triple_vars": 0
+   }
+  },
+  "Polygami_polygamiCross.fold": {
+   "runtime_ms": 3590,
+   "faces": 135,
+   "cells": 441,
+   "faces_invalid_health": {
+    "valid": 116,
+    "self-intersecting": 11,
+    "degenerate-sliver": 5,
+    "collapsed-zero-area": 3
+   },
+   "candidateCount": 3502,
+   "oracle_relation_counts": {
+    "ambiguous": 753,
+    "positive-area-overlap": 2054,
+    "degenerate-contact": 233,
+    "disjoint": 182,
+    "boundary-touch": 147,
+    "zero-area-face": 133
+   },
+   "shadow_BF": 2054,
+   "BF_BFS": 2485,
+   "BF_CF2": 2485,
+   "shadow_not_BFS": 2,
+   "BFS_not_shadow": 433,
+   "CF2_not_shadow": 433,
+   "shadow_not_CF2": 2,
+   "quarantine_count": 1266,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 2,
+    "R5_violations": 16,
+    "R5_categories": {
+     "invalid-face": 16,
+     "SE_len>1": 16,
+     "self-intersect-face": 11,
+     "small-adjacent-cell": 1
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1898,
+      "ambiguous": 97,
+      "zero-area-face": 5
+     },
+     "samples": [
+      {
+       "cell": 12,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 20,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 23,
+       "face": 70,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 74,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 27,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 77,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 77,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 77,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 37,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 39,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 49,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 50,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 58,
+       "face": 67,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 60,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 61,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 62,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 63,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 63,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 65,
+       "face": 77,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 66,
+       "face": 67,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 69,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 71,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 72,
+       "face": 44,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 73,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 74,
+       "face": 74,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 77,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 80,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 3549,
+    "by_status": {
+     "supported-proper-crossing": 2451,
+     "unsupported-boundary-contact": 473,
+     "unsupported-boundary-contact+eps-sensitive": 203,
+     "needs-review-strict-inside+eps-sensitive": 33,
+     "supported-proper-crossing+eps-sensitive": 290,
+     "needs-review-strict-inside": 99
+    },
+    "missing_required_pair": 1681,
+    "f1f2_expect_mismatch": 831
+   },
+   "exe": {
+    "total": 657,
+    "by_type": {
+     "0": 376,
+     "1": 270,
+     "2": 11
+    },
+    "missing_required_pair": 351,
+    "non_unique_quads": 18,
+    "nonparallel_edges": 1
+   },
+   "transitivity": {
+    "variables": 2485,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 73227,
+    "max_triples_per_var": 69,
+    "zero_triple_vars": 1
+   }
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "runtime_ms": 0,
+   "faces": 6,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 6
+   },
+   "candidateCount": 15,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 15
+   },
+   "shadow_BF": 15,
+   "BF_BFS": 15,
+   "BF_CF2": 15,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 6,
+     "counts": {
+      "positive-area-overlap": 6
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 1,
+    "by_type": {
+     "0": 1,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 15,
+    "sample_checked": 15,
+    "mismatches": [],
+    "raw_triples_total": 60,
+    "max_triples_per_var": 4,
+    "zero_triple_vars": 0
+   }
+  },
+  "Popup_castlePopup.fold": {
+   "runtime_ms": 12491,
+   "faces": 246,
+   "cells": 2196,
+   "faces_invalid_health": {
+    "valid": 206,
+    "self-intersecting": 39,
+    "collapsed-zero-area": 1
+   },
+   "candidateCount": 5047,
+   "oracle_relation_counts": {
+    "boundary-touch": 528,
+    "positive-area-overlap": 1489,
+    "degenerate-contact": 26,
+    "disjoint": 1103,
+    "ambiguous": 1881,
+    "zero-area-face": 20
+   },
+   "shadow_BF": 1489,
+   "BF_BFS": 2613,
+   "BF_CF2": 2613,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 1124,
+   "CF2_not_shadow": 1124,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 2455,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1507,
+      "ambiguous": 493
+     },
+     "samples": [
+      {
+       "cell": 9,
+       "face": 224,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 10,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 10,
+       "face": 166,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 166,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 191,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 18,
+       "face": 166,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 19,
+       "face": 191,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 170,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 166,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 191,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 37,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 193,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 38,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 39,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 54,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 191,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 41,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 41,
+       "face": 224,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 42,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 42,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 42,
+       "face": 166,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 43,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 4795,
+    "by_status": {
+     "supported-proper-crossing+eps-sensitive": 93,
+     "supported-proper-crossing": 4180,
+     "needs-review-strict-inside": 411,
+     "unsupported-boundary-contact": 105,
+     "needs-review-strict-inside+eps-sensitive": 3,
+     "unsupported-boundary-contact+eps-sensitive": 3
+    },
+    "missing_required_pair": 4256,
+    "f1f2_expect_mismatch": 1475
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 2613,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 31653,
+    "max_triples_per_var": 74,
+    "zero_triple_vars": 34
+   }
+  },
+  "Popup_geometricPopup.fold": {
+   "runtime_ms": 18852,
+   "faces": 354,
+   "cells": 4012,
+   "faces_invalid_health": {
+    "valid": 308,
+    "self-intersecting": 35,
+    "degenerate-sliver": 11
+   },
+   "candidateCount": 10145,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 3839,
+    "boundary-touch": 940,
+    "disjoint": 2435,
+    "ambiguous": 2586,
+    "degenerate-contact": 345
+   },
+   "shadow_BF": 3839,
+   "BF_BFS": 5668,
+   "BF_CF2": 5668,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 1829,
+   "CF2_not_shadow": 1829,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 3872,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 32,
+    "R5_categories": {
+     "SE_len>1": 16,
+     "small-adjacent-cell": 25,
+     "invalid-face": 16,
+     "self-intersect-face": 15,
+     "unexplained": 2
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1750,
+      "ambiguous": 250
+     },
+     "samples": [
+      {
+       "cell": 25,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 37,
+       "face": 146,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 43,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 47,
+       "face": 62,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 54,
+       "face": 143,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 55,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 56,
+       "face": 250,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 58,
+       "face": 130,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 61,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 62,
+       "face": 276,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 64,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 64,
+       "face": 137,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 64,
+       "face": 143,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 65,
+       "face": 48,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 65,
+       "face": 143,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 69,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 76,
+       "face": 146,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 77,
+       "face": 146,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 79,
+       "face": 250,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 83,
+       "face": 282,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 88,
+       "face": 164,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 88,
+       "face": 250,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 90,
+       "face": 158,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 93,
+       "face": 62,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 96,
+       "face": 146,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 98,
+       "face": 250,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 100,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 100,
+       "face": 116,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 101,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 11018,
+    "by_status": {
+     "supported-proper-crossing": 9342,
+     "needs-review-strict-inside": 879,
+     "unsupported-boundary-contact": 319,
+     "unsupported-boundary-contact+eps-sensitive": 91,
+     "supported-proper-crossing+eps-sensitive": 344,
+     "needs-review-strict-inside+eps-sensitive": 42,
+     "unsupported-no-intersection": 1
+    },
+    "missing_required_pair": 7644,
+    "f1f2_expect_mismatch": 2892
+   },
+   "exe": {
+    "total": 57,
+    "by_type": {
+     "0": 17,
+     "1": 22,
+     "2": 18
+    },
+    "missing_required_pair": 91,
+    "non_unique_quads": 12,
+    "nonparallel_edges": 2
+   },
+   "transitivity": {
+    "variables": 5668,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 105780,
+    "max_triples_per_var": 73,
+    "zero_triple_vars": 44
+   }
+  },
+  "Popup_popupSimple.fold": {
+   "runtime_ms": 4682,
+   "faces": 72,
+   "cells": 217,
+   "faces_invalid_health": {
+    "valid": 56,
+    "collapsed-zero-area": 4,
+    "self-intersecting": 12
+   },
+   "candidateCount": 2340,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 1189,
+    "zero-area-face": 230,
+    "ambiguous": 737,
+    "boundary-touch": 176,
+    "disjoint": 8
+   },
+   "shadow_BF": 1189,
+   "BF_BFS": 1884,
+   "BF_CF2": 1884,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 695,
+   "CF2_not_shadow": 695,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 1143,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 1,
+    "R5_categories": {
+     "SE_len>1": 1
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1699,
+      "ambiguous": 204,
+      "zero-area-face": 97
+     },
+     "samples": [
+      {
+       "cell": 11,
+       "face": 45,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 12,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 15,
+       "face": 59,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 38,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 17,
+       "face": 55,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 18,
+       "face": 54,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 18,
+       "face": 70,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 21,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 22,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 23,
+       "face": 52,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 23,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 24,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 24,
+       "face": 57,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 27,
+       "face": 49,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 27,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 59,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 43,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 43,
+       "face": 47,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 61,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 47,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 68,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 49,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 50,
+       "face": 45,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 51,
+       "face": 54,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      },
+      {
+       "cell": 51,
+       "face": 70,
+       "relation": "zero-area-face",
+       "cell_validity": "valid",
+       "face_validity": "collapsed-zero-area",
+       "method": "FaceHealth",
+       "proof": "health-shortcut"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 2013,
+    "by_status": {
+     "unsupported-boundary-contact": 533,
+     "supported-proper-crossing": 1360,
+     "needs-review-strict-inside": 28,
+     "supported-proper-crossing+eps-sensitive": 92
+    },
+    "missing_required_pair": 1951,
+    "f1f2_expect_mismatch": 1001
+   },
+   "exe": {
+    "total": 768,
+    "by_type": {
+     "0": 567,
+     "1": 145,
+     "2": 56
+    },
+    "missing_required_pair": 406,
+    "non_unique_quads": 1,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 1884,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 92676,
+    "max_triples_per_var": 70,
+    "zero_triple_vars": 0
+   }
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "runtime_ms": 3,
+   "faces": 8,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 8
+   },
+   "candidateCount": 28,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 28
+   },
+   "shadow_BF": 28,
+   "BF_BFS": 28,
+   "BF_CF2": 28,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 8,
+     "counts": {
+      "positive-area-overlap": 8
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 13,
+    "by_type": {
+     "0": 13,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 28,
+    "sample_checked": 28,
+    "mismatches": [],
+    "raw_triples_total": 168,
+    "max_triples_per_var": 6,
+    "zero_triple_vars": 0
+   }
+  },
+  "SimpleFolds_mapfold.fold": {
+   "runtime_ms": 4,
+   "faces": 8,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 8
+   },
+   "candidateCount": 28,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 28
+   },
+   "shadow_BF": 28,
+   "BF_BFS": 28,
+   "BF_CF2": 28,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 8,
+     "counts": {
+      "positive-area-overlap": 8
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 13,
+    "by_type": {
+     "0": 13,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 28,
+    "sample_checked": 28,
+    "mismatches": [],
+    "raw_triples_total": 168,
+    "max_triples_per_var": 6,
+    "zero_triple_vars": 0
+   }
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "runtime_ms": 1,
+   "faces": 7,
+   "cells": 2,
+   "faces_invalid_health": {
+    "valid": 7
+   },
+   "candidateCount": 21,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 20,
+    "degenerate-contact": 1
+   },
+   "shadow_BF": 20,
+   "BF_BFS": 20,
+   "BF_CF2": 20,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 1,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 12,
+     "counts": {
+      "positive-area-overlap": 12
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 6,
+    "by_type": {
+     "0": 6,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 20,
+    "sample_checked": 20,
+    "mismatches": [],
+    "raw_triples_total": 90,
+    "max_triples_per_var": 5,
+    "zero_triple_vars": 0
+   }
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "runtime_ms": 0,
+   "faces": 1,
+   "cells": 1,
+   "faces_invalid_health": {
+    "valid": 1
+   },
+   "candidateCount": 0,
+   "oracle_relation_counts": {},
+   "shadow_BF": 0,
+   "BF_BFS": 0,
+   "BF_CF2": 0,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 0,
+   "CF2_not_shadow": 0,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 0,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 1,
+     "counts": {
+      "positive-area-overlap": 1
+     },
+     "samples": []
+    }
+   },
+   "exf": {
+    "total": 0,
+    "by_status": {},
+    "missing_required_pair": 0,
+    "f1f2_expect_mismatch": 0
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 0,
+    "sample_checked": 0,
+    "mismatches": [],
+    "raw_triples_total": 0,
+    "max_triples_per_var": 0,
+    "zero_triple_vars": 0
+   }
+  },
+  "Tessellations_FTpoly7.fold": {
+   "runtime_ms": 87919,
+   "faces": 309,
+   "cells": 11157,
+   "faces_invalid_health": {
+    "valid": 239,
+    "self-intersecting": 70
+   },
+   "candidateCount": 23828,
+   "oracle_relation_counts": {
+    "ambiguous": 10125,
+    "positive-area-overlap": 8867,
+    "degenerate-contact": 290,
+    "disjoint": 4456,
+    "boundary-touch": 90
+   },
+   "shadow_BF": 8867,
+   "BF_BFS": 16383,
+   "BF_CF2": 16401,
+   "shadow_not_BFS": 3,
+   "BFS_not_shadow": 7519,
+   "CF2_not_shadow": 7535,
+   "shadow_not_CF2": 1,
+   "quarantine_count": 10643,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 1,
+    "R5_violations": 1091,
+    "R5_categories": {
+     "invalid-face": 637,
+     "self-intersect-face": 637,
+     "small-adjacent-cell": 1042,
+     "unexplained": 26,
+     "SE_len>1": 45
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "ambiguous": 275,
+      "positive-area-overlap": 1722,
+      "boundary-touch": 2,
+      "disjoint": 1
+     },
+     "samples": [
+      {
+       "cell": 0,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 0,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 1,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 6,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 7,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 8,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 9,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 14,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 14,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 18,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 27,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 27,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 30,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 30,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 37,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 22,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 66,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 37267,
+    "by_status": {
+     "supported-proper-crossing": 27729,
+     "supported-proper-crossing+eps-sensitive": 287,
+     "unsupported-boundary-contact": 424,
+     "needs-review-strict-inside": 8416,
+     "needs-review-strict-inside+eps-sensitive": 84,
+     "unsupported-no-intersection": 326,
+     "unsupported-boundary-contact+eps-sensitive": 1
+    },
+    "missing_required_pair": 34701,
+    "f1f2_expect_mismatch": 15953
+   },
+   "exe": {
+    "total": 44,
+    "by_type": {
+     "0": 19,
+     "1": 25,
+     "2": 0
+    },
+    "missing_required_pair": 60,
+    "non_unique_quads": 26,
+    "nonparallel_edges": 19
+   },
+   "transitivity": {
+    "variables": 16383,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 1203421,
+    "max_triples_per_var": 262,
+    "zero_triple_vars": 0
+   }
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "runtime_ms": 21131,
+   "faces": 126,
+   "cells": 3117,
+   "faces_invalid_health": {
+    "valid": 72,
+    "self-intersecting": 52,
+    "degenerate-sliver": 2
+   },
+   "candidateCount": 4707,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 976,
+    "disjoint": 486,
+    "ambiguous": 3158,
+    "boundary-touch": 40,
+    "degenerate-contact": 47
+   },
+   "shadow_BF": 976,
+   "BF_BFS": 3151,
+   "BF_CF2": 3151,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 2175,
+   "CF2_not_shadow": 2175,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 3245,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 0,
+    "R5_categories": {},
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1442,
+      "ambiguous": 558
+     },
+     "samples": [
+      {
+       "cell": 2,
+       "face": 60,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 75,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 5,
+       "face": 67,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 6,
+       "face": 99,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 7,
+       "face": 54,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 9,
+       "face": 109,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 12,
+       "face": 95,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 13,
+       "face": 102,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 53,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 54,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 22,
+       "face": 98,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 97,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 36,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 28,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 59,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 32,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 36,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 72,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 40,
+       "face": 53,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 36,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 44,
+       "face": 54,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 34,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 66,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 97,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 50,
+       "face": 54,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 52,
+       "face": 7,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 52,
+       "face": 46,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 55,
+       "face": 36,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 56,
+       "face": 34,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 56,
+       "face": 66,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 6252,
+    "by_status": {
+     "supported-proper-crossing": 5977,
+     "supported-proper-crossing+eps-sensitive": 16,
+     "unsupported-boundary-contact": 83,
+     "needs-review-strict-inside": 157,
+     "needs-review-strict-inside+eps-sensitive": 2,
+     "unsupported-boundary-contact+eps-sensitive": 17
+    },
+    "missing_required_pair": 8672,
+    "f1f2_expect_mismatch": 3280
+   },
+   "exe": {
+    "total": 0,
+    "by_type": {
+     "0": 0,
+     "1": 0,
+     "2": 0
+    },
+    "missing_required_pair": 0,
+    "non_unique_quads": 0,
+    "nonparallel_edges": 0
+   },
+   "transitivity": {
+    "variables": 3151,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 90159,
+    "max_triples_per_var": 88,
+    "zero_triple_vars": 0
+   }
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "runtime_ms": 20981,
+   "faces": 297,
+   "cells": 7810,
+   "faces_invalid_health": {
+    "valid": 267,
+    "self-intersecting": 30
+   },
+   "candidateCount": 13699,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 7500,
+    "disjoint": 2753,
+    "ambiguous": 3214,
+    "degenerate-contact": 48,
+    "boundary-touch": 184
+   },
+   "shadow_BF": 7500,
+   "BF_BFS": 9792,
+   "BF_CF2": 9792,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 2292,
+   "CF2_not_shadow": 2292,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 3446,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 2,
+    "R5_categories": {
+     "SE_len>1": 2,
+     "small-adjacent-cell": 1
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "ambiguous": 175,
+      "positive-area-overlap": 1825
+     },
+     "samples": [
+      {
+       "cell": 0,
+       "face": 18,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 12,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 16,
+       "face": 25,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 17,
+       "face": 52,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 20,
+       "face": 124,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 96,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 29,
+       "face": 90,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 91,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 124,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 35,
+       "face": 90,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 93,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 36,
+       "face": 124,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 39,
+       "face": 134,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 42,
+       "face": 4,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 43,
+       "face": 90,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 48,
+       "face": 52,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 49,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 50,
+       "face": 41,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 50,
+       "face": 52,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 52,
+       "face": 124,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 54,
+       "face": 18,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 54,
+       "face": 23,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 54,
+       "face": 124,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 56,
+       "face": 18,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 65,
+       "face": 40,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 65,
+       "face": 96,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 66,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 71,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 18211,
+    "by_status": {
+     "supported-proper-crossing+eps-sensitive": 552,
+     "unsupported-boundary-contact": 336,
+     "supported-proper-crossing": 16834,
+     "needs-review-strict-inside+eps-sensitive": 57,
+     "needs-review-strict-inside": 420,
+     "unsupported-boundary-contact+eps-sensitive": 12
+    },
+    "missing_required_pair": 8897,
+    "f1f2_expect_mismatch": 4379
+   },
+   "exe": {
+    "total": 8,
+    "by_type": {
+     "0": 3,
+     "1": 4,
+     "2": 1
+    },
+    "missing_required_pair": 4,
+    "non_unique_quads": 2,
+    "nonparallel_edges": 4
+   },
+   "transitivity": {
+    "variables": 9792,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 409167,
+    "max_triples_per_var": 193,
+    "zero_triple_vars": 0
+   }
+  },
+  "Tessellations_miura-ori.fold": {
+   "runtime_ms": 5235,
+   "faces": 152,
+   "cells": 170,
+   "faces_invalid_health": {
+    "valid": 150,
+    "self-intersecting": 2
+   },
+   "candidateCount": 11476,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 11175,
+    "ambiguous": 301
+   },
+   "shadow_BF": 11175,
+   "BF_BFS": 11476,
+   "BF_CF2": 11476,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 301,
+   "CF2_not_shadow": 301,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 301,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 33,
+    "R5_categories": {
+     "unexplained": 7,
+     "invalid-face": 19,
+     "self-intersect-face": 19,
+     "SE_len>1": 13,
+     "small-adjacent-cell": 5
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1814,
+      "ambiguous": 182,
+      "disjoint": 4
+     },
+     "samples": [
+      {
+       "cell": 3,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 4,
+       "face": 118,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 6,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 7,
+       "face": 6,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 7,
+       "face": 93,
+       "relation": "disjoint",
+       "cell_validity": "valid",
+       "face_validity": "valid",
+       "method": "triangulation+clip",
+       "proof": "exact"
+      },
+      {
+       "cell": 16,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 18,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 20,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 21,
+       "face": 117,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 0,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 1,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 2,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 4,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 5,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 6,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 7,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 8,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 9,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 10,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 11,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 12,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 13,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 14,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 16,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 17,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 18,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 19,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 20,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 21,
+       "relation": "ambiguous",
+       "cell_validity": "self-intersecting",
+       "face_validity": "valid",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 12542,
+    "by_status": {
+     "supported-proper-crossing+eps-sensitive": 7792,
+     "supported-proper-crossing": 2421,
+     "needs-review-strict-inside+eps-sensitive": 97,
+     "unsupported-boundary-contact+eps-sensitive": 1373,
+     "unsupported-boundary-contact": 765,
+     "unsupported-no-intersection+eps-sensitive": 58,
+     "unsupported-no-intersection": 10,
+     "needs-review-strict-inside": 26
+    },
+    "missing_required_pair": 945,
+    "f1f2_expect_mismatch": 616
+   },
+   "exe": {
+    "total": 4796,
+    "by_type": {
+     "0": 4794,
+     "1": 2,
+     "2": 0
+    },
+    "missing_required_pair": 200,
+    "non_unique_quads": 4,
+    "nonparallel_edges": 101
+   },
+   "transitivity": {
+    "variables": 11476,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 1719684,
+    "max_triples_per_var": 150,
+    "zero_triple_vars": 0
+   }
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "runtime_ms": 63916,
+   "faces": 265,
+   "cells": 10287,
+   "faces_invalid_health": {
+    "valid": 194,
+    "self-intersecting": 71
+   },
+   "candidateCount": 18391,
+   "oracle_relation_counts": {
+    "positive-area-overlap": 6727,
+    "ambiguous": 8806,
+    "disjoint": 2658,
+    "boundary-touch": 119,
+    "degenerate-contact": 81
+   },
+   "shadow_BF": 6727,
+   "BF_BFS": 12886,
+   "BF_CF2": 12886,
+   "shadow_not_BFS": 0,
+   "BFS_not_shadow": 6159,
+   "CF2_not_shadow": 6159,
+   "shadow_not_CF2": 0,
+   "quarantine_count": 9006,
+   "cf_validator": {
+    "R1_mismatch": 0,
+    "R2_bad": 0,
+    "R4_gaps": 0,
+    "R5_violations": 23,
+    "R5_categories": {
+     "invalid-face": 22,
+     "self-intersect-face": 22,
+     "SE_len>1": 10,
+     "small-adjacent-cell": 23
+    },
+    "orphan_faces": 0,
+    "R3": {
+     "enabled": true,
+     "checked": 2000,
+     "counts": {
+      "positive-area-overlap": 1717,
+      "ambiguous": 283
+     },
+     "samples": [
+      {
+       "cell": 2,
+       "face": 147,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 3,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 6,
+       "face": 147,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 23,
+       "face": 243,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 25,
+       "face": 149,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 6,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 26,
+       "face": 7,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 147,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 178,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 28,
+       "face": 187,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 30,
+       "face": 187,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 233,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 31,
+       "face": 259,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 10,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 15,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 16,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 17,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 18,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 56,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 59,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 62,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 63,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 64,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 65,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 33,
+       "face": 100,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 150,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 156,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 183,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 195,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      },
+      {
+       "cell": 34,
+       "face": 258,
+       "relation": "ambiguous",
+       "cell_validity": "valid",
+       "face_validity": "self-intersecting",
+       "method": "sampling-estimate",
+       "proof": "sampling-estimate"
+      }
+     ]
+    }
+   },
+   "exf": {
+    "total": 25863,
+    "by_status": {
+     "supported-proper-crossing": 21105,
+     "unsupported-boundary-contact": 653,
+     "unsupported-boundary-contact+eps-sensitive": 579,
+     "supported-proper-crossing+eps-sensitive": 2270,
+     "needs-review-strict-inside": 987,
+     "needs-review-strict-inside+eps-sensitive": 269
+    },
+    "missing_required_pair": 24902,
+    "f1f2_expect_mismatch": 11056
+   },
+   "exe": {
+    "total": 178,
+    "by_type": {
+     "0": 165,
+     "1": 10,
+     "2": 3
+    },
+    "missing_required_pair": 480,
+    "non_unique_quads": 1,
+    "nonparallel_edges": 1
+   },
+   "transitivity": {
+    "variables": 12886,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 1005366,
+    "max_triples_per_var": 172,
+    "zero_triple_vars": 0
+   }
+  }
+ },
+ "honeycombKiri_transitivity_benchmark": {
+  "benchmark": {
+   "variables": 37950,
+   "cache_limit": 1024,
+   "cache_hits": 0,
+   "cache_misses": 37950,
+   "cache_size_at_end": 1024,
+   "expanded_triples_streamed": 10398300,
+   "max_triples_per_var": 274,
+   "checksum": {
+    "sum": 1429766250,
+    "xor": 0
+   },
+   "ms": 349
+  },
+  "reference_validation": {
+   "variables": 37950,
+   "sample_checked": 50,
+   "mismatches": [],
+   "raw_triples_total": 10398300,
+   "max_triples_per_var": 274,
+   "zero_triple_vars": 0
+  }
+ },
+ "acceptance_gates": {
+  "1_B1_8_true_pairs_recognized_by_shadow_oracle": {
+   "total": 8,
+   "in_shadow_BF": 6,
+   "quarantined_recognized": 2,
+   "missing": [],
+   "details": [
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      132,
+      264
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      132,
+      265
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      159,
+      264
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      28,
+      312
+     ],
+     "status": "quarantined_recognized_sampling",
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "ratio": 0.2706626160404137,
+     "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "health": [
+      "self-intersecting",
+      "valid"
+     ]
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      51,
+      61
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      61,
+      312
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Tessellations_FTpoly7.fold",
+     "pair": [
+      94,
+      121
+     ],
+     "status": "quarantined_recognized_sampling",
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "ratio": 0.6082212978279489,
+     "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "health": [
+      "self-intersecting",
+      "self-intersecting"
+     ]
+    },
+    {
+     "file": "Tessellations_FTpoly7.fold",
+     "pair": [
+      183,
+      221
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    }
+   ],
+   "pass": true
+  },
+  "2_miyamoto_71_112_quarantined": {
+   "pass": true,
+   "in_shadow": false,
+   "quarantine": {
+    "file": "Kirigami_miyamotoTower.fold",
+    "pair": [
+     71,
+     112
+    ],
+    "relation": "degenerate-contact",
+    "proof": "exact",
+    "method": "convex-clip",
+    "ratio": 5.360821850745628e-06,
+    "threshold_sensitive": true,
+    "health_a": "valid",
+    "health_b": "valid",
+    "candidate_from": "bbox+cell",
+    "quarantine_reason": "degenerate-contact"
+   },
+   "relation": "degenerate-contact",
+   "proof": "exact",
+   "ratio": 5.360821850745628e-06
+  },
+  "3_shell14_51_CF_pairs_not_in_shadow": {
+   "pass": true,
+   "samples": 51,
+   "in_shadow": 0,
+   "reasons": {
+    "CF/BF pseudo-variable (geometry disjoint)": 42,
+    "boundary-touch": 7,
+    "face-health-invalid:degenerate-sliver (relation=boundary-touch)": 2
+   }
+  },
+  "4_polygami_36_not_normal_V": {
+   "pass": true,
+   "in_shadow": 0,
+   "reasons": {
+    "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 33,
+    "face-health-invalid:self-intersecting (relation=ambiguous)": 3
+   }
+  },
+  "5_ambiguous_retained": {
+   "pass": true,
+   "ambiguous_oracle_pairs": 39593,
+   "ambiguous_quarantined": 39593,
+   "note": "ambiguous retained in quarantine (relation=ambiguous); not forced true/false"
+  },
+  "6_provenance_coverage": {
+   "pass": true,
+   "shadow_records": 132509,
+   "provenance_file": "d3-bf-shadow-provenance.jsonl",
+   "quarantine_file": "d3-quarantine.jsonl",
+   "required_fields": [
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "source",
+    "validation"
+   ]
+  },
+  "7_constraint_premise_by_type": {
+   "pass": true,
+   "exf_by_type_status": {
+    "1": {
+     "supported-proper-crossing": 144226,
+     "supported-proper-crossing+eps-sensitive": 11725,
+     "unsupported-boundary-contact+eps-sensitive": 2182,
+     "unsupported-boundary-contact": 8239,
+     "needs-review-strict-inside+eps-sensitive": 785,
+     "needs-review-strict-inside": 14227,
+     "unsupported-no-intersection": 542,
+     "unsupported-no-intersection+eps-sensitive": 136
+    },
+    "2": {
+     "unsupported-boundary-contact": 2092,
+     "supported-proper-crossing+eps-sensitive": 799,
+     "supported-proper-crossing": 34662,
+     "unsupported-boundary-contact+eps-sensitive": 259,
+     "needs-review-strict-inside": 3251,
+     "unsupported-no-intersection": 90,
+     "needs-review-strict-inside+eps-sensitive": 170
+    }
+   },
+   "exe_by_type": {
+    "0": 41257,
+    "1": 1115,
+    "2": 164
+   },
+   "note": "per-type statuses retained; no uniform proper-crossing rule applied"
+  },
+  "8_transitivity_lazy": {
+   "pass": true,
+   "benchmark": {
+    "variables": 37950,
+    "cache_limit": 1024,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 1024,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 349
+   },
+   "reference_validation": {
+    "variables": 37950,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 10398300,
+    "max_triples_per_var": 274,
+    "zero_triple_vars": 0
+   },
+   "expected_raw_triples_from_M6_59_B": 10398300
+  },
+  "9_production_src_unchanged": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ },
+ "runtime_total_ms": 504006
+}

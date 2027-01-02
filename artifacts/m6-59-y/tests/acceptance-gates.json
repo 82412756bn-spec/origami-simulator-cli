@@ -1,0 +1,176 @@
+{
+ "phase": "M6-59-Y",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "PARITY_AGGREGATION_SEMANTICS_PARTIALLY_CONFIRMED",
+  "PROVENANCE_COMPLETE_REPLAY_VERIFIED_WITH_LIMITATIONS",
+  "PARITY_SEMANTICS_AMBIGUOUS_FAIL_CLOSED",
+  "UPSTREAM_PLANARIZE_PROVENANCE_INCOMPLETE"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "Y1 parity constraint source reconstruction for 11 micro/28 SE/8 conflict faces",
+   "pass": true,
+   "detail": {
+    "micro": 11,
+    "se": 28,
+    "conflicts": 8
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "Y2 five aggregation models evaluated with full parity BFS",
+   "pass": true,
+   "detail": {
+    "A_current": {
+     "conflict": 8,
+     "consistent": 301,
+     "constraints": 22448
+    },
+    "B_raw_se_multiplicity": {
+     "conflict": 32,
+     "consistent": 277,
+     "constraints": 22517
+    },
+    "C_unique_face_incidence": {
+     "conflict": 8,
+     "consistent": 301,
+     "constraints": 22288
+    },
+    "D_unique_topological_boundary": {
+     "conflict": 8,
+     "consistent": 301,
+     "constraints": 22290
+    },
+    "E_fail_closed_ambiguity": {
+     "conflict": 8,
+     "consistent": 301,
+     "constraints": 22448
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "Y2 no model approved purely by conflict reduction",
+   "pass": true,
+   "detail": "C does not eliminate conflicts; B increases; D/E preserve ambiguity"
+  },
+  {
+   "id": "G4",
+   "criterion": "Y3 instrumented replay reproduces production P/SP/SE/eps exactly",
+   "pass": true,
+   "detail": {
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true,
+    "production_eps_i": 22,
+    "replay_eps_i": 22,
+    "eps_equal": true,
+    "production_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    },
+    "replay_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "Y3 snap/intersection/clip/on_line/SL/redundant provenance all observed",
+   "pass": true,
+   "detail": {
+    "endpoint_snap_events_expected": 1630,
+    "endpoint_snap_events_recorded": 1630,
+    "intersection_candidates_recorded": 22628,
+    "on_line_calls": 56587,
+    "on_line_hits": 23008,
+    "on_line_hits_recorded": 23008,
+    "on_line_truncated": false,
+    "sl_new_segments": 22540,
+    "sl_merge_events": 69,
+    "redundant_sp_merges": 2,
+    "snap_clusters": 11906,
+    "clipped_intervals_recorded": 22560,
+    "final_sp_provenance_rows": 22489,
+    "all_internal_stages_observed": true,
+    "all_stage_event_files": [
+     "y3-intersection-candidates.jsonl",
+     "y3-snap-clusters.jsonl",
+     "y3-online-hits.jsonl",
+     "y3-sl-merge-events.jsonl",
+     "y3-redundant-sp-merges.jsonl",
+     "y3-clipped-intervals.jsonl"
+    ]
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "Y4 provenance-complete candidate two views mutually mappable",
+   "pass": true,
+   "detail": {
+    "aggregated_view": {
+     "rows": 22489,
+     "P_count": 11333,
+     "SP_equal_production": true,
+     "SE_equal_production": true,
+     "sf_union_mismatch_count": 0
+    },
+    "provenance_leaf_view": {
+     "rows": 22489,
+     "total_leaves": 22560,
+     "leaves_with_clipped_interval": 22560,
+     "file": "y4-provenance-leaf-view.jsonl"
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "no unsnapped reversibility overclaim; provenance limitations explicit",
+   "pass": true,
+   "detail": "Candidate records every observed snap/clip/intersection decision, but unsnapped geometry is not claimed reversible; original pre-snap topology is represented only by recorded provenance."
+  },
+  {
+   "id": "G8",
+   "criterion": "Y5/Y6 original 8/X 20/301/149/R4/noise/144/2 pending regression preserved",
+   "pass": true,
+   "detail": {
+    "original": 8,
+    "exposed": 20,
+    "consistent": 301,
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..X frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "frozenFiles": 438
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "19/19",
+    "property": "18/18",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

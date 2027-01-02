@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BM/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 86 decisions all winner none",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 behavioral layers symmetric/non-decisive",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 geometry both conformant86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 finite diagnostic not predicate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 provenance descriptive only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 AS no downstream change86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 AU P changes11 not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 boundary available22/missing64 no full",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no policy semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-BL frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pair summary13",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 validation negative fixtures all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 BM4 missing evidence list explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BL closure preserved",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

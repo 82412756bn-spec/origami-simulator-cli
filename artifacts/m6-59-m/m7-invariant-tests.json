@@ -1,0 +1,108 @@
+{
+ "phase": "M6-59-M/M7-invariants",
+ "total": 11,
+ "passed": 11,
+ "checks": [
+  {
+   "name": "spec_gap denominator clarified",
+   "pass": true,
+   "detail": {
+    "records": 72953,
+    "unique": 72953,
+    "both": 0
+   }
+  },
+  {
+   "name": "two overlap type intersection computed",
+   "pass": true,
+   "detail": {
+    "rule_overlap_facehealth_vs_ambiguous": 65926,
+    "rule_overlap_geometry_vs_facehealth": 7027,
+    "both_groups": 0,
+    "either_group_union": 72953
+   }
+  },
+  {
+   "name": "M2 evidence classification complete",
+   "pass": true,
+   "detail": {
+    "A_health_invalid_geometry_explicit_invalid": 0,
+    "B_health_invalid_geometry_undetermined": 65926,
+    "C_health_valid_geometry_ambiguous": 0,
+    "D_both_insufficient": 0,
+    "E_conflict_or_source_error": 0,
+    "F_other": 0
+   }
+  },
+  {
+   "name": "M3 causal relation no label inference",
+   "pass": true,
+   "detail": {
+    "independent": 0,
+    "geometry_derived_from_facehealth": 2814,
+    "facehealth_derived_from_geometry": 0,
+    "shared_underlying_cause": 3746,
+    "unknown": 467,
+    "geometry_invalid_only": 0
+   }
+  },
+  {
+   "name": "M4 relation taxonomy complete",
+   "pass": true,
+   "detail": {
+    "taxonomy": 11,
+    "flat_crane": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "endpoint-touch"
+    }
+   }
+  },
+  {
+   "name": "M5 policies have evidence and unresolved separated",
+   "pass": true,
+   "detail": {
+    "rules": 7,
+    "unresolved": 6
+   }
+  },
+  {
+   "name": "M6 candidate replay all 94571",
+   "pass": true,
+   "detail": {
+    "reject": 60711,
+    "review_required": 9198,
+    "quarantine": 24660,
+    "defer": 2
+   }
+  },
+  {
+   "name": "K2/L/K1/K3/K4 baselines retained",
+   "pass": true,
+   "detail": {
+    "l4": 94571,
+    "k4": true
+   }
+  },
+  {
+   "name": "core/pending/quarantine match baseline",
+   "pass": true,
+   "detail": {
+    "core": 132437,
+    "pending": 72,
+    "quar": 68908
+   }
+  },
+  {
+   "name": "G/H/I/J/K/L hashes unchanged",
+   "pass": true,
+   "detail": "hash compare"
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

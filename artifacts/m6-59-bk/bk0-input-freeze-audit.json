@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-BK/BK0",
+ "bj_profiles": 22,
+ "bj_pairs": 18,
+ "bi_crosswalk_reproduced": true,
+ "bi_adjacency_conserved": true,
+ "bh0_reconciliation": true,
+ "checks": {
+  "profiles_22": true,
+  "pairs_18": true,
+  "bi4_reproduced": true,
+  "bi6_conserved": true,
+  "bh0_present": true,
+  "bj7_unresolved": true
+ }
+}

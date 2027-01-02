@@ -1,0 +1,37 @@
+{
+ "phase": "M6-59-M/M1",
+ "spec_gap_records": 72953,
+ "unique_constraint_id": 72953,
+ "unique_decision_id": 72953,
+ "unique_triple": null,
+ "unique_triple_note": "spec_gap registry is constraint-level (ExF/ExE constraints); no transitivity triple id attached; K1 16,308 triples are a separate denominator and not merged",
+ "unique_case": 16,
+ "overlap_group_counts": {
+  "rule_overlap_facehealth_vs_ambiguous": 65926,
+  "rule_overlap_geometry_vs_facehealth": 7027,
+  "both_groups": 0,
+  "either_group_union": 72953
+ },
+ "matched_rule_count_distribution": {
+  "2": 21765,
+  "3": 49956,
+  "4": 1232
+ },
+ "label_combination_count": 68,
+ "rule_combination_count": 10,
+ "provenance": {
+  "unique_provenance_values": 1,
+  "provenance_values": [
+   "h3-semantic+ g4-registry"
+  ],
+  "constraints_with_multiple_provenance": 0,
+  "lineage_resolved": 72953
+ },
+ "questions": {
+  "groups_mutually_exclusive": true,
+  "two_groups_overlap_constraints": 0,
+  "spec_gap_equals_unique_constraints": true,
+  "overlap_is_rule_match_conflict_vs_semantic": "both: rule condition overlap driven by labels that encode the same underlying semantic ambiguity (self-intersect => ambiguous; zero-area/sliver => geometry non-positive + FaceHealth invalid)",
+  "duplicate_mapping": 0
+ }
+}

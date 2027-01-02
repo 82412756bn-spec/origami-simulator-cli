@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-AK/AK1",
+ "identity_layer_candidates": 289,
+ "candidate_unique_original_EV_vertices": 289,
+ "candidate_bad_original_ev_vertex_mapping": 0,
+ "candidates_used_in_final_P": 269,
+ "candidate_ev_vertices_mapped_to_multiple_snap_clusters": 0,
+ "global_ev_vertices_mapped_to_multiple_snap_clusters": 0,
+ "downstream_incidence_of_candidates": {
+  "finalP_vertices": 269,
+  "incident_SP_segments": 752,
+  "incident_SE_lines": 631,
+  "incident_faces": 299,
+  "incident_cells": 680
+ },
+ "incidence_preservation_proof": {
+  "condition": "all candidate endpoint tokens map to one original EV vertex; no EV vertex maps to multiple snap clusters; candidate clusters already correspond to one final P vertex",
+  "single_snap_cluster_per_candidate_ev_vertex": true,
+  "production_structure_change_required": false,
+  "conclusion": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates"
+ },
+ "conclusion": "289 endpoint same-original-vertex clusters form identity-layer merge candidates; their EV vertex identity is stable and incidence preservation is confirmed at production structure level, but no production merge/survivor policy is approved."
+}

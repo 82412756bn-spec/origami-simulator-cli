@@ -1,0 +1,61 @@
+{
+ "phase": "M6-59-BW/BW1",
+ "contract_id": "GOVERNANCE_CONTRACT_V2",
+ "separation": {
+  "decision_payload_schema": {
+   "required_fields": [
+    "decision_id",
+    "requirement_id",
+    "selected_option_id",
+    "decision_status",
+    "owner",
+    "rationale",
+    "scope",
+    "policy_version",
+    "effective_date",
+    "exceptions",
+    "evidence_refs",
+    "reviewer",
+    "approval_reference",
+    "supersedes",
+    "dependent_decisions",
+    "candidate_impact",
+    "oracle_impact",
+    "production_gate_impact",
+    "decision_version"
+   ],
+   "note": "owner-approved semantic decision content + governance/traceability/impact; prev_hash/record_hash are NOT payload fields"
+  },
+  "ledger_envelope_schema": {
+   "required_fields": [
+    "record_id",
+    "sequence_no",
+    "prev_hash",
+    "record_hash",
+    "ledger_version"
+   ],
+   "note": "append-only envelope fields added by ledger writer; not part of accepted payload schema"
+  },
+  "envelope_invariants": [
+   "record_id unique stable ledger id",
+   "sequence_no contiguous 1..N",
+   "prev_hash equals previous record_hash or GENESIS",
+   "record_hash computed over envelope + payload canonical JSON",
+   "ledger_version V2"
+  ]
+ },
+ "impact_enums": {
+  "oracle_impact": [
+   "NONE",
+   "REQUIRES_ORACLE_SPEC",
+   "REQUIRES_ORACLE_VALIDATION",
+   "BLOCKS_ORACLE"
+  ],
+  "production_gate_impact": [
+   "NONE",
+   "POLICY_ONLY",
+   "REQUIRES_PRODUCTION_REVIEW"
+  ]
+ },
+ "boundary": "Hash-chain integrity is structural only; it does not prove owner/reviewer authenticity or real-world approval."
+}

@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-V/V1",
+ "total": 102,
+ "all_unresolved": true,
+ "primary_classification_counts": {
+  "unresolved_add_invalid_face_boundary_supported": 21,
+  "unresolved_add_invalid_face_boundary_absent": 66,
+  "unresolved_add_partial_near_full_boundary_supported": 5,
+  "unresolved_add_partial_overlap_boundary_supported": 9,
+  "unresolved_add_partial_boundary_absent": 1
+ },
+ "geometry_categories": {
+  "invalid_face_not_geometry_adjudicable": 87,
+  "geometry_partial_ambiguous": 15
+ },
+ "boundary_supported": 35,
+ "parity_consistent_faces": 102,
+ "conclusion": "All 102 uncertain added memberships are adjudicated into one explicit unresolved identity category each; none are promoted to supported."
+}

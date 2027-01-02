@@ -1,0 +1,44 @@
+{
+ "phase": "M6-59-AI/AI4",
+ "canonical_event_identity_proposal": {
+  "single_line_pair": {
+   "identity": "IE:<min_line_id>:<max_line_id> with non-parallel determinant quality guard",
+   "sufficient_condition": "single ordered/unordered pair of original line ids with non-parallel relative determinant above guard; exact intersection computed deterministically from original line coordinates",
+   "proven_for": [
+    "I:37|31",
+    "I:62|56",
+    "I:78|77",
+    "I:247|246",
+    "I:673|783",
+    "I:26|35",
+    "I:189|204",
+    "I:360|330",
+    "I:327|278",
+    "I:191|139",
+    "I:73|4",
+    "I:252|258",
+    "I:2|276",
+    "I:3|2",
+    "I:206|188",
+    "I:255|261",
+    "I:175|214",
+    "I:243|241"
+   ],
+   "note": "event identity groups occurrence records; it does not automatically authorize cluster merge or survivor choice across numerically scattered clusters"
+  },
+  "multi_line_set": {
+   "status": "unresolved",
+   "reason": "I:left_lines|right_lines with more than one line on either side does not identify which source line pair/branch produced an occurrence; requires branch/line-pair qualification in event provenance",
+   "token": "I:78|76,77"
+  }
+ },
+ "approval_status": "INTERSECTION_EVENT_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED",
+ "proven_identity_count": 18,
+ "unresolved_identity_count": 1,
+ "unresolved_items": [
+  "multi-line-set event identity",
+  "cluster merge policy for same-event duplicate occurrences",
+  "representative selection among same-event clusters"
+ ],
+ "conclusion": "18 single source-line-pair events can receive conditional event identity; 1 multi-line-set token remains unresolved; no cluster merge or survivor policy approved."
+}

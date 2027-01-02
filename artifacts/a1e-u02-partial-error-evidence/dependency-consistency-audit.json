@@ -1,0 +1,120 @@
+{
+ "phase": "A1E-U02-VERIFICATION",
+ "status": "READ_ONLY_DEPENDENCY_AUDIT",
+ "decision_id": "A1E-U02",
+ "open_entry": {
+  "decision_id": "A1E-U02",
+  "source_stage": "A1-E",
+  "decision_question": "Approve revised partial/error invariant: partial may have null error with localized error/warning diagnostics, or non-null for primary sub-operation failure",
+  "owner_role": "ARCHITECTURE_OWNER + PRODUCT",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "A1E_REVISED_PARTIAL_ERROR_RULE",
+   "REVERT_TO_A1C_BLANKET_RULE",
+   "OWNER_DEFINED_THIRD_RULE"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Result",
+   "Error"
+  ],
+  "dependency_ids": [
+   "A1D-U07",
+   "A1E-U01"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "partial is business-defined principle"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "normative partial/error rule"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "A1D-U07",
+   "source_stage": "A1-D",
+   "status": "OPEN",
+   "decision_question": "Approve partial-result business rules per command and per-artifact generation separation",
+   "owner_role": "PRODUCT + ENGINEERING",
+   "candidate_options": [
+    "PER_COMMAND_PARTIAL_BUSINESS_RULES",
+    "PARTIAL_DISALLOWED_FOR_ALL_COMMANDS",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "affected_scopes": [
+    "Result",
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U05",
+    "A1D-U06"
+   ],
+   "constraints_on_u02": "U07 defines per-command partial-result business rules and per-artifact generation separation; without it U02 cannot know which failures are localized vs primary or whether optional artifact failure forces partial."
+  },
+  {
+   "id": "A1E-U01",
+   "source_stage": "A1-E",
+   "status": "OPEN",
+   "decision_question": "Approve transport_status/execution_status/operation_status enum values and placement (top-level vs meta)",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "candidate_options": [
+    "TOP_LEVEL_ENUMS_AS_PROPOSED",
+    "META_PLACEMENT",
+    "ALTERNATE_ENUM_SET_REQUIRES_OWNER_DEFINITION"
+   ],
+   "affected_scopes": [
+    "Result"
+   ],
+   "dependency_ids": [
+    "A1D-U05"
+   ],
+   "constraints_on_u02": "U01 defines transport/execution/operation status enum values/placement; U02 depends on operation_status=partial being defined/placed and cannot freeze field/error semantics before it."
+  }
+ ],
+ "checks": {
+  "both_dependencies_open": true,
+  "u07_affects_partial_business_rule": true,
+  "u01_affects_status_enum_placement": true,
+  "direct_conflict_between_candidates_and_dependencies": "NO_DIRECT_LOGICAL_CONFLICT_FOUND; U02 cannot be finalized independently until U07/U01 close",
+  "can_u02_freeze_alone": false,
+  "U02_affects_error_schema_fields": [
+   "error",
+   "diagnostics"
+  ],
+  "source_behavior_independent_findings": [
+   "SB-01/SB-04/SB-05 show localized/informational diagnostics can coexist with artifacts; SB-03 shows failed verdict with artifacts; SB-02 shows diagnostic loss"
+  ],
+  "unverified_items": [
+   "per-command primary sub-operation classification (U07)",
+   "exact operation_status placement/enum (U01)",
+   "structured diagnostics schema/severity/scope",
+   "runtime execution of SB-02/SB-03 cases"
+  ]
+ },
+ "summary": {
+  "dependencies_open": 2,
+  "freeze_blocked_by": [
+   "A1D-U07",
+   "A1E-U01",
+   "A1E-U02",
+   "FB-02"
+  ],
+  "conclusion": "U02 cannot be frozen independently; DEFER; preserve OPEN statuses."
+ }
+}

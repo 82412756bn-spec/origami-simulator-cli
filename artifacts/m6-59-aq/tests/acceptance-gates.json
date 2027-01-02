@@ -1,0 +1,174 @@
+{
+ "phase": "M6-59-AQ",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "PRODUCTION_MERGE_PATH_DEPENDENCY_PROVEN_86_OF_86",
+  "DOWNSTREAM_EXPOSURE_PROVEN_TO_5_P_19_SP_20_SE_46_SF_20_FACES_6501_CELLS_VIA_FC",
+  "AO_SPLIT_EXEMPLAR_SEPARATE_P11006_P11007_DISTINCT_SP_SAME_FACE_CELL_SET",
+  "SEMANTIC_OUTPUT_CORRUPTION_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AQ1 86 fixed-order decisions with complete AVL paths, terminal survivor 86/86, last two comp0 86/86",
+   "pass": true,
+   "detail": {
+    "count": 86,
+    "path_min": 3,
+    "path_max": 10,
+    "dist": {
+     "3": 1,
+     "5": 5,
+     "6": 19,
+     "7": 20,
+     "8": 12,
+     "9": 25,
+     "10": 4
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AQ1 competing z off-path 86/86 and would-be merge target if path hits z first",
+   "pass": true,
+   "detail": {
+    "events_with_competing_z_on_path": 0,
+    "events_with_competing_z_off_path": 86,
+    "events_where_z_equivalent_to_inserted": 86,
+    "events_where_z_equivalent_to_survivor": 0,
+    "events_where_would_merge_z_if_hit_first": 86,
+    "interpretation": "For all 86 fixed-order decisions, inserted vertex vi is point_comp-equivalent to both terminal survivor res and active competing z, while res and z are not equivalent. The actual path never visits z and hits res with comp=0; if the path had hit z first, AVL insert would return z. Therefore each merge target depends on the actual AVL path avoiding z."
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AQ1/AQ3 33 events reach final P (5 unique)",
+   "pass": true,
+   "detail": {
+    "events": 33,
+    "unique_P": [
+     6372,
+     8711,
+     8712,
+     11165,
+     11182
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AQ3 downstream incidence exposure 19 SP / 20 SE / 46 SF / 20 faces / 6501 cells via FC",
+   "pass": true,
+   "detail": {
+    "merge_decisions_total": 86,
+    "events_reaching_final_P": 33,
+    "events_not_reaching_final_P": 53,
+    "unique_final_P": 5,
+    "unique_SP": 19,
+    "unique_SE_line_ids": 20,
+    "unique_SF_pairs": 46,
+    "unique_faces": 20,
+    "unique_cells_via_FC": 6501
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AQ4 AO split exemplar separate: 7 events, P11006/P11007 3 SP each union5, 4 faces/6543 cells same",
+   "pass": true,
+   "detail": {
+    "p11006_sp": 3,
+    "p11007_sp": 3,
+    "union_sp": 5,
+    "p11006_faces": 4,
+    "p11007_faces": 4,
+    "union_faces": 4,
+    "p11006_cells": 6543,
+    "p11007_cells": 6543,
+    "union_cells": 6543,
+    "distinct_SP_signatures": true,
+    "same_face_set": true,
+    "same_cell_set": true
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AQ3 propagation layers L0-L5 explicit; cell layer caveated as incidence reachability",
+   "pass": true,
+   "detail": [
+    {
+     "layer": "L0_merge_decision",
+     "count": 86,
+     "status": "proven_path_dependent"
+    },
+    {
+     "layer": "L1_canonical_survivor",
+     "count": 14,
+     "status": "proven_identity_exposed"
+    },
+    {
+     "layer": "L2_final_P",
+     "count": 5,
+     "status": "proven_final_P_identity"
+    },
+    {
+     "layer": "L3_SP_SE",
+     "count": 19,
+     "status": "proven_incidence_exposure"
+    },
+    {
+     "layer": "L4_SF_face",
+     "count": 20,
+     "status": "proven_incidence_exposure"
+    },
+    {
+     "layer": "L5_cell_via_FC",
+     "count": 6501,
+     "status": "incidence_reachability_not_semantic_change"
+    },
+    {
+     "layer": "L6_geometry_topology_order",
+     "count": null,
+     "status": "not_proven"
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "AQ5 no historical output corruption claim; no production fix approved",
+   "pass": true,
+   "detail": "PRODUCTION_MERGE_PATH_DEPENDENCY_PROVEN_DOWNSTREAM_EXPOSURE_TO_CELL_LIMITED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AQ5 gaps list includes explicit ordering contract, per-entity semantic proof, cell-level impact",
+   "pass": true,
+   "detail": [
+    "explicit ordering/equivalence contract separate from geometry merge semantics",
+    "per-entity semantic proof before changing comparator or survivor rule",
+    "cell-level impact proof separating incidence reachability from actual semantic change"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "AQ6 regression + G..AP frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

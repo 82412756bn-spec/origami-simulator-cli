@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-AZ/AZ1",
+ "population": "86 AY events with frozen source_line_ids and survivor/z/exact_x coordinates",
+ "definitions": {
+  "per_side_union_primary": "For each source side (left_line_ids/right_line_ids), point is within eps of at least one original finite source segment and its perpendicular foot t is within [0,1] on that segment.",
+  "all_lines_strict_secondary": "For every line id in the union left+right, point foot is within [0,1] and perpendicular distance < eps.",
+  "segment_distance_variant": "For each side/every line, segment distance (clamped to finite segment) < eps.",
+  "exact_x_membership": "Evaluate exact line intersection x against the same finite source segments."
+ },
+ "source_lines": "Original finite segments c.L[line_id] = [a,b], not infinite lines."
+}

@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-T/T1-contract",
+ "module": "geometry-only-oracle-candidate.js",
+ "api": "evaluateGeometryOnlyPair(polyA, polyB, cfg)",
+ "health_input": "absent (function has no FaceHealth parameter)",
+ "dispatch_basis": "raw polygon isSimplePoly / isConvexPoly / triangulatePoly only",
+ "output_fields": [
+  "relation",
+  "proof",
+  "method",
+  "area",
+  "ratio",
+  "dispatch_basis",
+  "eps_context",
+  "fail_closed",
+  "fingerprint"
+ ],
+ "fail_closed_rule": "non-simple raw polygon or triangulation failure -> relation=unknown, proof=inconclusive, fail_closed=true",
+ "independence_claim": "method dispatch is geometry-only and cannot change when FaceHealth labels change because FaceHealth is not an input"
+}

@@ -1,0 +1,31 @@
+{
+ "phase": "M6-59-Q/Q1",
+ "total": 170,
+ "classification_counts": {
+  "geometry_derived_from_health": 14,
+  "causal_relation_unknown": 108,
+  "geometry_health_shared_cause": 48
+ },
+ "single_primary_each": true,
+ "independent_exact_geometry_confirmed": 0,
+ "key_findings": {
+  "p1_b_170_cooccurrence_reproduced": true,
+  "exact_geometry_pair_exists_count": 170,
+  "shared_face_overlap_count": 170,
+  "independence_not_established_count": 108,
+  "shared_cause_count": 48,
+  "derived_count": 14,
+  "proof_insufficient_count": 0,
+  "metadata_incomplete_count": 0
+ },
+ "classification_rule": [
+  "metadata/provenance missing -> metadata_or_provenance_incomplete",
+  "zero-area-face -> geometry_health_shared_cause",
+  "face-health-invalid:degenerate-sliver -> geometry_derived_from_health",
+  "exact geometry pair and FaceHealth pair with disjoint face sets -> independent_exact_geometry_confirmed",
+  "exact geometry pair and FaceHealth pair sharing any face -> causal_relation_unknown",
+  "missing exact geometry pair or FaceHealth pair -> proof_insufficient"
+ ],
+ "constraint_id_unique": true,
+ "note": "primary classification is derived from raw G4 pair evidence joined to N5 constraint labels; no category quota or expected count was preset"
+}

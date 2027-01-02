@@ -1,0 +1,88 @@
+{
+ "phase": "M6-59-S/S6-unit",
+ "total": 10,
+ "passed": 10,
+ "tests": [
+  {
+   "name": "S6-U1 geometry-only boundary-touch exact",
+   "pass": true,
+   "detail": "boundary-touch"
+  },
+  {
+   "name": "S6-U2 health.simple dependency detected",
+   "pass": true,
+   "detail": {
+    "orig": "convex-clip",
+    "variant": "sampling-estimate"
+   }
+  },
+  {
+   "name": "S6-U3 health.convex method dispatch changes",
+   "pass": true,
+   "detail": {
+    "orig": "convex-clip",
+    "variant": "triangulation+clip"
+   }
+  },
+  {
+   "name": "S6-U4 collapsed-zero-area health-shortcut",
+   "pass": true,
+   "detail": {
+    "relation": "zero-area-face",
+    "proof": "health-shortcut",
+    "method": "FaceHealth",
+    "health_dependency": "health_affects_method_selection_and_proof_label"
+   }
+  },
+  {
+   "name": "S6-U5 counterfactual detects method dependency",
+   "pass": true,
+   "detail": {
+    "method_dispatch_changed": true,
+    "geometry_result_changed": true,
+    "proof_level_changed": true,
+    "health_dependency_detected": true,
+    "original": {
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip",
+     "area": null
+    },
+    "variant": {
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "method": "sampling-estimate",
+     "area": null
+    }
+   }
+  },
+  {
+   "name": "S6-U6 derived evidence not independent",
+   "pass": true,
+   "detail": "derived_or_shared_not_independent"
+  },
+  {
+   "name": "S6-U7 health-dependent dispatch not independent",
+   "pass": true,
+   "detail": "dependent_or_unverified"
+  },
+  {
+   "name": "S6-U8 geometry-only ignores FaceHealth metadata",
+   "pass": true,
+   "detail": "boundary-touch"
+  },
+  {
+   "name": "S6-U9 missing proof rank lower than exact",
+   "pass": true,
+   "detail": {
+    "missing": 0,
+    "exact": 3
+   }
+  },
+  {
+   "name": "S6-U10 unknown relation fails closed",
+   "pass": true,
+   "detail": "insufficient_or_unknown_fail_closed"
+  }
+ ]
+}

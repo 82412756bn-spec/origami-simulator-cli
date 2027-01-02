@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BC/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 86 events collapse to 22 identity nodes",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 13 unique pairs, 10 repeated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 9 components cover 86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 top2 components cover51 events",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 identity reuse high 17 multi",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 both-role 5 ids",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 identity P mapping 1:1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 cross-role P overlap same identity ids",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no duplicate coords",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-BB frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 reused identities count 17",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 largest identity total22",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 P groups all count1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 singleton pairs3",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

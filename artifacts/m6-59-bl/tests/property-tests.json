@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BL/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 both obstruction certs valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 both maximality audit passed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 longest shared path1 both",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 no extra shared boundary element",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 closure branch for comp1/4 obstructed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 closure comp3/9 evidence insufficient",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no topology/winner claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 G-BK frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 rule V1 explicit scope",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 certificate validity machine-checked premises",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 comp1 cycle2/3 comp4 3/7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 shared SP1 each, SP sets unequal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 negative validations pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 reopen conditions require new evidence",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

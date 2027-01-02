@@ -1,0 +1,44 @@
+{
+ "phase": "M6-59-AD/AD2",
+ "calibration_semantics": {
+  "on_line": "infinite-line signed distance < eps (no t bound)",
+  "point_comp": "eps-lexicographic y/x comparator",
+  "sweep": "production active-segment sweep ordering",
+  "source": "AC1 confirmed production semantics + Y3 instrumented replay"
+ },
+ "comparison_to_production": {
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true,
+  "P_count": 11333,
+  "SP_count": 22489,
+  "SE_count": 22489,
+  "leaf_segments": 22560,
+  "geometric_segments": 22489,
+  "cells": 11156,
+  "production_cells": 11157,
+  "common_cell_keys": 11156,
+  "missing_production_cells": 1,
+  "extra_cells": 0,
+  "incidence_classifications": {
+   "sp_se_structure": "exact_match",
+   "sf_union": "exact_match",
+   "cell_adjacency": "exact_match",
+   "face_boundary_signature": "exact_match"
+  },
+  "sp_se_missing": 0,
+  "sp_se_extra": 0,
+  "sf_union_mismatch": 0,
+  "cell_adjacency_mismatch": 0,
+  "face_boundary_mismatch": 0
+ },
+ "calibrated_arrangement_exactness": {
+  "p_sp_se_exact": true,
+  "incidence_sp_se_sf_exact": true,
+  "face_boundary_exact": true,
+  "cell_adjacency_exact_for_common": true,
+  "one_cell_count_difference": true,
+  "cells_note": "Independent cell traversal reconstructed 11,156 cells vs production 11,157; the single missing cell key is reported, while all matched cells have exact boundary segment sets."
+ },
+ "conclusion": "Calibrated arrangement reproduces production P/SP/SE, SF union, face boundaries and matched cell adjacency exactly; one production cell key remains unreconstructed by the independent cell traversal."
+}

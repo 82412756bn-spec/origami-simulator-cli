@@ -1,0 +1,186 @@
+{
+ "phase": "M6-59-G/G1",
+ "version": "shadow-pipeline-v1",
+ "canonical_pair_key": "M.encode_order_pair([a,b]) (unordered)",
+ "modules": {
+  "folded_geometry": {
+   "inputs": [
+    "V",
+    "FV",
+    "Vf",
+    "Ff"
+   ],
+   "outputs": [
+    "FaceGeometry",
+    "FaceHealth"
+   ],
+   "required_fields": [
+    "file",
+    "face",
+    "area",
+    "unfolded_area",
+    "convex",
+    "simple",
+    "self_intersections",
+    "isoperimetric_ratio",
+    "validity"
+   ]
+  },
+  "geometry_oracle": {
+   "inputs": [
+    "facePolyA",
+    "facePolyB",
+    "FaceHealthA",
+    "FaceHealthB",
+    "cfg"
+   ],
+   "outputs": [
+    "FaceRelation"
+   ],
+   "required_fields": [
+    "relation",
+    "proof",
+    "method",
+    "score",
+    "thresholds",
+    "health"
+   ]
+  },
+  "cf_fc_validator": {
+   "inputs": [
+    "CF",
+    "FC",
+    "cellPoly",
+    "FaceHealth"
+   ],
+   "outputs": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "req": [
+    "R1_mismatch",
+    "R2_bad",
+    "R4_coverage_gaps",
+    "R5_violation_count",
+    "orphan_faces"
+   ]
+  },
+  "gcvr_classifier": {
+   "inputs": [
+    "FaceRelation",
+    "FaceHealth",
+    "cell_support",
+    "R_reference"
+   ],
+   "outputs": [
+    "in_G",
+    "in_C",
+    "V_state",
+    "R_allowed",
+    "blocks_BT",
+    "diagnostic"
+   ]
+  },
+  "bf_bi_builder": {
+   "inputs": [
+    "candidates",
+    "FaceRelation",
+    "FaceHealth",
+    "cell_support"
+   ],
+   "outputs": [
+    "BF",
+    "BI",
+    "pending",
+    "quarantine"
+   ],
+   "required_fields": [
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "source",
+    "validation",
+    "quarantine_reason"
+   ]
+  },
+  "constraint_validator": {
+   "inputs": [
+    "BF",
+    "BI",
+    "pending",
+    "quarantine",
+    "ExF",
+    "ExE",
+    "FaceRelation",
+    "EdgeFaceRelation"
+   ],
+   "outputs": [
+    "BT",
+    "accepted",
+    "blocked",
+    "registry"
+   ],
+   "required_fields": [
+    "source",
+    "type",
+    "F",
+    "required_pairs",
+    "status",
+    "reason",
+    "premise"
+   ]
+  },
+  "shadow_solver": {
+   "inputs": [
+    "BF",
+    "BI",
+    "BT",
+    "BA0",
+    "FC",
+    "CF",
+    "CC"
+   ],
+   "outputs": [
+    "status",
+    "BA",
+    "FO",
+    "unconstrained",
+    "integrity"
+   ],
+   "required_fields": [
+    "status",
+    "reason",
+    "core_BF",
+    "pending",
+    "quarantine",
+    "accepted_constraints",
+    "blocked_constraints",
+    "active_vars",
+    "unconstrained_vars",
+    "illegal_assigned_pairs"
+   ]
+  }
+ },
+ "error_structure": {
+  "fields": [
+   "stage",
+   "file",
+   "pair_or_constraint",
+   "reason",
+   "relation",
+   "health",
+   "source"
+  ],
+  "deterministic": true
+ },
+ "stage_rerunnable": true
+}

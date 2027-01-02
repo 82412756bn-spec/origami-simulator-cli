@@ -1,0 +1,22 @@
+{
+ "phase": "M6-59-BM/BM1",
+ "question": "Across the 86 real production merge decisions, is there provable semantic priority between survivor and competing z?",
+ "decision_evidence_layers": {
+  "L1_production_fixed_path_behavior": "AQ fixed production path result / path avoids z",
+  "L2_counterfactual_avl_behavior": "AR qualified alternative tree returns z; alternative path behavior",
+  "L3_single_decision_intervention": "AS same-callsite target substitution downstream P/SP/SE equality",
+  "L4_persistent_tree_effect": "AU persistent alternative tree trajectory/P change (not per-event semantic winner)",
+  "L5_geometric_support_line_conformance": "AY both conformant?",
+  "L6_finite_segment_diagnostic": "AZ per-side finite-segment diagnostic (BA says not production predicate)",
+  "L7_creation_provenance": "BB distinct creation ids/seq/phase/source lines and final P roles",
+  "L8_boundary_identity": "BJ/BK/BL boundary discriminability/partial correspondence/closure",
+  "L9_policy_semantics": "No explicit survivor/z policy criterion exists"
+ },
+ "winner_sufficiency_rule": "A semantic winner can be declared only if an independent policy/semantic criterion distinguishes survivor vs z and survives all relevant evidence layers. Descriptive production path, alternate tree reachability, geometric conformance, provenance difference, or partial boundary correspondence alone are insufficient.",
+ "required_for_winner": [
+  "explicit policy rule defining preferred representative semantics",
+  "independent proof that one identity is correct under that rule",
+  "downstream semantic validation for both candidate choices",
+  "boundary/topology status consistent with chosen identity"
+ ]
+}

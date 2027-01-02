@@ -1,0 +1,199 @@
+{
+ "phase": "M6-59-I/I3",
+ "cases": {
+  "Curved_curvedcrease2.fold": {
+   "core_BF": 231,
+   "accepted_constraints": 365,
+   "raw_triples": 593,
+   "eligible_triples": 561,
+   "blocked_triples": 32,
+   "unique_triples": 219,
+   "unique_eligible_triples": 187,
+   "duplicate_occurrences": 374,
+   "blocked_by_status": {
+    "blocked_quarantine": 32
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 32
+   },
+   "missing_pairs_unique": 26,
+   "quarantine_pairs_unique": 26,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 561,
+   "checksum": "434c507ac3ee93e8b682c13c2c18f9c232dbc1916c01fa2c614b73402927ab9e",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Curved_shell6.fold": {
+   "core_BF": 1154,
+   "accepted_constraints": 1846,
+   "raw_triples": 3496,
+   "eligible_triples": 2523,
+   "blocked_triples": 973,
+   "unique_triples": 1802,
+   "unique_eligible_triples": 841,
+   "duplicate_occurrences": 1694,
+   "blocked_by_status": {
+    "blocked_quarantine": 973
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 961
+   },
+   "missing_pairs_unique": 516,
+   "quarantine_pairs_unique": 516,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 2523,
+   "checksum": "42219769d85a9b66b202e4afa543865e7ac1ef7d5400a3af236e549e69f94533",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "core_BF": 976,
+   "accepted_constraints": 1141,
+   "raw_triples": 7452,
+   "eligible_triples": 6183,
+   "blocked_triples": 1269,
+   "unique_triples": 3072,
+   "unique_eligible_triples": 2061,
+   "duplicate_occurrences": 4380,
+   "blocked_by_status": {
+    "blocked_quarantine": 1269
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 1011
+   },
+   "missing_pairs_unique": 264,
+   "quarantine_pairs_unique": 264,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 6183,
+   "checksum": "a8714fe4c58ad9b2208134aaf39d8bd5b02e418ac476d06944cda8749788aab0",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Origami_flat_crane.fold": {
+   "core_BF": 1151,
+   "accepted_constraints": 1203,
+   "raw_triples": 33988,
+   "eligible_triples": 26628,
+   "blocked_triples": 7360,
+   "unique_triples": 14700,
+   "unique_eligible_triples": 8876,
+   "duplicate_occurrences": 19288,
+   "blocked_by_status": {
+    "blocked_quarantine": 7360
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 5824
+   },
+   "missing_pairs_unique": 272,
+   "quarantine_pairs_unique": 272,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 26628,
+   "checksum": "b83e63f2d590072872cbab84613e1c5c76e418412f5beebfbc257af24dbc943d",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Polygami_polygamiCross.fold": {
+   "core_BF": 2052,
+   "accepted_constraints": 2195,
+   "raw_triples": 52622,
+   "eligible_triples": 47577,
+   "blocked_triples": 5045,
+   "unique_triples": 20904,
+   "unique_eligible_triples": 15859,
+   "duplicate_occurrences": 31718,
+   "blocked_by_status": {
+    "blocked_quarantine": 5045
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 5045
+   },
+   "missing_pairs_unique": 413,
+   "quarantine_pairs_unique": 413,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 47577,
+   "checksum": "b3eb1ec4cee25f991affcc2fbb986a2cc1aeb075a6806b858d2aecb337a05646",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Popup_castlePopup.fold": {
+   "core_BF": 1489,
+   "accepted_constraints": 1844,
+   "raw_triples": 14371,
+   "eligible_triples": 9492,
+   "blocked_triples": 4879,
+   "unique_triples": 7987,
+   "unique_eligible_triples": 3164,
+   "duplicate_occurrences": 6384,
+   "blocked_by_status": {
+    "blocked_quarantine": 4879
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 4823
+   },
+   "missing_pairs_unique": 963,
+   "quarantine_pairs_unique": 963,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 9492,
+   "checksum": "35813db54cf05eafab374d789dd1f31e84eea17fa9de05123528771f75b631d5",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Popup_popupSimple.fold": {
+   "core_BF": 1189,
+   "accepted_constraints": 888,
+   "raw_triples": 59060,
+   "eligible_triples": 47292,
+   "blocked_triples": 11768,
+   "unique_triples": 27264,
+   "unique_eligible_triples": 15764,
+   "duplicate_occurrences": 31796,
+   "blocked_by_status": {
+    "blocked_quarantine": 11768
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 11500
+   },
+   "missing_pairs_unique": 626,
+   "quarantine_pairs_unique": 626,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 47292,
+   "checksum": "44600c0ec6ae4c70eb77f0d66b1dfc3ef4190d022094fcd13e837eafdc426f81",
+   "raw_equals_eligible_plus_blocked": true
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "core_BF": 976,
+   "accepted_constraints": 1173,
+   "raw_triples": 23265,
+   "eligible_triples": 10743,
+   "blocked_triples": 12522,
+   "unique_triples": 16047,
+   "unique_eligible_triples": 3581,
+   "duplicate_occurrences": 7218,
+   "blocked_by_status": {
+    "blocked_quarantine": 12522
+   },
+   "blocked_by_status_unique": {
+    "blocked_quarantine": 12466
+   },
+   "missing_pairs_unique": 1548,
+   "quarantine_pairs_unique": 1548,
+   "pending_pairs_unique": 0,
+   "contract_error_pair_occurrences": 0,
+   "generated_shadow_BT_entries": 10743,
+   "checksum": "812a454ee19406d53907acc95392215aa10902949b10e9916018e03c100b552f",
+   "raw_equals_eligible_plus_blocked": true
+  }
+ },
+ "aggregate": {
+  "raw": 194847,
+  "elig": 150999,
+  "blocked": 43848,
+  "missingPairs": 4628,
+  "byStatus": {
+   "blocked_quarantine": 43848
+  },
+  "invariant_raw_eq_elig_plus_blocked": true
+ }
+}

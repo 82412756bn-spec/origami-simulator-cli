@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AM/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 event/cluster/occurrence totals",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 mapping one-to-many partial",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 event status partition",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 multi-P non-equivalence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 source line alias case recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 source line both-present cases recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 zero-P occurrences have no production vertex identity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 multiple clusters same event not distinct source branches",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 branch identity layers explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no survivor rule approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 status fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 occurrence mapping registry covers all clusters",
+   "pass": true,
+   "detail": 50
+  },
+  {
+   "name": "P13 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 G-AL frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 deterministic mapping",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 every mapped P has incidence",
+   "pass": true,
+   "detail": 15
+  }
+ ]
+}

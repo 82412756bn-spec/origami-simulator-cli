@@ -1,0 +1,61 @@
+{
+ "phase": "M6-59-BT/BT3",
+ "evidence_package": [
+  {
+   "topic": "AVL path / tree behavior",
+   "stages": "AQ/AR/AP",
+   "status": "CLOSED_BEHAVIORAL",
+   "key_result": "point_comp violates weak order; 86/86 alt tree returns z; fixed path survivor86"
+  },
+  {
+   "topic": "single-target / persistent downstream",
+   "stages": "AS/AT/AU",
+   "status": "CLOSED_BEHAVIORAL",
+   "key_result": "AS P/SP/SE unchanged86; AU P changed11; call-site return discarded at intersection"
+  },
+  {
+   "topic": "candidate downstream geometry",
+   "stages": "AV/AW/AX",
+   "status": "CLOSED_GEOMETRY_DIAGNOSTIC",
+   "key_result": "3 cell polygons changed/run; 20 cell areas; convex flips2 exact turn-sign; faceHealth fixed input 309/309"
+  },
+  {
+   "topic": "source-line / finite-segment semantics",
+   "stages": "AY/AZ/BA",
+   "status": "CLOSED_SEMANTICS",
+   "key_result": "AY BOTH86; AZ per-side BOTH53/SURV11/NEITHER22; BA support-line generation not finite segment predicate"
+  },
+  {
+   "topic": "creation provenance / identity graph",
+   "stages": "BB/BC/BD/BE/BF/BG/BH/BI",
+   "status": "CLOSED_IDENTITY_DIAGNOSTIC",
+   "key_result": "86/86 distinct creation identities; 22 identities/9 components; boundary partial; SF/CP occurrence closure"
+  },
+  {
+   "topic": "boundary correspondence / topology",
+   "stages": "BJ/BK/BL",
+   "status": "CLOSED_UNDER_RULE_SET_V1",
+   "key_result": "comp1/4 obstructed; comp3/9 evidence insufficient; topology equivalence not established"
+  },
+  {
+   "topic": "winner evidence / policy absence",
+   "stages": "BM/BN/BO",
+   "status": "NO_PROVEN_SEMANTIC_WINNER_NO_POLICY",
+   "key_result": "86/86 behavioral evidence; 0/86 semantic winner; 12 requirements/9 missing; 7 candidates none approved"
+  },
+  {
+   "topic": "policy-neutral fixture / independence",
+   "stages": "BP/BQ/BR/BS",
+   "status": "GEOMETRY_AND_INPUT_CONTRACT_CLOSED",
+   "key_result": "86 fixtures; exact_x reconstructed86; manifest49 all classified; C4 fixture-only; no semantic oracle"
+  }
+ ],
+ "package_status": "READY_FOR_POLICY_OWNER_REVIEW",
+ "not_ready_for": [
+  "policy approval",
+  "semantic oracle claim",
+  "topology equivalence",
+  "survivor/z winner",
+  "production fix"
+ ]
+}

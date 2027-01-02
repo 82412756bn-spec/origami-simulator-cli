@@ -1,0 +1,120 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "status": "READ_ONLY_DEPENDENCY_SEMANTICS_NOTE",
+ "source": "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+ "map_modified": false,
+ "decisions": [
+  {
+   "decision_id": "A1E-U02",
+   "formal_dependency_ids": [
+    "A1D-U07",
+    "A1E-U01"
+   ],
+   "formal_dependencies": [
+    {
+     "id": "A1D-U07",
+     "status": "OPEN",
+     "decision_question": "Approve partial-result business rules per command and per-artifact generation separation"
+    },
+    {
+     "id": "A1E-U01",
+     "status": "OPEN",
+     "decision_question": "Approve transport_status/execution_status/operation_status enum values and placement (top-level vs meta)"
+    }
+   ],
+   "semantic_associations": [
+    "A1D-U05 via U07/U01",
+    "A1D-U06 via U07",
+    "A1D-U01 via schema/version connotation? not a dependency in map"
+   ],
+   "notes": "Formal dependencies exactly A1D-U07 and A1E-U01; U05/U06 are upstream semantic context through formal deps, not additional formal dependency_ids."
+  },
+  {
+   "decision_id": "A1D-U07",
+   "formal_dependency_ids": [
+    "A1D-U05",
+    "A1D-U06"
+   ],
+   "formal_dependencies": [
+    {
+     "id": "A1D-U05",
+     "status": "OPEN",
+     "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values"
+    },
+    {
+     "id": "A1D-U06",
+     "status": "OPEN",
+     "decision_question": "Approve status/operation_status alias/rename policy (keep status required or deprecate)"
+    }
+   ],
+   "semantic_associations": [
+    "A1E-U01 (business rules inform status enum)",
+    "A1E-U02 (partial/error closure)"
+   ],
+   "notes": "U01/U02 are semantic consumers/dependents of U07 findings, not formal dependency_ids of U07."
+  },
+  {
+   "decision_id": "A1E-U01",
+   "formal_dependency_ids": [
+    "A1D-U05"
+   ],
+   "formal_dependencies": [
+    {
+     "id": "A1D-U05",
+     "status": "OPEN",
+     "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values"
+    }
+   ],
+   "semantic_associations": [
+    "A1D-U06 (status alias)",
+    "A1D-U07 (partial business rules)",
+    "A1E-U02 (partial/error invariant)"
+   ],
+   "notes": "CORRECTION: U01 original formal dependency_ids = [A1D-U05] only. U06/U07/U02 were listed in prior U01 audit as semantic associations; they must not be described as original formal dependencies without map change evidence."
+  },
+  {
+   "decision_id": "A1D-U05",
+   "formal_dependency_ids": [
+    "A1D-U01"
+   ],
+   "formal_dependencies": [],
+   "semantic_associations": [
+    "A1D-U06",
+    "A1D-U07",
+    "A1E-U01",
+    "A1E-U02"
+   ],
+   "notes": "no formal dependencies"
+  },
+  {
+   "decision_id": "A1D-U06",
+   "formal_dependency_ids": [
+    "A1D-U05"
+   ],
+   "formal_dependencies": [
+    {
+     "id": "A1D-U05",
+     "status": "OPEN",
+     "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values"
+    }
+   ],
+   "semantic_associations": [
+    "A1E-U01",
+    "A1D-U07"
+   ],
+   "notes": "formal dependency U05 only"
+  }
+ ],
+ "blocking_summary": {
+  "u02_formal_blockers": [
+   "A1D-U07 (OPEN/DEFER)",
+   "A1E-U01 (OPEN/DEFER)"
+  ],
+  "upstream_semantic_blockers": [
+   "A1D-U05 (OPEN/DEFER)",
+   "A1D-U06 (OPEN/DEFER)"
+  ],
+  "freeze_boundary": "FB-02 BLOCKED_PENDING_OWNER_DECISION",
+  "all_preserved_open": true
+ }
+}

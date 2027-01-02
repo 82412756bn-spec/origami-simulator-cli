@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BR/BR0",
+ "frozen_checks": {
+  "bq_partial_independence": true,
+  "bq_c4_gap": true,
+  "bp_fixtures_86": true,
+  "bp_no_winner_candidate": true,
+  "bm_winner_none": true,
+  "bn_policy_absent": true
+ },
+ "raw_event_seqs": 86,
+ "bq_exact_x_issue": {
+  "support_line_independently_reproducible": true,
+  "finite_segment_independently_reproducible": true,
+  "exact_x_independently_reproducible_from_raw_L_pair": false,
+  "exact_x_secondary_independently_reproducible": false,
+  "note": "Support-line and finite-segment classes recompute from raw L + candidate coords exactly (86/86). source_exact_x/exact-x secondary are sweep-support-context derived and do not match raw original-L line-pair intersections (0/86 exact; only 4/86 class match)."
+ }
+}

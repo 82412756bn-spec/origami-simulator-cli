@@ -1,0 +1,98 @@
+{
+ "phase": "M6-59-BS/BS3",
+ "candidate_adapters": [
+  {
+   "candidate": "C1",
+   "declared_inputs": "observed production behavior",
+   "actual_inputs": "constant SURVIVOR label",
+   "hidden_label_dependency": "production behavior only; not semantic oracle",
+   "independence_status": "OBSERVER_NOT_ORACLE",
+   "constant_check": true,
+   "metamorphic_relevant_test": "N/A observer"
+  },
+  {
+   "candidate": "C2",
+   "declared_inputs": "event fixture + policy params",
+   "actual_inputs": "none -> NULL",
+   "hidden_label_dependency": "none",
+   "independence_status": "NOT_EVALUABLE_NO_HIDDEN_INPUT",
+   "constant_check": true
+  },
+  {
+   "candidate": "C3",
+   "declared_inputs": "event fixture + policy params",
+   "actual_inputs": "none -> NULL",
+   "hidden_label_dependency": "none",
+   "independence_status": "NOT_EVALUABLE_NO_HIDDEN_INPUT",
+   "constant_check": true
+  },
+  {
+   "candidate": "C4",
+   "declared_inputs": [
+    "survivor_coord",
+    "z_coord",
+    "source_exact_x"
+   ],
+   "actual_inputs": "fixture-only contract adapter",
+   "hidden_label_dependency": "frozen BP implementation had undeclared AY flag dependency; contract adapter fixture-only removes it",
+   "independence_status": "FIXTURE_ONLY_CONTRACT_CLOSED",
+   "matches_bp": 86,
+   "perturb_stable": 86,
+   "relevant_flip_test": {
+    "source_x_0_5": "SURVIVOR",
+    "source_x_1_5": "Z",
+    "source_x_1_tie": "TIE"
+   }
+  },
+  {
+   "candidate": "C5",
+   "declared_inputs": [
+    "survivor_coord",
+    "z_coord"
+   ],
+   "actual_inputs": "raw coords fixture-only",
+   "hidden_label_dependency": "none",
+   "independence_status": "FIXTURE_ONLY_CONTRACT_CLOSED_HYPOTHETICAL",
+   "matches_bp": 86,
+   "perturb_stable": 86,
+   "relevant_flip_test": {
+    "original": "SURVIVOR",
+    "swapped_coords": "Z",
+    "source_x_perturbed": "SURVIVOR"
+   }
+  },
+  {
+   "candidate": "C6",
+   "declared_inputs": "event fixture",
+   "actual_inputs": "none -> AMBIGUOUS",
+   "hidden_label_dependency": "none",
+   "independence_status": "CONSTANT_FAIL_CLOSED_NOT_WINNER",
+   "constant_check": true
+  },
+  {
+   "candidate": "C7",
+   "declared_inputs": "event fixture + boundary evidence",
+   "actual_inputs": "none -> NULL/UNAVAILABLE",
+   "hidden_label_dependency": "none",
+   "independence_status": "CONSTANT_UNAVAILABLE",
+   "constant_check": true
+  }
+ ],
+ "frozen_bp_c4_uses_ay_flags": true,
+ "c4_fixture_only_matches_bp": true,
+ "c4_perturb_stable": true,
+ "c5_matches_bp": true,
+ "c5_perturb_stable": true,
+ "c4_relevant_flip": {
+  "source_x_0_5": "SURVIVOR",
+  "source_x_1_5": "Z",
+  "source_x_1_tie": "TIE"
+ },
+ "c5_relevant_flip": {
+  "original": "SURVIVOR",
+  "swapped_coords": "Z",
+  "source_x_perturbed": "SURVIVOR"
+ },
+ "no_winner_correct_approved_outputs": true,
+ "conclusions": "C1–C7 adapter independence/metamorphic audit complete: C4 contract adapter is fixture-only and reproduces 47/39 while perturbing irrelevant fields; frozen BP C4 implementation dependency on AY flags is flagged separately. C5 fixture-only raw-coordinate key invariant to irrelevant labels and responsive to coordinate flips. C1/C2/C3/C6/C7 are constant/observer adapters with no hidden label reads. No winner labels."
+}

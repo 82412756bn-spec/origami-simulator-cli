@@ -1,0 +1,51 @@
+{
+ "phase": "M6-59-AB/AB3",
+ "root_cause_counts_segment_events": {
+  "projection_outside_line_interval_within_eps": 20,
+  "near_coincident_vertex_assignment_difference": 8
+ },
+ "root_cause_counts_total_events": {
+  "projection_outside_line_interval_within_eps": 20,
+  "near_coincident_vertex_assignment_difference": 8,
+  "near_coincident_vertex_substitution_cell_boundary_mismatch": 2
+ },
+ "eps": {
+  "eps": 3.079568280461125e-8,
+  "eps_i": 22,
+  "min_line_length": 0.1291664555701122
+ },
+ "endpoint_distance_ratio_summary": {
+  "min": 0,
+  "max": 0.0316174092762705,
+  "count": 88,
+  "above_1_count": 0
+ },
+ "categories": {
+  "projection_outside_line_interval_within_eps": {
+   "count": 20,
+   "description": "production sweep/on_line includes an endpoint whose projection t lies just outside [0,1] while perpendicular distance < eps; independent predicate excludes by interval bound",
+   "correctness_decided": false
+  },
+  "near_coincident_vertex_assignment_difference": {
+   "count": 8,
+   "description": "production and independent reconstruction choose different near-coincident vertices/line assignments (e.g. 11006 vs 11007; 11078 vs 11080)",
+   "correctness_decided": false
+  },
+  "near_coincident_vertex_substitution_cell_boundary_mismatch": {
+   "count": 2,
+   "description": "cell boundary contradiction is explained by the same vertex substitution events, not a new geometry contradiction",
+   "correctness_decided": false
+  },
+  "raw_intersection_missing": {
+   "count": 0,
+   "description": "all differential endpoints remain present in Y3 snap clusters; no raw intersection event missing evidence found"
+  },
+  "snap_cluster_missing": {
+   "count": 0,
+   "description": "all referenced production/independent vertices have snap cluster provenance"
+  }
+ },
+ "all_segment_differences_event_level_localized": true,
+ "all_cell_mismatches_linked_to_segment_differences": true,
+ "conclusion": "All 28 segment differential events and 2 cell mismatches are localized to eps-boundary inclusion or near-coincident vertex assignment; correctness of production vs independent reconstruction remains unresolved for all events."
+}

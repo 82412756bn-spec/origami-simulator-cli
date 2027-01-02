@@ -1,0 +1,106 @@
+{
+ "phase": "M6-59-AU",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_75_OF_86",
+  "INSERTION_CATEGORY_CHANGED_13_OF_86",
+  "P_COORDS_CHANGED_11_OF_86",
+  "SP_SE_UNCHANGED_86_OF_86",
+  "FACE_CELL_SEMANTIC_CHANGE_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AU1 86 persistent runs status ok/applied/activeSet matched; base exact P/SP/SE",
+   "pass": true,
+   "detail": {
+    "status_ok": 86,
+    "applied": 86,
+    "active_set": 86
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AU2 P changed 11/86; SP/SE equal 86/86",
+   "pass": true,
+   "detail": {
+    "P_changed": 11,
+    "SP_eq": 86,
+    "SE_eq": 86
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AU2 event/removal order changed 75/86; insertion category sequence changed 13/86; insert count 18690 all",
+   "pass": true,
+   "detail": {
+    "rem": 75,
+    "cat": 13,
+    "ins": [
+     18690
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AU2 P differences all index 1959, index diff 1, max distance 7.667e-8",
+   "pass": true,
+   "detail": {
+    "first": [
+     1959
+    ],
+    "maxd": 7.667352498812746e-8
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AU2 removal length changed 11906->11907 in 5 events",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "id": "G6",
+   "criterion": "AU4 boundary: face/cell not proven; P changes require separate candidate-only face/cell diff",
+   "pass": true,
+   "detail": "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_AND_P_COORDS_11_OF_86_SP_SE_UNCHANGED_FACE_CELL_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G7",
+   "criterion": "AU5 next work explicit candidate face/cell diff + ordering/survivor + combined after adjudication",
+   "pass": true,
+   "detail": [
+    "candidate-only face/cell/geometry diff for the 11 P-changed persistent-tree runs",
+    "explicit ordering/equivalence/survivor semantic contract",
+    "combined trajectory tests only after single persistent-tree semantics are adjudicated"
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "AU6 approval status includes no production fix",
+   "pass": true,
+   "detail": "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_AND_P_COORDS_11_OF_86_SP_SE_UNCHANGED_FACE_CELL_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G9",
+   "criterion": "AU6 regression + G..AT frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

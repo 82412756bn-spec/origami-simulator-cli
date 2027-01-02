@@ -1,0 +1,145 @@
+{
+ "phase": "M6-59-O/O2",
+ "cases": [
+  {
+   "id": 1,
+   "name": "independent premise + FaceHealth -> reject",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true,
+   "basis": "N2 A explicit"
+  },
+  {
+   "id": 2,
+   "name": "generic premise + FaceHealth -> quarantine",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "N2 C explicit"
+  },
+  {
+   "id": 3,
+   "name": "premise valid + FaceHealth -> quarantine",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "N2 B explicit"
+  },
+  {
+   "id": 4,
+   "name": "topology pending + FaceHealth -> defer",
+   "expected": "defer",
+   "reference_decision": "defer",
+   "v2_decision": "defer",
+   "pass": true,
+   "basis": "precedence implementation: topology before health; N2 lacks explicit reject/quarantine-style audit for defer vs quarantine"
+  },
+  {
+   "id": 5,
+   "name": "independent geometry false + FaceHealth -> quarantine",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "FaceHealth invalid quarantine dominates geometry; N2 B/C health rule; explicit combination not separately stated"
+  },
+  {
+   "id": 6,
+   "name": "derived geometry + FaceHealth -> quarantine",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "N2 D explicit"
+  },
+  {
+   "id": 7,
+   "name": "shared underlying cause -> quarantine",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "N2 E explicit"
+  },
+  {
+   "id": 8,
+   "name": "causal unknown -> quarantine + tag",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true,
+   "basis": "N2 F explicit"
+  },
+  {
+   "id": 9,
+   "name": "ambiguous + FaceHealth valid -> review",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true,
+   "basis": "N1 P2-REV-01 / M4"
+  },
+  {
+   "id": 10,
+   "name": "strict-inside -> review",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true,
+   "basis": "N1 P2-REV-02"
+  },
+  {
+   "id": 11,
+   "name": "eps-sensitive -> review",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true,
+   "basis": "N1 P2-REV-01 / K3 eps audit"
+  },
+  {
+   "id": 12,
+   "name": "all exact valid -> admit_candidate",
+   "expected": "admit_candidate",
+   "reference_decision": "admit_candidate",
+   "v2_decision": "admit_candidate",
+   "pass": true,
+   "basis": "N1 P2-ADM-01 (shadow candidate only)"
+  },
+  {
+   "id": 13,
+   "name": "unknown label + other -> fail-closed review",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true,
+   "basis": "N1 fail-closed"
+  },
+  {
+   "id": 14,
+   "name": "missing provenance -> fail-closed",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true,
+   "basis": "N1 fail-closed"
+  }
+ ],
+ "summary": {
+  "total": 14,
+  "passed": 14,
+  "spec_ambiguity_cases": 2,
+  "precedence_order": [
+   "independent_premise_reject",
+   "topology_defer",
+   "facehealth_quarantine",
+   "independent_geometry_reject",
+   "ambiguous_eps_review",
+   "strict_inside_review",
+   "admit_candidate"
+  ]
+ }
+}

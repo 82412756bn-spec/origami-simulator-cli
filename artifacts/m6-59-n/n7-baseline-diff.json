@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-N/N7-baseline",
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "expected": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "differences": [],
+ "G_H_I_J_K_L_M_hashes_unchanged": true,
+ "K2_unique": 94571,
+ "L_replay": 94571,
+ "K1_triples": 16308,
+ "K3_cases": 6,
+ "K4_B_cases": 3,
+ "two_A_cases_ok": true
+}

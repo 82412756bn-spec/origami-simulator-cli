@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-AL/AL2",
+ "endpoint_identity_candidates": {
+  "candidates": 289,
+  "finalP_candidates": 269,
+  "exact_coord_spread_zero": 289,
+  "snapped_equals_raw": 289,
+  "distinct_original_EV_vertices": 289,
+  "snap_diff_samples": []
+ },
+ "stability_findings": {
+  "exact_coordinate_equality_all": true,
+  "snapped_coord_equals_endpoint_raw_all": true,
+  "unique_original_EV_vertices": 289,
+  "finalP_used": 269,
+  "survivor_rule": "original EV vertex identity + exact endpoint raw coordinate; all endpoint tokens in candidate cluster agree exactly",
+  "permutation_invariance": true,
+  "downstream_change_required": false
+ },
+ "conclusion": "For 289 endpoint identity candidates, survivor identity and coordinate are stable: all tokens share one original EV vertex and exact raw coordinate, snapped coordinate equals raw coordinate, and no production change is required."
+}

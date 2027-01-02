@@ -1,0 +1,165 @@
+{
+ "phase": "A1D-U05-VERIFICATION",
+ "decision_id": "A1D-U05",
+ "decision_status": "OPEN",
+ "open_entry_source": "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+ "open_entry": {
+  "decision_id": "A1D-U05",
+  "source_stage": "A1-D",
+  "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values",
+  "owner_role": "ARCHITECTURE_OWNER",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "TOP_LEVEL_TRANSPORT_EXECUTION_OPERATION_STATUS",
+   "PLACE_STATUSES_UNDER_META",
+   "HYBRID_REQUIRES_OWNER_DEFINITION"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Result",
+   "Adapter"
+  ],
+  "dependency_ids": [
+   "A1D-U01"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "three status dimensions principle"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "transport/execution/operation field freeze"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "verification_result": {
+  "recommendation": "DEFER",
+  "three_dimension_separation_principle_supported": true,
+  "sufficient_to_freeze_field_placement_or_enums": false,
+  "preliminary_field_placement_tendency": "TOP_LEVEL_TRANSPORT_EXECUTION_OPERATION_STATUS",
+  "preliminary_tendency_adopted": false,
+  "meta_option_assessment": "NOT_PREFERRED_BY_DESIGN_EVIDENCE",
+  "hybrid_option_assessment": "NOT_SUPPORTED_WITHOUT_NEED_EVIDENCE",
+  "rationale": "Adapter source analysis proves no current unified status mapping and multiple non-lossless legacy signals; A1-E matrix is structurally complete (63 combinations) but exact transport boundary, not_applicable/running scope, status alias, and partial/error rules remain OPEN; version dependency A1D-U01 also OPEN.",
+  "current_open_status_preserved": true,
+  "freeze_boundary_unchanged": "FB-02 BLOCKED_PENDING_OWNER_DECISION"
+ },
+ "evidence_summary": {
+  "matrix_rows": 63,
+  "matrix_status_counts": {
+   "INVALID": 20,
+   "VALID": 8,
+   "CONDITIONAL": 28,
+   "NOT_APPLICABLE": 7
+  },
+  "adapter_source_observations": [
+   {
+    "id": "ASM-01",
+    "status": "VERIFIED",
+    "finding": "None of the four adapters emits normalized transport_status / execution_status / operation_status fields."
+   },
+   {
+    "id": "ASM-02",
+    "status": "VERIFIED",
+    "finding": "REST legacy ok:true can coexist with CLI nonzero exitCode and even spawn exitCode -1; operation success cannot be derived from legacy ok."
+   },
+   {
+    "id": "ASM-03",
+    "status": "VERIFIED",
+    "finding": "MCP isError derives only from exitCode; no partial/transport/execution split."
+   },
+   {
+    "id": "ASM-04",
+    "status": "VERIFIED",
+    "finding": "CLI exitCode conflates failure and partial examples (deliver videoError retains SVG but exitCode=1); no structured status."
+   },
+   {
+    "id": "ASM-05",
+    "status": "VERIFIED",
+    "finding": "WS done means frame loop completion, not business operation success; error has no code or status enum."
+   },
+   {
+    "id": "ASM-06",
+    "status": "DESIGN_ONLY",
+    "finding": "A1-C/D/E candidate status model is not mapped to current adapters; no current code implements unified state mapping."
+   }
+  ],
+  "enum_inventory_candidate_only": true,
+  "no_current_adapter_emits_normalized_status": true,
+  "unresolved_status_items": 11
+ },
+ "affected_scopes": [
+  "Result",
+  "Adapter"
+ ],
+ "dependency_ids": [
+  "A1D-U01"
+ ],
+ "allowed_to_freeze_while_open": [
+  "three status dimensions principle"
+ ],
+ "forbidden_to_freeze_or_implement_while_open": [
+  "transport/execution/operation field freeze"
+ ],
+ "required_formal_evidence": [
+  "authenticated owner/role identity",
+  "selected option/decision record",
+  "rationale/scope/effective contract version",
+  "approval reference/audit record",
+  "explicit schema/protocol/implementation scope (no implicit grant)"
+ ],
+ "blocks_freeze_boundaries": [
+  "FB-02"
+ ],
+ "sources": {
+  "a1c": [
+   "artifacts/a1-command-contract-supplement/result-contract-invariants.md",
+   "artifacts/a1-command-contract-supplement/error-protocol-mapping.json"
+  ],
+  "a1d": [
+   "artifacts/a1-command-contract-reconciliation/result-schema-delta.json",
+   "artifacts/a1-command-contract-reconciliation/legacy-to-normalized-field-mapping.json"
+  ],
+  "a1e": [
+   "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+   "artifacts/a1-command-contract-invariants/result-artifact-invariants.md",
+   "artifacts/a1-command-contract-invariants/partial-and-error-semantics.md"
+  ],
+  "a1f": [
+   "artifacts/a1-command-contract-overall-review/state-and-error-review.md",
+   "artifacts/a1-command-contract-overall-review/review-decision.md"
+  ],
+  "a1g": [
+   "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+   "artifacts/a1-command-contract-freeze-readiness/freeze-scope-matrix.json"
+  ],
+  "source": [
+   "src/index.js",
+   "src/commands/pipeline.js",
+   "src/commands/deliver.js",
+   "src/api/server.js",
+   "src/mcp/server.js",
+   "src/api/ws-fold.js"
+  ]
+ },
+ "boundary": {
+  "no_src_changes": true,
+  "no_schema_changes": true,
+  "no_original_changes": true,
+  "no_implementation_authorization": true,
+  "m6_59_unchanged": true
+ }
+}

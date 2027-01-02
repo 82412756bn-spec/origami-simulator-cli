@@ -1,0 +1,43 @@
+{
+ "phase": "M6-59-AT/AT6",
+ "new_vertex_outcomes": 9,
+ "new_vertex_events": 8,
+ "new_vertex_P_SP_SE_equal": 9,
+ "line_endpoint_inserts": 1630,
+ "line_endpoint_merges": 1127,
+ "line_endpoint_new": 503,
+ "line_alt_equiv_events": 0,
+ "line_alt_order_tests_valid": 1127,
+ "line_alt_order_result_counts": {
+  "same_survivor": 7889
+ },
+ "approval_status": "NEW_VERTEX_CATEGORY_NO_P_SP_SE_CHANGE_LINE_ENDPOINT_CONSUMED_NO_OBSERVED_TARGET_CHANGE_NO_PRODUCTION_FIX_APPROVED",
+ "preserved_149": 149,
+ "r4_real_overlap": 20,
+ "r4_real_preserved": 20,
+ "r4_noise": 8,
+ "r4_noise_false_positive": 0,
+ "v_unresolved_identity_count": 144,
+ "v_unresolved_all_preserved": true,
+ "topology_pending_retained": 2,
+ "original_8_conflicts": 8,
+ "x_20_conflicts": 20,
+ "y_model_B_extra_4": 4,
+ "consistent_faces": 301,
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "p3_total": 94571,
+ "p3_decision_counts": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p3_decisions_unchanged": true,
+ "G_to_AS_hashes_unchanged": true,
+ "frozen_evidence_files_unchanged": true,
+ "v2_hash_unchanged": true,
+ "src_clean": true,
+ "no_production_changes": true
+}

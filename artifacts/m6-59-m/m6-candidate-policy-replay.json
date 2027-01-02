@@ -1,0 +1,29 @@
+{
+ "phase": "M6-59-M/M6",
+ "total_constraints": 94571,
+ "k2_decisions": {
+  "reject": 62565,
+  "review_required": 29856,
+  "defer": 2150
+ },
+ "l1_decisions": {
+  "reject": 64714,
+  "review_required": 9198,
+  "quarantine": 20658,
+  "defer": 1
+ },
+ "candidate_decisions": {
+  "reject": 60711,
+  "review_required": 9198,
+  "quarantine": 24660,
+  "defer": 2
+ },
+ "candidate_admit_count": 0,
+ "candidate_admit_production": false,
+ "unresolved_or_review_count": 9200,
+ "diff_k2_l1": {
+  "K2_review_vs_K5_quarantine_facehealth_ambiguous_priority": 20658,
+  "K2_defer_vs_K5_rule_catalog_decision(quarantine/reject)": 2149
+ },
+ "all_change_rows_recorded": true
+}

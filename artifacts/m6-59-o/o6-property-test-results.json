@@ -1,0 +1,83 @@
+{
+ "phase": "M6-59-O/O6-properties",
+ "total": 10,
+ "passed": 10,
+ "tests": [
+  {
+   "id": "P1",
+   "name": "repeat same input deterministic",
+   "pass": true
+  },
+  {
+   "id": "P2",
+   "name": "field/label order invariance",
+   "pass": true
+  },
+  {
+   "id": "P3",
+   "name": "rule version changes fingerprint",
+   "pass": true
+  },
+  {
+   "id": "P4",
+   "name": "delete provenance does not increase authority",
+   "pass": true,
+   "detail": {
+    "v2": "review_required",
+    "ref": "review_required"
+   }
+  },
+  {
+   "id": "P5",
+   "name": "delete exact proof does not upgrade to reject/admit",
+   "pass": true,
+   "detail": {
+    "v2": "review_required",
+    "ref": "review_required"
+   }
+  },
+  {
+   "id": "P6",
+   "name": "add ambiguous does not increase admission",
+   "pass": true,
+   "detail": {
+    "v2": "review_required",
+    "ref": "review_required"
+   }
+  },
+  {
+   "id": "P7",
+   "name": "add FaceHealth invalid does not treat geometry false as proven reject",
+   "pass": true,
+   "detail": {
+    "v2": "quarantine",
+    "ref": "quarantine"
+   }
+  },
+  {
+   "id": "P8",
+   "name": "duplicate root cause does not create extra independent counterexample",
+   "pass": true,
+   "detail": {
+    "causal": "shared_underlying_cause"
+   }
+  },
+  {
+   "id": "P9",
+   "name": "unknown input not default admit",
+   "pass": true,
+   "detail": {
+    "v2": "review_required",
+    "ref": "review_required"
+   }
+  },
+  {
+   "id": "P10",
+   "name": "eps context not erased and not auto-stable",
+   "pass": true,
+   "detail": {
+    "v2": "review_required"
+   }
+  }
+ ]
+}

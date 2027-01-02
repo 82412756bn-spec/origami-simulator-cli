@@ -1,0 +1,722 @@
+{
+ "phase": "M6-59-AM/AM2",
+ "event_summaries": [
+  {
+   "token": "I:37|31",
+   "source_pair": [
+    37,
+    31
+   ],
+   "exact_intersection": [
+    8660.003791301431,
+    8660.27843811572
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 27,
+   "production_finalPs": [
+    1961,
+    1960
+   ],
+   "event_mapping_status": "event_multiple_P_vertices_mapping_ambiguous",
+   "mapped_clusters": 2,
+   "unmapped_clusters": 0,
+   "source_line_presence": [
+    {
+     "p": 1961,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      0,
+      26,
+      30,
+      31,
+      33,
+      35,
+      37,
+      191,
+      192,
+      197,
+      198
+     ]
+    },
+    {
+     "p": 1960,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      0,
+      31,
+      37
+     ]
+    }
+   ],
+   "multi_P_comparisons": [
+    {
+     "p_a": 1961,
+     "p_b": 1960,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      3959
+     ],
+     "shared_SE_lines": [
+      0,
+      31,
+      37
+     ],
+     "shared_faces": [
+      15,
+      29,
+      51,
+      55,
+      57
+     ],
+     "shared_cells": [
+      10470,
+      10618
+     ],
+     "jaccard_SP": 0.09090909090909091,
+     "jaccard_lines": 0.2727272727272727,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:62|56",
+   "source_pair": [
+    62,
+    56
+   ],
+   "exact_intersection": [
+    6916.177001568223,
+    9087.172829536808
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 21,
+   "production_finalPs": [
+    8712,
+    8711
+   ],
+   "event_mapping_status": "event_multiple_P_vertices_mapping_ambiguous",
+   "mapped_clusters": 2,
+   "unmapped_clusters": 0,
+   "source_line_presence": [
+    {
+     "p": 8712,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      56,
+      58,
+      60,
+      62,
+      153,
+      154,
+      159,
+      160
+     ]
+    },
+    {
+     "p": 8711,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      56,
+      58,
+      60,
+      62,
+      154,
+      160
+     ]
+    }
+   ],
+   "multi_P_comparisons": [
+    {
+     "p_a": 8712,
+     "p_b": 8711,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      17403
+     ],
+     "shared_SE_lines": [
+      56,
+      58,
+      60,
+      62,
+      154,
+      160
+     ],
+     "shared_faces": [
+      24,
+      27,
+      36,
+      40,
+      45,
+      46,
+      61,
+      64
+     ],
+     "shared_cells": [
+      5764,
+      8923
+     ],
+     "jaccard_SP": 0.1111111111111111,
+     "jaccard_lines": 0.75,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:78|77",
+   "source_pair": [
+    78,
+    77
+   ],
+   "exact_intersection": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "cluster_count": 5,
+   "occurrence_count": 54,
+   "production_finalPs": [
+    11182,
+    11180,
+    11181
+   ],
+   "event_mapping_status": "event_multiple_P_vertices_mapping_ambiguous",
+   "mapped_clusters": 3,
+   "unmapped_clusters": 2,
+   "source_line_presence": [
+    {
+     "p": 11182,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      73,
+      74,
+      77,
+      78
+     ]
+    },
+    {
+     "p": 11181,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      73,
+      77,
+      78
+     ]
+    },
+    {
+     "p": 11180,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      77,
+      78
+     ]
+    }
+   ],
+   "multi_P_comparisons": [
+    {
+     "p_a": 11182,
+     "p_b": 11180,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [],
+     "shared_SE_lines": [
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485
+     ],
+     "jaccard_SP": 0,
+     "jaccard_lines": 0.5,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    },
+    {
+     "p_a": 11182,
+     "p_b": 11181,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      22225
+     ],
+     "shared_SE_lines": [
+      73,
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485,
+      9709
+     ],
+     "jaccard_SP": 0.25,
+     "jaccard_lines": 0.75,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    },
+    {
+     "p_a": 11180,
+     "p_b": 11181,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      22224
+     ],
+     "shared_SE_lines": [
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485,
+      10234
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 0.6666666666666666,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:247|246",
+   "source_pair": [
+    247,
+    246
+   ],
+   "exact_intersection": [
+    8452.520961661445,
+    9432.355883415967
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 11,
+   "production_finalPs": [
+    11165
+   ],
+   "event_mapping_status": "event_single_P_with_unused_occurrences",
+   "mapped_clusters": 1,
+   "unmapped_clusters": 1,
+   "source_line_presence": [
+    {
+     "p": 11165,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      135,
+      136,
+      246,
+      247
+     ]
+    }
+   ],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:673|783",
+   "source_pair": [
+    673,
+    783
+   ],
+   "exact_intersection": [
+    7221.356825263534,
+    9050.131571569924
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 88,
+   "production_finalPs": [
+    6372
+   ],
+   "event_mapping_status": "event_single_P_with_unused_occurrences",
+   "mapped_clusters": 1,
+   "unmapped_clusters": 1,
+   "source_line_presence": [
+    {
+     "p": 6372,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      670,
+      673,
+      782,
+      783
+     ]
+    }
+   ],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:26|35",
+   "source_pair": [
+    26,
+    35
+   ],
+   "exact_intersection": [
+    8660.003791291805,
+    8660.278438122303
+   ],
+   "cluster_count": 3,
+   "occurrence_count": 35,
+   "production_finalPs": [
+    1959
+   ],
+   "event_mapping_status": "event_single_P_with_unused_occurrences",
+   "mapped_clusters": 1,
+   "unmapped_clusters": 2,
+   "source_line_presence": [
+    {
+     "p": 1959,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      26,
+      35
+     ]
+    }
+   ],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:189|204",
+   "source_pair": [
+    189,
+    204
+   ],
+   "exact_intersection": [
+    9116.798308730415,
+    9637.391953322976
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 6,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 2,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:360|330",
+   "source_pair": [
+    360,
+    330
+   ],
+   "exact_intersection": [
+    8076.103366497071,
+    8954.571533727621
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 5,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 2,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:327|278",
+   "source_pair": [
+    327,
+    278
+   ],
+   "exact_intersection": [
+    8300.395962614735,
+    30956.74349373483
+   ],
+   "cluster_count": 3,
+   "occurrence_count": 14,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 3,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:191|139",
+   "source_pair": [
+    191,
+    139
+   ],
+   "exact_intersection": [
+    14441.723940743022,
+    30194.04361013975
+   ],
+   "cluster_count": 8,
+   "occurrence_count": 19,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 8,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:73|4",
+   "source_pair": [
+    73,
+    4
+   ],
+   "exact_intersection": [
+    6395.784100704119,
+    9967.779872869172
+   ],
+   "cluster_count": 4,
+   "occurrence_count": 40,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 4,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:252|258",
+   "source_pair": [
+    252,
+    258
+   ],
+   "exact_intersection": [
+    9528.99890609183,
+    9163.471012819717
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 2,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 2,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:2|276",
+   "source_pair": [
+    2,
+    276
+   ],
+   "exact_intersection": [
+    7475.31286267585,
+    10712.205010814107
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 30,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 2,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:3|2",
+   "source_pair": [
+    3,
+    2
+   ],
+   "exact_intersection": [
+    7990.433007859604,
+    9820.24999161218
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 36,
+   "production_finalPs": [
+    11308
+   ],
+   "event_mapping_status": "event_single_P_with_unused_occurrences",
+   "mapped_clusters": 1,
+   "unmapped_clusters": 1,
+   "source_line_presence": [
+    {
+     "p": 11308,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      2,
+      3
+     ]
+    }
+   ],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:206|188",
+   "source_pair": [
+    206,
+    188
+   ],
+   "exact_intersection": [
+    9284.95536010618,
+    9008.057758828012
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 2,
+   "production_finalPs": [
+    4312,
+    4313
+   ],
+   "event_mapping_status": "event_multiple_P_vertices_mapping_ambiguous",
+   "mapped_clusters": 2,
+   "unmapped_clusters": 0,
+   "source_line_presence": [
+    {
+     "p": 4312,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      188,
+      206
+     ]
+    },
+    {
+     "p": 4313,
+     "mode": "both_source_lines_incident",
+     "incident_lines": [
+      188,
+      206
+     ]
+    }
+   ],
+   "multi_P_comparisons": [
+    {
+     "p_a": 4312,
+     "p_b": 4313,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      8645
+     ],
+     "shared_SE_lines": [
+      188,
+      206
+     ],
+     "shared_faces": [
+      29,
+      34,
+      39,
+      93
+     ],
+     "shared_cells": [
+      155,
+      3147
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 1,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:255|261",
+   "source_pair": [
+    255,
+    261
+   ],
+   "exact_intersection": [
+    9746.094679062691,
+    9021.67420914673
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 5,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 2,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  },
+  {
+   "token": "I:175|214",
+   "source_pair": [
+    175,
+    214
+   ],
+   "exact_intersection": [
+    8787.675655565523,
+    9344.14104307156
+   ],
+   "cluster_count": 2,
+   "occurrence_count": 4,
+   "production_finalPs": [
+    11006,
+    11007
+   ],
+   "event_mapping_status": "event_multiple_P_vertices_mapping_ambiguous",
+   "mapped_clusters": 2,
+   "unmapped_clusters": 0,
+   "source_line_presence": [
+    {
+     "p": 11006,
+     "mode": "one_source_line_incident_alias_or_substitution",
+     "incident_lines": [
+      174,
+      214
+     ]
+    },
+    {
+     "p": 11007,
+     "mode": "one_source_line_incident_alias_or_substitution",
+     "incident_lines": [
+      174,
+      214
+     ]
+    }
+   ],
+   "multi_P_comparisons": [
+    {
+     "p_a": 11006,
+     "p_b": 11007,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      21897
+     ],
+     "shared_SE_lines": [
+      174,
+      214
+     ],
+     "shared_faces": [
+      28,
+      34,
+      37,
+      101
+     ],
+     "shared_cells": [
+      165,
+      1369
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 1,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:243|241",
+   "source_pair": [
+    243,
+    241
+   ],
+   "exact_intersection": [
+    -11362.594271790244,
+    20251.42345243074
+   ],
+   "cluster_count": 3,
+   "occurrence_count": 6,
+   "production_finalPs": [],
+   "event_mapping_status": "event_occurrences_unmapped_zero_P",
+   "mapped_clusters": 0,
+   "unmapped_clusters": 3,
+   "source_line_presence": [],
+   "multi_P_comparisons": []
+  }
+ ],
+ "layer_summary": {
+  "event_identity_layer": "18 unique source line-pair event identities (AI same_event tokens)",
+  "cluster_identity_layer": "50 snap clusters; multiple clusters per event are numerical occurrences split beyond eps",
+  "production_P_identity_layer": "15 production P vertices across 18 events; 9 events have 0 P, 4 have 1 P, 5 have multiple P",
+  "occurrence_to_P_mapping": "mapped occurrences are those in clusters with finalP non-null; unmapped occurrences have no production vertex identity"
+ },
+ "conclusion": "Occurrence → cluster → P mapping is one-to-many at cluster layer and partial at P layer; event identity does not determine a unique production P vertex."
+}

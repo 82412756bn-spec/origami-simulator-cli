@@ -1,0 +1,108 @@
+{
+ "phase": "M6-59-Q",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusion": "PRECEDENCE_PARTIALLY_CLOSED",
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "170 real cooccurrences all classified with exactly one primary",
+   "pass": true,
+   "detail": {
+    "geometry_derived_from_health": 14,
+    "causal_relation_unknown": 108,
+    "geometry_health_shared_cause": 48
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "independence checked per case with G4 pair evidence",
+   "pass": true,
+   "detail": {
+    "p1_b_170_cooccurrence_reproduced": true,
+    "exact_geometry_pair_exists_count": 170,
+    "shared_face_overlap_count": 170,
+    "independence_not_established_count": 108,
+    "shared_cause_count": 48,
+    "derived_count": 14,
+    "proof_insufficient_count": 0,
+    "metadata_incomplete_count": 0
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "derived/shared/unknown never counted as independent geometry",
+   "pass": true,
+   "detail": {
+    "geometry_derived_from_health": 14,
+    "causal_relation_unknown": 108,
+    "geometry_health_shared_cause": 48
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "three-layer semantics preserves geometry/FaceHealth/policy separation",
+   "pass": true,
+   "detail": {
+    "layers": 3,
+    "mapping": 6
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "zero real topology+FaceHealth sample recorded, not fabricated",
+   "pass": true,
+   "detail": {
+    "zero_sample": 0,
+    "topology_pending": 2
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "synthetic combinations clearly marked synthetic",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "id": "G7",
+   "criterion": "reference evaluator independent and deterministic",
+   "pass": true,
+   "detail": {
+    "total_tests": 14,
+    "failed": 0
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "unapproved precedence does not change existing decisions",
+   "pass": true,
+   "detail": {
+    "diff": 0,
+    "replayDecisions": {
+     "quarantine": 152,
+     "reject": 18
+    }
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "production baseline and frozen artifacts unchanged",
+   "pass": true,
+   "detail": {
+    "hash_changes": [],
+    "frozen_files": 238
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "all unresolved items have evidence gaps and follow-up conditions",
+   "pass": true,
+   "detail": [
+    "Q4-C5",
+    "Q4-C6",
+    "Q4-C8"
+   ]
+  }
+ ]
+}

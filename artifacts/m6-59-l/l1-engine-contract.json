@@ -1,0 +1,34 @@
+{
+ "phase": "M6-59-L/L1",
+ "engine": "shadow-policy-engine.js",
+ "pure": true,
+ "deterministic": true,
+ "rule_catalog_version": "rule-catalog-v1",
+ "outputs": [
+  "admit",
+  "reject",
+  "quarantine",
+  "defer",
+  "review_required"
+ ],
+ "required_output_fields": [
+  "decision_id",
+  "constraint_id",
+  "decision",
+  "policy_rule_id",
+  "policy_version",
+  "reason",
+  "proof_level",
+  "provenance",
+  "input_fingerprint",
+  "eps_context",
+  "matched_rules",
+  "conflict_resolution"
+ ],
+ "preserve_fields": [
+  "original_labels",
+  "primary_semantic",
+  "admission_class",
+  "formal_production_admission"
+ ]
+}

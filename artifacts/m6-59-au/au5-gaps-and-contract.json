@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-AU/AU5",
+ "confirmed": [
+  "86/86 persistent runs exact active set; P_changed 11, SP_se 86 equal",
+  "removal/event order changed 75/86; insertion category sequence changed 13/86; insertion count 18690 all",
+  "P changes localized to index 1959; max coordinate distance 7.667352498812746e-8"
+ ],
+ "not_proven": [
+  "face/cell geometry/incidence change from P coordinate differences",
+  "correctness of P representative choice",
+  "combined multi-decision persistent scenarios",
+  "production fix"
+ ],
+ "required_next_work": [
+  "candidate-only face/cell/geometry diff for the 11 P-changed persistent-tree runs",
+  "explicit ordering/equivalence/survivor semantic contract",
+  "combined trajectory tests only after single persistent-tree semantics are adjudicated"
+ ],
+ "approval_status": "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_AND_P_COORDS_11_OF_86_SP_SE_UNCHANGED_FACE_CELL_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+}

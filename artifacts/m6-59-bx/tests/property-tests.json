@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BX/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 BW gaps confirmed all3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 V21 depends_on version pin enforced",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 V21 transitive stale propagation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 V21 full reapproval clears stale",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 V21 shared dependency propagation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 V21 repeated supersession behavior",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 V21 replay deterministic equals state",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 V21 tampered ledger invalid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 production gates never auto-open",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 actual BU untouched/no real decisions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 G-BW frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 V21 entries15 after full reapproval",
+   "pass": true,
+   "detail": 15
+  },
+  {
+   "name": "P20 V21 superseded4 after reapproval",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

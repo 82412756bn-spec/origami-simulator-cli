@@ -1,0 +1,115 @@
+{
+ "phase": "M6-59-AY",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BOTH_CONFORMANT_86_OF_86_SOURCE_LINE_CONSTRAINT",
+  "EXACT_INTERSECTION_PROXIMITY_SPLIT_65_BOTH_11_SURV_10_Z",
+  "NO_SURVIVOR_Z_PRIMARY_CONSTRAINT_WINNER",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AY1 86 source contexts, exact x matches inserted 86/86, source line ids 2/3",
+   "pass": true,
+   "detail": {
+    "contexts": 86,
+    "lineCounts": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AY2 primary BOTH_CONFORMANT 86/86; no SUN/Z winner",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 86
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AY2 line max distances survivor 3.22e-9 / z 4.76e-9 (< eps 0.104/0.154 eps)",
+   "pass": true,
+   "detail": {
+    "s": 3.2229107789061895e-9,
+    "z": 4.756309606799522e-9,
+    "ratios": [
+     0.10465462965554381,
+     0.1544472852567285
+    ]
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AY2 secondary exact-x classes 65/11/10/0 and closer 47/39",
+   "pass": true,
+   "detail": {
+    "byNear": {
+     "Z_ONLY": 10,
+     "SURVIVOR_ONLY": 11,
+     "BOTH": 65
+    },
+    "closer": [
+     47,
+     39
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AY4 no unique geometric constraint conformant target; exact-x split not winner criterion",
+   "pass": true,
+   "detail": "BOTH_CONFORMANT_86_OF_86_SOURCE_LINE_CONSTRAINT_NO_SURVIVOR_Z_WINNER_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G6",
+   "criterion": "AY5 next work canonical/topological identity audit; no production change without contract",
+   "pass": true,
+   "detail": [
+    "separate canonical/topological identity and survivor policy audit",
+    "if needed, provenance adjudication for exact-x split without treating it as line constraint failure",
+    "no production change without explicit contract"
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "AY6 regression + G..AX frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "no production change; no fix",
+   "pass": true,
+   "detail": {
+    "src": "(clean)"
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "14/14"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "all source-line distances < eps for both survivor and z",
+   "pass": true,
+   "detail": {
+    "maxS": 3.2229107789061895e-9,
+    "maxZ": 4.756309606799522e-9
+   }
+  }
+ ]
+}

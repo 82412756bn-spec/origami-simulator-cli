@@ -1,0 +1,218 @@
+{
+ "phase": "M6-59-AH/unit",
+ "total": 23,
+ "passed": 23,
+ "tests": [
+  {
+   "name": "U1 18690 members / 11906 clusters",
+   "pass": true,
+   "detail": {
+    "m": 18690,
+    "c": 11906
+   }
+  },
+  {
+   "name": "U2 endpoint members 1630 intersection 17060",
+   "pass": true,
+   "detail": {
+    "clusters": 11906,
+    "members": 18690,
+    "endpoint_members": 1630,
+    "intersection_members": 17060,
+    "single_token_clusters": 11381,
+    "multi_token_clusters": 525,
+    "no_token_clusters": 0,
+    "endpoint_only_clusters": 289,
+    "intersection_only_clusters": 11403,
+    "mixed_clusters": 214,
+    "clusters_spread_gt_eps": 14,
+    "token_set_collision_clusters": 14,
+    "total_tokens": 13407,
+    "tokens_repeated_within_cluster": 2247,
+    "tokens_cross_cluster_collisions": 19,
+    "endpoint_token_cross_cluster_collisions": 0,
+    "intersection_token_cross_cluster_collisions": 19
+   }
+  },
+  {
+   "name": "U3 multi-token clusters 525 / single 11381",
+   "pass": true,
+   "detail": {
+    "multi": 525,
+    "single": 11381
+   }
+  },
+  {
+   "name": "U4 mixed clusters 214 / endpoint-only 289 / intersection-only 11403",
+   "pass": true,
+   "detail": {
+    "clusters": 11906,
+    "members": 18690,
+    "endpoint_members": 1630,
+    "intersection_members": 17060,
+    "single_token_clusters": 11381,
+    "multi_token_clusters": 525,
+    "no_token_clusters": 0,
+    "endpoint_only_clusters": 289,
+    "intersection_only_clusters": 11403,
+    "mixed_clusters": 214,
+    "clusters_spread_gt_eps": 14,
+    "token_set_collision_clusters": 14,
+    "total_tokens": 13407,
+    "tokens_repeated_within_cluster": 2247,
+    "tokens_cross_cluster_collisions": 19,
+    "endpoint_token_cross_cluster_collisions": 0,
+    "intersection_token_cross_cluster_collisions": 19
+   }
+  },
+  {
+   "name": "U5 spread>eps clusters 14",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "name": "U6 token set collisions recorded",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "name": "U7 endpoint token cross-cluster collisions 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U8 intersection token cross-cluster collisions 19",
+   "pass": true,
+   "detail": 19
+  },
+  {
+   "name": "U9 collision token affected clusters recorded",
+   "pass": true,
+   "detail": 50
+  },
+  {
+   "name": "U10 repeated token members clusters recorded",
+   "pass": true,
+   "detail": 2187
+  },
+  {
+   "name": "U11 E1 endpoint identity conditionally proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 E2 intersection identity insufficient",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 E4 pairwise epsilon merge insufficient (AF86/75k)",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 production survivor endpoint483 / intersection10850",
+   "pass": true,
+   "detail": {
+    "finalPClusters": 11333,
+    "productionSurvivorEndpoint": 483,
+    "productionSurvivorIntersection": 10850,
+    "productionSurvivorUnmatched": 0
+   }
+  },
+  {
+   "name": "U15 survivor candidate rules changed counts recorded",
+   "pass": true,
+   "detail": {
+    "endpoint_first_token": {
+     "changed": 900,
+     "chosenEndpoint": 483,
+     "chosenIntersection": 10850
+    },
+    "min_token": {
+     "changed": 900,
+     "chosenEndpoint": 483,
+     "chosenIntersection": 10850
+    },
+    "min_coordinate": {
+     "changed": 1043,
+     "chosenEndpoint": 339,
+     "chosenIntersection": 10994
+    }
+   }
+  },
+  {
+   "name": "U16 endpoint-first vs min_token relationship",
+   "pass": true,
+   "detail": {
+    "e": {
+     "changed": 900,
+     "chosenEndpoint": 483,
+     "chosenIntersection": 10850
+    },
+    "t": {
+     "changed": 900,
+     "chosenEndpoint": 483,
+     "chosenIntersection": 10850
+    }
+   }
+  },
+  {
+   "name": "U17 downstream impact of changed survivors recorded",
+   "pass": true,
+   "detail": {
+    "endpoint_first_token": {
+     "changed_finalP_clusters": 900,
+     "affected_unique_SP_segments": 3432,
+     "affected_unique_faces": 304
+    },
+    "min_token": {
+     "changed_finalP_clusters": 900,
+     "affected_unique_SP_segments": 3432,
+     "affected_unique_faces": 304
+    },
+    "min_coordinate": {
+     "changed_finalP_clusters": 1043,
+     "affected_unique_SP_segments": 3935,
+     "affected_unique_faces": 308
+    }
+   }
+  },
+  {
+   "name": "U18 AH5 status partial/fail-closed",
+   "pass": true,
+   "detail": "CANONICAL_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED"
+  },
+  {
+   "name": "U19 AH5 intersection identity unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 G-AG frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U23 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

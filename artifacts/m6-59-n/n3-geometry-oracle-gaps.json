@@ -1,0 +1,33 @@
+{
+ "phase": "M6-59-N/N3-geometry-gaps",
+ "gaps": [
+  {
+   "id": "GEO-GAP-01",
+   "issue": "self-intersect faces have no exact FaceRelation",
+   "affected_constraints": 65926,
+   "required": "exact simple-polygon decomposition/repair with area/topology consistency",
+   "blocks": "geometry exact proof for self-intersect pair"
+  },
+  {
+   "id": "GEO-GAP-02",
+   "issue": "folded-area-inconsistent faces 549 (area non-conservation)",
+   "required": "validate unit/triangulation/self-intersect area definition",
+   "affects_faces": 549
+  },
+  {
+   "id": "GEO-GAP-03",
+   "issue": "eps-sensitive edge-face classification (flat_crane)",
+   "required": "independent eps/precision analysis"
+  },
+  {
+   "id": "GEO-GAP-04",
+   "issue": "boundary-touch vs endpoint-touch vs collinear semantics",
+   "required": "type-specific exact geometric semantics"
+  },
+  {
+   "id": "GEO-GAP-05",
+   "issue": "causal separation geometry invalid vs FaceHealth invalid (467 unknown)",
+   "required": "per-record face/cell evidence not label co-occurrence"
+  }
+ ]
+}

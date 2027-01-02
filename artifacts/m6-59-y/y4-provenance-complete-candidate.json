@@ -1,0 +1,37 @@
+{
+ "phase": "M6-59-Y/Y4",
+ "candidate_module": "prototype/provenance-planarize-candidate.js",
+ "views": {
+  "aggregated_view": {
+   "rows": 22489,
+   "P_count": 11333,
+   "SP_equal_production": true,
+   "SE_equal_production": true,
+   "sf_union_mismatch_count": 0
+  },
+  "provenance_leaf_view": {
+   "rows": 22489,
+   "total_leaves": 22560,
+   "leaves_with_clipped_interval": 22560,
+   "file": "y4-provenance-leaf-view.jsonl"
+  }
+ },
+ "bidirectional_maps": {
+  "sp_to_se_complete": true,
+  "se_to_sp_complete": true,
+  "sp_count": 22489,
+  "se_entries": 22560,
+  "sf_union_matches_production_all": true
+ },
+ "provenance_completeness": {
+  "original_edge_identity_preserved": true,
+  "snap_cluster_identity_preserved": true,
+  "clipped_interval_traceable": true,
+  "raw_intersection_provenance_traceable": true,
+  "ef_incidence_bidirectional": true,
+  "sp_se_bidirectional": true,
+  "unsnapped_geometry_reversible": false,
+  "unsnapped_reversibility_note": "Candidate records every observed snap/clip/intersection decision, but unsnapped geometry is not claimed reversible; original pre-snap topology is represented only by recorded provenance."
+ },
+ "note": "Two views are mutually mappable: aggregated view matches production SP/SE/SF union; leaf view preserves line identity, clipped interval and EF incidence."
+}

@@ -1,0 +1,159 @@
+{
+ "phase": "M6-59-BQ/BQ1",
+ "eps": 3.079568280461125e-8,
+ "raw_inputs": "production c.L line segments + survivor/z coordinates + source_line_ids; independent of AY/AZ labels",
+ "support_line_recomputed_match": 86,
+ "finite_segment_per_side_recomputed_match": 86,
+ "exact_x_raw_line_pair_match": 0,
+ "exact_x_secondary_class_match": 4,
+ "max_raw_vs_source_x_distance": 0.000005575515385084204,
+ "exact_diff_samples": [
+  {
+   "seq": 1858,
+   "raw_vs_source_distance": 2.875550881482515e-8,
+   "source_x": [
+    6916.177001583965,
+    9087.172829508212
+   ],
+   "raw_line_pair_intersection": [
+    6916.177001570724,
+    9087.172829533738
+   ],
+   "raw_class": "SURVIVOR_ONLY",
+   "ay_class": "Z_ONLY"
+  },
+  {
+   "seq": 2054,
+   "raw_vs_source_distance": 2.875550881482515e-8,
+   "source_x": [
+    6916.177001583965,
+    9087.172829508212
+   ],
+   "raw_line_pair_intersection": [
+    6916.177001570724,
+    9087.172829533738
+   ],
+   "raw_class": "SURVIVOR_ONLY",
+   "ay_class": "Z_ONLY"
+  },
+  {
+   "seq": 2746,
+   "raw_vs_source_distance": 2.8217747357097395e-8,
+   "source_x": [
+    6916.177001581834,
+    9087.1728295078
+   ],
+   "raw_line_pair_intersection": [
+    6916.177001570724,
+    9087.172829533738
+   ],
+   "raw_class": "SURVIVOR_ONLY",
+   "ay_class": "Z_ONLY"
+  },
+  {
+   "seq": 3446,
+   "raw_vs_source_distance": 0.000005541295663584535,
+   "source_x": [
+    8660.003796079207,
+    8660.27843535623
+   ],
+   "raw_line_pair_intersection": [
+    8660.003791280631,
+    8660.278438127443
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "SURVIVOR_ONLY"
+  },
+  {
+   "seq": 3451,
+   "raw_vs_source_distance": 0.000005520069880313372,
+   "source_x": [
+    8660.003796060188,
+    8660.278435365739
+   ],
+   "raw_line_pair_intersection": [
+    8660.003791280631,
+    8660.278438127443
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "Z_ONLY"
+  },
+  {
+   "seq": 3516,
+   "raw_vs_source_distance": 0.000005530682734976351,
+   "source_x": [
+    8660.003796069697,
+    8660.278435360984
+   ],
+   "raw_line_pair_intersection": [
+    8660.003791280631,
+    8660.278438127443
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "BOTH"
+  },
+  {
+   "seq": 3537,
+   "raw_vs_source_distance": 0.000005541295663584535,
+   "source_x": [
+    8660.003796079207,
+    8660.27843535623
+   ],
+   "raw_line_pair_intersection": [
+    8660.003791280631,
+    8660.278438127443
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "SURVIVOR_ONLY"
+  },
+  {
+   "seq": 4225,
+   "raw_vs_source_distance": 2.8217747357097395e-8,
+   "source_x": [
+    6916.177001581834,
+    9087.1728295078
+   ],
+   "raw_line_pair_intersection": [
+    6916.177001570724,
+    9087.172829533738
+   ],
+   "raw_class": "Z_ONLY",
+   "ay_class": "SURVIVOR_ONLY"
+  },
+  {
+   "seq": 4245,
+   "raw_vs_source_distance": 2.7120833315818075e-7,
+   "source_x": [
+    9116.798308745658,
+    9637.391953263616
+   ],
+   "raw_line_pair_intersection": [
+    9116.79830868013,
+    9637.391953526789
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "BOTH"
+  },
+  {
+   "seq": 4334,
+   "raw_vs_source_distance": 0.000005575515385084204,
+   "source_x": [
+    8660.003796107738,
+    8660.278435337208
+   ],
+   "raw_line_pair_intersection": [
+    8660.003791280631,
+    8660.278438127443
+   ],
+   "raw_class": "NEITHER",
+   "ay_class": "SURVIVOR_ONLY"
+  }
+ ],
+ "result": {
+  "support_line_independently_reproducible": true,
+  "finite_segment_independently_reproducible": true,
+  "exact_x_independently_reproducible_from_raw_L_pair": false,
+  "exact_x_secondary_independently_reproducible": false,
+  "note": "Support-line and finite-segment classes recompute from raw L + candidate coords exactly (86/86). source_exact_x/exact-x secondary are sweep-support-context derived and do not match raw original-L line-pair intersections (0/86 exact; only 4/86 class match)."
+ }
+}

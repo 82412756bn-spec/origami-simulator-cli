@@ -1,0 +1,235 @@
+{
+ "phase": "M6-59-AG/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 current point_comp equality non-transitive",
+   "pass": true,
+   "detail": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     2.7716114524150127e-8,
+     0
+    ],
+    "C": [
+     5.5432229048300254e-8,
+     0
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "violated": true
+   }
+  },
+  {
+   "name": "U2 point_comp+id tiebreak ordering cycle counterexample",
+   "pass": true,
+   "detail": {
+    "X": {
+     "id": 1,
+     "coord": [
+      2.7716114524150127e-8,
+      0
+     ]
+    },
+    "Y": {
+     "id": 2,
+     "coord": [
+      0,
+      0
+     ]
+    },
+    "Z": {
+     "id": 3,
+     "coord": [
+      -2.7716114524150127e-8,
+      0
+     ]
+    },
+    "cmp_XY": -1,
+    "cmp_YZ": -1,
+    "cmp_ZX": -1,
+    "note": "X<Y and Y<Z (by id tie-break) while Z<X by primary coordinate -> ordering transitivity violates if coords saturate chain, demonstrating tie-break is not a fix by itself",
+    "violated": true
+   }
+  },
+  {
+   "name": "U3 exact coordinate order sample strict total",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 AG2 four order candidates evaluated",
+   "pass": true,
+   "detail": [
+    "O1_current_point_comp",
+    "O2_point_comp_plus_id_tiebreak",
+    "O3_exact_coordinate_order",
+    "O4_grid_bucket_order"
+   ]
+  },
+  {
+   "name": "U5 AG2 exact order independent of eps merge",
+   "pass": true,
+   "detail": {
+    "definition": "exact (y,x) lexicographic then canonical id; no epsilon equivalence",
+    "strict_weak_order": true,
+    "total_order": true,
+    "eps_merge_entangled": false,
+    "permutation_invariant_guaranteed": true,
+    "sample_pair_checks_passed": true,
+    "verdict": "valid total order candidate; eps merge must be a separate explicit operation and representative separate"
+   }
+  },
+  {
+   "name": "U6 AG2 current order not total/permutation invariant",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 AG3 closure components 11889 vs production 11906",
+   "pass": true,
+   "detail": {
+    "closure": 11889,
+    "prod": 11906
+   }
+  },
+  {
+   "name": "U8 AG3 closure max size 160 vs production max 151",
+   "pass": true,
+   "detail": {
+    "closure": 160,
+    "prod": 151
+   }
+  },
+  {
+   "name": "U9 AG3 closure multi-cluster overmerge recorded",
+   "pass": true,
+   "detail": {
+    "comps": 11,
+    "clusters": 28,
+    "points": 468
+   }
+  },
+  {
+   "name": "U10 AG3 grid buckets 11955 vs production 11906",
+   "pass": true,
+   "detail": {
+    "buckets": 11955,
+    "prod": 11906
+   }
+  },
+  {
+   "name": "U11 AG3 grid bucket boundary artifacts recorded",
+   "pass": true,
+   "detail": {
+    "multiBucket": 8,
+    "split": 45
+   }
+  },
+  {
+   "name": "U12 AG3 no merge candidate approved equivalent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 AG4 min_coord changes 42 / min_id changes 24",
+   "pass": true,
+   "detail": {
+    "R1_current_path_survivor": {
+     "changed_vs_current": 0,
+     "deterministic_for_fixed_tree": true,
+     "permutation_invariant": false
+    },
+    "R2_min_coordinate_lex": {
+     "changed_vs_current": 42,
+     "deterministic": true,
+     "permutation_invariant": true,
+     "depends_on_vertex_id": false
+    },
+    "R3_min_vertex_id": {
+     "changed_vs_current": 24,
+     "deterministic": true,
+     "permutation_invariant": false,
+     "note": "vertex id is assigned by discovery/insertion order, so min_id can still be construction-order dependent unless ids are canonical provenance ids"
+    }
+   }
+  },
+  {
+   "name": "U14 AG4 downstream changed events/survivors recorded",
+   "pass": true,
+   "detail": {
+    "changed_events_min_coord": 18,
+    "changed_events_min_id": 4,
+    "current_survivor_used_events": 33,
+    "changed_downstream_survivors": 2
+   }
+  },
+  {
+   "name": "U15 AG4 min_id not provenance-stable",
+   "pass": true,
+   "detail": {
+    "changed_vs_current": 24,
+    "deterministic": true,
+    "permutation_invariant": false,
+    "note": "vertex id is assigned by discovery/insertion order, so min_id can still be construction-order dependent unless ids are canonical provenance ids"
+   }
+  },
+  {
+   "name": "U16 AG5 separation layers 3 explicit",
+   "pass": true,
+   "detail": [
+    "layer_1_order_relation",
+    "layer_2_geometric_merge_relation",
+    "layer_3_representative_selection"
+   ]
+  },
+  {
+   "name": "U17 AG5 approval unresolved/fix not approved",
+   "pass": true,
+   "detail": "SEMANTICS_UNRESOLVED_FIX_NOT_APPROVED"
+  },
+  {
+   "name": "U18 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-AF frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 responsibility conflation evidence uses AF 86/33/5",
+   "pass": true,
+   "detail": {
+    "af_non_transitive_merge_events": 86,
+    "af_survivor_in_final_P_events": 33,
+    "af_downstream_used_survivors": 5,
+    "af_downstream_unique_SP": 19,
+    "af_downstream_unique_faces": 20,
+    "formal_point_comp_nontransitive": true
+   }
+  }
+ ]
+}

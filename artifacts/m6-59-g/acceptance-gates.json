@@ -1,0 +1,109 @@
+{
+ "phase": "M6-59-G/gates",
+ "generated_at_utc": "2026-12-30T01:51:07.008Z",
+ "checks": {
+  "1_shadow_pipeline_end_to_end": {
+   "pass": true,
+   "module_contract_tests": "7/7",
+   "per_case_count": 33
+  },
+  "2_GCVR_consistent_in_chain": {
+   "pass": true,
+   "transition_tests": "11/11",
+   "core_BF_total": 132437,
+   "pending_total": 72,
+   "quarantine_total": 68908
+  },
+  "3_R4_region_coverage_proven": {
+   "pass": true,
+   "coverage_counts": {
+    "full_coverage": 72
+   },
+   "full_coverage": 72,
+   "partial": 0,
+   "ambiguous": 0,
+   "no_coverage": 0
+  },
+  "4_R5_classification_stable": {
+   "pass": true,
+   "reproduced": 40,
+   "total": 40,
+   "mismatches": 0
+  },
+  "5_constraint_no_silent_skip": {
+   "pass": true,
+   "considered": 265921,
+   "accepted": 165439,
+   "blocked": 100482,
+   "blocked_by_reason": {
+    "premise_invalid": 63951,
+    "premise_needs_review_strict_inside": 10509,
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 110957,
+    "premise_needs_review_ambiguous": 4499,
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)": 999,
+    "required_pair_quarantine:boundary-touch": 177,
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 3697,
+    "premise_invalid_non_collinear_edges": 245,
+    "required_pair_quarantine:ambiguous": 4779,
+    "required_pair_quarantine:degenerate-contact": 2608,
+    "premise_invalid_non_unique_quad": 166,
+    "required_pair_not_variable:relation:self": 100,
+    "required_pair_quarantine:zero-area-face": 4480,
+    "required_pair_V_topology_pending:cell_support_absent": 2
+   }
+  },
+  "6_solver_status_explainable": {
+   "pass": true,
+   "status_counts": {
+    "contradiction": 2,
+    "solved": 10,
+    "no_constraints": 4,
+    "incomplete": 8,
+    "complexity_exceeded": 9
+   },
+   "illegal_assigned_pairs": 0,
+   "status_category_tests": {
+    "solved": {
+     "pass": true,
+     "detail": {
+      "ok": true,
+      "components": 1,
+      "solutions": [
+       1,
+       1
+      ]
+     },
+     "initial_assignment_passed": true
+    },
+    "contradiction": {
+     "pass": true,
+     "detail": [
+      1,
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    },
+    "incomplete": {
+     "pass": true,
+     "note": "represented by cases with blocked/unresolved constraints or solver_exception -> status incomplete; see g5 per_case/status_counts"
+    },
+    "complexity_exceeded": {
+     "pass": true,
+     "note": "budget guard in corpus loop: max BF 5000 / accepted 5000 / trans triples 200000; status recorded when exceeded"
+    }
+   }
+  },
+  "7_production_unchanged": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

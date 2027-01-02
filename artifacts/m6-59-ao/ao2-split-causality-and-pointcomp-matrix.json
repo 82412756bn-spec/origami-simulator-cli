@@ -1,0 +1,660 @@
+{
+ "phase": "M6-59-AO/AO2",
+ "events": [
+  {
+   "event_index": 0,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "source_pair_label": "175|214"
+  },
+  {
+   "event_index": 1,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655570181,
+    9344.141043070184
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "source_pair_label": "175|214"
+  },
+  {
+   "event_index": 2,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655565741,
+    9344.141043070924
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "source_pair_label": "175|214"
+  },
+  {
+   "event_index": 3,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "source_pair_label": "175|214"
+  },
+  {
+   "event_index": 4,
+   "left_lines": [
+    174
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655596346,
+    9344.141043062566
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "source_pair_label": "174|214"
+  },
+  {
+   "event_index": 5,
+   "left_lines": [
+    174
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655599305,
+    9344.141043062566
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "source_pair_label": "174|214"
+  },
+  {
+   "event_index": 6,
+   "left_lines": [
+    214
+   ],
+   "right_lines": [
+    174
+   ],
+   "raw_point": [
+    8787.675655602265,
+    9344.141043061085
+   ],
+   "action": "skip_behind_within_eps",
+   "target_canonical_vertex": null,
+   "target_finalP": null,
+   "target_snapped_coord": null,
+   "source_pair_label": "214|174"
+  }
+ ],
+ "event_causality": [
+  {
+   "event_index": 0,
+   "source_pair_label": "175|214",
+   "raw_point": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "point_comp_to_first_event": 0,
+   "point_comp_to_11503_seed_event": -1
+  },
+  {
+   "event_index": 1,
+   "source_pair_label": "175|214",
+   "raw_point": [
+    8787.675655570181,
+    9344.141043070184
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "point_comp_to_first_event": 0,
+   "point_comp_to_11503_seed_event": -1
+  },
+  {
+   "event_index": 2,
+   "source_pair_label": "175|214",
+   "raw_point": [
+    8787.675655565741,
+    9344.141043070924
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_finalP": 11006,
+   "point_comp_to_first_event": 0,
+   "point_comp_to_11503_seed_event": -1
+  },
+  {
+   "event_index": 3,
+   "source_pair_label": "175|214",
+   "raw_point": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "point_comp_to_first_event": 1,
+   "point_comp_to_11503_seed_event": 0
+  },
+  {
+   "event_index": 4,
+   "source_pair_label": "174|214",
+   "raw_point": [
+    8787.675655596346,
+    9344.141043062566
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "point_comp_to_first_event": 1,
+   "point_comp_to_11503_seed_event": 0
+  },
+  {
+   "event_index": 5,
+   "source_pair_label": "174|214",
+   "raw_point": [
+    8787.675655599305,
+    9344.141043062566
+   ],
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_finalP": 11007,
+   "point_comp_to_first_event": 1,
+   "point_comp_to_11503_seed_event": 0
+  },
+  {
+   "event_index": 6,
+   "source_pair_label": "214|174",
+   "raw_point": [
+    8787.675655602265,
+    9344.141043061085
+   ],
+   "action": "skip_behind_within_eps",
+   "target_canonical_vertex": null,
+   "target_finalP": null,
+   "point_comp_to_first_event": 1,
+   "point_comp_to_11503_seed_event": 0
+  }
+ ],
+ "pair_matrix": [
+  {
+   "i": 0,
+   "j": 1,
+   "dx": 7.399648893624544e-9,
+   "dy": -1.1095835361629725e-9,
+   "distance": 7.482377922334775e-9,
+   "distance_over_eps": 0.24296840468867234,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 0,
+   "j": 2,
+   "dx": 2.9594957595691085e-9,
+   "dy": -3.6925484891980886e-10,
+   "distance": 2.982442672434514e-9,
+   "distance_over_eps": 0.0968461290940408,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 0,
+   "j": 3,
+   "dx": 3.8475263863801956e-8,
+   "dy": -9.618815965950489e-9,
+   "distance": 3.9659394220991436e-8,
+   "distance_over_eps": 1.287823181990073,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 0,
+   "j": 4,
+   "dx": 3.3563992474228144e-8,
+   "dy": -8.72751115821302e-9,
+   "distance": 3.468012459358784e-8,
+   "distance_over_eps": 1.1261359202074566,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 0,
+   "j": 5,
+   "dx": 3.652348823379725e-8,
+   "dy": -8.72751115821302e-9,
+   "distance": 3.7551759529761845e-8,
+   "distance_over_eps": 1.2193838911777257,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 0,
+   "j": 6,
+   "dx": 3.948298399336636e-8,
+   "dy": -1.0208168532699347e-8,
+   "distance": 4.0781279158609255e-8,
+   "distance_over_eps": 1.324253123963947,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 1,
+   "j": 2,
+   "dx": -4.440153134055436e-9,
+   "dy": 7.403286872431636e-10,
+   "distance": 4.501449368705316e-9,
+   "distance_over_eps": 0.1461714421877109,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 1,
+   "j": 3,
+   "dx": 3.107561497017741e-8,
+   "dy": -8.509232429787517e-9,
+   "distance": 3.221957296921953e-8,
+   "distance_over_eps": 1.0462366810842418,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 1,
+   "j": 4,
+   "dx": 2.61643435806036e-8,
+   "dy": -7.617927622050047e-9,
+   "distance": 2.7250792580375822e-8,
+   "distance_over_eps": 0.8848900267376235,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 1,
+   "j": 5,
+   "dx": 2.9123839340172708e-8,
+   "dy": -7.617927622050047e-9,
+   "distance": 3.0103668201184125e-8,
+   "distance_over_eps": 0.9775288436428659,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 1,
+   "j": 6,
+   "dx": 3.2083335099741817e-8,
+   "dy": -9.098584996536374e-9,
+   "distance": 3.3348532802231673e-8,
+   "distance_over_eps": 1.0828963596559114,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 2,
+   "j": 3,
+   "dx": 3.551576810423285e-8,
+   "dy": -9.24956111703068e-9,
+   "distance": 3.670046545878307e-8,
+   "distance_over_eps": 1.1917405985649279,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 2,
+   "j": 4,
+   "dx": 3.0604496714659035e-8,
+   "dy": -8.35825630929321e-9,
+   "distance": 3.172531588005729e-8,
+   "distance_over_eps": 1.030187123349213,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 2,
+   "j": 5,
+   "dx": 3.3563992474228144e-8,
+   "dy": -8.35825630929321e-9,
+   "distance": 3.458904507704547e-8,
+   "distance_over_eps": 1.1231783784922675,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 2,
+   "j": 6,
+   "dx": 3.652348823379725e-8,
+   "dy": -9.838913683779538e-9,
+   "distance": 3.7825512755826465e-8,
+   "distance_over_eps": 1.2282732289398235,
+   "abs_dx_gt_eps": true,
+   "abs_dy_gt_eps": false,
+   "point_comp": -1,
+   "box_class": "ordered_by_x_gap_gt_eps"
+  },
+  {
+   "i": 3,
+   "j": 4,
+   "dx": -4.9112713895738125e-9,
+   "dy": 8.913048077374697e-10,
+   "distance": 4.9914938567869856e-9,
+   "distance_over_eps": 0.1620842079864381,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 3,
+   "j": 5,
+   "dx": -1.951775630004704e-9,
+   "dy": 8.913048077374697e-10,
+   "distance": 2.145658959428592e-9,
+   "distance_over_eps": 0.06967401804474059,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 3,
+   "j": 6,
+   "dx": 1.0077201295644045e-9,
+   "dy": -5.893525667488575e-10,
+   "distance": 1.1674058023938234e-9,
+   "distance_over_eps": 0.037908099320305366,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 4,
+   "j": 5,
+   "dx": 2.9594957595691085e-9,
+   "dy": 0,
+   "distance": 2.9594957595691085e-9,
+   "distance_over_eps": 0.0961009950110917,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 4,
+   "j": 6,
+   "dx": 5.918991519138217e-9,
+   "dy": -1.4806573744863272e-9,
+   "distance": 6.101377456300411e-9,
+   "distance_over_eps": 0.19812444150083303,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  },
+  {
+   "i": 5,
+   "j": 6,
+   "dx": 2.9594957595691085e-9,
+   "dy": -1.4806573744863272e-9,
+   "distance": 3.3092236871399725e-9,
+   "distance_over_eps": 0.1074573896651663,
+   "abs_dx_gt_eps": false,
+   "abs_dy_gt_eps": false,
+   "point_comp": 0,
+   "box_class": "point_comp_equal_epsilon_box"
+  }
+ ],
+ "actual_non_transitive_triples": [
+  {
+   "i": 4,
+   "j": 1,
+   "k": 0,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 5,
+   "j": 1,
+   "k": 0,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 4,
+   "j": 2,
+   "k": 0,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 3,
+   "j": 4,
+   "k": 1,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 6,
+   "j": 4,
+   "k": 1,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 3,
+   "j": 5,
+   "k": 1,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 6,
+   "j": 5,
+   "k": 1,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 5,
+   "j": 1,
+   "k": 2,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 3,
+   "j": 4,
+   "k": 2,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 5,
+   "j": 4,
+   "k": 2,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  },
+  {
+   "i": 6,
+   "j": 4,
+   "k": 2,
+   "ab": 0,
+   "bc": 0,
+   "ac": 1
+  }
+ ],
+ "exact_intersection_offsets": [
+  {
+   "event_index": 0,
+   "source_pair_label": "175|214",
+   "offset_to_source_exact_intersection": 2.754227477035693e-9,
+   "raw_point": [
+    8787.675655562782,
+    9344.141043071293
+   ]
+  },
+  {
+   "event_index": 1,
+   "source_pair_label": "175|214",
+   "offset_to_source_exact_intersection": 4.857679230738606e-9,
+   "raw_point": [
+    8787.675655570181,
+    9344.141043070184
+   ]
+  },
+  {
+   "event_index": 2,
+   "source_pair_label": "175|214",
+   "offset_to_source_exact_intersection": 6.730260793119669e-10,
+   "raw_point": [
+    8787.675655565741,
+    9344.141043070924
+   ]
+  },
+  {
+   "event_index": 3,
+   "source_pair_label": "175|214",
+   "offset_to_source_exact_intersection": 3.707639680386954e-8,
+   "raw_point": [
+    8787.675655601257,
+    9344.141043061674
+   ]
+  },
+  {
+   "event_index": 4,
+   "source_pair_label": "174|214",
+   "offset_to_source_exact_intersection": 3.2130920093946865e-8,
+   "raw_point": [
+    8787.675655596346,
+    9344.141043062566
+   ]
+  },
+  {
+   "event_index": 5,
+   "source_pair_label": "174|214",
+   "offset_to_source_exact_intersection": 3.498176077147434e-8,
+   "raw_point": [
+    8787.675655599305,
+    9344.141043062566
+   ]
+  },
+  {
+   "event_index": 6,
+   "source_pair_label": "214|174",
+   "offset_to_source_exact_intersection": 3.8228439954582766e-8,
+   "raw_point": [
+    8787.675655602265,
+    9344.141043061085
+   ]
+  }
+ ],
+ "max_raw_offset": 3.8228439954582766e-8,
+ "split_steps": [
+  "event0 (left175/right214): new canonical vertex 11261",
+  "events1-2: point_comp(.,event0)==0 -> merge into 11261",
+  "event3 (left175/right214): raw coordinate differs from event0 by dx=3.8475e-8 > eps, point_comp=-1 -> new canonical vertex 11503",
+  "events4-5 (left174/right214): point_comp(event4,event3)==0 -> merge into 11503; non-transitivity: event2~event4 and event4~event3 but event2≁event3 (point_comp=-1); event1 also has this pattern with event4/5",
+  "event6 (left214/right174): point_comp==0 to event3/4/5 but action skip_behind_within_eps -> not inserted"
+ ],
+ "conclusion": "Canonical split is caused by numerical scatter > eps in x between raw 175/214 occurrences plus point_comp epsilon-box non-transitivity/path: event2 is epsilon-equal to event4 (attached to 11503) and event4 is epsilon-equal to event3 (11503), while event2 and event3 are ordered distinct; AVL path attaches event4/5 to 11503."
+}

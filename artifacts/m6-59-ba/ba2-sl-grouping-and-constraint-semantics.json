@@ -1,0 +1,117 @@
+{
+ "phase": "M6-59-BA/BA2",
+ "SL_grouping_meaning": "SL[si] is a bundle of collinear/overlapping lines merged into one active segment; left/right_line_ids from source context are the SL bundles of the two adjacent active segments, not independent constraints and not a \"must satisfy all\" list.",
+ "multi_line_event_count": 8,
+ "multi_line_events": [
+  {
+   "seq": 6382,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 6954,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 7087,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 7786,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 7871,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 7924,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 7930,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  },
+  {
+   "seq": 8113,
+   "left": [
+    78
+   ],
+   "right": [
+    77,
+    76
+   ],
+   "per_side_class": "BOTH_CONFORMANT",
+   "all_lines_class": "NEITHER_CONFORMANT"
+  }
+ ],
+ "all_8_multi_events_same_bundle_pattern": true,
+ "az_counts": {
+  "per_side": {
+   "BOTH_CONFORMANT": 53,
+   "NEITHER_CONFORMANT": 22,
+   "SURVIVOR_ONLY_CONFORMANT": 11
+  },
+  "all_lines": {
+   "BOTH_CONFORMANT": 45,
+   "NEITHER_CONFORMANT": 30,
+   "SURVIVOR_ONLY_CONFORMANT": 11
+  }
+ },
+ "consequence": "all-line strict is not a valid production constraint for SL bundles: it requires every overlapping line id to contain the point. The 8 multi-line events [78] vs [77,76] are BOTH under per-side union but NEITHER under all-line strict because extra collinear line 76 does not contain the point while 77 does. Per-side union is a better diagnostic approximation, but still not the production event predicate."
+}

@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-BQ/BQ5",
+ "confirmed": {
+  "raw_support_line_reproducible": true,
+  "raw_finite_segment_reproducible": true,
+  "exact_x_raw_reproducible": false,
+  "exact_x_class_raw_match": 4,
+  "c4_independent": false,
+  "no_winner_label_leakage": true
+ },
+ "required_fixes_before_claiming_independent_oracle": [
+  "recompute exact intersection x from sweep support context using raw sweep V/SU/SA/SD state, or explicitly tag it as a derived input rather than raw geometry",
+  "recompute exact-x distances/classes independently from that exact intersection context and compare against AY",
+  "refactor C4 adapter to accept only declared fixture fields (no direct AY3 boolean reads) or declare AY3 as an explicit input with dependency tag",
+  "tag execution/provenance/boundary features as frozen evidence references in every fixture, with source artifact/hash",
+  "add fixture schema validation gate preventing undeclared input reads and winner/correct/approved fields"
+ ],
+ "no_production_fix": true,
+ "approval_status": "FIXTURE_INDEPENDENCE_PARTIAL_RAW_GEOMETRY_REPRODUCIBLE_EXACT_X_DEPENDENCY_AND_C4_DERIVED_INPUT_FOUND_NO_PRODUCTION_FIX_APPROVED"
+}

@@ -1,0 +1,52 @@
+{
+ "phase": "M6-59-R/R4-oracle",
+ "pair_183_233": {
+  "certificate_id": "R4-CERT-183-233",
+  "pair": [
+   183,
+   233
+  ],
+  "file": "Tessellations_FTpoly7.fold",
+  "oracle_relation": {
+   "relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "intersection_area": 1.9249102212488651,
+   "ratio_to_min_area": 0.00032796667188826953,
+   "threshold_sensitive": false,
+   "health_a": "valid",
+   "health_b": "valid"
+  },
+  "geometry_intersection_area": 1.9249102212488651,
+  "pieces": 1,
+  "covered_cells": 28,
+  "covered_area": 1.9249102585017681,
+  "coverage_ratio": 1.00000001935306,
+  "all_cells_positive": true,
+  "cells_in_FC_183": 27,
+  "cells_in_FC_233": 0,
+  "cells_in_both": 0,
+  "cells_in_neither": 1,
+  "shared_FC": 0,
+  "BF_has_pair": false,
+  "BF_cell_has_pair": false,
+  "missing_support_cause": "mapping_omission_in_FC",
+  "support_certificate_status": "independent_support_certificate_available_read_only",
+  "production_status": "V_topology_pending",
+  "status_unchanged": true,
+  "production_pending_retained": true
+ },
+ "pair_286_183": {
+  "relation": "degenerate-contact",
+  "proof": "exact",
+  "method": "triangulation+clip",
+  "ratio": 0.000006990106592055351
+ },
+ "pair_221_183": {
+  "relation": "positive-area-overlap",
+  "proof": "exact",
+  "method": "triangulation+clip",
+  "ratio": 0.00040012525974282505
+ },
+ "note": "Read-only certificate; production topology/cell status is not modified and both constraints remain V_topology_pending."
+}

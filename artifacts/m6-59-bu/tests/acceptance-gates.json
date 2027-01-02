@@ -1,0 +1,223 @@
+{
+ "phase": "M6-59-BU",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "POLICY_DECISION_INTAKE_FRAMEWORK_READY",
+  "CONFLICT_AND_DEPENDENCY_GATES_AUTOMATED",
+  "OWNER_DECISIONS_PENDING_NO_AUTO_FILL",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BU0 BTC decisions 11 pending, oracle not ready, policy gate open, production closed",
+   "pass": true,
+   "detail": {
+    "bt_decisions_11_pending": true,
+    "bt_oracle_not_ready": true,
+    "bt_policy_gate_open": true,
+    "bt_production_gate_closed": true,
+    "bm_winner_none": true,
+    "bs_independence_not_oracle": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BU1/BU2 11 pending decision records, all choice fields null, no ledger entries",
+   "pass": true,
+   "detail": {
+    "decision_id": "D01",
+    "requirement_id": "RS-01",
+    "decision": "equivalence relation contract",
+    "allowed_options": [
+     "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+     "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+     "EXACT_IDENTITY_ONLY",
+     "OWNER_DEFINED_HYBRID"
+    ],
+    "selected_option_id": null,
+    "decision_status": "PENDING_POLICY_OWNER_DECISION",
+    "owner": null,
+    "rationale": null,
+    "scope": null,
+    "policy_version": null,
+    "effective_date": null,
+    "exceptions": null,
+    "evidence_refs": [],
+    "agent_default": null,
+    "agent_choice": null
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BU3 conflict rules 6 hard +2 clarification +2 evidence dependencies; schema required fields explicit",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BU/BU3",
+    "conflict_rules": [
+     {
+      "id": "CF-01",
+      "level": "HARD_CONFLICT",
+      "description": "non-transitive epsilon comparator cannot guarantee permutation/tree-shape invariant representative choice (AR/AU)"
+     },
+     {
+      "id": "CF-02",
+      "level": "HARD_CONFLICT",
+      "description": "first AVL path behavior only consistent with fixed production order; not invariant (AQ/AR/AU)"
+     },
+     {
+      "id": "CF-03",
+      "level": "HARD_CONFLICT",
+      "description": "topology-boundary representative requires topology-capable oracle; geometry-only oracle insufficient (BJ/BK/BL)"
+     },
+     {
+      "id": "CF-04",
+      "level": "HARD_CONFLICT",
+      "description": "fail-closed retain-both representative semantics requires compatible ambiguity/failure policy"
+     },
+     {
+      "id": "CF-05",
+      "level": "HARD_CONFLICT",
+      "description": "provenance-priority representative cannot be validated by geometry-only oracle"
+     },
+     {
+      "id": "CF-06",
+      "level": "HARD_CONFLICT",
+      "description": "canonical transitive cluster requires explicit canonical/tie-break rule, not current path behavior"
+     },
+     {
+      "id": "CL-01",
+      "level": "INCOMPLETE_REQUIRES_CLARIFICATION",
+      "description": "fail-closed retain-both needs downstream ambiguity handling beyond P/SP/SE exact-only"
+     },
+     {
+      "id": "CL-02",
+      "level": "INCOMPLETE_REQUIRES_CLARIFICATION",
+      "description": "component-level grouping requires boundary/topology correspondence evidence or explicit exclusion"
+     }
+    ],
+    "evidence_dependencies": [
+     {
+      "id": "ED-01",
+      "required": "topology_boundary_correspondence_evidence",
+      "available": false,
+      "reason": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1"
+     },
+     {
+      "id": "ED-02",
+      "required": "fixed_order_only_policy_exception",
+      "available": true,
+      "reason": "explicitly accepts production insertion-order dependence; still requires owner rationale"
+     }
+    ],
+    "validation_rules": "Accepted decisions require allowed option + owner/rationale/scope/policy_version/effective_date + explicit exceptions/evidence arrays; pending records must have null decision fields and null agent choices."
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BU4 current evaluation incomplete gate with 11 missing, no owner decisions",
+   "pass": true,
+   "detail": {
+    "errors": [],
+    "missingDecisions": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "conflicts": [],
+    "clarifications": [],
+    "evidenceDependencies": [],
+    "gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BU4 valid fixture eligible, conflict fixture CF01 rejected, partial rejected, missing rationale rejected, topology ED01 blocked",
+   "pass": true,
+   "detail": {
+    "valid": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "conflict": "GATE_CLOSED_CONFLICT_DETECTED",
+    "partial": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "missing": [
+     {
+      "decision_id": "D01",
+      "errors": [
+       "missing_rationale"
+      ]
+     }
+    ],
+    "topology": "GATE_CLOSED_EVIDENCE_DEPENDENCY"
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BU4 hypothetical fixtures marked fixture-only; hash-chain linkage works",
+   "pass": true,
+   "detail": {
+    "owner": "FIXTURE_ONLY",
+    "chain": [
+     {
+      "id": "D01",
+      "prev": "GENESIS",
+      "hash": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d"
+     },
+     {
+      "id": "D02",
+      "prev": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d",
+      "hash": "627d8a4850644f71bec787f395b698b85de1b3442a24c1e65fdc8f1725f693f3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BU4/5 actual gates closed: policy awaiting 11 owner, oracle closed, production closed",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BU/BU5",
+    "actual_policy_contract_complete": false,
+    "accepted_owner_decisions": 0,
+    "pending_decisions": 11,
+    "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+    "oracle_gate": "CLOSED",
+    "production_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED",
+    "validation_status": "INTAKE_AND_CONFLICT_FRAMEWORK_VERIFIED_NO_OWNER_DECISIONS_INFERRED"
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "BU6 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BU7 regression + G..BT frozen baseline unchanged; no production fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

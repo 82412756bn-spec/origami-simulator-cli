@@ -1,0 +1,228 @@
+{
+ "phase": "M6-59-AX/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 143 turns / 33 cell-runs",
+   "pass": true,
+   "detail": {
+    "turns": 143,
+    "runs": 33
+   }
+  },
+  {
+   "name": "U2 exact sign flips 2",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U3 threshold sign flips 2",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U4 exact flips are cell9319 seq2746/4334 pos4 vertex1959",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 2746,
+     "cell": 9319,
+     "pos": 4,
+     "vertex": 1959
+    },
+    {
+     "seq": 4334,
+     "cell": 9319,
+     "pos": 4,
+     "vertex": 1959
+    }
+   ]
+  },
+  {
+   "name": "U5 flip orient baseline -4.4257766e-10 / candidate +2.4343157e-11",
+   "pass": true,
+   "detail": {
+    "seq": 2746,
+    "cell": 9319,
+    "pos": 4,
+    "vertex": 1959,
+    "orient_baseline_double": -4.4257766119047777e-10,
+    "orient_candidate_double": 2.434315713070066e-11,
+    "exact_sign_baseline": -1,
+    "exact_sign_candidate": 1,
+    "threshold_sign_baseline": -1,
+    "threshold_sign_candidate": 1,
+    "exact_sign_flip": true,
+    "threshold_sign_flip": true,
+    "exact_vs_double_sign_mismatch": false,
+    "margin_abs_baseline": 4.4257766119047777e-10,
+    "margin_abs_candidate": 2.434315713070066e-11,
+    "margin_to_threshold_baseline": 4.415776611904778e-10,
+    "margin_to_threshold_candidate": 2.334315713070066e-11,
+    "normalized_sin_baseline": -0.0007114095664684917,
+    "normalized_sin_candidate": 0.0000391127918508665
+   }
+  },
+  {
+   "name": "U6 exact signs baseline-1 candidate+1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 no exact-vs-double mismatch 0/143",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U8 convex flips production2 exact2",
+   "pass": true,
+   "detail": {
+    "prod": 2,
+    "exact": 2
+   }
+  },
+  {
+   "name": "U9 convex flips exact match production all runs",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 threshold sweep flip persists at 4e-10 disappears 4.5e-10",
+   "pass": true,
+   "detail": [
+    {
+     "threshold": 1e-12,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 1e-11,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 2.4e-11,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 5e-11,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 1e-10,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 4e-10,
+     "baseline_convex": false,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 4.5e-10,
+     "baseline_convex": true,
+     "candidate_convex": true
+    },
+    {
+     "threshold": 1e-9,
+     "baseline_convex": true,
+     "candidate_convex": true
+    }
+   ]
+  },
+  {
+   "name": "U11 min abs 10470 4.648e-12 / 9319 candidate 2.434e-11",
+   "pass": true,
+   "detail": {
+    "9319": {
+     "min_abs_baseline": 4.4257766119047777e-10,
+     "min_abs_candidate": 2.434315713070066e-11,
+     "min_threshold_margin_baseline": 4.415776611904778e-10,
+     "min_threshold_margin_candidate": 2.334315713070066e-11
+    },
+    "10470": {
+     "min_abs_baseline": 4.6484728896925916e-12,
+     "min_abs_candidate": 4.644449452508042e-12,
+     "min_threshold_margin_baseline": 3.648472889692592e-12,
+     "min_threshold_margin_candidate": 3.644449452508042e-12
+    },
+    "11144": {
+     "min_abs_baseline": 0.0000020045907537199984,
+     "min_abs_candidate": 0.0000020045894026776007,
+     "min_threshold_margin_baseline": 0.0000020045897537199986,
+     "min_threshold_margin_candidate": 0.000002004588402677601
+    }
+   }
+  },
+  {
+   "name": "U12 normalized sin flip baseline -7.114e-4 candidate +3.911e-5",
+   "pass": true,
+   "detail": {
+    "b": -0.0007114095664684917,
+    "c": 0.0000391127918508665
+   }
+  },
+  {
+   "name": "U13 cell9319 threshold margin candidate positive",
+   "pass": true,
+   "detail": {
+    "b": 4.415776611904778e-10,
+    "c": 2.334315713070066e-11
+   }
+  },
+  {
+   "name": "U14 AX5 status no fix",
+   "pass": true,
+   "detail": "CONVEX_FLIP_EXACT_TURN_SIGN_CHANGE_2_OF_143_TURNS_NOT_THRESHOLD_ONLY_THRESHOLD_SENSITIVE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U15 no corruption/fix claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-AW frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 no faceHealth rerun in AW input claim",
+   "pass": true,
+   "detail": "AX uses frozen AW/AV registry only"
+  },
+  {
+   "name": "U21 exact predicate uses BigInt rational",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 exact orient antisymmetric sample",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "phase": "M6-59-BX/BX6",
+ "total": 13,
+ "passed": 13,
+ "checks": [
+  {
+   "name": "V1 BX0 BW payload lacks depends_on and replay",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BX/BX0",
+    "input_freeze": {
+     "bw_lifecycle_prototype_validated": true,
+     "bw_actual_bu_untouched": true,
+     "bw_payload19": true,
+     "bw_envelope5": true,
+     "bu_gates_closed": true
+    },
+    "bw_payload_has_depends_on": false,
+    "bw_module_has_replay": false,
+    "bw_module_has_depends_on": false
+   }
+  },
+  {
+   "name": "V2 BW direct-only stale: D06 stale, D09 not stale immediately after D04 supersede",
+   "pass": true,
+   "detail": {
+    "direct": [
+     "D06"
+    ],
+    "afterD04": {
+     "reviewRequired": [
+      "D06"
+     ],
+     "d09Stale": false
+    },
+    "afterD06": {
+     "reviewRequired": [
+      "D09"
+     ],
+     "d09Stale": true,
+     "chainValid": true
+    }
+   }
+  },
+  {
+   "name": "V3 BW memory mutation undetected by chain valid",
+   "pass": true,
+   "detail": {
+    "reviewRequired": [],
+    "d01Active": false,
+    "chainValid": true
+   }
+  },
+  {
+   "name": "V4 V21 complete fixture 11 entries/chain/gate eligible",
+   "pass": true,
+   "detail": {
+    "entries": 18,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   }
+  },
+  {
+   "name": "V5 V21 supersede D04 marks D06,D07,D09 stale",
+   "pass": true,
+   "detail": [
+    "D06",
+    "D07",
+    "D09"
+   ]
+  },
+  {
+   "name": "V6 V21 reapprove D06 with old D04 pin rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V7 V21 full reapproval clears stale and gate reopens",
+   "pass": true,
+   "detail": {
+    "rr": [],
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   }
+  },
+  {
+   "name": "V8 V21 replay equals state before/after",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V9 V21 shared D05 dependency stales D06+transitive D09",
+   "pass": true,
+   "detail": [
+    "D06",
+    "D09"
+   ]
+  },
+  {
+   "name": "V10 V21 shared deps cleared after D06v3/D09v3",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "V11 V21 repeated supersession rejects v2 pin, accepts v3",
+   "pass": true,
+   "detail": {
+    "repeatedOldPinRejected": true,
+    "rState": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "rAfterD06": [
+     "D07",
+     "D09"
+    ]
+   }
+  },
+  {
+   "name": "V12 V21 tampered ledger replay invalid",
+   "pass": true,
+   "detail": {
+    "valid": false,
+    "at": 0,
+    "reason": "RECORD_HASH_MISMATCH"
+   }
+  },
+  {
+   "name": "V13 actual BU ledger untouched/no real owner decisions",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "phase": "M6-59-P/P2-unresolved",
+ "taxonomy_version": "unresolved-taxonomy-v1",
+ "canonical_tags": {
+  "self_intersect_geometry_unresolved": "SELF_INTERSECT_GEOMETRY_UNRESOLVED",
+  "premise_invalid_cooccurrence_not_independent": "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED",
+  "geometry_derived_or_shared_from_facehealth": "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH",
+  "causal_unknown_geometry_health": "CAUSAL_UNKNOWN_GEOMETRY_HEALTH",
+  "eps_sensitive_context_preserved": "EPS_SENSITIVE_CONTEXT_PRESERVED",
+  "strict_inside_semantics_unresolved": "STRICT_INSIDE_SEMANTICS_UNRESOLVED",
+  "topology_pending": "TOPOLOGY_PENDING",
+  "folded_area_inconsistent_policy_pending": "FOLDED_AREA_INCONSISTENT_POLICY_PENDING",
+  "fail_closed_unknown_or_missing_evidence": "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE",
+  "ambiguous_geometry_preserved": "AMBIGUOUS_GEOMETRY_PRESERVED",
+  "SELF_INTERSECT_GEOMETRY_UNRESOLVED": "SELF_INTERSECT_GEOMETRY_UNRESOLVED",
+  "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED": "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED",
+  "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH": "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH",
+  "CAUSAL_UNKNOWN_GEOMETRY_HEALTH": "CAUSAL_UNKNOWN_GEOMETRY_HEALTH",
+  "EPS_SENSITIVE_CONTEXT_PRESERVED": "EPS_SENSITIVE_CONTEXT_PRESERVED",
+  "STRICT_INSIDE_SEMANTICS_UNRESOLVED": "STRICT_INSIDE_SEMANTICS_UNRESOLVED",
+  "TOPOLOGY_PENDING": "TOPOLOGY_PENDING",
+  "FOLDED_AREA_INCONSISTENT_POLICY_PENDING": "FOLDED_AREA_INCONSISTENT_POLICY_PENDING",
+  "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE": "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE",
+  "AMBIGUOUS_GEOMETRY_PRESERVED": "AMBIGUOUS_GEOMETRY_PRESERVED"
+ },
+ "scope_rules": [
+  "all tags attached to constraint audit only; no tag implies geometry proof",
+  "tags propagate through canonical metadata; not auto-converted to policy decisions",
+  "duplicate root cause tags canonical-set deduplicated",
+  "unknown tags preserved as unmapped:<raw>, mapping_status ambiguous",
+  "ambiguous_geometry_preserved is a scope tag indicating geometry remains ambiguous; absence in v2 is representation difference, not proof of absence of ambiguity"
+ ]
+}

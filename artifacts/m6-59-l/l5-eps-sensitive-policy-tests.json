@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-L/L5-eps",
+ "tests": [
+  {
+   "name": "flat_crane eps classes preserved 4 eps",
+   "pass": true,
+   "classes": {
+    "0.0001": "proper-crossing",
+    "0.001": "proper-crossing",
+    "0.01": "proper-crossing",
+    "0.1": "endpoint-touch"
+   }
+  },
+  {
+   "name": "flat_crane engine review_required not admit",
+   "pass": true,
+   "decision": "review_required",
+   "eps_context_preserved": {
+    "eps_list": [
+     0.0001,
+     0.001,
+     0.01,
+     0.1
+    ],
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "endpoint-touch"
+    },
+    "eps_sensitive": true
+   }
+  }
+ ],
+ "all_pass": true
+}

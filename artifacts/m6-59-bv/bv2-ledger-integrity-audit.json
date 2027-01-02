@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-BV/BV2",
+ "actual_ledger": {
+  "path": "artifacts/m6-59-bu/bu2-policy-decision-ledger.jsonl",
+  "byte_length": 0,
+  "entries": 0,
+  "accepted_entries_declared": 0,
+  "empty_ledger_ok": true
+ },
+ "ledger_writer_audit": {
+  "append_ledger_present": true,
+  "adds_prev_hash_and_record_hash": true,
+  "validates_governance_fields_before_append": false,
+  "validates_supersedes_or_duplicate_decision": false,
+  "has_decision_version": false,
+  "gap": "appendLedger computes hash chain only; no governance/approval validation, no supersedes/duplicate-decision enforcement, no decision_version."
+ },
+ "integrity_findings": [
+  "No current ledger corruption: accepted entries=0, file empty, gates closed.",
+  "Hash-chain fixture works, but writer would accept a record lacking reviewer/approval_reference/impact fields and could append a second record for same decision without supersedes/version guard."
+ ],
+ "gap_classification": "LATENT_LEDGER_INTEGRITY_GAP_NOT_CURRENTLY_TRIGGERED"
+}

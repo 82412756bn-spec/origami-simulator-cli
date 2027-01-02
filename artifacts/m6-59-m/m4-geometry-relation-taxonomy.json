@@ -1,0 +1,127 @@
+{
+ "phase": "M6-59-M/M4-taxonomy",
+ "relations": {
+  "proper_crossing": {
+   "exact_allowed": true,
+   "proof_method": "orientation exact + eps endpoint margin",
+   "eps_dependent": true,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": "context-dependent (edge crosses face interior)",
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 0
+  },
+  "strict_inside": {
+   "exact_allowed": true,
+   "proof_method": "point-in-polygon endpoints with boundary distance > eps",
+   "eps_dependent": true,
+   "facehealth_dependent": "if face simple",
+   "sampling": false,
+   "can_prove_positive_area_overlap": "edge wholly inside face => face coverage; semantics pending",
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 9953
+  },
+  "boundary_touch": {
+   "exact_allowed": true,
+   "proof_method": "segment-polygon orientation with eps",
+   "eps_dependent": true,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": "contact only, no positive area",
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 129
+  },
+  "endpoint_touch": {
+   "exact_allowed": true,
+   "proof_method": "intersection distance to endpoints <= eps",
+   "eps_dependent": true,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": "no interior crossing",
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 0
+  },
+  "collinear_overlap": {
+   "exact_allowed": true,
+   "proof_method": "parallel + collinear distance <= eps + overlap length > eps",
+   "eps_dependent": true,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 245
+  },
+  "zero_area": {
+   "exact_allowed": true,
+   "proof_method": "folded polygon shoelace area <= 1e-12 (collapsed)",
+   "eps_dependent": false,
+   "facehealth_dependent": true,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": true,
+   "eps_sensitive_possible": false,
+   "observed_constraint_label_hits": 3746
+  },
+  "degenerate_contact": {
+   "exact_allowed": true,
+   "proof_method": "face relation ratio < degenerateRel with convex/triangulation clip",
+   "eps_dependent": true,
+   "facehealth_dependent": "optional (sliver relation)",
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": "near-zero sliver",
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 4920
+  },
+  "ambiguous": {
+   "exact_allowed": false,
+   "proof_method": "sampling-estimate or threshold grey band / non-simple face",
+   "eps_dependent": true,
+   "facehealth_dependent": "often self-intersect",
+   "sampling": true,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 7853
+  },
+  "sampling_estimate": {
+   "exact_allowed": false,
+   "proof_method": "grid sampling N=256/512 on non-simple face",
+   "eps_dependent": true,
+   "facehealth_dependent": true,
+   "sampling": true,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 67195
+  },
+  "disjoint": {
+   "exact_allowed": true,
+   "proof_method": "exact polygon clip intersection area = 0",
+   "eps_dependent": true,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": true,
+   "eps_sensitive_possible": true,
+   "observed_constraint_label_hits": 583
+  },
+  "unknown": {
+   "exact_allowed": false,
+   "proof_method": "no evidence",
+   "eps_dependent": false,
+   "facehealth_dependent": false,
+   "sampling": false,
+   "can_prove_positive_area_overlap": false,
+   "can_prove_zero_area": false,
+   "eps_sensitive_possible": false,
+   "observed_constraint_label_hits": 159
+  }
+ },
+ "classification_rule": "relation classes kept separate; boundary-touch/endpoint-touch/collinear/zero-area/degenerate/ambiguous/sampling never merged"
+}

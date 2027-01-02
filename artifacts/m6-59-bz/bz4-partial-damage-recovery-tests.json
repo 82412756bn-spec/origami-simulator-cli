@@ -1,0 +1,99 @@
+{
+ "phase": "M6-59-BZ/BZ4",
+ "damaged_tail_recovery": {
+  "prefix_length": 10,
+  "failure": {
+   "at": 11,
+   "reason": "record_hash_mismatch"
+  },
+  "quarantined_suffix_length": 1,
+  "recovered_entries": 11,
+  "recovered_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "recovered_oracle_equal": true,
+  "recovered_active_D11": true
+ },
+ "damaged_middle_recovery": {
+  "prefix_length": 5,
+  "failure": {
+   "at": 6,
+   "reason": "record_hash_mismatch"
+  },
+  "quarantined_suffix_length": 6,
+  "recovered_entries": 11,
+  "recovered_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "recovered_oracle_equal": true,
+  "recovered_active_count": 11
+ },
+ "malformed_rehashed": {
+  "oracle_ok": false,
+  "reason": "payload_invalid",
+  "errors": [
+   "bad_reviewer"
+  ],
+  "valid_prefix_length": 6,
+  "quarantined_suffix_length": 5
+ },
+ "broken_prev_hash": {
+  "prefix_length": 5,
+  "failure": {
+   "at": 6,
+   "reason": "chain_prev_mismatch"
+  },
+  "quarantined_suffix_length": 6
+ },
+ "reordered_entries": {
+  "prefix_length": 3,
+  "failure": {
+   "at": 4,
+   "reason": "chain_prev_mismatch"
+  },
+  "quarantined_suffix_length": 8
+ },
+ "cross_version_reference": {
+  "oracle_ok": true,
+  "oracle_reviewRequired": [
+   "D06",
+   "D07",
+   "D09"
+  ],
+  "v21_reviewRequired": [
+   "D06",
+   "D07",
+   "D09"
+  ],
+  "oracle_equal": true,
+  "gate": {
+   "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [
+    "D06",
+    "D07",
+    "D09"
+   ]
+  }
+ },
+ "uncovered_boundaries": {
+  "hash_pinned_active_cycle_via_append": "NOT_CONSTRUCTIBLE_UNDER_APPEND_CONTRACT; does not prove all dependency-graph cycle forms are covered",
+  "remaining_vectors": [
+   "hostile malformed ledger with adversarial rehash",
+   "cross-version history replay in external logs",
+   "partial commit outside in-memory append",
+   "authenticity/signature trust model"
+  ]
+ },
+ "conclusion": "Partial damage recovery via longest valid prefix quarantines damaged suffix, never silently accepts; rebuilding missing decisions from valid prefix restores gate eligibility only after complete valid replacement. Cross-version pins remain stale/closed."
+}

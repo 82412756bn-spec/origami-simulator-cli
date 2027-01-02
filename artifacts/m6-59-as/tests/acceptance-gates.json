@@ -1,0 +1,108 @@
+{
+ "phase": "M6-59-AS",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "SINGLE_DECISION_TARGET_SUBSTITUTION_APPLIED_86_OF_86",
+  "ALL_86_INTERVENTIONS_P_SP_SE_EXACTLY_UNCHANGED",
+  "CALLSITE_RETURN_ID_DISCARDED_AT_CONVERSION_JS_196",
+  "NO_SINGLE_POINT_DOWNSTREAM_SEMANTIC_CHANGE_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AS1 base replay exact production; 86 interventions applied ok; node identity z != survivor",
+   "pass": true,
+   "detail": {
+    "applied": 86,
+    "ok": 86
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AS2 86/86 interventions P exactly equal production",
+   "pass": true,
+   "detail": {
+    "pEq": 86
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AS2 86/86 interventions SP exactly equal production",
+   "pass": true,
+   "detail": {
+    "spEq": 86
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AS2 86/86 interventions SE exactly equal production",
+   "pass": true,
+   "detail": {
+    "seEq": 86
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AS1 all 86 events after line endpoint phase seq > 2L=1630",
+   "pass": true,
+   "detail": {
+    "minSeq": 1858,
+    "lineEndpointInserts": 1630
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AS1 call-site audit conversion.js:194-201 return vj only undefined-check; target id discarded",
+   "pass": true,
+   "detail": {
+    "line_endpoint_phase_inserts": 1630,
+    "line_count": 815,
+    "event_seq_min": 1858,
+    "event_seq_max": 18637,
+    "all_events_after_line_endpoint_phase": true,
+    "source_file": "src/solver/defox/conversion.js",
+    "source_lines": "194-201",
+    "source_behavior": "const vx=V.length; V.push(x); const vj=Q.insert(vx); if (vj != undefined) { V.pop(); } else { VL.push([]); }",
+    "return_usage": "vj is only tested for undefined; if both production survivor and competing z are existing active nodes, both branches produce identical V.pop() and no VL.push(). The actual target id returned by Q.insert is not stored."
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AS4 boundary: no downstream semantic change; persistent tree/line-endpoint/multi-decision unproven; no fix",
+   "pass": true,
+   "detail": "SINGLE_TARGET_SUBSTITUTION_NO_DOWNSTREAM_CHANGE_AT_86_INTERSECTION_CALLSITE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AS5 next work: call-site inventory, persistent tree candidate simulation, explicit ordering/survivor policy",
+   "pass": true,
+   "detail": [
+    "separate callsite inventory of every Q.insert return usage (line endpoint vs intersection candidate)",
+    "if needed, candidate-only persistent alternative-tree simulation separate from single target substitution",
+    "explicit ordering/equivalence/survivor policy before any code change"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "AS6 regression + G..AR frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "20/20",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

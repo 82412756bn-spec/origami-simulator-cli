@@ -1,0 +1,159 @@
+{
+ "phase": "M6-59-CA/property",
+ "total": 14,
+ "passed": 14,
+ "properties": [
+  {
+   "name": "P1 all CA2 fixtures pass",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "P2 all CA3 lifecycle/independence pass",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "P3 all CA4 scenarios pass",
+   "pass": true,
+   "detail": 18
+  },
+  {
+   "name": "P4 CA5 no half-commit success",
+   "pass": true,
+   "detail": {
+    "total_rows": 37,
+    "fault_rows": 36,
+    "pre_commit_fault_rows": 27,
+    "post_commit_fault_rows": 9,
+    "pre_restart_recovery_required_count": 9,
+    "not_committed_count": 27,
+    "committed_after_restart_count": 9,
+    "corrupt_count": 0,
+    "half_commit_reported_as_success_count": 0,
+    "stage6_write_interrupt_temp_exists": true,
+    "no_undetected_half_commit": true,
+    "all_fault_rows_pass": true
+   }
+  },
+  {
+   "name": "P5 CA6 lineage all valid/not complete",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "P6 CA7 real gates closed/no bypass",
+   "pass": true,
+   "detail": {
+    "total_rows": 16,
+    "passed": 16,
+    "real_gate_closed_all_rows": true,
+    "unverified_or_uncertain_rows_blocked_in_fixture_gate": true,
+    "any_bypass_to_open_real_gate": false,
+    "production_gate_closed_all_rows": true
+   }
+  },
+  {
+   "name": "P7 CA8 determinism 100",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 CA8 min categories",
+   "pass": true,
+   "detail": {
+    "authenticity_trust": 10,
+    "rejected_decision": 6,
+    "external_import_replay": 6,
+    "crash_atomicity": 5,
+    "recovery_lineage": 3
+   }
+  },
+  {
+   "name": "P9 CA9 all checks pass",
+   "pass": true,
+   "detail": {
+    "passed": 26,
+    "total": 26
+   }
+  },
+  {
+   "name": "P10 CA10 frozen/baseline",
+   "pass": true,
+   "detail": {
+    "core_BF": 132437,
+    "pending": 72,
+    "quarantine": 68908,
+    "perf_149": {
+     "preserved": 149,
+     "total": 149
+    },
+    "r4_20": {
+     "preserved": 20,
+     "total": 20,
+     "noise": 8,
+     "noise_false_positive": 0
+    },
+    "v_unresolved_identity_count": 144,
+    "v_unresolved_all_preserved": true,
+    "topology_pending": 2,
+    "original_8_conflicts": 8,
+    "x_20_conflicts": 20,
+    "y_model_B_extra_4": 4,
+    "consistent_faces": 301
+   }
+  },
+  {
+   "name": "P11 no real authenticity claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no BU write/owner decision/fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 149/R4/V144/pending2/conflicts preserved",
+   "pass": true,
+   "detail": {
+    "core_BF": 132437,
+    "pending": 72,
+    "quarantine": 68908,
+    "perf_149": {
+     "preserved": 149,
+     "total": 149
+    },
+    "r4_20": {
+     "preserved": 20,
+     "total": 20,
+     "noise": 8,
+     "noise_false_positive": 0
+    },
+    "v_unresolved_identity_count": 144,
+    "v_unresolved_all_preserved": true,
+    "topology_pending": 2,
+    "original_8_conflicts": 8,
+    "x_20_conflicts": 20,
+    "y_model_B_extra_4": 4,
+    "consistent_faces": 301
+   }
+  },
+  {
+   "name": "P14 unit tests pass",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

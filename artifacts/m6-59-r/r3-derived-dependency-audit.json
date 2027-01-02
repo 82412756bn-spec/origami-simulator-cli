@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-R/R3",
+ "total": 14,
+ "expected_total": 14,
+ "derived_chain_confirmed": 14,
+ "independent_exact_pair_present": 14,
+ "invalid_sliver_face_in_independent_pair": 0,
+ "cycle_detected": 0,
+ "facehealth_used_as_geometry_proof": 14,
+ "notes": [
+  "G4/E-lib uses degenerate-sliver FaceHealth shortcut for the derived pair",
+  "D3 oracle computes exact geometry then downgrades relation to degenerate-contact; proof remains exact in d3, while G4 labels it health-shortcut",
+  "Each constraint also has an exact geometry pair on valid faces not involving the sliver face"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "phase": "M6-59-BN/BN5",
+ "findings": {
+  "normative_defox_avl_representative_policy_exists": false,
+  "implementation_behavior_defined": true,
+  "behavior_description": "Q.insert returns the first existing node with comparator outcome 0 encountered along the AVL search path; with non-transitive point_comp, which node is first is path/order dependent",
+  "implicit_semantic_consumption_confirmed": true,
+  "other_module_policies_are_not_defox_contract": true,
+  "winner_determinable_from_current_code_policy": false
+ },
+ "explicit_policy_absent_consequences": [
+  "cannot infer survivor/z semantic winner from repository code",
+  "must not treat AVL path order / comparator equality as a normative winner rule",
+  "further survivor/z behavioral permutations will not create semantic policy",
+  "need an explicit representative-selection contract + independent oracle before any winner or production change"
+ ],
+ "next_required_inputs": [
+  "explicit equivalence relation contract (transitive vs epsilon/local; tolerance owner)",
+  "explicit representative identity/coordinate rule for equivalent vertices",
+  "tie-break / canonical ordering provenance rule",
+  "independent semantic oracle and downstream validation requirements",
+  "documented ownership/acceptance tests for the policy"
+ ],
+ "boundary": "BN confirms absence of normative Defox/AVL representative-selection policy. It does not choose survivor/z, does not propose a production fix, and does not treat experimental/other-module rules as contract.",
+ "approval_status": "NO_NORMATIVE_REPRESENTATIVE_SELECTION_POLICY_IN_DEFOX_AVL_IMPLEMENTATION_BEHAVIOR_ONLY_NO_PRODUCTION_FIX_APPROVED"
+}

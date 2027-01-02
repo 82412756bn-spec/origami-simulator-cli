@@ -1,0 +1,267 @@
+{
+ "phase": "M6-59-BC/BC4",
+ "components": [
+  {
+   "component_index": 1,
+   "nodes": [
+    62,
+    2272,
+    3456,
+    7628
+   ],
+   "event_count": 32,
+   "events": [
+    6382,
+    6954,
+    7087,
+    7786,
+    7871,
+    7924,
+    7930,
+    8113,
+    8649,
+    8849,
+    13203,
+    13258,
+    13980,
+    14041,
+    14111,
+    14276,
+    14326,
+    15706,
+    16221,
+    16424,
+    16549,
+    16805,
+    16992,
+    17189,
+    17437,
+    17536,
+    17967,
+    17985,
+    18041,
+    18133,
+    18345,
+    18460
+   ],
+   "survivor_events": 32,
+   "z_events": 32,
+   "final_P_identities": [
+    {
+     "id": 62,
+     "final_P": 11182
+    },
+    {
+     "id": 7628,
+     "final_P": 11181
+    }
+   ],
+   "both_role_nodes": [
+    2272
+   ]
+  },
+  {
+   "component_index": 2,
+   "nodes": [
+    2599,
+    3034,
+    3775
+   ],
+   "event_count": 19,
+   "events": [
+    5294,
+    6728,
+    6769,
+    6807,
+    7356,
+    7447,
+    8535,
+    9042,
+    9134,
+    9328,
+    9535,
+    10547,
+    12921,
+    14590,
+    16896,
+    17750,
+    17832,
+    17912,
+    17971
+   ],
+   "survivor_events": 19,
+   "z_events": 19,
+   "final_P_identities": [],
+   "both_role_nodes": [
+    3034,
+    3775
+   ]
+  },
+  {
+   "component_index": 3,
+   "nodes": [
+    427,
+    6011
+   ],
+   "event_count": 10,
+   "events": [
+    10094,
+    10174,
+    10341,
+    10498,
+    10622,
+    11100,
+    11118,
+    11132,
+    11176,
+    11279
+   ],
+   "survivor_events": 10,
+   "z_events": 10,
+   "final_P_identities": [
+    {
+     "id": 427,
+     "final_P": 6372
+    }
+   ],
+   "both_role_nodes": []
+  },
+  {
+   "component_index": 4,
+   "nodes": [
+    50,
+    682
+   ],
+   "event_count": 7,
+   "events": [
+    1858,
+    2054,
+    2746,
+    4225,
+    14575,
+    14597,
+    14707
+   ],
+   "survivor_events": 7,
+   "z_events": 7,
+   "final_P_identities": [
+    {
+     "id": 50,
+     "final_P": 8712
+    },
+    {
+     "id": 682,
+     "final_P": 8711
+    }
+   ],
+   "both_role_nodes": [
+    50,
+    682
+   ]
+  },
+  {
+   "component_index": 5,
+   "nodes": [
+    602,
+    1789,
+    2372
+   ],
+   "event_count": 7,
+   "events": [
+    3446,
+    3451,
+    3516,
+    3537,
+    4334,
+    4365,
+    4434
+   ],
+   "survivor_events": 7,
+   "z_events": 7,
+   "final_P_identities": [
+    {
+     "id": 602,
+     "final_P": 1959
+    }
+   ],
+   "both_role_nodes": []
+  },
+  {
+   "component_index": 6,
+   "nodes": [
+    2742,
+    3836
+   ],
+   "event_count": 7,
+   "events": [
+    16697,
+    17154,
+    17339,
+    17704,
+    17846,
+    17876,
+    18637
+   ],
+   "survivor_events": 7,
+   "z_events": 7,
+   "final_P_identities": [
+    {
+     "id": 3836,
+     "final_P": 11308
+    }
+   ],
+   "both_role_nodes": []
+  },
+  {
+   "component_index": 7,
+   "nodes": [
+    2627,
+    5097
+   ],
+   "event_count": 2,
+   "events": [
+    8445,
+    11851
+   ],
+   "survivor_events": 2,
+   "z_events": 2,
+   "final_P_identities": [],
+   "both_role_nodes": []
+  },
+  {
+   "component_index": 8,
+   "nodes": [
+    850,
+    1839
+   ],
+   "event_count": 1,
+   "events": [
+    4245
+   ],
+   "survivor_events": 1,
+   "z_events": 1,
+   "final_P_identities": [],
+   "both_role_nodes": []
+  },
+  {
+   "component_index": 9,
+   "nodes": [
+    97,
+    11764
+   ],
+   "event_count": 1,
+   "events": [
+    18431
+   ],
+   "survivor_events": 1,
+   "z_events": 1,
+   "final_P_identities": [
+    {
+     "id": 97,
+     "final_P": 11165
+    }
+   ],
+   "both_role_nodes": []
+  }
+ ]
+}

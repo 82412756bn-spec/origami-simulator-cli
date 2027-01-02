@@ -1,0 +1,1933 @@
+{
+ "phase": "M6-59-T/T2-omission",
+ "criterion": "cell centroid inside valid face + face in boundary SF_map + cell∩face area / cell_area > 0.999 (full containment)",
+ "centroid_candidates": 213,
+ "true_omissions_production": 149,
+ "centroid_false_positives": 64,
+ "fixed_true_omissions": 149,
+ "candidate_true_misses": 0,
+ "production_centroid_omissions_s5": 213,
+ "candidate_centroid_omissions_remaining": -85,
+ "true_omission_rows": [
+  {
+   "cell": 140,
+   "face": 124,
+   "intersection_area": 11378.315321750939,
+   "cell_area": 11378.315321713686,
+   "containment_ratio": 1.000000000003274,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 140,
+   "face": 127,
+   "intersection_area": 11378.736511960626,
+   "cell_area": 11378.315321713686,
+   "containment_ratio": 1.0000370169251802,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 232,
+   "face": 124,
+   "intersection_area": 5858.4905676059425,
+   "cell_area": 5858.4905676059425,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 232,
+   "face": 127,
+   "intersection_area": 5858.490567609668,
+   "cell_area": 5858.4905676059425,
+   "containment_ratio": 1.000000000000636,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 292,
+   "face": 124,
+   "intersection_area": 4090.3610640987754,
+   "cell_area": 4090.3610641025007,
+   "containment_ratio": 0.9999999999990893,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 537,
+   "face": 127,
+   "intersection_area": 1374.7413168661296,
+   "cell_area": 1374.7413168661296,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 557,
+   "face": 124,
+   "intersection_area": 1263.893240377307,
+   "cell_area": 1263.8932403698564,
+   "containment_ratio": 1.0000000000058948,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 557,
+   "face": 127,
+   "intersection_area": 1263.893240377307,
+   "cell_area": 1263.8932403698564,
+   "containment_ratio": 1.0000000000058948,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 633,
+   "face": 124,
+   "intersection_area": 1031.3590528592467,
+   "cell_area": 1031.3263825029135,
+   "containment_ratio": 1.0000316779992129,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 665,
+   "face": 124,
+   "intersection_area": 954.8767682537436,
+   "cell_area": 954.8767682537436,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 709,
+   "face": 124,
+   "intersection_area": 853.0058586262167,
+   "cell_area": 853.0058586262167,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 882,
+   "face": 127,
+   "intersection_area": 581.4538214355707,
+   "cell_area": 581.4538214355707,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 968,
+   "face": 124,
+   "intersection_area": 477.17959931865335,
+   "cell_area": 477.17959932237864,
+   "containment_ratio": 0.9999999999921931,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 996,
+   "face": 133,
+   "intersection_area": 451.1845756396651,
+   "cell_area": 451.13355558365583,
+   "containment_ratio": 1.0001130930195234,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1020,
+   "face": 127,
+   "intersection_area": 420.90295512229204,
+   "cell_area": 420.44305489584804,
+   "containment_ratio": 1.0010938466484074,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1280,
+   "face": 128,
+   "intersection_area": 256.7853059284389,
+   "cell_area": 256.79645688459277,
+   "containment_ratio": 0.9999565766744247,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1376,
+   "face": 133,
+   "intersection_area": 221.12080331146717,
+   "cell_area": 221.1208033040166,
+   "containment_ratio": 1.0000000000336946,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1412,
+   "face": 128,
+   "intersection_area": 208.25784386321902,
+   "cell_area": 208.2578438706696,
+   "containment_ratio": 0.9999999999642243,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1491,
+   "face": 124,
+   "intersection_area": 179.23155960813165,
+   "cell_area": 179.23155960813165,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1724,
+   "face": 128,
+   "intersection_area": 125.26158754900098,
+   "cell_area": 125.26158754900098,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1738,
+   "face": 128,
+   "intersection_area": 127.64966951683164,
+   "cell_area": 123.2626714669168,
+   "containment_ratio": 1.035590645551539,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1809,
+   "face": 128,
+   "intersection_area": 111.0942262634635,
+   "cell_area": 111.0942262597382,
+   "containment_ratio": 1.0000000000335327,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1830,
+   "face": 221,
+   "intersection_area": 107.3678378649056,
+   "cell_area": 107.3678378611803,
+   "containment_ratio": 1.0000000000346965,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1830,
+   "face": 233,
+   "intersection_area": 107.3678378611803,
+   "cell_area": 107.3678378611803,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2060,
+   "face": 124,
+   "intersection_area": 83.70724117383361,
+   "cell_area": 77.86689706146717,
+   "containment_ratio": 1.075004197326062,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2148,
+   "face": 127,
+   "intersection_area": 69.06617208570242,
+   "cell_area": 68.60536144301295,
+   "containment_ratio": 1.006716831352492,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2190,
+   "face": 124,
+   "intersection_area": 65.49922140315175,
+   "cell_area": 65.49922140315175,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2207,
+   "face": 124,
+   "intersection_area": 64.04142708331347,
+   "cell_area": 64.04142707958817,
+   "containment_ratio": 1.00000000005817,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2207,
+   "face": 127,
+   "intersection_area": 64.04142707958817,
+   "cell_area": 64.04142707958817,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2232,
+   "face": 128,
+   "intersection_area": 62.261622838675976,
+   "cell_area": 62.261622838675976,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2368,
+   "face": 128,
+   "intersection_area": 51.19558944925666,
+   "cell_area": 51.19558944925666,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2566,
+   "face": 221,
+   "intersection_area": 40.69715063646436,
+   "cell_area": 40.69715063646436,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2570,
+   "face": 128,
+   "intersection_area": 40.627343248575926,
+   "cell_area": 40.627343244850636,
+   "containment_ratio": 1.0000000000916942,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2718,
+   "face": 128,
+   "intersection_area": 33.55027586966753,
+   "cell_area": 33.55027586594224,
+   "containment_ratio": 1.000000000111036,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2761,
+   "face": 128,
+   "intersection_area": 32.02315418422222,
+   "cell_area": 32.02315418794751,
+   "containment_ratio": 0.9999999998836688,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2784,
+   "face": 127,
+   "intersection_area": 31.262378323823214,
+   "cell_area": 31.262378320097923,
+   "containment_ratio": 1.000000000119162,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2823,
+   "face": 128,
+   "intersection_area": 30.058060709387064,
+   "cell_area": 30.058060716837645,
+   "containment_ratio": 0.9999999997521271,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 2991,
+   "face": 28,
+   "intersection_area": 532.1326887011528,
+   "cell_area": 25.009651489555836,
+   "containment_ratio": 21.27709332228697,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3234,
+   "face": 128,
+   "intersection_area": 19.3704419657588,
+   "cell_area": 19.37044197693467,
+   "containment_ratio": 0.9999999994230451,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3404,
+   "face": 221,
+   "intersection_area": 16.379098191857338,
+   "cell_area": 16.379098191857338,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3421,
+   "face": 221,
+   "intersection_area": 16.15046550706029,
+   "cell_area": 16.15046549960971,
+   "containment_ratio": 1.000000000461323,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3771,
+   "face": 221,
+   "intersection_area": 10.942289918661118,
+   "cell_area": 10.942289911210537,
+   "containment_ratio": 1.0000000006808978,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3773,
+   "face": 221,
+   "intersection_area": 10.920120667666197,
+   "cell_area": 10.920120667666197,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 3993,
+   "face": 124,
+   "intersection_area": 18.06678206473589,
+   "cell_area": 8.889691393822432,
+   "containment_ratio": 2.0323294999071333,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4104,
+   "face": 221,
+   "intersection_area": 8.112703956663609,
+   "cell_area": 8.112703956663609,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4150,
+   "face": 221,
+   "intersection_area": 7.812374837696552,
+   "cell_area": 7.812374837696552,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4219,
+   "face": 221,
+   "intersection_area": 7.343861363828182,
+   "cell_area": 7.343861363828182,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4279,
+   "face": 221,
+   "intersection_area": 6.939515199512243,
+   "cell_area": 6.939515195786953,
+   "containment_ratio": 1.0000000005368228,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4291,
+   "face": 124,
+   "intersection_area": 6.888762749731541,
+   "cell_area": 6.888762749731541,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4546,
+   "face": 221,
+   "intersection_area": 5.413351710885763,
+   "cell_area": 5.4133517146110535,
+   "containment_ratio": 0.9999999993118329,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4623,
+   "face": 127,
+   "intersection_area": 9.640446305274963,
+   "cell_area": 5.058586340397596,
+   "containment_ratio": 1.9057589722818176,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4673,
+   "face": 233,
+   "intersection_area": 4.841436974704266,
+   "cell_area": 4.841436982154846,
+   "containment_ratio": 0.9999999984610808,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4795,
+   "face": 221,
+   "intersection_area": 4.308299910277128,
+   "cell_area": 4.308299906551838,
+   "containment_ratio": 1.0000000008646777,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4866,
+   "face": 127,
+   "intersection_area": 4.125414457172155,
+   "cell_area": 4.048570942133665,
+   "containment_ratio": 1.0189804047247328,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4920,
+   "face": 221,
+   "intersection_area": 3.858066413551569,
+   "cell_area": 3.858066413551569,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4967,
+   "face": 124,
+   "intersection_area": 3.733060535043478,
+   "cell_area": 3.733060535043478,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 4986,
+   "face": 221,
+   "intersection_area": 3.6791462898254395,
+   "cell_area": 3.6791462898254395,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5034,
+   "face": 221,
+   "intersection_area": 3.4948413968086243,
+   "cell_area": 3.4948413968086243,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5126,
+   "face": 221,
+   "intersection_area": 3.149935804307461,
+   "cell_area": 3.1499358005821705,
+   "containment_ratio": 1.000000001182656,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5134,
+   "face": 221,
+   "intersection_area": 3.133573032915592,
+   "cell_area": 3.133573032915592,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5264,
+   "face": 233,
+   "intersection_area": 2.7268109917640686,
+   "cell_area": 2.7268109917640686,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5278,
+   "face": 124,
+   "intersection_area": 8.207977578043938,
+   "cell_area": 2.694799307733774,
+   "containment_ratio": 3.045858574509781,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5354,
+   "face": 221,
+   "intersection_area": 2.5258198752999306,
+   "cell_area": 2.525819882750511,
+   "containment_ratio": 0.9999999970502328,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5459,
+   "face": 221,
+   "intersection_area": 2.279244389384985,
+   "cell_area": 2.2792443931102753,
+   "containment_ratio": 0.9999999983655591,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5534,
+   "face": 221,
+   "intersection_area": 2.1613685712218285,
+   "cell_area": 2.161368578672409,
+   "containment_ratio": 0.9999999965528412,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5868,
+   "face": 221,
+   "intersection_area": 1.611359167844057,
+   "cell_area": 1.611359167844057,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5889,
+   "face": 233,
+   "intersection_area": 1.5846176110208035,
+   "cell_area": 1.5846176147460938,
+   "containment_ratio": 0.999999997649092,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 5980,
+   "face": 221,
+   "intersection_area": 1.4721528142690659,
+   "cell_area": 1.4721528217196465,
+   "containment_ratio": 0.9999999949389897,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6058,
+   "face": 221,
+   "intersection_area": 1.3867190033197403,
+   "cell_area": 1.3867190033197403,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6066,
+   "face": 127,
+   "intersection_area": 1.3767490535974503,
+   "cell_area": 1.3767490535974503,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6168,
+   "face": 221,
+   "intersection_area": 1.2694588713347912,
+   "cell_area": 1.2694588713347912,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6172,
+   "face": 233,
+   "intersection_area": 1.2733635753393173,
+   "cell_area": 1.2657918445765972,
+   "containment_ratio": 1.0059818135147274,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6249,
+   "face": 282,
+   "intersection_area": 1.1770279593765736,
+   "cell_area": 1.1770279593765736,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6249,
+   "face": 262,
+   "intersection_area": 1.1770279556512833,
+   "cell_area": 1.1770279593765736,
+   "containment_ratio": 0.9999999968350027,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6286,
+   "face": 221,
+   "intersection_area": 1.1392492316663265,
+   "cell_area": 1.1392492316663265,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6368,
+   "face": 233,
+   "intersection_area": 1.0571607053279877,
+   "cell_area": 1.0571607016026974,
+   "containment_ratio": 1.0000000035238639,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6515,
+   "face": 221,
+   "intersection_area": 0.934576541185379,
+   "cell_area": 0.934576541185379,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6518,
+   "face": 221,
+   "intersection_area": 0.9320382848381996,
+   "cell_area": 0.9320382885634899,
+   "containment_ratio": 0.9999999960030717,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6622,
+   "face": 221,
+   "intersection_area": 0.8503528833389282,
+   "cell_area": 0.8503528796136379,
+   "containment_ratio": 1.0000000043808757,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6751,
+   "face": 221,
+   "intersection_area": 0.7541441172361374,
+   "cell_area": 0.7541441172361374,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6875,
+   "face": 124,
+   "intersection_area": 0.6688886396586895,
+   "cell_area": 0.6688886396586895,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6891,
+   "face": 128,
+   "intersection_area": 0.6574105210602283,
+   "cell_area": 0.6574105136096478,
+   "containment_ratio": 1.000000011333224,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6898,
+   "face": 233,
+   "intersection_area": 0.6529402509331703,
+   "cell_area": 0.6529402509331703,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 6924,
+   "face": 221,
+   "intersection_area": 0.6377606615424156,
+   "cell_area": 0.6377606615424156,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7152,
+   "face": 233,
+   "intersection_area": 0.5091742984950542,
+   "cell_area": 0.509174294769764,
+   "containment_ratio": 1.0000000073163362,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7200,
+   "face": 221,
+   "intersection_area": 0.48380284756422043,
+   "cell_area": 0.48380284756422043,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7300,
+   "face": 221,
+   "intersection_area": 0.43270179256796837,
+   "cell_area": 0.43270179256796837,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7343,
+   "face": 127,
+   "intersection_area": 0.41407535597682,
+   "cell_area": 0.4140753597021103,
+   "containment_ratio": 0.9999999910033519,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7364,
+   "face": 233,
+   "intersection_area": 0.40472016856074333,
+   "cell_area": 0.40472017228603363,
+   "containment_ratio": 0.9999999907953926,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7411,
+   "face": 233,
+   "intersection_area": 0.3842690996825695,
+   "cell_area": 0.3842690996825695,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7414,
+   "face": 221,
+   "intersection_area": 11.175140980631113,
+   "cell_area": 0.38356950879096985,
+   "containment_ratio": 29.134591578605175,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7414,
+   "face": 233,
+   "intersection_area": 11.175140980631113,
+   "cell_area": 0.38356950879096985,
+   "containment_ratio": 29.134591578605175,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7654,
+   "face": 124,
+   "intersection_area": 0.29385029152035713,
+   "cell_area": 0.29385029152035713,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7696,
+   "face": 221,
+   "intersection_area": 0.2823137044906616,
+   "cell_area": 0.2823137044906616,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7705,
+   "face": 221,
+   "intersection_area": 0.2797013409435749,
+   "cell_area": 0.2797013372182846,
+   "containment_ratio": 1.0000000133188147,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7767,
+   "face": 221,
+   "intersection_area": 0.26515333727002144,
+   "cell_area": 0.26515333727002144,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7806,
+   "face": 221,
+   "intersection_area": 0.2564380057156086,
+   "cell_area": 0.2564380057156086,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7838,
+   "face": 221,
+   "intersection_area": 0.24868783727288246,
+   "cell_area": 0.24868783354759216,
+   "containment_ratio": 1.0000000149797852,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7893,
+   "face": 221,
+   "intersection_area": 0.23364467918872833,
+   "cell_area": 0.23364467918872833,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7893,
+   "face": 233,
+   "intersection_area": 0.23364467918872833,
+   "cell_area": 0.23364467918872833,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7897,
+   "face": 221,
+   "intersection_area": 0.23241528123617172,
+   "cell_area": 0.23241528123617172,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7897,
+   "face": 233,
+   "intersection_area": 0.23241528123617172,
+   "cell_area": 0.23241528123617172,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7977,
+   "face": 233,
+   "intersection_area": 0.21209944412112236,
+   "cell_area": 0.21209944039583206,
+   "containment_ratio": 1.0000000175638855,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8052,
+   "face": 221,
+   "intersection_area": 1.1893025934696198,
+   "cell_area": 0.19214216992259026,
+   "containment_ratio": 6.189701063273944,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8052,
+   "face": 233,
+   "intersection_area": 1.1893025934696198,
+   "cell_area": 0.19214216992259026,
+   "containment_ratio": 6.189701063273944,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8086,
+   "face": 221,
+   "intersection_area": 0.18513162434101105,
+   "cell_area": 0.18513162434101105,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8086,
+   "face": 233,
+   "intersection_area": 0.18513162434101105,
+   "cell_area": 0.18513162434101105,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8143,
+   "face": 221,
+   "intersection_area": 0.17507262900471687,
+   "cell_area": 0.17507263645529747,
+   "containment_ratio": 0.9999999574429177,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8345,
+   "face": 221,
+   "intersection_area": 0.13404716923832893,
+   "cell_area": 0.13404716923832893,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8345,
+   "face": 233,
+   "intersection_area": 0.13404716923832893,
+   "cell_area": 0.13404716923832893,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8418,
+   "face": 233,
+   "intersection_area": 0.12226496636867523,
+   "cell_area": 0.12226496636867523,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8450,
+   "face": 221,
+   "intersection_area": 0.11636625975370407,
+   "cell_area": 0.11636625975370407,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8450,
+   "face": 233,
+   "intersection_area": 0.11636625975370407,
+   "cell_area": 0.11636625975370407,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8455,
+   "face": 221,
+   "intersection_area": 0.11560307443141937,
+   "cell_area": 0.11560307443141937,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8459,
+   "face": 233,
+   "intersection_area": 0.11513420939445496,
+   "cell_area": 0.11513420939445496,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8541,
+   "face": 221,
+   "intersection_area": 0.10356542095541954,
+   "cell_area": 0.10356542095541954,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8541,
+   "face": 233,
+   "intersection_area": 0.10356542095541954,
+   "cell_area": 0.10356542095541954,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8578,
+   "face": 221,
+   "intersection_area": 0.09897251427173615,
+   "cell_area": 0.09897251427173615,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8578,
+   "face": 233,
+   "intersection_area": 0.09897251427173615,
+   "cell_area": 0.09897251427173615,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8587,
+   "face": 221,
+   "intersection_area": 0.09784191474318504,
+   "cell_area": 0.09784192219376564,
+   "containment_ratio": 0.9999999238508358,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8698,
+   "face": 221,
+   "intersection_area": 0.08499811589717865,
+   "cell_area": 0.08499811589717865,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8698,
+   "face": 233,
+   "intersection_area": 0.08499811589717865,
+   "cell_area": 0.08499811589717865,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8767,
+   "face": 221,
+   "intersection_area": 0.07917939126491547,
+   "cell_area": 0.07917939126491547,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8767,
+   "face": 233,
+   "intersection_area": 0.07917939126491547,
+   "cell_area": 0.07917939126491547,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 8931,
+   "face": 233,
+   "intersection_area": 0.06457028537988663,
+   "cell_area": 0.06457028165459633,
+   "containment_ratio": 1.0000000576935737,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9123,
+   "face": 221,
+   "intersection_area": 0.04897848889231682,
+   "cell_area": 0.04897848889231682,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9127,
+   "face": 221,
+   "intersection_area": 0.050021156668663025,
+   "cell_area": 0.04880254715681076,
+   "containment_ratio": 1.024970203049785,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9155,
+   "face": 221,
+   "intersection_area": 0.04721618816256523,
+   "cell_area": 0.04721619188785553,
+   "containment_ratio": 0.9999999211014241,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9172,
+   "face": 221,
+   "intersection_area": 0.0463319793343544,
+   "cell_area": 0.046331360936164856,
+   "containment_ratio": 1.0000133472917059,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9173,
+   "face": 233,
+   "intersection_area": 0.04630674794316292,
+   "cell_area": 0.04630675166845322,
+   "containment_ratio": 0.9999999195518976,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9550,
+   "face": 233,
+   "intersection_area": 0.02529091387987137,
+   "cell_area": 0.02529091387987137,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9777,
+   "face": 221,
+   "intersection_area": 0.016398128122091293,
+   "cell_area": 0.016398131847381592,
+   "containment_ratio": 0.9999997728222744,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9777,
+   "face": 233,
+   "intersection_area": 0.016398128122091293,
+   "cell_area": 0.016398131847381592,
+   "containment_ratio": 0.9999997728222744,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9800,
+   "face": 233,
+   "intersection_area": 0.015487134456634521,
+   "cell_area": 0.015487130731344223,
+   "containment_ratio": 1.0000002405410249,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9815,
+   "face": 221,
+   "intersection_area": 0.014940179884433746,
+   "cell_area": 0.014940187335014343,
+   "containment_ratio": 0.9999995013060794,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9885,
+   "face": 233,
+   "intersection_area": 0.013005021959543228,
+   "cell_area": 0.013005021959543228,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10049,
+   "face": 233,
+   "intersection_area": 0.009240422397851944,
+   "cell_area": 0.009240418672561646,
+   "containment_ratio": 1.0000004031516785,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10060,
+   "face": 221,
+   "intersection_area": 0.008945610374212265,
+   "cell_area": 0.008945610374212265,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10060,
+   "face": 233,
+   "intersection_area": 0.008945610374212265,
+   "cell_area": 0.008945610374212265,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10111,
+   "face": 221,
+   "intersection_area": 0.007945671677589417,
+   "cell_area": 0.007945675402879715,
+   "containment_ratio": 0.9999995311549856,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10143,
+   "face": 233,
+   "intersection_area": 0.007207140326499939,
+   "cell_area": 0.007207132875919342,
+   "containment_ratio": 1.0000010337787197,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10386,
+   "face": 221,
+   "intersection_area": 0.0036018751561641693,
+   "cell_area": 0.0036018751561641693,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10386,
+   "face": 233,
+   "intersection_area": 0.0036018751561641693,
+   "cell_area": 0.0036018751561641693,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10542,
+   "face": 233,
+   "intersection_area": 0.002067435532808304,
+   "cell_area": 0.0020674429833889008,
+   "containment_ratio": 0.9999963962340646,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10550,
+   "face": 221,
+   "intersection_area": 0.0019785724580287933,
+   "cell_area": 0.0019785724580287933,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10564,
+   "face": 233,
+   "intersection_area": 0.0017467737197875977,
+   "cell_area": 0.0017467737197875977,
+   "containment_ratio": 1,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10639,
+   "face": 221,
+   "intersection_area": 0.0011668503284454346,
+   "cell_area": 0.0011668428778648376,
+   "containment_ratio": 1.000006385247524,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10639,
+   "face": 233,
+   "intersection_area": 0.0011668503284454346,
+   "cell_area": 0.0011668428778648376,
+   "containment_ratio": 1.000006385247524,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10994,
+   "face": 233,
+   "intersection_area": 0.00008427724242210388,
+   "cell_area": 0.00007546320557594299,
+   "containment_ratio": 1.1167991311645358,
+   "production_has": false,
+   "candidate_has": true
+  }
+ ],
+ "false_positive_rows": [
+  {
+   "cell": 6,
+   "face": 20,
+   "intersection_area": 5.21540641784668e-8,
+   "cell_area": 216710.87963837385,
+   "containment_ratio": 2.40661955991764e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 6,
+   "face": 13,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 216710.87963837385,
+   "containment_ratio": 3.438027942739486e-14,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 40,
+   "face": 52,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 50686.62541932613,
+   "containment_ratio": 1.469930289358546e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 40,
+   "face": 62,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 50686.62541932613,
+   "containment_ratio": 1.469930289358546e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 46,
+   "face": 138,
+   "intersection_area": 0,
+   "cell_area": 40989.28236658126,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 54,
+   "face": 11,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 37185.21088820696,
+   "containment_ratio": 2.0036408074498054e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 54,
+   "face": 17,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 37185.21088820696,
+   "containment_ratio": 2.0036408074498054e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 85,
+   "face": 27,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 20266.587760347873,
+   "containment_ratio": 5.514431451184711e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 85,
+   "face": 36,
+   "intersection_area": 0,
+   "cell_area": 20266.587760347873,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 85,
+   "face": 74,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 20266.587760347873,
+   "containment_ratio": 3.6762876341231404e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 222,
+   "face": 23,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 6462.397210162133,
+   "containment_ratio": 5.764564104174667e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 222,
+   "face": 0,
+   "intersection_area": 0,
+   "cell_area": 6462.397210162133,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 222,
+   "face": 7,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 6462.397210162133,
+   "containment_ratio": 5.764564104174667e-13,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 369,
+   "face": 4,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 2671.130425132811,
+   "containment_ratio": 4.183948035719771e-12,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 369,
+   "face": 40,
+   "intersection_area": 0,
+   "cell_area": 2671.130425132811,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 369,
+   "face": 111,
+   "intersection_area": 0,
+   "cell_area": 2671.130425132811,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 633,
+   "face": 127,
+   "intersection_area": 1026.8678600117564,
+   "cell_area": 1031.3263825029135,
+   "containment_ratio": 0.9956769044535284,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 791,
+   "face": 24,
+   "intersection_area": 644.8905823864043,
+   "cell_area": 703.1634552851319,
+   "containment_ratio": 0.9171275576670889,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 791,
+   "face": 36,
+   "intersection_area": 644.8905823864043,
+   "cell_area": 703.1634552851319,
+   "containment_ratio": 0.9171275576670889,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 802,
+   "face": 128,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 686.577813565731,
+   "containment_ratio": 5.425882143081026e-12,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 802,
+   "face": 169,
+   "intersection_area": 0,
+   "cell_area": 686.577813565731,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 831,
+   "face": 136,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 642.0804936401546,
+   "containment_ratio": 1.740571627090903e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 952,
+   "face": 128,
+   "intersection_area": 492.00089241936803,
+   "cell_area": 492.9120595045388,
+   "containment_ratio": 0.9981514611630995,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1044,
+   "face": 129,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 403.1067632585764,
+   "containment_ratio": 2.772434479899034e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1316,
+   "face": 166,
+   "intersection_area": 0,
+   "cell_area": 245.81359758228064,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1317,
+   "face": 208,
+   "intersection_area": 0,
+   "cell_area": 245.81013808771968,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1347,
+   "face": 129,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 234.42637764662504,
+   "containment_ratio": 4.767326530221902e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1491,
+   "face": 127,
+   "intersection_area": 177.97694962099195,
+   "cell_area": 179.23155960813165,
+   "containment_ratio": 0.9930000609832177,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 1944,
+   "face": 173,
+   "intersection_area": 2.2351741790771484e-8,
+   "cell_area": 92.59282995015383,
+   "containment_ratio": 2.413981925253204e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1944,
+   "face": 175,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 92.59282995015383,
+   "containment_ratio": 4.0233032087553396e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 1944,
+   "face": 216,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 92.59282995015383,
+   "containment_ratio": 8.046606417510679e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2135,
+   "face": 18,
+   "intersection_area": 9.685754776000977e-8,
+   "cell_area": 70.27298824489117,
+   "containment_ratio": 1.3783040991863797e-9,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2135,
+   "face": 10,
+   "intersection_area": 4.0978193283081055e-8,
+   "cell_area": 70.27298824489117,
+   "containment_ratio": 5.831286573480837e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2135,
+   "face": 27,
+   "intersection_area": 4.470348358154297e-8,
+   "cell_area": 70.27298824489117,
+   "containment_ratio": 6.361403534706368e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2135,
+   "face": 64,
+   "intersection_area": 1.1175870895385742e-7,
+   "cell_area": 70.27298824489117,
+   "containment_ratio": 1.590350883676592e-9,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2436,
+   "face": 198,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 46.967737041413784,
+   "containment_ratio": 1.586318836343825e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2576,
+   "face": 164,
+   "intersection_area": 0,
+   "cell_area": 40.369101110845804,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2576,
+   "face": 181,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 40.369101110845804,
+   "containment_ratio": 9.228073442192785e-11,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2758,
+   "face": 152,
+   "intersection_area": 1.4901161193847656e-8,
+   "cell_area": 32.38483219593763,
+   "containment_ratio": 4.601277877152893e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 2762,
+   "face": 154,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 31.970570161938667,
+   "containment_ratio": 2.3304497102131227e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 3012,
+   "face": 231,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 24.59552702307701,
+   "containment_ratio": 3.029242101595645e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 3730,
+   "face": 282,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 11.471006833016872,
+   "containment_ratio": 3.2475704641195506e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 3730,
+   "face": 224,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 11.471006833016872,
+   "containment_ratio": 9.742711392358651e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 3730,
+   "face": 218,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 11.471006833016872,
+   "containment_ratio": 6.495140928239101e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 3730,
+   "face": 302,
+   "intersection_area": 7.450580596923828e-9,
+   "cell_area": 11.471006833016872,
+   "containment_ratio": 6.495140928239101e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 4833,
+   "face": 291,
+   "intersection_area": 0,
+   "cell_area": 4.194813501089811,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 4833,
+   "face": 227,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 4.194813501089811,
+   "containment_ratio": 8.880705417521148e-10,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 5122,
+   "face": 280,
+   "intersection_area": 0,
+   "cell_area": 3.157523550093174,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 5122,
+   "face": 259,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 3.157523550093174,
+   "containment_ratio": 1.1798139394247704e-9,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 5867,
+   "face": 229,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 1.611424259841442,
+   "containment_ratio": 2.311799810453684e-9,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 7503,
+   "face": 221,
+   "intersection_area": 0.34839727357029915,
+   "cell_area": 0.3496902473270893,
+   "containment_ratio": 0.9963025169655911,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7816,
+   "face": 221,
+   "intersection_area": 0.1665029115974903,
+   "cell_area": 0.2536044977605343,
+   "containment_ratio": 0.6565455781257888,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 7923,
+   "face": 16,
+   "intersection_area": 0,
+   "cell_area": 0.22435983270406723,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 7923,
+   "face": 9,
+   "intersection_area": 0,
+   "cell_area": 0.22435983270406723,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 8075,
+   "face": 149,
+   "intersection_area": 1.1175870895385742e-8,
+   "cell_area": 0.1874239668250084,
+   "containment_ratio": 5.962882487606447e-8,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 8075,
+   "face": 154,
+   "intersection_area": 3.725290298461914e-9,
+   "cell_area": 0.1874239668250084,
+   "containment_ratio": 1.9876274958688155e-8,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 9213,
+   "face": 221,
+   "intersection_area": 0.03137236461043358,
+   "cell_area": 0.043808627873659134,
+   "containment_ratio": 0.7161229678525695,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 9213,
+   "face": 233,
+   "intersection_area": 0.03137236461043358,
+   "cell_area": 0.043808627873659134,
+   "containment_ratio": 0.7161229678525695,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10066,
+   "face": 221,
+   "intersection_area": 0.008732929825782776,
+   "cell_area": 0.008840341120958328,
+   "containment_ratio": 0.9878498698516389,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10290,
+   "face": 221,
+   "intersection_area": 0.004861850291490555,
+   "cell_area": 0.00493510439991951,
+   "containment_ratio": 0.9851565230453585,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10301,
+   "face": 7,
+   "intersection_area": 0,
+   "cell_area": 0.0047800540924072266,
+   "containment_ratio": 0,
+   "production_has": false,
+   "candidate_has": false
+  },
+  {
+   "cell": 10393,
+   "face": 221,
+   "intersection_area": 0.0008918978273868561,
+   "cell_area": 0.0035406500101089478,
+   "containment_ratio": 0.2519022848461127,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10393,
+   "face": 233,
+   "intersection_area": 0.0008918978273868561,
+   "cell_area": 0.0035406500101089478,
+   "containment_ratio": 0.2519022848461127,
+   "production_has": false,
+   "candidate_has": true
+  },
+  {
+   "cell": 10414,
+   "face": 221,
+   "intersection_area": 0.003332950174808502,
+   "cell_area": 0.0033408701419830322,
+   "containment_ratio": 0.9976293699431762,
+   "production_has": false,
+   "candidate_has": true
+  }
+ ],
+ "note": "S5 213 centroid-based omissions include 64 cells where centroid is inside face but cell is not contained (large cells); true containment omissions = 149, all fixed, 0 new true misses."
+}

@@ -1,0 +1,164 @@
+{
+ "phase": "M6-59-W",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusion": "SP_SE_MICROSEGMENT_NORMALIZATION_PARTIALLY_CLOSED",
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "micro-segment candidates and safe-merge boundary audited",
+   "pass": true,
+   "detail": {
+    "candidates": 11,
+    "safe": 0
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "all 8 conflict cores linked to unsafe micro-segments",
+   "pass": true,
+   "detail": [
+    {
+     "face": 1,
+     "micro": [
+      3455
+     ]
+    },
+    {
+     "face": 45,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 46,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 48,
+     "micro": [
+      22225
+     ]
+    },
+    {
+     "face": 58,
+     "micro": [
+      22225
+     ]
+    },
+    {
+     "face": 61,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 64,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 104,
+     "micro": [
+      22217
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "criterion": "no segment deletion or vertex merge without strict incidence equality",
+   "pass": true,
+   "detail": {
+    "candidate_detection": "relative length vs max incident non-self segment + (duplicate SF face or SE_count>1)",
+    "merge_rule": "strict identical non-micro incident face set and neighbor cell set; otherwise preserve and fail-closed",
+    "fixed_absolute_threshold_used_for_merge": false
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "SP/SE/SF structure and valid face boundaries unchanged",
+   "pass": true,
+   "detail": {
+    "struct": {
+     "sp_sha256": "f656e6ca817a31652a554728e6ae91e810ef17232715e0b6bb038fa34a5662ff",
+     "se_sha256": "4efefec2271361e05542a960e4d10f11d0a0067a770e0ca0485aa6734f862ba6",
+     "sf_sha256": "2778598ecd28122c2587c534fa6d1cf559f4e811019383e873a060b7465f7b5e",
+     "sp_count": 22489,
+     "se_count": 22489
+    },
+    "face_boundary": "c6c8ffc3c700528bd516d6963172cbfa120086c91a8c12f81aa8d65716d89878"
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "8 conflicts remain fail-closed; not forced to parity=0",
+   "pass": true,
+   "detail": {
+    "conflicts": 8,
+    "consistent": 301
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "149 verified omission fixes preserved",
+   "pass": true,
+   "detail": {
+    "preserved": 149,
+    "total": 149
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "R4 20 real-overlap cells preserved, noise excluded",
+   "pass": true,
+   "detail": {
+    "r4": 20,
+    "noise": 8
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "no new true miss / false-positive mapping",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-W/W4",
+    "lost_true_segment_incidence": 0,
+    "valid_face_boundary_unchanged": true,
+    "structure_unchanged": true,
+    "preserved_149_fixed_omissions": 149,
+    "preserved_149_total": 149,
+    "preserved_149_all": true,
+    "r4_real_overlap_cells": 20,
+    "r4_real_overlap_preserved": 20,
+    "r4_real_overlap_all_preserved": true,
+    "r4_noise_cells": 8,
+    "r4_noise_false_positive": 0,
+    "new_true_miss": 0,
+    "added_membership_geometry_refuted": 0,
+    "removed_membership_unsafe_full_containment": 0,
+    "false_positive_mapping": 0,
+    "conclusion": "Normalization candidate changes no SP/SE/SF or face boundary; 149 verified omission fixes and R4 20 real-overlap mappings remain intact; 8 noise cells remain excluded; no new true miss or false-positive mapping."
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..V frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hash_changes": [],
+    "frozen_files": 400
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

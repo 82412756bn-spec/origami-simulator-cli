@@ -1,0 +1,141 @@
+{
+ "phase": "M6-59-H/H4-constraint",
+ "note": "candidate admission policy only; derived from G4/H3; no production change",
+ "premises": {
+  "proper-crossing": {
+   "current_status": "allowed in G if core pairs and premise valid",
+   "evidence": {
+    "G4": "ExF type1 83,391 / type2 18,013 refs with missing? from F5",
+    "source": "F5/G4"
+   },
+   "allowed_core_BF": "yes",
+   "allowed_constraint_premise": "yes (default)",
+   "needs_extra_geometric_proof": "no (exact orientation + eps cap; keep eps-sensitive flag)",
+   "needs_manual_review": "only eps-sensitive",
+   "recommended_policy": "admit on core_BF with provenance",
+   "policy_risk": "eps sensitivity at tolerance boundary",
+   "missing_validation": "tolerance calibration"
+  },
+  "strict-inside": {
+   "current_status": "needs-review / blocked (10,509 constraints in G4)",
+   "evidence": {
+    "blocked_reason": "premise_needs_review_strict_inside",
+    "F5_exf": "type1 14,932 / type2 2,174 refs"
+   },
+   "allowed_core_BF": "pair-dependent",
+   "allowed_constraint_premise": "no (pending review)",
+   "needs_extra_geometric_proof": "yes (semantic proof edge fully inside face)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "keep blocked; require type-specific semantics review before allow",
+   "policy_risk": "could be legal coverage of edge interior; blanket reject/accept both risky",
+   "missing_validation": "type1/type2 semantics; endpoint/containment definition"
+  },
+  "boundary-touch": {
+   "current_status": "blocked (premise/required pair)",
+   "evidence": {
+    "F5_exf_edge_class": "type1 3,259 endpoint-touch? + boundary-contact in A/F; H3 label",
+    "source": "F5/H3"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes if ever allowed",
+   "needs_manual_review": "yes",
+   "recommended_policy": "block; retain as contact evidence only",
+   "policy_risk": "boundary contact may be legitimate in some origami degeneracy but current semantics says properly intersects",
+   "missing_validation": "type-specific boundary-touch semantics"
+  },
+  "endpoint-touch": {
+   "current_status": "blocked/premise invalid",
+   "evidence": {
+    "F5_edge_class": "type1 3,259 / type2 1,443; H3",
+    "source": "F5"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes",
+   "needs_manual_review": "yes",
+   "recommended_policy": "block; quarantine registry",
+   "policy_risk": "same as boundary; not a proper interior intersection",
+   "missing_validation": "none current"
+  },
+  "collinear-overlap": {
+   "current_status": "ExE premise allowed when collinear+unique; ExF edge-face collinear blocked/no",
+   "evidence": {
+    "exe_collinear": "type0 2145+20? etc; nonparallel 245",
+    "source": "F5/G4"
+   },
+   "allowed_core_BF": "not directly (pair-dependent)",
+   "allowed_constraint_premise": "yes for ExE type0/1/2 only if unique+collinear; ExF collinear edge-face no",
+   "needs_extra_geometric_proof": "check edge geometry",
+   "needs_manual_review": "nonparallel/ nonunique",
+   "recommended_policy": "keep ExE collinear+unique admission; block ExF collinear edge-face",
+   "policy_risk": "SE with multiple edges/near-collinear may misclassify",
+   "missing_validation": "SE_len>1 handling"
+  },
+  "no-intersection": {
+   "current_status": "blocked premise invalid",
+   "evidence": {
+    "F5": "type1 1,084 refs / type2 166 refs with no-intersection in ExF edge-face"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "no",
+   "needs_manual_review": "no",
+   "recommended_policy": "block; constraint premise invalid",
+   "policy_risk": "low",
+   "missing_validation": "none"
+  },
+  "ambiguous": {
+   "current_status": "quarantine/blocked",
+   "evidence": {
+    "G4_blocked": "required_pair_quarantine:ambiguous 4,779; needs-review ambiguous 4,499; H3"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes (exact/robust resolution)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "quarantine; never auto classify",
+   "policy_risk": "may include real overlap (self-intersect/decomp)",
+   "missing_validation": "higher precision/ exact decomposition"
+  },
+  "V_topology_pending": {
+   "current_status": "blocked from BT/solver (72 pairs)",
+   "evidence": {
+    "G2": "pending_total 72; includes R4 72 gaps (all now region full_coverage? wait G3 says 72 full coverage but pending from G4 = 72?)",
+    "source": "G2/G3/F1"
+   },
+   "allowed_core_BF": "no (separate state)",
+   "allowed_constraint_premise": "no (blocked until topology support)",
+   "needs_extra_geometric_proof": "no (geometry exact) but topology/cell support proof needed",
+   "needs_manual_review": "policy",
+   "recommended_policy": "keep separate; do not promote to core_BF silently; resolve CF association gap",
+   "policy_risk": "if promoted may violate solver/constraint topology",
+   "missing_validation": "CF/FC association repair policy"
+  },
+  "zero-area-face": {
+   "current_status": "quarantine via FaceHealth",
+   "evidence": {
+    "count": "31 collapsed; F6 384 sliver-likely; H3 label zero-area",
+    "source": "F6/H3"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes (if face can be repaired)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "quarantine; block constraints",
+   "policy_risk": "zero-area face may be collapse artifact from Vf/EA",
+   "missing_validation": "root cause of folded collapse"
+  },
+  "degenerate-negative": {
+   "current_status": "n/a",
+   "evidence": {},
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes",
+   "needs_manual_review": "yes",
+   "recommended_policy": "n/a",
+   "policy_risk": "n/a",
+   "missing_validation": "n/a"
+  }
+ }
+}

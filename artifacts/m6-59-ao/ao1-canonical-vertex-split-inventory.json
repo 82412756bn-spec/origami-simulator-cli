@@ -1,0 +1,127 @@
+{
+ "phase": "M6-59-AO/AO1",
+ "canonical_vertices": {
+  "11261": {
+   "canonical_vertex": 11261,
+   "final_P_index": 11006,
+   "snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "member_count": 3,
+   "members": [
+    {
+     "type": "intersection",
+     "left_lines": [
+      175
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655562782,
+      9344.141043071293
+     ],
+     "merged_from_vertex": null
+    },
+    {
+     "type": "intersection",
+     "left_lines": [
+      175
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655570181,
+      9344.141043070184
+     ],
+     "merged_from_vertex": 11439
+    },
+    {
+     "type": "intersection",
+     "left_lines": [
+      175
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655565741,
+      9344.141043070924
+     ],
+     "merged_from_vertex": 11449
+    }
+   ]
+  },
+  "11503": {
+   "canonical_vertex": 11503,
+   "final_P_index": 11007,
+   "snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "member_count": 3,
+   "members": [
+    {
+     "type": "intersection",
+     "left_lines": [
+      175
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655601257,
+      9344.141043061674
+     ],
+     "merged_from_vertex": null
+    },
+    {
+     "type": "intersection",
+     "left_lines": [
+      174
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655596346,
+      9344.141043062566
+     ],
+     "merged_from_vertex": 11575
+    },
+    {
+     "type": "intersection",
+     "left_lines": [
+      174
+     ],
+     "right_lines": [
+      214
+     ],
+     "raw_coord": [
+      8787.675655599305,
+      9344.141043062566
+     ],
+     "merged_from_vertex": 11579
+    }
+   ]
+  }
+ },
+ "vertex_relation": {
+  "coord_11261": [
+   8787.675655562782,
+   9344.141043071293
+  ],
+  "coord_11503": [
+   8787.675655601257,
+   9344.141043061674
+  ],
+  "dx": 3.8475263863801956e-8,
+  "dy": -9.618815965950489e-9,
+  "distance": 3.9659394220991436e-8,
+  "point_comp_11261_11503": -1,
+  "distinct_canonical_vertices": true
+ },
+ "conclusion": "Two distinct canonical vertices exist: 11261→P11006 and 11503→P11007; coordinates differ by dx > eps in x, with point_comp ordering them distinctly."
+}

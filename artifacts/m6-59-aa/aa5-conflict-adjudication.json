@@ -1,0 +1,1507 @@
+{
+ "phase": "M6-59-AA/AA5",
+ "independent_oracle": {
+  "constraint_count": 22425,
+  "conflict_faces": [
+   1,
+   14,
+   20,
+   23,
+   24,
+   25,
+   28,
+   35,
+   36,
+   37,
+   38,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104,
+   116,
+   118,
+   120,
+   121,
+   122,
+   124,
+   126,
+   127,
+   128,
+   130,
+   131,
+   133,
+   135,
+   137,
+   169,
+   175,
+   206,
+   207,
+   209,
+   220,
+   221,
+   233,
+   234,
+   262,
+   282
+  ],
+  "consistent_faces": [
+   "0",
+   "10",
+   "100",
+   "101",
+   "102",
+   "103",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "11",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "117",
+   "119",
+   "12",
+   "123",
+   "125",
+   "129",
+   "13",
+   "132",
+   "134",
+   "136",
+   "138",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143",
+   "144",
+   "145",
+   "146",
+   "147",
+   "148",
+   "149",
+   "15",
+   "150",
+   "151",
+   "152",
+   "153",
+   "154",
+   "155",
+   "156",
+   "157",
+   "158",
+   "159",
+   "16",
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167",
+   "168",
+   "17",
+   "170",
+   "171",
+   "172",
+   "173",
+   "174",
+   "176",
+   "177",
+   "178",
+   "179",
+   "18",
+   "180",
+   "181",
+   "182",
+   "183",
+   "184",
+   "185",
+   "186",
+   "187",
+   "188",
+   "189",
+   "19",
+   "190",
+   "191",
+   "192",
+   "193",
+   "194",
+   "195",
+   "196",
+   "197",
+   "198",
+   "199",
+   "2",
+   "200",
+   "201",
+   "202",
+   "203",
+   "204",
+   "205",
+   "208",
+   "21",
+   "210",
+   "211",
+   "212",
+   "213",
+   "214",
+   "215",
+   "216",
+   "217",
+   "218",
+   "219",
+   "22",
+   "222",
+   "223",
+   "224",
+   "225",
+   "226",
+   "227",
+   "228",
+   "229",
+   "230",
+   "231",
+   "232",
+   "235",
+   "236",
+   "237",
+   "238",
+   "239",
+   "240",
+   "241",
+   "242",
+   "243",
+   "244",
+   "245",
+   "246",
+   "247",
+   "248",
+   "249",
+   "250",
+   "251",
+   "252",
+   "253",
+   "254",
+   "255",
+   "256",
+   "257",
+   "258",
+   "259",
+   "26",
+   "260",
+   "261",
+   "263",
+   "264",
+   "265",
+   "266",
+   "267",
+   "268",
+   "269",
+   "27",
+   "270",
+   "271",
+   "272",
+   "273",
+   "274",
+   "275",
+   "276",
+   "277",
+   "278",
+   "279",
+   "280",
+   "281",
+   "283",
+   "284",
+   "285",
+   "286",
+   "287",
+   "288",
+   "289",
+   "29",
+   "290",
+   "291",
+   "292",
+   "293",
+   "294",
+   "295",
+   "296",
+   "297",
+   "298",
+   "299",
+   "3",
+   "30",
+   "300",
+   "301",
+   "302",
+   "303",
+   "304",
+   "305",
+   "306",
+   "307",
+   "308",
+   "31",
+   "32",
+   "33",
+   "34",
+   "39",
+   "4",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "47",
+   "49",
+   "5",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "59",
+   "6",
+   "60",
+   "62",
+   "63",
+   "65",
+   "66",
+   "67",
+   "68",
+   "69",
+   "7",
+   "70",
+   "71",
+   "72",
+   "73",
+   "74",
+   "75",
+   "76",
+   "77",
+   "78",
+   "79",
+   "8",
+   "80",
+   "81",
+   "82",
+   "83",
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "9",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "95",
+   "96",
+   "97",
+   "98",
+   "99"
+  ],
+  "consistent_count": 266,
+  "unresolved_constraint_count": 0,
+  "ambiguous_components": 0
+ },
+ "production_original_8": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "reproduced_original_8": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "not_reproduced_original_8": [],
+ "original_8_adjudication": [
+  {
+   "face": 1,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "1",
+    "violations": 270,
+    "minimal_core_length": 2,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:2593",
+      "u": "3282",
+      "v": "3283",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 2593,
+       "geometry_key": "1690-1705",
+       "source_edge_ids": [
+        75
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 75,
+         "t_min": 0.8839388693695606,
+         "t_max": 1
+        }
+       ],
+       "cell_pair": [
+        3282,
+        3283
+       ],
+       "boundary_identity": {
+        "id": "gs:2593",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:2624",
+      "u": "3282",
+      "v": "3283",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 2624,
+       "geometry_key": "1705-1744",
+       "source_edge_ids": [
+        76,
+        77
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 76,
+         "t_min": 0.9997298654479042,
+         "t_max": 1
+        },
+        {
+         "line_id": 77,
+         "t_min": 0,
+         "t_max": 0.0001252949666697477
+        }
+       ],
+       "cell_pair": [
+        3282,
+        3283
+       ],
+       "boundary_identity": {
+        "id": "gs:2624",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 45,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "45",
+    "violations": 238,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:1963",
+      "u": "885",
+      "v": "2682",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 1963,
+       "geometry_key": "8711-8712",
+       "source_edge_ids": [
+        56,
+        58,
+        60,
+        62,
+        154,
+        160
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 56,
+         "t_min": 0,
+         "t_max": 2.3390553619650163e-11
+        },
+        {
+         "line_id": 58,
+         "t_min": 0,
+         "t_max": 2.3298496875774133e-11
+        },
+        {
+         "line_id": 60,
+         "t_min": 1.174356944036692e-15,
+         "t_max": 2.033479947262225e-11
+        },
+        {
+         "line_id": 62,
+         "t_min": 1.206904580292386e-15,
+         "t_max": 2.701345542031515e-11
+        },
+        {
+         "line_id": 154,
+         "t_min": 9.703876260433256e-16,
+         "t_max": 2.5160694171137985e-11
+        },
+        {
+         "line_id": 160,
+         "t_min": 0,
+         "t_max": 1.8324806727503264e-11
+        }
+       ],
+       "cell_pair": [
+        885,
+        2682
+       ],
+       "boundary_identity": {
+        "id": "gs:1963",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4145",
+      "u": "2682",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4145,
+       "geometry_key": "8709-8712",
+       "source_edge_ids": [
+        159
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 159,
+         "t_min": 0,
+         "t_max": 0.0005754271263844118
+        }
+       ],
+       "cell_pair": [
+        2682,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4145",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4036",
+      "u": "885",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4036,
+       "geometry_key": "8712-8714",
+       "source_edge_ids": [
+        153
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 153,
+         "t_min": -8.006683795163735e-16,
+         "t_max": 0.00033242355337480614
+        }
+       ],
+       "cell_pair": [
+        885,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4036",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 46,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "46",
+    "violations": 238,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:1963",
+      "u": "885",
+      "v": "2682",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 1963,
+       "geometry_key": "8711-8712",
+       "source_edge_ids": [
+        56,
+        58,
+        60,
+        62,
+        154,
+        160
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 56,
+         "t_min": 0,
+         "t_max": 2.3390553619650163e-11
+        },
+        {
+         "line_id": 58,
+         "t_min": 0,
+         "t_max": 2.3298496875774133e-11
+        },
+        {
+         "line_id": 60,
+         "t_min": 1.174356944036692e-15,
+         "t_max": 2.033479947262225e-11
+        },
+        {
+         "line_id": 62,
+         "t_min": 1.206904580292386e-15,
+         "t_max": 2.701345542031515e-11
+        },
+        {
+         "line_id": 154,
+         "t_min": 9.703876260433256e-16,
+         "t_max": 2.5160694171137985e-11
+        },
+        {
+         "line_id": 160,
+         "t_min": 0,
+         "t_max": 1.8324806727503264e-11
+        }
+       ],
+       "cell_pair": [
+        885,
+        2682
+       ],
+       "boundary_identity": {
+        "id": "gs:1963",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4145",
+      "u": "2682",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4145,
+       "geometry_key": "8709-8712",
+       "source_edge_ids": [
+        159
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 159,
+         "t_min": 0,
+         "t_max": 0.0005754271263844118
+        }
+       ],
+       "cell_pair": [
+        2682,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4145",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4036",
+      "u": "885",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4036,
+       "geometry_key": "8712-8714",
+       "source_edge_ids": [
+        153
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 153,
+         "t_min": -8.006683795163735e-16,
+         "t_max": 0.00033242355337480614
+        }
+       ],
+       "cell_pair": [
+        885,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4036",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 48,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "48",
+    "violations": 2,
+    "minimal_core_length": 2,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:2521",
+      "u": "376",
+      "v": "378",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 2521,
+       "geometry_key": "11182-11184",
+       "source_edge_ids": [
+        74
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 74,
+         "t_min": 0.9997516692898568,
+         "t_max": 1
+        }
+       ],
+       "cell_pair": [
+        376,
+        378
+       ],
+       "boundary_identity": {
+        "id": "gs:2521",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:2511",
+      "u": "376",
+      "v": "378",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 2511,
+       "geometry_key": "11181-11182",
+       "source_edge_ids": [
+        73,
+        77,
+        78
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 73,
+         "t_min": 0.9999999999897958,
+         "t_max": 1
+        },
+        {
+         "line_id": 77,
+         "t_min": 0.9999999999592561,
+         "t_max": 1
+        },
+        {
+         "line_id": 78,
+         "t_min": 0,
+         "t_max": 2.7844448070984368e-11
+        }
+       ],
+       "cell_pair": [
+        376,
+        378
+       ],
+       "boundary_identity": {
+        "id": "gs:2511",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 58,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "58",
+    "violations": 2,
+    "minimal_core_length": 2,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:2521",
+      "u": "376",
+      "v": "378",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 2521,
+       "geometry_key": "11182-11184",
+       "source_edge_ids": [
+        74
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 74,
+         "t_min": 0.9997516692898568,
+         "t_max": 1
+        }
+       ],
+       "cell_pair": [
+        376,
+        378
+       ],
+       "boundary_identity": {
+        "id": "gs:2521",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:2511",
+      "u": "376",
+      "v": "378",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 2511,
+       "geometry_key": "11181-11182",
+       "source_edge_ids": [
+        73,
+        77,
+        78
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 73,
+         "t_min": 0.9999999999897958,
+         "t_max": 1
+        },
+        {
+         "line_id": 77,
+         "t_min": 0.9999999999592561,
+         "t_max": 1
+        },
+        {
+         "line_id": 78,
+         "t_min": 0,
+         "t_max": 2.7844448070984368e-11
+        }
+       ],
+       "cell_pair": [
+        376,
+        378
+       ],
+       "boundary_identity": {
+        "id": "gs:2511",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 61,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "61",
+    "violations": 238,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:1963",
+      "u": "885",
+      "v": "2682",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 1963,
+       "geometry_key": "8711-8712",
+       "source_edge_ids": [
+        56,
+        58,
+        60,
+        62,
+        154,
+        160
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 56,
+         "t_min": 0,
+         "t_max": 2.3390553619650163e-11
+        },
+        {
+         "line_id": 58,
+         "t_min": 0,
+         "t_max": 2.3298496875774133e-11
+        },
+        {
+         "line_id": 60,
+         "t_min": 1.174356944036692e-15,
+         "t_max": 2.033479947262225e-11
+        },
+        {
+         "line_id": 62,
+         "t_min": 1.206904580292386e-15,
+         "t_max": 2.701345542031515e-11
+        },
+        {
+         "line_id": 154,
+         "t_min": 9.703876260433256e-16,
+         "t_max": 2.5160694171137985e-11
+        },
+        {
+         "line_id": 160,
+         "t_min": 0,
+         "t_max": 1.8324806727503264e-11
+        }
+       ],
+       "cell_pair": [
+        885,
+        2682
+       ],
+       "boundary_identity": {
+        "id": "gs:1963",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4145",
+      "u": "2682",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4145,
+       "geometry_key": "8709-8712",
+       "source_edge_ids": [
+        159
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 159,
+         "t_min": 0,
+         "t_max": 0.0005754271263844118
+        }
+       ],
+       "cell_pair": [
+        2682,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4145",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4036",
+      "u": "885",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4036,
+       "geometry_key": "8712-8714",
+       "source_edge_ids": [
+        153
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 153,
+         "t_min": -8.006683795163735e-16,
+         "t_max": 0.00033242355337480614
+        }
+       ],
+       "cell_pair": [
+        885,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4036",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 64,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "64",
+    "violations": 238,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:1963",
+      "u": "885",
+      "v": "2682",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 1963,
+       "geometry_key": "8711-8712",
+       "source_edge_ids": [
+        56,
+        58,
+        60,
+        62,
+        154,
+        160
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 56,
+         "t_min": 0,
+         "t_max": 2.3390553619650163e-11
+        },
+        {
+         "line_id": 58,
+         "t_min": 0,
+         "t_max": 2.3298496875774133e-11
+        },
+        {
+         "line_id": 60,
+         "t_min": 1.174356944036692e-15,
+         "t_max": 2.033479947262225e-11
+        },
+        {
+         "line_id": 62,
+         "t_min": 1.206904580292386e-15,
+         "t_max": 2.701345542031515e-11
+        },
+        {
+         "line_id": 154,
+         "t_min": 9.703876260433256e-16,
+         "t_max": 2.5160694171137985e-11
+        },
+        {
+         "line_id": 160,
+         "t_min": 0,
+         "t_max": 1.8324806727503264e-11
+        }
+       ],
+       "cell_pair": [
+        885,
+        2682
+       ],
+       "boundary_identity": {
+        "id": "gs:1963",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4145",
+      "u": "2682",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4145,
+       "geometry_key": "8709-8712",
+       "source_edge_ids": [
+        159
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 159,
+         "t_min": 0,
+         "t_max": 0.0005754271263844118
+        }
+       ],
+       "cell_pair": [
+        2682,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4145",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:4036",
+      "u": "885",
+      "v": "4406",
+      "toggle": 0,
+      "provenance": {
+       "gs_id": 4036,
+       "geometry_key": "8712-8714",
+       "source_edge_ids": [
+        153
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 153,
+         "t_min": -8.006683795163735e-16,
+         "t_max": 0.00033242355337480614
+        }
+       ],
+       "cell_pair": [
+        885,
+        4406
+       ],
+       "boundary_identity": {
+        "id": "gs:4036",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 104,
+   "source_model": "AA_independent_geometric_segments",
+   "reproduced_in_independent": true,
+   "conflict_cycle": {
+    "face": "104",
+    "violations": 2,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "AA:gs:3272",
+      "u": "3878",
+      "v": "3879",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 3272,
+       "geometry_key": "11172-11174",
+       "source_edge_ids": [
+        129
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 129,
+         "t_min": 0.9999027273430867,
+         "t_max": 0.9999999999290888
+        }
+       ],
+       "cell_pair": [
+        3878,
+        3879
+       ],
+       "boundary_identity": {
+        "id": "gs:3272",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:6003",
+      "u": "3878",
+      "v": "3880",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 6003,
+       "geometry_key": "11171-11174",
+       "source_edge_ids": [
+        250
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 250,
+         "t_min": 0.8950547442295449,
+         "t_max": 0.999999923601957
+        }
+       ],
+       "cell_pair": [
+        3878,
+        3880
+       ],
+       "boundary_identity": {
+        "id": "gs:6003",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     },
+     {
+      "id": "AA:gs:3273",
+      "u": "3879",
+      "v": "3880",
+      "toggle": 1,
+      "provenance": {
+       "gs_id": 3273,
+       "geometry_key": "11174-11175",
+       "source_edge_ids": [
+        129,
+        250
+       ],
+       "clipped_intervals": [
+        {
+         "line_id": 129,
+         "t_min": 0.9999999999290888,
+         "t_max": 1
+        },
+        {
+         "line_id": 250,
+         "t_min": 0.999999923601957,
+         "t_max": 1
+        }
+       ],
+       "cell_pair": [
+        3879,
+        3880
+       ],
+       "boundary_identity": {
+        "id": "gs:3273",
+        "proven": false
+       },
+       "provenance_completeness": true
+      }
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   },
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  }
+ ],
+ "x_20_adjudication": [
+  {
+   "face": 7,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 8,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 15,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 24,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": true,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 26,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 27,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 28,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": true,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 29,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 34,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 36,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": true,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 37,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": true,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 39,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 40,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 47,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 51,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 55,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 57,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 93,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 101,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  },
+  {
+   "face": 102,
+   "source_model": "Z_X_leaf_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "X conflict arises only in leaf-split representation; not an independent geometric boundary contradiction"
+  }
+ ],
+ "y_model_B_extra_4_adjudication": [
+  {
+   "face": 10,
+   "source_model": "Y_model_B_raw_SE_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "Model B extra conflict arises from raw SE multiplicity representation"
+  },
+  {
+   "face": 13,
+   "source_model": "Y_model_B_raw_SE_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "Model B extra conflict arises from raw SE multiplicity representation"
+  },
+  {
+   "face": 18,
+   "source_model": "Y_model_B_raw_SE_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "Model B extra conflict arises from raw SE multiplicity representation"
+  },
+  {
+   "face": 19,
+   "source_model": "Y_model_B_raw_SE_representation",
+   "reproduced_in_independent_geometric_graph": false,
+   "classification": "production_representation_duplicate",
+   "reason": "Model B extra conflict arises from raw SE multiplicity representation"
+  }
+ ],
+ "consistent_301": {
+  "production_count": 301,
+  "independent_consistent_count": 266,
+  "status": "consistent_parity_math_but_boundary_identity_unresolved"
+ },
+ "ambiguous_cell_pairs": [
+  {
+   "cell_pair": [
+    "588",
+    "589"
+   ],
+   "constraints": [
+    "AA:gs:328",
+    "AA:gs:2200"
+   ]
+  },
+  {
+   "cell_pair": [
+    "1095",
+    "190"
+   ],
+   "constraints": [
+    "AA:gs:657",
+    "AA:gs:1228"
+   ]
+  },
+  {
+   "cell_pair": [
+    "376",
+    "378"
+   ],
+   "constraints": [
+    "AA:gs:2511",
+    "AA:gs:2521"
+   ]
+  },
+  {
+   "cell_pair": [
+    "3282",
+    "3283"
+   ],
+   "constraints": [
+    "AA:gs:2593",
+    "AA:gs:2624"
+   ]
+  }
+ ],
+ "independent_topological_contradiction_count": 0,
+ "conclusion": "Independent boundary identity cannot prove any original conflict as topological contradiction because boundary identity remains unresolved; reproduced conflicts are classified as production representation duplicate or boundary aggregation ambiguous; X20/B4 are representation splits not independent geometric boundary contradictions."
+}

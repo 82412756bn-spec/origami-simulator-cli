@@ -1,0 +1,152 @@
+{
+ "phase": "M6-59-BX/BX3",
+ "complete_fixture": {
+  "entries": 18,
+  "chain_valid": true,
+  "state_snapshot": {
+   "chainValid": true,
+   "active": [
+    [
+     "D01",
+     "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+     "FIXTURE-D01-V1"
+    ],
+    [
+     "D02",
+     "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+     "FIXTURE-D02-V1"
+    ],
+    [
+     "D03",
+     "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+     "FIXTURE-D03-V1"
+    ],
+    [
+     "D04",
+     "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D05",
+     "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D06",
+     "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+     "FIXTURE-D06-V1"
+    ],
+    [
+     "D07",
+     "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+     "FIXTURE-D07-V1"
+    ],
+    [
+     "D08",
+     "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+     "FIXTURE-D08-V1"
+    ],
+    [
+     "D09",
+     "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+     "FIXTURE-D09-V1"
+    ],
+    [
+     "D10",
+     "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+     "FIXTURE-D10-V1"
+    ],
+    [
+     "D11",
+     "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+     "FIXTURE-D11-V1"
+    ]
+   ],
+   "superseded": [],
+   "reviewRequired": []
+  },
+  "gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "replay_equals_state": true
+ },
+ "supersede_d04_v2": {
+  "entries_after": 18,
+  "review_required": [
+   "D06",
+   "D07",
+   "D09"
+  ],
+  "gate": {
+   "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [
+    "D06",
+    "D07",
+    "D09"
+   ]
+  },
+  "old_pin_reapproval_rejected": true,
+  "superseded_count": 1
+ },
+ "full_reapproval_chain": {
+  "entries_after": 18,
+  "review_required": [],
+  "gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "replay_equals_state": true,
+  "replay_chain_valid": true,
+  "active_count": 11,
+  "superseded_count": 4
+ },
+ "shared_dependency_D05": {
+  "review_required_after_D05v2": [
+   "D06",
+   "D09"
+  ],
+  "after_D06v3_and_D09v3_review_required": [],
+  "after_reapprove_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  }
+ },
+ "repeated_supersession_D04v2_v3": {
+  "after_d04v3_review_required": [
+   "D06",
+   "D07",
+   "D09"
+  ],
+  "reapprove_with_d04v2_pin_rejected": true,
+  "after_d06_v3pin_review_required": [
+   "D07",
+   "D09"
+  ],
+  "d04_active_version": "FIXTURE-D04-V3"
+ },
+ "tampered_replay": {
+  "chainValid": false,
+  "error": {
+   "valid": false,
+   "at": 0,
+   "reason": "RECORD_HASH_MISMATCH"
+  }
+ },
+ "provenance": {
+  "fixture_only": true,
+  "real_owner_decisions_written": 0
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "phase": "A1/VALIDATION",
+ "design_only": true,
+ "command_inventory": {
+  "command_count": 49,
+  "all_49_present": true,
+  "source_hints_exist_except_builtin_help": true,
+  "command_classes_all_covered": true,
+  "rest_commands_in_cli": true,
+  "mcp_commands_in_cli": true,
+  "rest_declared_file_output_not_exposed": [
+   "dieline-export",
+   "dieline-parse"
+  ]
+ },
+ "contract_design": {
+  "request_schema_present": true,
+  "result_schema_present": true,
+  "request_has_context": true,
+  "result_has_error_artifacts_diagnostics": true,
+  "adapters_present": true,
+  "legacy_compat_preserved": true,
+  "risks_count": 7,
+  "open_questions_count": 9,
+  "approval_checklist_count": 8
+ },
+ "boundary": {
+  "src_clean": true,
+  "docs_clean": true,
+  "no_src_dirs_created": true,
+  "no_production_code_modified": true
+ },
+ "overall_pass": true
+}

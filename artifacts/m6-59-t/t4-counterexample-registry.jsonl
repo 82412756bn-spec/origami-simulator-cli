@@ -1,0 +1,5 @@
+{"id":"T4-X1","type":"centroid_false_positive","cell":6,"face":13,"detail":"cell 6 huge outer cell; centroid inside face 13 but cell∩face area ~0; S5 centroid criterion false positive","action":"refine omission criterion to full containment"}
+{"id":"T4-X2","type":"non_simple_geometry_fail_closed","polygon":"bowtie","detail":"raw self-intersecting polygon must fail closed","action":"candidate returns unknown/inconclusive"}
+{"id":"T4-X3","type":"parity_conflict_face","face":1,"detail":"boundary parity graph inconsistent; candidate keeps production and flags unresolved","action":"fail-closed; no closure claim"}
+{"id":"T4-X4","type":"r4_numerical_noise_cell","cell":3467,"face":233,"detail":"overlap ratio ~2.4e-10; excluded as noise not support","action":"exclude from support certificate"}
+{"id":"T4-X5","type":"r4_fixed_cell","cell":7414,"face":233,"detail":"candidate CF includes 233 and FC[233] includes cell 7414","action":"support certificate fixed in prototype"}

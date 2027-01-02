@@ -1,0 +1,82 @@
+{
+ "phase": "M6-59-X/X3-reversibility",
+ "original_edge_identity_preserved": true,
+ "original_edge_endpoint_coords_preserved": true,
+ "original_edge_EF_incidence_preserved": true,
+ "union_SF_map_recoverable_from_SE_EF": true,
+ "snap_cluster_mapping_stored": false,
+ "per_line_clipped_interval_stored": false,
+ "raw_intersection_candidates_stored": false,
+ "exact_unsnapped_decomposition_unique": false,
+ "provenance_status": "partially_preserved_edge_identity_and_incidence_snapping_and_clipping_irreversible",
+ "note": "SE gives source edge ids; EV/Vf gives original line endpoints/coords; EF gives face incidence; but SP P vertices are snapped representatives and raw endpoint-cluster/intersection/interval provenance is not stored, so exact unsnapped decomposition is not uniquely reconstructible from current artifacts.",
+ "per_segment_provenance_completeness": [
+  {
+   "seg": 3455,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true
+  },
+  {
+   "seg": 3958,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 3959,
+   "SE_count": 3,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 5842,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 8645,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 17403,
+   "SE_count": 6,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true
+  },
+  {
+   "seg": 21897,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 22217,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true
+  },
+  {
+   "seg": 22224,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  },
+  {
+   "seg": 22225,
+   "SE_count": 3,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true
+  },
+  {
+   "seg": 22459,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false
+  }
+ ],
+ "conclusion": "Edge identity, original endpoint coords, and EF incidence are preserved; snap-cluster mapping, per-line clipped intervals, and raw intersection candidates are not stored; exact unsnapped decomposition is not uniquely reconstructible and must not be guessed."
+}

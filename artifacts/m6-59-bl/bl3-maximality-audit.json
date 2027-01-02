@@ -1,0 +1,94 @@
+{
+ "phase": "M6-59-BL/BL3",
+ "maximality_audit": [
+  {
+   "component": 1,
+   "pair": [
+    62,
+    7628
+   ],
+   "shared_elements_enumerated": {
+    "shared_SP": [
+     22225
+    ],
+    "shared_SP_count": 1,
+    "shared_SE_lines": [
+     73,
+     77,
+     78
+    ],
+    "shared_SE_count": 3,
+    "shared_SF_unique_pairs": [
+     "22225:1",
+     "22225:48",
+     "22225:58",
+     "22225:7"
+    ],
+    "shared_SF_count": 4,
+    "shared_CP_cells": [
+     1485,
+     9709
+    ],
+    "shared_CP_cell_count": 2,
+    "shared_neighbor_vertices": [],
+    "shared_exact_CP_wedge_ids": [],
+    "shared_raw_wedge_triples": []
+   },
+   "derived_elements_all_confined_to_shared_SP": true,
+   "longest_shared_contiguous_edge_path": 1,
+   "extend_beyond_shared_SP": false,
+   "additional_shared_boundary_elements_found": false,
+   "maximality_audit_passed": true,
+   "note": "Shared SE/SF and the two shared CP cells are all derived from the one shared SP edge; no extra shared boundary element exists. Shared face set/FC reachability is indirect context only."
+  },
+  {
+   "component": 4,
+   "pair": [
+    50,
+    682
+   ],
+   "shared_elements_enumerated": {
+    "shared_SP": [
+     17403
+    ],
+    "shared_SP_count": 1,
+    "shared_SE_lines": [
+     56,
+     58,
+     60,
+     62,
+     154,
+     160
+    ],
+    "shared_SE_count": 6,
+    "shared_SF_unique_pairs": [
+     "17403:24",
+     "17403:27",
+     "17403:36",
+     "17403:40",
+     "17403:45",
+     "17403:46",
+     "17403:61",
+     "17403:64"
+    ],
+    "shared_SF_count": 8,
+    "shared_CP_cells": [
+     5764,
+     8923
+    ],
+    "shared_CP_cell_count": 2,
+    "shared_neighbor_vertices": [],
+    "shared_exact_CP_wedge_ids": [],
+    "shared_raw_wedge_triples": []
+   },
+   "derived_elements_all_confined_to_shared_SP": true,
+   "longest_shared_contiguous_edge_path": 1,
+   "extend_beyond_shared_SP": false,
+   "additional_shared_boundary_elements_found": false,
+   "maximality_audit_passed": true,
+   "note": "Shared SE/SF and the two shared CP cells are all derived from the one shared SP edge; no extra shared boundary element exists. Shared face set/FC reachability is indirect context only."
+  }
+ ],
+ "all_maximality_passed": true,
+ "conclusion": "For both pairs, all shared boundary-derived elements are confined to the single shared SP edge and its two incident CP cells; no shared neighbor vertex, exact CP wedge, or raw wedge triple exists beyond it. No evidence supports extending shared boundary path beyond 1 edge."
+}

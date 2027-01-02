@@ -1,0 +1,114 @@
+{
+ "phase": "M6-59-AE/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 point_comp non-transitivity remains confirmed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 AVL operational order sensitivity demonstrated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 raw candidate non-transitive triples >0",
+   "pass": true,
+   "detail": 75193
+  },
+  {
+   "name": "P4 final P triples=0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 missing cell identity proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 missing cell absolute-area cancellation proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 missing cell boundary provenance complete",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 relative-area cell recovery exact 11157",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 target cell recovered by relative area",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 calibrated v2 incidence exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 calibrated v2 cell adjacency exact",
+   "pass": true,
+   "detail": {
+    "independent_cells": 11157,
+    "production_cells": 11157,
+    "matched_cell_vertex_keys": 11157,
+    "exact_boundary_segment_sets": 11157,
+    "mismatched_boundary_segment_sets": 0,
+    "mismatch_samples": []
+   }
+  },
+  {
+   "name": "P12 calibrated v2 conflicts unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 consistent faces 301",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 topology interpretation not claimed from matching",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-AD frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 deterministic recovery",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

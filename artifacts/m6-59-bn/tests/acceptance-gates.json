@@ -1,0 +1,185 @@
+{
+ "phase": "M6-59-BN",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "NO_NORMATIVE_REPRESENTATIVE_SELECTION_POLICY_IN_DEFOX_AVL",
+  "IMPLEMENTATION_BEHAVIOR_ONLY_PATH_DEPENDENT_CANONICAL_CONSUMPTION",
+  "OTHER_MODULE_RULES_NOT_DEFOX_CONTRACT",
+  "STOP_WINNER_BEHAVIOR_TESTS_UNTIL_POLICY_SPECIFIED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BN1 search inventory 13 files; no policy doc/test for Defox point representative",
+   "pass": true,
+   "detail": {
+    "representative": [],
+    "representative vertex": [],
+    "point_comp": [
+     "src/solver/defox/conversion.js"
+    ],
+    "tiebreaker": [
+     "src/boxpleat/bp/sweep/generalComparators.js"
+    ],
+    "tie-break": [],
+    "equivalent key": [
+     "src/boxpleat/bp/sweep/statusBST.js"
+    ],
+    "near existing point": [
+     "src/solver/defox/conversion.js"
+    ],
+    "return x_": [
+     "src/solver/defox/avl.js"
+    ],
+    "nearVertexTolerance": [
+     "src/utils/crease-pattern-2d.js"
+    ],
+    "簇内第一个": [
+     "src/solver/defox/planarize-bruteforce.js"
+    ],
+    "代表坐标": [
+     "src/solver/defox/planarize-bruteforce.js"
+    ],
+    "候选": [
+     "src/solver/defox/planarize-bruteforce.js",
+     "src/solver/defox/planarize-pipeline.js"
+    ],
+    "first": [
+     "src/solver/defox/conversion.js",
+     "src/utils/crease-pattern-2d.js",
+     "src/boxpleat/bp/sweep/generalIntersector.js",
+     "src/boxpleat/bp/sweep/generalComparators.js"
+    ],
+    "canonical": []
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BN2 Defox/AVL code anchors: point_comp34, Q55, AVL72/125/136; no tie-break",
+   "pass": true,
+   "detail": {
+    "line": 128,
+    "text": "insert(x) { // adds x, or returns x equiv if already in set, O(lg n)",
+    "line_136": "return x_;"
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BN2 README no representative policy; implicit index consumption recorded",
+   "pass": true,
+   "detail": {
+    "file": "src/solver/defox/README.md",
+    "sha256": "b3cb2a8a970659cc0a01c694d5304af8d8161f555d91a01df5ed09018e5cce01",
+    "mentions_representative_policy": false,
+    "relevant_patch_notes": "seg_comp self-reflexivity patch only; no point representative selection contract"
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BN3 other modules: experimental planarize cluster-first not main; CP snap default0; normalizer first; cp-editor first; BP status overwrite",
+   "pass": true,
+   "detail": [
+    {
+     "file": "src/solver/defox/planarize-bruteforce.js",
+     "status": "EXPERIMENTAL_NOT_MAIN_PIPELINE"
+    },
+    {
+     "file": "src/utils/crease-pattern-2d.js",
+     "status": "OPTIONAL_CP_NORMALIZATION_BEHAVIOR"
+    },
+    {
+     "file": "src/utils/crease-pattern-normalizer.js",
+     "status": "LOCAL_CP_VERTEX_DEDUPE_BEHAVIOR"
+    },
+    {
+     "file": "src/utils/cp-editor.js",
+     "status": "UI_CP_EDITOR_BEHAVIOR"
+    },
+    {
+     "file": "src/boxpleat/bp/float.js + generalIntersector.js + generalComparators.js + statusBST.js",
+     "status": "SEPARATE_BP_SWEEP_IMPLEMENTATION_BEHAVIOR"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BN4 implicit consumer chain 4 stages and downstream reliance recorded",
+   "pass": true,
+   "detail": [
+    {
+     "stage": "Q.insert return",
+     "file": "src/solver/defox/conversion.js:63-68",
+     "behavior": "existing vertex id j returned to line endpoint mapping"
+    },
+    {
+     "stage": "intersection candidate Q.insert",
+     "file": "src/solver/defox/conversion.js:194-201",
+     "behavior": "vj used only for undefined test; target identity discarded at this callsite"
+    },
+    {
+     "stage": "P/SP/SE output",
+     "file": "src/solver/defox/index.js:132-136",
+     "behavior": "consumes X.L_2_V_EV_EL P/SP/SE without representative validation"
+    },
+    {
+     "stage": "downstream CP/CF/FC/BF/BI/BT/FO",
+     "file": "src/solver/defox/index.js:134-147",
+     "behavior": "all downstream structures inherit selected P/SP/SE vertex ids"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BN5 findings: no normative policy, behavior defined, implicit consumption true, winner not determinable",
+   "pass": true,
+   "detail": {
+    "normative_defox_avl_representative_policy_exists": false,
+    "implementation_behavior_defined": true,
+    "behavior_description": "Q.insert returns the first existing node with comparator outcome 0 encountered along the AVL search path; with non-transitive point_comp, which node is first is path/order dependent",
+    "implicit_semantic_consumption_confirmed": true,
+    "other_module_policies_are_not_defox_contract": true,
+    "winner_determinable_from_current_code_policy": false
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BN5 stop decision and required inputs explicit; no fix",
+   "pass": true,
+   "detail": [
+    "explicit equivalence relation contract (transitive vs epsilon/local; tolerance owner)",
+    "explicit representative identity/coordinate rule for equivalent vertices",
+    "tie-break / canonical ordering provenance rule",
+    "independent semantic oracle and downstream validation requirements",
+    "documented ownership/acceptance tests for the policy"
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BN7 validation10/10",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BN6 regression + G..BM frozen unchanged; BM/BL baselines preserved",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

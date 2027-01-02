@@ -1,0 +1,130 @@
+{
+ "phase": "M6-59-CA/CA0",
+ "inputs_audited": {
+  "bxModule": "artifacts/m6-59-bx/prototype/governance-v21.js",
+  "byOracle": "artifacts/m6-59-by/prototype/independent-replay-oracle.js",
+  "by2": "artifacts/m6-59-by/by2-independent-replay-cross-check.json",
+  "bz1": "artifacts/m6-59-bz/bz1-contract-conformance-matrix.json",
+  "bz2": "artifacts/m6-59-bz/bz2-adversarial-event-history-audit.json",
+  "bz3": "artifacts/m6-59-bz/bz3-independent-gate-input-audit.json",
+  "bz4": "artifacts/m6-59-bz/bz4-partial-damage-recovery-tests.json",
+  "bz6": "artifacts/m6-59-bz/bz6-validation.json",
+  "bz7": "artifacts/m6-59-bz/bz7-regression-freeze.json",
+  "bzReport": "artifacts/m6-59-bz/report.md",
+  "bzRepro": "artifacts/m6-59-bz/repro-m6-59-bz.js",
+  "bzUnit": "artifacts/m6-59-bz/tests/unit-tests.json",
+  "bzProperty": "artifacts/m6-59-bz/tests/property-tests.json",
+  "bzInvariant": "artifacts/m6-59-bz/tests/invariant-tests.json",
+  "bzGates": "artifacts/m6-59-bz/tests/acceptance-gates.json"
+ },
+ "bz_evidence_summary": {
+  "conformance_items": 14,
+  "conformance_boundaries": [
+   {
+    "id": "C10",
+    "rule": "rejected decision status handled in accepted ledger",
+    "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+   },
+   {
+    "id": "C14",
+    "rule": "hash chain authenticity not claimed",
+    "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+   }
+  ],
+  "tail_prefix": 10,
+  "tail_quarantine": 1,
+  "middle_prefix": 5,
+  "middle_quarantine": 6,
+  "gate_input_audit": true,
+  "validation": {
+   "passed": 13,
+   "total": 13
+  },
+  "regression_freeze_hashes_unchanged": true
+ },
+ "boundary_matrix": [
+  {
+   "boundary": "Hash-chain integrity",
+   "bz_evidence": [
+    "BZ1 C01-C14",
+    "BZ3 gate tamper closed",
+    "BZ4 broken prev/reorder"
+   ],
+   "remaining_question": "能否区分 integrity 与 authenticity",
+   "ca_test": "CA2",
+   "status": "VERIFIED",
+   "note": "只对链内自洽成立；不代表签名身份或来源真实性"
+  },
+  {
+   "boundary": "Signer identity",
+   "bz_evidence": [
+    "BZ1 C14 boundary"
+   ],
+   "remaining_question": "如何绑定提交者身份",
+   "ca_test": "CA2",
+   "status": "NOT_VERIFIED",
+   "note": "V2.1 payload 无签名/身份凭据字段；CA2 仅 mock verifier"
+  },
+  {
+   "boundary": "Source authenticity",
+   "bz_evidence": [
+    "BZ1 C14",
+    "BZ4 uncovered_boundaries"
+   ],
+   "remaining_question": "外部记录来源是否可信",
+   "ca_test": "CA2/CA4",
+   "status": "NOT_VERIFIED",
+   "note": "无外部信任基础设施；CA4 fixture trust flag 仅为模拟元数据"
+  },
+  {
+   "boundary": "Rejected decision",
+   "bz_evidence": [
+    "BZ1 C10",
+    "BZ2 boundary_rejected_status"
+   ],
+   "remaining_question": "如何留痕且不进入 accepted ledger",
+   "ca_test": "CA3",
+   "status": "NOT_VERIFIED",
+   "note": "BZ 证明 accepted ledger fail-closed，但独立 rejected audit 未定义"
+  },
+  {
+   "boundary": "External replay",
+   "bz_evidence": [
+    "BZ4 cross-version reference",
+    "BZ4 uncovered_boundaries"
+   ],
+   "remaining_question": "重复、乱序、来源冲突如何处理",
+   "ca_test": "CA4",
+   "status": "NOT_VERIFIED",
+   "note": "BZ 只测本地链内跨版本 pin；无 import harness"
+  },
+  {
+   "boundary": "Atomic persistence",
+   "bz_evidence": [
+    "BZ2 failed_attempts_no_state_mutation"
+   ],
+   "remaining_question": "崩溃和持久化中断如何处理",
+   "ca_test": "CA5",
+   "status": "PARTIALLY_VERIFIED",
+   "note": "进程内 append 失败无部分提交已验证；崩溃/持久化中断未验证"
+  },
+  {
+   "boundary": "Recovery provenance",
+   "bz_evidence": [
+    "BZ4 damaged tail/middle recovery",
+    "BZ5 recovery safety"
+   ],
+   "remaining_question": "如何证明恢复产物来自哪个原始 ledger",
+   "ca_test": "CA6",
+   "status": "PARTIALLY_VERIFIED",
+   "note": "prefix/quarantine 已覆盖；lineage/源证据字段未建立"
+  }
+ ],
+ "status_legend": [
+  "VERIFIED",
+  "PARTIALLY_VERIFIED",
+  "NOT_VERIFIED",
+  "OUT_OF_SCOPE"
+ ],
+ "conclusion": "BZ 的 integrity / reset 边界已验证；signer identity、source authenticity、rejected log、external replay 未验证；atomic persistence 仅进程内失败覆盖；recovery provenance 部分覆盖。"
+}

@@ -1,0 +1,391 @@
+{
+ "phase": "M6-59-BY",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "INDEPENDENT_REPLAY_ORACLE_AGREES_WITH_V21",
+  "COMPLEX_DEPENDENCY_GRAPH_AND_TRANSITIVE_STALE_VALIDATED",
+  "LIFECYCLE_BOUNDARY_AND_TRUNCATION_FAIL_CLOSED",
+  "GATE_MONOTONIC_SAFETY_VALIDATED_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BY0/BX freeze all true",
+   "pass": true,
+   "detail": {
+    "bx_v21_validated": true,
+    "bx_v21_module_present": true,
+    "bu_ledger_empty": true,
+    "bu_gates_closed": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BY1 independent oracle does not import V21/BW governance; independent algorithm recorded",
+   "pass": true,
+   "detail": {
+    "file": "prototype/independent-replay-oracle.js",
+    "independence": "does not import governance-v21.js or BW governance-v2.js; reimplements canonical hashing, chain validation, payload validation, active/superseded reconstruction, reverse-BFS stale propagation, cycle DFS, and gate evaluation",
+    "algorithm": "immutable ledger -> active map + superseded states -> direct stale (hash/version mismatch or missing target) -> reverse-graph BFS transitive stale -> cycle DFS -> gate",
+    "compared_fields": [
+     "ok",
+     "active hashes/versions",
+     "superseded hashes/versions",
+     "reviewRequired set",
+     "gate object"
+    ],
+    "not_shared": [
+     "hash canonicalization implementation",
+     "stale propagation algorithm (iterative fixed point vs reverse BFS)",
+     "gate implementation"
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BY2 oracle cross-check equals V21 on complete/supersede/reapprove/repeated",
+   "pass": true,
+   "detail": [
+    {
+     "equal": true,
+     "diffs": 0
+    },
+    {
+     "equal": true,
+     "diffs": 0
+    },
+    {
+     "equal": true,
+     "diffs": 0
+    },
+    {
+     "equal": true,
+     "diffs": 0
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BY3 diamond/fanout stale D06,D07,D09,D10,D11; reapproved clears",
+   "pass": true,
+   "detail": {
+    "stale": [
+     "D06",
+     "D07",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "clear": []
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BY3 multiple upstream D04+D05 stales D06,D09; duplicate/self rejected; mutual dependency stale closed",
+   "pass": true,
+   "detail": {
+    "multi": [
+     "D06",
+     "D09"
+    ],
+    "dupErrors": [
+     "duplicate_depends_on_decision"
+    ],
+    "selfErrors": [
+     "invalid_depends_on_decision"
+    ],
+    "mutual": [
+     "D07",
+     "D06"
+    ]
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BY4 rejected appends no mutation; truncated ledger incomplete; parallel rejected; replay deterministic",
+   "pass": true,
+   "detail": {
+    "failedStateUnchanged": true,
+    "truncGate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "parallelRejected": true,
+    "replayDeterministic": true
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BY5 gate monotonic safety all checks pass; tampered ledger closed; production never opens",
+   "pass": true,
+   "detail": [
+    {
+     "name": "incomplete_5_entries",
+     "expectEligible": false,
+     "policyEligible": false,
+     "oracleEligible": false,
+     "gate": {
+      "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [
+       "D06",
+       "D07",
+       "D08",
+       "D09",
+       "D10",
+       "D11"
+      ],
+      "reviewRequired": []
+     },
+     "oracleGate": {
+      "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [
+       "D06",
+       "D07",
+       "D08",
+       "D09",
+       "D10",
+       "D11"
+      ],
+      "reviewRequired": []
+     },
+     "pass": true
+    },
+    {
+     "name": "complete_base",
+     "expectEligible": true,
+     "policyEligible": true,
+     "oracleEligible": true,
+     "gate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "oracleGate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "pass": true
+    },
+    {
+     "name": "after_supersede_stale",
+     "expectEligible": false,
+     "policyEligible": false,
+     "oracleEligible": false,
+     "gate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07",
+       "D09"
+      ]
+     },
+     "oracleGate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07",
+       "D09"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "name": "after_reapprove",
+     "expectEligible": true,
+     "policyEligible": true,
+     "oracleEligible": true,
+     "gate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "oracleGate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "pass": true
+    },
+    {
+     "name": "complex_stale",
+     "expectEligible": false,
+     "policyEligible": false,
+     "oracleEligible": false,
+     "gate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07",
+       "D09",
+       "D10",
+       "D11"
+      ]
+     },
+     "oracleGate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07",
+       "D09",
+       "D10",
+       "D11"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "name": "complex_cleared",
+     "expectEligible": true,
+     "policyEligible": true,
+     "oracleEligible": true,
+     "gate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "oracleGate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "pass": true
+    },
+    {
+     "name": "multiple_upstream_stale",
+     "expectEligible": false,
+     "policyEligible": false,
+     "oracleEligible": false,
+     "gate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D09"
+      ]
+     },
+     "oracleGate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D09"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "name": "mutual_dependency_stale",
+     "expectEligible": false,
+     "policyEligible": false,
+     "oracleEligible": false,
+     "gate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07"
+      ]
+     },
+     "oracleGate": {
+      "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+      "oracleGate": "CLOSED",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": [
+       "D06",
+       "D07"
+      ]
+     },
+     "pass": true
+    },
+    {
+     "name": "oracle_block_fixture",
+     "expectEligible": true,
+     "policyEligible": true,
+     "oracleEligible": null,
+     "gate": {
+      "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+      "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+      "productionGate": "PRODUCTION_GATE_CLOSED",
+      "missing": [],
+      "reviewRequired": []
+     },
+     "oracleGate": null,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BY7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BY8 regression + G..BX frozen baseline unchanged; BU untouched; no fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "phase": "M6-59-N/gates",
+ "generated_at_utc": "2026-12-30T06:23:04.808Z",
+ "checks": {
+  "N1_rule_approval": {
+   "pass": true,
+   "rules": [
+    {
+     "rule_id": "P2-ADM-01",
+     "status": "approved_with_conditions",
+     "decision": "admit_candidate"
+    },
+    {
+     "rule_id": "P2-REJ-01",
+     "status": "approved_with_conditions",
+     "decision": "reject"
+    },
+    {
+     "rule_id": "P2-REJ-02",
+     "status": "approved_with_conditions",
+     "decision": "reject"
+    },
+    {
+     "rule_id": "P2-QUA-01",
+     "status": "approved_with_conditions",
+     "decision": "quarantine"
+    },
+    {
+     "rule_id": "P2-REV-01",
+     "status": "approved_for_shadow_v2",
+     "decision": "review_required"
+    },
+    {
+     "rule_id": "P2-REV-02",
+     "status": "approved_for_shadow_v2",
+     "decision": "review_required"
+    },
+    {
+     "rule_id": "P2-DEF-01",
+     "status": "approved_for_shadow_v2",
+     "decision": "defer"
+    }
+   ]
+  },
+  "N2_conflict_audit": {
+   "pass": true,
+   "case_counts": {
+    "C_premise_invalid_and_facehealth_cooccur_no_independent_evidence": 45234,
+    "B_premise_valid_facehealth_invalid": 20658,
+    "D_geometry_derived_from_facehealth": 2790,
+    "A_premise_independent_invalid": 116,
+    "F_causal_unknown": 466,
+    "E_shared_underlying_cause": 3689
+   }
+  },
+  "N3_unresolved_contract": {
+   "pass": true,
+   "unresolved": 7
+  },
+  "N4_engine_v2_unit_tests": {
+   "pass": true,
+   "tests": "18/18",
+   "decisions_seen": [
+    "admit_candidate",
+    "quarantine",
+    "reject",
+    "review_required",
+    "defer"
+   ]
+  },
+  "N5_replay_94571": {
+   "pass": true,
+   "n_v2_decisions": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   },
+   "admit_candidate": 0
+  },
+  "N6_regressions": {
+   "pass": true,
+   "k1": {
+    "provably_irrelevant": 1082,
+    "semantics_unresolved": 15226
+   },
+   "k3": 6,
+   "b_cases": 3
+  },
+  "N7_invariants": {
+   "pass": true,
+   "tests": "12/12"
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G/H/I/J/K/L/M hashes unchanged"
+  }
+ }
+}

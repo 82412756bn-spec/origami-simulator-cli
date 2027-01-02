@@ -1,0 +1,85 @@
+{
+ "phase": "M6-59-E/gates",
+ "generated_at_utc": "2026-12-30T01:33:58.527Z",
+ "checks": {
+  "1_shadowBF_not_targeted_to_old_size": {
+   "pass": true,
+   "note": "E1 threshold sweep deliberately changes shadow BF (1e-5 -> 1e-4 -> 1e-3); no matching to legacy BF count was used as a goal",
+   "shadowBF_by_threshold": {
+    "0.00001": 133034,
+    "0.0001": 132509,
+    "0.001": 132122
+   }
+  },
+  "2_missing_pairs_not_forced_zero": {
+   "pass": true,
+   "exf_missing_refs": 124474,
+   "exe_missing_refs": 3323,
+   "note": "all missing refs attributed and counted; none suppressed"
+  },
+  "3_ambiguous_retained": {
+   "pass": true,
+   "exf_pair_attribution_ambiguous_refs": 113607,
+   "note": "ambiguous quarantined and counted (pair_attribution 4_ambiguous), not forced true/false"
+  },
+  "4_B1_8_recognized_or_quarantine_provenance": {
+   "pass": true,
+   "e2_summary": {
+    "total": 8,
+    "exact_BF": 6,
+    "quarantined": 2,
+    "decomposed_exact_recovered": 2
+   }
+  },
+  "5_R3_R4_R5_complete": {
+   "pass": true,
+   "R3_checked": 1427564,
+   "R3_all_cases_checked_equal_expected": true,
+   "R4_gaps": 72,
+   "R5_violations": 1532,
+   "files": [
+    "e3-r3-full-validation.json + e3-r3-anomalies.jsonl",
+    "e3-r4-gap-audit.json",
+    "e3-r5-duality-audit.json"
+   ]
+  },
+  "6_constraints_by_type": {
+   "pass": true,
+   "exf_types": [
+    "1",
+    "2"
+   ],
+   "exe_types": [
+    "0",
+    "1",
+    "2"
+   ],
+   "note": "ExF type1/type2 and ExE type0/1/2 separately attributed; premise checked with EdgeFaceRelation; no uniform proper-crossing rule"
+  },
+  "7_lazy_transitivity_equivalence": {
+   "pass": true,
+   "small_full_mismatches": 0,
+   "large_block_mismatches": 0,
+   "cache_limit_same_result": true,
+   "cc_pruning_subset_mismatch": 0,
+   "resource_cap_explicit": {
+    "case": "Kirigami_honeycombKiri.fold",
+    "pair": [
+     0,
+     1
+    ],
+    "true_count": 274,
+    "cap": 10,
+    "behavior": "explicit_error_required",
+    "simulated": {
+     "truncated": true,
+     "error": "complexity_exceeded: 274 > 10"
+    }
+   }
+  },
+  "8_production_unchanged": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

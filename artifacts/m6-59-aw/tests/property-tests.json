@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-AW/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 polygon change is coordinate substitution only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 displacement in eps units",
+   "pass": true,
+   "detail": 2.4897491468072466
+  },
+  {
+   "name": "P3 area delta relative scale recorded",
+   "pass": true,
+   "detail": {
+    "cell": 0.007407407407407408,
+    "bbox": 4.273387695740302e-16
+   }
+  },
+  {
+   "name": "P4 cell validity/simple unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 convex changes 2",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "P6 faceHealth equal 309/309",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 faceHealth validity dist unchanged",
+   "pass": true,
+   "detail": {
+    "validityDist": {
+     "valid": 239,
+     "self-intersecting": 70
+    },
+    "baselineValidityDist": {
+     "valid": 239,
+     "self-intersecting": 70
+    }
+   }
+  },
+  {
+   "name": "P8 faceHealth candidate P independence recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 sliver threshold not crossed",
+   "pass": true,
+   "detail": {
+    "minIsoCand": 0.00024376784781521776,
+    "threshold": 0.0001
+   }
+  },
+  {
+   "name": "P10 no semantic acceptability claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 G-AV frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 frozen AV input used not rerun",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 all cell-runs valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 faceHealth recompute fixed input closure",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

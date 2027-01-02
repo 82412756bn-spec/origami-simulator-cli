@@ -1,0 +1,120 @@
+{
+ "phase": "M6-59-CC",
+ "total": 11,
+ "passed": 11,
+ "failed": 0,
+ "stage_conclusions": [
+  "ENGINEERING_WORK_PACKAGES_DEFINED_WITH_INTERFACES_AND_TESTS",
+  "POLICY_GOVERNANCE_HANDOFF_PACKAGES_PENDING_OWNER",
+  "EXTERNAL_SECURITY_PLATFORM_HANDOFF_PACKAGES_PENDING_PROVIDER",
+  "INTEGRATION_CONTRACT_AND_COMPATIBILITY_CANDIDATES_DEFINED",
+  "EVIDENCE_ACCEPTANCE_PROTOCOL_DEFINED",
+  "READINESS_EVALUATOR_EXTENSION_V2_CANDIDATE_PASSES_22_FIXTURES",
+  "ALL_READINESS_GATES_REMAIN_CLOSED_OWNER_INTAKE_BLOCKED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "CC1 47 traceability complete, partial/not-tested preserved, gates reversed",
+   "pass": true,
+   "detail": {
+    "POLICY_OWNER_DECISION": 10,
+    "GOVERNANCE_APPROVAL": 10,
+    "EXTERNAL_INFRASTRUCTURE": 10,
+    "ENGINEERING": 10,
+    "JOINT_DELIVERY": 1,
+    "EVIDENCE_ACQUISITION": 6
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "CC2 work packages cover all engineering requirements and valid deps",
+   "pass": true,
+   "detail": {
+    "engineering_owned_count": 15,
+    "covered_engineering_count": 15,
+    "all_engineering_owned_covered": true,
+    "no_unknown_requirement_ids": true
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "CC3 policy/governance handoffs complete pending, 20 decisions traced",
+   "pass": true,
+   "detail": {
+    "policy": 12,
+    "gov": 5
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "CC4 security/platform handoffs complete, no provider chosen, tests not executed",
+   "pass": true,
+   "detail": {
+    "sec": 8,
+    "platform": 9
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "CC5 11 interfaces + 7 compatibility + boundaries",
+   "pass": true,
+   "detail": {
+    "interfaces": 11,
+    "compatibility": 7
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "CC6 streams + gate closure conditions no dates/personnel",
+   "pass": true,
+   "detail": {
+    "streams": 5,
+    "gates": 10
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "CC7 evidence protocol 11 types/8 rules/matrix",
+   "pass": true,
+   "detail": {
+    "types": 11,
+    "rules": 8
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "CC8 >=20 extension fixtures all pass, real inventory closed, read-only",
+   "pass": true,
+   "detail": {
+    "total": 22,
+    "passed": 22
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "CC9 validation all pass; four handoff packages complete",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G10",
+   "criterion": "CC10 freeze/baseline/CB evaluator unchanged/BU/src clean",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenChanges": []
+   }
+  },
+  {
+   "id": "G11",
+   "criterion": "unit/property/invariant tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "15/15",
+    "property": "13/13",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

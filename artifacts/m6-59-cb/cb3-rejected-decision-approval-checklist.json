@@ -1,0 +1,105 @@
+{
+ "phase": "M6-59-CB/CB3",
+ "contract_id": "R1_REJECTED_DECISION_LOG_CONTRACT_V0_CANDIDATE",
+ "checklist": [
+  {
+   "checklist_id": "AC-01",
+   "item": "Contract approver role and delegated authority",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "named role authorization policy",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-02",
+   "item": "Schema approval (14 fields, required/optional/nullable)",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved schema version reference",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-03",
+   "item": "Lifecycle state/event approval",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved state machine and transition rules",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-04",
+   "item": "Rejection authority and role separation",
+   "approver_role": "POLICY_OWNER",
+   "required_evidence": "approved authority matrix",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-05",
+   "item": "Evidence requirements and four evidence dependencies resolution",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved evidence source map and provider references",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-06",
+   "item": "Retention policy and immutability anchor",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved retention schedule and anchor design",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-07",
+   "item": "Correction policy and forbidden rewrite rule",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved correction event contract",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-08",
+   "item": "Access control and privacy classification",
+   "approver_role": "SECURITY_IDENTITY_TEAM",
+   "required_evidence": "approved access matrix and privacy review",
+   "status": "PENDING_SECURITY_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-09",
+   "item": "Audit requirements and monitoring",
+   "approver_role": "AUDIT_COMPLIANCE_ROLE",
+   "required_evidence": "approved audit retention and review plan",
+   "status": "PENDING_AUDIT_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-10",
+   "item": "Accepted-ledger linkage and conflict semantics",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved linkage and conflict rule",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-11",
+   "item": "Same-person multi-role and delegated rejection authority",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "organization approval reference",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  },
+  {
+   "checklist_id": "AC-12",
+   "item": "Schema publication and migration policy",
+   "approver_role": "GOVERNANCE_OWNER",
+   "required_evidence": "approved schema registry process",
+   "status": "PENDING_OWNER_APPROVAL",
+   "blocking": true
+  }
+ ],
+ "all_blocking": true,
+ "approved": false,
+ "blocked_until": "all checklist items have real approval evidence"
+}

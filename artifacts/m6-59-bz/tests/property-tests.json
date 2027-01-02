@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BZ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 contract conformance >=12/14",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 rejected status boundary fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 history revert new version & old hash rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 failed appends no partial ledger",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 gate input audit clean",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 tail recovery quarantine & rebuild",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 middle recovery quarantine & rebuild",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 malformed rehashed payload invalid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 broken prev/reorder invalid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 cross-version pin stale closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 recovery safety checks all true",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-BY frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 actual BU ledger untouched",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

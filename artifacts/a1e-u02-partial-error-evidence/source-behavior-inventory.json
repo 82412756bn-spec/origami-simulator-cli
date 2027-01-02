@@ -1,0 +1,280 @@
+{
+ "phase": "A1E-U02-VERIFICATION",
+ "status": "READ_ONLY_SOURCE_BEHAVIOR_AUDIT",
+ "note": "All source behavior claims are source-observed, not runtime re-executed; no code/tests changed.",
+ "source_hashes": [
+  {
+   "file": "src/commands/deliver.js",
+   "sha256": "9e401a69b2c514efd7a4cee0429bd38a62cfb149b73c2b4703a9b597917f2daf",
+   "exists": true
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "sha256": "47b92dfa3ee3a0bb78ea2e4bdf5227408b018e1146bd0d6d652d584862af509d",
+   "exists": true
+  },
+  {
+   "file": "src/commands/generate.js",
+   "sha256": "eb133233271bf3ee2d103ec1c55f0fa157390728b50d4cfb5f08912fdb0f3997",
+   "exists": true
+  },
+  {
+   "file": "src/commands/remote-verify.js",
+   "sha256": "9f435ffb41c5893269bd92b03a092d3c7cbd25450d2c2877f01a4b63930d13de",
+   "exists": true
+  },
+  {
+   "file": "src/api/server.js",
+   "sha256": "f4bdb30df26f4df28be5493a57a37ce4ab6b6d952de11c364761d6e30e22fa84",
+   "exists": true
+  },
+  {
+   "file": "src/mcp/server.js",
+   "sha256": "d39270c2a33d7030234454a15d11d1f6d20f62cdad48160ff716eb19fe73b6d9",
+   "exists": true
+  },
+  {
+   "file": "src/api/ws-fold.js",
+   "sha256": "c3ea2f3b1585ee3787bdf7da8a587f8ba2caaa08990bc38289bcf5a5214dc421",
+   "exists": true
+  },
+  {
+   "file": "tests/unit/pipeline.test.js",
+   "sha256": "906242d8a6c1330ea3ce9087d5798df573a500746f58ec008b3b1c4464384337",
+   "exists": true
+  }
+ ],
+ "behaviors": [
+  {
+   "id": "SB-01",
+   "command": "deliver --video",
+   "scene": "main artifacts succeed, optional requested video fails",
+   "source": [
+    "src/commands/deliver.js:670-705",
+    "src/commands/deliver.js:733-770",
+    "src/commands/deliver.js:918-928"
+   ],
+   "execution_path": "write animation.svg, steps.svg, steps.md; if options.video renderVideo fails -> catch sets videoError string, videoPath=null; continue writing preview and report; CLI prints warning for videoError and sets process.exitCode=1.",
+   "signals": {
+    "return_value": "report object with artifacts{animation,steps,stepsMd,preview,video:null}, bytes, optional videoError",
+    "exit_code": "1 (videoError)",
+    "http_status": "N/A for CLI; REST wraps CLI result as HTTP 200 ok:true + exitCode 1 if called through REST",
+    "mcp": "isError=(exitCode!==0) true via REST/MCP CLI wrapper",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "animation/steps/stepsMd/preview written and non-empty; video absent",
+   "diagnostic_location": "report.videoError string; CLI stderr warning on human output; no structured error/diagnostics array/severity/code",
+   "main_suboperation_judgment": "main deliverables usable; requested video sub-operation failed; current exitCode=1 treats command non-success although artifacts retained",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed; no runtime test executed"
+  },
+  {
+   "id": "SB-02",
+   "command": "pipeline --video",
+   "scene": "deliver optional video fails inside pipeline; deliverOk checks only 4 non-video artifacts",
+   "source": [
+    "src/commands/pipeline.js:136-147",
+    "src/commands/pipeline.js:194-229",
+    "src/commands/pipeline.js:273-286",
+    "src/commands/deliver.js:693-705"
+   ],
+   "execution_path": "pipeline calls deliverFold with video:true; deliver catches video error into report.videoError; pipeline deliverOk checks animation/steps/stepsMd/preview non-empty only; pipeline returns artifacts and verdict based on gates; does not copy deliver.videoError into pipeline report; CLI sets exitCode=1 only if verdict != PASS.",
+   "signals": {
+    "return_value": "pipeline report gates/verdict/artifacts; videoError not propagated; video may be null",
+    "exit_code": "0 if all gates PASS (video failure does not set pipeline exit code); 1 if any gate FAIL",
+    "http_status": "N/A; REST would wrap CLI result",
+    "mcp": "isError based on CLI exitCode",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "non-video deliver artifacts exist; video absent",
+   "diagnostic_location": "deliver report has videoError, but pipeline return omits deliver object/videoError; CLI pipeline human output prints gates/verdict only",
+   "main_suboperation_judgment": "main pipeline may PASS/exit0 while requested video sub-operation failed silently; no localized diagnostic surfaced in pipeline output; runtime outcome depends on all gates passing (not executed).",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-path observed; runtime reproduction not run"
+  },
+  {
+   "id": "SB-03",
+   "command": "pipeline with failing validation gate",
+   "scene": "overall verdict FAIL but delivery artifacts generated and returned",
+   "source": [
+    "src/commands/pipeline.js:136-147",
+    "src/commands/pipeline.js:198-229",
+    "src/commands/pipeline.js:286"
+   ],
+   "execution_path": "deliverFold runs unconditionally before gate aggregation; gates include G2/G3/G4/G5 etc; verdict = PASS iff every gate.ok; report returns artifacts: deliver.artifacts even when verdict FAIL; CLI sets process.exitCode=1 for FAIL.",
+   "signals": {
+    "return_value": "report.verdict=FAIL, report.artifacts non-null, report.gates includes failed gate(s)",
+    "exit_code": "1",
+    "http_status": "if via REST: legacy HTTP 200 ok:true + exitCode 1",
+    "mcp": "isError true",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "deliver artifacts may exist and be usable even when verdict FAIL (source-visible intersection)",
+   "diagnostic_location": "gates[].ok/detail; deliverError if deliver throws; no normalized error/diagnostics",
+   "main_suboperation_judgment": "overall business verdict failed while output artifacts were generated; this challenges a blanket invariant \"failed => no usable artifact\" unless pipeline business contract defines artifact as non-primary/diagnostic.",
+   "evidence_status": "CONFLICT",
+   "runtime_note": "source-visible behavior vs A1-E failed wording; runtime input-specific case not executed"
+  },
+  {
+   "id": "SB-04",
+   "command": "deliver validation report",
+   "scene": "informational validation may have failCount/error without gating command",
+   "source": [
+    "src/commands/deliver.js:661-668",
+    "src/commands/deliver.js:743-751",
+    "src/commands/deliver.js:907-918"
+   ],
+   "execution_path": "deliver runs analyze.validateFlatFoldability into report.validation as informational, not a gate; report may contain failCount >0 or validation.error; CLI displays passCount/checkedVertices; exit code is only set by videoError.",
+   "signals": {
+    "return_value": "report.validation with failCount/error; operation continues and exitCode 0 if no videoError",
+    "exit_code": "0 despite validation failCount (unless videoError)",
+    "http_status": "REST 200 ok:true + exitCode 0",
+    "mcp": "isError false for exit0",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "primary deliverables exist",
+   "diagnostic_location": "report.validation numeric fields/effective error; human output line; no severity/code or top-level diagnostics",
+   "main_suboperation_judgment": "validation diagnostic can be failing informationally while main deliver operation succeeds; warning/informational diagnostic is not operation failure",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  },
+  {
+   "id": "SB-05",
+   "command": "generate verification criteria",
+   "scene": "criteria A-F can fail but generate writes artifacts and prints warning; no process exitCode set by criteria",
+   "source": [
+    "src/commands/generate.js:274-283",
+    "src/commands/generate.js:431-492",
+    "src/commands/generate.js:499-530",
+    "src/commands/generate.js:573-603"
+   ],
+   "execution_path": "generate writes fold/svg artifacts, computes verification criteria A-F, prints ✅/⚠️ lines and warning text for C failure; CLI action returns/prints report without setting process.exitCode based on criteria.",
+   "signals": {
+    "return_value": "result with artifacts and verification criteria pass booleans",
+    "exit_code": "0 (no criteria-based process.exit observed)",
+    "http_status": "N/A for CLI",
+    "mcp": "N/A tool not exposed",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "fold/svg artifacts written even if criteria fail",
+   "diagnostic_location": "verification criteria pass booleans/detail; human warning emoji ⚠️; no structured diagnostics/error severity",
+   "main_suboperation_judgment": "artifact generation success and verification criteria warning can coexist; no top-level error/failure status; warning is display text not structured warning/error",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  },
+  {
+   "id": "SB-06",
+   "command": "CLI explicit command error",
+   "scene": "missing/unsupported file or command-level error exits 1 without useful result",
+   "source": [
+    "src/index.js:145-159,214-216,352-354,403-405,938-975",
+    "src/commands/deliver.js:824-882",
+    "src/commands/pipeline.js:255-268"
+   ],
+   "execution_path": "validation/IO errors print message and call process.exit(1) or throw before artifacts; command does not return a normalized result; pipeline catches and exits 1.",
+   "signals": {
+    "return_value": "none/error thrown",
+    "exit_code": "1",
+    "http_status": "if REST catches thrown -> 500 ok:false, or completed CLI nonzero -> 200 ok:true exitCode 1",
+    "mcp": "handler throw isError true or CLI exitCode nonzero",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "none/unknown",
+   "diagnostic_location": "stderr/stdout human text",
+   "main_suboperation_judgment": "overall failure; no partial artifacts expected",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  },
+  {
+   "id": "SB-07",
+   "command": "REST command dispatch",
+   "scene": "HTTP 200 + ok:true can coexist with CLI nonzero or spawn exitCode -1",
+   "source": [
+    "src/api/server.js:271-301",
+    "src/api/server.js:395-421"
+   ],
+   "execution_path": "handleCommand wraps completed CLI result with HTTP 200 ok:true ...result; spawn error resolves exitCode -1; only thrown validation (missing fold/diff/batch input) reaches 500 ok:false.",
+   "signals": {
+    "return_value": "{ok:true, command,args,exitCode,stdout,stderr, outputFile?...}",
+    "exit_code": "not exposed as process exit; exitCode field may be nonzero/-1",
+    "http_status": "200 even with nonzero exitCode; 400/404/500 for parse/unknown/thrown cases",
+    "mcp": "not applicable",
+    "ws": "not applicable"
+   },
+   "artifacts_valid": "file-producing commands may expose temp outputFile path",
+   "diagnostic_location": "stdout/stderr strings; HTTP status/body ok; no structured error code/diagnostics",
+   "main_suboperation_judgment": "transport/handler success (HTTP 200/ok:true) does not imply operation success; partial not represented",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  },
+  {
+   "id": "SB-08",
+   "command": "MCP tools/call",
+   "scene": "tool result isError derived solely from CLI exitCode; throws produce text error",
+   "source": [
+    "src/mcp/server.js:271-285",
+    "src/mcp/server.js:341-375"
+   ],
+   "execution_path": "runCli resolves {stdout,stderr,exitCode}; tools/call returns text JSON and isError=result.exitCode!==0; handler throw returns content Error + isError true; unknown/missing args JSON-RPC -32602.",
+   "signals": {
+    "return_value": "content[].text JSON {stdout,stderr,exitCode,args}; isError boolean",
+    "exit_code": "not process exit; nested exitCode field",
+    "http_status": "N/A",
+    "mcp": "isError heuristic; no partial/severity",
+    "ws": "N/A"
+   },
+   "artifacts_valid": "file output may be described in text/fileOutput; not normalized artifact contract",
+   "diagnostic_location": "stderr/stdout text; JSON-RPC error message; no structured diagnostics",
+   "main_suboperation_judgment": "isError cannot distinguish partial vs failed vs transport/dependency; no top-level error/diagnostics",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  },
+  {
+   "id": "SB-09",
+   "command": "WebSocket fold session",
+   "scene": "ack/frame/done/error; client abort suppresses done; no operation status",
+   "source": [
+    "src/api/ws-fold.js:13-20,53-150"
+   ],
+   "execution_path": "first frame {fold,options}; sends ack, frames, done; invalid JSON/missing fold/session exception -> error message + close; socket close sets aborted, loop breaks without done.",
+   "signals": {
+    "return_value": "stream messages",
+    "exit_code": "N/A",
+    "http_status": "WS 101 then messages",
+    "mcp": "N/A",
+    "ws": "ack/frame/done/error; done means frame loop complete only"
+   },
+   "artifacts_valid": "inline frame geometry; no file artifact contract",
+   "diagnostic_location": "error message string; no code/severity/operation status",
+   "main_suboperation_judgment": "done != business success; abort/error lacks terminal structured status; partial not represented",
+   "evidence_status": "VERIFIED",
+   "runtime_note": "source-observed"
+  }
+ ],
+ "summary": {
+  "total_cases": 9,
+  "verified_source_cases": 8,
+  "conflict_cases": [
+   "SB-03"
+  ],
+  "cases_with_artifacts_despite_nonzero_or_fail": [
+   "SB-01",
+   "SB-02",
+   "SB-03",
+   "SB-04",
+   "SB-05"
+  ],
+  "cases_without_structured_diagnostics": [
+   "SB-01",
+   "SB-02",
+   "SB-03",
+   "SB-04",
+   "SB-05",
+   "SB-07",
+   "SB-08",
+   "SB-09"
+  ],
+  "partial_success_evidence_exists": true,
+  "primary_vs_localized_boundary_explicitly_defined_in_code": false
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "phase": "M6-59-BR/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BR0 frozen BQ/BP checks",
+   "pass": true,
+   "detail": {
+    "bq_partial_independence": true,
+    "bq_c4_gap": true,
+    "bp_fixtures_86": true,
+    "bp_no_winner_candidate": true,
+    "bm_winner_none": true,
+    "bn_policy_absent": true
+   }
+  },
+  {
+   "name": "U2 BR1 replay contexts86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U3 BR1 reconstructed86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U4 BR1 unresolved0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U5 BR1 AY source_x match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U6 BR1 fixture source_x match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U7 BR1 max AY diff0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U8 BR1 left line match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U9 BR1 right line match86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U10 BR2 registry rows86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U11 BR2 every row reconstructed status",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BR2 support contexts recorded all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BR3 provenance chain recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BR4 C4 counts47/39/0",
+   "pass": true,
+   "detail": {
+    "Z": 39,
+    "SURVIVOR": 47
+   }
+  },
+  {
+   "name": "U15 BR4 C4 matches BP86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 BR4 C4 matches AY flags86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 BR4 C4 ties0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U18 BR7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U19 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-BQ frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

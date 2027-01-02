@@ -1,0 +1,45 @@
+{
+ "phase": "M6-59-K/K5",
+ "version": "shadow-policy-engine-v1",
+ "inputs": [
+  "Geometry Oracle FaceRelation/EdgeFaceRelation",
+  "FaceHealth",
+  "G/C/V/R state",
+  "Constraint Type (ExF 1/2, ExE 0/1/2, transitivity 3)",
+  "Constraint Premise (proper-crossing/strict-inside/boundary/endpoint/collinear/no-intersection/ambiguous)",
+  "Provenance",
+  "eps-sensitivity & numerical precision"
+ ],
+ "outputs": [
+  "admit",
+  "reject",
+  "quarantine",
+  "review_required",
+  "defer"
+ ],
+ "decision_record_fields": [
+  "decision_id",
+  "constraint_id",
+  "required_pairs",
+  "geometry_evidence",
+  "facehealth_evidence",
+  "premise_validation",
+  "policy_rule_id",
+  "decision",
+  "reason",
+  "confidence/proof_level",
+  "provenance"
+ ],
+ "rules": [
+  "1. policy rules separated from geometry facts (G/C/V data are evidence; policy decides admission only)",
+  "2. policy rule catalog versioned (rule_id + version + hash)",
+  "3. every decision reproducible from recorded inputs/version",
+  "4. no default rule silently admits; missing rule -> review_required",
+  "5. ambiguous never auto-admits",
+  "6. eps-sensitive never loses precision classification (keeps all eps classes + sensitivity flag)",
+  "7. pending/quarantine never auto-promoted to core_BF",
+  "8. policy version diff must be computable (decision sets diff by version)"
+ ],
+ "provenance_requirements": "decision_id deterministic hash(constraint_id + rule_id + rule_version + evidence digest); store geometry relation/proof/method/ratio/eps lists, facehealth validities, premise class, source registry path",
+ "non_goals": "does not modify production; does not expand core_BF; does not approve blocked constraints automatically"
+}

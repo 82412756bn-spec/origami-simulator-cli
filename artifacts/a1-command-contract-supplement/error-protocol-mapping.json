@@ -1,0 +1,412 @@
+{
+ "phase": "A1-C",
+ "status": "DESIGN_ONLY_PROPOSED",
+ "rule": "Do not change existing CLI exit code, REST HTTP status/body, MCP isError, or WS error event in A1-C. This matrix is a proposal; each entry records current observed behavior, normalized semantics, existing protocol expression, compatibility risk, unconfirmed mapping, and approval need.",
+ "error_codes": [
+  "E_VALIDATION",
+  "E_NOT_FOUND",
+  "E_UNSUPPORTED",
+  "E_DEPENDENCY",
+  "E_EXECUTION",
+  "E_TIMEOUT",
+  "E_CANCELLED",
+  "E_PERMISSION",
+  "E_INTERNAL"
+ ],
+ "matrix": [
+  {
+   "error_code": "E_VALIDATION",
+   "normalized_semantics": {
+    "category": "validation",
+    "retriable_default": false,
+    "meaning": "invalid request/input/option/schema"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr + nonzero exit",
+     "normalized_error_semantics": "E_VALIDATION",
+     "compatibility_risk": "REST 400 vs 500 validation inconsistency; cannot silently change without API versioning.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "proposed 400/422 (legacy 400 invalid JSON or 500 thrown validation must be preserved until versioned)",
+     "normalized_error_semantics": "E_VALIDATION",
+     "compatibility_risk": "REST 400 vs 500 validation inconsistency; cannot silently change without API versioning.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "JSON-RPC -32602 for missing required arg/unknown tool; tool isError for handler validation",
+     "normalized_error_semantics": "E_VALIDATION",
+     "compatibility_risk": "REST 400 vs 500 validation inconsistency; cannot silently change without API versioning.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event + close; no code today, future code field needs version approval",
+     "normalized_error_semantics": "E_VALIDATION",
+     "compatibility_risk": "REST 400 vs 500 validation inconsistency; cannot silently change without API versioning.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_NOT_FOUND",
+   "normalized_semantics": {
+    "category": "not_found",
+    "retriable_default": false,
+    "meaning": "command/tool/input resource not found"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr + nonzero exit",
+     "normalized_error_semantics": "E_NOT_FOUND",
+     "compatibility_risk": "MCP/file-not-found vs JSON-RPC unknown-tool paths differ; JSON-RPC error vs tool isError distinction must be preserved.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "404 unknown command; missing file likely thrown -> 500 until mapped",
+     "normalized_error_semantics": "E_NOT_FOUND",
+     "compatibility_risk": "MCP/file-not-found vs JSON-RPC unknown-tool paths differ; JSON-RPC error vs tool isError distinction must be preserved.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "unknown tool -> -32602; missing file via tool result isError",
+     "normalized_error_semantics": "E_NOT_FOUND",
+     "compatibility_risk": "MCP/file-not-found vs JSON-RPC unknown-tool paths differ; JSON-RPC error vs tool isError distinction must be preserved.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event (missing fold/config); no file lookup layer",
+     "normalized_error_semantics": "E_NOT_FOUND",
+     "compatibility_risk": "MCP/file-not-found vs JSON-RPC unknown-tool paths differ; JSON-RPC error vs tool isError distinction must be preserved.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_UNSUPPORTED",
+   "normalized_semantics": {
+    "category": "unsupported",
+    "retriable_default": false,
+    "meaning": "unsupported format/command/option by adapter or command"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr + nonzero exit",
+     "normalized_error_semantics": "E_UNSUPPORTED",
+     "compatibility_risk": "REST/MCP command/tool coverage subsets; unexposed commands are not protocol errors until a route/tool exists.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "404 unknown command / unsupported option passes to CLI",
+     "normalized_error_semantics": "E_UNSUPPORTED",
+     "compatibility_risk": "REST/MCP command/tool coverage subsets; unexposed commands are not protocol errors until a route/tool exists.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "unknown tool -> -32602; unsupported option must be schema validation",
+     "normalized_error_semantics": "E_UNSUPPORTED",
+     "compatibility_risk": "REST/MCP command/tool coverage subsets; unexposed commands are not protocol errors until a route/tool exists.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event; unknown solver currently not explicitly rejected—unconfirmed",
+     "normalized_error_semantics": "E_UNSUPPORTED",
+     "compatibility_risk": "REST/MCP command/tool coverage subsets; unexposed commands are not protocol errors until a route/tool exists.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_DEPENDENCY",
+   "normalized_semantics": {
+    "category": "dependency",
+    "retriable_default": true,
+    "meaning": "external dependency unavailable/failed (browser/ffmpeg/network/local simulator)"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr + nonzero exit",
+     "normalized_error_semantics": "E_DEPENDENCY",
+     "compatibility_risk": "REST returns HTTP 200 ok:true for completed nonzero CLI; normalized operation failure must not be inferred from legacy ok alone.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "completed CLI usually HTTP 200 ok:true exitCode!=0; must not be mapped to business success in normalized model",
+     "normalized_error_semantics": "E_DEPENDENCY",
+     "compatibility_risk": "REST returns HTTP 200 ok:true for completed nonzero CLI; normalized operation failure must not be inferred from legacy ok alone.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "tool isError:true with text; no stable dependency code",
+     "normalized_error_semantics": "E_DEPENDENCY",
+     "compatibility_risk": "REST returns HTTP 200 ok:true for completed nonzero CLI; normalized operation failure must not be inferred from legacy ok alone.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event on exception; no dependency code",
+     "normalized_error_semantics": "E_DEPENDENCY",
+     "compatibility_risk": "REST returns HTTP 200 ok:true for completed nonzero CLI; normalized operation failure must not be inferred from legacy ok alone.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_EXECUTION",
+   "normalized_semantics": {
+    "category": "execution",
+    "retriable_default": false,
+    "meaning": "command domain/algorithm/pipeline execution failure"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr + nonzero exit",
+     "normalized_error_semantics": "E_EXECUTION",
+     "compatibility_risk": "CLI exitCode and REST ok:true can disagree; pipeline PASS/FAIL and partial deliver outputs need explicit mapping.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "completed CLI HTTP 200 ok:true exitCode!=0",
+     "normalized_error_semantics": "E_EXECUTION",
+     "compatibility_risk": "CLI exitCode and REST ok:true can disagree; pipeline PASS/FAIL and partial deliver outputs need explicit mapping.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "tool isError:true",
+     "normalized_error_semantics": "E_EXECUTION",
+     "compatibility_risk": "CLI exitCode and REST ok:true can disagree; pipeline PASS/FAIL and partial deliver outputs need explicit mapping.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event on exception",
+     "normalized_error_semantics": "E_EXECUTION",
+     "compatibility_risk": "CLI exitCode and REST ok:true can disagree; pipeline PASS/FAIL and partial deliver outputs need explicit mapping.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_TIMEOUT",
+   "normalized_semantics": {
+    "category": "timeout",
+    "retriable_default": true,
+    "meaning": "execution exceeded server/client timeout"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "external process timeout behavior depends on runner; unconfirmed",
+     "normalized_error_semantics": "E_TIMEOUT",
+     "compatibility_risk": "No uniform timeout contract observed; cannot promise status mapping without owner policy and adapter design.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "no explicit server timeout configured; unconfirmed",
+     "normalized_error_semantics": "E_TIMEOUT",
+     "compatibility_risk": "No uniform timeout contract observed; cannot promise status mapping without owner policy and adapter design.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "no explicit timeout configured; unconfirmed",
+     "normalized_error_semantics": "E_TIMEOUT",
+     "compatibility_risk": "No uniform timeout contract observed; cannot promise status mapping without owner policy and adapter design.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "no explicit timeout configured; unconfirmed",
+     "normalized_error_semantics": "E_TIMEOUT",
+     "compatibility_risk": "No uniform timeout contract observed; cannot promise status mapping without owner policy and adapter design.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_CANCELLED",
+   "normalized_semantics": {
+    "category": "cancelled",
+    "retriable_default": true,
+    "meaning": "execution cancelled by client/signal/protocol"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "SIGINT/SIGTERM; exit code/text varies; unconfirmed",
+     "normalized_error_semantics": "E_CANCELLED",
+     "compatibility_risk": "Cancellation semantics per protocol are unconfirmed; WS close/abort currently emits no terminal event.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "client disconnect; no response guaranteed; unconfirmed",
+     "normalized_error_semantics": "E_CANCELLED",
+     "compatibility_risk": "Cancellation semantics per protocol are unconfirmed; WS close/abort currently emits no terminal event.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "cancellation notification not observed; unconfirmed",
+     "normalized_error_semantics": "E_CANCELLED",
+     "compatibility_risk": "Cancellation semantics per protocol are unconfirmed; WS close/abort currently emits no terminal event.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "socket close sets aborted; no terminal frame; unconfirmed",
+     "normalized_error_semantics": "E_CANCELLED",
+     "compatibility_risk": "Cancellation semantics per protocol are unconfirmed; WS close/abort currently emits no terminal event.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_PERMISSION",
+   "normalized_semantics": {
+    "category": "permission",
+    "retriable_default": false,
+    "meaning": "permission denied"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "filesystem error -> legacy stderr/nonzero",
+     "normalized_error_semantics": "E_PERMISSION",
+     "compatibility_risk": "Permission failure may appear as CLI nonzero or REST 500; no stable code today.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "may surface as 500 or exitCode!=0 HTTP 200; unconfirmed",
+     "normalized_error_semantics": "E_PERMISSION",
+     "compatibility_risk": "Permission failure may appear as CLI nonzero or REST 500; no stable code today.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "handler throw -> isError true or CLI exitCode; unconfirmed",
+     "normalized_error_semantics": "E_PERMISSION",
+     "compatibility_risk": "Permission failure may appear as CLI nonzero or REST 500; no stable code today.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "error event if exception; unconfirmed",
+     "normalized_error_semantics": "E_PERMISSION",
+     "compatibility_risk": "Permission failure may appear as CLI nonzero or REST 500; no stable code today.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  },
+  {
+   "error_code": "E_INTERNAL",
+   "normalized_semantics": {
+    "category": "internal",
+    "retriable_default": false,
+    "meaning": "unexpected internal/adapter failure"
+   },
+   "protocols": {
+    "cli": {
+     "current_behaviour_observed": "Source-observed: command/parse failures write to stderr/stdout and exit non-zero; exact text/exit codes are per-command legacy assets; no stable machine error code in contract.",
+     "existing_protocol_expression": "legacy stderr/nonzero",
+     "normalized_error_semantics": "E_INTERNAL",
+     "compatibility_risk": "Spawn error resolves exitCode -1 with REST HTTP 200 ok:true; high risk of false success if legacy ok is treated as operation success.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "rest": {
+     "current_behaviour_observed": "Source-observed: invalid JSON -> HTTP 400 {ok:false,error}; unknown command -> HTTP 404 {ok:false,error}; missing/invalid payload thrown by runCommand -> HTTP 500 {ok:false,error,command}; completed CLI with nonzero exitCode -> HTTP 200 {ok:true,...,exitCode}; spawn error resolves exitCode -1 and can also return HTTP 200 ok:true.",
+     "existing_protocol_expression": "catch -> 500 ok:false OR spawn error resolved exitCode -1 under HTTP 200 ok:true; inconsistent",
+     "normalized_error_semantics": "E_INTERNAL",
+     "compatibility_risk": "Spawn error resolves exitCode -1 with REST HTTP 200 ok:true; high risk of false success if legacy ok is treated as operation success.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    },
+    "mcp": {
+     "current_behaviour_observed": "Source-observed: malformed JSON -> JSON-RPC -32700; unknown method -> -32601; unknown tool / missing required args -> -32602; tool handler resolves {stdout,stderr,exitCode,args} as text content with isError=(exitCode!==0); thrown handler error -> text \"Error: ...\" with isError:true.",
+     "existing_protocol_expression": "handler catch -> isError true; CLI spawn failure likely exitCode -1 isError",
+     "normalized_error_semantics": "E_INTERNAL",
+     "compatibility_risk": "Spawn error resolves exitCode -1 with REST HTTP 200 ok:true; high risk of false success if legacy ok is treated as operation success.",
+     "unconfirmed_mapping": false,
+     "owner_approval_required": true
+    },
+    "websocket": {
+     "current_behaviour_observed": "Source-observed: invalid first frame JSON / missing fold / session exception -> {\"type\":\"error\",\"message\":...} then close; no error code field; client close/error sets aborted; no terminal error event on client abort.",
+     "existing_protocol_expression": "session catch -> error event",
+     "normalized_error_semantics": "E_INTERNAL",
+     "compatibility_risk": "Spawn error resolves exitCode -1 with REST HTTP 200 ok:true; high risk of false success if legacy ok is treated as operation success.",
+     "unconfirmed_mapping": true,
+     "owner_approval_required": true
+    }
+   },
+   "mapping_status": "PROPOSED_NOT_APPROVED"
+  }
+ ],
+ "compatibility_assets_preserved": [
+  "CLI existing stderr/stdout text and exit codes",
+  "REST existing 400/404/500/200 response bodies and fields",
+  "MCP JSON-RPC error codes and tool isError/text content",
+  "WS existing ack/frame/done/error message types"
+ ],
+ "no_protocol_behavior_changed_in_a1_c": true
+}

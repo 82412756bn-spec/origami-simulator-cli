@@ -1,0 +1,74 @@
+{
+ "phase": "M6-59-F/gates",
+ "generated_at_utc": "2026-12-30T01:41:06.228Z",
+ "checks": {
+  "1_R4_72_semantically_explained": {
+   "pass": true,
+   "total": 72,
+   "unresolved": 0,
+   "by_class": {
+    "CF_association_missing_face_geometry_covers_cell": 38,
+    "cell_covers_intersection_but_CF_misses_one_face": 34
+   }
+  },
+  "2_R5_40_unexplained_closed": {
+   "pass": true,
+   "total": 40,
+   "unresolved": 0,
+   "by_class": {
+    "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch": 34,
+    "CF_contains_boundary_touch_faces_causing_XOR_mismatch": 5,
+    "SF_map_toggle_mismatch_CF_face_stuck_or_absent": 1
+   }
+  },
+  "3_GCVR_contract_and_tests": {
+   "pass": true,
+   "note": "contract defines core_BF vs V_topology_pending; tests in f3-gcvr-contract-tests.json"
+  },
+  "4_self_intersect_decomposition_assessed": {
+   "pass": true,
+   "pairs": [
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      28,
+      312
+     ],
+     "eligible_for_future_V_design": true
+    },
+    {
+     "file": "Tessellations_FTpoly7.fold",
+     "pair": [
+      94,
+      121
+     ],
+     "eligible_for_future_V_design": false
+    }
+   ]
+  },
+  "5_constraint_contract_audited": {
+   "pass": true,
+   "exf_refs": 124474,
+   "exe_refs": 3323,
+   "unresolved_refs": 42620,
+   "note": "all missing refs classified; unresolved file written"
+  },
+  "6_facehealth_multimetric_delivered": {
+   "pass": true,
+   "faces_total": 6156,
+   "categories": {
+    "valid-normal": 4781,
+    "folded-area-inconsistent": 549,
+    "self-intersecting": 406,
+    "degenerate-sliver-likely": 384,
+    "valid-thin-candidate": 5,
+    "collapsed": 31
+   },
+   "note": "multi-metric delivered; threshold policy still needs review"
+  },
+  "7_production_unchanged": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

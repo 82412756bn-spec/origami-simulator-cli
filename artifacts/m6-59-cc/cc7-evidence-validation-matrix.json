@@ -1,0 +1,424 @@
+{
+ "phase": "M6-59-CC/CC7",
+ "matrix": [
+  {
+   "evidence_type": "OWNER_APPROVAL",
+   "producer_role": "POLICY_OWNER or GOVERNANCE_OWNER",
+   "validator_role": "GOVERNANCE_OWNER / authorized reviewer",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "manual confirmation required; verify approver role, approval reference, scope, version, decision mapping",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "GOVERNANCE_CONTRACT",
+   "producer_role": "GOVERNANCE_OWNER",
+   "validator_role": "AUDIT_COMPLIANCE_ROLE + GOVERNANCE_OWNER",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "manual legal/policy review; schema and lifecycle approval reference",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "IDENTITY_PROVIDER_EVIDENCE",
+   "producer_role": "SECURITY_IDENTITY_TEAM",
+   "validator_role": "SECURITY_IDENTITY_TEAM + AUDIT_COMPLIANCE_ROLE",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "verify provider response/signature, issuer, principal, revocation status; manual provider trust confirmation",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "SIGNATURE_VERIFICATION_EVIDENCE",
+   "producer_role": "SECURITY_IDENTITY_TEAM",
+   "validator_role": "SECURITY_IDENTITY_TEAM",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic signature/hash/schema verification; manual key lifecycle/trust acceptance",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "KEY_LIFECYCLE_EVIDENCE",
+   "producer_role": "SECURITY_IDENTITY_TEAM",
+   "validator_role": "SECURITY_IDENTITY_TEAM",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "verify key registry/history/revocation/rotation; manual policy acceptance",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "AUTHORIZATION_EVIDENCE",
+   "producer_role": "SECURITY_IDENTITY_TEAM",
+   "validator_role": "SECURITY_IDENTITY_TEAM + AUDIT_COMPLIANCE_ROLE",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "verify binding fields/policy version/timestamp; manual role/policy approval",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "IMPORT_TRUST_EVIDENCE",
+   "producer_role": "SECURITY_IDENTITY_TEAM + GOVERNANCE_OWNER",
+   "validator_role": "GOVERNANCE_OWNER + SECURITY_IDENTITY_TEAM",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic chain/hash/schema checks; manual source trust/policy acceptance",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "PERSISTENCE_TEST_EVIDENCE",
+   "producer_role": "PLATFORM_INFRA_TEAM",
+   "validator_role": "PLATFORM_INFRA_TEAM + AUDIT_COMPLIANCE_ROLE",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic hash/log/check replay; manual environment/test adequacy confirmation",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "CRASH_RECOVERY_EVIDENCE",
+   "producer_role": "PLATFORM_INFRA_TEAM",
+   "validator_role": "PLATFORM_INFRA_TEAM + AUDIT_COMPLIANCE_ROLE",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic replay/hash/gate checks; manual crash-test execution validation",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "AUDIT_EVIDENCE",
+   "producer_role": "AUDIT_COMPLIANCE_ROLE",
+   "validator_role": "AUDIT_COMPLIANCE_ROLE",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic hash/schema/retention checks; manual audit acceptance",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  },
+  {
+   "evidence_type": "ENGINEERING_TEST_EVIDENCE",
+   "producer_role": "ENGINEERING_TEAM",
+   "validator_role": "ENGINEERING_TEAM + AUTHORIZED_REVIEWER",
+   "automatic_checks": [
+    "artifact exists",
+    "artifact hash valid",
+    "schema version compatible",
+    "verification_result PASS",
+    "not expired/revoked/tampered",
+    "mock/fixture not accepted for real infrastructure"
+   ],
+   "manual_confirmation_required": true,
+   "manual_confirmation_focus": "automatic test replay/hash; manual scope/adequacy acceptance",
+   "required_fields": [
+    "evidence_id",
+    "requirement_id",
+    "producer_role",
+    "evidence_type",
+    "artifact_reference",
+    "artifact_hash",
+    "schema_version",
+    "created_at",
+    "verification_method",
+    "verification_result",
+    "reviewer_role",
+    "approval_reference",
+    "limitations"
+   ],
+   "rejection_conditions": [
+    "missing approval reference",
+    "reviewer role unauthorized",
+    "hash valid but signature invalid",
+    "revoked/expired evidence",
+    "schema incompatibility",
+    "mock evidence for real infrastructure requirement"
+   ]
+  }
+ ],
+ "total_types": 11
+}

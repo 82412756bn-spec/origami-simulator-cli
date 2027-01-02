@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-BS/BS2",
+ "leaf_field_paths_total": 49,
+ "category_counts": {
+  "FROZEN_RAW_EVENT_REFERENCE": 5,
+  "SWEEP_CONTEXT_RECONSTRUCTED": 3,
+  "FROZEN_GRAPH_REFERENCE": 2,
+  "FROZEN_EXECUTION_EVIDENCE": 4,
+  "RAW_GEOMETRY_RECOMPUTABLE": 2,
+  "FROZEN_PROVENANCE_EVIDENCE": 3,
+  "FROZEN_BOUNDARY_EVIDENCE": 2,
+  "CONSTANT_DECLARATION": 21,
+  "CANDIDATE_CONTRACT_OUTPUT": 7
+ },
+ "unclassified_fields": 0,
+ "fields_missing_source": 0,
+ "all_field_paths_covered": true,
+ "execution_provenance_boundary_fields_are_evidence_only": true,
+ "candidate_output_fields_marked_output_only": true,
+ "conclusion": "Every BP fixture leaf field path is classified with source artifact/hash and independence status; no unclassified field; frozen execution/provenance/boundary fields are evidence-only and not adapter inputs; candidate outputs are output-only."
+}

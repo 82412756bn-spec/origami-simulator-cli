@@ -1,0 +1,120 @@
+{
+ "phase": "M6-59-O/O8-invariants",
+ "total": 15,
+ "passed": 15,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..N hashes unchanged",
+   "pass": true,
+   "detail": "hash compare"
+  },
+  {
+   "name": "v2 engine hash unchanged",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "B cases remain B",
+   "pass": true,
+   "detail": {
+    "b_cases": 3,
+    "cases": [
+     "SimpleFolds_brochurefold.fold",
+     "SimpleFolds_mapfold.fold",
+     "SimpleFolds_russianTriangle.fold"
+    ],
+    "all_still_B": true
+   }
+  },
+  {
+   "name": "A cases remain A",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "no auto blocked recovery/promotion",
+   "pass": true,
+   "detail": "offline validation only; core/pending/quarantine unchanged"
+  },
+  {
+   "name": "O3 exact decision match all 94571",
+   "pass": true,
+   "detail": {
+    "match": 94571,
+    "mismatch": 0
+   }
+  },
+  {
+   "name": "O1 reference tests pass",
+   "pass": true,
+   "detail": "15/15"
+  },
+  {
+   "name": "O2 precedence tests pass",
+   "pass": true,
+   "detail": {
+    "total": 14,
+    "passed": 14,
+    "spec_ambiguity_cases": 2,
+    "precedence_order": [
+     "independent_premise_reject",
+     "topology_defer",
+     "facehealth_quarantine",
+     "independent_geometry_reject",
+     "ambiguous_eps_review",
+     "strict_inside_review",
+     "admit_candidate"
+    ]
+   }
+  },
+  {
+   "name": "O4 quarantine all have destination",
+   "pass": true,
+   "detail": {
+    "quarantine_supported_with_unresolved_geometry": 67486,
+    "quarantine_supported": 5351
+   }
+  },
+  {
+   "name": "O5 rejects all supported & no generic-label-only reject",
+   "pass": true,
+   "detail": {
+    "unsupported": 0,
+    "basis": {
+     "independent_premise_no_health": 10729,
+     "independent_structural_premise": 377,
+     "independent_geometry_non_positive": 1428
+    },
+    "proof_mismatch": 0
+   }
+  },
+  {
+   "name": "O6 adversarial+properties pass",
+   "pass": true,
+   "detail": {
+    "adv": 0,
+    "prop": 0
+   }
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

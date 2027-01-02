@@ -1,0 +1,81 @@
+{
+ "phase": "M6-59-BQ/BQ7",
+ "total": 11,
+ "passed": 11,
+ "checks": [
+  {
+   "name": "V1 fixture rows86 complete source fields",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "V2 support raw 86 match",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V3 finite raw 86 match",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V4 exact_x raw match0 / class4 detected",
+   "pass": true,
+   "detail": {
+    "ref": 0,
+    "cls": 4
+   }
+  },
+  {
+   "name": "V5 no winner/correct fields in fixture",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V6 C4 undeclared AY dependency detected",
+   "pass": true,
+   "detail": [
+    "C4 -> AY3 derived closer flags"
+   ]
+  },
+  {
+   "name": "V7 non-independent adapters [C4]",
+   "pass": true,
+   "detail": [
+    "C4"
+   ]
+  },
+  {
+   "name": "V8 circular winner validation absent",
+   "pass": true,
+   "detail": {
+    "no_winner_correct_approved_in_fixture": true,
+    "no_winner_candidate": true,
+    "no_candidate_approved": true,
+    "no_boundary_topology_claim": true,
+    "no_semantic_oracle_claimed": true
+   }
+  },
+  {
+   "name": "V9 remediation includes sweep recompute + C4 fixture-only",
+   "pass": true,
+   "detail": [
+    "recompute exact intersection x from sweep support context using raw sweep V/SU/SA/SD state, or explicitly tag it as a derived input rather than raw geometry",
+    "recompute exact-x distances/classes independently from that exact intersection context and compare against AY",
+    "refactor C4 adapter to accept only declared fixture fields (no direct AY3 boolean reads) or declare AY3 as an explicit input with dependency tag",
+    "tag execution/provenance/boundary features as frozen evidence references in every fixture, with source artifact/hash",
+    "add fixture schema validation gate preventing undeclared input reads and winner/correct/approved fields"
+   ]
+  },
+  {
+   "name": "N1 raw line intersection cannot be called independent source_x if mismatch",
+   "pass": true,
+   "detail": 0.000005575515385084204
+  },
+  {
+   "name": "N2 removing source line must be detected",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

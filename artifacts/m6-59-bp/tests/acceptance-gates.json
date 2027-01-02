@@ -1,0 +1,285 @@
+{
+ "phase": "M6-59-BP",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "POLICY_NEUTRAL_FIXTURE_INFRASTRUCTURE_BUILT_86_EVENTS",
+  "CANDIDATE_ADAPTERS_HYPOTHETICAL_NO_WINNER",
+  "SEMANTIC_ORACLE_NOT_READY_WITHOUT_POLICY",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BP1/BP2 policy-neutral schema and 86 event fixtures; fixed path86/alt z86/support-line both86",
+   "pass": true,
+   "detail": {
+    "all_86_fixed_path": true,
+    "all_86_alt_tree_z": true,
+    "support_line_both": 86,
+    "finite_per_side": {
+     "BOTH_CONFORMANT": 53,
+     "NEITHER_CONFORMANT": 22,
+     "SURVIVOR_ONLY_CONFORMANT": 11
+    },
+    "exact_x_secondary": {
+     "Z_ONLY": 10,
+     "SURVIVOR_ONLY": 11,
+     "BOTH": 65
+    },
+    "boundary_available_not_equiv": 22
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BP2/Bp3 boundary fixture classes 53/11/22 and 65/11/10; persistent11; boundary22/64",
+   "pass": true,
+   "detail": {
+    "support_line": {
+     "total": 86,
+     "BOTH_CONFORMANT": 86
+    },
+    "finite_segment_per_side": {
+     "total": 86,
+     "BOTH_CONFORMANT": 53,
+     "SURVIVOR_ONLY_CONFORMANT": 11,
+     "Z_ONLY_CONFORMANT": 0,
+     "NEITHER_CONFORMANT": 22
+    },
+    "exact_x_secondary": {
+     "total": 86,
+     "BOTH": 65,
+     "SURVIVOR_ONLY": 11,
+     "Z_ONLY": 10,
+     "NEITHER": 0
+    },
+    "phase_pairs": {
+     "line_endpoint_to_intersection": 29,
+     "intersection_to_intersection": 53,
+     "intersection_to_line_endpoint": 4
+    },
+    "persistent_p_change_events": 11,
+    "boundary_correspondence": {
+     "comparable_events": 22,
+     "missing_p_events": 64,
+     "full_correspondence_established": 0,
+     "comp1": "CLOSED_OBSTRUCTED",
+     "comp4": "CLOSED_OBSTRUCTED",
+     "comp3": "CLOSED_EVIDENCE_INSUFFICIENT",
+     "comp9": "CLOSED_EVIDENCE_INSUFFICIENT"
+    },
+    "sf_cp_occurrence_fixture": {
+     "sf_duplicate_records": 12,
+     "unique_sp_face_pairs": 6,
+     "cp_wedges": 29,
+     "cp_edge_refs": 58,
+     "adjacency_conserved_groups": 29
+    },
+    "cell_geometry_fixture": {
+     "affected_cells": [
+      9319,
+      10470,
+      11144
+     ],
+     "cellPoly_changed_per_run": 3,
+     "cellArea_changed_total": 20,
+     "max_area_delta": 7.450580596923828e-9,
+     "convex_flips": [
+      2746,
+      4334
+     ]
+    },
+    "winner_baseline": {
+     "winner_status": "NO_PROVEN_SEMANTIC_WINNER",
+     "no_winner_events": 86
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BP4/BP5 candidate harness7 candidates, none approved, no winner field, no correctness oracle",
+   "pass": true,
+   "detail": [
+    {
+     "candidate_id": "C1",
+     "name": "FIXED_PATH_SURVIVOR_BEHAVIOR",
+     "status": "OBSERVED_BEHAVIOR_ONLY",
+     "selection_counts": {
+      "SURVIVOR": 86
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C2",
+     "name": "TRANSITIVE_CLUSTER_CANONICAL",
+     "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER",
+     "selection_counts": {
+      "NULL": 86
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C3",
+     "name": "PROVENANCE_PRIORITY",
+     "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER",
+     "selection_counts": {
+      "NULL": 86
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C4",
+     "name": "NEAREST_EXACT_INTERSECTION",
+     "status": "HYPOTHETICAL_CANDIDATE_OUTPUT",
+     "selection_counts": {
+      "Z": 39,
+      "SURVIVOR": 47
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C5",
+     "name": "CANONICAL_COORDINATE_KEY",
+     "status": "HYPOTHETICAL_CANDIDATE_OUTPUT",
+     "selection_counts": {
+      "SURVIVOR": 59,
+      "Z": 27
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C6",
+     "name": "FAIL_CLOSED_AMBIGUOUS",
+     "status": "AMBIGUOUS_RETAIN_BOTH",
+     "selection_counts": {
+      "AMBIGUOUS": 86
+     },
+     "winner_or_correct_labeled": false
+    },
+    {
+     "candidate_id": "C7",
+     "name": "TOPOLOGY_BOUNDARY_PRESERVING",
+     "status": "UNAVAILABLE",
+     "selection_counts": {
+      "NULL": 86
+     },
+     "winner_or_correct_labeled": false
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BP4 candidate outputs: C1 survivor86 behavior only; C4 47/39; C6 ambiguous86; C7 unavailable86; C2/C3 not evaluable86",
+   "pass": true,
+   "detail": {
+    "C1": {
+     "SURVIVOR": 86
+    },
+    "C2": {
+     "NULL": 86
+    },
+    "C3": {
+     "NULL": 86
+    },
+    "C4": {
+     "Z": 39,
+     "SURVIVOR": 47
+    },
+    "C5": {
+     "SURVIVOR": 59,
+     "Z": 27
+    },
+    "C6": {
+     "AMBIGUOUS": 86
+    },
+    "C7": {
+     "NULL": 86
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BP1 policy neutrality: C1 behavior only, C2/C3 need policy params, C4/C5 hypothetical, C6 ambiguity, C7 unavailable",
+   "pass": true,
+   "detail": [
+    {
+     "id": "C1",
+     "name": "FIXED_PATH_SURVIVOR_BEHAVIOR",
+     "status": "OBSERVED_BEHAVIOR_ONLY"
+    },
+    {
+     "id": "C2",
+     "name": "TRANSITIVE_CLUSTER_CANONICAL",
+     "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+    },
+    {
+     "id": "C3",
+     "name": "PROVENANCE_PRIORITY",
+     "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+    },
+    {
+     "id": "C4",
+     "name": "NEAREST_EXACT_INTERSECTION",
+     "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+    },
+    {
+     "id": "C5",
+     "name": "CANONICAL_COORDINATE_KEY",
+     "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+    },
+    {
+     "id": "C6",
+     "name": "FAIL_CLOSED_AMBIGUOUS",
+     "status": "AMBIGUOUS_RETAIN_BOTH"
+    },
+    {
+     "id": "C7",
+     "name": "TOPOLOGY_BOUNDARY_PRESERVING",
+     "status": "UNAVAILABLE"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BP6 neutral fixture verification ready but semantic correctness not ready; blocking requirements explicit",
+   "pass": true,
+   "detail": [
+    "normative policy owner choice of equivalence/grouping/representative/tie-break semantics",
+    "independent policy oracle specification and expected correctness labels",
+    "policy parameters for C2/C3 and approval of C4/C5/C6/C7"
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BP7 validation all checks pass (no winner assumptions/negative fixtures)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G8",
+   "criterion": "BP8 regression + G..BO frozen baseline unchanged; BM/BN/BO baselines preserved",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "fixture is reproducible from frozen AQ..BO with stable source keys and no geometry rewrite",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

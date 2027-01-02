@@ -1,0 +1,197 @@
+{
+ "phase": "A1",
+ "status": "DESIGN_ONLY_PROPOSED",
+ "normalized_semantics_rule": "CLI/REST/MCP/WebSocket adapters share normalized command request/result semantics and error model; protocol wire envelopes may differ and are not required to be byte-identical.",
+ "adapters": {
+  "cli": {
+   "current_transport": "argv/stdout/stderr/exit code",
+   "exposed_commands": 49,
+   "current_output_behavior": "26 --json option declarations exist across command modules; non-JSON commands print human text; exit code is primary success/failure signal; pipeline uses PASS/FAIL exit code; deliver may keep partial SVG with exit=1 on video failure",
+   "ingress_mapping": "argv -> canonical command + inputs/options; preserve exact flag names/aliases",
+   "egress_mapping": "CommandResult -> legacy CLI text/JSON output; preserve current stdout/stderr schema and exit codes; normalized envelope not exposed by default in 1.0-draft",
+   "legacy_compatibility": {
+    "exit_code": "preserved; future adapter derives legacy exit code from outcome but does not change legacy commands",
+    "stdout": "preserved",
+    "json_output": "existing command-specific JSON schemas preserved; optional future normalized mode needs separate approval"
+   },
+   "notes": [
+    "CLI command aliases summary/visualize/validate stay command identities in 1.0-draft",
+    "No CLI behavior change in A1"
+   ]
+  },
+  "rest": {
+   "current_transport": "POST /api/v1/:command JSON over HTTP",
+   "exposed_command_count": 12,
+   "exposed_commands": [
+    "analyze",
+    "summary",
+    "visualize",
+    "validate",
+    "kawasaki",
+    "maekawa",
+    "selfintersection",
+    "mvalternation",
+    "stl",
+    "fold",
+    "diff",
+    "batch-analyze"
+   ],
+   "current_response_envelope": "{ ok, command, args, exitCode, stdout, stderr, outputFile?, outputFilename?, sizeBytes? }",
+   "current_status_behavior": "invalid JSON -> 400; unknown command -> 404; completed CLI result (even nonzero exitCode) -> 200 with ok:true and exitCode; thrown validation/dispatch errors -> 500 with ok:false",
+   "current_file_output_behavior": "temporary output file returned as outputFile/outputFilename/sizeBytes for FILE_OUTPUT_COMMANDS",
+   "current_gaps": [
+    "REST dispatches by spawning CLI subprocess, not shared internal command service",
+    "current ok:true can coexist with nonzero exitCode for completed CLI process",
+    "FILE_OUTPUT_COMMANDS declares dieline-export/dieline-parse but COMMAND_FLAGS does not include them; unknown-command check rejects them before dispatch"
+   ],
+   "ingress_mapping": "JSON body {fold|foldA/foldB|inputs, options} + path command -> CommandRequest; preserve legacy body shape",
+   "egress_mapping": "CommandResult -> versioned REST envelope; during compatibility period preserve existing ok/command/args/exitCode/stdout/stderr/outputFile fields; map status/error separately",
+   "legacy_compatibility": [
+    "no wire change in A1",
+    "existing 12 command routes preserved",
+    "new normalized fields require opt-in API version/header",
+    "future HTTP status mapping proposal: ok/partial 200, validation 400/422, not_found 404, dependency 424/503, execution 422/500, internal 500; not implemented"
+   ],
+   "notes": [
+    "expand REST command coverage only by separate approval",
+    "do not treat normalized command success as policy correctness"
+   ]
+  },
+  "mcp": {
+   "current_transport": "JSON-RPC over stdio (tools/list, tools/call)",
+   "tool_count": 10,
+   "tools": {
+    "analyze_fold": "analyze",
+    "summarize_fold": "summary",
+    "kawasaki_check": "kawasaki",
+    "maekawa_check": "maekawa",
+    "fold_simulate": "fold",
+    "diff_folds": "diff",
+    "stl_export": "stl",
+    "validate_fold": "validate",
+    "selfintersection_check": "selfintersection",
+    "mvalternation_check": "mvalternation"
+   },
+   "current_result_envelope": "content:[{type:\"text\", text: JSON.stringify({stdout,stderr,exitCode,args?,fileOutput?}, null, 2)}], isError: result.exitCode !== 0",
+   "current_gaps": [
+    "MCP tools call CLI subprocess via runCli",
+    "only 10 of 49 commands exposed",
+    "tool result is serialized CLI result rather than normalized structured command result"
+   ],
+   "ingress_mapping": "tool inputSchema + handler args -> canonical command + inputs/options; preserve existing tool names and required fields",
+   "egress_mapping": "CommandResult -> MCP content text plus optional structuredContent in a future approved version; isError from !ok; preserve legacy result JSON text in compatibility mode",
+   "legacy_compatibility": [
+    "existing 10 tools unchanged in A1",
+    "unknown tool JSON-RPC -32602 behavior preserved",
+    "do not auto-add tools during A1"
+   ],
+   "notes": [
+    "MCP protocol wire payload not required identical to CLI/REST"
+   ]
+  },
+  "websocket": {
+   "current_transport": "GET /api/v1/ws/fold text frames; first client frame {fold, options}; server sends ack/frame/done/error; close frame on end",
+   "exposed_stream": "fold simulation stream only",
+   "current_direct_dependencies": [
+    "src/utils/fold-simulator.js",
+    "src/utils/spring-mass-solver.js"
+   ],
+   "current_gaps": [
+    "no command id in first frame; direct solver coupling bypasses command registry/result contract",
+    "streaming event protocol is separate from one-shot CommandResult",
+    "no unified request_id/contract_version in frames"
+   ],
+   "ingress_mapping": "first frame {fold, options} -> a streaming session request for fold command; add versioning/request_id only in future approved protocol",
+   "egress_mapping": "session events map from solver/fold service: ack, frame, done, error; one-shot CommandResult not forced onto streaming frames; terminal done/error carries status metadata in future version",
+   "legacy_compatibility": [
+    "preserve message types ack/frame/done/error and frame fields in A1-compatible transition",
+    "no new binary/compression protocol in A1"
+   ],
+   "notes": [
+    "session cancellation maps to E_CANCELLED",
+    "frame streaming cannot be represented solely by one-shot CommandResult; define separate SessionResult/Event contract later"
+   ]
+  }
+ },
+ "error_taxonomy": {
+  "E_VALIDATION": {
+   "category": "validation",
+   "retriable": false,
+   "examples": [
+    "invalid request/input schema",
+    "missing required field",
+    "invalid option value"
+   ]
+  },
+  "E_NOT_FOUND": {
+   "category": "not_found",
+   "retriable": false,
+   "examples": [
+    "unknown command/tool",
+    "input file not found"
+   ]
+  },
+  "E_UNSUPPORTED": {
+   "category": "unsupported",
+   "retriable": false,
+   "examples": [
+    "format not supported by command",
+    "adapter does not expose command"
+   ]
+  },
+  "E_DEPENDENCY": {
+   "category": "dependency",
+   "retriable": true,
+   "examples": [
+    "browser unavailable",
+    "ffmpeg unavailable",
+    "network simulator unavailable",
+    "local sim server down"
+   ]
+  },
+  "E_EXECUTION": {
+   "category": "execution",
+   "retriable": false,
+   "examples": [
+    "solver/validation failure",
+    "pipeline gate FAIL",
+    "command domain error"
+   ]
+  },
+  "E_TIMEOUT": {
+   "category": "timeout",
+   "retriable": true,
+   "examples": [
+    "command/session timeout"
+   ]
+  },
+  "E_CANCELLED": {
+   "category": "cancelled",
+   "retriable": true,
+   "examples": [
+    "client abort/socket close"
+   ]
+  },
+  "E_PERMISSION": {
+   "category": "permission",
+   "retriable": false,
+   "examples": [
+    "filesystem permission denied"
+   ]
+  },
+  "E_INTERNAL": {
+   "category": "internal",
+   "retriable": false,
+   "examples": [
+    "unexpected adapter/internal failure"
+   ]
+  }
+ },
+ "adapter_gap_summary": [
+  "CLI commands are the de facto contract; REST/MCP depend on subprocess stdout/stderr/exitCode rather than shared result model",
+  "REST current ok/exitCode semantics and command coverage need versioned compatibility mapping, not silent change",
+  "MCP exposes 10/49 commands and serializes CLI result text",
+  "WebSocket bypasses command layer and directly couples to simulator/solver; streaming requires separate event contract",
+  "No unified request_id/contract_version/error code currently exists across adapters"
+ ]
+}

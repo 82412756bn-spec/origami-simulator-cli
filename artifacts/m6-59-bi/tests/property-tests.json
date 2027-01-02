@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BI/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 29 groups x2 refs =58",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 every group 2 wedges 2 cells in1out1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 zero unmapped/ambiguous CP edges",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 rebuilt crosswalk exact 48",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 per-P/per-SP/per-SF match exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 12 duplicates each4 wedges / union8",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 wedge dist0:21/4:4/8:4",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 contributors same wedge set",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 pair identities global equal/local disjoint",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 all cycles wedge count == length",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no exceptions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 BH4 records all reproduced",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-BH frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BH0 reconciliation not overwritten",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

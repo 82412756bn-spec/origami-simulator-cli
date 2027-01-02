@@ -1,0 +1,574 @@
+{
+ "phase": "M6-59-CB/CB7",
+ "graph_version": "CB7-READINESS-GRAPH-V1",
+ "gates": [
+  {
+   "id": "GATE_POLICY_SEMANTICS_READY",
+   "gate_name": "Policy semantics readiness",
+   "required_requirement_ids": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06"
+   ],
+   "depends_on_gates": [],
+   "description": "D01–D11 policy semantics approved"
+  },
+  {
+   "id": "GATE_REJECTED_AUDIT_CONTRACT_READY",
+   "gate_name": "Rejected audit contract readiness",
+   "required_requirement_ids": [
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05"
+   ],
+   "depends_on_gates": [],
+   "description": "R1 rejected-decision contract and lifecycle approved"
+  },
+  {
+   "id": "GATE_IDENTITY_READY",
+   "gate_name": "Identity readiness",
+   "required_requirement_ids": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RC-04",
+    "RC-05"
+   ],
+   "depends_on_gates": [],
+   "description": "Real identity provider/registry/binding/fail-closed ready"
+  },
+  {
+   "id": "GATE_SIGNATURE_AND_KEY_READY",
+   "gate_name": "Signature and key lifecycle readiness",
+   "required_requirement_ids": [
+    "RD-01",
+    "RD-02",
+    "RD-03",
+    "RD-04",
+    "RD-05",
+    "RD-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "description": "Signing envelope, key lifecycle, and fail-closed integration ready"
+  },
+  {
+   "id": "GATE_AUTHORIZATION_READY",
+   "gate_name": "Authorization readiness",
+   "required_requirement_ids": [
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RE-04",
+    "RE-05",
+    "RE-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "description": "Roles, separation, registry, and authorization interface ready"
+  },
+  {
+   "id": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "gate_name": "External import trust readiness",
+   "required_requirement_ids": [
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "description": "Source trust, import auth, conflict policy, and lineage ready"
+  },
+  {
+   "id": "GATE_DURABLE_PERSISTENCE_READY",
+   "gate_name": "Durable persistence readiness",
+   "required_requirement_ids": [
+    "RG-01",
+    "RG-02",
+    "RG-03",
+    "RG-07"
+   ],
+   "depends_on_gates": [],
+   "description": "Durable append/atomic commit and real crash/fsync evidence ready"
+  },
+  {
+   "id": "GATE_RECOVERY_READY",
+   "gate_name": "Recovery readiness",
+   "required_requirement_ids": [
+    "RG-02",
+    "RG-03",
+    "RG-04",
+    "RG-05",
+    "RG-06",
+    "RG-07"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "description": "Recovery operator auth, journal, quarantine, lineage, and real recovery evidence ready"
+  },
+  {
+   "id": "GATE_AUDIT_OPERATIONS_READY",
+   "gate_name": "Audit operations readiness",
+   "required_requirement_ids": [
+    "RH-01",
+    "RH-02",
+    "RH-03",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "description": "Gate provenance, audit operations, override policy, retention, and cache invalidation ready"
+  },
+  {
+   "id": "GATE_OWNER_DECISION_INTAKE_READY",
+   "gate_name": "Owner decision intake readiness",
+   "required_requirement_ids": [],
+   "depends_on_gates": [
+    "GATE_POLICY_SEMANTICS_READY",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "description": "All blocking readiness gates satisfied before real owner decision intake"
+  }
+ ],
+ "edges": [
+  {
+   "edge_id": "REQ-001",
+   "from": "RA-01",
+   "to": "RA-02",
+   "type": "governance_dependency",
+   "reason": "RA-02 depends on RA-01 for Decision metadata completeness: owner, rationale, scope, policy version, effective date, exceptions, evidence references"
+  },
+  {
+   "edge_id": "REQ-002",
+   "from": "RA-01",
+   "to": "RA-03",
+   "type": "governance_dependency",
+   "reason": "RA-03 depends on RA-01 for D01–D11 conflict and dependency adjudication including 6 hard conflicts and evidence dependencies"
+  },
+  {
+   "edge_id": "REQ-003",
+   "from": "RA-01",
+   "to": "RA-04",
+   "type": "governance_dependency",
+   "reason": "RA-04 depends on RA-01 for Representative selection, tie-break, equivalence, grouping, ambiguity, and fail-closed semantics"
+  },
+  {
+   "edge_id": "REQ-004",
+   "from": "RA-01",
+   "to": "RA-05",
+   "type": "organization_dependency",
+   "reason": "RA-05 depends on RA-01 for Explicit semantic exclusions and out-of-scope scope boundaries for policy decisions"
+  },
+  {
+   "edge_id": "REQ-005",
+   "from": "RA-01",
+   "to": "RA-06",
+   "type": "organization_dependency",
+   "reason": "RA-06 depends on RA-01 for Policy versioning, change management, and re-approval process"
+  },
+  {
+   "edge_id": "REQ-006",
+   "from": "RA-02",
+   "to": "RA-06",
+   "type": "organization_dependency",
+   "reason": "RA-06 depends on RA-02 for Policy versioning, change management, and re-approval process"
+  },
+  {
+   "edge_id": "REQ-007",
+   "from": "RB-01",
+   "to": "RB-02",
+   "type": "governance_dependency",
+   "reason": "RB-02 depends on RB-01 for Rejected record field schema: 14 fields with required/optional/nullable and versioning"
+  },
+  {
+   "edge_id": "REQ-008",
+   "from": "RB-01",
+   "to": "RB-03",
+   "type": "organization_dependency",
+   "reason": "RB-03 depends on RB-01 for Rejection authority, reason taxonomy, and evidence requirements"
+  },
+  {
+   "edge_id": "REQ-009",
+   "from": "RB-01",
+   "to": "RB-04",
+   "type": "governance_dependency",
+   "reason": "RB-04 depends on RB-01 for Rejected lifecycle: resubmit, withdraw, correction, supersede, and audit rules"
+  },
+  {
+   "edge_id": "REQ-010",
+   "from": "RB-02",
+   "to": "RB-04",
+   "type": "governance_dependency",
+   "reason": "RB-04 depends on RB-02 for Rejected lifecycle: resubmit, withdraw, correction, supersede, and audit rules"
+  },
+  {
+   "edge_id": "REQ-011",
+   "from": "RB-01",
+   "to": "RB-05",
+   "type": "governance_dependency",
+   "reason": "RB-05 depends on RB-01 for Rejected log linkage to accepted ledger, retention, and missing-log gate behavior"
+  },
+  {
+   "edge_id": "REQ-012",
+   "from": "RB-02",
+   "to": "RB-05",
+   "type": "governance_dependency",
+   "reason": "RB-05 depends on RB-02 for Rejected log linkage to accepted ledger, retention, and missing-log gate behavior"
+  },
+  {
+   "edge_id": "REQ-013",
+   "from": "RC-01",
+   "to": "RC-03",
+   "type": "external_infrastructure_dependency",
+   "reason": "RC-03 depends on RC-01 for Identity revocation, lifecycle change, and historical identity verification"
+  },
+  {
+   "edge_id": "REQ-014",
+   "from": "RC-02",
+   "to": "RC-03",
+   "type": "external_infrastructure_dependency",
+   "reason": "RC-03 depends on RC-02 for Identity revocation, lifecycle change, and historical identity verification"
+  },
+  {
+   "edge_id": "REQ-015",
+   "from": "RC-01",
+   "to": "RC-04",
+   "type": "organization_dependency",
+   "reason": "RC-04 depends on RC-01 for Binding between organization identity and decision owner/reviewer fields"
+  },
+  {
+   "edge_id": "REQ-016",
+   "from": "RC-02",
+   "to": "RC-04",
+   "type": "organization_dependency",
+   "reason": "RC-04 depends on RC-02 for Binding between organization identity and decision owner/reviewer fields"
+  },
+  {
+   "edge_id": "REQ-017",
+   "from": "RC-01",
+   "to": "RC-05",
+   "type": "technical_dependency",
+   "reason": "RC-05 depends on RC-01 for Identity provider unavailable fail-closed behavior and evidence"
+  },
+  {
+   "edge_id": "REQ-018",
+   "from": "RD-02",
+   "to": "RD-03",
+   "type": "external_infrastructure_dependency",
+   "reason": "RD-03 depends on RD-02 for Key rotation, revocation, and historical signature verification policy"
+  },
+  {
+   "edge_id": "REQ-019",
+   "from": "RD-02",
+   "to": "RD-04",
+   "type": "technical_dependency",
+   "reason": "RD-04 depends on RD-02 for Compromised key handling and fail-closed signature failure behavior"
+  },
+  {
+   "edge_id": "REQ-020",
+   "from": "RD-03",
+   "to": "RD-04",
+   "type": "technical_dependency",
+   "reason": "RD-04 depends on RD-03 for Compromised key handling and fail-closed signature failure behavior"
+  },
+  {
+   "edge_id": "REQ-021",
+   "from": "RD-01",
+   "to": "RD-05",
+   "type": "external_infrastructure_dependency",
+   "reason": "RD-05 depends on RD-01 for Signature algorithm and version migration policy"
+  },
+  {
+   "edge_id": "REQ-022",
+   "from": "RD-03",
+   "to": "RD-05",
+   "type": "external_infrastructure_dependency",
+   "reason": "RD-05 depends on RD-03 for Signature algorithm and version migration policy"
+  },
+  {
+   "edge_id": "REQ-023",
+   "from": "RD-01",
+   "to": "RD-06",
+   "type": "technical_dependency",
+   "reason": "RD-06 depends on RD-01 for Signature verification integration with gate fail-closed contract"
+  },
+  {
+   "edge_id": "REQ-024",
+   "from": "RD-03",
+   "to": "RD-06",
+   "type": "technical_dependency",
+   "reason": "RD-06 depends on RD-03 for Signature verification integration with gate fail-closed contract"
+  },
+  {
+   "edge_id": "REQ-025",
+   "from": "RE-01",
+   "to": "RE-03",
+   "type": "organization_dependency",
+   "reason": "RE-03 depends on RE-01 for Separation of duties, conflict-of-interest rules, and same-person multi-role approval"
+  },
+  {
+   "edge_id": "REQ-026",
+   "from": "RE-02",
+   "to": "RE-03",
+   "type": "organization_dependency",
+   "reason": "RE-03 depends on RE-02 for Separation of duties, conflict-of-interest rules, and same-person multi-role approval"
+  },
+  {
+   "edge_id": "REQ-027",
+   "from": "RE-04",
+   "to": "RE-05",
+   "type": "external_infrastructure_dependency",
+   "reason": "RE-05 depends on RE-04 for Permission change, revocation, and authorization evidence retention"
+  },
+  {
+   "edge_id": "REQ-028",
+   "from": "RE-01",
+   "to": "RE-06",
+   "type": "technical_dependency",
+   "reason": "RE-06 depends on RE-01 for Authorization interface binding principal, operation, resource, policy version, evidence, and timestamp"
+  },
+  {
+   "edge_id": "REQ-029",
+   "from": "RE-04",
+   "to": "RE-06",
+   "type": "technical_dependency",
+   "reason": "RE-06 depends on RE-04 for Authorization interface binding principal, operation, resource, policy version, evidence, and timestamp"
+  },
+  {
+   "edge_id": "REQ-030",
+   "from": "RF-01",
+   "to": "RF-06",
+   "type": "governance_dependency",
+   "reason": "RF-06 depends on RF-01 for Source revocation, quarantine reconciliation, and cross-ledger lineage"
+  },
+  {
+   "edge_id": "REQ-031",
+   "from": "RF-04",
+   "to": "RF-06",
+   "type": "governance_dependency",
+   "reason": "RF-06 depends on RF-04 for Source revocation, quarantine reconciliation, and cross-ledger lineage"
+  },
+  {
+   "edge_id": "REQ-032",
+   "from": "RG-01",
+   "to": "RG-02",
+   "type": "technical_dependency",
+   "reason": "RG-02 depends on RG-01 for Real local/process crash, fsync, disk-full, and storage failure test execution and evidence"
+  },
+  {
+   "edge_id": "REQ-033",
+   "from": "RG-01",
+   "to": "RG-03",
+   "type": "technical_dependency",
+   "reason": "RG-03 depends on RG-01 for Recovery journal, replay checkpoint, and snapshot consistency design"
+  },
+  {
+   "edge_id": "REQ-034",
+   "from": "RG-01",
+   "to": "RG-04",
+   "type": "technical_dependency",
+   "reason": "RG-04 depends on RG-01 for Quarantine retention, backup, restore, and disaster recovery"
+  },
+  {
+   "edge_id": "REQ-035",
+   "from": "RE-02",
+   "to": "RG-05",
+   "type": "organization_dependency",
+   "reason": "RG-05 depends on RE-02 for Recovery operator authorization and audit trail"
+  },
+  {
+   "edge_id": "REQ-036",
+   "from": "RG-03",
+   "to": "RG-06",
+   "type": "technical_dependency",
+   "reason": "RG-06 depends on RG-03 for Recovery provenance lineage completeness"
+  },
+  {
+   "edge_id": "REQ-037",
+   "from": "RG-01",
+   "to": "RG-07",
+   "type": "technical_dependency",
+   "reason": "RG-07 depends on RG-01 for Concurrent append, disk full, partial write, and storage failure handling"
+  },
+  {
+   "edge_id": "REQ-038",
+   "from": "RH-02",
+   "to": "RH-05",
+   "type": "technical_dependency",
+   "reason": "RH-05 depends on RH-02 for Audit record retention, immutability, and backup"
+  },
+  {
+   "edge_id": "REQ-039",
+   "from": "RH-01",
+   "to": "RH-06",
+   "type": "technical_dependency",
+   "reason": "RH-06 depends on RH-01 for Gate evaluation versioning, cache invalidation, and stale-cache fail-closed behavior"
+  },
+  {
+   "edge_id": "GATE-040",
+   "from": "GATE_IDENTITY_READY",
+   "to": "GATE_SIGNATURE_AND_KEY_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_SIGNATURE_AND_KEY_READY requires dependency gate GATE_IDENTITY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-041",
+   "from": "GATE_IDENTITY_READY",
+   "to": "GATE_AUTHORIZATION_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_AUTHORIZATION_READY requires dependency gate GATE_IDENTITY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-042",
+   "from": "GATE_IDENTITY_READY",
+   "to": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_EXTERNAL_IMPORT_TRUST_READY requires dependency gate GATE_IDENTITY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-043",
+   "from": "GATE_SIGNATURE_AND_KEY_READY",
+   "to": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_EXTERNAL_IMPORT_TRUST_READY requires dependency gate GATE_SIGNATURE_AND_KEY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-044",
+   "from": "GATE_AUTHORIZATION_READY",
+   "to": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_EXTERNAL_IMPORT_TRUST_READY requires dependency gate GATE_AUTHORIZATION_READY to be open"
+  },
+  {
+   "edge_id": "GATE-045",
+   "from": "GATE_DURABLE_PERSISTENCE_READY",
+   "to": "GATE_RECOVERY_READY",
+   "type": "technical_dependency",
+   "reason": "GATE_RECOVERY_READY requires dependency gate GATE_DURABLE_PERSISTENCE_READY to be open"
+  },
+  {
+   "edge_id": "GATE-046",
+   "from": "GATE_AUTHORIZATION_READY",
+   "to": "GATE_RECOVERY_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_RECOVERY_READY requires dependency gate GATE_AUTHORIZATION_READY to be open"
+  },
+  {
+   "edge_id": "GATE-047",
+   "from": "GATE_DURABLE_PERSISTENCE_READY",
+   "to": "GATE_AUDIT_OPERATIONS_READY",
+   "type": "technical_dependency",
+   "reason": "GATE_AUDIT_OPERATIONS_READY requires dependency gate GATE_DURABLE_PERSISTENCE_READY to be open"
+  },
+  {
+   "edge_id": "GATE-048",
+   "from": "GATE_IDENTITY_READY",
+   "to": "GATE_AUDIT_OPERATIONS_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_AUDIT_OPERATIONS_READY requires dependency gate GATE_IDENTITY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-049",
+   "from": "GATE_AUTHORIZATION_READY",
+   "to": "GATE_AUDIT_OPERATIONS_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_AUDIT_OPERATIONS_READY requires dependency gate GATE_AUTHORIZATION_READY to be open"
+  },
+  {
+   "edge_id": "GATE-050",
+   "from": "GATE_POLICY_SEMANTICS_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_POLICY_SEMANTICS_READY to be open"
+  },
+  {
+   "edge_id": "GATE-051",
+   "from": "GATE_REJECTED_AUDIT_CONTRACT_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_REJECTED_AUDIT_CONTRACT_READY to be open"
+  },
+  {
+   "edge_id": "GATE-052",
+   "from": "GATE_IDENTITY_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_IDENTITY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-053",
+   "from": "GATE_SIGNATURE_AND_KEY_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_SIGNATURE_AND_KEY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-054",
+   "from": "GATE_AUTHORIZATION_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "external_infrastructure_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_AUTHORIZATION_READY to be open"
+  },
+  {
+   "edge_id": "GATE-055",
+   "from": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_EXTERNAL_IMPORT_TRUST_READY to be open"
+  },
+  {
+   "edge_id": "GATE-056",
+   "from": "GATE_DURABLE_PERSISTENCE_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_DURABLE_PERSISTENCE_READY to be open"
+  },
+  {
+   "edge_id": "GATE-057",
+   "from": "GATE_RECOVERY_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_RECOVERY_READY to be open"
+  },
+  {
+   "edge_id": "GATE-058",
+   "from": "GATE_AUDIT_OPERATIONS_READY",
+   "to": "GATE_OWNER_DECISION_INTAKE_READY",
+   "type": "governance_dependency",
+   "reason": "GATE_OWNER_DECISION_INTAKE_READY requires dependency gate GATE_AUDIT_OPERATIONS_READY to be open"
+  }
+ ],
+ "edge_type_counts": {
+  "governance_dependency": 16,
+  "organization_dependency": 9,
+  "external_infrastructure_dependency": 17,
+  "technical_dependency": 16
+ }
+}

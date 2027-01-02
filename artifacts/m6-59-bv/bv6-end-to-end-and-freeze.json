@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-BV/BV6",
+ "bu_schema_gap_confirmed": true,
+ "missing_governance_fields": [
+  "reviewer",
+  "approval_reference",
+  "supersedes",
+  "dependent_decisions",
+  "candidate_impact",
+  "oracle_impact",
+  "production_gate_impact"
+ ],
+ "current_ledger_empty": true,
+ "current_gates_closed": true,
+ "v2_prototype_fix_validated": true,
+ "v2_prototype_applied_to_bu": false,
+ "approval_status": "BU_SCHEMA_GOVERNANCE_GAP_CONFIRMED_V2_PROTOTYPE_VALIDATED_BU_UNMODIFIED_NO_PRODUCTION_FIX_APPROVED"
+}

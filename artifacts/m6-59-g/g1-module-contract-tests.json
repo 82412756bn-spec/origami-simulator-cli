@@ -1,0 +1,106 @@
+{
+ "phase": "M6-59-G/G1-tests",
+ "checks": [
+  {
+   "name": "canonical key unordered",
+   "pass": true
+  },
+  {
+   "name": "core pair record fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "cell_evidence",
+    "source",
+    "validation"
+   ]
+  },
+  {
+   "name": "pending pair record fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "cell_evidence",
+    "source",
+    "validation"
+   ]
+  },
+  {
+   "name": "quarantine record fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "quarantine_reason"
+   ]
+  },
+  {
+   "name": "accepted constraint fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "source",
+    "type",
+    "legacy_type",
+    "oracle_f1f2",
+    "edge",
+    "f3",
+    "F",
+    "required_pairs",
+    "premise",
+    "ef_class",
+    "blocked_reason",
+    "validation"
+   ]
+  },
+  {
+   "name": "blocked constraint fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "source",
+    "type",
+    "premise",
+    "ef_class",
+    "blocked_reason",
+    "required_pairs"
+   ]
+  },
+  {
+   "name": "solver provenance fields",
+   "pass": true,
+   "detail": [
+    "file",
+    "status",
+    "stage",
+    "conflict",
+    "source"
+   ]
+  }
+ ],
+ "passed": 7,
+ "total": 7
+}

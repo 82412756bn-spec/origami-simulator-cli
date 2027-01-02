@@ -1,0 +1,117 @@
+{
+ "phase": "M6-59-CB",
+ "total": 11,
+ "passed": 11,
+ "failed": 0,
+ "stage_conclusions": [
+  "READINESS_CONTRACT_DEFINED_EXTERNAL_DEPENDENCIES_OPEN",
+  "REJECTED_AUDIT_CONTRACT_APPROVAL_PACKAGE_READY_CANDIDATE_ONLY",
+  "IDENTITY_SIGNATURE_AUTHORIZATION_INTERFACE_CONTRACT_MOCK_ONLY",
+  "EXTERNAL_IMPORT_TRUST_CONTRACT_DEFINED_POLICY_PENDING",
+  "REAL_PERSISTENCE_TEST_PLAN_DEFINED_NOT_TESTED",
+  "READINESS_DEPENDENCY_GRAPH_AND_EVALUATOR_DEFINED_OVERALL_GATE_CLOSED",
+  "OWNER_DECISION_INTAKE_BLOCKED_BY_UNRESOLVED_DEPENDENCIES"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "CB1 requirements complete / statuses / deps",
+   "pass": true,
+   "detail": {
+    "OWNER_DECISION_REQUIRED": 21,
+    "EXTERNAL_INFRASTRUCTURE_REQUIRED": 8,
+    "ENGINEERING_IMPLEMENTATION_REQUIRED": 12,
+    "PARTIALLY_VERIFIED": 5,
+    "NOT_TESTED": 1
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "CB2 RACI + decision ownership complete",
+   "pass": true,
+   "detail": {
+    "raci": 47,
+    "decisions": 20
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "CB3 R1 candidate package complete/unapproved",
+   "pass": true,
+   "detail": {
+    "fields": 14,
+    "checklist": 12
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "CB4 interface contract + 13 mock tests pass",
+   "pass": true,
+   "detail": {
+    "passed": 13
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "CB5 14-step trust contract + disposition matrix",
+   "pass": true,
+   "detail": {
+    "steps": 14,
+    "rows": 10
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "CB6 14 real-test scenarios planned, none executed",
+   "pass": true,
+   "detail": {
+    "total_scenarios": 14,
+    "executed": 0,
+    "not_tested": 14
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "CB7 graph 10 gates/no cycles/every gate blocked with reasons",
+   "pass": true,
+   "detail": {
+    "cycle": false,
+    "gates": 10
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "CB8 >=20 evaluator fixtures pass and real inventory closed",
+   "pass": true,
+   "detail": {
+    "fixtures": 21,
+    "passed": 21
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "CB9 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G10",
+   "criterion": "CB10 freeze/baseline/BU/src clean",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenChanges": []
+   }
+  },
+  {
+   "id": "G11",
+   "criterion": "unit/property/invariant tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "15/15",
+    "property": "13/13",
+    "invariants": "18/18"
+   }
+  }
+ ]
+}

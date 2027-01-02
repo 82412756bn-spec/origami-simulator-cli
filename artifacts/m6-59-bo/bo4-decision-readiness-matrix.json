@@ -1,0 +1,79 @@
+{
+ "phase": "M6-59-BO/BO4",
+ "readiness_rows": [
+  {
+   "requirement": "RS-01 equivalence",
+   "ready": false,
+   "blocker": "no transitive/exact equivalence contract; point_comp non-transitive (AP/AX)"
+  },
+  {
+   "requirement": "RS-02 grouping",
+   "ready": false,
+   "blocker": "component/identity grouping not topology/provenance coherent in mixed/graph-only components (BD/BJ)"
+  },
+  {
+   "requirement": "RS-03 representative identity",
+   "ready": false,
+   "blocker": "no decision whether point, provenance, endpoint, or topology identity wins (BN/BM)"
+  },
+  {
+   "requirement": "RS-04 tie-break/canonical order",
+   "ready": false,
+   "blocker": "AVL returns first path equiv node; no canonical key or tie-break (BN)"
+  },
+  {
+   "requirement": "RS-05 insertion/tree invariance",
+   "ready": false,
+   "blocker": "AR z reachable86; AU P changes11; no invariance requirement defined"
+  },
+  {
+   "requirement": "RS-06 downstream invariants",
+   "ready": false,
+   "partial": true,
+   "blocker": "P/SP/SE tests exist; cell geometry/face/cell/boundary semantics incomplete and policy-dependent"
+  },
+  {
+   "requirement": "RS-07 semantic acceptance",
+   "ready": false,
+   "blocker": "no independent criterion; exact-x mixed; support-line both; finite diagnostic not predicate"
+  },
+  {
+   "requirement": "RS-08 ambiguity handling",
+   "ready": false,
+   "partial": true,
+   "blocker": "fail-closed/unresolved exists, but representative ambiguity policy not normative"
+  },
+  {
+   "requirement": "RS-09 provenance observability",
+   "ready": false,
+   "partial": true,
+   "blocker": "provenance evidence exists, but no required representative provenance contract"
+  },
+  {
+   "requirement": "RS-10 independent oracle",
+   "ready": false,
+   "blocker": "no independent representative-selection oracle; shadow evidence is behavioral"
+  },
+  {
+   "requirement": "RS-11 governance/owner",
+   "ready": false,
+   "blocker": "no policy owner/authority/approval document in repository"
+  },
+  {
+   "requirement": "RS-12 migration/rollback/perf",
+   "ready": false,
+   "blocker": "no policy migration/rollback/perf acceptance plan; existing baselines only guard current behavior"
+  }
+ ],
+ "readiness_summary": {
+  "requirements_defined": true,
+  "requirements_ready_count": 0,
+  "requirements_blocked_count": 12,
+  "owner_decision_ready": false,
+  "oracle_ready": false,
+  "policy_approval_ready": false,
+  "production_change_ready": false
+ },
+ "readiness_status": "POLICY_REQUIREMENTS_DEFINED_BUT_NOT_READY_FOR_APPROVAL",
+ "conclusion": "BO can state the complete requirement set and candidate semantics, but repo evidence cannot select or approve a representative policy; policy owner decision + independent oracle are required."
+}

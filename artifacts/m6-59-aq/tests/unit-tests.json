@@ -1,0 +1,170 @@
+{
+ "phase": "M6-59-AQ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 AF2 86 rows and decision count",
+   "pass": true,
+   "detail": {
+    "af": 86,
+    "rows": 86
+   }
+  },
+  {
+   "name": "U2 fixed replay P/SP/SE exact",
+   "pass": true,
+   "detail": {
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true
+   }
+  },
+  {
+   "name": "U3 all terminal = merged_into",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U4 terminal trace last two comp0 all",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U5 comp0 nodes only terminal all",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 path length 3..10",
+   "pass": true,
+   "detail": {
+    "min": 3,
+    "max": 10
+   }
+  },
+  {
+   "name": "U7 competing z off-path 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 z equiv inserted and would merge if path hit first 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 survivor not equiv z all (bc false)",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 unique survivor 14 / unique z 13",
+   "pass": true,
+   "detail": {
+    "all_terminal_is_merged_into": true,
+    "all_terminal_trace_last_two_comp0": true,
+    "all_comp0_nodes_only_terminal": true,
+    "path_length_min": 3,
+    "path_length_max": 10,
+    "path_length_distribution": {
+     "3": 1,
+     "5": 5,
+     "6": 19,
+     "7": 20,
+     "8": 12,
+     "9": 25,
+     "10": 4
+    },
+    "unique_survivor_vertices": 14,
+    "unique_competing_z_vertices": 13
+   }
+  },
+  {
+   "name": "U11 downstream events 33 / P 5",
+   "pass": true,
+   "detail": {
+    "events": 33,
+    "p": 5
+   }
+  },
+  {
+   "name": "U12 downstream SP19 / SE20 / SF46 / faces20 / cells6501",
+   "pass": true,
+   "detail": {
+    "sp": 19,
+    "se": 20,
+    "sf": 46,
+    "faces": 20,
+    "cells": 6501
+   }
+  },
+  {
+   "name": "U13 AO events 7 with 2 P targets",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U14 AO P11006/P11007 SP3 each union5",
+   "pass": true,
+   "detail": {
+    "p6": 3,
+    "p7": 3,
+    "union": 5
+   }
+  },
+  {
+   "name": "U15 AO faces4/cells6543 same",
+   "pass": true,
+   "detail": {
+    "faces": 4,
+    "cells": 6543
+   }
+  },
+  {
+   "name": "U16 AO union SF12 / faces4 / cells6543",
+   "pass": true,
+   "detail": {
+    "sf": 12,
+    "faces": 4,
+    "cells": 6543
+   }
+  },
+  {
+   "name": "U17 AQ5 status no fix approved",
+   "pass": true,
+   "detail": "PRODUCTION_MERGE_PATH_DEPENDENCY_PROVEN_DOWNSTREAM_EXPOSURE_TO_CELL_LIMITED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U18 AQ5 cell caveat present",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AP frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

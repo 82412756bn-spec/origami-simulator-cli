@@ -1,0 +1,85 @@
+{
+ "phase": "M6-59-AP/AP4",
+ "fixed_production_order": {
+  "actual_sweep_Q_inserted_events": 6,
+  "actual_sweep_skipped_events": 1,
+  "production_insertion_grouping": [
+   [
+    "e0",
+    "e1",
+    "e2"
+   ],
+   [
+    "e3",
+    "e4",
+    "e5"
+   ]
+  ],
+  "production_group_key": "e0,e1,e2|e3,e4,e5",
+  "permutation_count": 720,
+  "distinct_permutation_outcomes": 5,
+  "production_grouping_occurrences": 240,
+  "alternative_grouping_sample": {
+   "group_key": "e0,e1,e2,e4,e5|e3",
+   "count": 120,
+   "sample_order": [
+    "e1",
+    "e0",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+   ],
+   "groups": [
+    [
+     "e1",
+     "e0",
+     "e2",
+     "e4",
+     "e5"
+    ],
+    [
+     "e3"
+    ]
+   ],
+   "size": 2
+  },
+  "fixed_order_reproduces_production": true
+ },
+ "interpretation": {
+  "avl_contract_violated": true,
+  "path_sensitivity_proven": true,
+  "fixed_order_deterministic": true,
+  "historical_P_wrong_proven": false,
+  "reason": "the comparator contract used by AVL is violated and insertion order changes canonical membership; however current fixed production order reproduces production P/SP/SE exactly, so AP does not prove any historical P is wrong. It proves the data-structure ordering premise is unsound and affected merge decisions must be individually adjudicated."
+ },
+ "affected_decisions": {
+  "example_production_grouping": [
+   [
+    "e0",
+    "e1",
+    "e2"
+   ],
+   [
+    "e3",
+    "e4",
+    "e5"
+   ]
+  ],
+  "example_alternative_group": [
+   [
+    "e1",
+    "e0",
+    "e2",
+    "e4",
+    "e5"
+   ],
+   [
+    "e3"
+   ]
+  ],
+  "merge_decisions_changed": "events e4/e5 (and potentially e1/e2/e3) attach to different canonical groups depending on order",
+  "downstream_topology_impact": "not yet proven for each production merge decision; requires per-decision incidence/P mapping proof"
+ },
+ "conclusion": "AVL comparator contract is violated and path sensitivity is operational; fixed production replay remains exact, historical correctness unresolved, no production fix or survivor approval."
+}

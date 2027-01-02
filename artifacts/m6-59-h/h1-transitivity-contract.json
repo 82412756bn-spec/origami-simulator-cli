@@ -1,0 +1,71 @@
+{
+ "phase": "M6-59-H/H1",
+ "source_refs": {
+  "src/solver/defox/constraints.js": {
+   "pair_maps_transitivity_lines": "19-22",
+   "transitivity_pairs": "pairs [A,B],[B,C],[C,A] (for F=[A,B,C])",
+   "valid_transitivity_line": "31",
+   "implied_build_lines": "35-100"
+  },
+  "src/solver/defox/conversion.js": {
+   "FC_CF_CC_Bf_2_Bt3": "lines 768-793",
+   "FC_BF_BI_BT_2_CC": "lines 729-766"
+  },
+  "src/solver/defox/solver.js": {
+   "infer": "lines 11-30 (pair lookup at 19-22; implied map get at 23)",
+   "unpack_cons": "lines 118-122 (type transitivity -> X.FC_CF_CC_Bf_2_Bt3(...).map(f3 => [f1,f2,f3]))",
+   "propagate_unpack_call": "lines 47-50",
+   "get_components_unpack_call": "lines 88-91",
+   "initial_assignment": "lines 197-242 (transitivity unpack at 214-216; infer at 218; for-of I at 225)",
+   "guess_vars": "lines 123-180",
+   "solve": "lines 241-266",
+   "error_faces": "lines 267-301"
+  }
+ },
+ "call_chain": [
+  "SOLVER.initial_assignment(BA,BF,BT,BI,FC,CF,CC,trans_count)",
+  " -> for type of CON.types [0,1,2,3]",
+  " -> SOLVER.unpack_cons(C, type, f1, f2, FC, CF, CC, trans_count)",
+  " -> (type==3) X.FC_CF_CC_Bf_2_Bt3(FC,CF,CC,[f1,f2],trans_count).map(f3 => [f1,f2,f3])",
+  " -> SOLVER.infer(3, [f1,f2,f3], BI, BA)",
+  " -> pairs=CON.type_F_2_pairs(3,F) = [[f1,f2],[f2,f3],[f3,f1]]",
+  " -> BA[BI.get(key)] for each pair; missing BI key -> undefined assignment -> tuple.join(\"\") misses CON.implied[3] key -> I=undefined",
+  " -> initial_assignment line 225: for (const [i_,a_] of I) -> TypeError: I is not iterable",
+  "(same unpack_cons/infer path also used by propagate lines 47-50 and get_components lines 88-91)"
+ ],
+ "inputs_outputs": {
+  "transitivity_generator_inputs": [
+   "FC: face -> cells",
+   "CF: cell -> faces",
+   "CC: taco-tortilla connected components per face",
+   "[f1,f2]: variable face pair from BF/BT loop",
+   "trans_count optional"
+  ],
+  "transitivity_generator_output": "array of f3 face ids (not BI-checked); production caller maps to F=[f1,f2,f3]",
+  "infer_inputs": [
+   "type=3",
+   "F=[f1,f2,f3]",
+   "BI: Map<pairKey,index>",
+   "BA: assignment array by BI index"
+  ],
+  "infer_required_pairs": "CON.type_F_2_pairs(3,F) = [[f1,f2],[f2,f3],[f3,f1]] -> all 3 pair keys must exist in BI and have BA values 0/1/2",
+  "infer_output": "state number 0/1/2 or array of [bi, assignment] returned from CON.implied[type]"
+ },
+ "missing_bi_pair_behavior": {
+  "code_path": "solver.js:19-22 BA[BI.get(encode_order_pair([x,y]))] -> BA[undefined] -> undefined; tuple contains undefined; tuple.join(\"\") length < n and not a key in CON.implied[3]; infer returns undefined (line 24: if (!Array.isArray(I)) return I)",
+  "caller_behavior": "initial_assignment lines 219-224 tests I == conflict/alive/dead; undefined is equal to none; line 225 for (const [i_,a_] of I) throws TypeError: I is not iterable",
+  "no_guard": "no check that BI contains all pairs required by a transitivity triple; FC_CF_CC_Bf_2_Bt3 does not receive BI and cannot check it"
+ },
+ "implicit_assumptions": {
+  "data_structure_contract": "BI is a total map for all pair keys used by infer; BA is indexed by BI",
+  "variable_domain_contract": "every face pair (f1,f2),(f2,f3),(f3,f1) generated from FC/CF triple must exist in BF/BI",
+  "constraint_logic_premise": "transitivity triple exists iff f1,f2,f3 share a cell and CC pruning does not remove it; no requirement that the 3 pairs are positive-area geometry overlaps beyond BF membership",
+  "solver_implementation_assumption": "infer assumes BI.get returns defined index and BA[undefined] is unexpected; no undefined guard"
+ },
+ "categories": {
+  "data_structure_error": "missing BI key leads undefined BA index; but root is domain mismatch, not array corruption",
+  "variable_domain_contract": "production expects BF/BI to contain all FC/CF co-occurring face pairs (legacy BF built from cells); Shadow core_BF excludes quarantine/pending pairs -> missing BI keys",
+  "constraint_logic_premise": "transitivity requires all 3 pairs in BI even if only cell co-occurrence generated them",
+  "solver_implementation_assumption": "solver does not detect missing BI key; assumes complete BI"
+ }
+}

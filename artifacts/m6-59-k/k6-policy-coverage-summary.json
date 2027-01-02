@@ -1,0 +1,49 @@
+{
+ "phase": "M6-59-K/K6",
+ "denominators": {
+  "unique_blocked_constraints": 94571,
+  "blocked_rows": 100482,
+  "blocked_triple_occurrences": 553925,
+  "per_case_unique_blocked_triples": 529711,
+  "per_case_unique_blocked_pairs": 25073
+ },
+ "K1": {
+  "total": 16308,
+  "conclusions": {
+   "provably_irrelevant": 1082,
+   "semantics_unresolved": 15226
+  }
+ },
+ "K2": {
+  "unique": 94571,
+  "decisions": {
+   "reject": 62565,
+   "review_required": 29856,
+   "defer": 2150
+  },
+  "primary": {
+   "determinate_invalid_constraint_premise_or_structure": 59283,
+   "policy_undecided_strict_inside_or_review": 7259,
+   "evidence_insufficient_or_ambiguous": 22597,
+   "geometry_fact_false": 3282,
+   "facehealth_or_zero_area_disallowed": 2149,
+   "variable_not_admitted_topology_pending": 1
+  }
+ },
+ "K3": {
+  "cases": 6,
+  "decisions": {
+   "contradiction_verified_under_admitted_policy": 3,
+   "contradiction_verified_semantics_valid": 2,
+   "review_required": 1
+  }
+ },
+ "K4": {
+  "b_cases": 3,
+  "all_still_B": true
+ },
+ "K5": {
+  "rule_count": 8
+ },
+ "note": "Denominators are distinct and must not be mixed."
+}

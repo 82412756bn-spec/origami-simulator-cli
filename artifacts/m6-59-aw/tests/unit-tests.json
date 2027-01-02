@@ -1,0 +1,166 @@
+{
+ "phase": "M6-59-AW/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 11 runs 33 cell-runs cells [9319,10470,11144]",
+   "pass": true,
+   "detail": 33
+  },
+  {
+   "name": "U2 all boundary order identical",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 P1959 ref count1 all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 displacement max 7.667e-8 / 2.4897 eps",
+   "pass": true,
+   "detail": {
+    "maxDisp": 7.667352498812746e-8,
+    "maxDispEps": 2.4897491468072466
+   }
+  },
+  {
+   "name": "U5 area delta max 7.45058e-9",
+   "pass": true,
+   "detail": 7.450580596923828e-9
+  },
+  {
+   "name": "U6 max area relative delta 0.0074074",
+   "pass": true,
+   "detail": 0.007407407407407408
+  },
+  {
+   "name": "U7 edge length delta max 7.66728e-8",
+   "pass": true,
+   "detail": 7.667280037034573e-8
+  },
+  {
+   "name": "U8 validity changes0 / simple0 / selfint0",
+   "pass": true,
+   "detail": {
+    "validity_changes": 0,
+    "simple_changes": 0,
+    "convex_changes": 2,
+    "convex_change_events": [
+     {
+      "seq": 2746,
+      "cell": 9319,
+      "baseline": false,
+      "candidate": true
+     },
+     {
+      "seq": 4334,
+      "cell": 9319,
+      "baseline": false,
+      "candidate": true
+     }
+    ],
+    "self_intersection_changes": 0,
+    "max_isoperimetric_ratio_delta": 0.0000018189689138684646
+   }
+  },
+  {
+   "name": "U9 convex changes2 cell9319 seq2746/4334",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 2746,
+     "cell": 9319,
+     "baseline": false,
+     "candidate": true
+    },
+    {
+     "seq": 4334,
+     "cell": 9319,
+     "baseline": false,
+     "candidate": true
+    }
+   ]
+  },
+  {
+   "name": "U10 faceHealth 309/309 equal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 faceHealth validity dist valid239/selfint70",
+   "pass": true,
+   "detail": {
+    "valid": 239,
+    "self-intersecting": 70
+   }
+  },
+  {
+   "name": "U12 cell all valid baseline+candidate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 min iso candidate > sliver threshold",
+   "pass": true,
+   "detail": {
+    "minIsoCand": 0.00024376784781521776,
+    "threshold": 0.0001
+   }
+  },
+  {
+   "name": "U14 cell11144 max rel delta 0.0074074",
+   "pass": true,
+   "detail": 0.007407407407407408
+  },
+  {
+   "name": "U15 cell9319 max rel 2.0213e-7",
+   "pass": true,
+   "detail": 2.0213147641883662e-7
+  },
+  {
+   "name": "U16 cell10470 max rel 2.6799e-6",
+   "pass": true,
+   "detail": 0.000002679858717848395
+  },
+  {
+   "name": "U17 max bbox relative ~4.27e-16",
+   "pass": true,
+   "detail": 4.273387695740302e-16
+  },
+  {
+   "name": "U18 no production fix",
+   "pass": true,
+   "detail": "CELL_POLYGON_COORD_SUB_33_CELL_RUNS_VALIDITY_SIMPLE_UNCHANGED_CONVEX_2_FACEHEALTH_309_EQUAL_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U19 no corruption claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 G-AV frozen unchanged + src clean",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "src": "(clean)"
+   }
+  }
+ ]
+}

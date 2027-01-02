@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-O/O5",
+ "total_reject": 12534,
+ "basis_counts": {
+  "independent_premise_no_health": 10729,
+  "independent_structural_premise": 377,
+  "independent_geometry_non_positive": 1428
+ },
+ "rule_match": 12534,
+ "rule_mismatch": 0,
+ "proof_match": 12534,
+ "proof_mismatch": 0,
+ "unsupported_reject_count": 0,
+ "proof_level_counts": {
+  "artifact-level": 11106,
+  "exact": 1428
+ },
+ "generic_label_only_reject": 0,
+ "derived_shared_reject": 0,
+ "causal_unknown_reject": 0
+}

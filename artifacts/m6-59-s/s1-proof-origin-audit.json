@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-S/S1-proof-origin",
+ "origins": [
+  {
+   "proof": "exact",
+   "origin": "clipConvex / triangulation+clip intersection computation",
+   "source": "oracle.js:214-227",
+   "requires_health": false,
+   "caveat": "method dispatch eligibility may require health.simple/health.convex"
+  },
+  {
+   "proof": "sampling-estimate",
+   "origin": "samplingOverlap non-simple or triangulation failure",
+   "source": "oracle.js:206-212, 229-234",
+   "requires_health": true,
+   "caveat": "health.simple=false forces sampling even for simple raw geometry"
+  },
+  {
+   "proof": "health-shortcut",
+   "origin": "collapsed-zero-area FaceHealth branch or E-lib makeFastRelCache invalid health shortcut",
+   "source": "oracle.js:193-195; e-lib.js:36-44",
+   "requires_health": true,
+   "caveat": "geometry computation skipped"
+  }
+ ],
+ "observed_independent_pairs": {
+  "total": 170,
+  "d3_proof_exact": 170,
+  "d3_proof_health_shortcut": 0
+ },
+ "observed_derived_pairs": {
+  "G4_health_shortcut": 14,
+  "source": "R3"
+ },
+ "conclusion": "proof label exact cannot by itself prove dispatch independence; G4 health-shortcut labels can originate from FaceHealth without geometry computation."
+}

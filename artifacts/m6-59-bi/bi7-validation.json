@@ -1,0 +1,104 @@
+{
+ "phase": "M6-59-BI/BI7",
+ "total": 18,
+ "passed": 18,
+ "checks": [
+  {
+   "name": "C1 remove CP edge ref detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C2 mutate SP endpoint detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C3 flip incoming/outgoing direction detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C4 duplicate wedge detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C5 replace SP ref with another SP detected lookup mismatch",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C6 same wedge two edges counted as one wedge",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C7 same SF-wedge duplicate pair detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C8 remove SF contributor detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C9 merge different identity P occurrence detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "C10 shuffle registry stable sorted keys",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V1 29 adj groups / 58 refs / 0 unmapped",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V2 all groups expected two-wedge",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V3 no group duplicate within wedge",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V4 no direction mismatch",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V5 no BH4 pair mismatch",
+   "pass": true,
+   "detail": {
+    "onlyInBH": [],
+    "onlyInRebuilt": []
+   }
+  },
+  {
+   "name": "V6 12 duplicates→8 wedges distribution",
+   "pass": true,
+   "detail": {
+    "0": 21,
+    "4": 4,
+    "8": 4
+   }
+  },
+  {
+   "name": "V7 8 cycles wedge==cycle length",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V8 cross-P shared SP both endpoints have 2 refs",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

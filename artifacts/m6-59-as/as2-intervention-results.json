@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AS/AS2",
+ "events_total": 86,
+ "intervention_status_ok": 86,
+ "intervention_applied": 86,
+ "P_equal_count": 86,
+ "SP_equal_count": 86,
+ "SE_equal_count": 86,
+ "all_P_SP_SE_equal_count": 86,
+ "all_P_SP_SE_equal": true,
+ "P_lengths_equal_all": true,
+ "SP_lengths_equal_all": true,
+ "SE_lengths_equal_all": true,
+ "downstream_identical_by_input_equality_count": 86,
+ "call_site_after_line_endpoint_all": true,
+ "conclusion": "For 86/86 single-point target substitutions, P, SP and SE are exactly identical to production (P 11333, SP 22489, SE 22489). Since downstream CP/CF/FC/SF/face/cell structures are deterministic functions of P/SP/SE and fixed EF/FV, no downstream geometry, topology, face boundary or cell semantic change can propagate from this substitution alone."
+}

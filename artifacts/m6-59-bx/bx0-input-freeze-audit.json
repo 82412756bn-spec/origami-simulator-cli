@@ -1,0 +1,13 @@
+{
+ "phase": "M6-59-BX/BX0",
+ "input_freeze": {
+  "bw_lifecycle_prototype_validated": true,
+  "bw_actual_bu_untouched": true,
+  "bw_payload19": true,
+  "bw_envelope5": true,
+  "bu_gates_closed": true
+ },
+ "bw_payload_has_depends_on": false,
+ "bw_module_has_replay": false,
+ "bw_module_has_depends_on": false
+}

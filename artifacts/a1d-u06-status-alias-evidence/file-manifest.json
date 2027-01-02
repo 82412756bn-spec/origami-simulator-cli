@@ -1,0 +1,51 @@
+{
+ "directory": "artifacts/a1d-u06-status-alias-evidence/",
+ "files": [
+  {
+   "file": "a1d-u06-decision-evidence.json",
+   "sha256": "686e9ae183b29cc07cd5d995f7172a758003977a808038f0c78833649d8ef007",
+   "bytes": 5147
+  },
+  {
+   "file": "adapter-status-consumer-matrix.json",
+   "sha256": "4a81456fd7ff8e769248da61ccda114b85abc30829091f925c4af87d1ef3aac7",
+   "bytes": 4434
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "4609c71fae8baf64b999fa06f20fd8af217494b417905d51a9c3ad8871d13729",
+   "bytes": 726
+  },
+  {
+   "file": "build-a1d-u06.js",
+   "sha256": "6eba95daccc2567408eaec6d33a1c468e49eb8c9dc0b9a66f198edd86f3fc510",
+   "bytes": 32790
+  },
+  {
+   "file": "status-alias-evidence.md",
+   "sha256": "df98cd6c8d8d848216460f1c734e301a833c59687eadad112a6eb8873ef2b37f",
+   "bytes": 6605
+  },
+  {
+   "file": "status-alias-option-comparison.json",
+   "sha256": "9ff075fa3d93f488f81a1ddebe4af3e6808c7268f81e7e0e4bfc0bbb715a4ad8",
+   "bytes": 4241
+  },
+  {
+   "file": "status-field-usage-inventory.json",
+   "sha256": "89fa3d9d82d342d996a89e89a04b692b7a373ce6935aa5433951478370a40bd4",
+   "bytes": 82461
+  },
+  {
+   "file": "unresolved-status-alias-semantics.md",
+   "sha256": "48cb4505c74e71594937ff5298d35cf34676374ff4a98dd30b6f49c4f68da192",
+   "bytes": 1951
+  },
+  {
+   "file": "validation.json",
+   "sha256": "84621f0577c3c33496ca0ec0b7ccb19c8e348a8a8a2b4def570fcd2f0fdc188e",
+   "bytes": 1745
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

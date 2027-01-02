@@ -1,0 +1,185 @@
+{
+ "phase": "M6-59-E/E5",
+ "small_full_compare": {
+  "SimpleFolds_simpleVertex.fold": {
+   "variables": 0,
+   "checked": 0,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Bases_squareBase.fold": {
+   "variables": 1,
+   "checked": 1,
+   "mismatches": 0,
+   "samples": []
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "variables": 15,
+   "checked": 15,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Bases_pinwheelBase.fold": {
+   "variables": 20,
+   "checked": 20,
+   "mismatches": 0,
+   "samples": []
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "variables": 20,
+   "checked": 20,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Origami_airplane.fold": {
+   "variables": 21,
+   "checked": 21,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Origami_singlesquaretwist.fold": {
+   "variables": 28,
+   "checked": 28,
+   "mismatches": 0,
+   "samples": []
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "variables": 28,
+   "checked": 28,
+   "mismatches": 0,
+   "samples": []
+  }
+ },
+ "large_block_compare": {
+  "Kirigami_honeycombKiri.fold": {
+   "variables": 37950,
+   "blocks": 8,
+   "block_size": 4744,
+   "sampled_compared": 208,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "variables": 21894,
+   "blocks": 8,
+   "block_size": 2737,
+   "sampled_compared": 208,
+   "mismatches": 0,
+   "samples": []
+  },
+  "Tessellations_FTpoly7.fold": {
+   "variables": 16383,
+   "blocks": 8,
+   "block_size": 2048,
+   "sampled_compared": 208,
+   "mismatches": 0,
+   "samples": []
+  }
+ },
+ "cache_limit_compare": {
+  "honeycombKiri": {
+   "limit_64": {
+    "variables": 37950,
+    "cache_limit": 64,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 64,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 323,
+    "ms_wall": 323,
+    "heapUsed_before": 416083528,
+    "heapUsed_after": 401030416,
+    "rss_after": 796676096
+   },
+   "limit_1024": {
+    "variables": 37950,
+    "cache_limit": 1024,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 1024,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 373,
+    "ms_wall": 374,
+    "heapUsed_before": 401033032,
+    "heapUsed_after": 494629960,
+    "rss_after": 882200576
+   },
+   "limit_10000": {
+    "variables": 37950,
+    "cache_limit": 10000,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 10000,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 482,
+    "ms_wall": 482,
+    "heapUsed_before": 494632504,
+    "heapUsed_after": 205660320,
+    "rss_after": 713297920
+   }
+  }
+ },
+ "cc_pruning": {
+  "SimpleFolds_simpleVertex.fold": {
+   "variables": 0,
+   "raw_total": 0,
+   "reduced_total": 0,
+   "removed": 0,
+   "removed_ok_by_rule": 0,
+   "subset_mismatch": 0
+  },
+  "Bases_squareBase.fold": {
+   "variables": 1,
+   "raw_total": 0,
+   "reduced_total": 0,
+   "removed": 0,
+   "removed_ok_by_rule": 0,
+   "subset_mismatch": 0
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "variables": 15,
+   "raw_total": 60,
+   "reduced_total": 60,
+   "removed": 0,
+   "removed_ok_by_rule": 0,
+   "subset_mismatch": 0
+  },
+  "Bases_pinwheelBase.fold": {
+   "variables": 20,
+   "raw_total": 48,
+   "reduced_total": 0,
+   "removed": 48,
+   "removed_ok_by_rule": 48,
+   "subset_mismatch": 0
+  }
+ },
+ "resource_cap": {
+  "case": "Kirigami_honeycombKiri.fold",
+  "pair": [
+   0,
+   1
+  ],
+  "true_count": 274,
+  "cap": 10,
+  "behavior": "explicit_error_required",
+  "simulated": {
+   "truncated": true,
+   "error": "complexity_exceeded: 274 > 10"
+  }
+ }
+}

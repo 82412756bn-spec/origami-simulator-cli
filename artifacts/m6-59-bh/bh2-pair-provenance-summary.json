@@ -1,0 +1,91 @@
+{
+ "phase": "M6-59-BH/BH2",
+ "identity_records": 12,
+ "unique_pairs": 6,
+ "pairs": [
+  {
+   "pair_key": "17403:61",
+   "sp": 17403,
+   "face": 61,
+   "identities": [
+    50,
+    682
+   ],
+   "contributor_line_ids": [
+    56,
+    58
+   ],
+   "occurrence_count": 2
+  },
+  {
+   "pair_key": "17403:46",
+   "sp": 17403,
+   "face": 46,
+   "identities": [
+    50,
+    682
+   ],
+   "contributor_line_ids": [
+    56,
+    160
+   ],
+   "occurrence_count": 2
+  },
+  {
+   "pair_key": "17403:64",
+   "sp": 17403,
+   "face": 64,
+   "identities": [
+    50,
+    682
+   ],
+   "contributor_line_ids": [
+    60,
+    62
+   ],
+   "occurrence_count": 2
+  },
+  {
+   "pair_key": "17403:45",
+   "sp": 17403,
+   "face": 45,
+   "identities": [
+    50,
+    682
+   ],
+   "contributor_line_ids": [
+    60,
+    154
+   ],
+   "occurrence_count": 2
+  },
+  {
+   "pair_key": "22225:58",
+   "sp": 22225,
+   "face": 58,
+   "identities": [
+    62,
+    7628
+   ],
+   "contributor_line_ids": [
+    73,
+    77
+   ],
+   "occurrence_count": 2
+  },
+  {
+   "pair_key": "22225:48",
+   "sp": 22225,
+   "face": 48,
+   "identities": [
+    62,
+    7628
+   ],
+   "contributor_line_ids": [
+    73,
+    78
+   ],
+   "occurrence_count": 2
+  }
+ ]
+}

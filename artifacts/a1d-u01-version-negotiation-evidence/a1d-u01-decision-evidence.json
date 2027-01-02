@@ -1,0 +1,141 @@
+{
+ "phase": "A1D-U01-VERIFICATION",
+ "decision_id": "A1D-U01",
+ "decision_status": "OPEN",
+ "open_entry_source": "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+ "open_entry": {
+  "decision_id": "A1D-U01",
+  "source_stage": "A1-D",
+  "decision_question": "Approve proposed contract version 1.1-draft-candidate and version negotiation mechanism",
+  "owner_role": "ARCHITECTURE_OWNER + API OWNER",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "APPROVE_1.1_CANDIDATE_WITH_EXPLICIT_VERSION_NEGOTIATION",
+   "KEEP_1.0_DRAFT_ONLY",
+   "RETURN_FOR_REWORK"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Request",
+   "Result",
+   "Artifact",
+   "Error",
+   "Adapter"
+  ],
+  "dependency_ids": [],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "semantic principles that do not depend on schema version",
+   "legacy 1.0 behavior preservation"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "1.1 schema freeze/serialization",
+   "schema delta application"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "verification_result": {
+  "recommendation": "DEFER",
+  "sufficient_to_approve_1_1_explicit_negotiation": false,
+  "sufficient_to_reject_1_1": false,
+  "rationale": "Design direction is principled and compatible with legacy constraints; current evidence proves absence/ambiguity of adapter version surfaces, but negotiation protocol, default/unknown/unsupported/multi-version rules, dual-version mapping tests and lifecycle are missing.",
+  "current_open_status_preserved": true,
+  "freeze_boundary_unchanged": "FB-02 BLOCKED_PENDING_OWNER_DECISION"
+ },
+ "evidence_summary": {
+  "matrix_status_counts": {
+   "UNVERIFIED": 5,
+   "DESIGN_ONLY": 2,
+   "CONFLICT": 1,
+   "VERIFIED": 1
+  },
+  "verified_facts": [
+   "A1 schemas use contract_version = 1.0-draft; A1-D candidate 1.1-draft-candidate is not applied",
+   "No adapter currently parses/negotiates Command Contract version",
+   "CLI --version is package version; REST /api/v1 is route namespace; MCP protocolVersion 2024-11-05 is MCP handshake; WS path is route path; none is contract_version",
+   "A1-G FB-02 blocked; A1D-U01 OPEN; 21 owner decisions OPEN; A1-F PASS_WITH_CONDITIONS"
+  ],
+  "missing_evidence": [
+   "version negotiation request/response rules and wire placement per adapter",
+   "default version when omitted",
+   "unknown/unsupported version rejection shape and supported-version discovery",
+   "multi-version coexistence/routing/deprecation lifecycle",
+   "dual-version adapter compatibility tests and legacy non-lossless mapping validation",
+   "separation policy for MCP protocolVersion/REST path/package version/CLI --version"
+  ]
+ },
+ "affected_scopes": [
+  "Request",
+  "Result",
+  "Artifact",
+  "Error",
+  "Adapter"
+ ],
+ "dependency_ids": [],
+ "allowed_to_freeze_while_open": [
+  "semantic principles that do not depend on schema version",
+  "legacy 1.0 behavior preservation"
+ ],
+ "forbidden_to_freeze_or_implement_while_open": [
+  "1.1 schema freeze/serialization",
+  "schema delta application"
+ ],
+ "required_formal_evidence": [
+  "authenticated owner/role identity",
+  "selected option/decision record",
+  "rationale/scope/effective contract version",
+  "approval reference/audit record",
+  "explicit schema/protocol/implementation scope (no implicit grant)"
+ ],
+ "blocks_freeze_boundaries": [
+  "FB-02"
+ ],
+ "sources": {
+  "a1_schemas": [
+   "artifacts/a1-command-contract-design/a1-command-request-contract.schema.json",
+   "artifacts/a1-command-contract-design/a1-command-result-contract.schema.json"
+  ],
+  "a1d": [
+   "artifacts/a1-command-contract-reconciliation/request-schema-delta.json",
+   "artifacts/a1-command-contract-reconciliation/result-schema-delta.json",
+   "artifacts/a1-command-contract-reconciliation/artifact-schema-delta.json",
+   "artifacts/a1-command-contract-reconciliation/legacy-to-normalized-field-mapping.json",
+   "artifacts/a1-command-contract-reconciliation/schema-versioning-and-compatibility.md"
+  ],
+  "a1f": [
+   "artifacts/a1-command-contract-overall-review/review-decision.md",
+   "artifacts/a1-command-contract-overall-review/overall-consistency-matrix.json"
+  ],
+  "a1g": [
+   "artifacts/a1-command-contract-freeze-readiness/owner-decision-dependency-map.json",
+   "artifacts/a1-command-contract-freeze-readiness/freeze-scope-matrix.json"
+  ],
+  "source": [
+   "src/index.js",
+   "src/api/server.js",
+   "src/api/ws-fold.js",
+   "src/mcp/server.js"
+  ]
+ },
+ "boundary": {
+  "no_src_changes": true,
+  "no_schema_changes": true,
+  "no_a1_original_changes": true,
+  "m6_59_unchanged": true,
+  "no_implementation_authorization": true
+ }
+}

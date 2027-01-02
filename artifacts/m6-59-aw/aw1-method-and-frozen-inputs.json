@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AW/AW1",
+ "frozen_input_policy": "Uses artifacts/m6-59-av/av3-candidate-downstream-registry.jsonl as frozen input; does not rerun persistent sweep or AV downstream rebuild.",
+ "population": "11 AV P-changed candidate runs × 3 affected cells = 33 cell-runs",
+ "method": "Reconstruct candidate cell polygon geometry by replacing P[1959] with the frozen AV candidate coordinate while keeping production CP/CF/FC/SP/SE (AV proved exact equal); compute oracle.polygonHealth for candidate vs baseline; recompute oracle.faceHealth for all 309 faces from production fixed FV/Vf/V inputs.",
+ "scales": {
+  "eps": 3.079568280461125e-8,
+  "bboxArea": 17434834.20507468,
+  "scale": 5945.930166702903,
+  "eps_squared": 9.483740794022291e-16,
+  "sliver_isoperimetric_threshold": 0.0001
+ },
+ "frozen_av_topology_context": {
+  "SP_SE_SF_CP_SC_CF_FC_BF_BF_cell_equal_runs": 11,
+  "source_av_approval": "CANDIDATE_P_CHANGE_PROPAGATES_TO_3_CELL_POLYGONS_20_CELL_AREAS_TOPOLOGY_MEMBERSHIP_UNCHANGED_NO_PRODUCTION_FIX_APPROVED"
+ }
+}

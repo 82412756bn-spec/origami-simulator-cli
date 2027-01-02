@@ -1,0 +1,89 @@
+{
+  "m6-58-a": {
+    "generated_at": "2026-12-30",
+    "project_commit": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+    "repos": {
+      "flat-folder": "d50004815fb738d009e5b87b2307fbaefa717ef0",
+      "line-folder": "14d027e2c3fff4806a8473762702dd5ba036e339",
+      "step-folder": "215584b52f4e4e99bc8d661e53f449195e186f87"
+    },
+    "instance": "Kirigami/miyamotoTower (/tmp/fix84/Kirigami_miyamotoTower.fold, normalizeFaces+rebuildFaces)",
+    "input": {
+      "raw_assign": {"U": 104, "M": 20, "V": 56, "F": 88, "B": 4},
+      "after_rebuild": {"V": 140, "EV": 289, "FV": 147},
+      "EF_len_counts": {"0": 3, "1": 4, "2": 282},
+      "EF_zero_face_edges": [[9, [17, 18]], [21, [27, 119]], [32, [15, 57]]]
+    },
+    "cell_graph": {"P": 776, "SP": 1557, "SE": 1557, "eps_i": 3, "cells": 782},
+    "BF": {
+      "EF_SP_SE_CP_CF_2_BF": 1244,
+      "CF_2_BF": 1245,
+      "diff_only_in_CF_2_BF": [[71, 112]],
+      "missing_pair_refs_from_ExF": [
+        {"edge": 138, "EF": [71, 113], "f3": 112, "F": [71, 113, 112, 112], "pair": [71, 112], "SC_cells": [694, 119]},
+        {"edge": 227, "EF": [112, 46], "f3": 71, "F": [112, 46, 71, 71], "pair": [112, 71], "shared_cells": [[108, 694], [388, 694], [585, 735], [600, 742]]}
+      ],
+      "ExE_checked_pairs": 12,
+      "ExE_missing_pairs": 0,
+      "ExE_non_unique_quadruples": 0,
+      "ExF_constraints_total": 2310,
+      "ExF_missing_pair_refs": 2
+    },
+    "overlap_evidence": {
+      "CF_694": [2, 4, 11, 13, 25, 27, 47, 71, 112],
+      "CF_694_area": 0.024680759153852705,
+      "CF_119": [2, 4, 11, 13, 25, 27, 47, 112, 113],
+      "shared_cells_71_112": [694],
+      "FC_71_count": 25,
+      "FC_112_count": 10,
+      "FC_71_has_119": false
+    },
+    "bf_miss_mechanism": {
+      "first_bfs_reach_694_from_cell": 735,
+      "segment": 113,
+      "SP": [47, 48],
+      "SE": [105],
+      "SC": [735, 694],
+      "SF_map": [16, 13],
+      "CF_XOR_diff": [13, 16, 71, 127]
+    },
+    "cell_dual_invariant": {
+      "dual_segments": 1553,
+      "violations_CF_XOR_ne_SF_map": 14,
+      "sample_violating_segments": [87, 88, 89, 91, 93, 95, 112, 113],
+      "CF_path_dependence": {"cells_diff_when_start_694": 213, "cells_total": 782}
+    },
+    "geometric_verification": {
+      "method": "Sutherland-Hodgman convex clip (both faces convex) + point-in-polygon + boundary crossing probe",
+      "area_71_112": 0.0010157066353713162,
+      "area_71": 524.6498860000065,
+      "area_112": 189.4684553320949,
+      "ratio_71_112_to_112": 5.361e-6,
+      "area_71_113": 0,
+      "area_112_113": 187.80237191576816,
+      "area_71_46": 524.6488702933675,
+      "cell_694": {
+        "area": 0.024680759153852705,
+        "area_with_71": 0.00102,
+        "area_with_112": 0.02468,
+        "centroid": [245.7168, 256.1424],
+        "centroid_in_71": false,
+        "centroid_in_112": true
+      },
+      "edge_138_vs_face112": {
+        "proper_boundary_crossings": 0,
+        "collinear_with_edge_227": true,
+        "note": "edge 138 (82->83) lies on face 112 edge 82->128 (edge 227), offset ~5e-4"
+      },
+      "conclusion": "(71,112) is NOT a positive-area overlap (degenerate boundary sliver); CF[694] membership of 71 is a CF dual-inconsistency artifact; missing pair in BFS BF is correct; both ExF constraints have false geometric premise"
+    },
+    "geometry": {
+      "folded_self_intersecting_faces": [5, 20, 21, 23, 41, 42, 49, 61, 63, 65, 89, 91, 93, 127, 129],
+      "folded_self_intersecting_count": 15,
+      "unfolded_self_intersecting_count": 0,
+      "face_127_folded": [[260.76, 249.24], [245.55, 268.08], [245.72, 257.41], [260.76, 257.41]],
+      "face_127_cross_point": [254.16, 257.41]
+    },
+    "crash": "TypeError: Cannot read properties of undefined (reading '2') at add_constraint (src/solver/defox/conversion.js:624:18) <- ExF_fill_BT (conversion.js:711:19) <- BF_BI_EF_SE_CF_SC_2_BT (conversion.js:726:11)"
+  }
+}

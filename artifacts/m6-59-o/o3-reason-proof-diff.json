@@ -1,0 +1,406 @@
+{
+ "phase": "M6-59-O/O3-reason-proof",
+ "rule_family_match": 94571,
+ "rule_family_mismatch": 0,
+ "reason_consistency": 94571,
+ "proof_match": 22192,
+ "proof_mismatch": 72379,
+ "unresolved_semantics_match": 24439,
+ "unresolved_semantics_mismatch": 70132,
+ "samples": {
+  "unresolved_tag_representation_difference": [
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,2",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,15",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,19",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,0",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,7",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,22",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,23",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,14",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,16",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   },
+   {
+    "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,12",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "quarantine",
+    "reference_decision": "quarantine",
+    "v2_rule": "V2-QUA-01",
+    "ref_rule": "P2-QUA-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "sampling-or-ambiguous",
+    "v2_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent"
+    ],
+    "ref_unresolved": [
+     "self_intersect_geometry_unresolved",
+     "premise_invalid_cooccurrence_not_independent",
+     "ambiguous_geometry_preserved"
+    ]
+   }
+  ],
+  "proof_level_representation_difference": [
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|1069,1012,412,412",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|1069,1012,653,653",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|1012,971,412,412",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|1012,971,653,653",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|971,932,412,412",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|971,932,653,653",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|932,895,412,412",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|932,895,653,653",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|895,579,412,412",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   },
+   {
+    "constraint_id": "Curved_shell14.fold|ExF|2|895,579,653,653",
+    "labels": [
+     "premise_invalid",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "v2_decision": "reject",
+    "reference_decision": "reject",
+    "v2_rule": "V2-REJ-01",
+    "ref_rule": "P2-REJ-01",
+    "v2_proof": "artifact-level",
+    "ref_proof": "artifact-level-or-exact-label",
+    "v2_unresolved": [],
+    "ref_unresolved": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "phase": "M6-59-BU/BU4",
+ "actual_owner_decision_state": {
+  "accepted_ledger_entries": 0,
+  "pending_decisions": 11,
+  "evaluation": {
+   "errors": [],
+   "missingDecisions": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "conflicts": [],
+   "clarifications": [],
+   "evidenceDependencies": [],
+   "gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+  },
+  "gate_status": {
+   "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+   "oracle_construction_gate": "CLOSED",
+   "production_change_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED"
+  }
+ },
+ "hypothetical_fixtures_only": {
+  "disclaimer": "TEST FIXTURES ONLY — not owner decisions, not approved policy, never written to ledger",
+  "valid_complete_fixture": {
+   "errors": [],
+   "missingDecisions": [],
+   "conflicts": [],
+   "clarifications": [],
+   "evidenceDependencies": [],
+   "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+  },
+  "conflict_fixture": {
+   "errors": [],
+   "missingDecisions": [],
+   "conflicts": [
+    {
+     "id": "CF-01",
+     "level": "HARD_CONFLICT",
+     "description": "non-transitive epsilon comparator cannot guarantee permutation/tree-shape invariant representative choice (AR/AU)",
+     "options": {
+      "D01": "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+      "D02": "EVENT_LOCAL_ACTIVE_SET",
+      "D03": "COORDINATE_POINT",
+      "D04": "STABLE_COORDINATE_KEY",
+      "D05": "PERMUTATION_INVARIANT",
+      "D06": "PLUS_CELL_POLYGON_GEOMETRY_AND_CONVEXITY",
+      "D07": "OWNER_DEFINED_ORACLE_RULES_WITH_EXPECTED_LABELS",
+      "D08": "QUARANTINE_PENDING_POLICY",
+      "D09": "PLUS_FINAL_P_BOUNDARY_SIGNATURE",
+      "D10": "PROJECT_POLICY_OWNER_SIGNOFF",
+      "D11": "BASELINE_149_R4_V144_CORE_BF_P3_PLUS_ROLLBACK"
+     }
+    }
+   ],
+   "clarifications": [],
+   "evidenceDependencies": [],
+   "gate": "GATE_CLOSED_CONFLICT_DETECTED"
+  },
+  "partial_fixture": {
+   "errors": [],
+   "missingDecisions": [
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "conflicts": [],
+   "clarifications": [],
+   "evidenceDependencies": [],
+   "gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+  },
+  "missing_field_fixture": {
+   "errors": [
+    {
+     "decision_id": "D01",
+     "errors": [
+      "missing_rationale"
+     ]
+    }
+   ],
+   "missingDecisions": [],
+   "conflicts": [],
+   "clarifications": [],
+   "evidenceDependencies": [],
+   "gate": "GATE_CLOSED_SCHEMA_ERRORS"
+  },
+  "topology_evidence_dependency_fixture": {
+   "errors": [],
+   "missingDecisions": [],
+   "conflicts": [],
+   "clarifications": [],
+   "evidenceDependencies": [
+    {
+     "id": "ED-01",
+     "required": "topology_boundary_correspondence_evidence",
+     "reason": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1"
+    }
+   ],
+   "gate": "GATE_CLOSED_EVIDENCE_DEPENDENCY"
+  },
+  "hash_chain_fixture_entries": [
+   {
+    "decision_id": "D01",
+    "prev_hash": "GENESIS",
+    "record_hash": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d",
+    "link_valid": true
+   },
+   {
+    "decision_id": "D02",
+    "prev_hash": "f87355e81c3c84c0dbe179ee5e8dce7c56eead9232618e95d1b440516ab50c9d",
+    "record_hash": "627d8a4850644f71bec787f395b698b85de1b3442a24c1e65fdc8f1725f693f3",
+    "link_valid": true
+   }
+  ]
+ },
+ "gate_automation_rules": [
+  "pending or partial decisions -> GATE_CLOSED_INCOMPLETE_DECISIONS",
+  "schema errors -> GATE_CLOSED_SCHEMA_ERRORS",
+  "any hard conflict -> GATE_CLOSED_CONFLICT_DETECTED",
+  "evidence dependency unavailable -> GATE_CLOSED_EVIDENCE_DEPENDENCY",
+  "clarification required -> GATE_CLOSED_CLARIFICATION_REQUIRED",
+  "only complete/schema-valid/conflict-free/evidence-satisfied set -> POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE (never production approval)"
+ ],
+ "approval_status": "DECISION_INTAKE_FRAMEWORK_READY_OWNER_DECISIONS_PENDING_NO_PRODUCTION_FIX_APPROVED"
+}

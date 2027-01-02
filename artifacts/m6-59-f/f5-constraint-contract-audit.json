@@ -1,0 +1,102 @@
+{
+ "phase": "M6-59-F/F5",
+ "source": "artifacts/m6-59-e/e4-missing-attribution.jsonl (derived from E4)",
+ "definitions": {
+  "1": "geometry premise invalid (pair relation disjoint/degenerate-contact/boundary-touch; required overlap does not hold)",
+  "2": "constraint premise invalid (edge-face premise invalid or f1f2/type premise invalid)",
+  "3": "constraint premise valid but variable domain does not support (e.g. positive valid pair missing from BI builder)",
+  "4": "FaceHealth quarantine (zero-area / invalid health)",
+  "5": "cell/topology expression insufficient (positive valid but no cell support / topology pending)",
+  "6": "ambiguous, needs manual or higher-precision verification (including strict-inside/needs-review)"
+ },
+ "note": "per-missing-ref counts; a constraint can have multiple missing refs; counts are references not unique pairs",
+ "exf": {
+  "by_type_category": {
+   "1": {
+    "1": 1655,
+    "2": 75831,
+    "4": 314,
+    "6": 24873
+   },
+   "2": {
+    "1": 2663,
+    "2": 1614,
+    "4": 1816,
+    "6": 15708
+   }
+  },
+  "by_type_premise": {
+   "1": {
+    "invalid": 75831,
+    "valid": 24445,
+    "needs-review": 2397
+   },
+   "2": {
+    "valid": 11865,
+    "needs-review": 8322,
+    "invalid": 1614
+   }
+  },
+  "by_type_ef_class": {
+   "1": {
+    "strict-inside": 14932,
+    "proper-crossing": 83391,
+    "endpoint-touch": 3259,
+    "collinear-overlap": 7,
+    "no-intersection": 1084
+   },
+   "2": {
+    "proper-crossing": 18013,
+    "no-intersection": 166,
+    "endpoint-touch": 1443,
+    "collinear-overlap": 5,
+    "strict-inside": 2174
+   }
+  },
+  "total_refs": 124474
+ },
+ "exe": {
+  "by_type_category": {
+   "0": {
+    "1": 64,
+    "2": 114,
+    "4": 434,
+    "6": 1647
+   },
+   "1": {
+    "1": 138,
+    "2": 203,
+    "4": 251,
+    "6": 331
+   },
+   "2": {
+    "1": 9,
+    "2": 21,
+    "4": 50,
+    "6": 61
+   }
+  },
+  "by_type_unique_collinear": {
+   "0": {
+    "unique=true,collinear=false": 57,
+    "unique=false,collinear=false": 37,
+    "unique=false,collinear=true": 20,
+    "unique=true,collinear=true": 2145
+   },
+   "1": {
+    "unique=false,collinear=true": 194,
+    "unique=false,collinear=false": 8,
+    "unique=true,collinear=false": 1,
+    "unique=true,collinear=true": 720
+   },
+   "2": {
+    "unique=true,collinear=true": 120,
+    "unique=false,collinear=true": 19,
+    "unique=false,collinear=false": 2
+   }
+  },
+  "total_refs": 3323
+ },
+ "unresolved_refs": 42620,
+ "processed_lines": 127797
+}

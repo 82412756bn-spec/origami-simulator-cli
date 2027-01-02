@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-Q/Q2",
+ "contract_version": "q2-geometry-fact-v1",
+ "layer": "Geometry Fact",
+ "allowed_values": [
+  "exact_positive",
+  "exact_non_positive",
+  "ambiguous",
+  "sampling_only",
+  "eps_sensitive",
+  "unknown",
+  "missing_evidence"
+ ],
+ "required_fields": [
+  "relation",
+  "proof_level",
+  "proof_source",
+  "independent_from_facehealth",
+  "causal_relation",
+  "eps_context",
+  "evidence_labels",
+  "missing_evidence"
+ ],
+ "invariants": [
+  "geometry fact must not be overwritten by FaceHealth status",
+  "proof_level exact cannot be inferred from artifact-level policy proof",
+  "shared-cause or derived geometry cannot be relabelled independent exact geometry",
+  "deleting evidence cannot increase proof strength"
+ ]
+}

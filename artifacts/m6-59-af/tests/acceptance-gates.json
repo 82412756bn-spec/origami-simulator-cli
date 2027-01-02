@@ -1,0 +1,133 @@
+{
+ "phase": "M6-59-AF",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "POINT_COMP_NONTRANSITIVITY_ENTERS_PRODUCTION_OPERATIONS",
+  "ACTUAL_NONTRANSITIVE_MERGE_EVENTS_CONFIRMED",
+  "DOWNSTREAM_OUTPUT_EXPOSURE_CONFIRMED",
+  "FIXED_INPUT_ORDER_REPLAY_EXACT",
+  "COMPARATOR_FIX_REQUIRES_SEPARATE_REVIEW"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AF1 production sweep operation log complete (inserts/merges/removes/comparator calls)",
+   "pass": true,
+   "detail": {
+    "comparator_calls": 281295,
+    "q_inserts": 18690,
+    "q_merges": 6784,
+    "q_news": 11906,
+    "q_removes": 11906,
+    "non_transitive_merge_events": 86,
+    "missed_equivalent_active_events": 0
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AF1 non-transitive merge events occur in actual Q/AVL operations (86)",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "id": "G3",
+   "criterion": "AF1 missed equivalent active events = 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "id": "G4",
+   "criterion": "AF1 fixed-order replay reproduces production P/SP/SE exactly",
+   "pass": true,
+   "detail": {
+    "status": "ok",
+    "P_count": 11333,
+    "SP_count": 22489,
+    "SE_count": 22489,
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AF3 downstream exposure of survivor vertices (33 events/5 survivors/19 SP/20 faces)",
+   "pass": true,
+   "detail": {
+    "total_events": 86,
+    "survivor_coord_in_final_P": 33,
+    "inserted_coord_in_final_P": 0,
+    "z_coord_in_final_P": 42,
+    "unique_survivor_vertices": 14,
+    "unique_z_vertices": 13,
+    "max_coordinate_delta_vi_to_survivor": 3.598172715660254e-8,
+    "survivor_used_events_downstream": 33,
+    "downstream_used_survivors": 5,
+    "downstream_incident_SP_segments": 19,
+    "downstream_incident_faces": 20
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AF3 actual event local AVL insertion-order sensitivity proven",
+   "pass": true,
+   "detail": {
+    "ab": 0,
+    "bc": 1,
+    "ac": 0,
+    "abc": [
+     "A"
+    ],
+    "bac": [
+     "C",
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AF3 interpretation does not claim observed actual output error",
+   "pass": true,
+   "detail": {
+    "fixed_input_order_deterministic": true,
+    "permutation_invariance_not_guaranteed": true,
+    "actual_output_error_observed": false,
+    "risk": "non-transitive merge decisions enter production Q and their survivor coordinates are used downstream; different insertion/tree order can select a different representative and change downstream vertex identity/coordinate and incident segment geometry. Production is deterministic for the fixed production order, but comparator lacks strict weak order guarantee."
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AF5 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AE frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "18/18"
+   }
+  }
+ ]
+}

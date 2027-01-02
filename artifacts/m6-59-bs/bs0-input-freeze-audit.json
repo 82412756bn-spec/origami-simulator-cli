@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-BS/BS0",
+ "freeze_checks": {
+  "bp_fixtures_86": true,
+  "br_exact_x_86": true,
+  "br2_rows_86": true,
+  "bq_c4_gap": true,
+  "br4_contract_closed": true,
+  "bm_winner_none": true,
+  "bn_policy_absent": true
+ },
+ "br_context_rows": 86,
+ "bq_exact_x_match": 4,
+ "br_exact_x_match": 86
+}

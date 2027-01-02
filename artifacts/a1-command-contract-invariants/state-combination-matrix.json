@@ -1,0 +1,645 @@
+{
+ "phase": "A1-E",
+ "status": "CANDIDATE_INTERNAL_SEMANTICS_NOT_APPROVED",
+ "note": "This matrix governs the candidate normalized internal contract only. It does not change or claim current CLI/REST/MCP/WS wire behavior.",
+ "status_values": {
+  "transport_status": [
+   "ok",
+   "error",
+   "unknown"
+  ],
+  "execution_status": [
+   "not_started",
+   "running",
+   "completed",
+   "timed_out",
+   "cancelled",
+   "crashed",
+   "not_applicable"
+  ],
+  "operation_status": [
+   "ok",
+   "partial",
+   "failed"
+  ]
+ },
+ "status_meaning": {
+  "transport_status": {
+   "ok": "protocol exchange/response completed",
+   "error": "protocol exchange failed",
+   "unknown": "transport state cannot be determined"
+  },
+  "execution_status": {
+   "not_started": "execution not started",
+   "running": "execution still running/live",
+   "completed": "execution finished",
+   "timed_out": "execution timed out",
+   "cancelled": "execution cancelled",
+   "crashed": "execution crashed",
+   "not_applicable": "command has no execution lifecycle"
+  },
+  "operation_status": {
+   "ok": "business operation fully satisfied",
+   "partial": "business-defined partial outcome",
+   "failed": "business operation failed"
+  }
+ },
+ "reviewer_terms_mapping": {
+  "success": "ok",
+  "failure": "error",
+  "completed": "completed",
+  "not_started": "not_started"
+ },
+ "classification_definitions": {
+  "VALID": "Coherent internal combination; may be emitted as a normalized result.",
+  "INVALID": "Contradictory combination; must be rejected or mapped to failure/recovery.",
+  "CONDITIONAL": "Allowed only under explicit command/protocol condition stated in rationale; not a general success.",
+  "NOT_APPLICABLE": "Execution/operation dimension has no applicable semantics for the declared command class."
+ },
+ "invariants": [
+  "transport_status=ok never implies operation_status=ok.",
+  "execution_status=not_started must not be paired with operation_status=ok or partial.",
+  "execution_status=completed allows operation_status ok/partial/failed independently.",
+  "timed_out/cancelled/crashed with operation ok is INVALID; partial is CONDITIONAL on per-command contract.",
+  "transport_status=error must not be presented as a delivered business success; operation ok is never VALID with error/unknown transport.",
+  "transport_status=unknown must not claim operation ok.",
+  "execution_status=running is not a terminal one-shot CommandResult; conditionally relevant only for live/session snapshots.",
+  "execution_status=not_applicable only for explicitly declared non-executing commands."
+ ],
+ "matrix": [
+  {
+   "transport_status": "ok",
+   "execution_status": "not_started",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Execution not started cannot produce ok/partial business outcome.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "not_started",
+   "operation_status": "partial",
+   "classification": "INVALID",
+   "rationale": "Execution not started cannot produce ok/partial business outcome.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "not_started",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Transport succeeded but execution never started; business operation failed/validation rejected.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "running",
+   "operation_status": "ok",
+   "classification": "CONDITIONAL",
+   "rationale": "Only a live/session snapshot or streaming progress state; not a terminal one-shot CommandResult.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "running",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Only a live/session snapshot or streaming progress state; not a terminal one-shot CommandResult.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "running",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Only a live/session snapshot or streaming progress state; not a terminal one-shot CommandResult.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "completed",
+   "operation_status": "ok",
+   "classification": "VALID",
+   "rationale": "Execution completed; business outcome may be ok, partial, or failed independently of transport success.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "completed",
+   "operation_status": "partial",
+   "classification": "VALID",
+   "rationale": "Execution completed; business outcome may be ok, partial, or failed independently of transport success.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "completed",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Execution completed; business outcome may be ok, partial, or failed independently of transport success.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "timed_out",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Timeout/cancel/crash cannot yield operation ok.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "timed_out",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Allowed only if the command contract explicitly defines retained partial output after timeout/cancel/crash.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "timed_out",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Transport succeeded; execution failed due to timeout/cancel/crash; operation failed.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "cancelled",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Timeout/cancel/crash cannot yield operation ok.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "cancelled",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Allowed only if the command contract explicitly defines retained partial output after timeout/cancel/crash.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "cancelled",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Transport succeeded; execution failed due to timeout/cancel/crash; operation failed.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "crashed",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Timeout/cancel/crash cannot yield operation ok.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "crashed",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Allowed only if the command contract explicitly defines retained partial output after timeout/cancel/crash.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "crashed",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Transport succeeded; execution failed due to timeout/cancel/crash; operation failed.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "not_applicable",
+   "operation_status": "ok",
+   "classification": "CONDITIONAL",
+   "rationale": "Only commands with no execution lifecycle (e.g. metadata/help-like) may have execution not_applicable; must be explicitly declared by command contract.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "not_applicable",
+   "operation_status": "partial",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "ok",
+   "execution_status": "not_applicable",
+   "operation_status": "failed",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_started",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Transport failed and execution not started cannot yield ok/partial business outcome.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_started",
+   "operation_status": "partial",
+   "classification": "INVALID",
+   "rationale": "Transport failed and execution not started cannot yield ok/partial business outcome.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_started",
+   "operation_status": "failed",
+   "classification": "VALID",
+   "rationale": "Protocol exchange failed before execution; operation failed/not started.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "running",
+   "operation_status": "ok",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal/session state may exist after transport error; not a delivered terminal result.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "running",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal/session state may exist after transport error; not a delivered terminal result.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "running",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal/session state may exist after transport error; not a delivered terminal result.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "completed",
+   "operation_status": "ok",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal execution may have completed, but transport failed; cannot be presented as a successful client-visible response.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "completed",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal execution may have completed, but transport failed; cannot be presented as a successful client-visible response.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "completed",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal execution may have completed, but transport failed; cannot be presented as a successful client-visible response.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "timed_out",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "timed_out",
+   "operation_status": "partial",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "timed_out",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal reconciliation record only; transport failed and terminal outcome cannot be delivered normally.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "cancelled",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "cancelled",
+   "operation_status": "partial",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "cancelled",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal reconciliation record only; transport failed and terminal outcome cannot be delivered normally.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "crashed",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "crashed",
+   "operation_status": "partial",
+   "classification": "INVALID",
+   "rationale": "Transport failure plus non-ok/partial success state is inconsistent for a client-visible result.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "crashed",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Internal reconciliation record only; transport failed and terminal outcome cannot be delivered normally.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_applicable",
+   "operation_status": "ok",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_applicable",
+   "operation_status": "partial",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "error",
+   "execution_status": "not_applicable",
+   "operation_status": "failed",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_started",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_started",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_started",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "running",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "running",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "running",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "completed",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "completed",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "completed",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "timed_out",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "timed_out",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "timed_out",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "cancelled",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "cancelled",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "cancelled",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "crashed",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "crashed",
+   "operation_status": "partial",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "crashed",
+   "operation_status": "failed",
+   "classification": "CONDITIONAL",
+   "rationale": "Transport status unknown; internal diagnostic/reconciliation only until adapter resolves transport state.",
+   "terminal_one_shot_required": true,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_applicable",
+   "operation_status": "ok",
+   "classification": "INVALID",
+   "rationale": "Cannot claim business ok when transport status is unknown; success must not be fabricated.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_applicable",
+   "operation_status": "partial",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  },
+  {
+   "transport_status": "unknown",
+   "execution_status": "not_applicable",
+   "operation_status": "failed",
+   "classification": "NOT_APPLICABLE",
+   "rationale": "No execution lifecycle; operation outcome semantics do not apply unless command explicitly declares them.",
+   "terminal_one_shot_required": false,
+   "note": "Candidate internal semantics; not a statement of current protocol behavior."
+  }
+ ],
+ "counts": {
+  "INVALID": 20,
+  "VALID": 8,
+  "CONDITIONAL": 28,
+  "NOT_APPLICABLE": 7
+ },
+ "total_combinations": 63
+}

@@ -1,0 +1,239 @@
+{
+ "phase": "M6-59-BT",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "POLICY_OWNER_DECISION_PACKAGE_READY",
+  "SEMANTIC_ORACLE_NOT_READY",
+  "POLICY_DECISION_GATE_OPEN_ORACLE_AND_PRODUCTION_GATES_CLOSED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BT0 input freeze all true; baselines BM/BN/BO/BL/BP/BR/BS preserved",
+   "pass": true,
+   "detail": {
+    "bm_winner_none": true,
+    "bn_policy_absent": true,
+    "bo_requirements_missing9_partial3": true,
+    "bo_candidates7_none_approved": true,
+    "bo_readiness0": true,
+    "bl_boundary_closed_v1": true,
+    "bj_topology_unresolved": true,
+    "bs_independence_geometry_closed": true,
+    "bs_manifest49": true,
+    "bs_no_semantic_oracle": true,
+    "bp_no_winner_candidate": true,
+    "br_exact_x86": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BT1 policy owner decision package 11 pending decisions; options nonempty; agent_choice null",
+   "pass": true,
+   "detail": [
+    {
+     "id": "D01",
+     "req": "RS-01"
+    },
+    {
+     "id": "D02",
+     "req": "RS-02"
+    },
+    {
+     "id": "D03",
+     "req": "RS-03"
+    },
+    {
+     "id": "D04",
+     "req": "RS-04"
+    },
+    {
+     "id": "D05",
+     "req": "RS-05"
+    },
+    {
+     "id": "D06",
+     "req": "RS-06"
+    },
+    {
+     "id": "D07",
+     "req": "RS-07/10"
+    },
+    {
+     "id": "D08",
+     "req": "RS-08"
+    },
+    {
+     "id": "D09",
+     "req": "RS-09"
+    },
+    {
+     "id": "D10",
+     "req": "RS-11"
+    },
+    {
+     "id": "D11",
+     "req": "RS-12"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "criterion": "BT1 candidate semantics 7, none approved, agent_decision null",
+   "pass": true,
+   "detail": [
+    {
+     "id": "C1",
+     "name": "KEEP_FIRST_PATH_SURVIVOR",
+     "status": "IMPLEMENTATION_BEHAVIOR_NOT_NORMATIVE_POLICY"
+    },
+    {
+     "id": "C2",
+     "name": "CANONICAL_TRANSITIVE_CLUSTER_REPRESENTATIVE",
+     "status": "CANDIDATE_UNVALIDATED_REQUIRES_EQUIVALENCE_CONTRACT"
+    },
+    {
+     "id": "C3",
+     "name": "PROVENANCE_PRIORITY_ENDPOINT_OR_INTERSECTION",
+     "status": "CANDIDATE_UNVALIDATED_NO_SEMANTIC_WINNER"
+    },
+    {
+     "id": "C4",
+     "name": "NEAREST_EXACT_INTERSECTION",
+     "status": "CANDIDATE_UNVALIDATED_MIXED_EVIDENCE"
+    },
+    {
+     "id": "C5",
+     "name": "STABLE_CANONICAL_COORDINATE_KEY",
+     "status": "CANDIDATE_UNVALIDATED_ARBITRARY_KEY_RISK"
+    },
+    {
+     "id": "C6",
+     "name": "FAIL_CLOSED_AMBIGUOUS_RETAIN_BOTH",
+     "status": "SAFE_FAIL_CLOSED_CANDIDATE_NOT_WINNER"
+    },
+    {
+     "id": "C7",
+     "name": "TOPOLOGY_BOUNDARY_PRESERVING_REPRESENTATIVE",
+     "status": "UNAVAILABLE_NO_BOUNDARY_CORRESPONDENCE"
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BT2 geometry fixture layer ready but policy/expected-label/topology/semantic oracle not ready",
+   "pass": true,
+   "detail": {
+    "geometry_fixture_layer_ready": true,
+    "policy_layer_ready": false,
+    "expected_label_layer_ready": false,
+    "topology_layer_ready": false,
+    "semantic_oracle_ready": false,
+    "production_gate_ready": false
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BT2 topology evidence BLOCKED and oracle spec MISSING; boundary not semantic oracle",
+   "pass": true,
+   "detail": {
+    "fixture_geometry_independence": {
+     "status": "AVAILABLE",
+     "evidence": "BR exact_x86, BS classification86, support/finite raw86/86",
+     "limits": "exact_x requires sweep support context not raw-L-only"
+    },
+    "provenance_manifest": {
+     "status": "AVAILABLE",
+     "evidence": "BS 49 leaf paths, unclassified0, missing source0",
+     "limits": "frozen execution/provenance/boundary fields remain evidence-only"
+    },
+    "adapter_contract_and_metamorphic_harness": {
+     "status": "PARTIAL",
+     "evidence": "BP C1-C7 harness; BR/BS C4 fixture-only contract; C5 metamorphic",
+     "limits": "C2/C3 require policy params; C7 unavailable; no policy acceptance standard"
+    },
+    "policy_semantics": {
+     "status": "MISSING",
+     "evidence": "BO 9 missing/3 partial; BN no Defox policy",
+     "limits": "cannot instantiate correctness labels"
+    },
+    "independent_expected_correctness_labels": {
+     "status": "MISSING",
+     "evidence": "BM NO_PROVEN_SEMANTIC_WINNER",
+     "limits": "no policy owner/oracle labels"
+    },
+    "topology_boundary_evidence": {
+     "status": "BLOCKED",
+     "evidence": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1; missing P signatures 2272/3456/6011/11764",
+     "limits": "cannot build topology/boundary oracle for unresolved components"
+    },
+    "downstream_semantic_acceptance": {
+     "status": "PARTIAL",
+     "evidence": "AS/AU/AV/AW/AX cell geometry/convex data; BF/BG/BH/BI incidence audit",
+     "limits": "policy must define accepted layers/thresholds/invariants"
+    },
+    "oracle_implementation_and_validation_protocol": {
+     "status": "MISSING",
+     "evidence": "no independent semantic oracle spec",
+     "limits": "all current fixture/adapters are descriptive"
+    },
+    "production_gate": {
+     "status": "BLOCKED",
+     "evidence": "policy + oracle + topology not ready",
+     "limits": "no production fix/change"
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BT4 gates: policy open owner decision; oracle closed pending policy/labels; production closed; prerequisites6",
+   "pass": true,
+   "detail": {
+    "policy_owner_decision_gate": "OPEN_REQUIRES_OWNER_DECISION",
+    "semantic_oracle_construction_gate": "CLOSED_PENDING_POLICY_AND_LABELS",
+    "topology_equivalence_gate": "CLOSED_UNRESOLVED_V1",
+    "production_change_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED"
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BT3 evidence package ready owner review and explicitly not ready for approval/oracle/winner",
+   "pass": true,
+   "detail": [
+    "policy approval",
+    "semantic oracle claim",
+    "topology equivalence",
+    "survivor/z winner",
+    "production fix"
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BT5 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BT6 regression + G..BS frozen baseline unchanged; no production fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

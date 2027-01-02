@@ -1,0 +1,60 @@
+{
+ "phase": "M6-59-BU/BU3",
+ "conflict_rules": [
+  {
+   "id": "CF-01",
+   "level": "HARD_CONFLICT",
+   "description": "non-transitive epsilon comparator cannot guarantee permutation/tree-shape invariant representative choice (AR/AU)"
+  },
+  {
+   "id": "CF-02",
+   "level": "HARD_CONFLICT",
+   "description": "first AVL path behavior only consistent with fixed production order; not invariant (AQ/AR/AU)"
+  },
+  {
+   "id": "CF-03",
+   "level": "HARD_CONFLICT",
+   "description": "topology-boundary representative requires topology-capable oracle; geometry-only oracle insufficient (BJ/BK/BL)"
+  },
+  {
+   "id": "CF-04",
+   "level": "HARD_CONFLICT",
+   "description": "fail-closed retain-both representative semantics requires compatible ambiguity/failure policy"
+  },
+  {
+   "id": "CF-05",
+   "level": "HARD_CONFLICT",
+   "description": "provenance-priority representative cannot be validated by geometry-only oracle"
+  },
+  {
+   "id": "CF-06",
+   "level": "HARD_CONFLICT",
+   "description": "canonical transitive cluster requires explicit canonical/tie-break rule, not current path behavior"
+  },
+  {
+   "id": "CL-01",
+   "level": "INCOMPLETE_REQUIRES_CLARIFICATION",
+   "description": "fail-closed retain-both needs downstream ambiguity handling beyond P/SP/SE exact-only"
+  },
+  {
+   "id": "CL-02",
+   "level": "INCOMPLETE_REQUIRES_CLARIFICATION",
+   "description": "component-level grouping requires boundary/topology correspondence evidence or explicit exclusion"
+  }
+ ],
+ "evidence_dependencies": [
+  {
+   "id": "ED-01",
+   "required": "topology_boundary_correspondence_evidence",
+   "available": false,
+   "reason": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1"
+  },
+  {
+   "id": "ED-02",
+   "required": "fixed_order_only_policy_exception",
+   "available": true,
+   "reason": "explicitly accepts production insertion-order dependence; still requires owner rationale"
+  }
+ ],
+ "validation_rules": "Accepted decisions require allowed option + owner/rationale/scope/policy_version/effective_date + explicit exceptions/evidence arrays; pending records must have null decision fields and null agent choices."
+}

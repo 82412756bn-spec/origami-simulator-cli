@@ -1,0 +1,1469 @@
+{
+ "phase": "M6-59-G/G3-R5",
+ "total": 40,
+ "reproduced": 40,
+ "mismatches": [],
+ "by_class": {
+  "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch": 34,
+  "CF_contains_boundary_touch_faces_causing_XOR_mismatch": 5,
+  "SF_map_toggle_mismatch_CF_face_stuck_or_absent": 1
+ },
+ "details": [
+  {
+   "seg": 1423,
+   "SC": [
+    1069,
+    864
+   ],
+   "CF_c1": [
+    412,
+    653,
+    1069
+   ],
+   "CF_c2": [
+    864
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    864,
+    1069
+   ],
+   "SF_map": [
+    864,
+    1069
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 1069,
+     "face": 412
+    },
+    {
+     "cell": 1069,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1424,
+   "SC": [
+    879,
+    1069
+   ],
+   "CF_c1": [
+    879
+   ],
+   "CF_c2": [
+    412,
+    653,
+    1069
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    879,
+    1069
+   ],
+   "SF_map": [
+    879,
+    1069
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 1069,
+     "face": 412
+    },
+    {
+     "cell": 1069,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1429,
+   "SC": [
+    1012,
+    829
+   ],
+   "CF_c1": [
+    412,
+    653,
+    1012
+   ],
+   "CF_c2": [
+    829
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    829,
+    1012
+   ],
+   "SF_map": [
+    829,
+    1012
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 1012,
+     "face": 412
+    },
+    {
+     "cell": 1012,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1433,
+   "SC": [
+    971,
+    802
+   ],
+   "CF_c1": [
+    412,
+    653,
+    971
+   ],
+   "CF_c2": [
+    802
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    802,
+    971
+   ],
+   "SF_map": [
+    802,
+    971
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 971,
+     "face": 412
+    },
+    {
+     "cell": 971,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1438,
+   "SC": [
+    932,
+    776
+   ],
+   "CF_c1": [
+    412,
+    653,
+    932
+   ],
+   "CF_c2": [
+    776
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    776,
+    932
+   ],
+   "SF_map": [
+    776,
+    932
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 932,
+     "face": 412
+    },
+    {
+     "cell": 932,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1448,
+   "SC": [
+    895,
+    768
+   ],
+   "CF_c1": [
+    412,
+    653,
+    895
+   ],
+   "CF_c2": [
+    768
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    768,
+    895
+   ],
+   "SF_map": [
+    768,
+    895
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 895,
+     "face": 412
+    },
+    {
+     "cell": 895,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1453,
+   "SC": [
+    579,
+    727
+   ],
+   "CF_c1": [
+    412,
+    579,
+    653
+   ],
+   "CF_c2": [
+    727
+   ],
+   "CF_XOR_diff": [
+    412,
+    579,
+    653,
+    727
+   ],
+   "SF_map": [
+    579,
+    727
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 579,
+     "face": 412
+    },
+    {
+     "cell": 579,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1458,
+   "SC": [
+    851,
+    1012
+   ],
+   "CF_c1": [
+    851
+   ],
+   "CF_c2": [
+    412,
+    653,
+    1012
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    851,
+    1012
+   ],
+   "SF_map": [
+    851,
+    1012
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 1012,
+     "face": 412
+    },
+    {
+     "cell": 1012,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1463,
+   "SC": [
+    371,
+    692
+   ],
+   "CF_c1": [
+    371,
+    412,
+    653
+   ],
+   "CF_c2": [
+    692
+   ],
+   "CF_XOR_diff": [
+    371,
+    412,
+    653,
+    692
+   ],
+   "SF_map": [
+    371,
+    692
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 371,
+     "face": 412
+    },
+    {
+     "cell": 371,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1471,
+   "SC": [
+    241,
+    665
+   ],
+   "CF_c1": [
+    241,
+    412,
+    653
+   ],
+   "CF_c2": [
+    665
+   ],
+   "CF_XOR_diff": [
+    241,
+    412,
+    653,
+    665
+   ],
+   "SF_map": [
+    241,
+    665
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 241,
+     "face": 412
+    },
+    {
+     "cell": 241,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1476,
+   "SC": [
+    216,
+    641
+   ],
+   "CF_c1": [
+    216,
+    412,
+    653
+   ],
+   "CF_c2": [
+    641
+   ],
+   "CF_XOR_diff": [
+    216,
+    412,
+    641,
+    653
+   ],
+   "SF_map": [
+    216,
+    641
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 216,
+     "face": 412
+    },
+    {
+     "cell": 216,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1487,
+   "SC": [
+    824,
+    971
+   ],
+   "CF_c1": [
+    824
+   ],
+   "CF_c2": [
+    412,
+    653,
+    971
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    824,
+    971
+   ],
+   "SF_map": [
+    824,
+    971
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 971,
+     "face": 412
+    },
+    {
+     "cell": 971,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1491,
+   "SC": [
+    191,
+    610
+   ],
+   "CF_c1": [
+    191,
+    412,
+    653
+   ],
+   "CF_c2": [
+    610
+   ],
+   "CF_XOR_diff": [
+    191,
+    412,
+    610,
+    653
+   ],
+   "SF_map": [
+    191,
+    610
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 191,
+     "face": 412
+    },
+    {
+     "cell": 191,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1503,
+   "SC": [
+    798,
+    932
+   ],
+   "CF_c1": [
+    798
+   ],
+   "CF_c2": [
+    412,
+    653,
+    932
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    798,
+    932
+   ],
+   "SF_map": [
+    798,
+    932
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 932,
+     "face": 412
+    },
+    {
+     "cell": 932,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1507,
+   "SC": [
+    146,
+    559
+   ],
+   "CF_c1": [
+    146,
+    412,
+    653
+   ],
+   "CF_c2": [
+    559
+   ],
+   "CF_XOR_diff": [
+    146,
+    412,
+    559,
+    653
+   ],
+   "SF_map": [
+    146,
+    559
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 146,
+     "face": 412
+    },
+    {
+     "cell": 146,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1512,
+   "SC": [
+    175,
+    527
+   ],
+   "CF_c1": [
+    175,
+    412,
+    653
+   ],
+   "CF_c2": [
+    527
+   ],
+   "CF_XOR_diff": [
+    175,
+    412,
+    527,
+    653
+   ],
+   "SF_map": [
+    175,
+    527
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 175,
+     "face": 412
+    },
+    {
+     "cell": 175,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1523,
+   "SC": [
+    762,
+    895
+   ],
+   "CF_c1": [
+    762
+   ],
+   "CF_c2": [
+    412,
+    653,
+    895
+   ],
+   "CF_XOR_diff": [
+    412,
+    653,
+    762,
+    895
+   ],
+   "SF_map": [
+    762,
+    895
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 895,
+     "face": 412
+    },
+    {
+     "cell": 895,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1534,
+   "SC": [
+    205,
+    482
+   ],
+   "CF_c1": [
+    205,
+    412,
+    653
+   ],
+   "CF_c2": [
+    482
+   ],
+   "CF_XOR_diff": [
+    205,
+    412,
+    482,
+    653
+   ],
+   "SF_map": [
+    205,
+    482
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 205,
+     "face": 412
+    },
+    {
+     "cell": 205,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1541,
+   "SC": [
+    729,
+    579
+   ],
+   "CF_c1": [
+    729
+   ],
+   "CF_c2": [
+    412,
+    579,
+    653
+   ],
+   "CF_XOR_diff": [
+    412,
+    579,
+    653,
+    729
+   ],
+   "SF_map": [
+    579,
+    729
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 579,
+     "face": 412
+    },
+    {
+     "cell": 579,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1559,
+   "SC": [
+    233,
+    456
+   ],
+   "CF_c1": [
+    233,
+    412,
+    653
+   ],
+   "CF_c2": [
+    456
+   ],
+   "CF_XOR_diff": [
+    233,
+    412,
+    456,
+    653
+   ],
+   "SF_map": [
+    233,
+    456
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 233,
+     "face": 412
+    },
+    {
+     "cell": 233,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1565,
+   "SC": [
+    694,
+    371
+   ],
+   "CF_c1": [
+    694
+   ],
+   "CF_c2": [
+    371,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    371,
+    412,
+    653,
+    694
+   ],
+   "SF_map": [
+    371,
+    694
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 371,
+     "face": 412
+    },
+    {
+     "cell": 371,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1574,
+   "SC": [
+    384,
+    423
+   ],
+   "CF_c1": [
+    384,
+    412,
+    653
+   ],
+   "CF_c2": [
+    423
+   ],
+   "CF_XOR_diff": [
+    384,
+    412,
+    423,
+    653
+   ],
+   "SF_map": [
+    384,
+    423
+   ],
+   "disjoint_memberships": [],
+   "new_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1589,
+   "SC": [
+    664,
+    241
+   ],
+   "CF_c1": [
+    664
+   ],
+   "CF_c2": [
+    241,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    241,
+    412,
+    653,
+    664
+   ],
+   "SF_map": [
+    241,
+    664
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 241,
+     "face": 412
+    },
+    {
+     "cell": 241,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1593,
+   "SC": [
+    654,
+    397
+   ],
+   "CF_c1": [
+    412
+   ],
+   "CF_c2": [
+    397
+   ],
+   "CF_XOR_diff": [
+    397,
+    412
+   ],
+   "SF_map": [
+    397,
+    653
+   ],
+   "disjoint_memberships": [],
+   "new_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1604,
+   "SC": [
+    638,
+    216
+   ],
+   "CF_c1": [
+    638
+   ],
+   "CF_c2": [
+    216,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    216,
+    412,
+    638,
+    653
+   ],
+   "SF_map": [
+    216,
+    638
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 216,
+     "face": 412
+    },
+    {
+     "cell": 216,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1626,
+   "SC": [
+    616,
+    191
+   ],
+   "CF_c1": [
+    616
+   ],
+   "CF_c2": [
+    191,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    191,
+    412,
+    616,
+    653
+   ],
+   "SF_map": [
+    191,
+    616
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 191,
+     "face": 412
+    },
+    {
+     "cell": 191,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1630,
+   "SC": [
+    903,
+    346
+   ],
+   "CF_c1": [
+    412,
+    653,
+    903
+   ],
+   "CF_c2": [
+    346
+   ],
+   "CF_XOR_diff": [
+    346,
+    412,
+    653,
+    903
+   ],
+   "SF_map": [
+    346,
+    903
+   ],
+   "disjoint_memberships": [],
+   "new_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1643,
+   "SC": [
+    557,
+    146
+   ],
+   "CF_c1": [
+    557
+   ],
+   "CF_c2": [
+    146,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    146,
+    412,
+    557,
+    653
+   ],
+   "SF_map": [
+    146,
+    557
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 146,
+     "face": 412
+    },
+    {
+     "cell": 146,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1660,
+   "SC": [
+    939,
+    331
+   ],
+   "CF_c1": [
+    412,
+    653,
+    939
+   ],
+   "CF_c2": [
+    331
+   ],
+   "CF_XOR_diff": [
+    331,
+    412,
+    653,
+    939
+   ],
+   "SF_map": [
+    331,
+    939
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 939,
+     "face": 412
+    },
+    {
+     "cell": 939,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1665,
+   "SC": [
+    535,
+    175
+   ],
+   "CF_c1": [
+    535
+   ],
+   "CF_c2": [
+    175,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    175,
+    412,
+    535,
+    653
+   ],
+   "SF_map": [
+    175,
+    535
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 175,
+     "face": 412
+    },
+    {
+     "cell": 175,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1675,
+   "SC": [
+    497,
+    205
+   ],
+   "CF_c1": [
+    497
+   ],
+   "CF_c2": [
+    205,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    205,
+    412,
+    497,
+    653
+   ],
+   "SF_map": [
+    205,
+    497
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 205,
+     "face": 412
+    },
+    {
+     "cell": 205,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1687,
+   "SC": [
+    472,
+    233
+   ],
+   "CF_c1": [
+    472
+   ],
+   "CF_c2": [
+    233,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    233,
+    412,
+    472,
+    653
+   ],
+   "SF_map": [
+    233,
+    472
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 233,
+     "face": 412
+    },
+    {
+     "cell": 233,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1691,
+   "SC": [
+    998,
+    283
+   ],
+   "CF_c1": [
+    412,
+    653,
+    998
+   ],
+   "CF_c2": [
+    283
+   ],
+   "CF_XOR_diff": [
+    283,
+    412,
+    653,
+    998
+   ],
+   "SF_map": [
+    283,
+    998
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 998,
+     "face": 412
+    },
+    {
+     "cell": 998,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1705,
+   "SC": [
+    442,
+    384
+   ],
+   "CF_c1": [
+    442
+   ],
+   "CF_c2": [
+    384,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    384,
+    412,
+    442,
+    653
+   ],
+   "SF_map": [
+    384,
+    442
+   ],
+   "disjoint_memberships": [],
+   "new_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1720,
+   "SC": [
+    412,
+    654
+   ],
+   "CF_c1": [
+    412
+   ],
+   "CF_c2": [
+    412
+   ],
+   "CF_XOR_diff": [],
+   "SF_map": [
+    412,
+    653
+   ],
+   "disjoint_memberships": [],
+   "new_class": "SF_map_toggle_mismatch_CF_face_stuck_or_absent",
+   "old_class": "SF_map_toggle_mismatch_CF_face_stuck_or_absent",
+   "match": true
+  },
+  {
+   "seg": 1729,
+   "SC": [
+    1061,
+    261
+   ],
+   "CF_c1": [
+    412,
+    653,
+    1061
+   ],
+   "CF_c2": [
+    261
+   ],
+   "CF_XOR_diff": [
+    261,
+    412,
+    653,
+    1061
+   ],
+   "SF_map": [
+    261,
+    1061
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 1061,
+     "face": 412
+    },
+    {
+     "cell": 1061,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1870,
+   "SC": [
+    45,
+    354
+   ],
+   "CF_c1": [
+    45
+   ],
+   "CF_c2": [
+    354,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    45,
+    354,
+    412,
+    653
+   ],
+   "SF_map": [
+    45,
+    354
+   ],
+   "disjoint_memberships": [],
+   "new_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_boundary_touch_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1874,
+   "SC": [
+    42,
+    333
+   ],
+   "CF_c1": [
+    42
+   ],
+   "CF_c2": [
+    333,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    42,
+    333,
+    412,
+    653
+   ],
+   "SF_map": [
+    42,
+    333
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 333,
+     "face": 412
+    },
+    {
+     "cell": 333,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1878,
+   "SC": [
+    19,
+    301
+   ],
+   "CF_c1": [
+    19
+   ],
+   "CF_c2": [
+    301,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    19,
+    301,
+    412,
+    653
+   ],
+   "SF_map": [
+    19,
+    301
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 301,
+     "face": 412
+    },
+    {
+     "cell": 301,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  },
+  {
+   "seg": 1882,
+   "SC": [
+    4,
+    259
+   ],
+   "CF_c1": [
+    4
+   ],
+   "CF_c2": [
+    259,
+    412,
+    653
+   ],
+   "CF_XOR_diff": [
+    4,
+    259,
+    412,
+    653
+   ],
+   "SF_map": [
+    4,
+    259
+   ],
+   "disjoint_memberships": [
+    {
+     "cell": 259,
+     "face": 412
+    },
+    {
+     "cell": 259,
+     "face": 653
+    }
+   ],
+   "new_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "old_class": "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch",
+   "match": true
+  }
+ ],
+ "stable": true
+}

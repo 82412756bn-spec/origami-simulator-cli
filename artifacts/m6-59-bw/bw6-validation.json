@@ -1,0 +1,157 @@
+{
+ "phase": "M6-59-BW/BW6",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "V1 BW0 freeze all true",
+   "pass": true,
+   "detail": {
+    "bu_pending11_ledger_empty": true,
+    "bu_gates_closed": true,
+    "bv_gap7_confirmed": true,
+    "bv_v2_prototype_validated": true,
+    "bv_bu_unmodified": true,
+    "bm_winner_none": true,
+    "bs_not_oracle": true
+   }
+  },
+  {
+   "name": "V2 V2 contract payload/envelope separation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V3 empty ledger gate incomplete",
+   "pass": true,
+   "detail": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "V4 complete ledger chain valid/gate eligible/prod closed",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "V5 supersede D04 marks old superseded/new active/dependents review",
+   "pass": true,
+   "detail": {
+    "ledger_entries": 12,
+    "active_decision_count": 11,
+    "old_d04_status": "SUPERSEDED",
+    "new_d04_status": "ACTIVE",
+    "active_d04_hash": true,
+    "review_required": [
+     "D06",
+     "D07"
+    ],
+    "old_record_retained_immutable": true
+   }
+  },
+  {
+   "name": "V6 supersede closes policy gate dependent review",
+   "pass": true,
+   "detail": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07"
+    ]
+   }
+  },
+  {
+   "name": "V7 reapprove D06/D07 reopens policy gate & chain valid",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "V8 rejections duplicate/bad supersedes/missing reviewer/unknown dependent",
+   "pass": true,
+   "detail": {
+    "duplicateRejected": true,
+    "badSupersedesRejected": true,
+    "missingGovernanceRejected": true,
+    "unknownDependentRejected": true
+   }
+  },
+  {
+   "name": "V9 tamper detected RECORD_HASH_MISMATCH",
+   "pass": true,
+   "detail": {
+    "valid": false,
+    "at": 0,
+    "reason": "RECORD_HASH_MISMATCH"
+   }
+  },
+  {
+   "name": "V10 impact gates oracle block/prod review/topology evidence",
+   "pass": true,
+   "detail": {
+    "oracle": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_CLOSED_POLICY_BLOCKS",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "prod": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED_REVIEW_REQUIRED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "topo": {
+     "policyGate": "GATE_CLOSED_EVIDENCE_DEPENDENCY",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [],
+     "evidenceDependency": "ED-01"
+    }
+   }
+  },
+  {
+   "name": "V11 production gate never auto opens",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V12 actual BU ledger untouched/no owner decisions written",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

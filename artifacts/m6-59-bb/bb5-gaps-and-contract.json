@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-BB/BB5",
+ "confirmed": [
+  "86/86 provenance chains traceable",
+  "distinct ids/creation seq all; phase differences33; source-line differences40",
+  "26/29 endpoint survivors from non-target lines",
+  "final P role split survivor33/z42; no same-event P overlap"
+ ],
+ "not_proven": [
+  "semantic winner",
+  "endpoint-vs-intersection priority",
+  "canonical topology identity policy",
+  "production fix"
+ ],
+ "required_next_work": [
+  "explicit provenance-aware representative policy contract if any",
+  "semantic adjudication of endpoint vs intersection identities",
+  "no production change without policy and full downstream candidate validation"
+ ],
+ "approval_status": "SURVIVOR_Z_INDEPENDENT_TRACEABLE_PROVENANCE_86_OF_86_DISTINCT_CREATION_IDENTITIES_NO_SEMANTIC_WINNER_NO_PRODUCTION_FIX_APPROVED"
+}

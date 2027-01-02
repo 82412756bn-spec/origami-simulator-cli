@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-AV/AV4",
+ "proven": [
+  "11/11 candidate downstream rebuilds succeeded",
+  "SP/SE/SF membership, CP/SC, CF/FC, BF/BF_cell all exact equal production",
+  "cellPoly changed in 3 cells per run (9319,10470,11144) = 33 total; cellArea changed in 20 cells total (2 per run in 10 runs, 0 in seq4245)",
+  "max cellArea delta 7.450580596923828e-9",
+  "P1959 has 4 distinct candidate coordinates across 11 runs; index equality is not identity equality"
+ ],
+ "not_proven": [
+  "whether cell polygon/area changes are geometrically acceptable or topologically significant beyond numeric delta",
+  "correctness of candidate survivor/z selection",
+  "whether faceHealth / semantic fold validity changes (faceHealth based on fixed FV/Vf inputs not recomputed as candidate-dependent)",
+  "production fix or comparator/survivor rule"
+ ],
+ "boundary": "AV proves the 11 AU P-coordinate changes propagate to cell polygon geometry in 3 cells per run and cell area in 20 total cells, while all tested topology/membership layers (SP/SE/SF, CP/SC, CF/FC, BF/BF_cell) remain exactly equal. No production output corruption or fix is claimed; candidate-only result cannot prove AVL ordering contract.",
+ "approval_status": "CANDIDATE_P_CHANGE_PROPAGATES_TO_3_CELL_POLYGONS_20_CELL_AREAS_TOPOLOGY_MEMBERSHIP_UNCHANGED_NO_PRODUCTION_FIX_APPROVED"
+}

@@ -1,0 +1,73 @@
+{
+ "phase": "M6-59-K/K6-invariants",
+ "total": 8,
+ "passed": 8,
+ "checks": [
+  {
+   "name": "K1 all 16,308 potential relevant have conclusion",
+   "pass": true,
+   "detail": {
+    "provably_irrelevant": 1082,
+    "semantics_unresolved": 15226
+   }
+  },
+  {
+   "name": "K2 all 94,571 unique constraints have decision",
+   "pass": true,
+   "detail": {
+    "reject": 62565,
+    "review_required": 29856,
+    "defer": 2150
+   }
+  },
+  {
+   "name": "K3 all 6 contradictions reviewed",
+   "pass": true,
+   "detail": {
+    "cases": 6,
+    "decisions": {
+     "contradiction_verified_under_admitted_policy": 3,
+     "contradiction_verified_semantics_valid": 2,
+     "review_required": 1
+    }
+   }
+  },
+  {
+   "name": "K4 three B cases stable",
+   "pass": true,
+   "detail": {
+    "b_cases": 3,
+    "cases": [
+     "SimpleFolds_brochurefold.fold",
+     "SimpleFolds_mapfold.fold",
+     "SimpleFolds_russianTriangle.fold"
+    ],
+    "all_still_B": true
+   }
+  },
+  {
+   "name": "K5 spec+rule catalog complete",
+   "pass": true,
+   "detail": "spec fields and rules present"
+  },
+  {
+   "name": "core/pending/quarantine match G baseline",
+   "pass": true,
+   "detail": {
+    "core": 132437,
+    "pending": 72,
+    "quar": 68908
+   }
+  },
+  {
+   "name": "G/H/I/J files unchanged",
+   "pass": true,
+   "detail": "G/H/I/J hash comparison"
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-AV/AV1",
+ "population": "11 AU persistent-tree runs whose final P differed from production; each run is candidate-only",
+ "method": "Recompute downstream from candidate P with exact production SP/SE (verified equal), using production X functions V_EV_2_VV_FV, EV_FV_2_EF_FE, EF_FV_P_SP_SE_CP_SC_2_CF_FC, EF_SP_SE_CP_CF_2_BF, CF_2_BF; compare CP/SC/CF/FC/BF/BF_cell and cellPoly/cellArea against production baseline.",
+ "baseline": {
+  "P_count": 11333,
+  "SP_count": 22489,
+  "SE_count": 22489,
+  "CP_count": 11157,
+  "CF_count": 11157,
+  "FC_count": 309,
+  "BF_count": 16383,
+  "BF_cell_count": 16401
+ },
+ "candidate_identity_boundary": "P index 1959 is only an array index; 11 runs produce 4 distinct candidate coordinates and none is in production P, so the index cannot be assumed to denote one identical geometric provenance identity across runs. All runs share same incident SP/SE/face/cell counts due SP/SE index equality, but candidate coordinates differ."
+}

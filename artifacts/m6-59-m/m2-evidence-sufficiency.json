@@ -1,0 +1,14 @@
+{
+ "phase": "M6-59-M/M2-evidence",
+ "total": 65926,
+ "exact_geometry_proof_count": 0,
+ "sampling_only_count": 65926,
+ "sampling_only_ratio": 1,
+ "facehealth_invalid_count": 65926,
+ "health_fact_exact_count": 65926,
+ "geometry_relation_unresolved_count": 65926,
+ "unresolved_ratio": 1,
+ "can_reject_geometry": 0,
+ "can_quarantine_health": 65926,
+ "note": "self-intersecting face makes exact polygon relation unavailable; sampling-estimate cannot be promoted to exact proof"
+}

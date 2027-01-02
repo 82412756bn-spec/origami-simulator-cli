@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-N/N3-topology-gaps",
+ "gaps": [
+  {
+   "id": "TOP-GAP-01",
+   "issue": "V_topology_pending pairs",
+   "count": 72,
+   "required": "cell/CF association repair and region coverage validation"
+  },
+  {
+   "id": "TOP-GAP-02",
+   "issue": "CF/FC association missing cases (R4 72 all region full coverage but CF association missing)",
+   "required": "CF/FC construction/filter semantics approval"
+  }
+ ]
+}

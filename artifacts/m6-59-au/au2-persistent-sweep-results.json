@@ -1,0 +1,124 @@
+{
+ "phase": "M6-59-AU/AU2",
+ "total_events": 86,
+ "status_ok": 86,
+ "intervention_applied": 86,
+ "active_set_matched_witness": 86,
+ "P_equal_count": 75,
+ "P_changed_count": 11,
+ "SP_equal_count": 86,
+ "SE_equal_count": 86,
+ "P_lengths_all_11333": true,
+ "SP_lengths_all_22489": true,
+ "SE_lengths_all_22489": true,
+ "insert_count_values": [
+  18690
+ ],
+ "insertion_category_changed_events": 13,
+ "insertion_category_diff_max": 3,
+ "removal_order_changed_events": 75,
+ "removal_order_diff_max": 9745,
+ "removal_order_length_changed_events": 5,
+ "P_changed_events": [
+  {
+   "seq": 1858,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 2054,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 2746,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 4.754838300868869e-9,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 3,
+   "removal_order_diff": 9745
+  },
+  {
+   "seq": 3446,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 3451,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 3516,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 3537,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 6.605881251767938e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 440
+  },
+  {
+   "seq": 4245,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 7.667352498812746e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 2,
+   "removal_order_diff": 8
+  },
+  {
+   "seq": 4334,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 4.754838300868869e-9,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 1,
+   "removal_order_diff": 9317
+  },
+  {
+   "seq": 4365,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 4.48585973266656e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 0,
+   "removal_order_diff": 3
+  },
+  {
+   "seq": 4434,
+   "first_diff_index": 1959,
+   "max_coordinate_distance": 4.48585973266656e-8,
+   "coordinate_set_symmetric_diff": 2,
+   "insertion_category_diff": 0,
+   "removal_order_diff": 3
+  }
+ ],
+ "P_changed_all_same_first_index": true,
+ "P_changed_first_indices": [
+  1959
+ ],
+ "P_changed_max_coordinate_distance": 7.667352498812746e-8,
+ "P_changed_all_index_diff_one": true,
+ "P_changed_and_category_changed": 9,
+ "P_changed_category_unchanged": 2,
+ "P_equal_removal_changed": 64,
+ "P_equal_removal_unchanged": 11,
+ "no_P_change_no_removal_change": 11,
+ "interpretation": "Persistent alternative AVL trees change removal/processing order in 75/86 and insertion acceptance categories in 13/86; final P coordinates change in 11/86 (single P index 1959, max coordinate distance 7.667352498812746e-8), while SP and SE remain exactly equal in 86/86. P changes imply downstream face/cell geometry cannot be assumed unchanged; full face/cell candidate-only diff is not performed in AU."
+}

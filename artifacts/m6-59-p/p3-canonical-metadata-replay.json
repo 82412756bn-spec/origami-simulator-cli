@@ -1,0 +1,31 @@
+{
+ "phase": "M6-59-P/P3",
+ "total": 94571,
+ "mapping_status": {
+  "mapped": 92380,
+  "unresolved_or_ambiguous": 2191
+ },
+ "canonical_diff_category": {
+  "equivalent": 20763,
+  "proof_and_unresolved_diff": 70132,
+  "proof_diff": 3676
+ },
+ "proof_canonical_equal": 20763,
+ "unresolved_canonical_equal": 24439,
+ "unmapped_or_ambiguous": 2191,
+ "decision_unchanged_count": 94571,
+ "decision_changes": 0,
+ "decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p1_combo_counts": {
+  "topology_pending_and_facehealth": 0,
+  "topology_pending_only": 2,
+  "independent_geometry_and_facehealth": 170,
+  "facehealth_only": 72783,
+  "independent_geometry_only": 2191
+ }
+}

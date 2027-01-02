@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AU/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 86 persistent runs all status ok/applied/activeSet",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 P changed11/SP SE unchanged86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 trajectory order changed75",
+   "pass": true,
+   "detail": 75
+  },
+  {
+   "name": "P4 acceptance category changed13",
+   "pass": true,
+   "detail": 13
+  },
+  {
+   "name": "P5 P differences localized idx1959",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 P max dist ~7.67e-8",
+   "pass": true,
+   "detail": 7.667352498812746e-8
+  },
+  {
+   "name": "P7 P count unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 insertion count unchanged all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 removal len changed 5",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 boundary face/cell not proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no production corruption/fix claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 next work face/cell diff",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 G-AT frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 P changed events all rem changed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 P equal rem unchanged 11",
+   "pass": true,
+   "detail": 11
+  }
+ ]
+}

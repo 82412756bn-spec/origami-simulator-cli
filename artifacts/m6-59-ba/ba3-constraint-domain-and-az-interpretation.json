@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-BA/BA3",
+ "question_answers": {
+  "is_generation_based_on_infinite_support_lines": true,
+  "is_finite_segment_membership_enforced_at_candidate_creation": false,
+  "are_left_right_line_id_lists_independent_constraints": false,
+  "are_multiple_ids_same_side_overlapping_line_bundles": true,
+  "does_production_require_per_side_union_finite_containment": false,
+  "is_per_side_union_closer_than_all_line_strict": true,
+  "are_22_az_NEITHER_events_automatically_production_violations": false,
+  "do_11_az_SURVIVOR_ONLY_events_prove_survivor_priority": false
+ },
+ "interpretation_of_az": {
+  "BOTH_53": "finite-segment per-side diagnostic passes; also satisfies support-line generation domain",
+  "SURVIVOR_ONLY_11": "survivor at finite endpoint, exact-x/z just outside; finite per-side predicate is diagnostic, not production candidate predicate; cannot infer survivor priority",
+  "NEITHER_22": "exact intersection on support-line extension outside finite segment originals; production line_intersect explicitly permits support-line extension intersections; cannot call production error from finite-segment mismatch alone",
+  "Z_ONLY_0": "no z-only finite per-side event"
+ },
+ "generation_domain": "two adjacent active segment support lines (one support line per side) plus sweep ordering/behind filters; finite line endpoints affect propagation/termination through LV[li][1], not membership of candidate x in every original L[li].",
+ "conclusion": "BA resolves the BA question: production sweep candidates are support-line intersections; SL bundles are overlapping line alternatives, not independent constraints. AZ per-side union is useful diagnostic but neither per-side union nor all-line strict is a production event predicate; AZ endpoint/extension results cannot be promoted to constraint violations or survivor-priority evidence."
+}

@@ -1,0 +1,43 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "scope": "U01 status enum/placement closure relative to U02",
+ "u01_summary": {
+  "original_enum_dimensions": 4,
+  "total_candidate_values": 16,
+  "fully_defined_enum_dimensions": 0,
+  "enum_values_audited": 13,
+  "fully_defined_enum_values": 0,
+  "matrix_combinations": 63,
+  "enum_completeness_approved": false,
+  "top_level_placement_adopted": false,
+  "top_level_placement_preliminary_tendency": "TOP_LEVEL_ENUMS_AS_PROPOSED",
+  "u01_internal_decision": "DEFER"
+ },
+ "required_checks": [
+  {
+   "requirement": "operation_status=partial complete normative semantics",
+   "status": "NOT_CLOSED",
+   "evidence": "0 fully defined enum dimensions/values; partial depends A1D-U07 and A1E-U02; enum_completeness_approved=false"
+  },
+  {
+   "requirement": "partial vs failed vs ok exclusivity / combination constraints",
+   "status": "PARTIAL_STRUCTURAL_ONLY",
+   "evidence": "63 combinations structurally complete, but enum meanings and operation partial conditions unapproved"
+  },
+  {
+   "requirement": "terminal result enum meanings",
+   "status": "NOT_CLOSED",
+   "evidence": "transport unknown/boundary, execution not_applicable/running/timeout/cancel/crash semantic definitions/unmapped"
+  },
+  {
+   "requirement": "top-level vs meta placement decision",
+   "status": "NOT_APPROVED",
+   "evidence": "top-level preliminary tendency only; meta not supported; alternate undefined; U01 OPEN"
+  }
+ ],
+ "conclusion": "Status semantics for U02 are NOT CLOSED. U01 remains DEFER/OPEN; top-level placement is not adopted; structural matrix does not authorize enum freeze.",
+ "impact_on_u02_branches": {
+  "partial_null_error_branch": "blocked: operation_status=partial not normatively defined/placed",
+  "partial_nonnull_error_branch": "blocked: operation_status=partial vs failed boundary unresolved"
+ }
+}

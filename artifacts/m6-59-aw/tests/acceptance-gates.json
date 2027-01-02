@@ -1,0 +1,204 @@
+{
+ "phase": "M6-59-AW",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "CELL_POLYGON_CHANGE_IS_SINGLE_VERTEX_COORDINATE_SUBSTITUTION_33_CELL_RUNS",
+  "CELL_VALIDITY_SIMPLE_SELF_INTERSECTION_UNCHANGED_CONVEX_CHANGED_2",
+  "FACEHEALTH_309_OF_309_EQUAL_VALID239_SELFINT70",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AW1 uses frozen AV registry, 11 runs × 3 cells = 33 cell-runs, boundary order identical, P1959 exactly once per polygon",
+   "pass": true,
+   "detail": {
+    "runs": 11,
+    "cellRuns": 33
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AW2 polygon change is coordinate substitution; displacement max 2.4897 eps; area delta max 7.45058e-9; relative max 0.7407407%",
+   "pass": true,
+   "detail": {
+    "maxDispEps": 2.4897491468072466,
+    "maxAreaDelta": 7.450580596923828e-9,
+    "maxAreaRel": 0.007407407407407408
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AW2 cell area relative by cell recorded: 11144 0.74%, 10470 2.68e-6, 9319 2.02e-7; bbox relative <1e-15",
+   "pass": true,
+   "detail": {
+    "byCell": {
+     "9319": {
+      "baseline_area": 0.03686007112264633,
+      "baseline_health": {
+       "area": 0.03686007112264633,
+       "unfolded_area": null,
+       "convex": false,
+       "simple": true,
+       "self_intersection_pairs": [],
+       "perim": 0.8211571637425807,
+       "isoperimetric_ratio": 0.6869315458678263,
+       "unique_coords": 5,
+       "repeated_coords": 0,
+       "validity": "valid"
+      },
+      "max_area_delta": 7.450580596923828e-9,
+      "max_area_relative_delta": 2.0213147641883662e-7,
+      "max_edge_length_delta": 7.667280037034573e-8,
+      "min_candidate_isoperimetric_ratio": 0.6869314070196537,
+      "max_iso_ratio_delta": 1.3884817262610483e-7,
+      "convex_changed_runs": [
+       2746,
+       4334
+      ],
+      "validity_changed_runs": 0,
+      "simple_changed_runs": 0,
+      "p1959_positions": [
+       "[4]"
+      ]
+     },
+     "10470": {
+      "baseline_area": 0.002780213952064514,
+      "baseline_health": {
+       "area": 0.002780213952064514,
+       "unfolded_area": null,
+       "convex": true,
+       "simple": true,
+       "self_intersection_pairs": [],
+       "perim": 0.26822974298599656,
+       "isoperimetric_ratio": 0.4855950103129069,
+       "unique_coords": 5,
+       "repeated_coords": 0,
+       "validity": "valid"
+      },
+      "max_area_delta": 7.450580596923828e-9,
+      "max_area_relative_delta": 0.000002679858717848395,
+      "max_edge_length_delta": 7.667280037034573e-8,
+      "min_candidate_isoperimetric_ratio": 0.4855950103117118,
+      "max_iso_ratio_delta": 0.000001301333353964651,
+      "convex_changed_runs": [],
+      "validity_changed_runs": 0,
+      "simple_changed_runs": 0,
+      "p1959_positions": [
+       "[2]"
+      ]
+     },
+     "11144": {
+      "baseline_area": 0.0000010058283805847168,
+      "baseline_health": {
+       "area": 0.0000010058283805847168,
+       "unfolded_area": null,
+       "convex": true,
+       "simple": true,
+       "self_intersection_pairs": [],
+       "perim": 0.22686335470988916,
+       "isoperimetric_ratio": 0.0002455868167290862,
+       "unique_coords": 3,
+       "repeated_coords": 0,
+       "validity": "valid"
+      },
+      "max_area_delta": 7.450580596923828e-9,
+      "max_area_relative_delta": 0.007407407407407408,
+      "max_edge_length_delta": 7.66725320594519e-8,
+      "min_candidate_isoperimetric_ratio": 0.00024376784781521776,
+      "max_iso_ratio_delta": 0.0000018189689138684646,
+      "convex_changed_runs": [],
+      "validity_changed_runs": 0,
+      "simple_changed_runs": 0,
+      "p1959_positions": [
+       "[2]"
+      ]
+     }
+    },
+    "maxAreaBboxRel": 4.273387695740302e-16
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AW2 cell validity/simple/self-intersection unchanged; convex changes 2 cell-runs (9319 seq2746/4334)",
+   "pass": true,
+   "detail": {
+    "validity_changes": 0,
+    "simple_changes": 0,
+    "convex_changes": 2,
+    "convex_change_events": [
+     {
+      "seq": 2746,
+      "cell": 9319,
+      "baseline": false,
+      "candidate": true
+     },
+     {
+      "seq": 4334,
+      "cell": 9319,
+      "baseline": false,
+      "candidate": true
+     }
+    ],
+    "self_intersection_changes": 0,
+    "max_isoperimetric_ratio_delta": 0.0000018189689138684646
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AW4 faceHealth recomputed 309/309 equal; validity dist valid239/self-intersecting70 unchanged",
+   "pass": true,
+   "detail": {
+    "faceHealthEqual": true,
+    "validityDist": {
+     "valid": 239,
+     "self-intersecting": 70
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AW4 faceHealth input closure: P/SP/SE not in faceHealth; cell sliver threshold not crossed",
+   "pass": true,
+   "detail": {
+    "minIsoCand": 0.00024376784781521776,
+    "threshold": 0.0001
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AW5 boundary: coordinate substitution vs topology; no semantic acceptability/fold validity beyond fixed input claim; no fix",
+   "pass": true,
+   "detail": "CELL_POLYGON_COORD_SUB_33_CELL_RUNS_VALIDITY_SIMPLE_UNCHANGED_CONVEX_2_FACEHEALTH_309_EQUAL_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AW6 regression + G..AV frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; no rerun of AV candidate downstream",
+   "pass": true,
+   "detail": {
+    "src": "(clean)"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

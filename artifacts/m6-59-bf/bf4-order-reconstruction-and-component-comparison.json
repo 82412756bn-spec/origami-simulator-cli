@@ -1,0 +1,193 @@
+{
+ "phase": "M6-59-BF/BF4",
+ "ordered_boundary_available_count": 8,
+ "ordered_boundary_total": 8,
+ "ordered_boundary_all_available": true,
+ "ordered_boundary_source": "production c.CP cell boundary occurrences at each P: each cell gives ordered wedge prev->next; directed graph must have in/out degree 1 and single cycle covering all SP other endpoints",
+ "ordered_registry": [
+  {
+   "id": 50,
+   "component": 4,
+   "P": 8712,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    8714,
+    8711,
+    8709
+   ],
+   "cycle_length": 3,
+   "SP_count": 3,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 682,
+   "component": 4,
+   "P": 8711,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    8712,
+    8692,
+    8694,
+    8695,
+    8696,
+    8697,
+    8698
+   ],
+   "cycle_length": 7,
+   "SP_count": 7,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 602,
+   "component": 5,
+   "P": 1959,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    1961,
+    1956,
+    1955
+   ],
+   "cycle_length": 3,
+   "SP_count": 3,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 427,
+   "component": 3,
+   "P": 6372,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    6349,
+    6364,
+    6363,
+    6362
+   ],
+   "cycle_length": 4,
+   "SP_count": 4,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 62,
+   "component": 1,
+   "P": 11182,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    11181,
+    11184
+   ],
+   "cycle_length": 2,
+   "SP_count": 2,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 7628,
+   "component": 1,
+   "P": 11181,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    11180,
+    11182,
+    11179
+   ],
+   "cycle_length": 3,
+   "SP_count": 3,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 3836,
+   "component": 6,
+   "P": 11308,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    11309,
+    11305,
+    11304
+   ],
+   "cycle_length": 3,
+   "SP_count": 3,
+   "matching": true,
+   "single_cycle": true
+  },
+  {
+   "id": 97,
+   "component": 9,
+   "P": 11165,
+   "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+   "cycle": [
+    10838,
+    11161,
+    11160,
+    11157
+   ],
+   "cycle_length": 4,
+   "SP_count": 4,
+   "matching": true,
+   "single_cycle": true
+  }
+ ],
+ "component_ordered_comparison": [
+  {
+   "component": 1,
+   "signatures": [
+    {
+     "id": 62,
+     "P": 11182,
+     "cycle": [
+      11181,
+      11184
+     ],
+     "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 7628,
+     "P": 11181,
+     "cycle": [
+      11180,
+      11182,
+      11179
+     ],
+     "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    }
+   ],
+   "ordered_signatures_distinct": true
+  },
+  {
+   "component": 4,
+   "signatures": [
+    {
+     "id": 50,
+     "P": 8712,
+     "cycle": [
+      8714,
+      8711,
+      8709
+     ],
+     "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 682,
+     "P": 8711,
+     "cycle": [
+      8712,
+      8692,
+      8694,
+      8695,
+      8696,
+      8697,
+      8698
+     ],
+     "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    }
+   ],
+   "ordered_signatures_distinct": true
+  }
+ ],
+ "geometric_angle_order_is_diagnostic_only": true,
+ "conclusion": "Local ordered boundary is recoverable from production CP cell boundary for 8/8 P identities (single directed cycle covering all incident SP neighbors). comp1 and comp4 P signatures remain distinct in ordered form; no topological equivalence is established."
+}

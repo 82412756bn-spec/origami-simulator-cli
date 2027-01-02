@@ -1,0 +1,75 @@
+{
+ "phase": "M6-59-R/R6",
+ "total": 12,
+ "passed": 12,
+ "properties": [
+  {
+   "name": "P1 shared face does not auto shared cause",
+   "pass": true,
+   "detail": "shared_face_overlap=true only"
+  },
+  {
+   "name": "P2 shared root cause requires explicit evidence",
+   "pass": true,
+   "detail": "invalid face present, root evidence empty"
+  },
+  {
+   "name": "P3 derived geometry cannot pass independent proof",
+   "pass": true,
+   "detail": "derived chain"
+  },
+  {
+   "name": "P4 deleting provenance cannot raise proof",
+   "pass": true,
+   "detail": {
+    "before_rank": 3,
+    "after_rank": 3
+   }
+  },
+  {
+   "name": "P5 deleting FaceHealth input does not change true independent geometry result",
+   "pass": true,
+   "detail": {
+    "with": true,
+    "without": true
+   }
+  },
+  {
+   "name": "P6 deleting exact proof cannot upgrade proof level",
+   "pass": true,
+   "detail": "missing rank < exact rank"
+  },
+  {
+   "name": "P7 sampling-only cannot upgrade exact",
+   "pass": true,
+   "detail": "sampling rank < exact rank"
+  },
+  {
+   "name": "P8 eps change preserves sensitivity",
+   "pass": true,
+   "detail": "causal_relation_still_unknown"
+  },
+  {
+   "name": "P9 unknown does not auto become independent",
+   "pass": true,
+   "detail": "unknown -> insufficient"
+  },
+  {
+   "name": "P10 repeated input deterministic",
+   "pass": true,
+   "detail": "same input twice"
+  },
+  {
+   "name": "P11 field order does not affect result",
+   "pass": true,
+   "detail": "reordered object keys"
+  },
+  {
+   "name": "P12 root-cause dedup preserves distinct observation facts",
+   "pass": true,
+   "detail": {
+    "rows": 2
+   }
+  }
+ ]
+}

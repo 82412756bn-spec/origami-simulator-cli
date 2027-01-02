@@ -1,0 +1,227 @@
+{
+ "phase": "M6-59-BM/BM3",
+ "total": 86,
+ "fixed_path_survivor": 86,
+ "alt_tree_z": 86,
+ "support_line_both": 86,
+ "finite_per_side": {
+  "BOTH_CONFORMANT": 53,
+  "SURVIVOR_ONLY_CONFORMANT": 11,
+  "Z_ONLY_CONFORMANT": 0,
+  "NEITHER_CONFORMANT": 22
+ },
+ "as_no_p_sp_se_change": 86,
+ "au_p_changed": 11,
+ "provenance_distinct_ids_seq": 86,
+ "z_target_lines_equal": 80,
+ "survivor_lines_subset_target": 51,
+ "phase_pairs": {
+  "line_endpoint->intersection": 29,
+  "intersection->intersection": 53,
+  "intersection->line_endpoint": 4
+ },
+ "boundary_available_pairs_events": 22,
+ "boundary_missing_p_events": 64,
+ "winner_none": 86,
+ "evidence_dimension_verdicts": {
+  "production_fixed_path_behavior": {
+   "events": 86,
+   "verdict": "BEHAVIORAL_ONLY_NOT_SEMANTIC_WINNER"
+  },
+  "counterfactual_alt_tree_behavior": {
+   "events": 86,
+   "verdict": "BEHAVIORAL_ONLY_NOT_SEMANTIC_WINNER"
+  },
+  "support_line_geometry": {
+   "events": 86,
+   "verdict": "BOTH_CONFORMANT_NO_WINNER"
+  },
+  "finite_segment_diagnostic": {
+   "counts": {
+    "BOTH_CONFORMANT": 53,
+    "SURVIVOR_ONLY_CONFORMANT": 11,
+    "Z_ONLY_CONFORMANT": 0,
+    "NEITHER_CONFORMANT": 22
+   },
+   "verdict": "DIAGNOSTIC_NOT_PRODUCTION_PREDICATE_NO_WINNER"
+  },
+  "single_target_downstream": {
+   "events": 86,
+   "verdict": "NO_DOWNSTREAM_CHANGE_NO_SEMANTIC_PRIORITY"
+  },
+  "persistent_tree": {
+   "p_changed_events": 11,
+   "verdict": "COUNTERFACTUAL_TRAJECTORY_ONLY_NO_WINNER"
+  },
+  "creation_provenance": {
+   "distinct_ids_seq": 86,
+   "z_exact_target_lines": 80,
+   "survivor_subset_target_lines": 51,
+   "phase_pairs": {
+    "line_endpoint->intersection": 29,
+    "intersection->intersection": 53,
+    "intersection->line_endpoint": 4
+   },
+   "verdict": "DESCRIPTIVE_PROVENANCE_DIFFERENCE_NOT_SEMANTIC_WINNER"
+  },
+  "boundary_identity": {
+   "available_not_equiv_events": 22,
+   "missing_p_events": 64,
+   "full_correspondence_established": false,
+   "verdict": "NO_FULL_BOUNDARY_CORRESPONDENCE_NO_WINNER"
+  },
+  "policy_semantics": {
+   "explicit_policy_exists": false,
+   "verdict": "MISSING_POLICY_SEMANTICS"
+  }
+ },
+ "winner_status_counts": {
+  "NO_PROVEN_SEMANTIC_WINNER": 86
+ },
+ "pair_summary": [
+  {
+   "pair": "50|682",
+   "identities": [
+    50,
+    682
+   ],
+   "component": 4,
+   "event_count": 7,
+   "boundary_status": "COMPARABLE",
+   "closure_status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED"
+  },
+  {
+   "pair": "602|1789",
+   "identities": [
+    602,
+    1789
+   ],
+   "component": 5,
+   "event_count": 6,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "850|1839",
+   "identities": [
+    850,
+    1839
+   ],
+   "component": 8,
+   "event_count": 1,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "1789|2372",
+   "identities": [
+    1789,
+    2372
+   ],
+   "component": 5,
+   "event_count": 1,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "2599|3034",
+   "identities": [
+    2599,
+    3034
+   ],
+   "component": 2,
+   "event_count": 5,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "2272|3456",
+   "identities": [
+    2272,
+    3456
+   ],
+   "component": 1,
+   "event_count": 10,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "3034|3775",
+   "identities": [
+    3034,
+    3775
+   ],
+   "component": 2,
+   "event_count": 14,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "2627|5097",
+   "identities": [
+    2627,
+    5097
+   ],
+   "component": 7,
+   "event_count": 2,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "427|6011",
+   "identities": [
+    427,
+    6011
+   ],
+   "component": 3,
+   "event_count": 10,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT"
+  },
+  {
+   "pair": "62|7628",
+   "identities": [
+    62,
+    7628
+   ],
+   "component": 1,
+   "event_count": 15,
+   "boundary_status": "COMPARABLE",
+   "closure_status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED"
+  },
+  {
+   "pair": "2272|7628",
+   "identities": [
+    2272,
+    7628
+   ],
+   "component": 1,
+   "event_count": 7,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "2742|3836",
+   "identities": [
+    2742,
+    3836
+   ],
+   "component": 6,
+   "event_count": 7,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": null
+  },
+  {
+   "pair": "97|11764",
+   "identities": [
+    97,
+    11764
+   ],
+   "component": 9,
+   "event_count": 1,
+   "boundary_status": "ORDERED_BOUNDARY_COMPARISON_UNAVAILABLE_MISSING_P_SIGNATURE",
+   "closure_status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT"
+  }
+ ],
+ "conclusion": "All 86 decisions have rich behavioral/geometric/provenance evidence, but no criterion establishes survivor or z as semantically preferred. Winner status is NO_PROVEN_SEMANTIC_WINNER for all 86."
+}

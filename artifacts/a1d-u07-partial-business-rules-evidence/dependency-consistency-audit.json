@@ -1,0 +1,93 @@
+{
+ "phase": "A1D-U07-VERIFICATION",
+ "status": "READ_ONLY_DEPENDENCY_AUDIT",
+ "decision_id": "A1D-U07",
+ "open_entry": {
+  "decision_id": "A1D-U07",
+  "source_stage": "A1-D",
+  "decision_question": "Approve partial-result business rules per command and per-artifact generation separation",
+  "owner_role": "PRODUCT + ENGINEERING",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "PER_COMMAND_PARTIAL_BUSINESS_RULES",
+   "PARTIAL_DISALLOWED_FOR_ALL_COMMANDS",
+   "OWNER_DEFINED_OTHER_RULE"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Result",
+   "Artifact"
+  ],
+  "dependency_ids": [
+   "A1D-U05",
+   "A1D-U06"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "partial is business-defined, not exitCode-derived principle"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "per-command partial policy freeze"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "depends_on": [
+  {
+   "decision_id": "A1D-U05",
+   "status": "OPEN",
+   "question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values",
+   "constraint": "three status dimensions principle supported, but exact field placement/enum OPEN/DEFER; U07 partial business rules depend on operation_status=partial placement/semantics"
+  },
+  {
+   "decision_id": "A1D-U06",
+   "status": "OPEN",
+   "question": "Approve status/operation_status alias/rename policy (keep status required or deprecate)",
+   "constraint": "status/operation_status alias/rename OPEN/DEFER; per-command business rules must not assume one canonical field without U06"
+  }
+ ],
+ "consistency": {
+  "both_dependencies_open": true,
+  "U07_original_open": true,
+  "can_freeze_per_command_policy_alone": false,
+  "source_facts_independent_of_dependencies": [
+   "artifact-retention/exit0/exit1 behaviors in deliver/generate/remote-verify/pipeline/batch-analyze are source facts",
+   "pipeline videoError propagation gap is source fact",
+   "no per-command artifact contract exists"
+  ],
+  "normative_conclusions_blocked": [
+   "assigning primary/optional artifact roles",
+   "deciding partial business rules per command",
+   "freezing operation_status/partial semantics"
+  ],
+  "direct_conflicts_with_dependencies": "NO_DIRECT_LOGICAL_CONFLICT_FOUND; mandatory dependencies remain OPEN; U07 cannot freeze independently"
+ },
+ "downstream": [
+  "A1E-U01 depends on A1D-U05; U07 evidence informs U01 enum/placement",
+  "A1E-U02 depends on A1D-U07/U01; U07 cannot be closed before artifact/partial rules"
+ ],
+ "summary": {
+  "dependencies_open": 2,
+  "U07_open": true,
+  "freeze_blocked_by": [
+   "A1D-U05",
+   "A1D-U06",
+   "A1D-U07",
+   "FB-02"
+  ],
+  "conclusion": "U07 cannot freeze independently; DEFER; preserve all OPEN/FB-02."
+ }
+}

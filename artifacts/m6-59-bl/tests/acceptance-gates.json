@@ -1,0 +1,248 @@
+{
+ "phase": "M6-59-BL",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BOUNDARY_CORRESPONDENCE_OBSTRUCTION_CERTIFICATES_COMP1_COMP4_VALID",
+  "MAXIMALITY_AUDIT_PASSED_SHARED_SP_EDGE_ONLY",
+  "AUDIT_CLOSED_UNDER_RULE_SET_V1",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BL0 frozen inputs/BK baselines preserved",
+   "pass": true,
+   "detail": {
+    "bk2_present": true,
+    "bk3_two_pairs": true,
+    "bi4_reproduced": true,
+    "bi6_conserved": true,
+    "bk6_baseline": true,
+    "bk_approval_contains_not_established": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BL2 both comp1/comp4 certificates valid under V1 with 4 obstruction rules each",
+   "pass": true,
+   "detail": [
+    {
+     "c": 1,
+     "result": "FULL_BOUNDARY_CORRESPONDENCE_IMPOSSIBLE_UNDER_V1",
+     "rules": [
+      "R2_CYCLE_LENGTH_EQUAL",
+      "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+      "R4_INCIDENT_SP_SET_EQUAL",
+      "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS"
+     ]
+    },
+    {
+     "c": 4,
+     "result": "FULL_BOUNDARY_CORRESPONDENCE_IMPOSSIBLE_UNDER_V1",
+     "rules": [
+      "R2_CYCLE_LENGTH_EQUAL",
+      "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+      "R4_INCIDENT_SP_SET_EQUAL",
+      "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "criterion": "BL3 maximality audit passed both; longest shared path1; no extra shared neighbor/wedge/raw triple",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "pair": [
+      62,
+      7628
+     ],
+     "shared_elements_enumerated": {
+      "shared_SP": [
+       22225
+      ],
+      "shared_SP_count": 1,
+      "shared_SE_lines": [
+       73,
+       77,
+       78
+      ],
+      "shared_SE_count": 3,
+      "shared_SF_unique_pairs": [
+       "22225:1",
+       "22225:48",
+       "22225:58",
+       "22225:7"
+      ],
+      "shared_SF_count": 4,
+      "shared_CP_cells": [
+       1485,
+       9709
+      ],
+      "shared_CP_cell_count": 2,
+      "shared_neighbor_vertices": [],
+      "shared_exact_CP_wedge_ids": [],
+      "shared_raw_wedge_triples": []
+     },
+     "derived_elements_all_confined_to_shared_SP": true,
+     "longest_shared_contiguous_edge_path": 1,
+     "extend_beyond_shared_SP": false,
+     "additional_shared_boundary_elements_found": false,
+     "maximality_audit_passed": true,
+     "note": "Shared SE/SF and the two shared CP cells are all derived from the one shared SP edge; no extra shared boundary element exists. Shared face set/FC reachability is indirect context only."
+    },
+    {
+     "component": 4,
+     "pair": [
+      50,
+      682
+     ],
+     "shared_elements_enumerated": {
+      "shared_SP": [
+       17403
+      ],
+      "shared_SP_count": 1,
+      "shared_SE_lines": [
+       56,
+       58,
+       60,
+       62,
+       154,
+       160
+      ],
+      "shared_SE_count": 6,
+      "shared_SF_unique_pairs": [
+       "17403:24",
+       "17403:27",
+       "17403:36",
+       "17403:40",
+       "17403:45",
+       "17403:46",
+       "17403:61",
+       "17403:64"
+      ],
+      "shared_SF_count": 8,
+      "shared_CP_cells": [
+       5764,
+       8923
+      ],
+      "shared_CP_cell_count": 2,
+      "shared_neighbor_vertices": [],
+      "shared_exact_CP_wedge_ids": [],
+      "shared_raw_wedge_triples": []
+     },
+     "derived_elements_all_confined_to_shared_SP": true,
+     "longest_shared_contiguous_edge_path": 1,
+     "extend_beyond_shared_SP": false,
+     "additional_shared_boundary_elements_found": false,
+     "maximality_audit_passed": true,
+     "note": "Shared SE/SF and the two shared CP cells are all derived from the one shared SP edge; no extra shared boundary element exists. Shared face set/FC reachability is indirect context only."
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BL3 all shared SE/SF/cells confined to shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G5",
+   "criterion": "BL4 closure decisions 2 obstructed comp1/4 +2 insufficient comp3/9; reopen conditions present",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "pair": [
+      62,
+      7628
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent P boundary signature for 2272/3456",
+      "new direct incidence mapping not derivable from shared SP/SE/SF or FC reachability"
+     ]
+    },
+    {
+     "component": 4,
+     "pair": [
+      50,
+      682
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent direct boundary/wedge occurrence evidence beyond shared SP17403",
+      "new independent P boundary signatures/incidence for another identity"
+     ]
+    },
+    {
+     "component": 3,
+     "pair": [
+      427,
+      6011
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "6011 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 6011"
+     ]
+    },
+    {
+     "component": 9,
+     "pair": [
+      97,
+      11764
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "11764 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 11764"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BL4 scope V1 only; no topology/winner/fix claim",
+   "pass": true,
+   "detail": "BOUNDARY_CORRESPONDENCE_OBSTRUCTION_CERTIFICATES_COMP1_COMP4_VALID_MAXIMALITY_PASSED_AUDIT_CLOSED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G7",
+   "criterion": "BL6 validation and negative fixtures all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G8",
+   "criterion": "BL5 regression + G..BK frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "certificate restriction to V1 explicitly recorded (not all imaginable mappings)",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

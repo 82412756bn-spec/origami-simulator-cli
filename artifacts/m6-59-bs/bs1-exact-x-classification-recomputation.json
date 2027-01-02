@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-BS/BS1",
+ "events": 86,
+ "reconstructed_from_br_context": 86,
+ "classification_distribution": {
+  "Z_ONLY": 10,
+  "SURVIVOR_ONLY": 11,
+  "BOTH": 65
+ },
+ "ay_class_match": 86,
+ "ay_closer_flags_match": 86,
+ "ties": 0,
+ "classification_recomputed_independently": true,
+ "conclusion": "Exact-x secondary classification and closer-than flags are fully recomputed from the BR sweep-context exact_x and fixture coords: 86/86 match AY labels; distribution BOTH65/SURVIVOR_ONLY11/Z_ONLY10; ties0."
+}

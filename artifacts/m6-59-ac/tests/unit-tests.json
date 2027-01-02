@@ -1,0 +1,257 @@
+{
+ "phase": "M6-59-AC/unit",
+ "total": 24,
+ "passed": 24,
+ "tests": [
+  {
+   "name": "U1 AC1 formal on_line infinite line no t bound",
+   "pass": true,
+   "detail": "abs(point_seg_dist(vi, si)) < eps (strict inequality; no t in [0,1] segment-interval bound)"
+  },
+  {
+   "name": "U2 AC1 point_comp eps lexicographic defined",
+   "pass": true,
+   "detail": "if |dy| > eps compare y; else if |dx| > eps compare x; else treat points equal; used by Q/AVL ordering"
+  },
+  {
+   "name": "U3 AC2 20 missing projection events",
+   "pass": true,
+   "detail": 20
+  },
+  {
+   "name": "U4 AC2 all production on_line true",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 AC2 all independent interval false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 AC2 all failing endpoints t outside [0,1] within eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 AC2 y3 on_line hits cover events",
+   "pass": true,
+   "detail": 20
+  },
+  {
+   "name": "U8 AC3 8 ordering events explained",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U9 point_comp orders 11006 before 11007",
+   "pass": true,
+   "detail": {
+    "vertices": [
+     11006,
+     11007
+    ],
+    "point_comp_11006_vs_11007": -1,
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "abs_dx_gt_eps": true,
+    "abs_dy_gt_eps": false,
+    "line_174_t_11006": 0.13941671487106538,
+    "line_174_t_11007": 0.13941671477198972,
+    "line_214_t_11006": 0.223533109348403,
+    "line_214_t_11007": 0.22353310941610963,
+    "production_order": "11006 before 11007 (Q point_comp eps-lexicographic x order)",
+    "independent_order": "11007 before 11006 (exact t slightly smaller for 11007)"
+   }
+  },
+  {
+   "name": "U10 exact t puts 11007 before 11006 on line174",
+   "pass": true,
+   "detail": {
+    "t6": 0.13941671487106538,
+    "t7": 0.13941671477198972
+   }
+  },
+  {
+   "name": "U11 line214 production order 11007 before 11006, independent order 11006 before 11007",
+   "pass": true,
+   "detail": {
+    "prod214": [
+     11085,
+     11084,
+     11079,
+     11078,
+     11007,
+     11006,
+     10962,
+     10957,
+     10870,
+     10833,
+     10821,
+     10818,
+     10817,
+     10816,
+     10808,
+     10647
+    ],
+    "ind214": [
+     11085,
+     11084,
+     11079,
+     11078,
+     11006,
+     11007,
+     10962,
+     10957,
+     10870,
+     10833,
+     10821,
+     10818,
+     10817,
+     10816,
+     10808,
+     10647
+    ]
+   }
+  },
+  {
+   "name": "U12 production line174 order 11006 before 11007",
+   "pass": true,
+   "detail": [
+    10887,
+    10956,
+    10960,
+    11006,
+    11007,
+    11080,
+    11081,
+    11086,
+    11127,
+    11185
+   ]
+  },
+  {
+   "name": "U13 independent line174 order 11007 before 11006",
+   "pass": true,
+   "detail": [
+    10956,
+    10960,
+    11007,
+    11006,
+    11080,
+    11081,
+    11086,
+    11127,
+    11185
+   ]
+  },
+  {
+   "name": "U14 production/independent line214 order differs by 11006/11007 swap",
+   "pass": true,
+   "detail": {
+    "prod": [
+     11085,
+     11084,
+     11079,
+     11078,
+     11007,
+     11006,
+     10962,
+     10957,
+     10870,
+     10833,
+     10821,
+     10818,
+     10817,
+     10816,
+     10808,
+     10647
+    ],
+    "ind": [
+     11085,
+     11084,
+     11079,
+     11078,
+     11006,
+     11007,
+     10962,
+     10957,
+     10870,
+     10833,
+     10821,
+     10818,
+     10817,
+     10816,
+     10808,
+     10647
+    ]
+   }
+  },
+  {
+   "name": "U15 AC4 all 30 events semantically explained",
+   "pass": true,
+   "detail": {
+    "on_line_infinite_line_semantics": 20,
+    "point_comp_tie_break_ordering": 8,
+    "derived_cell_boundary_swap": 2,
+    "resolved_semantics": 30,
+    "unresolved": 0
+   }
+  },
+  {
+   "name": "U16 AC4 no production bug found",
+   "pass": true,
+   "detail": {
+    "production_matches_source_contract": true,
+    "independent_reconstruction_deviation_confirmed": true,
+    "production_bug_found": false
+   }
+  },
+  {
+   "name": "U17 AC4 two cell mismatches derived",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U18 AC5 top boundary gap still open",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 AC5 independent recalibration needed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 144 V unresolved preserved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "U22 2 topology pending preserved",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U23 G-AB frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U24 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

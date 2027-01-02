@@ -1,0 +1,97 @@
+{
+ "phase": "M6-59-BW/BW3",
+ "scenarios": {
+  "empty_actual_bu": {
+   "ledger_entries": 0,
+   "gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D01",
+     "D02",
+     "D03",
+     "D04",
+     "D05",
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "actual_bu_ledger_unchanged_empty": true
+  },
+  "complete_fixture": {
+   "ledger_entries": 14,
+   "chain_valid": true,
+   "chain_entries": 11,
+   "lifecycle_state_counts": {
+    "ACTIVE": 11
+   },
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  "supersede_d04_with_dependents": {
+   "ledger_entries": 12,
+   "active_decision_count": 11,
+   "old_d04_status": "SUPERSEDED",
+   "new_d04_status": "ACTIVE",
+   "active_d04_hash": true,
+   "review_required": [
+    "D06",
+    "D07"
+   ],
+   "old_record_retained_immutable": true,
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07"
+    ]
+   }
+  },
+  "reapprove_d06_d07": {
+   "ledger_entries": 14,
+   "chain_valid": true,
+   "lifecycle_state_counts": {
+    "ACTIVE": 11,
+    "SUPERSEDED": 3
+   },
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "review_required": []
+  },
+  "rejection_checks": {
+   "duplicate_without_supersedes_rejected": true,
+   "bad_supersedes_rejected": true,
+   "missing_reviewer_rejected": true,
+   "unknown_dependent_rejected": true
+  },
+  "tamper_check": {
+   "valid": false,
+   "at": 0,
+   "reason": "RECORD_HASH_MISMATCH"
+  }
+ },
+ "provenance": {
+  "authenticity_note": "hash chain valid proves structural integrity only, not owner/reviewer/approval authenticity",
+  "fixture_only": true,
+  "real_owner_decisions_written": 0
+ }
+}

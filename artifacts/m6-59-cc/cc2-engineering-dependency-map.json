@@ -1,0 +1,138 @@
+{
+ "phase": "M6-59-CC/CC2",
+ "work_package_ids": [
+  "EP-A",
+  "EP-B",
+  "EP-C",
+  "EP-D",
+  "EP-E",
+  "EP-F"
+ ],
+ "work_package_edges": [
+  {
+   "edge_id": "WP-EP-A->EP-B",
+   "from": "EP-A",
+   "to": "EP-B",
+   "reason": "EP-B depends on EP-A"
+  },
+  {
+   "edge_id": "WP-EP-A->EP-C",
+   "from": "EP-A",
+   "to": "EP-C",
+   "reason": "EP-C depends on EP-A"
+  },
+  {
+   "edge_id": "WP-EP-B->EP-C",
+   "from": "EP-B",
+   "to": "EP-C",
+   "reason": "EP-C depends on EP-B"
+  },
+  {
+   "edge_id": "WP-EP-A->EP-E",
+   "from": "EP-A",
+   "to": "EP-E",
+   "reason": "EP-E depends on EP-A"
+  },
+  {
+   "edge_id": "WP-EP-D->EP-E",
+   "from": "EP-D",
+   "to": "EP-E",
+   "reason": "EP-E depends on EP-D"
+  },
+  {
+   "edge_id": "WP-EP-E->EP-F",
+   "from": "EP-E",
+   "to": "EP-F",
+   "reason": "EP-F depends on EP-E"
+  }
+ ],
+ "requirement_cross_package_edges": [
+  {
+   "requirement_id": "RD-06",
+   "work_package_id": "EP-B",
+   "depends_on_requirement_id": "RD-01",
+   "depends_on_work_package_id": "EP-A"
+  }
+ ],
+ "external_and_owner_prerequisites": [
+  {
+   "requirement_id": "RB-01",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocks": [
+    "EP-A",
+    "EP-B",
+    "EP-C",
+    "EP-D",
+    "EP-E",
+    "EP-F"
+   ],
+   "reason": "R1 contract approval before production integration"
+  },
+  {
+   "requirement_id": "RD-05",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocks": [
+    "EP-A"
+   ],
+   "reason": "algorithm/migration policy"
+  },
+  {
+   "requirement_id": "RC-01/RC-02",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocks": [
+    "EP-B"
+   ],
+   "reason": "real identity provider/registry"
+  },
+  {
+   "requirement_id": "RD-02/RD-03",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocks": [
+    "EP-A",
+    "EP-B"
+   ],
+   "reason": "key lifecycle/KMS"
+  },
+  {
+   "requirement_id": "RE-04",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocks": [
+    "EP-B"
+   ],
+   "reason": "authorization registry"
+  },
+  {
+   "requirement_id": "RF-01",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocks": [
+    "EP-C"
+   ],
+   "reason": "trusted source registry"
+  },
+  {
+   "requirement_id": "RG-02/RG-04",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "blocks": [
+    "EP-D"
+   ],
+   "reason": "real crash/fsync/backup infrastructure"
+  },
+  {
+   "requirement_id": "RH-02",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "blocks": [
+    "EP-F"
+   ],
+   "reason": "real audit/monitoring platform"
+  }
+ ],
+ "parallel_start_allowed": [
+  "EP-A non-production",
+  "EP-B adapter interfaces/mock",
+  "EP-C validator fixtures",
+  "EP-D journal/snapshot prototype",
+  "EP-E provenance manifest",
+  "EP-F audit schemas"
+ ],
+ "no_production_integration_authorized": true
+}

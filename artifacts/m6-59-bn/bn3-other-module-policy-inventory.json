@@ -1,0 +1,70 @@
+{
+ "phase": "M6-59-BN/BN3",
+ "other_policy_candidates": [
+  {
+   "file": "src/solver/defox/planarize-bruteforce.js",
+   "status": "EXPERIMENTAL_NOT_MAIN_PIPELINE",
+   "anchors": {
+    "line_2": "* planarize-bruteforce —— 暴力（O(n²)）平面图化，替代 DEFOX 的 L_2_V_EV_EL（实验，不接入主流程）",
+    "line_6": "*   P   顶点坐标数组（吸附后的代表点）",
+    "line_13": "*   2. 以 eps 网格 + 并查集吸附（等价类取代表坐标）",
+    "line_77": "// 代表坐标（用簇内第一个）",
+    "line_84": "if (pidx === undefined) { pidx = P.length; P.push([raw[i].x, raw[i].y]); repOf.set(r, pidx); }"
+   },
+   "rule": "union-find cluster representative = first point encountered in cluster (repOf first push)",
+   "scope": "only experimental planarize-bruteforce; planarize-pipeline declares 不接入主流程; not used by DEFOX X.L_2_V_EV_EL Q/AVL path",
+   "relevance_to_defox_survivor": "separate experiment/semantic policy, cannot be used retroactively as Defox winner policy"
+  },
+  {
+   "file": "src/utils/crease-pattern-2d.js",
+   "status": "OPTIONAL_CP_NORMALIZATION_BEHAVIOR",
+   "anchors": {
+    "line_537": "const nearVertexTolerance = options.nearVertexTolerance ?? 0;",
+    "line_559": "// 近邻顶点吸附（options.nearVertexTolerance > 0 时生效）：交点落在已有顶点近邻内 → 直接用该顶点，不新建",
+    "line_560": "const near = nearVertexTolerance > 0 ? findNearestVertex(crossing.point) : -1;",
+    "line_561": "const idx = near >= 0 ? near : findOrAddVertex(crossing.point);"
+   },
+   "rule": "nearVertexTolerance > 0: crossing point snaps to nearest existing/new vertex; default tolerance 0 means no snap",
+   "scope": "crease pattern normalization, not DEFOX Q/AVL; nearest scan behavior (ties resolved by <= to later index)"
+  },
+  {
+   "file": "src/utils/crease-pattern-normalizer.js",
+   "status": "LOCAL_CP_VERTEX_DEDUPE_BEHAVIOR",
+   "anchors": {
+    "line_412": "function dedupeVertices(foldData, epsilon = 1e-9) {",
+    "line_417": "const keyOf = (v) => (Array.isArray(v) ? v : [0, 0, 0])",
+    "line_420": "kept.push(verts[i]);"
+   },
+   "rule": "quantized coordinate key; keeps first vertex seen for each key",
+   "scope": "generator normalization, separate from DEFOX"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "status": "UI_CP_EDITOR_BEHAVIOR",
+   "anchors": {
+    "line_48": "function findVertex(cp, x, y, tol = 1e-9) {",
+    "line_57": "function vertexAt(cp, x, y, tol = 1e-9) {"
+   },
+   "rule": "findVertex returns first vertex within tolerance; else pushes new vertex",
+   "scope": "interactive CP editor, not DEFOX Q/AVL"
+  },
+  {
+   "file": "src/boxpleat/bp/float.js + generalIntersector.js + generalComparators.js + statusBST.js",
+   "status": "SEPARATE_BP_SWEEP_IMPLEMENTATION_BEHAVIOR",
+   "anchors": {
+    "float_line_12": "function epsilonSame(p1, p2, eps = EPSILON) {",
+    "float_line_21": "const floatXyComparator = (a, b) => fixZero(a.x - b.x) || fixZero(a.y - b.y);",
+    "genInt_line_104": "* Note on robustness: floating errors are handled by local epsilon",
+    "genInt_line_106": "* tolerance in the comparators. As epsilon-equality is not transitive, such",
+    "genComp_line_10": "* Ordering: location (left-to-right, bottom-to-top) ->",
+    "genComp_line_21": "a.$key - b.$key;",
+    "status_line_29": "$insert(key, value) {",
+    "status_line_36": "// A linear scan is used so the equivalence check does not depend on the",
+    "status_line_41": "if (this._cmp(a[i].key, key) === 0) {"
+   },
+   "rule": "event/status comparators use location/tiebreak/key; epsilonSame is non-transitive; statusBST overwrites equivalent key linearly; generalIntersector strips subdivisions near endpoints to keep comparator consistent",
+   "scope": "boxpleat BP sweep status queue, distinct from defox Q/AVL point representative selection"
+  }
+ ],
+ "conclusion": "Explicit selection-like rules exist only in other modules/experiments (cluster-first experimental planarization, CP snap/dedupe, BP status overwrite). None is a normative representative-selection policy for Defox Q/AVL survivor/z."
+}

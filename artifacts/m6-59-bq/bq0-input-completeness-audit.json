@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-BQ/BQ0",
+ "bp_fixture_rows": 86,
+ "bp_expected_rows": 86,
+ "bp_schema_declared_fields": [
+  "seq",
+  "survivor_id",
+  "z_id",
+  "survivor_coord",
+  "z_coord",
+  "source_line_ids",
+  "source_exact_x",
+  "component",
+  "pair_key",
+  "event_features"
+ ],
+ "completeness_problems": [],
+ "completeness_all_ok": true,
+ "source_line_ids_valid_all": true,
+ "source_geometry_present_all": true,
+ "bp_no_winner_correct_approved_fields": true,
+ "bp_winner_candidate_null": true,
+ "bn_policy_absent": true,
+ "bm_winner_none": true
+}

@@ -1,0 +1,3948 @@
+{
+ "phase": "M6-59-B/B1",
+ "generated_at_utc": "2026-12-30T00:19:22.589Z",
+ "source": "artifacts/m6-59-a/per-case-metrics.json -> bf_diff.only_in_CF_2_BF_geometry (classification=true-overlap-candidate)",
+ "pairs": [
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     264
+    ],
+    "rebuild_input_face": [
+     153,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      168.9824864445774,
+      58.65471463369449
+     ],
+     [
+      239.69746774031427,
+      136.951077971754
+     ],
+     [
+      172.995654043677,
+      51.73413042269487
+     ]
+    ],
+    "b": [
+     [
+      224.82072281138227,
+      60.018207883419684
+     ],
+     [
+      194.41149028553903,
+      80.65524033661802
+     ],
+     [
+      194.41009529310583,
+      80.64838074507688
+     ],
+     [
+      192.81721321900486,
+      72.81570714674484
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.0070559666404095564,
+   "source_method": "convex-clip",
+   "independent_geometry": {
+    "areaA": 401.80270575602026,
+    "areaB": 135.64766761318606,
+    "minArea": 135.64766761318606,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": true,
+    "convexB": true,
+    "method": "convex-clip",
+    "intersection_area": 0.9571254175280046,
+    "ratio": 0.0070559666404095564,
+    "intersection_polygons": [
+     [
+      [
+       194.41149028553903,
+       80.65524033661801
+      ],
+      [
+       195.20927793219744,
+       80.11382681883657
+      ],
+      [
+       193.9827063856204,
+       78.54678272577476
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     8797,
+     11031,
+     14011,
+     16884
+    ],
+    "CF_shared_cell_count": 4,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 21897,
+    "BF_count": 21894
+   },
+   "shared_cell_details": [
+    {
+     "cell": 8797,
+     "polygon": [
+      [
+       193.98270638561493,
+       78.54678272576774
+      ],
+      [
+       194.2771037310627,
+       78.92289908235895
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.0617276045529,
+       78.93535349654047
+      ]
+     ],
+     "area": 0.049611004972575756,
+     "CF": [
+      132,
+      138,
+      160,
+      224,
+      228,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 11031,
+     "polygon": [
+      [
+       194.2771037310627,
+       78.92289908235895
+      ],
+      [
+       194.36620286043836,
+       79.03673040738414
+      ],
+      [
+       194.19173012366156,
+       79.10321712391354
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ]
+     ],
+     "area": 0.0245041574789866,
+     "CF": [
+      132,
+      138,
+      160,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 14011,
+     "polygon": [
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.19173012366156,
+       79.10321712391354
+      ],
+      [
+       194.10275985151057,
+       79.13712122476807
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.00818710983821802,
+     "CF": [
+      132,
+      159,
+      160,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 16884,
+     "polygon": [
+      [
+       194.0617276045529,
+       78.93535349654047
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.0014841357260593213,
+     "CF": [
+      132,
+      159,
+      160,
+      224,
+      228,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     8797,
+     11031,
+     14011,
+     16884
+    ],
+    "cells": [
+     {
+      "cell": 8797,
+      "cell_area": 0.049611004972575756,
+      "parent": 16884,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 16884,
+       "seg": 33691,
+       "SP": [
+        16779,
+        16792
+       ],
+       "sf": [
+        138,
+        159
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        138,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 11031,
+      "cell_area": 0.0245041574789866,
+      "parent": 14011,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 14011,
+       "seg": 33718,
+       "SP": [
+        16792,
+        16812
+       ],
+       "sf": [
+        138,
+        159
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        138,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 14011,
+      "cell_area": 0.00818710983821802,
+      "parent": 2237,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 2237,
+       "seg": 33757,
+       "SP": [
+        16812,
+        16816
+       ],
+       "sf": [
+        245,
+        250
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        262,
+        263
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     },
+     {
+      "cell": 16884,
+      "cell_area": 0.0014841357260593213,
+      "parent": 14011,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 14011,
+       "seg": 33717,
+       "SP": [
+        16792,
+        16797
+       ],
+       "sf": [
+        228,
+        224
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    265
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     265
+    ],
+    "rebuild_input_face": [
+     153,
+     310
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      168.9824864445774,
+      58.65471463369449
+     ],
+     [
+      239.69746774031427,
+      136.951077971754
+     ],
+     [
+      172.995654043677,
+      51.73413042269487
+     ]
+    ],
+    "b": [
+     [
+      194.41149028553903,
+      80.65524033661802
+     ],
+     [
+      212.38326214643337,
+      64.75480587148574
+     ],
+     [
+      192.81721321900486,
+      72.81570714674484
+     ],
+     [
+      194.41009529310583,
+      80.64838074507688
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.010801116232465427,
+   "source_method": "convex-clip",
+   "independent_geometry": {
+    "areaA": 401.80270575602026,
+    "areaB": 83.11999999999989,
+    "minArea": 83.11999999999989,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": true,
+    "convexB": true,
+    "method": "convex-clip",
+    "intersection_area": 0.8977887812425251,
+    "ratio": 0.010801116232465427,
+    "intersection_polygons": [
+     [
+      [
+       194.41149028553903,
+       80.65524033661802
+      ],
+      [
+       195.13323708278432,
+       80.01667849981943
+      ],
+      [
+       193.982706385615,
+       78.54678272576788
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     8797,
+     9628,
+     11031,
+     11556,
+     14011,
+     16884,
+     19545
+    ],
+    "CF_shared_cell_count": 7,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 21897,
+    "BF_count": 21894
+   },
+   "shared_cell_details": [
+    {
+     "cell": 8797,
+     "polygon": [
+      [
+       193.98270638561493,
+       78.54678272576774
+      ],
+      [
+       194.2771037310627,
+       78.92289908235895
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.0617276045529,
+       78.93535349654047
+      ]
+     ],
+     "area": 0.049611004972575756,
+     "CF": [
+      132,
+      138,
+      160,
+      224,
+      228,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 9628,
+     "polygon": [
+      [
+       194.99433677868723,
+       80.13956984530783
+      ],
+      [
+       195.0553179483836,
+       80.21831078369016
+      ],
+      [
+       194.41340279153096,
+       80.65394242657717
+      ],
+      [
+       194.41321883078297,
+       80.65371101729048
+      ]
+     ],
+     "area": 0.03866969341743243,
+     "CF": [
+      132,
+      159,
+      160,
+      262,
+      265
+     ]
+    },
+    {
+     "cell": 11031,
+     "polygon": [
+      [
+       194.2771037310627,
+       78.92289908235895
+      ],
+      [
+       194.36620286043836,
+       79.03673040738414
+      ],
+      [
+       194.19173012366156,
+       79.10321712391354
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ]
+     ],
+     "area": 0.0245041574789866,
+     "CF": [
+      132,
+      138,
+      160,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 11556,
+     "polygon": [
+      [
+       195.13323708387318,
+       80.01667850121048
+      ],
+      [
+       195.20927793219738,
+       80.11382681883642
+      ],
+      [
+       195.0553179483836,
+       80.21831078369016
+      ],
+      [
+       194.99433677868723,
+       80.13956984530783
+      ]
+     ],
+     "area": 0.02066660050604696,
+     "CF": [
+      132,
+      138,
+      160,
+      262,
+      265
+     ]
+    },
+    {
+     "cell": 14011,
+     "polygon": [
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.19173012366156,
+       79.10321712391354
+      ],
+      [
+       194.10275985151057,
+       79.13712122476807
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.00818710983821802,
+     "CF": [
+      132,
+      159,
+      160,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 16884,
+     "polygon": [
+      [
+       194.0617276045529,
+       78.93535349654047
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.0014841357260593213,
+     "CF": [
+      132,
+      159,
+      160,
+      224,
+      228,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 19545,
+     "polygon": [
+      [
+       194.41321883078297,
+       80.65371101729048
+      ],
+      [
+       194.41340279153096,
+       80.65394242657717
+      ],
+      [
+       194.4114902969634,
+       80.65524032886476
+      ]
+     ],
+     "area": 3.4066579246427864e-7,
+     "CF": [
+      132,
+      262,
+      265
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     8797,
+     9628,
+     11031,
+     11556,
+     14011,
+     16884,
+     19545
+    ],
+    "cells": [
+     {
+      "cell": 8797,
+      "cell_area": 0.049611004972575756,
+      "parent": 16884,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 16884,
+       "seg": 33691,
+       "SP": [
+        16779,
+        16792
+       ],
+       "sf": [
+        138,
+        159
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        138,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 9628,
+      "cell_area": 0.03866969341743243,
+      "parent": 19545,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 19545,
+       "seg": 34117,
+       "SP": [
+        16994,
+        16995
+       ],
+       "sf": [
+        160,
+        159
+       ],
+       "Fi": [
+        132,
+        262,
+        265
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        262,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 11031,
+      "cell_area": 0.0245041574789866,
+      "parent": 14011,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 14011,
+       "seg": 33718,
+       "SP": [
+        16792,
+        16812
+       ],
+       "sf": [
+        138,
+        159
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        138,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 11556,
+      "cell_area": 0.02066660050604696,
+      "parent": 9628,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 9628,
+       "seg": 33985,
+       "SP": [
+        16928,
+        16940
+       ],
+       "sf": [
+        138,
+        159
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        262,
+        265
+       ],
+       "Fj": [
+        132,
+        138,
+        160,
+        262,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 14011,
+      "cell_area": 0.00818710983821802,
+      "parent": 2237,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 2237,
+       "seg": 33757,
+       "SP": [
+        16812,
+        16816
+       ],
+       "sf": [
+        245,
+        250
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        262,
+        263
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     },
+     {
+      "cell": 16884,
+      "cell_area": 0.0014841357260593213,
+      "parent": 14011,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 14011,
+       "seg": 33717,
+       "SP": [
+        16792,
+        16797
+       ],
+       "sf": [
+        228,
+        224
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 19545,
+      "cell_area": 3.4066579246427864e-7,
+      "parent": 988,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 988,
+       "seg": 34119,
+       "SP": [
+        16995,
+        16996
+       ],
+       "sf": [
+        262,
+        264
+       ],
+       "Fi": [
+        132
+       ],
+       "Fj": [
+        132,
+        262,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    159,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     159,
+     264
+    ],
+    "rebuild_input_face": [
+     174,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      172.995654043677,
+      51.73413042269487
+     ],
+     [
+      232.37920314504177,
+      128.4121673314272
+     ],
+     [
+      176.9515922359251,
+      58.68825046182479
+     ]
+    ],
+    "b": [
+     [
+      224.82072281138227,
+      60.018207883419684
+     ],
+     [
+      194.41149028553903,
+      80.65524033661802
+     ],
+     [
+      194.41009529310583,
+      80.64838074507688
+     ],
+     [
+      192.81721321900486,
+      72.81570714674484
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.011494653426532393,
+   "source_method": "convex-clip",
+   "independent_geometry": {
+    "areaA": 54.813377043296896,
+    "areaB": 135.64766761318606,
+    "minArea": 54.813377043296896,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": true,
+    "convexB": true,
+    "method": "convex-clip",
+    "intersection_area": 0.6300607722505447,
+    "ratio": 0.011494653426532393,
+    "intersection_polygons": [
+     [
+      [
+       194.0617276045575,
+       78.93535349654684
+      ],
+      [
+       195.05531794838345,
+       80.21831078369046
+      ],
+      [
+       194.41340279153104,
+       80.65394242657734
+      ],
+      [
+       194.41047817009755,
+       80.65026346480431
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 4,
+     "proper_crossings": 4,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.001": {
+     "raw_proper_crossings": 4,
+     "proper_crossings": 4,
+     "endpoint_touches": 1,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0
+    },
+    "0.01": {
+     "raw_proper_crossings": 4,
+     "proper_crossings": 2,
+     "endpoint_touches": 3,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0
+    },
+    "0.1": {
+     "raw_proper_crossings": 4,
+     "proper_crossings": 2,
+     "endpoint_touches": 3,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     14011,
+     16884
+    ],
+    "CF_shared_cell_count": 2,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 21897,
+    "BF_count": 21894
+   },
+   "shared_cell_details": [
+    {
+     "cell": 14011,
+     "polygon": [
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.19173012366156,
+       79.10321712391354
+      ],
+      [
+       194.10275985151057,
+       79.13712122476807
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.00818710983821802,
+     "CF": [
+      132,
+      159,
+      160,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    },
+    {
+     "cell": 16884,
+     "polygon": [
+      [
+       194.0617276045529,
+       78.93535349654047
+      ],
+      [
+       194.11180061528054,
+       79.00000945299317
+      ],
+      [
+       194.0780756024087,
+       79.01574145072284
+      ]
+     ],
+     "area": 0.0014841357260593213,
+     "CF": [
+      132,
+      159,
+      160,
+      224,
+      228,
+      245,
+      250,
+      262,
+      263,
+      264,
+      265
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     14011,
+     16884
+    ],
+    "cells": [
+     {
+      "cell": 14011,
+      "cell_area": 0.00818710983821802,
+      "parent": 2237,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 2237,
+       "seg": 33757,
+       "SP": [
+        16812,
+        16816
+       ],
+       "sf": [
+        245,
+        250
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        262,
+        263
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     },
+     {
+      "cell": 16884,
+      "cell_area": 0.0014841357260593213,
+      "parent": 14011,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 14011,
+       "seg": 33717,
+       "SP": [
+        16792,
+        16797
+       ],
+       "sf": [
+        228,
+        224
+       ],
+       "Fi": [
+        132,
+        159,
+        160,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "Fj": [
+        132,
+        159,
+        160,
+        224,
+        228,
+        245,
+        250,
+        262,
+        263,
+        264,
+        265
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    28,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     28,
+     312
+    ],
+    "rebuild_input_face": [
+     145,
+     8
+    ],
+    "original_fix84_face": [
+     8,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      124.03032631950776,
+      1762.744503167585
+     ],
+     [
+      163.8050040005915,
+      1618.1140256900978
+     ],
+     [
+      300,
+      1600
+     ],
+     [
+      214.05686655920252,
+      1712.3110760983852
+     ],
+     [
+      164.49331417440683,
+      1718.9030617627823
+     ],
+     [
+      114.92976178961115,
+      1725.495047427179
+     ]
+    ],
+    "b": [
+     [
+      158.58551513090757,
+      1698.6059163549814
+     ],
+     [
+      140.73444406664376,
+      1716.1084665079907
+     ],
+     [
+      195.99872579256368,
+      1756.3194648328767
+     ],
+     [
+      228.5957157429445,
+      1770.0102006120367
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.2711834730016398,
+   "source_method": "sampling-64",
+   "independent_geometry": {
+    "areaA": 10470.813171865302,
+    "areaB": 1527.074414578252,
+    "minArea": 1527.074414578252,
+    "simpleA": false,
+    "simpleB": true,
+    "convexA": false,
+    "convexB": true,
+    "method": "sampling-256/512 (non-simple)",
+    "intersection_area": 413.3219559381329,
+    "ratio": 0.2706626160404137,
+    "intersection_polygons": [],
+    "ambiguous": false,
+    "sampling": {
+     "n256": {
+      "area": 413.2574650727969,
+      "ratio": 0.2706203843949088,
+      "hits": 4806
+     },
+     "n512": {
+      "area": 413.3219559381329,
+      "ratio": 0.2706626160404137,
+      "hits": 19227
+     }
+    },
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     1558
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 14091,
+    "BF_count": 14088
+   },
+   "shared_cell_details": [
+    {
+     "cell": 1558,
+     "polygon": [
+      [
+       158.58551513090757,
+       1698.6059163549814
+      ],
+      [
+       159.95238095238102,
+       1700.0000000000005
+      ],
+      [
+       157.16367168528382,
+       1700.0000000000005
+      ]
+     ],
+     "area": 1.9438469899760094,
+     "CF": [
+      2,
+      3,
+      5,
+      6,
+      12,
+      13,
+      14,
+      15,
+      16,
+      28,
+      29,
+      36,
+      44,
+      45,
+      51,
+      61,
+      69,
+      85,
+      105,
+      112,
+      153,
+      154,
+      156,
+      196,
+      240,
+      312
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     1558
+    ],
+    "cells": [
+     {
+      "cell": 1558,
+      "cell_area": 1.9438469899760094,
+      "parent": 420,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 420,
+       "seg": 2948,
+       "SP": [
+        1410,
+        1411
+       ],
+       "sf": [
+        156,
+        154,
+        6,
+        85,
+        36,
+        29,
+        10,
+        112,
+        44,
+        2,
+        3,
+        45,
+        10,
+        5,
+        196,
+        105,
+        153,
+        69
+       ],
+       "Fi": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        51,
+        240,
+        312
+       ],
+       "Fj": [
+        2,
+        3,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16,
+        28,
+        29,
+        36,
+        44,
+        45,
+        51,
+        61,
+        69,
+        85,
+        105,
+        112,
+        153,
+        154,
+        156,
+        196,
+        240,
+        312
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    51,
+    61
+   ],
+   "face_ids": {
+    "defox_fv": [
+     51,
+     61
+    ],
+    "rebuild_input_face": [
+     7,
+     61
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      87.18123087385224,
+      1768.6161169670183
+     ],
+     [
+      158.58551513090757,
+      1698.6059163549814
+     ],
+     [
+      228.5957157429445,
+      1770.0102006120367
+     ],
+     [
+      192.89357361441677,
+      1805.0153009180551
+     ],
+     [
+      157.19143148588907,
+      1840.0204012240736
+     ]
+    ],
+    "b": [
+     [
+      200.87289523040843,
+      1613.1839713287939
+     ],
+     [
+      101.7457904608171,
+      1626.367942657588
+     ],
+     [
+      114.92976178961115,
+      1725.495047427179
+     ],
+     [
+      164.49331417440683,
+      1718.9030617627823
+     ],
+     [
+      214.05686655920252,
+      1712.3110760983852
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.045500981693438435,
+   "source_method": "convex-clip",
+   "independent_geometry": {
+    "areaA": 9999.999999999985,
+    "areaB": 10000,
+    "minArea": 9999.999999999985,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": true,
+    "convexB": true,
+    "method": "convex-clip",
+    "intersection_area": 455.0098169343837,
+    "ratio": 0.045500981693438435,
+    "intersection_polygons": [
+     [
+      [
+       162.94829620768417,
+       1719.1085501871955
+      ],
+      [
+       133.70823416764196,
+       1722.99749802325
+      ],
+      [
+       158.58551513090757,
+       1698.6059163549814
+      ],
+      [
+       176.872135274371,
+       1717.2566702652646
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 1
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     1508,
+     1558
+    ],
+    "CF_shared_cell_count": 2,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 14091,
+    "BF_count": 14088
+   },
+   "shared_cell_details": [
+    {
+     "cell": 1508,
+     "polygon": [
+      [
+       137.64728584407274,
+       1722.4736015119438
+      ],
+      [
+       134.4397586837672,
+       1724.893255567697
+      ],
+      [
+       135.0086743918739,
+       1722.8245386024046
+      ]
+     ],
+     "area": 2.629443326339242,
+     "CF": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      28,
+      51,
+      61
+     ]
+    },
+    {
+     "cell": 1558,
+     "polygon": [
+      [
+       158.58551513090757,
+       1698.6059163549814
+      ],
+      [
+       159.95238095238102,
+       1700.0000000000005
+      ],
+      [
+       157.16367168528382,
+       1700.0000000000005
+      ]
+     ],
+     "area": 1.9438469899760094,
+     "CF": [
+      2,
+      3,
+      5,
+      6,
+      12,
+      13,
+      14,
+      15,
+      16,
+      28,
+      29,
+      36,
+      44,
+      45,
+      51,
+      61,
+      69,
+      85,
+      105,
+      112,
+      153,
+      154,
+      156,
+      196,
+      240,
+      312
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     1508,
+     1558
+    ],
+    "cells": [
+     {
+      "cell": 1508,
+      "cell_area": 2.629443326339242,
+      "parent": 19,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 19,
+       "seg": 3078,
+       "SP": [
+        1475,
+        1483
+       ],
+       "sf": [
+        27,
+        11
+       ],
+       "Fi": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        27,
+        51
+       ],
+       "Fj": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        28,
+        51,
+        61
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     },
+     {
+      "cell": 1558,
+      "cell_area": 1.9438469899760094,
+      "parent": 420,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 420,
+       "seg": 2948,
+       "SP": [
+        1410,
+        1411
+       ],
+       "sf": [
+        156,
+        154,
+        6,
+        85,
+        36,
+        29,
+        10,
+        112,
+        44,
+        2,
+        3,
+        45,
+        10,
+        5,
+        196,
+        105,
+        153,
+        69
+       ],
+       "Fi": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        51,
+        240,
+        312
+       ],
+       "Fj": [
+        2,
+        3,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16,
+        28,
+        29,
+        36,
+        44,
+        45,
+        51,
+        61,
+        69,
+        85,
+        105,
+        112,
+        153,
+        154,
+        156,
+        196,
+        240,
+        312
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    61,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     61,
+     312
+    ],
+    "rebuild_input_face": [
+     61,
+     8
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      200.87289523040843,
+      1613.1839713287939
+     ],
+     [
+      101.7457904608171,
+      1626.367942657588
+     ],
+     [
+      114.92976178961115,
+      1725.495047427179
+     ],
+     [
+      164.49331417440683,
+      1718.9030617627823
+     ],
+     [
+      214.05686655920252,
+      1712.3110760983852
+     ]
+    ],
+    "b": [
+     [
+      158.58551513090757,
+      1698.6059163549814
+     ],
+     [
+      140.73444406664376,
+      1716.1084665079907
+     ],
+     [
+      195.99872579256368,
+      1756.3194648328767
+     ],
+     [
+      228.5957157429445,
+      1770.0102006120367
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.27077351482799883,
+   "source_method": "convex-clip",
+   "independent_geometry": {
+    "areaA": 10000,
+    "areaB": 1527.074414578252,
+    "minArea": 1527.074414578252,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": true,
+    "convexB": true,
+    "method": "convex-clip",
+    "intersection_area": 413.4913066392619,
+    "ratio": 0.27077351482799883,
+    "intersection_polygons": [
+     [
+      [
+       158.58551513090757,
+       1698.6059163549814
+      ],
+      [
+       140.73444406664376,
+       1716.1084665079907
+      ],
+      [
+       147.65339334749385,
+       1721.1427825119883
+      ],
+      [
+       164.49331417440683,
+       1718.9030617627823
+      ],
+      [
+       176.872135274371,
+       1717.2566702652646
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     1558
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 14091,
+    "BF_count": 14088
+   },
+   "shared_cell_details": [
+    {
+     "cell": 1558,
+     "polygon": [
+      [
+       158.58551513090757,
+       1698.6059163549814
+      ],
+      [
+       159.95238095238102,
+       1700.0000000000005
+      ],
+      [
+       157.16367168528382,
+       1700.0000000000005
+      ]
+     ],
+     "area": 1.9438469899760094,
+     "CF": [
+      2,
+      3,
+      5,
+      6,
+      12,
+      13,
+      14,
+      15,
+      16,
+      28,
+      29,
+      36,
+      44,
+      45,
+      51,
+      61,
+      69,
+      85,
+      105,
+      112,
+      153,
+      154,
+      156,
+      196,
+      240,
+      312
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     1558
+    ],
+    "cells": [
+     {
+      "cell": 1558,
+      "cell_area": 1.9438469899760094,
+      "parent": 420,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 420,
+       "seg": 2948,
+       "SP": [
+        1410,
+        1411
+       ],
+       "sf": [
+        156,
+        154,
+        6,
+        85,
+        36,
+        29,
+        10,
+        112,
+        44,
+        2,
+        3,
+        45,
+        10,
+        5,
+        196,
+        105,
+        153,
+        69
+       ],
+       "Fi": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        51,
+        240,
+        312
+       ],
+       "Fj": [
+        2,
+        3,
+        5,
+        6,
+        12,
+        13,
+        14,
+        15,
+        16,
+        28,
+        29,
+        36,
+        44,
+        45,
+        51,
+        61,
+        69,
+        85,
+        105,
+        112,
+        153,
+        154,
+        156,
+        196,
+        240,
+        312
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    94,
+    121
+   ],
+   "face_ids": {
+    "defox_fv": [
+     94,
+     121
+    ],
+    "rebuild_input_face": [
+     92,
+     116
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      8868.44782598227,
+      9433.111536291111
+     ],
+     [
+      8663.01028592258,
+      8657.76438330021
+     ],
+     [
+      8301.77836598742,
+      9282.61168678339
+     ],
+     [
+      8868.428423167843,
+      9432.707365260234
+     ]
+    ],
+    "b": [
+     [
+      8302.723104483493,
+      8655.933834844558
+     ],
+     [
+      8646.65659238278,
+      8671.699662904079
+     ],
+     [
+      8588.811379428767,
+      8847.699821604485
+     ],
+     [
+      8588.476352115376,
+      8847.589002099003
+     ],
+     [
+      8486.975519630118,
+      8814.0148079581
+     ],
+     [
+      8465.173800503857,
+      8709.236261735507
+     ],
+     [
+      8399.60221778979,
+      8394.100786835628
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.6110406970172062,
+   "source_method": "sampling-64",
+   "independent_geometry": {
+    "areaA": 204110.56118625402,
+    "areaB": 3888.9884319379926,
+    "minArea": 3888.9884319379926,
+    "simpleA": false,
+    "simpleB": false,
+    "convexA": false,
+    "convexB": false,
+    "method": "sampling-256/512 (non-simple)",
+    "intersection_area": 2365.3655913112057,
+    "ratio": 0.6082212978279489,
+    "intersection_polygons": [],
+    "ambiguous": false,
+    "sampling": {
+     "n256": {
+      "area": 2365.3655913112057,
+      "ratio": 0.6082212978279489,
+      "hits": 2373
+     },
+     "n512": {
+      "area": 2365.3655913112057,
+      "ratio": 0.6082212978279489,
+      "hits": 9492
+     }
+    },
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     906,
+     962,
+     1014,
+     1058,
+     2230,
+     2265,
+     2341,
+     5232
+    ],
+    "CF_shared_cell_count": 8,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 16401,
+    "BF_count": 16383
+   },
+   "shared_cell_details": [
+    {
+     "cell": 906,
+     "polygon": [
+      [
+       8604.328438140596,
+       8759.270347547703
+      ],
+      [
+       8616.714490257518,
+       8762.801665243647
+      ],
+      [
+       8605.954303730854,
+       8795.540667135541
+      ],
+      [
+       8587.457909617606,
+       8788.452442689846
+      ]
+     ],
+     "area": 551.4251231253147,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      147
+     ]
+    },
+    {
+     "cell": 962,
+     "polygon": [
+      [
+       8587.457909617606,
+       8788.452442689846
+      ],
+      [
+       8605.954303730854,
+       8795.540667135541
+      ],
+      [
+       8597.26241999745,
+       8821.986639729692
+      ],
+      [
+       8579.169927090246,
+       8802.78872707597
+      ]
+     ],
+     "area": 484.62812139093876,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      147,
+      161
+     ]
+    },
+    {
+     "cell": 1014,
+     "polygon": [
+      [
+       8579.169927090246,
+       8802.78872707597
+      ],
+      [
+       8597.26241999745,
+       8821.986639729692
+      ],
+      [
+       8594.42257972199,
+       8830.627153155796
+      ],
+      [
+       8579.722423241516,
+       8831.047246988457
+      ],
+      [
+       8576.391366782454,
+       8829.153896702646
+      ],
+      [
+       8572.515903749148,
+       8814.298641655902
+      ]
+     ],
+     "area": 431.5111585557461,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      147,
+      161,
+      163,
+      179
+     ]
+    },
+    {
+     "cell": 1058,
+     "polygon": [
+      [
+       8635.72393048354,
+       8704.963439300125
+      ],
+      [
+       8616.714490257518,
+       8762.801665243647
+      ],
+      [
+       8604.328438140596,
+       8759.270347547703
+      ]
+     ],
+     "area": 391.7578267753124,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      79,
+      82,
+      86,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132
+     ]
+    },
+    {
+     "cell": 2230,
+     "polygon": [
+      [
+       8567.010428908356,
+       8823.821834150302
+      ],
+      [
+       8576.391366782454,
+       8829.153896702646
+      ],
+      [
+       8576.90630223418,
+       8831.127724707776
+      ],
+      [
+       8562.549616688188,
+       8831.538002997217
+      ]
+     ],
+     "area": 62.35956259816885,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      133,
+      135,
+      147,
+      161,
+      166,
+      179
+     ]
+    },
+    {
+     "cell": 2265,
+     "polygon": [
+      [
+       8572.515903749148,
+       8814.298641655902
+      ],
+      [
+       8576.391366782454,
+       8829.153896702646
+      ],
+      [
+       8567.010428908356,
+       8823.821834150302
+      ]
+     ],
+     "area": 59.34600668400526,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      135,
+      147,
+      161,
+      163,
+      166,
+      179
+     ]
+    },
+    {
+     "cell": 2341,
+     "polygon": [
+      [
+       8594.42257972199,
+       8830.627153155796
+      ],
+      [
+       8591.992347708665,
+       8838.021390261707
+      ],
+      [
+       8579.722423241516,
+       8831.047246988457
+      ]
+     ],
+     "area": 53.837758518755436,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      125,
+      132,
+      134,
+      147,
+      161,
+      163,
+      179
+     ]
+    },
+    {
+     "cell": 5232,
+     "polygon": [
+      [
+       8576.391366782454,
+       8829.153896702646
+      ],
+      [
+       8579.722423241516,
+       8831.047246988457
+      ],
+      [
+       8576.90630223418,
+       8831.127724707776
+      ]
+     ],
+     "area": 2.799989677965641,
+     "CF": [
+      2,
+      3,
+      20,
+      23,
+      26,
+      28,
+      33,
+      35,
+      41,
+      67,
+      68,
+      69,
+      71,
+      73,
+      76,
+      77,
+      79,
+      82,
+      86,
+      87,
+      89,
+      90,
+      94,
+      97,
+      109,
+      121,
+      132,
+      133,
+      147,
+      161,
+      179
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     906,
+     962,
+     1014,
+     1058,
+     2230,
+     2265,
+     2341,
+     5232
+    ],
+    "cells": [
+     {
+      "cell": 906,
+      "cell_area": 551.4251231253147,
+      "parent": 962,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 962,
+       "seg": 5179,
+       "SP": [
+        2572,
+        2594
+       ],
+       "sf": [
+        77,
+        161
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147,
+        161
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 962,
+      "cell_area": 484.62812139093876,
+      "parent": 1014,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 1014,
+       "seg": 5294,
+       "SP": [
+        2629,
+        2700
+       ],
+       "sf": [
+        179,
+        163
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147,
+        161,
+        163,
+        179
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147,
+        161
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 1014,
+      "cell_area": 431.5111585557461,
+      "parent": 5232,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 5232,
+       "seg": 5550,
+       "SP": [
+        2758,
+        2772
+       ],
+       "sf": [
+        163,
+        133
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        133,
+        147,
+        161,
+        179
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147,
+        161,
+        163,
+        179
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 1058,
+      "cell_area": 391.7578267753124,
+      "parent": 906,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 906,
+       "seg": 4923,
+       "SP": [
+        2443,
+        2462
+       ],
+       "sf": [
+        147,
+        87
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        147
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        79,
+        82,
+        86,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 2230,
+      "cell_area": 62.35956259816885,
+      "parent": 5232,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 5232,
+       "seg": 5551,
+       "SP": [
+        2758,
+        2774
+       ],
+       "sf": [
+        166,
+        135
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        133,
+        147,
+        161,
+        179
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        133,
+        135,
+        147,
+        161,
+        166,
+        179
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 2265,
+      "cell_area": 59.34600668400526,
+      "parent": 2230,
+      "reason": "both_faces_already_in_parent_CF",
+      "details": {
+       "parent": 2230,
+       "seg": 5461,
+       "SP": [
+        2714,
+        2758
+       ],
+       "sf": [
+        163,
+        133
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        133,
+        135,
+        147,
+        161,
+        166,
+        179
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        135,
+        147,
+        161,
+        163,
+        166,
+        179
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "both_faces_already_in_parent_CF"
+      }
+     },
+     {
+      "cell": 2341,
+      "cell_area": 53.837758518755436,
+      "parent": 1316,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 1316,
+       "seg": 5579,
+       "SP": [
+        2772,
+        2880
+       ],
+       "sf": [
+        163,
+        133
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        125,
+        132,
+        133,
+        134,
+        147,
+        161,
+        179,
+        209
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        125,
+        132,
+        134,
+        147,
+        161,
+        163,
+        179
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     },
+     {
+      "cell": 5232,
+      "cell_area": 2.799989677965641,
+      "parent": 1316,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 1316,
+       "seg": 5578,
+       "SP": [
+        2772,
+        2774
+       ],
+       "sf": [
+        125,
+        134
+       ],
+       "Fi": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        125,
+        132,
+        133,
+        134,
+        147,
+        161,
+        179,
+        209
+       ],
+       "Fj": [
+        2,
+        3,
+        20,
+        23,
+        26,
+        28,
+        33,
+        35,
+        41,
+        67,
+        68,
+        69,
+        71,
+        73,
+        76,
+        77,
+        79,
+        82,
+        86,
+        87,
+        89,
+        90,
+        94,
+        97,
+        109,
+        121,
+        132,
+        133,
+        147,
+        161,
+        179
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    221
+   ],
+   "face_ids": {
+    "defox_fv": [
+     183,
+     221
+    ],
+    "rebuild_input_face": [
+     220,
+     231
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "polygons": {
+    "a": [
+     [
+      8254.838560768543,
+      8491.624638139323
+     ],
+     [
+      8170.605042788229,
+      8537.42545089041
+     ],
+     [
+      8183.022029860318,
+      8559.759694375507
+     ],
+     [
+      7161.545287745238,
+      9176.622567161901
+     ],
+     [
+      7118.4048100618165,
+      9211.909076446918
+     ],
+     [
+      8447.77182018905,
+      8496.699813937206
+     ]
+    ],
+    "b": [
+     [
+      7125.699028567566,
+      9169.981210361317
+     ],
+     [
+      7194.686226288225,
+      9098.783741990857
+     ],
+     [
+      7244.407979135484,
+      9097.919280426604
+     ],
+     [
+      7244.346633913075,
+      9126.78095461165
+     ],
+     [
+      7220.062195830309,
+      9141.281508635697
+     ],
+     [
+      7145.994659677875,
+      9185.508198409043
+     ]
+    ]
+   },
+   "source_bf_diff_ratio": 0.0005276855417012133,
+   "source_method": "sampling-64",
+   "independent_geometry": {
+    "areaA": 65457.183560643345,
+    "areaB": 4810.580474238843,
+    "minArea": 4810.580474238843,
+    "simpleA": true,
+    "simpleB": true,
+    "convexA": false,
+    "convexB": false,
+    "method": "triangulation+convex-clip",
+    "intersection_area": 1.9248347617685795,
+    "ratio": 0.00040012525974282505,
+    "intersection_polygons": [
+     [
+      [
+       7244.346633913075,
+       9126.78095461165
+      ],
+      [
+       7220.518647198417,
+       9141.008955583407
+      ],
+      [
+       7244.346977745526,
+       9126.619188465893
+      ]
+     ]
+    ],
+    "ambiguous": false,
+    "classification": "true-overlap-candidate"
+   },
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 1,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 1,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    }
+   },
+   "membership": {
+    "in_CF_shared_cells": [
+     10994
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "BF_cell_count": 16401,
+    "BF_count": 16383
+   },
+   "shared_cell_details": [
+    {
+     "cell": 10994,
+     "polygon": [
+      [
+       7244.347911892776,
+       9126.618624340694
+      ],
+      [
+       7244.346633913075,
+       9126.78095461165
+      ],
+      [
+       7244.346977745531,
+       9126.619188465875
+      ]
+     ],
+     "area": 0.00007546320557594299,
+     "CF": [
+      0,
+      12,
+      30,
+      32,
+      33,
+      42,
+      43,
+      44,
+      66,
+      115,
+      117,
+      118,
+      122,
+      128,
+      130,
+      131,
+      136,
+      137,
+      143,
+      165,
+      170,
+      173,
+      175,
+      180,
+      182,
+      183,
+      184,
+      191,
+      196,
+      211,
+      215,
+      216,
+      219,
+      221,
+      223,
+      224,
+      227,
+      229,
+      236,
+      243,
+      254,
+      276,
+      286,
+      291,
+      295,
+      300
+     ]
+    }
+   ],
+   "bfs_miss_trace": {
+    "sharedCells": [
+     10994
+    ],
+    "cells": [
+     {
+      "cell": 10994,
+      "cell_area": 0.00007546320557594299,
+      "parent": 2425,
+      "reason": "one_face_in_parent_and_other_not_new_in_SF_map",
+      "details": {
+       "parent": 2425,
+       "seg": 19437,
+       "SP": [
+        9739,
+        9745
+       ],
+       "sf": [
+        286,
+        233
+       ],
+       "Fi": [
+        0,
+        12,
+        30,
+        32,
+        33,
+        42,
+        43,
+        44,
+        66,
+        115,
+        117,
+        118,
+        122,
+        128,
+        130,
+        131,
+        136,
+        137,
+        143,
+        165,
+        170,
+        173,
+        175,
+        180,
+        182,
+        183,
+        184,
+        191,
+        196,
+        211,
+        215,
+        216,
+        219,
+        223,
+        224,
+        227,
+        229,
+        236,
+        243,
+        254,
+        276,
+        291,
+        295,
+        300
+       ],
+       "Fj": [
+        0,
+        12,
+        30,
+        32,
+        33,
+        42,
+        43,
+        44,
+        66,
+        115,
+        117,
+        118,
+        122,
+        128,
+        130,
+        131,
+        136,
+        137,
+        143,
+        165,
+        170,
+        173,
+        175,
+        180,
+        182,
+        183,
+        184,
+        191,
+        196,
+        211,
+        215,
+        216,
+        219,
+        221,
+        223,
+        224,
+        227,
+        229,
+        236,
+        243,
+        254,
+        276,
+        286,
+        291,
+        295,
+        300
+       ],
+       "aNew": false,
+       "bNew": false,
+       "reason": "one_face_in_parent_and_other_not_new_in_SF_map"
+      }
+     }
+    ]
+   },
+   "classification": "A:true-overlap-BF-missing"
+  }
+ ]
+}

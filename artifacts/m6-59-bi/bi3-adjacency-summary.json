@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-BI/BI3",
+ "groups": 29,
+ "total_edge_references": 58,
+ "unmapped_edge_references": 0,
+ "patterns": {
+  "2/2/2/in1out1": 29
+ },
+ "anomaly_counts": {
+  "EXPECTED_TWO_WEDGE_REFERENCES": 29
+ },
+ "all_expected_two_wedge_references": true,
+ "duplicate_within_wedge_count": 0,
+ "direction_inconsistent_count": 0
+}

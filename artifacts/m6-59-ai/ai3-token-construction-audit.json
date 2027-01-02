@@ -1,0 +1,207 @@
+{
+ "phase": "M6-59-AI/AI3",
+ "token_construction": "I:left_lines|right_lines is built from active SL left/right line id sets at sweep intersection events; sets are sorted and joined, not branch/occurrence-qualified",
+ "why_collisions": [
+  "18/19 tokens identify a single non-parallel source line pair; the exact line intersection is unique, but near-parallel lines produce numerical scatter and repeated sweep computations across many events; when scatter exceeds eps, production snap clusters split the same source event into multiple clusters",
+  "1/19 token (I:78|76,77) aggregates two right-side lines; multiple source line pairs are folded into one token; their exact intersection points may nearly coincide but the token lacks line-pair/branch identity"
+ ],
+ "collision_event_statistics": {
+  "collision_tokens": 19,
+  "total_event_occurrences": 436,
+  "total_unique_clusters": 50,
+  "cluster_counts_per_token": [
+   {
+    "token": "I:37|31",
+    "clusters": 2,
+    "events": 27,
+    "max_spread": 0.0000016935941998683242,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:62|56",
+    "clusters": 2,
+    "events": 21,
+    "max_spread": 3.6197067056845726e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:78|77",
+    "clusters": 5,
+    "events": 54,
+    "max_spread": 1.7766069840592496e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:247|246",
+    "clusters": 2,
+    "events": 11,
+    "max_spread": 3.960719647241336e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:673|783",
+    "clusters": 2,
+    "events": 88,
+    "max_spread": 3.6744296487492e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:26|35",
+    "clusters": 3,
+    "events": 35,
+    "max_spread": 1.0030747657371529e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:189|204",
+    "clusters": 2,
+    "events": 6,
+    "max_spread": 5.9026409905157635e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:360|330",
+    "clusters": 2,
+    "events": 5,
+    "max_spread": 4.6269345416476766e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:327|278",
+    "clusters": 3,
+    "events": 14,
+    "max_spread": 1.3805765920028071e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:78|76,77",
+    "clusters": 2,
+    "events": 31,
+    "max_spread": 4.3846740034671995e-8,
+    "classification": "line_pair_set_identity_insufficient"
+   },
+   {
+    "token": "I:191|139",
+    "clusters": 8,
+    "events": 19,
+    "max_spread": 7.16120736005939e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:73|4",
+    "clusters": 4,
+    "events": 40,
+    "max_spread": 1.2079443281149785e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:252|258",
+    "clusters": 2,
+    "events": 2,
+    "max_spread": 6.176910171577103e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:2|276",
+    "clusters": 2,
+    "events": 30,
+    "max_spread": 3.865933034675028e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:3|2",
+    "clusters": 2,
+    "events": 36,
+    "max_spread": 3.7086162652358416e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:206|188",
+    "clusters": 2,
+    "events": 2,
+    "max_spread": 2.583339735272787e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:255|261",
+    "clusters": 2,
+    "events": 5,
+    "max_spread": 5.8008171703639055e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:175|214",
+    "clusters": 2,
+    "events": 4,
+    "max_spread": 3.9659394220991436e-8,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   },
+   {
+    "token": "I:243|241",
+    "clusters": 3,
+    "events": 6,
+    "max_spread": 1.2417222024794254e-7,
+    "classification": "same_event_duplicate_occurrences_source_pair_proven"
+   }
+  ]
+ },
+ "multi_source_cluster_context": {
+  "total_multi_token": 525,
+  "mixed_endpoint_intersection": 214,
+  "intersection_only_multi": 22,
+  "endpoint_only_multi": 289,
+  "multi_spread_gt_eps": 5
+ },
+ "multi_line_token_analysis": {
+  "token": "I:78|76,77",
+  "parsed": {
+   "left_lines": [
+    78
+   ],
+   "right_lines": [
+    76,
+    77
+   ]
+  },
+  "line_pair_intersection_spread": 2.02089743199621e-9,
+  "line_pairs": [
+   {
+    "pair": [
+     78,
+     76
+    ],
+    "ok": true,
+    "parallel_or_collinear": false,
+    "relative_det": 0.00010142394841892138,
+    "point": [
+     7320.273684847094,
+     9433.525953339602
+    ],
+    "t": -1.7851328068567486e-12,
+    "u": -1.1559888579443482
+   },
+   {
+    "pair": [
+     78,
+     77
+    ],
+    "ok": true,
+    "parallel_or_collinear": false,
+    "relative_det": 0.00010142394841918633,
+    "point": [
+     7320.273684847093,
+     9433.525953337581
+    ],
+    "t": 0,
+    "u": 1
+   }
+  ]
+ },
+ "downstream_cluster_impact": {
+  "unique_collision_clusters": 50,
+  "finalP_clusters": 15,
+  "affected_unique_SP_segments": 49,
+  "affected_unique_faces": 35
+ },
+ "conclusion": "Collisions are primarily repeated numeric computations of unique source line-pair intersections split by eps clustering, plus one multi-line-set token whose event identity is genuinely ambiguous."
+}

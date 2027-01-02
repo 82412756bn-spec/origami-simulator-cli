@@ -1,0 +1,59 @@
+{
+ "phase": "M6-59-BL/BL4",
+ "closure_decisions": [
+  {
+   "component": 1,
+   "pair": [
+    62,
+    7628
+   ],
+   "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+   "reason": "valid V1 obstruction certificate + maximality audit passed",
+   "reopen_conditions": [
+    "new independent P boundary signature for 2272/3456",
+    "new direct incidence mapping not derivable from shared SP/SE/SF or FC reachability"
+   ]
+  },
+  {
+   "component": 4,
+   "pair": [
+    50,
+    682
+   ],
+   "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+   "reason": "valid V1 obstruction certificate + maximality audit passed",
+   "reopen_conditions": [
+    "new independent direct boundary/wedge occurrence evidence beyond shared SP17403",
+    "new independent P boundary signatures/incidence for another identity"
+   ]
+  },
+  {
+   "component": 3,
+   "pair": [
+    427,
+    6011
+   ],
+   "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+   "reason": "6011 lacks P boundary signature (final_P=null)",
+   "reopen_conditions": [
+    "new independent P boundary signature for 6011"
+   ]
+  },
+  {
+   "component": 9,
+   "pair": [
+    97,
+    11764
+   ],
+   "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+   "reason": "11764 lacks P boundary signature (final_P=null)",
+   "reopen_conditions": [
+    "new independent P boundary signature for 11764"
+   ]
+  }
+ ],
+ "closure_scope": "Only the boundary-correspondence branch under FULL_BOUNDARY_CORRESPONDENCE_RULESET_V1 is closed for comp1/4; comp3/9 are closed as evidence-insufficient. No claim is made about mappings outside the defined rule set.",
+ "topology_equivalence_established": false,
+ "survivor_z_winner_established": false,
+ "approval_status": "BOUNDARY_CORRESPONDENCE_OBSTRUCTION_CERTIFICATES_COMP1_COMP4_VALID_MAXIMALITY_PASSED_AUDIT_CLOSED_NO_PRODUCTION_FIX_APPROVED"
+}

@@ -1,0 +1,87 @@
+{
+ "phase": "M6-59-AO/AO3",
+ "canonical_identity_stability": {
+  "fixed_input_replay_reproduces_production": true,
+  "canonical_ids_are_discovery_order_assigned": true,
+  "execution_stable_under_fixed_order": true,
+  "provenance_stable_or_permutation_invariant": false,
+  "conclusion": "Under the fixed production input order, canonical vertices 11261 and 11503 and mappings P11006/P11007 are deterministic and reproducible; their numeric IDs/creation order are not provenance-stable across permutation."
+ },
+ "production_P_incidence": {
+  "P11006": {
+   "p_index": 11006,
+   "coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "incident_SP": 3,
+   "lines": [
+    174,
+    214
+   ],
+   "faces": [
+    28,
+    34,
+    37,
+    101
+   ],
+   "signature": "{\"sps\":[21808,21810,21897],\"lines\":[174,214],\"faces\":[28,34,37,101]}"
+  },
+  "P11007": {
+   "p_index": 11007,
+   "coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "incident_SP": 3,
+   "lines": [
+    174,
+    214
+   ],
+   "faces": [
+    28,
+    34,
+    37,
+    101
+   ],
+   "signature": "{\"sps\":[21897,21898,21899],\"lines\":[174,214],\"faces\":[28,34,37,101]}"
+  }
+ },
+ "topological_equivalence": {
+  "incidence_signatures_identical": false,
+  "status": "not_equivalent_distinct_incidence_signature",
+  "conclusion": "11261/P11006 and 11503/P11007 are distinct production vertices with distinct incidence signatures; topological equivalence is not proven."
+ },
+ "mapping_mechanism": {
+  "source_to_canonical_to_P": [
+   {
+    "source_pair": "175|214",
+    "occurrences": 3,
+    "canonical_vertex": 11261,
+    "finalP": 11006
+   },
+   {
+    "source_pair": "175|214",
+    "occurrences": 1,
+    "canonical_vertex": 11503,
+    "finalP": 11007
+   },
+   {
+    "source_pair": "174|214",
+    "occurrences": 2,
+    "canonical_vertex": 11503,
+    "finalP": 11007
+   },
+   {
+    "source_pair": "214|174",
+    "occurrences": 1,
+    "action": "skip_behind_within_eps",
+    "canonical_vertex": null,
+    "finalP": null
+   }
+  ],
+  "conclusion": "Mapping mechanism is explained; P11007 mixes one 175/214 occurrence with two 174/214 occurrences; P11006 has only 175/214 occurrences. No survivor or merge rule follows."
+ },
+ "survivor_policy": "not_approved_separate_gap",
+ "conclusion": "Split mechanism explained; two canonical vertices are execution-stable but distinct incidence/potentially distinct topological identities; topology equivalence and survivor selection remain unresolved fail-closed."
+}

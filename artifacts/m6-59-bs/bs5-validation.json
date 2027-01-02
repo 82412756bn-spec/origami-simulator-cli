@@ -1,0 +1,102 @@
+{
+ "phase": "M6-59-BS/BS5",
+ "total": 13,
+ "passed": 13,
+ "checks": [
+  {
+   "name": "V1 exact-x class recomputed 86 match AY",
+   "pass": true,
+   "detail": {
+    "Z_ONLY": 10,
+    "SURVIVOR_ONLY": 11,
+    "BOTH": 65
+   }
+  },
+  {
+   "name": "V2 closer flags match AY 86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V3 manifest all field paths covered/no unclassified",
+   "pass": true,
+   "detail": {
+    "FROZEN_RAW_EVENT_REFERENCE": 5,
+    "SWEEP_CONTEXT_RECONSTRUCTED": 3,
+    "FROZEN_GRAPH_REFERENCE": 2,
+    "FROZEN_EXECUTION_EVIDENCE": 4,
+    "RAW_GEOMETRY_RECOMPUTABLE": 2,
+    "FROZEN_PROVENANCE_EVIDENCE": 3,
+    "FROZEN_BOUNDARY_EVIDENCE": 2,
+    "CONSTANT_DECLARATION": 21,
+    "CANDIDATE_CONTRACT_OUTPUT": 7
+   }
+  },
+  {
+   "name": "V4 evidence fields not adapter input",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V5 C1-C7 all audited",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "V6 C4 fixture-only matches BP86/perturb86/flip test",
+   "pass": true,
+   "detail": {
+    "match": true,
+    "stable": true,
+    "flip": {
+     "source_x_0_5": "SURVIVOR",
+     "source_x_1_5": "Z",
+     "source_x_1_tie": "TIE"
+    }
+   }
+  },
+  {
+   "name": "V7 C5 metamorphic ok",
+   "pass": true,
+   "detail": {
+    "original": "SURVIVOR",
+    "swapped_coords": "Z",
+    "source_x_perturbed": "SURVIVOR"
+   }
+  },
+  {
+   "name": "V8 frozen BP C4 hidden AY dependency flagged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V9 no winner labels",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N1 unclassified field must fail",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 C4 ignores irrelevant perturbation must stay stable",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "N3 C4 must respond to relevant source_x change",
+   "pass": true,
+   "detail": {
+    "source_x_0_5": "SURVIVOR",
+    "source_x_1_5": "Z",
+    "source_x_1_tie": "TIE"
+   }
+  },
+  {
+   "name": "N4 C5 irrelevant source_x perturbation invariant",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

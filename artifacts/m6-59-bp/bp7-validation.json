@@ -1,0 +1,106 @@
+{
+ "phase": "M6-59-BP/BP7",
+ "total": 14,
+ "passed": 14,
+ "checks": [
+  {
+   "name": "V1 fixture registry 86 events",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V2 feature denominators exact",
+   "pass": true,
+   "detail": {
+    "all_86_fixed_path": true,
+    "all_86_alt_tree_z": true,
+    "support_line_both": 86,
+    "finite_per_side": {
+     "BOTH_CONFORMANT": 53,
+     "NEITHER_CONFORMANT": 22,
+     "SURVIVOR_ONLY_CONFORMANT": 11
+    },
+    "exact_x_secondary": {
+     "Z_ONLY": 10,
+     "SURVIVOR_ONLY": 11,
+     "BOTH": 65
+    },
+    "boundary_available_not_equiv": 22
+   }
+  },
+  {
+   "name": "V3 boundary fixture registry classes complete",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V4 candidate outputs no winner/correct/approved keys",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V5 all selection statuses allowed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V6 C1 observed survivor86",
+   "pass": true,
+   "detail": {
+    "SURVIVOR": 86
+   }
+  },
+  {
+   "name": "V7 C4 nearest exact-x 47/39/0",
+   "pass": true,
+   "detail": {
+    "Z": 39,
+    "SURVIVOR": 47
+   }
+  },
+  {
+   "name": "V8 C6 ambiguous86",
+   "pass": true,
+   "detail": {
+    "AMBIGUOUS": 86
+   }
+  },
+  {
+   "name": "V9 C2/C3 not evaluable86",
+   "pass": true,
+   "detail": {
+    "C2": {
+     "NULL": 86
+    },
+    "C3": {
+     "NULL": 86
+    }
+   }
+  },
+  {
+   "name": "N1 treating C1 as semantic winner must be rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 policy-neutral no winner field",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 fixture error: missing candidate output must fail schema",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 mistake: C4 nearest cannot be called correctness oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 mistake: boundary fixture alignment cannot claim topology equivalence",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

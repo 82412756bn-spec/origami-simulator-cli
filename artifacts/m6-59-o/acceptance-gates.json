@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-O/gates",
+ "generated_at_utc": "2026-12-30T08:33:18.356Z",
+ "checks": {
+  "O1_reference_independent": {
+   "pass": true,
+   "tests": "15/15"
+  },
+  "O2_precedence": {
+   "pass": true,
+   "passed": 14,
+   "total": 14,
+   "spec_ambiguity_cases": 2
+  },
+  "O3_94571_reference_replay": {
+   "pass": true,
+   "total": 94571,
+   "exact_decision_match": 94571,
+   "decision_mismatch": 0,
+   "v2_decisions": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   },
+   "reference_decisions": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   },
+   "diff_rows": 72533
+  },
+  "O4_quarantine_full_audit": {
+   "pass": true,
+   "total": 72837,
+   "classes": {
+    "quarantine_supported_with_unresolved_geometry": 67486,
+    "quarantine_supported": 5351
+   }
+  },
+  "O5_reject_full_audit": {
+   "pass": true,
+   "total": 12534,
+   "bases": {
+    "independent_premise_no_health": 10729,
+    "independent_structural_premise": 377,
+    "independent_geometry_non_positive": 1428
+   },
+   "unsupported": 0,
+   "proof_mismatch": 0
+  },
+  "O6_adversarial_property": {
+   "pass": true,
+   "adversarial": "19/19",
+   "properties": "10/10"
+  },
+  "O7_regressions": {
+   "pass": true,
+   "summary": {
+    "k1": {
+     "provably_irrelevant": 1082,
+     "semantics_unresolved": 15226
+    },
+    "k3_cases": 6,
+    "b": 3,
+    "a_ok": true
+   }
+  },
+  "O8_invariants": {
+   "pass": true,
+   "passed": 15,
+   "total": 15
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G..N hashes unchanged; v2 hash unchanged"
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "phase": "M6-59-CC/CC4",
+ "package_id": "EXT-SECURITY-IDENTITY-PACKAGE",
+ "owner_role": "SECURITY_IDENTITY_TEAM",
+ "provider_selected": false,
+ "no_commercial_provider_assumed": true,
+ "principal_identity_model": {
+  "fields": [
+   "principal_identity",
+   "principal_type",
+   "identity_issuer",
+   "identity_version",
+   "authentication_context",
+   "identity_verification_reference",
+   "revocation_status"
+  ],
+  "separation": "service identities distinct from human owner/reviewer identities"
+ },
+ "capabilities": [
+  {
+   "capability_id": "SEC-01",
+   "capability": "Identity provider / registry",
+   "requirement_ids": [
+    "RC-01",
+    "RC-02"
+   ],
+   "decision_ids": [
+    "SEC-IDENTITY-PROVIDER"
+   ],
+   "acceptance_criteria": "Real provider verifies principal identity with issuer/version/auth context/verification ref; registry lists owner/reviewer/service principals",
+   "required_evidence": [
+    "provider interface contract",
+    "identity verification evidence",
+    "registry export"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-02",
+   "capability": "Identity revocation and historical verification",
+   "requirement_ids": [
+    "RC-03"
+   ],
+   "decision_ids": [],
+   "acceptance_criteria": "Revoked/changed identities blocked for new actions; historical verification uses archived lifecycle evidence",
+   "required_evidence": [
+    "revocation logs",
+    "historical verification report",
+    "negative tests"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-03",
+   "capability": "Owner/reviewer identity binding",
+   "requirement_ids": [
+    "RC-04"
+   ],
+   "decision_ids": [
+    "OWNER-IDENTITY-BINDING"
+   ],
+   "acceptance_criteria": "Owner/reviewer fields bind to authenticated principals; mismatch denied",
+   "required_evidence": [
+    "approved binding policy",
+    "mismatch tests"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-04",
+   "capability": "Key generation, storage, KMS/HSM lifecycle",
+   "requirement_ids": [
+    "RD-02",
+    "RD-03",
+    "RD-05"
+   ],
+   "decision_ids": [
+    "SEC-KEY-LIFECYCLE"
+   ],
+   "acceptance_criteria": "Real key lifecycle service supports rotation/revocation/historical verification with audit; algorithm policy approved",
+   "required_evidence": [
+    "key service interface",
+    "key lifecycle audit",
+    "rotation/revocation tests"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-05",
+   "capability": "Signature verification and fail-closed adapter evidence",
+   "requirement_ids": [
+    "RD-04",
+    "RD-06"
+   ],
+   "decision_ids": [],
+   "acceptance_criteria": "Invalid/revoked/unavailable signatures close real gates; valid signature not treated as source trust",
+   "required_evidence": [
+    "adapter integration tests",
+    "negative tests",
+    "gate-closing evidence"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-06",
+   "capability": "Authorization registry and policy versioning",
+   "requirement_ids": [
+    "RE-04",
+    "RE-05",
+    "RE-06"
+   ],
+   "decision_ids": [
+    "GOV-AUTHZ-POLICY"
+   ],
+   "acceptance_criteria": "Authorization binding includes principal/operation/resource/policy version/evidence/timestamp; denied/denied/version mismatch behavior verified",
+   "required_evidence": [
+    "registry API contract",
+    "policy version logs",
+    "authorization evidence retention"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-07",
+   "capability": "Trusted source registry and source trust evidence",
+   "requirement_ids": [
+    "RF-01"
+   ],
+   "decision_ids": [
+    "GOV-IMPORT-TRUST"
+   ],
+   "acceptance_criteria": "External sources registered/trusted/revocable; chain valid not accepted as source trust; source identity verified",
+   "required_evidence": [
+    "source registry",
+    "source trust/revocation policy evidence",
+    "import test report"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "SEC-08",
+   "capability": "Service identity and audit evidence",
+   "requirement_ids": [
+    "RC-02",
+    "RD-02",
+    "RE-05"
+   ],
+   "decision_ids": [
+    "SEC-IDENTITY-PROVIDER"
+   ],
+   "acceptance_criteria": "Service identities separated from human identities; audit evidence links actions to principal role and credential lifecycle",
+   "required_evidence": [
+    "service identity registry",
+    "audit evidence samples"
+   ],
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  }
+ ],
+ "requirement_ids": [
+  "RC-01",
+  "RC-02",
+  "RC-03",
+  "RC-04",
+  "RD-02",
+  "RD-03",
+  "RD-05",
+  "RD-04",
+  "RD-06",
+  "RE-04",
+  "RE-05",
+  "RE-06",
+  "RF-01"
+ ],
+ "decision_ids": [
+  "SEC-IDENTITY-PROVIDER",
+  "OWNER-IDENTITY-BINDING",
+  "SEC-KEY-LIFECYCLE",
+  "GOV-AUTHZ-POLICY",
+  "GOV-IMPORT-TRUST"
+ ],
+ "acceptance_rule": "all capability evidence accepted with real provider verification and no mock substitution",
+ "status": "PENDING_EXTERNAL_DELIVERY"
+}

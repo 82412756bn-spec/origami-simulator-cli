@@ -1,0 +1,9 @@
+{
+ "phase": "M6-59-O/O7-K1",
+ "conclusions": {
+  "provably_irrelevant": 1082,
+  "semantics_unresolved": 15226
+ },
+ "evidence_preserved": true,
+ "note": "triple-level conclusions not constraint-level decisions"
+}

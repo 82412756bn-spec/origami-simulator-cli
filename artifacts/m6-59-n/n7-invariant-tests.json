@@ -1,0 +1,90 @@
+{
+ "phase": "M6-59-N/N7-invariants",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G/H/I/J/K/L/M hashes unchanged",
+   "pass": true,
+   "detail": "hash compare"
+  },
+  {
+   "name": "B cases remain B",
+   "pass": true,
+   "detail": {
+    "b_cases": 3,
+    "cases": [
+     "SimpleFolds_brochurefold.fold",
+     "SimpleFolds_mapfold.fold",
+     "SimpleFolds_russianTriangle.fold"
+    ],
+    "all_still_B": true
+   }
+  },
+  {
+   "name": "two A cases remain A",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "no default admit",
+   "pass": true,
+   "detail": {
+    "admitCandidateCount": 0
+   }
+  },
+  {
+   "name": "no blocked auto-recovered / pending quarantine promoted",
+   "pass": true,
+   "detail": "offline replay only; core/pending/quarantine unchanged"
+  },
+  {
+   "name": "all decisions have provenance and rule trace",
+   "pass": true,
+   "detail": {
+    "total": 94571,
+    "provisionMissing": 0
+   }
+  },
+  {
+   "name": "N4 unit tests pass",
+   "pass": true,
+   "detail": {
+    "passed": 18,
+    "total": 18,
+    "decisionsSeen": [
+     "admit_candidate",
+     "quarantine",
+     "reject",
+     "review_required",
+     "defer"
+    ]
+   }
+  },
+  {
+   "name": "K1/K3/K4 regressions retained",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

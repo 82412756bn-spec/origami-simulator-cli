@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-AI/AI5",
+ "multi_source_cluster_statistics": {
+  "total_multi_token": 525,
+  "mixed_endpoint_intersection": 214,
+  "intersection_only_multi": 22,
+  "endpoint_only_multi": 289,
+  "multi_spread_gt_eps": 5
+ },
+ "ai2_same_event_tokens": 18,
+ "ai2_insufficient_tokens": 1,
+ "resolution": {
+  "single_source_event_duplicates": "18 collision tokens have proven source-pair event identity; repeated occurrences are same-event duplicates in identity layer, but cluster coordinates spread > eps so merge/survivor remains policy-unresolved",
+  "multi_line_set": "1 token identity insufficient; must remain ambiguous",
+  "multi_token_clusters": "multi-source cluster merge proof remains unresolved: 525 clusters (mixed 214, intersection-only multi 22, endpoint-only multi 289, spread>eps 5)",
+  "survivor": "survivor priority remains unresolved; same-event cluster merge policy must be approved before representative selection"
+ },
+ "conclusion": "Intersection event identity partially resolved (18 proven single-line-pair events, 1 unresolved); multi-source cluster merge and survivor priority remain fail-closed."
+}

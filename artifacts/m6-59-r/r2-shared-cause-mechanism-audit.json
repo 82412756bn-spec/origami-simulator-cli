@@ -1,0 +1,12 @@
+{
+ "phase": "M6-59-R/R2",
+ "total": 48,
+ "expected_total": 48,
+ "classification_counts": {
+  "independent_observation_confirmed": 48
+ },
+ "shared_root_cause_confirmed": 0,
+ "independent_observation_confirmed": 48,
+ "invalid_zero_area_face_in_exact_pair_count": 0,
+ "note": "shared_root_cause was tested against explicit zero-area-face root cause vs exact geometry pair faces; shared faces without invalid-face membership are association only."
+}

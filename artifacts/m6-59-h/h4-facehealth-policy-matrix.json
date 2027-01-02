@@ -1,0 +1,92 @@
+{
+ "phase": "M6-59-H/H4",
+ "note": "candidate policies only; no production changes; counts from F6 (6156 faces) and G baseline",
+ "states": {
+  "valid": {
+   "current_status": "valid",
+   "evidence": {
+    "count_F6": 4781,
+    "source": "F6"
+   },
+   "allowed_core_BF": "yes (if G positive exact + cell support)",
+   "allowed_constraint_premise": "yes for proper-crossing with core pairs",
+   "needs_extra_geometric_proof": "no (but G relation must be exact)",
+   "needs_manual_review": "no",
+   "recommended_policy": "normal admission",
+   "policy_risk": "false valid from folded-area inconsistency not caught if metric missing",
+   "missing_validation": "none"
+  },
+  "folded-area-inconsistent": {
+   "current_status": "separate health state (549 faces)",
+   "evidence": {
+    "count": 549,
+    "examples": [
+     "Polygami 121/122/133 ratio 1.85e-5",
+     "Curved_shell6 f958 ratio 6477"
+    ],
+    "source": "F6"
+   },
+   "allowed_core_BF": "no (quarantine)",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes (area conservation/EA/Vf consistency)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "retain as independent health state; do not treat as valid; investigate unit/triangulation/self-intersect definitions",
+   "policy_risk": "may hide legitimate thin face or mis-scaled coordinates; not proven invalid in all cases",
+   "missing_validation": "unit consistency, triangulation consistency, self-intersect area definition"
+  },
+  "self-intersecting": {
+   "current_status": "invalid health (406 faces)",
+   "evidence": {
+    "count": 406,
+    "decomposition": "Moosers [28,312] eligible; FTpoly7 [94,121] fails area-sum consistency 10.46x"
+   },
+   "allowed_core_BF": "no (quarantine)",
+   "allowed_constraint_premise": "no unless per-face decomposition proven",
+   "needs_extra_geometric_proof": "yes (simple decomposition + area/topology mapping)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "quarantine; per-face decomposition only after mapping proof; no global promotion",
+   "policy_risk": "decomposition can inflate area and duplicate support",
+   "missing_validation": "part overlap / area-sum consistency / ExF-ExE mapping"
+  },
+  "degenerate-sliver-likely": {
+   "current_status": "invalid/sliver (384 faces)",
+   "evidence": {
+    "count": 384,
+    "note": "iso<1e-4 and thin/bbox; F1 411 original sliver faces area<0.93"
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "yes",
+   "needs_manual_review": "yes",
+   "recommended_policy": "quarantine; do not use single iso threshold; require multi-metric + area conservation",
+   "policy_risk": "threshold sensitivity (1e-5 admits Polygami 33 pairs; 1e-3 flags large thin face)",
+   "missing_validation": "multi-metric threshold calibration"
+  },
+  "collapsed": {
+   "current_status": "collapsed-zero-area (31 faces)",
+   "evidence": {
+    "count": 31
+   },
+   "allowed_core_BF": "no",
+   "allowed_constraint_premise": "no",
+   "needs_extra_geometric_proof": "no",
+   "needs_manual_review": "yes",
+   "recommended_policy": "quarantine/zero-area; no variable",
+   "policy_risk": "low; zero folded area is definitive for 2D overlap",
+   "missing_validation": "verify unfolded/EA collapse mechanism"
+  },
+  "valid-thin-candidate": {
+   "current_status": "candidate thin (5 faces, tiny area ~1e-8)",
+   "evidence": {
+    "count": 5
+   },
+   "allowed_core_BF": "no (pending policy)",
+   "allowed_constraint_premise": "no pending",
+   "needs_extra_geometric_proof": "yes (area conservation + threshold + topology)",
+   "needs_manual_review": "yes",
+   "recommended_policy": "hold as ambiguous-health; do not admit until metric validation",
+   "policy_risk": "could be legitimate tiny region or numerical artifact",
+   "missing_validation": "scale-normalized threshold & exact geometry checks"
+  }
+ }
+}

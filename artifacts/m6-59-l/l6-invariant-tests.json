@@ -1,0 +1,102 @@
+{
+ "phase": "M6-59-L/L6-invariants",
+ "total": 7,
+ "passed": 7,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "B cases still complete coverage",
+   "pass": true,
+   "detail": {
+    "b_cases": 3,
+    "all_still_B": true,
+    "all_checksum_match_k4": true
+   }
+  },
+  {
+   "name": "B checksums match K4 baseline",
+   "pass": true,
+   "detail": {
+    "SimpleFolds_brochurefold.fold": {
+     "solver_status": "solved",
+     "core_BF": 28,
+     "accepted_constraints": 13,
+     "eligible_transitivity_triples": 56,
+     "blocked_constraints": 0,
+     "blocked_triples": 0,
+     "unconstrained_variables": 0,
+     "solver_assignments": 28,
+     "solution_verification_violations": 0,
+     "checksum": "4a70401239707a3ea9017eb1f1d482f7f57861098d93e3fab7230d848dcf14ad",
+     "k4_baseline_checksum": "4a70401239707a3ea9017eb1f1d482f7f57861098d93e3fab7230d848dcf14ad",
+     "checksum_matches_k4": true,
+     "repeat_checksum_equal": true,
+     "b_condition_still_satisfied": true
+    },
+    "SimpleFolds_mapfold.fold": {
+     "solver_status": "solved",
+     "core_BF": 28,
+     "accepted_constraints": 13,
+     "eligible_transitivity_triples": 56,
+     "blocked_constraints": 0,
+     "blocked_triples": 0,
+     "unconstrained_variables": 0,
+     "solver_assignments": 28,
+     "solution_verification_violations": 0,
+     "checksum": "fde108794f26b7c352856e95001dc7f363d0d7f6d731588a003521bf2634ee2e",
+     "k4_baseline_checksum": "fde108794f26b7c352856e95001dc7f363d0d7f6d731588a003521bf2634ee2e",
+     "checksum_matches_k4": true,
+     "repeat_checksum_equal": true,
+     "b_condition_still_satisfied": true
+    },
+    "SimpleFolds_russianTriangle.fold": {
+     "solver_status": "solved",
+     "core_BF": 20,
+     "accepted_constraints": 6,
+     "eligible_transitivity_triples": 30,
+     "blocked_constraints": 0,
+     "blocked_triples": 0,
+     "unconstrained_variables": 0,
+     "solver_assignments": 20,
+     "solution_verification_violations": 0,
+     "checksum": "9a3029acf9c7653f22e84f1ed222fc4a35b8e46f83c3ab7823233cf89354a71f",
+     "k4_baseline_checksum": "9a3029acf9c7653f22e84f1ed222fc4a35b8e46f83c3ab7823233cf89354a71f",
+     "checksum_matches_k4": true,
+     "repeat_checksum_equal": true,
+     "b_condition_still_satisfied": true
+    }
+   }
+  },
+  {
+   "name": "G/H/I/J/K hashes unchanged",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-L/L6-hash",
+    "G_unchanged": true,
+    "H_unchanged": true,
+    "I_unchanged": true,
+    "J_unchanged": true,
+    "K_unchanged": true
+   }
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

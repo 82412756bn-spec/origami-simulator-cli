@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-AU/AU1",
+ "question": "If a qualified alternative AVL tree with the exact same active node identity set is installed at one AF decision and persists for the rest of the sweep, does it change insertion categories, removal/event order, or final P/SP/SE?",
+ "population": "86 AF non-transitive merge events; each uses its AR non-base z-witness witness order",
+ "method": "At target seq, verify production Q active set equals witness order set, verify production precheck returns expected survivor, rebuild Q in witness order using same point_comp/AVL class, verify alternative insert returns competing z, then persist this Q for the entire remaining sweep.",
+ "base_replay": {
+  "status": "ok",
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true,
+  "insert_count": 18690,
+  "removal_count": 11906
+ },
+ "verification": {
+  "status_ok": 86,
+  "applied": 86,
+  "active_set_matched_witness": 86
+ }
+}

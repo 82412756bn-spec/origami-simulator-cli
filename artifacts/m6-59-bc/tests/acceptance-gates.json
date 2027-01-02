@@ -1,0 +1,362 @@
+{
+ "phase": "M6-59-BC",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "IDENTITY_GRAPH_22_IDENTITIES_9_COMPONENTS_13_PAIRS",
+  "EVENT_IDENTITY_REUSE_17_OF_22_MULTI_EVENT",
+  "FINAL_P_MAPPING_ONE_TO_ONE_8_IDENTITIES_8_P",
+  "CROSS_ROLE_P_OVERLAP_SAME_ID_50_682",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BC2 22 unique identities; 14 survivor ids /13 z ids /5 both roles",
+   "pass": true,
+   "detail": {
+    "u": 22,
+    "s": 14,
+    "z": 13,
+    "both": 5
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BC2 reuse 17 multi-event /5 single; max identity7628 22 events",
+   "pass": true,
+   "detail": {
+    "multi": 17,
+    "single": 5,
+    "max": 22
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BC2 13 distinct pairs /10 repeated /3 singleton; pair counts",
+   "pass": true,
+   "detail": [
+    {
+     "pair": "50|682",
+     "event_count": 7,
+     "events": [
+      1858,
+      2054,
+      2746,
+      4225,
+      14575,
+      14597,
+      14707
+     ]
+    },
+    {
+     "pair": "602|1789",
+     "event_count": 6,
+     "events": [
+      3446,
+      3451,
+      3516,
+      3537,
+      4365,
+      4434
+     ]
+    },
+    {
+     "pair": "2599|3034",
+     "event_count": 5,
+     "events": [
+      5294,
+      17750,
+      17832,
+      17912,
+      17971
+     ]
+    },
+    {
+     "pair": "2272|3456",
+     "event_count": 10,
+     "events": [
+      6382,
+      6954,
+      7087,
+      7786,
+      7871,
+      7924,
+      7930,
+      8113,
+      8649,
+      8849
+     ]
+    },
+    {
+     "pair": "3034|3775",
+     "event_count": 14,
+     "events": [
+      6728,
+      6769,
+      6807,
+      7356,
+      7447,
+      8535,
+      9042,
+      9134,
+      9328,
+      9535,
+      10547,
+      12921,
+      14590,
+      16896
+     ]
+    },
+    {
+     "pair": "2627|5097",
+     "event_count": 2,
+     "events": [
+      8445,
+      11851
+     ]
+    },
+    {
+     "pair": "427|6011",
+     "event_count": 10,
+     "events": [
+      10094,
+      10174,
+      10341,
+      10498,
+      10622,
+      11100,
+      11118,
+      11132,
+      11176,
+      11279
+     ]
+    },
+    {
+     "pair": "62|7628",
+     "event_count": 15,
+     "events": [
+      13203,
+      13258,
+      13980,
+      14041,
+      14111,
+      14276,
+      16424,
+      16549,
+      16805,
+      16992,
+      17189,
+      17437,
+      17536,
+      18345,
+      18460
+     ]
+    },
+    {
+     "pair": "2272|7628",
+     "event_count": 7,
+     "events": [
+      14326,
+      15706,
+      16221,
+      17967,
+      17985,
+      18041,
+      18133
+     ]
+    },
+    {
+     "pair": "2742|3836",
+     "event_count": 7,
+     "events": [
+      16697,
+      17154,
+      17339,
+      17704,
+      17846,
+      17876,
+      18637
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BC4 9 components sum86; [32,19,10,7,7,7,2,1,1]",
+   "pass": true,
+   "detail": [
+    {
+     "nodes": [
+      62,
+      2272,
+      3456,
+      7628
+     ],
+     "events": 32
+    },
+    {
+     "nodes": [
+      2599,
+      3034,
+      3775
+     ],
+     "events": 19
+    },
+    {
+     "nodes": [
+      427,
+      6011
+     ],
+     "events": 10
+    },
+    {
+     "nodes": [
+      50,
+      682
+     ],
+     "events": 7
+    },
+    {
+     "nodes": [
+      602,
+      1789,
+      2372
+     ],
+     "events": 7
+    },
+    {
+     "nodes": [
+      2742,
+      3836
+     ],
+     "events": 7
+    },
+    {
+     "nodes": [
+      2627,
+      5097
+     ],
+     "events": 2
+    },
+    {
+     "nodes": [
+      850,
+      1839
+     ],
+     "events": 1
+    },
+    {
+     "nodes": [
+      97,
+      11764
+     ],
+     "events": 1
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BC2 identity→final P one-to-one: 8 identities, 8 P, 0 multi-identity same P",
+   "pass": true,
+   "detail": [
+    {
+     "p": 1959,
+     "ids": [
+      602
+     ]
+    },
+    {
+     "p": 6372,
+     "ids": [
+      427
+     ]
+    },
+    {
+     "p": 8711,
+     "ids": [
+      682
+     ]
+    },
+    {
+     "p": 8712,
+     "ids": [
+      50
+     ]
+    },
+    {
+     "p": 11165,
+     "ids": [
+      97
+     ]
+    },
+    {
+     "p": 11181,
+     "ids": [
+      7628
+     ]
+    },
+    {
+     "p": 11182,
+     "ids": [
+      62
+     ]
+    },
+    {
+     "p": 11308,
+     "ids": [
+      3836
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BC5 cross-role P overlap explained by same identity IDs 50/682; duplicate coords0",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "final_P": 8712
+    },
+    {
+     "id": 682,
+     "final_P": 8711
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BC5 boundary: no multi-identity same P; no semantic correctness claim; no fix",
+   "pass": true,
+   "detail": "IDENTITY_GRAPH_22_IDENTITIES_9_COMPONENTS_13_PAIRS_P_MAPPING_ONE_TO_ONE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "BC6 regression + G..BB frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "all components and identity/P mapping recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

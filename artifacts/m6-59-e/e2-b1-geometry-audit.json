@@ -1,0 +1,968 @@
+{
+ "phase": "M6-59-E/E2",
+ "pairs": [
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     264
+    ],
+    "rebuild_input_face": [
+     153,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 401.80270575602026,
+     "unfolded_area": 387.9599999999991,
+     "iso": 0.10270925362825158,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 135.64766761318606,
+     "unfolded_area": 83.11999999999898,
+     "iso": 0.2716278688414365,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "convex-clip",
+    "score": {
+     "area_a": 401.80270575602026,
+     "area_b": 135.64766761318606,
+     "intersection_area": 0.9571254175280046,
+     "ratio_to_min_area": 0.0070559666404095564,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 70.55966640409557,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  },
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    265
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     265
+    ],
+    "rebuild_input_face": [
+     153,
+     310
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 401.80270575602026,
+     "unfolded_area": 387.9599999999991,
+     "iso": 0.10270925362825158,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 83.11999999999989,
+     "unfolded_area": 83.11999999999898,
+     "iso": 0.36964636133193796,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "convex-clip",
+    "score": {
+     "area_a": 401.80270575602026,
+     "area_b": 83.11999999999989,
+     "intersection_area": 0.8977887812425251,
+     "ratio_to_min_area": 0.010801116232465427,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 108.01116232465426,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  },
+  {
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    159,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     159,
+     264
+    ],
+    "rebuild_input_face": [
+     174,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 54.813377043296896,
+     "unfolded_area": 332.5560026843632,
+     "iso": 0.018291251087235314,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 135.64766761318606,
+     "unfolded_area": 83.11999999999898,
+     "iso": 0.2716278688414365,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "convex-clip",
+    "score": {
+     "area_a": 54.813377043296896,
+     "area_b": 135.64766761318606,
+     "intersection_area": 0.6300607722505447,
+     "ratio_to_min_area": 0.011494653426532393,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 114.94653426532393,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    28,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     28,
+     312
+    ],
+    "rebuild_input_face": [
+     145,
+     8
+    ],
+    "original_fix84_face": [
+     8,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "self-intersecting",
+     "area": 10470.813171865302,
+     "unfolded_area": 20000,
+     "iso": 0.4090515205642844,
+     "self_intersections": [
+      [
+       0,
+       4
+      ]
+     ],
+     "convex": false,
+     "simple": false,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 1527.074414578252,
+     "unfolded_area": 2187.5,
+     "iso": 0.3668898693161325,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "ambiguous",
+    "proof": "sampling-estimate",
+    "method": "sampling-estimate",
+    "score": {
+     "area_a": 10470.813171865302,
+     "area_b": 1527.074414578252,
+     "intersection_area": 413.3219559381329,
+     "ratio_to_min_area": 0.2706626160404137,
+     "sampling": {
+      "n256": {
+       "area": 413.2574650727969,
+       "ratio": 0.2706203843949088,
+       "hits": 4806,
+       "n": 256
+      },
+      "n512": {
+       "area": 413.3219559381329,
+       "ratio": 0.2706626160404137,
+       "hits": 19227,
+       "n": 512
+      }
+     }
+    },
+    "boundary": {},
+    "threshold_margin": null,
+    "threshold_sensitive": false,
+    "reason": "non-simple-face: sampling-only;face-health-invalid:self-intersecting",
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "self-intersecting",
+     "b": "valid"
+    },
+    "health_issue": "self-intersecting"
+   },
+   "sampling": {
+    "N32": {
+     "area": 418.24475865877736,
+     "ratio": 0.2738862983139485,
+     "hits": 76,
+     "n": 32
+    },
+    "N64": {
+     "area": 414.1173432772763,
+     "ratio": 0.2711834730016398,
+     "hits": 301,
+     "n": 64
+    },
+    "N128": {
+     "area": 412.7415381501093,
+     "ratio": 0.27028253123087026,
+     "hits": 1200,
+     "n": 128
+    }
+   },
+   "in_shadow_BF": false,
+   "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+   "decomposition": {
+    "decA": {
+     "ok": true,
+     "reason": null,
+     "parts_simple": [
+      true,
+      true
+     ],
+     "part_areas": [
+      10856.929023955789,
+      386.115852090501
+     ],
+     "crossing_point": [
+      135.00867439187383,
+      1722.8245386024041
+     ],
+     "crossing_edges": [
+      0,
+      4
+     ]
+    },
+    "decB": {
+     "ok": true,
+     "reason": null,
+     "parts_simple": [
+      true
+     ],
+     "part_areas": [
+      1527.074414578252
+     ]
+    },
+    "decomposed_overlap_area": 413.49130663924734,
+    "decomposed_ratio_to_min_original_area": 0.2707735148279893,
+    "part_pair_results": [
+     {
+      "partA": 0,
+      "partB": 0,
+      "relation": "positive-area-overlap",
+      "proof": "exact",
+      "inter_area": 413.49130663924734,
+      "ratio": 0.2707735148279893
+     },
+     {
+      "partA": 1,
+      "partB": 0,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     }
+    ],
+    "exact_evidence_recovered": true
+   }
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    51,
+    61
+   ],
+   "face_ids": {
+    "defox_fv": [
+     51,
+     61
+    ],
+    "rebuild_input_face": [
+     7,
+     61
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 9999.999999999985,
+     "unfolded_area": 10000,
+     "iso": 0.7853981633974467,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 10000,
+     "unfolded_area": 10000,
+     "iso": 0.7853981633974486,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "convex-clip",
+    "score": {
+     "area_a": 9999.999999999985,
+     "area_b": 10000,
+     "intersection_area": 455.0098169343837,
+     "ratio_to_min_area": 0.045500981693438435,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 455.00981693438433,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  },
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    61,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     61,
+     312
+    ],
+    "rebuild_input_face": [
+     61,
+     8
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 10000,
+     "unfolded_area": 10000,
+     "iso": 0.7853981633974486,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 1527.074414578252,
+     "unfolded_area": 2187.5,
+     "iso": 0.3668898693161325,
+     "self_intersections": [],
+     "convex": true,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "convex-clip",
+    "score": {
+     "area_a": 10000,
+     "area_b": 1527.074414578252,
+     "intersection_area": 413.4913066392619,
+     "ratio_to_min_area": 0.27077351482799883,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 2707.735148279988,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    94,
+    121
+   ],
+   "face_ids": {
+    "defox_fv": [
+     94,
+     121
+    ],
+    "rebuild_input_face": [
+     92,
+     116
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "self-intersecting",
+     "area": 204110.56118625402,
+     "unfolded_area": 203566.7948367875,
+     "iso": 0.5758718651204434,
+     "self_intersections": [
+      [
+       0,
+       2
+      ]
+     ],
+     "convex": false,
+     "simple": false,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "self-intersecting",
+     "area": 3888.9884319379926,
+     "unfolded_area": 66911.25487802364,
+     "iso": 0.027018496888346517,
+     "self_intersections": [
+      [
+       0,
+       5
+      ]
+     ],
+     "convex": false,
+     "simple": false,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "ambiguous",
+    "proof": "sampling-estimate",
+    "method": "sampling-estimate",
+    "score": {
+     "area_a": 204110.56118625402,
+     "area_b": 3888.9884319379926,
+     "intersection_area": 2365.3655913112057,
+     "ratio_to_min_area": 0.6082212978279489,
+     "sampling": {
+      "n256": {
+       "area": 2365.3655913112057,
+       "ratio": 0.6082212978279489,
+       "hits": 2373,
+       "n": 256
+      },
+      "n512": {
+       "area": 2365.3655913112057,
+       "ratio": 0.6082212978279489,
+       "hits": 9492,
+       "n": 512
+      }
+     }
+    },
+    "boundary": {},
+    "threshold_margin": null,
+    "threshold_sensitive": false,
+    "reason": "non-simple-face: sampling-only;face-health-invalid:self-intersecting",
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "self-intersecting",
+     "b": "self-intersecting"
+    },
+    "health_issue": "self-intersecting"
+   },
+   "sampling": {
+    "N32": {
+     "area": 2424.1757766830397,
+     "ratio": 0.623343529843056,
+     "hits": 38,
+     "n": 32
+    },
+    "N64": {
+     "area": 2376.330202143243,
+     "ratio": 0.6110406970172062,
+     "hits": 149,
+     "n": 64
+    },
+    "N128": {
+     "area": 2364.3688085082936,
+     "ratio": 0.6079649888107438,
+     "hits": 593,
+     "n": 128
+    }
+   },
+   "in_shadow_BF": false,
+   "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+   "decomposition": {
+    "decA": {
+     "ok": true,
+     "reason": null,
+     "parts_simple": [
+      true,
+      true
+     ],
+     "part_areas": [
+      204110.58000177145,
+      0.018815524876117706
+     ],
+     "crossing_point": [
+      8868.334117267383,
+      9432.682385278436
+     ],
+     "crossing_edges": [
+      0,
+      2
+     ]
+    },
+    "decB": {
+     "ok": true,
+     "reason": null,
+     "parts_simple": [
+      true,
+      true
+     ],
+     "part_areas": [
+      24234.637999221683,
+      20345.64956728369
+     ],
+     "crossing_point": [
+      8455.540520986273,
+      8662.938948326815
+     ],
+     "crossing_edges": [
+      0,
+      5
+     ]
+    },
+    "decomposed_overlap_area": 2365.062665335834,
+    "decomposed_ratio_to_min_original_area": 0.608143404570956,
+    "part_pair_results": [
+     {
+      "partA": 0,
+      "partB": 0,
+      "relation": "positive-area-overlap",
+      "proof": "exact",
+      "inter_area": 2365.062665335834,
+      "ratio": 0.09759017920596917
+     },
+     {
+      "partA": 0,
+      "partB": 1,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     },
+     {
+      "partA": 1,
+      "partB": 0,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     },
+     {
+      "partA": 1,
+      "partB": 1,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     }
+    ],
+    "exact_evidence_recovered": true
+   }
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    221
+   ],
+   "face_ids": {
+    "defox_fv": [
+     183,
+     221
+    ],
+    "rebuild_input_face": [
+     220,
+     231
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "health": {
+    "a": {
+     "validity": "valid",
+     "area": 65457.183560643345,
+     "unfolded_area": 15775.452193932608,
+     "iso": 0.08710452015686725,
+     "self_intersections": [],
+     "convex": false,
+     "simple": true,
+     "repeated_coords": 0
+    },
+    "b": {
+     "validity": "valid",
+     "area": 4810.580474238843,
+     "unfolded_area": 4777.5,
+     "iso": 0.5984206783819587,
+     "self_intersections": [],
+     "convex": false,
+     "simple": true,
+     "repeated_coords": 0
+    }
+   },
+   "oracle_relation": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "triangulation+clip",
+    "score": {
+     "area_a": 65457.183560643345,
+     "area_b": 4810.580474238843,
+     "intersection_area": 1.9248347617685795,
+     "ratio_to_min_area": 0.00040012525974282505,
+     "sampling": null
+    },
+    "boundary": {},
+    "threshold_margin": 4.00125259742825,
+    "threshold_sensitive": false,
+    "reason": null,
+    "cfg_used": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "epsRelList": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ]
+    },
+    "health": {
+     "a": "valid",
+     "b": "valid"
+    }
+   },
+   "sampling": {},
+   "in_shadow_BF": true,
+   "quarantine_reason": null,
+   "decomposition": null
+  }
+ ],
+ "summary": {
+  "total": 8,
+  "exact_BF": 6,
+  "quarantined": 2,
+  "decomposed_exact_recovered": 2,
+  "details": [
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     132,
+     264
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   },
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     132,
+     265
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   },
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     159,
+     264
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     28,
+     312
+    ],
+    "in_shadow_BF": false,
+    "relation": "ambiguous",
+    "proof": "sampling-estimate",
+    "health": [
+     "self-intersecting",
+     "valid"
+    ],
+    "quarantine": "face-health-invalid:self-intersecting (relation=ambiguous)",
+    "decomposed_exact": true
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     51,
+     61
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     61,
+     312
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   },
+   {
+    "file": "Tessellations_FTpoly7.fold",
+    "pair": [
+     94,
+     121
+    ],
+    "in_shadow_BF": false,
+    "relation": "ambiguous",
+    "proof": "sampling-estimate",
+    "health": [
+     "self-intersecting",
+     "self-intersecting"
+    ],
+    "quarantine": "face-health-invalid:self-intersecting (relation=ambiguous)",
+    "decomposed_exact": true
+   },
+   {
+    "file": "Tessellations_FTpoly7.fold",
+    "pair": [
+     183,
+     221
+    ],
+    "in_shadow_BF": true,
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "health": [
+     "valid",
+     "valid"
+    ],
+    "quarantine": null,
+    "decomposed_exact": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-BN/BN4",
+ "consumer_chain": [
+  {
+   "stage": "Q.insert return",
+   "file": "src/solver/defox/conversion.js:63-68",
+   "behavior": "existing vertex id j returned to line endpoint mapping"
+  },
+  {
+   "stage": "intersection candidate Q.insert",
+   "file": "src/solver/defox/conversion.js:194-201",
+   "behavior": "vj used only for undefined test; target identity discarded at this callsite"
+  },
+  {
+   "stage": "P/SP/SE output",
+   "file": "src/solver/defox/index.js:132-136",
+   "behavior": "consumes X.L_2_V_EV_EL P/SP/SE without representative validation"
+  },
+  {
+   "stage": "downstream CP/CF/FC/BF/BI/BT/FO",
+   "file": "src/solver/defox/index.js:134-147",
+   "behavior": "all downstream structures inherit selected P/SP/SE vertex ids"
+  }
+ ],
+ "implicit_semantic_assumption": "Converter and downstream consumers treat the AVL-returned existing vertex id as the canonical vertex representative, but no contract/validation/doc defines this as a semantic choice.",
+ "empirical_cross_checks": {
+  "aq_fixed_path": "86/86 path avoids z (AQ)",
+  "ar_alt_tree": "86/86 alternative tree returns z (AR)",
+  "as_single_target": "86/86 P/SP/SE unchanged at intersection callsite (AS)",
+  "au_persistent_tree": "11/86 P changed under persistent alternative tree (AU)",
+  "bb_distinct_identities": "86/86 distinct creation id/seq (BB)",
+  "bm_winner": "NO_PROVEN_SEMANTIC_WINNER",
+  "bl_boundary_closure": "Only the boundary-correspondence branch under FULL_BOUNDARY_CORRESPONDENCE_RULESET_V1 is closed for comp1/4; comp3/9 are closed as evidence-insufficient. No claim is made about mappings outside the defined rule set."
+ },
+ "conclusion": "The system implicitly consumes AVL path results as canonical vertex ids, but this is implementation behavior, not a defined representative-selection contract."
+}

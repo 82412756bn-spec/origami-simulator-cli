@@ -1,0 +1,2147 @@
+{
+ "phase": "M6-59-C",
+ "generated_at_utc": "2026-12-30T00:00:00Z",
+ "note": "Every entry separates observed data (from M6-58-B/M6-59-A/B artifacts) from design_expected / acceptance (architecture proposal).",
+ "entries": [
+  {
+   "id": "KIRIGAMI_MIYAMOTOTOWER::71-112",
+   "source": "M6-58-B overlap-tests.json / cf-vs-geometry.json + M6-59-A per-case-metrics.json",
+   "file": "Kirigami_miyamotoTower.fold",
+   "pair": [
+    71,
+    112
+   ],
+   "observed_geometry": {
+    "classification": "degenerate-contact (eps>=1e-3); ambiguous at eps=1e-4",
+    "method": "convex-clip + boundary probe",
+    "ratio_to_min_area": 5.360821850745628e-06,
+    "intersection_area": 0.0010157066353713162,
+    "areaA": 524.6498860000065,
+    "areaB": 189.4684553320949,
+    "boundary_eps_1e_3": {
+     "proper_crossings": 0,
+     "endpoint_touches": 5,
+     "collinear_overlaps": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "classification": "degenerate-contact"
+    }
+   },
+   "observed_cell_evidence": {
+    "cell_694": {
+     "CF": [
+      2,
+      4,
+      11,
+      13,
+      25,
+      27,
+      47,
+      71,
+      112
+     ],
+     "area": 0.024680759153852705,
+     "centroid_in_71": false,
+     "centroid_in_112": true,
+     "area_inter_71": 0.0010157066353713162,
+     "area_inter_112": 0.024680759153852705
+    }
+   },
+   "observed_membership": {
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "in_CF_shared_cells": [
+     694
+    ]
+   },
+   "observed_failure": "ExF constraint [71,113,112,112] requires pair (71,112) -> add_constraint BI.get undefined -> TypeError reading 2",
+   "observed_classification": "degenerate-contact (not valid positive-area overlap)",
+   "design_expected": "variable_exists=false; constraint premise invalid -> quarantined/rejected with provenance, never crash",
+   "acceptance": "FaceRelation=degenerate-contact -> BF excludes; ExF validator flags boundary-release contact premise; add_constraint never gets undefined silently"
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::132-264",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     264
+    ],
+    "rebuild_input_face": [
+     153,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "convex-clip",
+    "ratio_to_min_area": 0.0070559666404095564,
+    "intersection_area": 0.9571254175280046,
+    "areaA": 401.80270575602026,
+    "areaB": 135.64766761318606,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     8797,
+     11031,
+     14011,
+     16884
+    ],
+    "CF_shared_cell_count": 4,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "one_face_in_parent_and_other_not_new_in_SF_map",
+    "both_faces_already_in_parent_CF"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::132-265",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    265
+   ],
+   "face_ids": {
+    "defox_fv": [
+     132,
+     265
+    ],
+    "rebuild_input_face": [
+     153,
+     310
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "convex-clip",
+    "ratio_to_min_area": 0.010801116232465427,
+    "intersection_area": 0.8977887812425251,
+    "areaA": 401.80270575602026,
+    "areaB": 83.11999999999989,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     8797,
+     9628,
+     11031,
+     11556,
+     14011,
+     16884,
+     19545
+    ],
+    "CF_shared_cell_count": 7,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "one_face_in_parent_and_other_not_new_in_SF_map",
+    "both_faces_already_in_parent_CF",
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::159-264",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    159,
+    264
+   ],
+   "face_ids": {
+    "defox_fv": [
+     159,
+     264
+    ],
+    "rebuild_input_face": [
+     174,
+     309
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "convex-clip",
+    "ratio_to_min_area": 0.011494653426532393,
+    "intersection_area": 0.6300607722505447,
+    "areaA": 54.813377043296896,
+    "areaB": 135.64766761318606,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 4,
+     "proper_crossings": 4,
+     "endpoint_touches": 1,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     14011,
+     16884
+    ],
+    "CF_shared_cell_count": 2,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "one_face_in_parent_and_other_not_new_in_SF_map",
+    "both_faces_already_in_parent_CF"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::28-312",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    28,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     28,
+     312
+    ],
+    "rebuild_input_face": [
+     145,
+     8
+    ],
+    "original_fix84_face": [
+     8,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "sampling-256/512 (non-simple)",
+    "ratio_to_min_area": 0.2706626160404137,
+    "intersection_area": 413.3219559381329,
+    "areaA": 10470.813171865302,
+    "areaB": 1527.074414578252,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     1558
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::51-61",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    51,
+    61
+   ],
+   "face_ids": {
+    "defox_fv": [
+     51,
+     61
+    ],
+    "rebuild_input_face": [
+     7,
+     61
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "convex-clip",
+    "ratio_to_min_area": 0.045500981693438435,
+    "intersection_area": 455.0098169343837,
+    "areaA": 9999.999999999985,
+    "areaB": 10000,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 1
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     1508,
+     1558
+    ],
+    "CF_shared_cell_count": 2,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "one_face_in_parent_and_other_not_new_in_SF_map",
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::61-312",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    61,
+    312
+   ],
+   "face_ids": {
+    "defox_fv": [
+     61,
+     312
+    ],
+    "rebuild_input_face": [
+     61,
+     8
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "convex-clip",
+    "ratio_to_min_area": 0.27077351482799883,
+    "intersection_area": 413.4913066392619,
+    "areaA": 10000,
+    "areaB": 1527.074414578252,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     1558
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Tessellations_FTpoly7.fold::94-121",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    94,
+    121
+   ],
+   "face_ids": {
+    "defox_fv": [
+     94,
+     121
+    ],
+    "rebuild_input_face": [
+     92,
+     116
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "sampling-256/512 (non-simple)",
+    "ratio_to_min_area": 0.6082212978279489,
+    "intersection_area": 2365.3655913112057,
+    "areaA": 204110.56118625402,
+    "areaB": 3888.9884319379926,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 2
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     906,
+     962,
+     1014,
+     1058,
+     2230,
+     2265,
+     2341,
+     5232
+    ],
+    "CF_shared_cell_count": 8,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "both_faces_already_in_parent_CF",
+    "one_face_in_parent_and_other_not_new_in_SF_map",
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "Tessellations_FTpoly7.fold::183-221",
+   "source": "M6-59-B B1 / true-overlap-reproduction.json",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    221
+   ],
+   "face_ids": {
+    "defox_fv": [
+     183,
+     221
+    ],
+    "rebuild_input_face": [
+     220,
+     231
+    ],
+    "original_fix84_face": [
+     null,
+     null
+    ]
+   },
+   "observed_geometry": {
+    "classification": "true-overlap-candidate",
+    "method": "triangulation+convex-clip",
+    "ratio_to_min_area": 0.00040012525974282505,
+    "intersection_area": 1.9248347617685795,
+    "areaA": 65457.183560643345,
+    "areaB": 4810.580474238843,
+    "boundary_eps_1e_3": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1
+    }
+   },
+   "observed_membership": {
+    "in_CF_shared_cells": [
+     10994
+    ],
+    "CF_shared_cell_count": 1,
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true
+   },
+   "observed_bfs_trace_reasons": [
+    "one_face_in_parent_and_other_not_new_in_SF_map"
+   ],
+   "observed_classification": "A:true-overlap-BF-missing",
+   "design_expected": "variable_exists=true (FaceRelation=positive-area-overlap); BF must include; BFS may be candidate source only",
+   "acceptance": "geometry-oracle positive-area-overlap with provenance -> BF pair present, constraint references valid"
+  },
+  {
+   "id": "POLYGAMI::36-tiny-face-dominated-pairs",
+   "source": "M6-59-B B2 / polygami-cell-missing.json",
+   "file": "Polygami_polygamiCross.fold",
+   "pair_count": 36,
+   "observed_geometry_summary": {
+    "pair_classification_counts": {
+     "tiny-face-dominated (not a robust positive-area overlap between real faces)": 36
+    },
+    "stage_counts": {
+     "cell_covers_point_but_CF_misses_one_face": 36
+    },
+    "faces": {
+     "5": 3,
+     "7": 3,
+     "11": 3,
+     "13": 3,
+     "17": 3,
+     "22": 3,
+     "28": 3,
+     "36": 3,
+     "59": 3,
+     "60": 3,
+     "85": 3,
+     "89": 3,
+     "121": 12,
+     "122": 12,
+     "133": 12
+    },
+    "invariants": "all 36 pairs involve faces 121/122/133 (area ~0.01373, isoperimetric ~1.45e-5) and FC_a_cells=[]"
+   },
+   "pairs": [
+    {
+     "pair": [
+      121,
+      5
+     ],
+     "ratio_to_min_area": 0.5000183237398057,
+     "area_a": 0.013733048806898296,
+     "area_b": 6322.289922548574,
+     "area_ratio_small_to_large": 2.172163721552708e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.8198546053339498,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      11
+     ],
+     "ratio_to_min_area": 1,
+     "area_a": 0.013733048806898296,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0771970837389728e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      13
+     ],
+     "ratio_to_min_area": 0.9999999993377329,
+     "area_a": 0.013733048806898296,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0771970837389728e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      17
+     ],
+     "ratio_to_min_area": 0.9999999993377329,
+     "area_a": 0.013733048806898296,
+     "area_b": 4462.681138493121,
+     "area_ratio_small_to_large": 3.0773089944614394e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.7539785807237527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      60
+     ],
+     "ratio_to_min_area": 0.49991006561188683,
+     "area_a": 0.013733048806898296,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.385233058668622e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 10,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      7
+     ],
+     "ratio_to_min_area": 0.500035806277901,
+     "area_a": 0.013733044965192676,
+     "area_b": 6322.289194292389,
+     "area_ratio_small_to_large": 2.1721633641166777e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.8198546030394527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 74,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      11
+     ],
+     "ratio_to_min_area": 1,
+     "area_a": 0.013733044965192676,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0771962229188084e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      13
+     ],
+     "ratio_to_min_area": 0.9999999974171574,
+     "area_a": 0.013733044965192676,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0771962229188084e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      17
+     ],
+     "ratio_to_min_area": 0.999999997384044,
+     "area_a": 0.013733044965192676,
+     "area_b": 4462.681138493121,
+     "area_ratio_small_to_large": 3.0773081336099687e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.7539785807237527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      22
+     ],
+     "ratio_to_min_area": 0.5000672744398854,
+     "area_a": 0.013733044965192676,
+     "area_b": 4814.058434371764,
+     "area_ratio_small_to_large": 2.8526959430198197e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.5990453560667238,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 89,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      28
+     ],
+     "ratio_to_min_area": 0.500067268611933,
+     "area_a": 0.013733044965192676,
+     "area_b": 2975.156824266538,
+     "area_ratio_small_to_large": 4.615906245069373e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.4583447361601263,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 85,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      59
+     ],
+     "ratio_to_min_area": 0.5,
+     "area_a": 0.013733044965192676,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.385230992711401e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 26,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      89
+     ],
+     "ratio_to_min_area": 0.5000311894136654,
+     "area_a": 0.013733044965192676,
+     "area_b": 1115.698166359216,
+     "area_ratio_small_to_large": 1.230892492187812e-05,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.4262140269858686,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 19,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      36
+     ],
+     "ratio_to_min_area": 0.11152163365267206,
+     "area_a": 0.013733044965192676,
+     "area_b": 2975.210091834887,
+     "area_ratio_small_to_large": 4.615823602804184e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.785398163330515,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 40,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      85
+     ],
+     "ratio_to_min_area": 0.08344004384176394,
+     "area_a": 0.013733044965192676,
+     "area_b": 15.55602146120873,
+     "area_ratio_small_to_large": 0.0008828121637295295,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.004392399808723593,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      5
+     ],
+     "ratio_to_min_area": 0.5001082581215599,
+     "area_a": 0.013732545543462038,
+     "area_b": 6322.289922548574,
+     "area_ratio_small_to_large": 2.1720841201041155e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.8198546053339498,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      11
+     ],
+     "ratio_to_min_area": 0.9999999993708232,
+     "area_a": 0.013732545543462038,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0770843162974394e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      13
+     ],
+     "ratio_to_min_area": 1,
+     "area_a": 0.013732545543462038,
+     "area_b": 4462.843436148018,
+     "area_ratio_small_to_large": 3.0770843162974394e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.7539840648240826,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      17
+     ],
+     "ratio_to_min_area": 0.9999999993708232,
+     "area_a": 0.013732545543462038,
+     "area_b": 4462.681138493121,
+     "area_ratio_small_to_large": 3.0771962229188084e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.7539785807237527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 53,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      60
+     ],
+     "ratio_to_min_area": 0.5,
+     "area_a": 0.013732545543462038,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.384962418272674e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 10,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      7
+     ],
+     "ratio_to_min_area": 0.5000541293454229,
+     "area_a": 0.013733048806898296,
+     "area_b": 6322.289194292389,
+     "area_ratio_small_to_large": 2.1721639717613937e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.8198546030394527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 74,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      22
+     ],
+     "ratio_to_min_area": 0.5000855988231387,
+     "area_a": 0.013733048806898296,
+     "area_b": 4814.058434371764,
+     "area_ratio_small_to_large": 2.8526967410378896e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.5990453560667238,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 89,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      28
+     ],
+     "ratio_to_min_area": 0.5000855962402969,
+     "area_a": 0.013733048806898296,
+     "area_b": 2975.156824266538,
+     "area_ratio_small_to_large": 4.615907536330925e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.4583447361601263,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 85,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      59
+     ],
+     "ratio_to_min_area": 0.5000183230775385,
+     "area_a": 0.013733048806898296,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.385233058668622e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 26,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      89
+     ],
+     "ratio_to_min_area": 0.5000495138070132,
+     "area_a": 0.013733048806898296,
+     "area_b": 1115.698166359216,
+     "area_ratio_small_to_large": 1.230892836519795e-05,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.4262140269858686,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 19,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      36
+     ],
+     "ratio_to_min_area": 0.11153506237287067,
+     "area_a": 0.013733048806898296,
+     "area_b": 2975.210091834887,
+     "area_ratio_small_to_large": 4.615824894042618e-06,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.785398163330515,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 40,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      121,
+      85
+     ],
+     "ratio_to_min_area": 0.08342980410787039,
+     "area_a": 0.013733048806898296,
+     "area_b": 15.55602146120873,
+     "area_ratio_small_to_large": 0.0008828124106889227,
+     "isoperimetric_a": 1.4501828578012622e-05,
+     "isoperimetric_b": 0.004392399808723593,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      5
+     ],
+     "ratio_to_min_area": 0.5000366455030612,
+     "area_a": 0.013733044965192676,
+     "area_b": 6322.289922548574,
+     "area_ratio_small_to_large": 2.1721631139080626e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.8198546053339498,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      122,
+      60
+     ],
+     "ratio_to_min_area": 0.499928388702506,
+     "area_a": 0.013733044965192676,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.385230992711401e-06,
+     "isoperimetric_a": 1.4500769781439645e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 10,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      7
+     ],
+     "ratio_to_min_area": 0.4999641924199054,
+     "area_a": 0.013732545543462038,
+     "area_b": 6322.289194292389,
+     "area_ratio_small_to_large": 2.1720843703036314e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.8198546030394527,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 74,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      22
+     ],
+     "ratio_to_min_area": 0.49999566364696113,
+     "area_a": 0.013732545543462038,
+     "area_b": 4814.058434371764,
+     "area_ratio_small_to_large": 2.85259220067073e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.5990453560667238,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 89,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      28
+     ],
+     "ratio_to_min_area": 0.49999566364696113,
+     "area_a": 0.013732545543462038,
+     "area_b": 2975.156824266538,
+     "area_ratio_small_to_large": 4.615738381067528e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.4583447361601263,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 85,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      59
+     ],
+     "ratio_to_min_area": 0.49992838616439367,
+     "area_a": 0.013732545543462038,
+     "area_b": 1859.528155415319,
+     "area_ratio_small_to_large": 7.384962418272674e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.5715101330783235,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 26,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      89
+     ],
+     "ratio_to_min_area": 0.49995957598382723,
+     "area_a": 0.013732545543462038,
+     "area_b": 1115.698166359216,
+     "area_ratio_small_to_large": 1.2308477290300247e-05,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.4262140269858686,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 19,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      36
+     ],
+     "ratio_to_min_area": 0.11149715561096508,
+     "area_a": 0.013732545543462038,
+     "area_b": 2975.210091834887,
+     "area_ratio_small_to_large": 4.615655741807743e-06,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.785398163330515,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 40,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    },
+    {
+     "pair": [
+      133,
+      85
+     ],
+     "ratio_to_min_area": 0.08341253409352034,
+     "area_a": 0.013732545543462038,
+     "area_b": 15.55602146120873,
+     "area_ratio_small_to_large": 0.0008827800590084166,
+     "isoperimetric_a": 1.4501297141753835e-05,
+     "isoperimetric_b": 0.004392399808723593,
+     "tiny_face_dominated": true,
+     "FC_a_cells_len": 0,
+     "FC_b_cells_len": 13,
+     "in_CF_2_BF": false,
+     "in_BF_BFS": false,
+     "stage": "cell_covers_point_but_CF_misses_one_face"
+    }
+   ],
+   "observed_classification": "tiny-face-dominated (not a robust positive-area overlap between normal faces); FC association missing (face 121/122/133 absent from CF)",
+   "design_expected": "FaceRelation=degenerate/sliver-face (quarantine), not BF variable; cell coverage/incidence validation flags orphan face",
+   "acceptance": "BF excludes; validation report lists orphan/degenerate faces and cell coverage gaps; no silent pair creation"
+  },
+  {
+   "id": "MOOSERS::zero-area-face-contamination",
+   "source": "M6-59-B B3 / moosers-zero-area-audit.json",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "observed_summary": {
+    "zero_area_face_count": 23,
+    "zero_area_pairs_global": {
+     "total_unique": 658,
+     "by_file": {
+      "Curved_shell6.fold": 1,
+      "Origami_MoosersTrainRigid-Gardner.fold": 631,
+      "Polygami_polygamiCross.fold": 26
+     },
+     "moosers_unique": 631
+    },
+    "union_with_other_categories": {
+     "self_intersecting_faces_total": 34,
+     "faces_with_repeated_vertex_ids": 0,
+     "zero_area_and_self_intersecting": 9,
+     "zero_area_and_zero_unfolded_area": 0,
+     "zero_area_and_collinear_vertices": 6
+    },
+    "exf_involvement": {
+     "constraints_total": 3076,
+     "constraints_missing_pair": 1950
+    },
+    "exe_involvement": {
+     "constraints_total": 314,
+     "constraints_missing_pair": 144,
+     "non_unique_quadruples": 85
+    },
+    "sample_faces": [
+     {
+      "face": 7,
+      "unfolded_abs_area": 40000,
+      "folded_abs_area": 0,
+      "flags": {
+       "zero_area_folded": true,
+       "zero_area_unfolded": false,
+       "repeated_vertex_ids": false,
+       "repeated_folded_coords": true,
+       "self_intersecting": false,
+       "collinear_vertices": false
+      },
+      "CF_cell_count": 0
+     },
+     {
+      "face": 8,
+      "unfolded_abs_area": 40000,
+      "folded_abs_area": 0,
+      "flags": {
+       "zero_area_folded": true,
+       "zero_area_unfolded": false,
+       "repeated_vertex_ids": false,
+       "repeated_folded_coords": true,
+       "self_intersecting": false,
+       "collinear_vertices": false
+      },
+      "CF_cell_count": 0
+     },
+     {
+      "face": 10,
+      "unfolded_abs_area": 40000,
+      "folded_abs_area": 0,
+      "flags": {
+       "zero_area_folded": true,
+       "zero_area_unfolded": false,
+       "repeated_vertex_ids": false,
+       "repeated_folded_coords": true,
+       "self_intersecting": false,
+       "collinear_vertices": false
+      },
+      "CF_cell_count": 0
+     },
+     {
+      "face": 31,
+      "unfolded_abs_area": 20000,
+      "folded_abs_area": 0,
+      "flags": {
+       "zero_area_folded": true,
+       "zero_area_unfolded": false,
+       "repeated_vertex_ids": false,
+       "repeated_folded_coords": true,
+       "self_intersecting": false,
+       "collinear_vertices": false
+      },
+      "CF_cell_count": 0
+     },
+     {
+      "face": 78,
+      "unfolded_abs_area": 10000,
+      "folded_abs_area": 0,
+      "flags": {
+       "zero_area_folded": true,
+       "zero_area_unfolded": false,
+       "repeated_vertex_ids": false,
+       "repeated_folded_coords": false,
+       "self_intersecting": true,
+       "collinear_vertices": false
+      },
+      "CF_cell_count": 155
+     }
+    ]
+   },
+   "observed_classification": "zero-area/collapsed faces (folded) contaminate ExF/ExE references; 658 unique zero-area pairs globally",
+   "design_expected": "FaceRelation zero-area-face/degenerate -> not BF variable; constraints referencing quarantined",
+   "acceptance": "zero-area faces flagged by FaceHealth; constraint generator rejects/quarantines referenced zero-area pairs with explicit record"
+  },
+  {
+   "id": "CURVED_SHELL14::51-BF-pairs-zero-geometry-overlap",
+   "source": "M6-59-B B5 / bf-cf-bfs-comparison.json",
+   "file": "Curved_shell14.fold",
+   "observed_summary": {
+    "BF_BFS_start0": 51,
+    "BF_CF_2_BF": 51,
+    "BF_pairs_not_true_geometry": 51,
+    "BF_geometry_classes": {
+     "degenerate-contact": 51
+    },
+    "sample_pairs": [
+     {
+      "pair": [
+       146,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       146,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       175,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       175,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       191,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       191,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       205,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       205,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       216,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       216,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       233,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       233,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       241,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       241,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       259,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       259,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       301,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       301,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       333,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       333,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       354,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       354,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       371,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       371,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       384,
+       412
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       384,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       579
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": false,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       895
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       903
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       932
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       939
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       971
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       998
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       1012
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       1061
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       1069
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       1275
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       412,
+       1311
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       579,
+       653
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       895
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       903
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       932
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       939
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       971
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       998
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       1012
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       1061
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       1069
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       1275
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     },
+     {
+      "pair": [
+       653,
+       1311
+      ],
+      "in_BF_BFS": true,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": true,
+      "ratio": 0,
+      "classification": "degenerate-contact",
+      "method": "convex-clip",
+      "inter_area": 0
+     }
+    ]
+   },
+   "observed_classification": "all 51 BF/CF pairs have geometric intersection area 0 (convex-clip) -> cell co-occurrence false positive",
+   "design_expected": "BF excludes all 51; CF validation flags cell association inconsistency",
+   "acceptance": "BF geometry-oracle excludes; CF validation report identifies source cells; no BF pseudo-variable"
+  },
+  {
+   "id": "TESSELLATIONS_FTPOLY7::221-285-method-discrepancy",
+   "source": "M6-59-A per-case-metrics vs M6-59-B B5",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    221,
+    285
+   ],
+   "observed_geometry": {
+    "pair": [
+     221,
+     285
+    ],
+    "in_BF_BFS": false,
+    "in_CF_2_BF": true,
+    "in_bfs_card": true,
+    "in_bfs_area": false,
+    "ratio": 0.00015447041184064034,
+    "classification": "true-overlap-candidate",
+    "method": "triangulation+convex-clip",
+    "inter_area": 0.013775449246168137
+   },
+   "observed_classification": "method-dependent: B5 triangulation+clip ratio 1.54e-4 (>= TRUE_REL 1e-4); M6-59-A sampling-64 did not list it as true",
+   "design_expected": "ambiguous/quarantine pending oracle tolerance policy; threshold/provenance must decide deterministically",
+   "acceptance": "oracle returns classification+method+eps+ratio; if ambiguous retained as ambiguous (not forced true)"
+  },
+  {
+   "id": "TESSELLATIONS_FTPOLY7::BF-non-true-and-BF-missing",
+   "source": "M6-59-B B5 / bf-cf-bfs-comparison.json",
+   "file": "Tessellations_FTpoly7.fold",
+   "observed_summary": {
+    "BF_BFS_start0": 16383,
+    "BF_CF_2_BF": 16401,
+    "only_CF2_not_BFS": 18,
+    "only_BFS_not_CF2": 0,
+    "BF_pairs_not_true_geometry": 1101,
+    "BF_geometry_classes": {
+     "true-overlap-candidate": 15282,
+     "degenerate-contact": 570,
+     "ambiguous": 531
+    },
+    "true_geometry_pairs_missing_from_BF_BFS": 3,
+    "true_missing_pairs": [
+     {
+      "pair": [
+       94,
+       121
+      ],
+      "in_BF_BFS": false,
+      "in_CF_2_BF": true,
+      "in_bfs_card": false,
+      "in_bfs_area": false,
+      "ratio": 0.6082212978279489,
+      "classification": "true-overlap-candidate",
+      "method": "sampling-256/512 (non-simple)",
+      "inter_area": 2365.3655913112057
+     },
+     {
+      "pair": [
+       183,
+       221
+      ],
+      "in_BF_BFS": false,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": false,
+      "ratio": 0.00040012525974282505,
+      "classification": "true-overlap-candidate",
+      "method": "triangulation+convex-clip",
+      "inter_area": 1.9248347617685795
+     },
+     {
+      "pair": [
+       221,
+       285
+      ],
+      "in_BF_BFS": false,
+      "in_CF_2_BF": true,
+      "in_bfs_card": true,
+      "in_bfs_area": false,
+      "ratio": 0.00015447041184064034,
+      "classification": "true-overlap-candidate",
+      "method": "triangulation+convex-clip",
+      "inter_area": 0.013775449246168137
+     }
+    ]
+   },
+   "observed_classification": "BF has 1101 non-true pairs (570 deg + 531 amb) among 16383; 3 true pairs missed; set depends on BFS start (diff 46 pairs)",
+   "design_expected": "BF generated by FaceRelation positive-area-overlap, not BFS cell order; cell evidence auxiliary only",
+   "acceptance": "all 15285 true-geometry pairs included; non-true excluded/quarantined; deterministic BF regardless of BFS start"
+  }
+ ]
+}

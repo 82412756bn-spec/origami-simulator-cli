@@ -1,0 +1,34 @@
+{
+ "phase": "M6-59-AY/AY2",
+ "events_total": 86,
+ "eps": 3.079568280461125e-8,
+ "exact_x_matches_inserted": 86,
+ "source_line_id_counts": [
+  2,
+  3
+ ],
+ "primary_conformance_counts": {
+  "BOTH_CONFORMANT": 86
+ },
+ "secondary_exact_x_class_counts": {
+  "Z_ONLY": 10,
+  "SURVIVOR_ONLY": 11,
+  "BOTH": 65
+ },
+ "survivor_max_line_distance": 3.2229107789061895e-9,
+ "z_max_line_distance": 4.756309606799522e-9,
+ "survivor_max_line_distance_over_eps": 0.10465462965554381,
+ "z_max_line_distance_over_eps": 0.1544472852567285,
+ "survivor_line_gt_eps_events": 0,
+ "z_line_gt_eps_events": 0,
+ "survivor_dist_to_exact_x_max": 3.598172715660254e-8,
+ "z_dist_to_exact_x_max": 3.428762660064556e-8,
+ "survivor_x_gt_eps_events": 10,
+ "z_x_gt_eps_events": 11,
+ "survivor_closer_to_exact_x_count": 47,
+ "z_closer_to_exact_x_count": 39,
+ "equal_exact_x_distance_count": 0,
+ "survivor_line_distance_smaller_count": 55,
+ "z_line_distance_smaller_count": 31,
+ "conclusion": "Primary geometric constraint conformance is BOTH_CONFORMANT for 86/86 events: survivor and competing z both lie on all original source lines within production eps (max distances 3.22e-9 and 4.76e-9, both << eps). Neither target is uniquely constraint-conformant. Exact-intersection proximity is mixed (BOTH 65, SURVIVOR_ONLY 11, Z_ONLY 10) and closer-count split 47/39, no winner. This supports BOTH_CONFORMANT, pointing toward identity/canonical representative rules rather than a geometric line constraint violation."
+}

@@ -1,0 +1,74 @@
+{
+ "phase": "M6-59-AG/AG3",
+ "raw_candidate_population": {
+  "points": 18690,
+  "production_snap_clusters_with_members": 11906,
+  "production_max_cluster_size": 151
+ },
+ "candidates": {
+  "M1_current_pairwise_epsilon": {
+   "relation": "point_comp(a,b)==0 (|dx|<=eps and |dy|<=eps)",
+   "transitive": false,
+   "equivalence_classes_well_defined": false,
+   "insertion_order_dependent": true,
+   "observed_AF_events": 86,
+   "verdict": "current semantics; non-transitive and order-dependent"
+  },
+  "M2_transitive_closure_union_find": {
+   "relation": "connected components of epsilon-box graph",
+   "transitive": true,
+   "equivalence_classes_well_defined": true,
+   "component_count": 11889,
+   "epsilon_pairs": 46318,
+   "max_component_size": 160,
+   "top_sizes": [
+    160,
+    101,
+    92,
+    63,
+    58,
+    57,
+    41,
+    40,
+    36,
+    35
+   ],
+   "production_cluster_count": 11906,
+   "production_max_cluster_size": 151,
+   "components_merging_multiple_production_clusters": 11,
+   "production_clusters_involved_in_chain_merge": 28,
+   "points_in_multi_cluster_components": 468,
+   "verdict": "transitive but over-merges: chain closure reduces components and can merge distinct production snap clusters; requires chain guard/ambiguity policy"
+  },
+  "M3_grid_bucket_equivalence": {
+   "relation": "same floor(x/eps),floor(y/eps) bucket",
+   "transitive": true,
+   "equivalence_classes_well_defined": true,
+   "bucket_count": 11955,
+   "max_bucket_size": 111,
+   "top_sizes": [
+    111,
+    64,
+    63,
+    57,
+    40,
+    37,
+    36,
+    30,
+    29,
+    28
+   ],
+   "production_cluster_count": 11906,
+   "buckets_containing_multiple_production_clusters": 8,
+   "production_clusters_split_across_buckets": 45,
+   "verdict": "transitive but not epsilon-box equivalent; bucket boundaries create splits/merges; not production-equivalent"
+  },
+  "M4_fail_closed_no_automatic_merge": {
+   "relation": "no implicit geometric merge; ambiguous/epsilon-near points retained with provenance and flagged ambiguous",
+   "transitive": true,
+   "merge_semantics": "explicit future policy required; fail-closed ambiguity",
+   "verdict": "semantically safe reference, not an algorithm fix; preserves input and requires downstream policy"
+  }
+ },
+ "conclusion": "No geometric merge candidate preserves current eps-box semantics while making merge equivalence transitive; closure over-merges, grid buckets shift boundary semantics, fail-closed retains ambiguity."
+}

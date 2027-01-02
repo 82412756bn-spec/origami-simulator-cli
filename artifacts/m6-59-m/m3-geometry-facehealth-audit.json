@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-M/M3",
+ "total": 7027,
+ "causal_counts": {
+  "independent": 0,
+  "geometry_derived_from_facehealth": 2814,
+  "facehealth_derived_from_geometry": 0,
+  "shared_underlying_cause": 3746,
+  "unknown": 467,
+  "geometry_invalid_only": 0
+ },
+ "causal_rules": {
+  "shared_underlying_cause": "zero-area-face label (collapsed FaceHealth + zero-area relation same defect)",
+  "geometry_derived_from_facehealth": "degenerate-sliver label explicitly carries relation=degenerate-contact",
+  "geometry_invalid_only": "geometry label without FaceHealth problem",
+  "unknown": "co-occurring labels without explicit causal evidence (no inference from co-occurrence)"
+ }
+}

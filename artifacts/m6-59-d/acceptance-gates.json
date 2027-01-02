@@ -1,0 +1,232 @@
+{
+ "phase": "M6-59-D/gates",
+ "generated_at_utc": "2026-12-30T01:29:21.116Z",
+ "checks": {
+  "1_B1_8_true_pairs_recognized_by_shadow_oracle": {
+   "total": 8,
+   "in_shadow_BF": 6,
+   "quarantined_recognized": 2,
+   "missing": [],
+   "details": [
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      132,
+      264
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      132,
+      265
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "pair": [
+      159,
+      264
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      28,
+      312
+     ],
+     "status": "quarantined_recognized_sampling",
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "ratio": 0.2706626160404137,
+     "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "health": [
+      "self-intersecting",
+      "valid"
+     ]
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      51,
+      61
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "pair": [
+      61,
+      312
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    },
+    {
+     "file": "Tessellations_FTpoly7.fold",
+     "pair": [
+      94,
+      121
+     ],
+     "status": "quarantined_recognized_sampling",
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "ratio": 0.6082212978279489,
+     "quarantine_reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "health": [
+      "self-intersecting",
+      "self-intersecting"
+     ]
+    },
+    {
+     "file": "Tessellations_FTpoly7.fold",
+     "pair": [
+      183,
+      221
+     ],
+     "status": "in_shadow_BF",
+     "proof": "exact",
+     "relation": "positive-area-overlap"
+    }
+   ],
+   "pass": true
+  },
+  "2_miyamoto_71_112_quarantined": {
+   "pass": true,
+   "in_shadow": false,
+   "quarantine": {
+    "file": "Kirigami_miyamotoTower.fold",
+    "pair": [
+     71,
+     112
+    ],
+    "relation": "degenerate-contact",
+    "proof": "exact",
+    "method": "convex-clip",
+    "ratio": 5.360821850745628e-06,
+    "threshold_sensitive": true,
+    "health_a": "valid",
+    "health_b": "valid",
+    "candidate_from": "bbox+cell",
+    "quarantine_reason": "degenerate-contact"
+   },
+   "relation": "degenerate-contact",
+   "proof": "exact",
+   "ratio": 5.360821850745628e-06
+  },
+  "3_shell14_51_CF_pairs_not_in_shadow": {
+   "pass": true,
+   "samples": 51,
+   "in_shadow": 0,
+   "reasons": {
+    "CF/BF pseudo-variable (geometry disjoint)": 42,
+    "boundary-touch": 7,
+    "face-health-invalid:degenerate-sliver (relation=boundary-touch)": 2
+   }
+  },
+  "4_polygami_36_not_normal_V": {
+   "pass": true,
+   "in_shadow": 0,
+   "reasons": {
+    "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 33,
+    "face-health-invalid:self-intersecting (relation=ambiguous)": 3
+   }
+  },
+  "5_ambiguous_retained": {
+   "pass": true,
+   "ambiguous_oracle_pairs": 39593,
+   "ambiguous_quarantined": 39593,
+   "note": "ambiguous retained in quarantine (relation=ambiguous); not forced true/false"
+  },
+  "6_provenance_coverage": {
+   "pass": true,
+   "shadow_records": 132509,
+   "provenance_file": "d3-bf-shadow-provenance.jsonl",
+   "quarantine_file": "d3-quarantine.jsonl",
+   "required_fields": [
+    "pair",
+    "relation",
+    "proof",
+    "method",
+    "ratio",
+    "health_a",
+    "health_b",
+    "candidate_from",
+    "source",
+    "validation"
+   ]
+  },
+  "7_constraint_premise_by_type": {
+   "pass": true,
+   "exf_by_type_status": {
+    "1": {
+     "supported-proper-crossing": 144226,
+     "supported-proper-crossing+eps-sensitive": 11725,
+     "unsupported-boundary-contact+eps-sensitive": 2182,
+     "unsupported-boundary-contact": 8239,
+     "needs-review-strict-inside+eps-sensitive": 785,
+     "needs-review-strict-inside": 14227,
+     "unsupported-no-intersection": 542,
+     "unsupported-no-intersection+eps-sensitive": 136
+    },
+    "2": {
+     "unsupported-boundary-contact": 2092,
+     "supported-proper-crossing+eps-sensitive": 799,
+     "supported-proper-crossing": 34662,
+     "unsupported-boundary-contact+eps-sensitive": 259,
+     "needs-review-strict-inside": 3251,
+     "unsupported-no-intersection": 90,
+     "needs-review-strict-inside+eps-sensitive": 170
+    }
+   },
+   "exe_by_type": {
+    "0": 41257,
+    "1": 1115,
+    "2": 164
+   },
+   "note": "per-type statuses retained; no uniform proper-crossing rule applied"
+  },
+  "8_transitivity_lazy": {
+   "pass": true,
+   "benchmark": {
+    "variables": 37950,
+    "cache_limit": 1024,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 1024,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 349
+   },
+   "reference_validation": {
+    "variables": 37950,
+    "sample_checked": 50,
+    "mismatches": [],
+    "raw_triples_total": 10398300,
+    "max_triples_per_var": 274,
+    "zero_triple_vars": 0
+   },
+   "expected_raw_triples_from_M6_59_B": 10398300
+  },
+  "9_production_src_unchanged": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

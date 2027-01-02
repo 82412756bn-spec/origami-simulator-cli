@@ -1,0 +1,187 @@
+{
+ "phase": "M6-59-BL/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BL0 input freeze checks all",
+   "pass": true,
+   "detail": {
+    "bk2_present": true,
+    "bk3_two_pairs": true,
+    "bi4_reproduced": true,
+    "bi6_conserved": true,
+    "bk6_baseline": true,
+    "bk_approval_contains_not_established": true
+   }
+  },
+  {
+   "name": "U2 BL2 2 certificates valid",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U3 comp1 lengths 2 vs3",
+   "pass": true,
+   "detail": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "U4 comp4 lengths 3 vs7",
+   "pass": true,
+   "detail": [
+    3,
+    7
+   ]
+  },
+  {
+   "name": "U5 comp1/4 SP sets not equal; sharedSP1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 rotation/reversal equal false both",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 shared neighbors0 both",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 maximality passed both / path1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 no exact wedge/raw triple shared",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 derived SE/SF/cells all on sharedSP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 closure decisions 4",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "pair": [
+      62,
+      7628
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent P boundary signature for 2272/3456",
+      "new direct incidence mapping not derivable from shared SP/SE/SF or FC reachability"
+     ]
+    },
+    {
+     "component": 4,
+     "pair": [
+      50,
+      682
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent direct boundary/wedge occurrence evidence beyond shared SP17403",
+      "new independent P boundary signatures/incidence for another identity"
+     ]
+    },
+    {
+     "component": 3,
+     "pair": [
+      427,
+      6011
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "6011 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 6011"
+     ]
+    },
+    {
+     "component": 9,
+     "pair": [
+      97,
+      11764
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "11764 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 11764"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "U12 topology/winner false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U14 no production fix",
+   "pass": true,
+   "detail": "BOUNDARY_CORRESPONDENCE_OBSTRUCTION_CERTIFICATES_COMP1_COMP4_VALID_MAXIMALITY_PASSED_AUDIT_CLOSED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U15 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U16 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 G-BK frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U18 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U19 certificate scope V1 recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 reopen conditions provided all closure decisions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 comp1/4 closure status exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 comp3/9 closure insufficient exact",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

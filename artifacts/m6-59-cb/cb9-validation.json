@@ -1,0 +1,482 @@
+{
+ "phase": "M6-59-CB/CB9",
+ "total": 21,
+ "passed": 21,
+ "checks": [
+  {
+   "name": "CB1 47 requirements and all required fields present",
+   "pass": true,
+   "detail": {
+    "count": 47
+   }
+  },
+  {
+   "name": "CB1 statuses all allowed",
+   "pass": true,
+   "detail": {
+    "OWNER_DECISION_REQUIRED": 21,
+    "EXTERNAL_INFRASTRUCTURE_REQUIRED": 8,
+    "ENGINEERING_IMPLEMENTATION_REQUIRED": 12,
+    "PARTIALLY_VERIFIED": 5,
+    "NOT_TESTED": 1
+   }
+  },
+  {
+   "name": "CB1 domains 8 covered",
+   "pass": true,
+   "detail": [
+    "R-A",
+    "R-B",
+    "R-C",
+    "R-D",
+    "R-E",
+    "R-F",
+    "R-G",
+    "R-H"
+   ]
+  },
+  {
+   "name": "CB1 requirement dependency ids all valid",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CB2 RACI rows 47 and roles only allowed categories",
+   "pass": true,
+   "detail": {
+    "rows": 47
+   }
+  },
+  {
+   "name": "CB2 decision ownership includes D01-D11 + extras, no named personnel",
+   "pass": true,
+   "detail": {
+    "decisions": 20
+   }
+  },
+  {
+   "name": "CB3 rejected contract has 14 fields, evidence dependencies marked",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "name": "CB3 approval checklist 12 pending and blocking",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "CB4 13 mock-only interface tests pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CB4 separation assertions pass",
+   "pass": true,
+   "detail": {
+    "identity_verified_not_equal_authorization": true,
+    "signature_valid_not_equal_source_trusted": true,
+    "authorization_granted_not_equal_policy_correct": true,
+    "all_tests_mock_only": true
+   }
+  },
+  {
+   "name": "CB5 14-step flow and 10-row disposition matrix",
+   "pass": true,
+   "detail": {
+    "steps": 14,
+    "matrix": 10
+   }
+  },
+  {
+   "name": "CB6 14 scenarios planned and none executed",
+   "pass": true,
+   "detail": {
+    "total_scenarios": 14,
+    "executed": 0,
+    "not_tested": 14
+   }
+  },
+  {
+   "name": "CB6 acceptance criteria distinguish levels and no real crash claim",
+   "pass": true,
+   "detail": "NOT_TESTED"
+  },
+  {
+   "name": "CB7 graph no dangling refs / no cycles",
+   "pass": true,
+   "detail": {
+    "dangling_requirement_dependencies": [],
+    "dangling_gate_requirement_refs": [],
+    "dangling_gate_dependencies": [],
+    "requirement_cycle": null,
+    "gate_cycle": null
+   }
+  },
+  {
+   "name": "CB7 10 gates with blocking reasons and critical path computed",
+   "pass": true,
+   "detail": {
+    "gates": [
+     [
+      "GATE_POLICY_SEMANTICS_READY",
+      13
+     ],
+     [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY",
+      12
+     ],
+     [
+      "GATE_IDENTITY_READY",
+      11
+     ],
+     [
+      "GATE_SIGNATURE_AND_KEY_READY",
+      15
+     ],
+     [
+      "GATE_AUTHORIZATION_READY",
+      13
+     ],
+     [
+      "GATE_EXTERNAL_IMPORT_TRUST_READY",
+      12
+     ],
+     [
+      "GATE_DURABLE_PERSISTENCE_READY",
+      8
+     ],
+     [
+      "GATE_RECOVERY_READY",
+      15
+     ],
+     [
+      "GATE_AUDIT_OPERATIONS_READY",
+      12
+     ],
+     [
+      "GATE_OWNER_DECISION_INTAKE_READY",
+      9
+     ]
+    ],
+    "critical_path": 4
+   }
+  },
+  {
+   "name": "CB7 edges distinguish technical/governance/organization/external types",
+   "pass": true,
+   "detail": {
+    "governance_dependency": 16,
+    "organization_dependency": 9,
+    "external_infrastructure_dependency": 17,
+    "technical_dependency": 16
+   }
+  },
+  {
+   "name": "CB8 evaluator read-only and does not write BU/ledger",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CB8 at least 20 fixtures all pass",
+   "pass": true,
+   "detail": {
+    "total": 21,
+    "failed": []
+   }
+  },
+  {
+   "name": "CB8 real inventory overall CLOSED and real intake false",
+   "pass": true,
+   "detail": {
+    "gate": "GATE_OWNER_DECISION_INTAKE_READY",
+    "logical_status": "CLOSED",
+    "real_status": "CLOSED",
+    "real_owner_decision_intake_ready": false,
+    "dry_run_logical_ready": false,
+    "fixture_only_gate_would_open": false,
+    "blocking_gate_count": 10,
+    "blocking_reasons": [
+     "GATE_POLICY_SEMANTICS_READY:REQUIREMENTS_NOT_SATISFIED:RA-01=OWNER_DECISION_REQUIRED,RA-02=OWNER_DECISION_REQUIRED,RA-03=OWNER_DECISION_REQUIRED,RA-04=OWNER_DECISION_REQUIRED,RA-05=OWNER_DECISION_REQUIRED,RA-06=OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-01:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-02:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-02:DEPENDENCY_NOT_VERIFIED:RA-01",
+     "GATE_POLICY_SEMANTICS_READY:RA-03:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-03:DEPENDENCY_NOT_VERIFIED:RA-01",
+     "GATE_POLICY_SEMANTICS_READY:RA-04:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-04:DEPENDENCY_NOT_VERIFIED:RA-01",
+     "GATE_POLICY_SEMANTICS_READY:RA-05:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-05:DEPENDENCY_NOT_VERIFIED:RA-01",
+     "GATE_POLICY_SEMANTICS_READY:RA-06:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_POLICY_SEMANTICS_READY:RA-06:DEPENDENCY_NOT_VERIFIED:RA-01",
+     "GATE_POLICY_SEMANTICS_READY:RA-06:DEPENDENCY_NOT_VERIFIED:RA-02",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:REQUIREMENTS_NOT_SATISFIED:RB-01=OWNER_DECISION_REQUIRED,RB-02=OWNER_DECISION_REQUIRED,RB-03=OWNER_DECISION_REQUIRED,RB-04=OWNER_DECISION_REQUIRED,RB-05=OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-01:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-02:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-02:DEPENDENCY_NOT_VERIFIED:RB-01",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-03:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-03:DEPENDENCY_NOT_VERIFIED:RB-01",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-04:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-04:DEPENDENCY_NOT_VERIFIED:RB-01",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-04:DEPENDENCY_NOT_VERIFIED:RB-02",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-05:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-05:DEPENDENCY_NOT_VERIFIED:RB-01",
+     "GATE_REJECTED_AUDIT_CONTRACT_READY:RB-05:DEPENDENCY_NOT_VERIFIED:RB-02",
+     "GATE_IDENTITY_READY:REQUIREMENTS_NOT_SATISFIED:RC-01=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-02=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-03=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-04=OWNER_DECISION_REQUIRED,RC-05=ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_IDENTITY_READY:RC-01:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_IDENTITY_READY:RC-02:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_IDENTITY_READY:RC-03:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_IDENTITY_READY:RC-03:DEPENDENCY_NOT_VERIFIED:RC-01",
+     "GATE_IDENTITY_READY:RC-03:DEPENDENCY_NOT_VERIFIED:RC-02",
+     "GATE_IDENTITY_READY:RC-04:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_IDENTITY_READY:RC-04:DEPENDENCY_NOT_VERIFIED:RC-01",
+     "GATE_IDENTITY_READY:RC-04:DEPENDENCY_NOT_VERIFIED:RC-02",
+     "GATE_IDENTITY_READY:RC-05:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_IDENTITY_READY:RC-05:DEPENDENCY_NOT_VERIFIED:RC-01",
+     "GATE_SIGNATURE_AND_KEY_READY:REQUIREMENTS_NOT_SATISFIED:RD-01=ENGINEERING_IMPLEMENTATION_REQUIRED,RD-02=EXTERNAL_INFRASTRUCTURE_REQUIRED,RD-03=EXTERNAL_INFRASTRUCTURE_REQUIRED,RD-04=ENGINEERING_IMPLEMENTATION_REQUIRED,RD-05=OWNER_DECISION_REQUIRED,RD-06=ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-01:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-02:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-03:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-03:DEPENDENCY_NOT_VERIFIED:RD-02",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-04:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-04:DEPENDENCY_NOT_VERIFIED:RD-02",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-04:DEPENDENCY_NOT_VERIFIED:RD-03",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-05:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-05:DEPENDENCY_NOT_VERIFIED:RD-01",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-05:DEPENDENCY_NOT_VERIFIED:RD-03",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-06:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-06:DEPENDENCY_NOT_VERIFIED:RD-01",
+     "GATE_SIGNATURE_AND_KEY_READY:RD-06:DEPENDENCY_NOT_VERIFIED:RD-03",
+     "GATE_SIGNATURE_AND_KEY_READY:DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+     "GATE_AUTHORIZATION_READY:REQUIREMENTS_NOT_SATISFIED:RE-01=OWNER_DECISION_REQUIRED,RE-02=OWNER_DECISION_REQUIRED,RE-03=OWNER_DECISION_REQUIRED,RE-04=EXTERNAL_INFRASTRUCTURE_REQUIRED,RE-05=EXTERNAL_INFRASTRUCTURE_REQUIRED,RE-06=ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-01:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-02:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-03:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-03:DEPENDENCY_NOT_VERIFIED:RE-01",
+     "GATE_AUTHORIZATION_READY:RE-03:DEPENDENCY_NOT_VERIFIED:RE-02",
+     "GATE_AUTHORIZATION_READY:RE-04:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-05:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-05:DEPENDENCY_NOT_VERIFIED:RE-04",
+     "GATE_AUTHORIZATION_READY:RE-06:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_AUTHORIZATION_READY:RE-06:DEPENDENCY_NOT_VERIFIED:RE-01",
+     "GATE_AUTHORIZATION_READY:RE-06:DEPENDENCY_NOT_VERIFIED:RE-04",
+     "GATE_AUTHORIZATION_READY:DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:REQUIREMENTS_NOT_SATISFIED:RF-01=EXTERNAL_INFRASTRUCTURE_REQUIRED,RF-02=OWNER_DECISION_REQUIRED,RF-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RF-04=OWNER_DECISION_REQUIRED,RF-05=PARTIALLY_VERIFIED,RF-06=OWNER_DECISION_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-01:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-02:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-04:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-05:STATUS:PARTIALLY_VERIFIED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-06:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-06:DEPENDENCY_NOT_VERIFIED:RF-01",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:RF-06:DEPENDENCY_NOT_VERIFIED:RF-04",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:DEPENDENCY_GATE_CLOSED:GATE_SIGNATURE_AND_KEY_READY",
+     "GATE_EXTERNAL_IMPORT_TRUST_READY:DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY",
+     "GATE_DURABLE_PERSISTENCE_READY:REQUIREMENTS_NOT_SATISFIED:RG-01=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-02=NOT_TESTED,RG-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-07=ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-01:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-02:STATUS:NOT_TESTED",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-02:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-03:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-07:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_DURABLE_PERSISTENCE_READY:RG-07:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_RECOVERY_READY:REQUIREMENTS_NOT_SATISFIED:RG-02=NOT_TESTED,RG-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-04=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-05=OWNER_DECISION_REQUIRED,RG-06=PARTIALLY_VERIFIED,RG-07=ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_RECOVERY_READY:RG-02:STATUS:NOT_TESTED",
+     "GATE_RECOVERY_READY:RG-02:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_RECOVERY_READY:RG-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_RECOVERY_READY:RG-03:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_RECOVERY_READY:RG-04:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_RECOVERY_READY:RG-04:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_RECOVERY_READY:RG-05:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_RECOVERY_READY:RG-05:DEPENDENCY_NOT_VERIFIED:RE-02",
+     "GATE_RECOVERY_READY:RG-06:STATUS:PARTIALLY_VERIFIED",
+     "GATE_RECOVERY_READY:RG-06:DEPENDENCY_NOT_VERIFIED:RG-03",
+     "GATE_RECOVERY_READY:RG-07:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_RECOVERY_READY:RG-07:DEPENDENCY_NOT_VERIFIED:RG-01",
+     "GATE_RECOVERY_READY:DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+     "GATE_RECOVERY_READY:DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY",
+     "GATE_AUDIT_OPERATIONS_READY:REQUIREMENTS_NOT_SATISFIED:RH-01=PARTIALLY_VERIFIED,RH-02=ENGINEERING_IMPLEMENTATION_REQUIRED,RH-03=OWNER_DECISION_REQUIRED,RH-04=PARTIALLY_VERIFIED,RH-05=ENGINEERING_IMPLEMENTATION_REQUIRED,RH-06=PARTIALLY_VERIFIED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-01:STATUS:PARTIALLY_VERIFIED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-02:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-03:STATUS:OWNER_DECISION_REQUIRED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-04:STATUS:PARTIALLY_VERIFIED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-05:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-05:DEPENDENCY_NOT_VERIFIED:RH-02",
+     "GATE_AUDIT_OPERATIONS_READY:RH-06:STATUS:PARTIALLY_VERIFIED",
+     "GATE_AUDIT_OPERATIONS_READY:RH-06:DEPENDENCY_NOT_VERIFIED:RH-01",
+     "GATE_AUDIT_OPERATIONS_READY:DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+     "GATE_AUDIT_OPERATIONS_READY:DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+     "GATE_AUDIT_OPERATIONS_READY:DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_POLICY_SEMANTICS_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_REJECTED_AUDIT_CONTRACT_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_SIGNATURE_AND_KEY_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_EXTERNAL_IMPORT_TRUST_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_RECOVERY_READY",
+     "GATE_OWNER_DECISION_INTAKE_READY:DEPENDENCY_GATE_CLOSED:GATE_AUDIT_OPERATIONS_READY"
+    ],
+    "missing_evidence": [
+     "accepted owner decisions D01-D11",
+     "decision metadata fields",
+     "policy version and effective date",
+     "exceptions and evidence refs",
+     "accepted decision records",
+     "schema compliance report",
+     "owner approval reference",
+     "conflict adjudication matrix",
+     "owner decisions on CF-01..CF-06 and ED-01",
+     "semantic requirement decisions RS-01..RS-12",
+     "approved rule contract",
+     "fail-closed rule table",
+     "out-of-scope register",
+     "owner signoff",
+     "policy version policy document",
+     "change workflow",
+     "re-approval evidence",
+     "signed approval of R1 candidate",
+     "approved contract version",
+     "approval reference",
+     "approved rejection schema JSON",
+     "schema validator",
+     "evidence dependency resolution",
+     "authority matrix",
+     "reason taxonomy",
+     "evidence rules",
+     "lifecycle state machine",
+     "transition/event contract",
+     "audit rules",
+     "linkage contract",
+     "retention schedule",
+     "gate behavior rule",
+     "provider interface spec",
+     "identity verification evidence",
+     "issuer trust policy",
+     "identity registry export",
+     "principal type mapping",
+     "verification evidence",
+     "revocation records",
+     "identity history",
+     "historical verification policy",
+     "owner identity binding policy",
+     "reviewer mapping",
+     "mismatch handling rule",
+     "failure mode design",
+     "negative tests",
+     "audit log evidence",
+     "canonicalization spec",
+     "signature envelope schema",
+     "test vectors",
+     "KMS/HSM interface",
+     "key creation audit",
+     "access control evidence",
+     "key lifecycle registry",
+     "rotation/revocation policy",
+     "historical verification evidence",
+     "incident runbook",
+     "gate-closing tests",
+     "audit evidence",
+     "algorithm policy",
+     "migration plan",
+     "integration spec",
+     "gate evidence",
+     "approved role matrix",
+     "operation-role mapping",
+     "authorization policy version",
+     "separation constraints",
+     "separation-of-duties matrix",
+     "multi-role exception policy",
+     "approval evidence",
+     "registry schema",
+     "policy version records",
+     "API contract",
+     "change log",
+     "retention evidence",
+     "interface spec",
+     "contract tests",
+     "negative evidence",
+     "source registry",
+     "source identity proof",
+     "trust/revocation policy",
+     "approved import authorization policy",
+     "role assignment evidence",
+     "audit trail",
+     "ledger domain ID spec",
+     "genesis context format",
+     "replay tests",
+     "approved disposition matrix",
+     "exception handling policy",
+     "reconciliation authority",
+     "CA4 fixture results",
+     "import validator code",
+     "independent replay evidence",
+     "revocation test evidence",
+     "quarantine reconciliation procedure",
+     "lineage records",
+     "durability design",
+     "atomic commit spec",
+     "crash matrix",
+     "real crash test logs",
+     "fsync/rename evidence",
+     "disk-full/partial-write results",
+     "rollback proof",
+     "journal schema",
+     "checkpoint procedure",
+     "recovery test evidence",
+     "concurrency test plan",
+     "partial write tests",
+     "storage failure evidence",
+     "retention policy implementation",
+     "backup/restore drill",
+     "DR plan evidence",
+     "recovery authorization policy",
+     "operator audit records",
+     "lineage descriptors",
+     "CA6 lineage artifacts",
+     "real recovery lineage evidence",
+     "CA7 matrix",
+     "gate provenance schema",
+     "versioned evaluator evidence",
+     "audit log schema",
+     "monitoring/alert config",
+     "approved emergency policy",
+     "override audit procedure",
+     "approval references",
+     "CA7 cross-layer matrix",
+     "gate input contract",
+     "negative test evidence",
+     "retention implementation",
+     "immutability/backup evidence",
+     "restore test",
+     "CA7/CA8 cache evidence",
+     "cache invalidation tests",
+     "gate version records"
+    ],
+    "non_auto_decidable": [
+     "D01-D11 policy semantics",
+     "rejected-decision contract/schema/lifecycle/authority",
+     "identity-to-owner binding policy",
+     "authorization role/separation policy",
+     "external source trust policy",
+     "recovery operator authorization",
+     "emergency closure/manual override authorization",
+     "same-person multi-role policy"
+    ]
+   }
+  },
+  {
+   "name": "CB8 fixture 21 does not claim real readiness",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CB9 BU ledger empty/0 accepted and D01-D11 pending",
+   "pass": true,
+   "detail": {
+    "accepted": 0,
+    "pending": 11
+   }
+  }
+ ]
+}

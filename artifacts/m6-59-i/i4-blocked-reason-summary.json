@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-I/I4-blocked",
+ "blocked_by_status": {
+  "blocked_quarantine": 553925
+ },
+ "unique_blocked_pairs_total": 20037,
+ "label_policy": "status is exclusive per occurrence; blocked_pairs list may contain multiple pairs per triple; raw_triples=eligible+blocked"
+}

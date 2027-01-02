@@ -1,0 +1,50 @@
+{
+ "phase": "A1D-U07-VERIFICATION",
+ "status": "READ_ONLY_CANDIDATE_COMPARISON",
+ "candidates": [
+  {
+   "option": "PER_COMMAND_PARTIAL_BUSINESS_RULES",
+   "evidence_status": "PARTIAL_SOURCE_SUPPORT_NOT_ADOPTED",
+   "supporting_cases": [
+    "deliver --video retains non-video artifacts but exit1 (optional/required ambiguous)",
+    "pipeline FAIL with artifacts and optional video/three fields",
+    "generate warning/criteria with artifacts exit0",
+    "batch-analyze JUnit report with failures exit1"
+   ],
+   "counterexamples_or_gaps": [
+    "no per-command declarations of required/optional/primary artifacts exist",
+    "pipeline videoError propagation lost",
+    "artifact role of pipeline artifacts unresolved",
+    "warnings vs error not structured"
+   ],
+   "conclusion": "Source behaviors differ enough that one generic rule is unlikely; per-command rules direction is plausible but no per-command contract evidence/approval; cannot adopt/freeze."
+  },
+  {
+   "option": "PARTIAL_DISALLOWED_FOR_ALL_COMMANDS",
+   "evidence_status": "UNSUPPORTED_BY_CURRENT_CASES",
+   "supporting_cases": [
+    "import/cp/layer-order fail without output; fold-batch failed batch has diagnostic report"
+   ],
+   "counterexamples_or_gaps": [
+    "deliver video failure retains non-video deliverables and exit1; generate warnings+artifacts exit0; remote-verify screenshot on ok=false; pipeline FAIL+artifacts; these need classification as complete/failed or diagnostic, but blanket disallow would hide partial-retention cases unless explicitly declared failed with diagnostic artifacts"
+   ],
+   "conclusion": "Not sufficient evidence to disallow globally; also cannot assume all artifact-retention cases are partial without per-command contract."
+  },
+  {
+   "option": "OWNER_DEFINED_OTHER_RULE",
+   "evidence_status": "UNVERIFIED",
+   "supporting_cases": [],
+   "counterexamples_or_gaps": [
+    "No third rule specified; only needed fields are primary/optional artifact declarations, diagnostic severity/scope, propagation constraints"
+   ],
+   "conclusion": "No evidence-based third rule proposed; record gaps."
+  }
+ ],
+ "summary": {
+  "support_per_command_partial_rules": "PLAUSIBLE_BUT_NOT_PROVEN",
+  "support_disallow_all": "WEAK_UNSUPPORTED",
+  "third_rule_specified": false,
+  "verified_partial_business_path_commands": [],
+  "recommendation": "DEFER"
+ }
+}

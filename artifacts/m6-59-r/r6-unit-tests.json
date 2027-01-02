@@ -1,0 +1,53 @@
+{
+ "phase": "M6-59-R/R6",
+ "total": 8,
+ "passed": 8,
+ "tests": [
+  {
+   "name": "R6-U1 independent exact geometry confirmed",
+   "pass": true,
+   "detail": "independent_geometry_evidence_confirmed"
+  },
+  {
+   "name": "R6-U2 shared face alone not shared cause",
+   "pass": true,
+   "detail": "independent_geometry_evidence_confirmed"
+  },
+  {
+   "name": "R6-U3 explicit shared root evidence required",
+   "pass": true,
+   "detail": "shared_causal_mechanism_confirmed"
+  },
+  {
+   "name": "R6-U4 derived chain is not independent proof",
+   "pass": true,
+   "detail": "geometry_derived_from_facehealth_confirmed"
+  },
+  {
+   "name": "R6-U5 missing proof not independent",
+   "pass": true,
+   "detail": {
+    "cls": "insufficient_geometry_evidence",
+    "rank": 0
+   }
+  },
+  {
+   "name": "R6-U6 missing provenance -> provenance_incomplete",
+   "pass": true,
+   "detail": "provenance_incomplete"
+  },
+  {
+   "name": "R6-U7 sampling-only not exact",
+   "pass": true,
+   "detail": {
+    "cls": "insufficient_geometry_evidence",
+    "rank": 2
+   }
+  },
+  {
+   "name": "R6-U8 unknown relation not independent",
+   "pass": true,
+   "detail": "insufficient_geometry_evidence"
+  }
+ ]
+}

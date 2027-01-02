@@ -1,0 +1,47 @@
+{
+ "phase": "M6-59-P/P5-properties",
+ "total": 8,
+ "passed": 8,
+ "tests": [
+  {
+   "id": "P1",
+   "name": "canonicalization never changes decision",
+   "pass": true
+  },
+  {
+   "id": "P2",
+   "name": "normalization never manufactures exact proof",
+   "pass": true
+  },
+  {
+   "id": "P3",
+   "name": "deleting evidence cannot increase proof rank",
+   "pass": true
+  },
+  {
+   "id": "P4",
+   "name": "unknown not silently resolved",
+   "pass": true
+  },
+  {
+   "id": "P5",
+   "name": "duplicate root cause not double counted",
+   "pass": true
+  },
+  {
+   "id": "P6",
+   "name": "field order does not affect canonical result",
+   "pass": true
+  },
+  {
+   "id": "P7",
+   "name": "unapproved precedence not silently fixed",
+   "pass": true
+  },
+  {
+   "id": "P8",
+   "name": "repeat canonicalization deterministic",
+   "pass": true
+  }
+ ]
+}

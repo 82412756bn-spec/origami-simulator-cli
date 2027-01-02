@@ -1,0 +1,89 @@
+{
+ "phase": "M6-59-AM/AM5",
+ "event_layer_conclusions": {
+  "zero_P_events": [
+   "I:189|204",
+   "I:360|330",
+   "I:327|278",
+   "I:191|139",
+   "I:73|4",
+   "I:252|258",
+   "I:2|276",
+   "I:255|261",
+   "I:243|241"
+  ],
+  "single_P_events": [
+   {
+    "token": "I:247|246",
+    "finalP": [
+     11165
+    ]
+   },
+   {
+    "token": "I:673|783",
+    "finalP": [
+     6372
+    ]
+   },
+   {
+    "token": "I:26|35",
+    "finalP": [
+     1959
+    ]
+   },
+   {
+    "token": "I:3|2",
+    "finalP": [
+     11308
+    ]
+   }
+  ],
+  "multiple_P_events": [
+   {
+    "token": "I:37|31",
+    "finalP": [
+     1961,
+     1960
+    ]
+   },
+   {
+    "token": "I:62|56",
+    "finalP": [
+     8712,
+     8711
+    ]
+   },
+   {
+    "token": "I:78|77",
+    "finalP": [
+     11182,
+     11180,
+     11181
+    ]
+   },
+   {
+    "token": "I:206|188",
+    "finalP": [
+     4312,
+     4313
+    ]
+   },
+   {
+    "token": "I:175|214",
+    "finalP": [
+     11006,
+     11007
+    ]
+   }
+  ]
+ },
+ "status": "INTERSECTION_OCCURRENCE_IDENTITY_RECONSTRUCTED_MAPPING_UNRESOLVED_FAIL_CLOSED",
+ "unresolved_items": [
+  "no rule to choose one production P among multiple non-equivalent P vertices for same event",
+  "events with zero P have no production vertex mapping (occurrences unused)",
+  "source line alias/substitution exists (I:175|214: source line 175 absent in P incidence, line 174 present)",
+  "topological equivalence between distinct P incidence signatures not proven",
+  "survivor policy remains unapproved"
+ ],
+ "conclusion": "Per-occurrence/cluster/P identity mapping is explained; multiple P vertices are non-equivalent by incidence signature, so they cannot be merged/selected without explicit topology proof. No production survivor rule approved."
+}

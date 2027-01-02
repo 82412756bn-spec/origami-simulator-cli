@@ -1,0 +1,194 @@
+{
+ "phase": "M6-59-P/P5-results",
+ "total": 18,
+ "passed": 18,
+ "results": [
+  {
+   "id": "1",
+   "name": "topology pending alone",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "TOPOLOGY_PENDING"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "2",
+   "name": "FaceHealth invalid alone",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "SELF_INTERSECT_GEOMETRY_UNRESOLVED"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "3",
+   "name": "topology + FaceHealth",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "TOPOLOGY_PENDING"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "4",
+   "name": "independent geometry alone",
+   "pass": true,
+   "canonical_proof": "exact",
+   "canonical_unresolved": [],
+   "mapping_status": "mapped",
+   "category": "proof_diff"
+  },
+  {
+   "id": "5",
+   "name": "independent geometry + FaceHealth",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "CAUSAL_UNKNOWN_GEOMETRY_HEALTH"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "6",
+   "name": "derived geometry + FaceHealth",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "7",
+   "name": "shared cause + FaceHealth",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "8",
+   "name": "causal unknown",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "CAUSAL_UNKNOWN_GEOMETRY_HEALTH"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "9",
+   "name": "exact proof delete",
+   "pass": true,
+   "canonical_proof": "missing",
+   "canonical_unresolved": [],
+   "mapping_status": "mapped",
+   "category": "equivalent"
+  },
+  {
+   "id": "10",
+   "name": "provenance delete",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [],
+   "mapping_status": "mapped",
+   "category": "proof_diff"
+  },
+  {
+   "id": "11",
+   "name": "unresolved tag add",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "AMBIGUOUS_GEOMETRY_PRESERVED"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "12",
+   "name": "proof field downgrade",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [],
+   "mapping_status": "mapped",
+   "category": "proof_diff"
+  },
+  {
+   "id": "13",
+   "name": "field order same",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "AMBIGUOUS_GEOMETRY_PRESERVED",
+    "STRICT_INSIDE_SEMANTICS_UNRESOLVED"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "14",
+   "name": "legacy+canonical labels together",
+   "pass": true,
+   "canonical_proof": "missing",
+   "canonical_unresolved": [
+    "AMBIGUOUS_GEOMETRY_PRESERVED"
+   ],
+   "mapping_status": "mapped",
+   "category": "unresolved_diff"
+  },
+  {
+   "id": "15",
+   "name": "unknown label",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "unmapped:mystery_tag"
+   ],
+   "mapping_status": "unresolved_or_ambiguous",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "16",
+   "name": "canonical mapping incomplete",
+   "pass": true,
+   "canonical_proof": "unresolved_granularity",
+   "canonical_unresolved": [],
+   "mapping_status": "unresolved_or_ambiguous",
+   "category": "proof_diff"
+  },
+  {
+   "id": "17",
+   "name": "duplicate root cause",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [
+    "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH"
+   ],
+   "mapping_status": "mapped",
+   "category": "proof_and_unresolved_diff"
+  },
+  {
+   "id": "18",
+   "name": "eps missing/change preserved",
+   "pass": true,
+   "canonical_proof": "artifact_summary",
+   "canonical_unresolved": [],
+   "mapping_status": "mapped",
+   "category": "proof_diff"
+  }
+ ]
+}

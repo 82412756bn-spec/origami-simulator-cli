@@ -1,0 +1,113 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "READ_ONLY_STATUS_COMBINATION_COUNTEREXAMPLE_AUDIT",
+ "matrix_reference": "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+ "tested_cases": [
+  {
+   "case_id": "SC-01",
+   "source_case": "TDB-06 (REST 200+ok:true+exitCode nonzero)",
+   "matrix_combos": [
+    "ok|completed|failed",
+    "ok|completed|ok (legacy body only)"
+   ],
+   "observed_fact": "HTTP response completed while CLI exitCode nonzero; legacy ok:true not operation success.",
+   "conclusion": "Matrix can represent separation only if adapter does not map legacy ok:true to operation ok; mapping remains design-only.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "case_id": "SC-02",
+   "source_case": "TDB-08 (WS done)",
+   "matrix_combos": [
+    "ok|completed|ok",
+    "ok|completed|failed"
+   ],
+   "observed_fact": "done means frame loop complete, not business success.",
+   "conclusion": "Direct mapping done → operation ok would be false; WS session mapping needs explicit contract.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "case_id": "SC-03",
+   "source_case": "TDB-01 (deliver video failure)",
+   "matrix_combos": [
+    "not_applicable?|completed|partial/failed"
+   ],
+   "observed_fact": "CLI has no transport status; execution completes exit1; non-video artifacts exist.",
+   "conclusion": "Required two dimensions (execution/operation) observable; operation partial/failed depends U07/U02; transport_status for local CLI UNVERIFIED/NOT_APPLICABLE.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "case_id": "SC-04",
+   "source_case": "TDB-02 (pipeline videoError lost)",
+   "matrix_combos": [
+    "ok?|completed|ok"
+   ],
+   "observed_fact": "Matrix combination ok/completed/ok is VALID structurally, but sub-operation failure diagnostic can be lost.",
+   "conclusion": "Matrix alone cannot prevent false ok when diagnostics lost; requires per-command diagnostic/propagation contract.",
+   "evidence_status": "CONFLICT"
+  },
+  {
+   "case_id": "SC-05",
+   "source_case": "TDB-03 (pipeline FAIL+artifacts)",
+   "matrix_combos": [
+    "?|completed|failed"
+   ],
+   "observed_fact": "verdict FAIL with non-null artifacts; artifact role unresolved.",
+   "conclusion": "Matrix combination does not encode artifact constraints; UNRESOLVED_SEMANTIC_CONFLICT remains separate from status combination.",
+   "evidence_status": "UNRESOLVED_SEMANTIC_CONFLICT"
+  },
+  {
+   "case_id": "SC-06",
+   "source_case": "TDB-04/05 (warning/informational exit0)",
+   "matrix_combos": [
+    "?|completed|ok"
+   ],
+   "observed_fact": "warning/informational fails coexist with artifacts/exit0; no structured diagnostics.",
+   "conclusion": "Operation ok can coexist with warning diagnostics only if warning/error severity and command contract are defined.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "case_id": "SC-07",
+   "source_case": "TDB-07 (MCP isError)",
+   "matrix_combos": [
+    "ok|completed|failed",
+    "ok|completed|partial?"
+   ],
+   "observed_fact": "isError single boolean from exitCode; partial/failed/dependency not separable.",
+   "conclusion": "Matrix has separate operation partial/failed but MCP cannot losslessly expose distinction without adapter mapping.",
+   "evidence_status": "VERIFIED"
+  }
+ ],
+ "conflicts_or_gaps": [
+  {
+   "id": "SCG-01",
+   "finding": "Matrix does not encode diagnostics; ok/completed/ok can be technically valid while a localized sub-operation failure is lost (pipeline videoError).",
+   "evidence_status": "CONFLICT"
+  },
+  {
+   "id": "SCG-02",
+   "finding": "Legacy REST ok:true and WS done are not operation_status; adapter mapping must never promote them to operation ok.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "SCG-03",
+   "finding": "transport_status=unknown and execution_status=not_applicable lack operational definitions in matrix/runtime mapping.",
+   "evidence_status": "UNVERIFIED"
+  },
+  {
+   "id": "SCG-04",
+   "finding": "operation_status=partial cannot be validated against a verified business path (U07 verified partial=0).",
+   "evidence_status": "UNVERIFIED"
+  }
+ ],
+ "summary": {
+  "tested_cases": 7,
+  "conflict_cases": [
+   "SC-04"
+  ],
+  "unresolved_semantic_cases": [
+   "SC-05"
+  ],
+  "matrix_structurally_valid": true,
+  "matrix_semantics_insufficient_for_approval": true
+ }
+}

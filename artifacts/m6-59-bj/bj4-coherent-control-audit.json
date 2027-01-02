@@ -1,0 +1,91 @@
+{
+ "phase": "M6-59-BJ/BJ4",
+ "controls": [
+  {
+   "component": 2,
+   "identity_count": 3,
+   "event_count": 19,
+   "common_source_line_set": [
+    "4,73"
+   ],
+   "phase_consistency": true,
+   "p_signature_count": 0,
+   "ordered_boundary_comparable": false,
+   "structural_incidence_comparable": false,
+   "all_pairs_identity_distinct": true,
+   "shared_source_not_identity": true,
+   "same_sp_count_not_identity": true,
+   "same_face_count_not_identity": true,
+   "fc_reachability_not_boundary": true
+  },
+  {
+   "component": 5,
+   "identity_count": 3,
+   "event_count": 7,
+   "common_source_line_set": [
+    "26,35"
+   ],
+   "phase_consistency": true,
+   "p_signature_count": 1,
+   "ordered_boundary_comparable": false,
+   "structural_incidence_comparable": false,
+   "all_pairs_identity_distinct": true,
+   "shared_source_not_identity": true,
+   "same_sp_count_not_identity": true,
+   "same_face_count_not_identity": true,
+   "fc_reachability_not_boundary": true
+  },
+  {
+   "component": 6,
+   "identity_count": 2,
+   "event_count": 7,
+   "common_source_line_set": [
+    "2,3"
+   ],
+   "phase_consistency": true,
+   "p_signature_count": 1,
+   "ordered_boundary_comparable": false,
+   "structural_incidence_comparable": false,
+   "all_pairs_identity_distinct": true,
+   "shared_source_not_identity": true,
+   "same_sp_count_not_identity": true,
+   "same_face_count_not_identity": true,
+   "fc_reachability_not_boundary": true
+  },
+  {
+   "component": 7,
+   "identity_count": 2,
+   "event_count": 2,
+   "common_source_line_set": [
+    "2,276"
+   ],
+   "phase_consistency": true,
+   "p_signature_count": 0,
+   "ordered_boundary_comparable": false,
+   "structural_incidence_comparable": false,
+   "all_pairs_identity_distinct": true,
+   "shared_source_not_identity": true,
+   "same_sp_count_not_identity": true,
+   "same_face_count_not_identity": true,
+   "fc_reachability_not_boundary": true
+  },
+  {
+   "component": 8,
+   "identity_count": 2,
+   "event_count": 1,
+   "common_source_line_set": [
+    "189,204"
+   ],
+   "phase_consistency": true,
+   "p_signature_count": 0,
+   "ordered_boundary_comparable": false,
+   "structural_incidence_comparable": false,
+   "all_pairs_identity_distinct": true,
+   "shared_source_not_identity": true,
+   "same_sp_count_not_identity": true,
+   "same_face_count_not_identity": true,
+   "fc_reachability_not_boundary": true
+  }
+ ],
+ "conclusions": "Controls verify constructor does not convert shared source-line/SP/face/FC reachability into identity or boundary equivalence; all pairs remain distinct creation identities and no topology equivalence is claimed."
+}

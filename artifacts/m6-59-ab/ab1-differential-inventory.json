@@ -1,0 +1,354 @@
+{
+ "phase": "M6-59-AB/AB1",
+ "production_vs_independent": {
+  "production_sp": 22489,
+  "independent_geometric_segments": 22469,
+  "common_sp_keys": 22465,
+  "missing_from_independent": 24,
+  "extra_in_independent": 4,
+  "production_se_total": 22560,
+  "independent_leaf_segments": 22520,
+  "independent_cells": 11136,
+  "production_cells": 11157,
+  "common_cell_vertex_keys": 11114,
+  "cell_boundary_mismatches": 2
+ },
+ "differential_inventory": {
+  "missing_production_sp_segments": 24,
+  "extra_independent_segments": 4,
+  "cell_boundary_mismatches": 2,
+  "leaf_segment_count_difference": -40,
+  "common_sp_keys": 22465,
+  "missing_keys": [
+   "10651-10730",
+   "10887-10956",
+   "10917-11104",
+   "10960-11006",
+   "10962-11006",
+   "11007-11078",
+   "11007-11080",
+   "11043-11046",
+   "11048-11087",
+   "11296-11310",
+   "2175-2275",
+   "223-300",
+   "225-243",
+   "2873-3010",
+   "2912-3712",
+   "3471-3500",
+   "377-382",
+   "545-548",
+   "5897-6358",
+   "6335-6629",
+   "802-848",
+   "8166-8967",
+   "9960-10032",
+   "9994-10158"
+  ],
+  "extra_keys": [
+   "10960-11007",
+   "10962-11007",
+   "11006-11078",
+   "11006-11080"
+  ],
+  "cell_mismatch_keys": [
+   "10962,11006,11007,11080,11101,11163,11164,11166",
+   "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078"
+  ]
+ },
+ "events": [
+  {
+   "event_id": "missing:10651-10730",
+   "type": "missing_production_sp_segment",
+   "key": "10651-10730",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:10887-10956",
+   "type": "missing_production_sp_segment",
+   "key": "10887-10956",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:10917-11104",
+   "type": "missing_production_sp_segment",
+   "key": "10917-11104",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:10960-11006",
+   "type": "missing_production_sp_segment",
+   "key": "10960-11006",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:10962-11006",
+   "type": "missing_production_sp_segment",
+   "key": "10962-11006",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:11007-11078",
+   "type": "missing_production_sp_segment",
+   "key": "11007-11078",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:11007-11080",
+   "type": "missing_production_sp_segment",
+   "key": "11007-11080",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:11043-11046",
+   "type": "missing_production_sp_segment",
+   "key": "11043-11046",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:11048-11087",
+   "type": "missing_production_sp_segment",
+   "key": "11048-11087",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:11296-11310",
+   "type": "missing_production_sp_segment",
+   "key": "11296-11310",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:2175-2275",
+   "type": "missing_production_sp_segment",
+   "key": "2175-2275",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:223-300",
+   "type": "missing_production_sp_segment",
+   "key": "223-300",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:225-243",
+   "type": "missing_production_sp_segment",
+   "key": "225-243",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:2873-3010",
+   "type": "missing_production_sp_segment",
+   "key": "2873-3010",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:2912-3712",
+   "type": "missing_production_sp_segment",
+   "key": "2912-3712",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:3471-3500",
+   "type": "missing_production_sp_segment",
+   "key": "3471-3500",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:377-382",
+   "type": "missing_production_sp_segment",
+   "key": "377-382",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:545-548",
+   "type": "missing_production_sp_segment",
+   "key": "545-548",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:5897-6358",
+   "type": "missing_production_sp_segment",
+   "key": "5897-6358",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:6335-6629",
+   "type": "missing_production_sp_segment",
+   "key": "6335-6629",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:802-848",
+   "type": "missing_production_sp_segment",
+   "key": "802-848",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:8166-8967",
+   "type": "missing_production_sp_segment",
+   "key": "8166-8967",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:9960-10032",
+   "type": "missing_production_sp_segment",
+   "key": "9960-10032",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "missing:9994-10158",
+   "type": "missing_production_sp_segment",
+   "key": "9994-10158",
+   "root_cause_category": "projection_outside_line_interval_within_eps",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "extra:10960-11007",
+   "type": "extra_independent_segment",
+   "key": "10960-11007",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "extra:10962-11007",
+   "type": "extra_independent_segment",
+   "key": "10962-11007",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "extra:11006-11078",
+   "type": "extra_independent_segment",
+   "key": "11006-11078",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  },
+  {
+   "event_id": "extra:11006-11080",
+   "type": "extra_independent_segment",
+   "key": "11006-11080",
+   "root_cause_category": "near_coincident_vertex_assignment_difference",
+   "evidence_level": "event_level_localized_tolerance_or_vertex_assignment",
+   "production_correctness_decided": false,
+   "provenance_complete_for_exact_decision": false
+  }
+ ],
+ "cell_mismatch_events": [
+  {
+   "event_id": "cell_mismatch:0",
+   "cell_key": "10962,11006,11007,11080,11101,11163,11164,11166",
+   "independent_only_segments": [
+    "10962-11007",
+    "11006-11080"
+   ],
+   "production_only_segments": [
+    "10962-11006",
+    "11007-11080"
+   ],
+   "linked_differential_events": [
+    "extra:10962-11007",
+    "extra:11006-11080",
+    "missing:10962-11006",
+    "missing:11007-11080"
+   ],
+   "root_cause_category": "near_coincident_vertex_substitution_cell_boundary_mismatch"
+  },
+  {
+   "event_id": "cell_mismatch:1",
+   "cell_key": "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078",
+   "independent_only_segments": [
+    "10960-11007",
+    "11006-11078"
+   ],
+   "production_only_segments": [
+    "10960-11006",
+    "11007-11078"
+   ],
+   "linked_differential_events": [
+    "extra:10960-11007",
+    "extra:11006-11078",
+    "missing:10960-11006",
+    "missing:11007-11078"
+   ],
+   "root_cause_category": "near_coincident_vertex_substitution_cell_boundary_mismatch"
+  }
+ ],
+ "conclusion": "AA2 differential is fully enumerated: 24 missing SP segments, 4 extra independent segments, 2 cell boundary mismatches and a leaf count difference of -40; every item has an event-level record."
+}

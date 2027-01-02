@@ -1,0 +1,134 @@
+{
+ "phase": "M6-59-CB/CB5",
+ "contract_version": "CB5-EXTERNAL-IMPORT-TRUST-CONTRACT-V0",
+ "independent_concepts": [
+  "chain_integrity",
+  "source_identity",
+  "source_trust",
+  "import_authorization",
+  "schema_compatibility",
+  "history_completeness",
+  "conflict_resolution",
+  "quarantine_disposition"
+ ],
+ "forbidden_shortcuts": [
+  "VALID_EXTERNAL_CHAIN does not imply TRUSTED_EXTERNAL_SOURCE",
+  "VALID_EXTERNAL_CHAIN does not imply IMPORT_ACCEPTED",
+  "SIGNATURE_VALID does not imply SOURCE_TRUSTED",
+  "IMPORT_AUTHORIZED does not imply POLICY_DECISION_CORRECT"
+ ],
+ "flow_steps": [
+  {
+   "step_id": "01",
+   "name": "RECEIVE_EXTERNAL_LEDGER",
+   "input": "raw external entries + import request metadata",
+   "result_codes": "IMPORT_RECEIVED",
+   "fail_closed_rule": "preserve raw bytes/hash"
+  },
+  {
+   "step_id": "02",
+   "name": "PRESERVE_RAW_AND_HASH",
+   "input": "raw input",
+   "result_codes": "RAW_HASH_RECORDED",
+   "fail_closed_rule": "never overwrite original evidence"
+  },
+  {
+   "step_id": "03",
+   "name": "VALIDATE_SCHEMA",
+   "input": "schema version + record statuses",
+   "result_codes": "SCHEMA_VALID | SCHEMA_INVALID",
+   "fail_closed_rule": "reject unknown/old schema unless migration approved"
+  },
+  {
+   "step_id": "04",
+   "name": "VALIDATE_CHAIN",
+   "input": "sequence/prev/hash/record",
+   "result_codes": "CHAIN_VALID | CHAIN_INVALID",
+   "fail_closed_rule": "fail closed on chain invalid"
+  },
+  {
+   "step_id": "05",
+   "name": "VERIFY_SOURCE_IDENTITY",
+   "input": "source principal + issuer evidence",
+   "result_codes": "SOURCE_IDENTITY_VERIFIED | SOURCE_IDENTITY_UNVERIFIED",
+   "fail_closed_rule": "separate from chain valid"
+  },
+  {
+   "step_id": "06",
+   "name": "VERIFY_SIGNATURE",
+   "input": "signature envelope + key lifecycle",
+   "result_codes": "SIGNATURE_VALID | SIGNATURE_INVALID | SIGNATURE_UNAVAILABLE | KEY_REVOKED",
+   "fail_closed_rule": "separate from source trust"
+  },
+  {
+   "step_id": "07",
+   "name": "VERIFY_IMPORT_AUTHORIZATION",
+   "input": "authorization evidence + policy version",
+   "result_codes": "IMPORT_AUTHORIZED | IMPORT_UNAUTHORIZED | IMPORT_AUTHORIZATION_UNVERIFIED",
+   "fail_closed_rule": "separate from source identity"
+  },
+  {
+   "step_id": "08",
+   "name": "CHECK_DUPLICATE_CONFLICT",
+   "input": "local history/import registry",
+   "result_codes": "NO_CONFLICT | DUPLICATE | CONFLICTING_HISTORY | OLD_SNAPSHOT | REACTIVATED_SUPERSEDED",
+   "fail_closed_rule": "quarantine/reject per approved policy"
+  },
+  {
+   "step_id": "09",
+   "name": "CHECK_DEPENDENCY_PINS",
+   "input": "dependency versions",
+   "result_codes": "PINS_RESOLVED | PINS_STALE_OR_MISSING",
+   "fail_closed_rule": "quarantine unresolved dependencies"
+  },
+  {
+   "step_id": "10",
+   "name": "GENERATE_IMPORT_DISPOSITION",
+   "input": "all prior independent results",
+   "result_codes": "IMPORT_DISPOSITION",
+   "fail_closed_rule": "accepted requires all required checks, never chain alone"
+  },
+  {
+   "step_id": "11",
+   "name": "QUARANTINE_OR_ACCEPTED_IMPORT",
+   "input": "disposition",
+   "result_codes": "QUARANTINED | ACCEPTED_CANDIDATE",
+   "fail_closed_rule": "real acceptance still requires owner/policy approval"
+  },
+  {
+   "step_id": "12",
+   "name": "INDEPENDENT_REPLAY",
+   "input": "immutable entries",
+   "result_codes": "REPLAY_OK | REPLAY_INVALID",
+   "fail_closed_rule": "independent implementation must agree"
+  },
+  {
+   "step_id": "13",
+   "name": "INDEPENDENT_GATE_EVALUATION",
+   "input": "replay + gate inputs",
+   "result_codes": "GATE_RESULT",
+   "fail_closed_rule": "real gate closed until all trust layers verified"
+  },
+  {
+   "step_id": "14",
+   "name": "SAVE_IMPORT_LINEAGE",
+   "input": "source hash/raw hash/disposition/evidence",
+   "result_codes": "LINEAGE_SAVED",
+   "fail_closed_rule": "retain quarantine and provenance"
+  }
+ ],
+ "source_trust_status": "POLICY_AND_INFRASTRUCTURE_PENDING",
+ "accepted_candidate_requires_all": [
+  "schema_valid",
+  "chain_valid",
+  "source_identity_verified",
+  "source_trusted_by_policy",
+  "signature_valid",
+  "import_authorized",
+  "no_duplicate_conflict",
+  "dependency_pins_resolved",
+  "independent_replay_ok",
+  "lineage_saved"
+ ],
+ "bu_written": false
+}

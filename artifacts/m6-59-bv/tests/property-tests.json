@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BV/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 schema missing all7 governance fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 validator accepts old fixture",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 evaluator lacks governance/impact checks",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 actual ledger empty/no current corruption",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 v2 prototype rejects old fixture",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 v2 prototype accepts complete",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 v2 rejects missing governance",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 supersedes duplicate rejection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 v2 hash chain valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 G-BU frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 BU gates closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 v2 prototype not applied",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 governance gaps recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

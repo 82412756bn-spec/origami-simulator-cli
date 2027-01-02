@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-BJ/BJ2",
+ "total_pairs": 18,
+ "pairs_per_component": {
+  "1": 6,
+  "2": 3,
+  "3": 1,
+  "4": 1,
+  "5": 3,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "9": 1
+ },
+ "structurally_comparable_pairs": 2,
+ "ordered_boundary_comparable_pairs": 2,
+ "ordered_boundary_unavailable_missing_p_pairs": 16,
+ "rotation_equal_pairs": 0,
+ "orientation_reversing_equal_pairs": 0,
+ "cycle_graph_isomorphic_pairs": 0,
+ "identity_equivalent_true_pairs": 0,
+ "topology_equivalence_claim_true_pairs": 0
+}

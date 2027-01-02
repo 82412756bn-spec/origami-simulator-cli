@@ -1,0 +1,114 @@
+{
+ "phase": "M6-59-BN/BN1",
+ "repository_revision": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+ "audited_files": [
+  {
+   "path": "src/solver/defox/conversion.js",
+   "sha256": "aa005fa9ec0d8bd777b6405f7bb1d106276fb4ae432a8da8e35be8518ffc9085",
+   "bytes": 35382
+  },
+  {
+   "path": "src/solver/defox/avl.js",
+   "sha256": "e0f73ded6acb31178ad8203491e1e971d062c71aa018fd50a5cdb250f056e1d1",
+   "bytes": 8403
+  },
+  {
+   "path": "src/solver/defox/README.md",
+   "sha256": "b3cb2a8a970659cc0a01c694d5304af8d8161f555d91a01df5ed09018e5cce01",
+   "bytes": 4524
+  },
+  {
+   "path": "src/solver/defox/index.js",
+   "sha256": "61dd07c0cb196ea8d3e5c29e94225c1db12072962e69f37b328332a473d754dd",
+   "bytes": 14726
+  },
+  {
+   "path": "src/solver/defox/planarize-bruteforce.js",
+   "sha256": "bb656d7f3da03ec879c81eef5f338e593858230c900b65484ba7b19eac97350a",
+   "bytes": 6559
+  },
+  {
+   "path": "src/solver/defox/planarize-pipeline.js",
+   "sha256": "2885672f0f41afe50fb9c195696c9ce2e5213ae315afac2be2cc7f4653979037",
+   "bytes": 39844
+  },
+  {
+   "path": "src/utils/crease-pattern-2d.js",
+   "sha256": "712d3cde25e518a26bc325a030536fc3188a0bfbd203e61a83d61de0395093d9",
+   "bytes": 34664
+  },
+  {
+   "path": "src/utils/crease-pattern-normalizer.js",
+   "sha256": "2872ab2798da77dea95053176e05eb68ab243341be2c715495dd175f2802f390",
+   "bytes": 29381
+  },
+  {
+   "path": "src/utils/cp-editor.js",
+   "sha256": "b3f669021c708768a7218d49df77b67f5eb3c9c433dc9baebf3b7592e0e88ccb",
+   "bytes": 7240
+  },
+  {
+   "path": "src/boxpleat/bp/float.js",
+   "sha256": "197778e94475331e4e3192613999ddd345ceb2c870ab023a262495d23f5ca1bf",
+   "bytes": 921
+  },
+  {
+   "path": "src/boxpleat/bp/sweep/generalIntersector.js",
+   "sha256": "5189792abda51b43266da115f323c9164e65b8064bc0d7d4d8060d3408287e62",
+   "bytes": 6124
+  },
+  {
+   "path": "src/boxpleat/bp/sweep/generalComparators.js",
+   "sha256": "8e816e023016807d77d25b4cd8c195c06e491632e7075e7db466a783b80d8bb9",
+   "bytes": 2646
+  },
+  {
+   "path": "src/boxpleat/bp/sweep/statusBST.js",
+   "sha256": "154cb86731f94e43580c2225d7413623ebbb6a78fde42b9a748b4f7aaf52e238",
+   "bytes": 2361
+  }
+ ],
+ "keyword_hits": {
+  "representative": [],
+  "representative vertex": [],
+  "point_comp": [
+   "src/solver/defox/conversion.js"
+  ],
+  "tiebreaker": [
+   "src/boxpleat/bp/sweep/generalComparators.js"
+  ],
+  "tie-break": [],
+  "equivalent key": [
+   "src/boxpleat/bp/sweep/statusBST.js"
+  ],
+  "near existing point": [
+   "src/solver/defox/conversion.js"
+  ],
+  "return x_": [
+   "src/solver/defox/avl.js"
+  ],
+  "nearVertexTolerance": [
+   "src/utils/crease-pattern-2d.js"
+  ],
+  "簇内第一个": [
+   "src/solver/defox/planarize-bruteforce.js"
+  ],
+  "代表坐标": [
+   "src/solver/defox/planarize-bruteforce.js"
+  ],
+  "候选": [
+   "src/solver/defox/planarize-bruteforce.js",
+   "src/solver/defox/planarize-pipeline.js"
+  ],
+  "first": [
+   "src/solver/defox/conversion.js",
+   "src/utils/crease-pattern-2d.js",
+   "src/boxpleat/bp/sweep/generalIntersector.js",
+   "src/boxpleat/bp/sweep/generalComparators.js"
+  ],
+  "canonical": []
+ },
+ "explicit_policy_documents_found_for_defox_point_selection": false,
+ "tests_found_referencing_defox_point_comp_or_representative_tiebreak": false,
+ "note": "No file in src/solver/defox or docs/README states a normative survivor/z representative-selection policy for L_eps_2_V_EV_EL Q/AVL."
+}

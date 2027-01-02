@@ -1,0 +1,275 @@
+{
+ "phase": "M6-59-F/F3-tests",
+ "total": 10,
+ "passed": 10,
+ "tests": [
+  {
+   "id": 1,
+   "scenario": "1 G positive + C covered",
+   "st": {
+    "g_relation": "positive-area-overlap",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "core_BF",
+    "R_allowed": true,
+    "blocks_BT": false
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "core_BF",
+    "R_allowed": true,
+    "blocks_BT": false,
+    "diagnostic": [
+     "G_positive_health_valid_cell_supported"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 2,
+   "scenario": "2 G positive + C uncovered",
+   "st": {
+    "g_relation": "positive-area-overlap",
+    "health_valid": true,
+    "c_support": false,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "V_topology_pending",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": false,
+    "V_state": "V_topology_pending",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_positive_health_valid_no_cell_support:pending_topology",
+     "R_ref_non_core_V_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 3,
+   "scenario": "3 G ambiguous + C covered",
+   "st": {
+    "g_relation": "ambiguous",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "quarantine_ambiguous",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "quarantine_ambiguous",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_ambiguous",
+     "R_ref_non_core_V_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 4,
+   "scenario": "4 G disjoint + C co-occurrence",
+   "st": {
+    "g_relation": "disjoint",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "not_variable",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "not_variable",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_disjoint",
+     "R_ref_non_core_V_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 5,
+   "scenario": "5 G degenerate-contact + C co-occurrence",
+   "st": {
+    "g_relation": "degenerate-contact",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "not_variable_quarantine",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "not_variable_quarantine",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_non_overlap_or_invalid:degenerate-contact",
+     "R_ref_non_core_V_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 6,
+   "scenario": "6 G positive + FaceHealth invalid",
+   "st": {
+    "g_relation": "positive-area-overlap",
+    "health_valid": false,
+    "c_support": false,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "quarantine_health_invalid",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": false,
+    "V_state": "quarantine_health_invalid",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_positive_facehealth_invalid",
+     "R_ref_non_core_V_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 7,
+   "scenario": "7 G positive + health valid + no usable cell",
+   "st": {
+    "g_relation": "positive-area-overlap",
+    "health_valid": true,
+    "c_support": false,
+    "r_target": "quarantine"
+   },
+   "expect": {
+    "V_state": "V_topology_pending",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": false,
+    "V_state": "V_topology_pending",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_positive_health_valid_no_cell_support:pending_topology",
+     "R_ref_quarantine_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 8,
+   "scenario": "8 R references normal V",
+   "st": {
+    "g_relation": "positive-area-overlap",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "normal_variable"
+   },
+   "expect": {
+    "V_state": "core_BF",
+    "R_allowed": true,
+    "blocks_BT": false
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "core_BF",
+    "R_allowed": true,
+    "blocks_BT": false,
+    "diagnostic": [
+     "G_positive_health_valid_cell_supported"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 9,
+   "scenario": "9 R references quarantine V",
+   "st": {
+    "g_relation": "degenerate-contact",
+    "health_valid": true,
+    "c_support": true,
+    "r_target": "quarantine"
+   },
+   "expect": {
+    "V_state": "not_variable_quarantine",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": true,
+    "V_state": "not_variable_quarantine",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_non_overlap_or_invalid:degenerate-contact",
+     "R_ref_quarantine_blocked"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "id": 10,
+   "scenario": "10 R references nonexistent V",
+   "st": {
+    "g_relation": "disjoint",
+    "health_valid": true,
+    "c_support": false,
+    "r_target": "nonexistent"
+   },
+   "expect": {
+    "V_state": "not_variable",
+    "R_allowed": false,
+    "blocks_BT": true
+   },
+   "got": {
+    "in_G": true,
+    "in_C": false,
+    "V_state": "not_variable",
+    "R_allowed": false,
+    "blocks_BT": true,
+    "diagnostic": [
+     "G_disjoint",
+     "R_ref_nonexistent_hard_violation"
+    ]
+   },
+   "pass": true
+  }
+ ]
+}

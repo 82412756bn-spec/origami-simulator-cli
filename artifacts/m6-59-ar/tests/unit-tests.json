@@ -1,0 +1,163 @@
+{
+ "phase": "M6-59-AR/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 86 snapshots and replay exact",
+   "pass": true,
+   "detail": {
+    "snapshots": 86,
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true
+   }
+  },
+  {
+   "name": "U2 active size matches AF2 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 production iter set exact 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 23 orders each 86 events = 1978 qualified exact-set trees",
+   "pass": true,
+   "detail": 1978
+  },
+  {
+   "name": "U5 zero collision orders",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 all qualified alt trees differ in hash from production tree",
+   "pass": true,
+   "detail": {
+    "valid_exact_set": 1978,
+    "valid_different_tree": 1978,
+    "z_hit": 868,
+    "nonbase_z_hit": 850,
+    "changed_target": 877,
+    "survivor": 1101,
+    "new_vertex": 9,
+    "other_existing": 0,
+    "collision_orders": 0
+   }
+  },
+  {
+   "name": "U7 86/86 events non-base z hit",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U8 total z hits 868 / nonbase 850",
+   "pass": true,
+   "detail": {
+    "valid_exact_set": 1978,
+    "valid_different_tree": 1978,
+    "z_hit": 868,
+    "nonbase_z_hit": 850,
+    "changed_target": 877,
+    "survivor": 1101,
+    "new_vertex": 9,
+    "other_existing": 0,
+    "collision_orders": 0
+   }
+  },
+  {
+   "name": "U9 result distribution 1101 survivor / 868 z / 9 NEW_VERTEX / 0 other",
+   "pass": true,
+   "detail": {
+    "valid_exact_set": 1978,
+    "valid_different_tree": 1978,
+    "z_hit": 868,
+    "nonbase_z_hit": 850,
+    "changed_target": 877,
+    "survivor": 1101,
+    "new_vertex": 9,
+    "other_existing": 0,
+    "collision_orders": 0
+   }
+  },
+  {
+   "name": "U10 witness active set exact and result is z all 86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 witness order non-base all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 witness order ids hash length / active size match",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 witness tree hash != production hash all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U15 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 G-AQ frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U17 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U18 AR5 status no fix",
+   "pass": true,
+   "detail": "COUNTERFACTUAL_AVL_TARGET_SENSITIVITY_PROVEN_86_OF_86_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U19 AR4 boundary no downstream claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 z hit order range within 1..23 all events",
+   "pass": true,
+   "detail": {
+    "z_hit_orders_per_event_min": 3,
+    "z_hit_orders_per_event_max": 19,
+    "nonbase_z_hit_orders_min": 3,
+    "nonbase_z_hit_orders_max": 18
+   }
+  },
+  {
+   "name": "U21 production actual result survivor all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 summary conclusion 86/86",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

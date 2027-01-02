@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BK/BK1",
+ "correspondence_levels": {
+  "FULL_CYCLE_BOUNDARY_CORRESPONDENCE": "bijection of ordered cycle elements preserving cyclic order, incidence, and provenance",
+  "PARTIAL_CORRESPONDENCE": "subset of shared boundary elements mapped, with explicit unmapped elements and failure boundary",
+  "INSUFFICIENT_EVIDENCE": "one side lacks P boundary signature; no inference allowed",
+  "STRUCTURAL_MISMATCH": "both sides have signatures but cycle lengths/neighbor sets differ; full mapping fails"
+ },
+ "element_types": [
+  "P_VERTEX_ENDPOINT_PAIR",
+  "SHARED_SP_EDGE",
+  "SHARED_SP_INCIDENT_CP_CELL_WEDGE",
+  "SHARED_SE_LINE_PROVENANCE",
+  "SHARED_SF_MULTIPLICITY",
+  "SHARED_FACE_SET_CONTEXT",
+  "SHARED_FC_REACHABILITY_CONTEXT"
+ ],
+ "policy": "No mapping is constructed from geometry/coordinate proximity; shared IDs (SP/SE/SF/cell) are only used where directly present in frozen production structures; FC reachability is marked indirect."
+}

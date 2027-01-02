@@ -1,0 +1,240 @@
+{
+ "phase": "M6-59-AH",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "ENDPOINT_PROVENANCE_IDENTITY_CONDITIONALLY_STABLE",
+  "INTERSECTION_PROVENANCE_IDENTITY_UNRESOLVED",
+  "MULTI_SOURCE_CLUSTER_MERGE_IDENTITY_UNRESOLVED",
+  "SURVIVOR_PRIORITY_REQUIRES_IDENTITY_PROOF",
+  "CANONICAL_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AH1 six identity candidates evaluated with stability status",
+   "pass": true,
+   "detail": {
+    "I1_production_vertex_id": {
+     "stability": "not_stable",
+     "reason": "assigned during sweep discovery/insertion order; permutation-dependent",
+     "evidence": "AF order sensitivity"
+    },
+    "I2_snap_cluster_canonical_id": {
+     "stability": "not_stable",
+     "reason": "derived from production Q/AVL merge path; inherits insertion-order dependence",
+     "evidence": "AF 86 non-transitive merge events"
+    },
+    "I3_raw_exact_coordinate_key": {
+     "stability": "partial",
+     "reason": "stable for exact duplicate coordinate values only; epsilon-near distinct points collide; does not encode topology identity",
+     "status": "insufficient_for_canonical_identity"
+    },
+    "I4_endpoint_token_E_line_side": {
+     "stability": "stable_candidate",
+     "reason": "endpoint token cross-cluster collisions=0; anchored to original edge id and endpoint side",
+     "caveat": "endpoint side must be canonically defined independent of point_comp tolerance",
+     "status": "stable_endpoint_identity_conditionally_proven"
+    },
+    "I5_intersection_token_I_left_right_lines": {
+     "stability": "unresolved",
+     "reason": "cross-cluster collisions=19, max collision distance=1.693594e-6 > eps; repeated token members within clusters=2247; source line-pair token alone not unique",
+     "status": "intersection_identity_unresolved"
+    },
+    "I6_cluster_token_set_identity": {
+     "stability": "partial",
+     "reason": "token-set collisions=14; multi-token clusters=525; clusters spread>eps=14",
+     "status": "multi-source_merge_identity_unresolved"
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AH2 provenance structure fully quantified (members/clusters/tokens)",
+   "pass": true,
+   "detail": {
+    "clusters": 11906,
+    "members": 18690,
+    "endpoint_members": 1630,
+    "intersection_members": 17060,
+    "single_token_clusters": 11381,
+    "multi_token_clusters": 525,
+    "no_token_clusters": 0,
+    "endpoint_only_clusters": 289,
+    "intersection_only_clusters": 11403,
+    "mixed_clusters": 214,
+    "clusters_spread_gt_eps": 14,
+    "token_set_collision_clusters": 14,
+    "total_tokens": 13407,
+    "tokens_repeated_within_cluster": 2247,
+    "tokens_cross_cluster_collisions": 19,
+    "endpoint_token_cross_cluster_collisions": 0,
+    "intersection_token_cross_cluster_collisions": 19
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AH2 endpoint token cross-cluster collisions 0; intersection 19",
+   "pass": true,
+   "detail": {
+    "ep": 0,
+    "in": 19
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AH2 multi-token/mixed/spread/token-set issues recorded",
+   "pass": true,
+   "detail": {
+    "multi": 525,
+    "mixed": 214,
+    "spread": 14,
+    "tokenSet": 14
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AH3 merge evidence matrix seven levels; proximity not sufficient",
+   "pass": true,
+   "detail": {
+    "E1_same_endpoint_token": {
+     "evidence": "identical E:line:side token",
+     "sufficient_for_identity": true,
+     "sufficient_for_merge": "conditionally_yes_for_same_endpoint_identity",
+     "counterexamples": "none found across clusters (0 collisions)",
+     "unknown": "endpoint side canonicalization rule still to freeze"
+    },
+    "E2_same_intersection_token": {
+     "evidence": "identical I:left_lines|right_lines token",
+     "sufficient_for_identity": false,
+     "sufficient_for_merge": false,
+     "counterexamples": "19 tokens map to multiple clusters >eps (max distance 1.693594e-6)",
+     "unknown": "multiple intersections/occurrences per line-set token unresolved"
+    },
+    "E3_same_exact_raw_coordinate": {
+     "evidence": "exact coordinate equality",
+     "sufficient_for_identity": false,
+     "sufficient_for_merge": false,
+     "counterexamples": "same coordinate can come from distinct source tokens; topology identity not proven",
+     "unknown": "coordinate duplicates with distinct provenance"
+    },
+    "E4_distinct_tokens_within_eps": {
+     "evidence": "pairwise epsilon box distance",
+     "sufficient_for_identity": false,
+     "sufficient_for_merge": false,
+     "counterexamples": "non-transitive equivalence; AF 86 merge events; 75,193 raw non-transitive triples",
+     "unknown": "merge requires explicit topology/provenance proof"
+    },
+    "E5_cluster_diameter_gt_eps": {
+     "evidence": "chain closure",
+     "sufficient_for_identity": false,
+     "sufficient_for_merge": false,
+     "counterexamples": "14 production snap clusters have member spread > eps",
+     "unknown": "chain merge policy missing"
+    },
+    "E6_mixed_endpoint_intersection": {
+     "evidence": "endpoint token anchor + intersection members",
+     "sufficient_for_identity": "partial",
+     "sufficient_for_merge": false,
+     "counterexamples": "214 mixed clusters; intersection members still need merge proof"
+    },
+    "E7_missing_token": {
+     "evidence": "no provenance token",
+     "sufficient_for_identity": false,
+     "sufficient_for_merge": false,
+     "counterexamples": "0 clusters missing token in current Y3 data",
+     "unknown": "fail-closed rule if encountered"
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AH4 production survivor distribution and candidate impact recorded",
+   "pass": true,
+   "detail": {
+    "surv": {
+     "finalPClusters": 11333,
+     "productionSurvivorEndpoint": 483,
+     "productionSurvivorIntersection": 10850,
+     "productionSurvivorUnmatched": 0
+    },
+    "downstream": {
+     "endpoint_first_token": {
+      "changed_finalP_clusters": 900,
+      "affected_unique_SP_segments": 3432,
+      "affected_unique_faces": 304
+     },
+     "min_token": {
+      "changed_finalP_clusters": 900,
+      "affected_unique_SP_segments": 3432,
+      "affected_unique_faces": 304
+     },
+     "min_coordinate": {
+      "changed_finalP_clusters": 1043,
+      "affected_unique_SP_segments": 3935,
+      "affected_unique_faces": 308
+     }
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AH5 partial canonical identity, unresolved intersection/cluster/survivor, no fix approved",
+   "pass": {
+    "missing": "proven intersection/cluster identity basis for priority; coordinate/id rules unproven",
+    "evidence": "production survivor intersection=10850 vs endpoint=483; candidate rules change many final-P clusters"
+   },
+   "detail": {
+    "intersection_identity": {
+     "missing": "unique intersection occurrence/branch identity beyond left_lines|right_lines token",
+     "evidence": "19 cross-cluster token collisions, max distance 1.693594e-6 > eps"
+    },
+    "cluster_identity": {
+     "missing": "proven equivalence/merge relation for multi-token and chain clusters",
+     "evidence": "525 multi-token clusters, 214 mixed, 14 spread>eps, token-set collisions 14"
+    },
+    "survivor_priority": {
+     "missing": "proven intersection/cluster identity basis for priority; coordinate/id rules unproven",
+     "evidence": "production survivor intersection=10850 vs endpoint=483; candidate rules change many final-P clusters"
+    },
+    "canonical_vertex_id": {
+     "status": "not_stable",
+     "evidence": "production canonical/vertex ids are discovery-order assigned"
+    }
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AH6 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AG frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "23/23",
+    "property": "20/20",
+    "invariants": "20/20"
+   }
+  }
+ ]
+}

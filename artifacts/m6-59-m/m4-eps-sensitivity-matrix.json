@@ -1,0 +1,93 @@
+{
+ "phase": "M6-59-M/M4-eps",
+ "eps_list": [
+  0.0001,
+  0.001,
+  0.01,
+  0.1
+ ],
+ "flat_crane": {
+  "edge": 104,
+  "EF": [
+   40,
+   11
+  ],
+  "EV": [
+   43,
+   47
+  ],
+  "f3": 8,
+  "edge_segment_vf": [
+   [
+    423.3019146281324,
+    1132.056873918043
+   ],
+   [
+    465.41090382417565,
+    1256.0144136555707
+   ]
+  ],
+  "face_polygon": [
+   [
+    423.1902758560192,
+    1132.1088505279429
+   ],
+   [
+    1065.8336219224261,
+    1216.0120983009976
+   ],
+   [
+    465.41090382417565,
+    1256.0144136555707
+   ]
+  ],
+  "class_by_eps": {
+   "0.0001": "proper-crossing",
+   "0.001": "proper-crossing",
+   "0.01": "proper-crossing",
+   "0.1": "endpoint-touch"
+  },
+  "flags_by_eps": {
+   "0.0001": {
+    "raw_proper_crossings": 1,
+    "proper_crossings": 1,
+    "endpoint_touches": 2,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_endpoints_inside": 0
+   },
+   "0.001": {
+    "raw_proper_crossings": 1,
+    "proper_crossings": 1,
+    "endpoint_touches": 2,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_endpoints_inside": 0
+   },
+   "0.01": {
+    "raw_proper_crossings": 1,
+    "proper_crossings": 1,
+    "endpoint_touches": 2,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_endpoints_inside": 0
+   },
+   "0.1": {
+    "raw_proper_crossings": 1,
+    "proper_crossings": 0,
+    "endpoint_touches": 3,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_endpoints_inside": 0
+   }
+  },
+  "eps_sensitive": true,
+  "policy_requirement": "independent eps_sensitive status; at eps=0.1 class becomes endpoint-touch (premise invalid if that policy chosen), at eps<=1e-2 proper-crossing; contradiction depends on this constraint (removal restores sat per J2 core necessity)"
+ },
+ "verdict": {
+  "stable_geometry_fact": "proper-crossing holds for eps<=1e-2",
+  "threshold_sensitive_fact": "eps=0.1 changes to endpoint-touch",
+  "precision_insufficient": false,
+  "policy_undecided": "eps-sensitive policy not decided; do not erase proper-crossing evidence at smaller eps"
+ }
+}

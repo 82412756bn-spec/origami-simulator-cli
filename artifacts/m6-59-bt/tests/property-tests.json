@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BT/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 policy package 11 pending no agent choice",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 no candidate approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 geometry layer ready",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 semantic oracle not ready",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 expected labels missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 topology blocked",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 policy decision gate open",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 oracle construction gate closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 production gate closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 engineering cannot decide list nonempty",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 evidence package ready owner review",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no winner or fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-BS frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 package includes all 8 evidence topics",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

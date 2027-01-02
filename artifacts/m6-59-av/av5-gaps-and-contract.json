@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-AV/AV5",
+ "confirmed": [
+  "CP/SC/CF/FC/BF/BF_cell exact equal 11/11",
+  "cellPoly changed 3/11157 cells per run; cellArea changed 2 cells in10 runs and0 in1; max area delta7.45e-9",
+  "P1959 candidate coords 4 unique, none production P; identity/provenance not inferable from index"
+ ],
+ "not_proven": [
+  "semantic validity of cell geometry changes",
+  "candidate survivor/z correctness",
+  "faceHealth candidate impact",
+  "production fix"
+ ],
+ "required_next_work": [
+  "semantic adjudication of 3 changed cell polygons / 2 changed cell areas per run",
+  "provenance/canonical identity mapping for P index1959 across trajectories",
+  "explicit ordering/equivalence/survivor contract before any production change"
+ ],
+ "approval_status": "CANDIDATE_P_CHANGE_PROPAGATES_TO_3_CELL_POLYGONS_20_CELL_AREAS_TOPOLOGY_MEMBERSHIP_UNCHANGED_NO_PRODUCTION_FIX_APPROVED"
+}

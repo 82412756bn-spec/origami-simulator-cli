@@ -1,0 +1,90 @@
+{
+ "phase": "A1-C",
+ "status": "DESIGN_ONLY_OPEN_QUESTIONS",
+ "questions": [
+  {
+   "id": "A1C-Q01",
+   "topic": "inputs/options normalization",
+   "question": "Canonical option key casing and alias precedence (kebab-case CLI long flag vs camelCase JSON key) need final approval.",
+   "owner_role": "ENGINEERING_TEAM + API OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q02",
+   "topic": "context split",
+   "question": "Should request_metadata/execution_context/cancellation_handle become top-level fields in schema 1.1, or stay as semantic groups under context?",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q03",
+   "topic": "cwd/temp_dir trust",
+   "question": "What remote path/workspace policy is allowed (no client absolute path, tenant/workspace mapping, symlink protection)?",
+   "owner_role": "SECURITY/PLATFORM OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q04",
+   "topic": "timeout_ms",
+   "question": "Per-command default/max timeout values and enforcement point need owner approval.",
+   "owner_role": "PLATFORM_OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q05",
+   "topic": "cancellation",
+   "question": "Which REST/MCP cancellation mechanisms and terminal event semantics are supported?",
+   "owner_role": "API/MCP/WS OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q06",
+   "topic": "partial status",
+   "question": "For which commands is partial a valid business outcome, and how are retained artifacts classified (e.g. deliver SVG + failed video)?",
+   "owner_role": "PRODUCT + ENGINEERING",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q07",
+   "topic": "transport/execution/operation status",
+   "question": "Approve explicit three-status internal model and whether meta carries statuses before a schema revision.",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q08",
+   "topic": "artifact external reference",
+   "question": "What opaque external access reference/lifecycle replaces raw absolute path exposure (REST outputFile legacy)?",
+   "owner_role": "SECURITY/API OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q09",
+   "topic": "artifact retention/cleanup",
+   "question": "Retention policy values, expiry, cleanup owner, and persistent/audit artifact handling need approval.",
+   "owner_role": "PLATFORM_OWNER + AUDIT",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q10",
+   "topic": "error mapping approval",
+   "question": "Approve per-error legacy-to-normalized mapping and compatibility window; no silent protocol changes.",
+   "owner_role": "API/MCP/WS OWNER + ENGINEERING",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q11",
+   "topic": "sanitization",
+   "question": "What details/cause fields may be exposed; stack traces/absolute paths/secrets redaction policy required.",
+   "owner_role": "SECURITY_OWNER",
+   "status": "OPEN"
+  },
+  {
+   "id": "A1C-Q12",
+   "topic": "per-command schema ownership",
+   "question": "Who owns per-command input/output schema and validates future changes across 49 commands?",
+   "owner_role": "ENGINEERING_OWNER",
+   "status": "OPEN"
+  }
+ ]
+}

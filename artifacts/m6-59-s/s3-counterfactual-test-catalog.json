@@ -1,0 +1,67 @@
+{
+ "phase": "M6-59-S/S3",
+ "total": 10,
+ "scenarios": [
+  {
+   "id": "S0",
+   "name": "original",
+   "description": "original FaceHealth",
+   "change": "none"
+  },
+  {
+   "id": "S1",
+   "name": "both_valid",
+   "description": "both labels valid, simple/convex recomputed from raw polygons",
+   "change": "validity/simple/convex"
+  },
+  {
+   "id": "S2",
+   "name": "both_invalid",
+   "description": "both self-intersecting, simple=false, convex=false",
+   "change": "validity/simple/convex"
+  },
+  {
+   "id": "S3",
+   "name": "one_valid_one_invalid",
+   "description": "A valid, B self-intersecting invalid",
+   "change": "validity/simple/convex"
+  },
+  {
+   "id": "S4",
+   "name": "health_unknown",
+   "description": "both validity=unknown, simple/convex unchanged",
+   "change": "validity"
+  },
+  {
+   "id": "S5",
+   "name": "delete_facehealth",
+   "description": "pass null health arguments to faceRelation",
+   "change": "remove health"
+  },
+  {
+   "id": "S6",
+   "name": "simple_false",
+   "description": "both valid, simple=false",
+   "change": "health.simple"
+  },
+  {
+   "id": "S7",
+   "name": "convex_false",
+   "description": "both valid, simple=true, convex=false",
+   "change": "health.convex"
+  },
+  {
+   "id": "S8",
+   "name": "label_order_swap",
+   "description": "swap healthA/healthB labels",
+   "change": "label order"
+  },
+  {
+   "id": "S9",
+   "name": "metadata_only_noop",
+   "description": "same health values, cloned metadata",
+   "change": "none"
+  }
+ ],
+ "invariant": "geometry polygons, pair identity, eps config and oracle version fixed; only FaceHealth input changes"
+}

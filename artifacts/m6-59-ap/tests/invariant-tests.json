@@ -1,0 +1,151 @@
+{
+ "phase": "M6-59-AP/invariants",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AO frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 588,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AP1 AVL comparator contract audit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AP2 point_comp equality/ordering transitivity failures proven",
+   "pass": true,
+   "detail": {
+    "eps": 3.079568280461125e-8,
+    "equality_nontransitive": {
+     "A": [
+      -7.698920701152813e-8,
+      -7.698920701152813e-8
+     ],
+     "B": [
+      -7.698920701152813e-8,
+      -4.619352420691688e-8
+     ],
+     "C": [
+      -7.698920701152813e-8,
+      -1.5397841402305626e-8
+     ],
+     "cmp_AB": 0,
+     "cmp_BC": 0,
+     "cmp_AC": -1,
+     "violated": true
+    },
+    "ordering_cycle_nontransitive": {
+     "A": [
+      -7.698920701152813e-8,
+      -1.5397841402305626e-8
+     ],
+     "B": [
+      -1.5397841402305626e-8,
+      -4.619352420691688e-8
+     ],
+     "C": [
+      4.619352420691688e-8,
+      -7.698920701152813e-8
+     ],
+     "cmp_AB": -1,
+     "cmp_BC": -1,
+     "cmp_CA": -1,
+     "cycle": true,
+     "violated": true
+    }
+   }
+  },
+  {
+   "name": "AP3 actual6/7 permutation outcomes >1",
+   "pass": true,
+   "detail": {
+    "six": 5,
+    "seven": 5
+   }
+  },
+  {
+   "name": "AP4 fixed-order replay exact and historical wrong not proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AP5 no production fix approved",
+   "pass": true,
+   "detail": "AVL_COMPARATOR_CONTRACT_VIOLATED_PATH_SENSITIVITY_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

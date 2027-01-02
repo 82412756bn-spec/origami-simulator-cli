@@ -1,0 +1,46 @@
+{
+ "phase": "M6-59-BH/BH1",
+ "production_semantics": {
+  "SP": {
+   "created": "conversion.js:221-240 X array combines redundant SV segments by PP key; XP=SP",
+   "fields": "ordered vertex pair [p0,p1] from X_map key; no explicit occurrence index except SP array index; duplicate SP pairs count=0"
+  },
+  "SE": {
+   "created": "conversion.js:223-240 XL/SE line ids collected from SL[si] arrays; sorted only, no dedupe",
+   "multiplicity": "line-id list per SP preserves appended line occurrences (sorted); observed SE duplicates 0 in BF"
+  },
+  "EF": {
+   "created": "pipeline.js:22-23 from IO doc type; EF line-id -> face list",
+   "multiplicity": "face list filtered for undefined; original order preserved"
+  },
+  "SF": {
+   "created": "pipeline.js:37-43: for sp i, for ei in SE[i], for f in EF[ei] Fs.push(f); sfMap key=encode_order_pair(SP[i])",
+   "multiplicity": "array Fs preserves duplicates; no set/dedupe; BE/BF set signatures dropped duplicates"
+  },
+  "CP": {
+   "created": "pipeline.js:27 X.V_EV_2_VV_FV(P,SP)[1] -> CP; conversion.js:242-279 builds planar faces by sorted adjacency",
+   "multiplicity": "cell boundary vertex sequence; occurrence identity is (cell,pos) only; no explicit wedge ID/face field"
+  },
+  "CF_FC": {
+   "created": "pipeline.js:29 X.EF_FV_P_SP_SE_CP_SC_2_CF_FC; CF=cell->faces, FC=face->cells",
+   "multiplicity": "membership arrays; FC is face->cell reachability, not CP boundary occurrence identity"
+  }
+ },
+ "source_excerpts": {
+  "conversion_223_240": "        for (let si = 1; si < SV.length; ++si) {    // combine redundant\n            const pp = SV[si].map(vi => VP[vi]);\n            if (pp[1] < pp[0]) { pp.reverse(); }\n            const k = M.encode(pp);\n            let xi = X_map.get(k);\n            if (xi == undefined) {\n                xi = X.length;\n                X.push([pp, []]);\n                X_map.set(k, xi);\n            }\n            X[xi][1].push(...SL[si]);\n        }\n        X.sort(([[i1, j1], L1], [[i2, j2], L2]) => {    // lexicographic\n            return (i1 == i2) ? (j1 - j2) : (i1 - i2);\n        })\n        const XP = X.map(xi => xi[0]);\n        const XL = X.map(xi => xi[1].sort((a, b) => a - b));\n        return [P, XP, XL];",
+  "pipeline_37_43": "  // SF/SC maps\n  const sfMap = new Map();\n  for (let i = 0; i < SP.length; i++) {\n    const Fs = [];\n    for (const ei of SE[i]) for (const f of EF[ei]) Fs.push(f);\n    sfMap.set(M.encode_order_pair(SP[i]), Fs);\n  }",
+  "pipeline_27_29": "  const [, CP] = X.V_EV_2_VV_FV(P, SP);\n  const [SC] = X.EV_FV_2_EF_FE(SP, CP);\n  const [CF, FC] = X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF, FV, P, SP, SE, CP, SC);"
+ },
+ "proves": {
+  "SP": "direct vertex-pair incidence",
+  "SE": "per-SP original line-id list",
+  "SF": "segment-face multiset via SE line ids and EF face occurrences",
+  "CP": "cell boundary ordered vertex sequence/wedge occurrences",
+  "CF_FC": "cell-face membership arrays"
+ },
+ "cannot_prove": {
+  "SF_to_CP": "no shared occurrence ID between an SF array entry and a CP wedge; only structural SP membership can link them",
+  "cells_via_FC": "face->cell reachability is not direct CP boundary incidence",
+  "topology_equivalence": "no topology/canonical identity equivalence implied"
+ }
+}

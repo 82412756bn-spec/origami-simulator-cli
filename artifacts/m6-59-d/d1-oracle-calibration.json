@@ -1,0 +1,425 @@
+{
+ "phase": "M6-59-D/D1",
+ "config": {
+  "epsRelList": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1
+  ],
+  "positiveRel": 0.0001,
+  "degenerateRel": 0.00001,
+  "angleSinFloor": 0.001,
+  "collinearSinFloor": 0.000001,
+  "sliverIsoperimetricFloor": 0.0001,
+  "samplingN": [
+   256,
+   512
+  ],
+  "boundaryEpsForDisjointCheck": 0.001
+ },
+ "primary_calibration_case": {
+  "file": "Tessellations_FTpoly7.fold",
+  "pair": [
+   221,
+   285
+  ],
+  "face_health": {
+   "a": {
+    "face": 221,
+    "area": 4810.580474238843,
+    "unfolded_area": 4777.5,
+    "convex": false,
+    "simple": true,
+    "self_intersection_pairs": [],
+    "perim": 317.83401787671954,
+    "isoperimetric_ratio": 0.5984206783819587,
+    "unique_coords": 6,
+    "repeated_coords": 0,
+    "validity": "valid",
+    "collapsed": false
+   },
+   "b": {
+    "face": 285,
+    "area": 89.17856230214238,
+    "unfolded_area": 1045.5,
+    "convex": true,
+    "simple": true,
+    "self_intersection_pairs": [],
+    "perim": 170.63052415808272,
+    "isoperimetric_ratio": 0.038490794963546196,
+    "unique_coords": 3,
+    "repeated_coords": 0,
+    "validity": "valid",
+    "collapsed": false
+   }
+  },
+  "oracle_relation": {
+   "relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "score": {
+    "area_a": 4810.580474238843,
+    "area_b": 89.17856230214238,
+    "intersection_area": 0.013775449246168137,
+    "ratio_to_min_area": 0.00015447041184064034,
+    "sampling": null
+   },
+   "boundary": {},
+   "threshold_margin": 1.5447041184064034,
+   "threshold_sensitive": true,
+   "reason": null,
+   "cfg_used": {
+    "positiveRel": 0.0001,
+    "degenerateRel": 0.00001,
+    "epsRelList": [
+     0.0001,
+     0.001,
+     0.01,
+     0.1
+    ]
+   },
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "pair": [
+    221,
+    285
+   ]
+  },
+  "sampling_convergence": {
+   "N64": {
+    "area": 0,
+    "ratio": 0,
+    "hits": 0,
+    "n": 64
+   },
+   "N128": {
+    "area": 0,
+    "ratio": 0,
+    "hits": 0,
+    "n": 128
+   },
+   "N256": {
+    "area": 0.010124673622598144,
+    "ratio": 0.00011353259529229833,
+    "hits": 1,
+    "n": 256
+   },
+   "N512": {
+    "area": 0.012655842028247679,
+    "ratio": 0.00014191574411537292,
+    "hits": 5,
+    "n": 512
+   },
+   "N1024": {
+    "area": 0.013921426231072447,
+    "ratio": 0.0001561073185269102,
+    "hits": 22,
+    "n": 1024
+   }
+  },
+  "boundary_by_eps": {
+   "0.0001": {
+    "raw_proper_crossings": 2,
+    "proper_crossings": 2,
+    "endpoint_touches": 0,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_vertices_A_in_B": 1,
+    "strict_vertices_B_in_A": 0
+   },
+   "0.001": {
+    "raw_proper_crossings": 2,
+    "proper_crossings": 2,
+    "endpoint_touches": 0,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_vertices_A_in_B": 1,
+    "strict_vertices_B_in_A": 0
+   },
+   "0.01": {
+    "raw_proper_crossings": 2,
+    "proper_crossings": 2,
+    "endpoint_touches": 0,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_vertices_A_in_B": 1,
+    "strict_vertices_B_in_A": 0
+   },
+   "0.1": {
+    "raw_proper_crossings": 2,
+    "proper_crossings": 2,
+    "endpoint_touches": 0,
+    "collinear_overlaps": 0,
+    "collinear_overlap_max_len": 0,
+    "strict_vertices_A_in_B": 1,
+    "strict_vertices_B_in_A": 0
+   }
+  },
+  "interpretation": "faceA simple nonconvex (triangulable), faceB convex triangle; exact = triangulation+clip; sampling N=512/1024 converges to ~1.54e-4 ratio; ratio > positiveRel 1e-4 but threshold_margin 1.54 (<2) -> positive-area-overlap with threshold_sensitive=true; NOT ambiguous (exact proof); threshold policy is the only sensitivity."
+ },
+ "counterexample_oracle_truth": [
+  {
+   "id": "KIRIGAMI_MIYAMOTOTOWER::71-112",
+   "file": "Kirigami_miyamotoTower.fold",
+   "pair": [
+    71,
+    112
+   ],
+   "source_expected": "degenerate-contact (not valid positive-area overlap)",
+   "oracle_relation": "degenerate-contact",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.000005360821850745628,
+   "threshold_margin": 0.05360821850745628,
+   "threshold_sensitive": true,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::132-264",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    264
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.0070559666404095564,
+   "threshold_margin": 70.55966640409557,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::132-265",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    132,
+    265
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.010801116232465427,
+   "threshold_margin": 108.01116232465426,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Origami_6ptHypar-anti.fold::159-264",
+   "file": "Origami_6ptHypar-anti.fold",
+   "pair": [
+    159,
+    264
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.011494653426532393,
+   "threshold_margin": 114.94653426532393,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::28-312",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    28,
+    312
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "ambiguous",
+   "proof": "sampling-estimate",
+   "method": "sampling-estimate",
+   "ratio": 0.2706626160404137,
+   "threshold_margin": null,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "self-intersecting",
+    "b": "valid"
+   },
+   "reason": "non-simple-face: sampling-only;face-health-invalid:self-intersecting"
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::51-61",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    51,
+    61
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.045500981693438435,
+   "threshold_margin": 455.00981693438433,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Origami_MoosersTrainRigid-Gardner.fold::61-312",
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    61,
+    312
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.27077351482799883,
+   "threshold_margin": 2707.735148279988,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "Tessellations_FTpoly7.fold::94-121",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    94,
+    121
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "ambiguous",
+   "proof": "sampling-estimate",
+   "method": "sampling-estimate",
+   "ratio": 0.6082212978279489,
+   "threshold_margin": null,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "self-intersecting",
+    "b": "self-intersecting"
+   },
+   "reason": "non-simple-face: sampling-only;face-health-invalid:self-intersecting"
+  },
+  {
+   "id": "Tessellations_FTpoly7.fold::183-221",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    221
+   ],
+   "source_expected": "A:true-overlap-BF-missing",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "ratio": 0.00040012525974282505,
+   "threshold_margin": 4.00125259742825,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "TESSELLATIONS_FTPOLY7::221-285-method-discrepancy",
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    221,
+    285
+   ],
+   "source_expected": "method-dependent: B5 triangulation+clip ratio 1.54e-4 (>= TRUE_REL 1e-4); M6-59-A sampling-64 did not list it as true",
+   "oracle_relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "ratio": 0.00015447041184064034,
+   "threshold_margin": 1.5447041184064034,
+   "threshold_sensitive": true,
+   "health": {
+    "a": "valid",
+    "b": "valid"
+   },
+   "reason": null
+  },
+  {
+   "id": "POLYGAMI::36-tiny-face-dominated-pairs::121-5",
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    121,
+    5
+   ],
+   "source_expected": "tiny-face-dominated",
+   "oracle_relation": "degenerate-contact",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.5000183237398057,
+   "threshold_margin": 5000.183237398057,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "degenerate-sliver",
+    "b": "valid"
+   },
+   "reason": "face-health-invalid:degenerate-sliver"
+  },
+  {
+   "id": "POLYGAMI::36-tiny-face-dominated-pairs::121-11",
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    121,
+    11
+   ],
+   "source_expected": "tiny-face-dominated",
+   "oracle_relation": "degenerate-contact",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 1,
+   "threshold_margin": 10000,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "degenerate-sliver",
+    "b": "valid"
+   },
+   "reason": "face-health-invalid:degenerate-sliver"
+  },
+  {
+   "id": "POLYGAMI::36-tiny-face-dominated-pairs::121-13",
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    121,
+    13
+   ],
+   "source_expected": "tiny-face-dominated",
+   "oracle_relation": "degenerate-contact",
+   "proof": "exact",
+   "method": "convex-clip",
+   "ratio": 0.9999999993377329,
+   "threshold_margin": 9999.999993377329,
+   "threshold_sensitive": false,
+   "health": {
+    "a": "degenerate-sliver",
+    "b": "valid"
+   },
+   "reason": "face-health-invalid:degenerate-sliver"
+  }
+ ]
+}

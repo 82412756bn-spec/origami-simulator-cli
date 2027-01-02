@@ -1,0 +1,1601 @@
+{
+ "phase": "M6-59-Z/Z2",
+ "fixture_count": 20,
+ "all_expected_matches": true,
+ "fixtures": [
+  {
+   "id": "F1",
+   "name": "one SP, one SE",
+   "description": "single edge single toggle",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 1
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "single_source_valid",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F2",
+   "name": "one SP, multiple SE same EF",
+   "description": "two sources same incidence",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "provenance": {
+       "source_edge": 1
+      }
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "provenance": {
+       "source_edge": 2
+      }
+     }
+    ]
+   },
+   "expected_semantic_class": "equivalent_duplicate_sources",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F3",
+   "name": "one SP, multiple SE different EF",
+   "description": "two sources different incidence",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": []
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "aggregation_semantics_ambiguous",
+   "expected_xor_outcome": "conflict"
+  },
+  {
+   "id": "F4",
+   "name": "same cell pair different SP same toggle",
+   "description": "two parallel identical toggles",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "parallel_identical_constraints_redundant_unproven",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F5",
+   "name": "same cell pair different SP different toggle",
+   "description": "parallel conflicting toggles",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": []
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "duplicate_representation_suspected",
+   "expected_xor_outcome": "conflict"
+  },
+  {
+   "id": "F6",
+   "name": "same geometry different original edge identity",
+   "description": "coincident geometry distinct source ids",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "source_ev_edge_ids": [
+       "7"
+      ]
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "source_ev_edge_ids": [
+       "8"
+      ]
+     }
+    ]
+   },
+   "expected_semantic_class": "geometry_equal_source_identity_not_equal",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F7",
+   "name": "same endpoints different edge direction",
+   "description": "opposite direction provenance",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "provenance": {
+       "direction": [
+        1,
+        0
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "provenance": {
+       "direction": [
+        -1,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   "expected_semantic_class": "direction_mismatch_requires_provenance",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F8",
+   "name": "two parallel parity constraints",
+   "description": "parallel edges with differing toggles",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": []
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "parallel_conflict_edge_cycle",
+   "expected_xor_outcome": "conflict"
+  },
+  {
+   "id": "F9",
+   "name": "three-edge odd cycle",
+   "description": "triangle XOR=1",
+   "raw_geometry": {
+    "cycle": 3
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1,
+     2
+    ]
+   },
+   "EF_incidence": {
+    "triangle": "one toggle"
+   },
+   "SP_SE_mapping": {
+    "SP": 3,
+    "SE": 3
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1",
+     "2"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e01",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e12",
+      "u": "1",
+      "v": "2",
+      "faces": [],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e20",
+      "u": "2",
+      "v": "0",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "odd_cycle_math_contradiction",
+   "expected_xor_outcome": "conflict"
+  },
+  {
+   "id": "F10",
+   "name": "three-edge even cycle",
+   "description": "triangle XOR=0",
+   "raw_geometry": {
+    "cycle": 3
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1,
+     2
+    ]
+   },
+   "EF_incidence": {
+    "triangle": "two toggles"
+   },
+   "SP_SE_mapping": {
+    "SP": 3,
+    "SE": 3
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1",
+     "2"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e01",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e12",
+      "u": "1",
+      "v": "2",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e20",
+      "u": "2",
+      "v": "0",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "even_cycle_consistent",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F11",
+   "name": "multi-source one true boundary",
+   "description": "two sources one proven boundary",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "boundary_identity": {
+       "id": "b1",
+       "proven": true
+      }
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "boundary_identity": {
+       "id": "b1",
+       "proven": true
+      }
+     }
+    ]
+   },
+   "expected_semantic_class": "equivalent_duplicate_sources_proven",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F12",
+   "name": "multi-source multiple true boundaries",
+   "description": "two proven boundaries differ",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": []
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "boundary_identity": {
+       "id": "b1",
+       "proven": true
+      }
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [],
+      "semantic_status": "valid",
+      "boundary_identity": {
+       "id": "b2",
+       "proven": true
+      }
+     }
+    ]
+   },
+   "expected_semantic_class": "multiple_true_boundaries_conflict",
+   "expected_xor_outcome": "conflict"
+  },
+  {
+   "id": "F13",
+   "name": "duplicate SF_map entry",
+   "description": "duplicate face entry boolean once",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "SF_map": [
+     "f",
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 1
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid",
+      "sf_map": [
+       "f",
+       "f"
+      ]
+     }
+    ]
+   },
+   "expected_semantic_class": "duplicate_sf_entry_not_extra_toggle",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F14",
+   "name": "same SF union different SE provenance",
+   "description": "same union different source partition",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": [
+     "g"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f",
+     "g"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f",
+       "g"
+      ],
+      "semantic_status": "valid",
+      "source_ev_edge_ids": [
+       "1"
+      ]
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f",
+       "g"
+      ],
+      "semantic_status": "valid",
+      "source_ev_edge_ids": [
+       "2"
+      ]
+     }
+    ]
+   },
+   "expected_semantic_class": "same_union_different_provenance_not_equivalent",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F15",
+   "name": "incomplete provenance",
+   "description": "unresolved constraint not definite",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "unknown": true
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 1
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "provenance_insufficient"
+     }
+    ]
+   },
+   "expected_semantic_class": "provenance_insufficient_fail_closed",
+   "expected_xor_outcome": "unresolved"
+  },
+  {
+   "id": "F16",
+   "name": "near-coincident different adjacency",
+   "description": "same geometry different cell pair",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1,
+     2
+    ]
+   },
+   "EF_incidence": {
+    "edges": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1",
+     "2"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "1",
+      "v": "2",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "near_coincident_not_equivalent_adjacency",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F17",
+   "name": "near-coincident same adjacency",
+   "description": "same adjacency boundary unproven",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edges": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "boundary_equivalence_unknown",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F18",
+   "name": "zero-length degenerate edge",
+   "description": "degenerate fail-closed",
+   "raw_geometry": {
+    "seg": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 1,
+    "SE": 1
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "degenerate_fail_closed"
+     }
+    ]
+   },
+   "expected_semantic_class": "degenerate_fail_closed",
+   "expected_xor_outcome": "unresolved"
+  },
+  {
+   "id": "F19",
+   "name": "different cell pair same face toggle",
+   "description": "disconnected components same toggle",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "EF_incidence": {
+    "edges": [
+     "f"
+    ]
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "2",
+      "v": "3",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "not_equivalent_different_cell_pair",
+   "expected_xor_outcome": "consistent"
+  },
+  {
+   "id": "F20",
+   "name": "same cell pair different face toggle",
+   "description": "parallel same pair toggles differ",
+   "raw_geometry": {
+    "segs": 2
+   },
+   "raw_topology": {
+    "cells": [
+     0,
+     1
+    ]
+   },
+   "EF_incidence": {
+    "edge1": [
+     "f"
+    ],
+    "edge2": []
+   },
+   "SP_SE_mapping": {
+    "SP": 2,
+    "SE": 2
+   },
+   "parity_graph": {
+    "cells": [
+     "0",
+     "1"
+    ],
+    "faces": [
+     "f"
+    ],
+    "constraints": [
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "faces": [
+       "f"
+      ],
+      "semantic_status": "valid"
+     },
+     {
+      "id": "e2",
+      "u": "0",
+      "v": "1",
+      "faces": [],
+      "semantic_status": "valid"
+     }
+    ]
+   },
+   "expected_semantic_class": "duplicate_representation_or_aggregation_ambiguous",
+   "expected_xor_outcome": "conflict"
+  }
+ ],
+ "oracle_results": [
+  {
+   "id": "F1",
+   "name": "one SP, one SE",
+   "expected_semantic_class": "single_source_valid",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F2",
+   "name": "one SP, multiple SE same EF",
+   "expected_semantic_class": "equivalent_duplicate_sources",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F3",
+   "name": "one SP, multiple SE different EF",
+   "expected_semantic_class": "aggregation_semantics_ambiguous",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 2,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F4",
+   "name": "same cell pair different SP same toggle",
+   "expected_semantic_class": "parallel_identical_constraints_redundant_unproven",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F5",
+   "name": "same cell pair different SP different toggle",
+   "expected_semantic_class": "duplicate_representation_suspected",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 2,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F6",
+   "name": "same geometry different original edge identity",
+   "expected_semantic_class": "geometry_equal_source_identity_not_equal",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F7",
+   "name": "same endpoints different edge direction",
+   "expected_semantic_class": "direction_mismatch_requires_provenance",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F8",
+   "name": "two parallel parity constraints",
+   "expected_semantic_class": "parallel_conflict_edge_cycle",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 2,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F9",
+   "name": "three-edge odd cycle",
+   "expected_semantic_class": "odd_cycle_math_contradiction",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 3,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F10",
+   "name": "three-edge even cycle",
+   "expected_semantic_class": "even_cycle_consistent",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F11",
+   "name": "multi-source one true boundary",
+   "expected_semantic_class": "equivalent_duplicate_sources_proven",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F12",
+   "name": "multi-source multiple true boundaries",
+   "expected_semantic_class": "multiple_true_boundaries_conflict",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 2,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F13",
+   "name": "duplicate SF_map entry",
+   "expected_semantic_class": "duplicate_sf_entry_not_extra_toggle",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F14",
+   "name": "same SF union different SE provenance",
+   "expected_semantic_class": "same_union_different_provenance_not_equivalent",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f",
+    "g"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 2,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F15",
+   "name": "incomplete provenance",
+   "expected_semantic_class": "provenance_insufficient_fail_closed",
+   "expected_xor_outcome": "unresolved",
+   "actual_outcome": "unresolved",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [],
+   "unresolved_faces": [
+    "f"
+   ],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 0,
+    "unresolved_constraints": 1
+   }
+  },
+  {
+   "id": "F16",
+   "name": "near-coincident different adjacency",
+   "expected_semantic_class": "near_coincident_not_equivalent_adjacency",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F17",
+   "name": "near-coincident same adjacency",
+   "expected_semantic_class": "boundary_equivalence_unknown",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F18",
+   "name": "zero-length degenerate edge",
+   "expected_semantic_class": "degenerate_fail_closed",
+   "expected_xor_outcome": "unresolved",
+   "actual_outcome": "unresolved",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [],
+   "unresolved_faces": [
+    "f"
+   ],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 0,
+    "unresolved_constraints": 1
+   }
+  },
+  {
+   "id": "F19",
+   "name": "different cell pair same face toggle",
+   "expected_semantic_class": "not_equivalent_different_cell_pair",
+   "expected_xor_outcome": "consistent",
+   "actual_outcome": "consistent",
+   "expected_match": true,
+   "conflict_faces": [],
+   "consistent_faces": [
+    "f"
+   ],
+   "unresolved_faces": [],
+   "minimal_cycle_length": null,
+   "oracle_result_summary": {
+    "conflict": 0,
+    "consistent": 1,
+    "unresolved_constraints": 0
+   }
+  },
+  {
+   "id": "F20",
+   "name": "same cell pair different face toggle",
+   "expected_semantic_class": "duplicate_representation_or_aggregation_ambiguous",
+   "expected_xor_outcome": "conflict",
+   "actual_outcome": "conflict",
+   "expected_match": true,
+   "conflict_faces": [
+    "f"
+   ],
+   "consistent_faces": [],
+   "unresolved_faces": [],
+   "minimal_cycle_length": 2,
+   "oracle_result_summary": {
+    "conflict": 1,
+    "consistent": 0,
+    "unresolved_constraints": 0
+   }
+  }
+ ]
+}

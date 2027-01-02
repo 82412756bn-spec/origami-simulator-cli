@@ -1,0 +1,135 @@
+{
+ "phase": "M6-59-AA/property",
+ "total": 25,
+ "passed": 25,
+ "properties": [
+  {
+   "name": "P1 exact intersection/arrangement deterministic",
+   "pass": true,
+   "detail": 22469
+  },
+  {
+   "name": "P2 endpoint snap represented via snap clusters",
+   "pass": true,
+   "detail": 11333
+  },
+  {
+   "name": "P3 collinear/partial overlap categories retained",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 endpoint-on-interior category retained",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 near-coincident distinct not auto merged",
+   "pass": true,
+   "detail": {
+    "missing": 24,
+    "extra": 4
+   }
+  },
+  {
+   "name": "P6 distinct topology same geometry classification exists",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 same boundary multiple source edges never proven without proof",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "P8 same source edge different intervals distinct rule",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 boundary continuity/endpoint neighborhood participates",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 face incidence preserved in AA4",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 cell incidence graph present",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 facial boundary incidence graph compared",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 duplicate source classification does not prove boundary",
+   "pass": true,
+   "detail": 33
+  },
+  {
+   "name": "P14 boundary identity equivalence fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 unresolved propagation into AA7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 2-edge conflict oracle detection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 3-edge conflict oracle detection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 4-edge conflict oracle detection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 longer 6-edge cycle oracle detection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 independent parity XOR matches math semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P21 deterministic reconstruction and oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P22 provenance loss fail-closed marked",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P23 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P24 144 unresolved preserved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "P25 G-Z frozen unchanged",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "phase": "M6-59-AG",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "ORDERING_RELATION_SEPARATION_REQUIRED",
+  "EPS_MERGE_EQUIVALENCE_NONTRANSITIVE_CONFIRMED",
+  "TRANSITIVE_CLOSURE_OVERMERGE_COST_CONFIRMED",
+  "REPRESENTATIVE_SELECTION_INSERTION_ORDER_DEPENDENT",
+  "COMPARATOR_FIX_SEMANTICS_UNRESOLVED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AG1 three responsibilities separated (ordering, merge, representative)",
+   "pass": true,
+   "detail": [
+    {
+     "responsibility": "AVL/Q key ordering",
+     "current_mechanism": "point_comp eps-lexicographic comparator",
+     "problem": "comparator equality is not transitive; ordering depends on epsilon box chain and insertion path"
+    },
+    {
+     "responsibility": "geometric merge / equivalence",
+     "current_mechanism": "AVL insert returns existing node when point_comp(a,b)==0",
+     "problem": "geometric equivalence is implicit in comparator equality; no separate equivalence relation/provenance checks"
+    },
+    {
+     "responsibility": "representative selection",
+     "current_mechanism": "first node encountered on AVL search path remains survivor",
+     "problem": "survivor depends on Q insertion and tree shape; coordinates downstream use survivor"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "criterion": "AG2 order candidates evaluated; current+id tiebreak fail; exact total order valid",
+   "pass": true,
+   "detail": {
+    "cex": {
+     "current_equality_nontransitive": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       2.7716114524150127e-8,
+       0
+      ],
+      "C": [
+       5.5432229048300254e-8,
+       0
+      ],
+      "cmp_AB": 0,
+      "cmp_BC": 0,
+      "cmp_AC": -1,
+      "violated": true
+     },
+     "point_comp_id_tiebreak_ordering_cycle": {
+      "X": {
+       "id": 1,
+       "coord": [
+        2.7716114524150127e-8,
+        0
+       ]
+      },
+      "Y": {
+       "id": 2,
+       "coord": [
+        0,
+        0
+       ]
+      },
+      "Z": {
+       "id": 3,
+       "coord": [
+        -2.7716114524150127e-8,
+        0
+       ]
+      },
+      "cmp_XY": -1,
+      "cmp_YZ": -1,
+      "cmp_ZX": -1,
+      "note": "X<Y and Y<Z (by id tie-break) while Z<X by primary coordinate -> ordering transitivity violates if coords saturate chain, demonstrating tie-break is not a fix by itself",
+      "violated": true
+     }
+    },
+    "exact": {
+     "definition": "exact (y,x) lexicographic then canonical id; no epsilon equivalence",
+     "strict_weak_order": true,
+     "total_order": true,
+     "eps_merge_entangled": false,
+     "permutation_invariant_guaranteed": true,
+     "sample_pair_checks_passed": true,
+     "verdict": "valid total order candidate; eps merge must be a separate explicit operation and representative separate"
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AG3 closure overmerge and grid split artifacts quantified",
+   "pass": true,
+   "detail": {
+    "closure": 11889,
+    "prod": 11906,
+    "grid": 11955,
+    "multi": 11,
+    "split": 45
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AG3 no merge candidate approved as production equivalent",
+   "pass": true,
+   "detail": {
+    "M1_current_pairwise_epsilon": {
+     "relation": "point_comp(a,b)==0 (|dx|<=eps and |dy|<=eps)",
+     "transitive": false,
+     "equivalence_classes_well_defined": false,
+     "insertion_order_dependent": true,
+     "observed_AF_events": 86,
+     "verdict": "current semantics; non-transitive and order-dependent"
+    },
+    "M2_transitive_closure_union_find": {
+     "relation": "connected components of epsilon-box graph",
+     "transitive": true,
+     "equivalence_classes_well_defined": true,
+     "component_count": 11889,
+     "epsilon_pairs": 46318,
+     "max_component_size": 160,
+     "top_sizes": [
+      160,
+      101,
+      92,
+      63,
+      58,
+      57,
+      41,
+      40,
+      36,
+      35
+     ],
+     "production_cluster_count": 11906,
+     "production_max_cluster_size": 151,
+     "components_merging_multiple_production_clusters": 11,
+     "production_clusters_involved_in_chain_merge": 28,
+     "points_in_multi_cluster_components": 468,
+     "verdict": "transitive but over-merges: chain closure reduces components and can merge distinct production snap clusters; requires chain guard/ambiguity policy"
+    },
+    "M3_grid_bucket_equivalence": {
+     "relation": "same floor(x/eps),floor(y/eps) bucket",
+     "transitive": true,
+     "equivalence_classes_well_defined": true,
+     "bucket_count": 11955,
+     "max_bucket_size": 111,
+     "top_sizes": [
+      111,
+      64,
+      63,
+      57,
+      40,
+      37,
+      36,
+      30,
+      29,
+      28
+     ],
+     "production_cluster_count": 11906,
+     "buckets_containing_multiple_production_clusters": 8,
+     "production_clusters_split_across_buckets": 45,
+     "verdict": "transitive but not epsilon-box equivalent; bucket boundaries create splits/merges; not production-equivalent"
+    },
+    "M4_fail_closed_no_automatic_merge": {
+     "relation": "no implicit geometric merge; ambiguous/epsilon-near points retained with provenance and flagged ambiguous",
+     "transitive": true,
+     "merge_semantics": "explicit future policy required; fail-closed ambiguity",
+     "verdict": "semantically safe reference, not an algorithm fix; preserves input and requires downstream policy"
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AG4 representative alternatives change 42/24 events; downstream exposure recorded",
+   "pass": true,
+   "detail": {
+    "events": 86,
+    "current_survivor_rule": "existing AVL node on search path",
+    "candidates": {
+     "R1_current_path_survivor": {
+      "changed_vs_current": 0,
+      "deterministic_for_fixed_tree": true,
+      "permutation_invariant": false
+     },
+     "R2_min_coordinate_lex": {
+      "changed_vs_current": 42,
+      "deterministic": true,
+      "permutation_invariant": true,
+      "depends_on_vertex_id": false
+     },
+     "R3_min_vertex_id": {
+      "changed_vs_current": 24,
+      "deterministic": true,
+      "permutation_invariant": false,
+      "note": "vertex id is assigned by discovery/insertion order, so min_id can still be construction-order dependent unless ids are canonical provenance ids"
+     }
+    },
+    "downstream_impact": {
+     "changed_events_min_coord": 18,
+     "changed_events_min_id": 4,
+     "current_survivor_used_events": 33,
+     "changed_downstream_survivors": 2
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AG5 separation contract requires stable total order + explicit merge + provenance representative",
+   "pass": true,
+   "detail": {
+    "layer_1_order_relation": {
+     "contract": "strict total order on canonical point identity, e.g. exact coordinate tuple plus stable provenance canonical ID",
+     "allowed_properties": [
+      "reflexive",
+      "antisymmetric",
+      "transitive",
+      "total"
+     ],
+     "forbidden": [
+      "epsilon tolerance equivalence inside comparator",
+      "returning 0 for distinct geometric points",
+      "vertex-id tie-break over non-transitive epsilon chains"
+     ],
+     "avl_consequence": "AVL/Q ordering, search and rebalancing become permutation-invariant and tree-shape independent"
+    },
+    "layer_2_geometric_merge_relation": {
+     "contract": "explicit geometric merge/equivalence operator separate from comparator",
+     "requirements": [
+      "symmetric",
+      "either transitive equivalence or explicit ambiguity resolution",
+      "bounded chain policy",
+      "provenance completeness",
+      "fail-closed on ambiguous chain/grid boundary"
+     ],
+     "options_to_review": [
+      "pairwise eps with explicit ambiguity queue",
+      "transitive closure with chain guard",
+      "grid quantization with boundary exception",
+      "no automatic merge fail-closed"
+     ],
+     "forbidden": [
+      "implicit merge via comparator==0",
+      "unbounded transitive closure without chain evidence"
+     ]
+    },
+    "layer_3_representative_selection": {
+     "contract": "deterministic provenance-based survivor selector independent of insertion/tree order",
+     "requirements": [
+      "candidate priority defined from original geometry/provenance",
+      "canonical id fallback",
+      "record selected representative and rejected candidates",
+      "permutation invariance"
+     ],
+     "forbidden": [
+      "first node encountered on AVL search path",
+      "vertex discovery order as sole priority"
+     ]
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AG5 no fix approved; semantics unresolved",
+   "pass": true,
+   "detail": "SEMANTICS_UNRESOLVED_FIX_NOT_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AG6 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AF frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "20/20"
+   }
+  }
+ ]
+}

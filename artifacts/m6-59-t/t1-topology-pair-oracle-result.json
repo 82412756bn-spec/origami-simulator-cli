@@ -1,0 +1,37 @@
+{
+ "phase": "M6-59-T/T1-topology",
+ "constraint_pair": [
+  183,
+  233
+ ],
+ "case_file": "Tessellations_FTpoly7.fold",
+ "result": {
+  "relation": "positive-area-overlap",
+  "proof": "exact",
+  "method": "triangulation+clip",
+  "area": 1.9249102212488651,
+  "raw_intersection_area": 1.9249102212488651,
+  "ratio": 0.00032796667188826953,
+  "zero_area_snapped": false,
+  "triangles_a": 4,
+  "triangles_b": 4,
+  "health_input": "absent",
+  "dispatch_basis": {
+   "simple_a": true,
+   "simple_b": true,
+   "convex_a": false,
+   "convex_b": false,
+   "source": "raw_geometry_only"
+  },
+  "eps_context": {
+   "positiveRel": 0.0001,
+   "degenerateRel": 0.00001,
+   "boundaryEps": 0.001,
+   "zeroAreaTol": 1e-7
+  },
+  "fail_closed": false,
+  "fingerprint": "d1c0bce401963fc2"
+ },
+ "source_status": "V_topology_pending",
+ "production_status_unchanged": true
+}

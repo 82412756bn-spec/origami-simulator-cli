@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AU/AU4",
+ "proven": [
+  "86/86 persistent-tree runs executed with exact active-set match; P changed in 11/86, SP equal in 86/86, SE equal in 86/86",
+  "event/removal order changed in 75/86; insertion acceptance category sequence changed in 13/86; all total insert counts remained 18690",
+  "all P-changed events differ only at P index 1959 by one coordinate; max coordinate distance 7.667352498812746e-8; P length stays 11333",
+  "some runs change removal count 11906 -> 11907 (5 events) and insertion category sequence, while final SP/SE remain exact"
+ ],
+ "not_proven": [
+  "face/cell geometry or incidence changes from the 11 P-changed runs (not independently recomputed)",
+  "which persistent-tree outcome is geometrically/topologically correct",
+  "multi-event simultaneous persistent tree changes or chained modifications beyond one persistent tree",
+  "production fix, comparator change, or survivor rule"
+ ],
+ "boundary": "AU proves a persistent alternative tree can change trajectory (removal order, insertion categories) and P representative coordinates, but does not change SP/SE in these 86 single persistent-tree runs. Since 11 runs change P coordinates, downstream CP/CF/FC/SF/face/cell are not proven unchanged and require a separate candidate-only face/cell diff. No production output corruption or fix is claimed.",
+ "approval_status": "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_AND_P_COORDS_11_OF_86_SP_SE_UNCHANGED_FACE_CELL_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+}

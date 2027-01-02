@@ -1,0 +1,38 @@
+{
+ "phase": "M6-59-M/M6-confusion",
+ "k2_vs_candidate": {
+  "reject -> reject": 60711,
+  "review_required -> review_required": 9198,
+  "review_required -> quarantine": 20658,
+  "reject -> quarantine": 1853,
+  "defer -> quarantine": 2149,
+  "defer -> defer": 1,
+  "reject -> defer": 1
+ },
+ "l1_vs_candidate": {
+  "reject -> reject": 60711,
+  "review_required -> review_required": 9198,
+  "quarantine -> quarantine": 20658,
+  "reject -> quarantine": 4002,
+  "defer -> defer": 1,
+  "reject -> defer": 1
+ },
+ "k2_counts": {
+  "reject": 62565,
+  "review_required": 29856,
+  "defer": 2150
+ },
+ "l1_counts": {
+  "reject": 64714,
+  "review_required": 9198,
+  "quarantine": 20658,
+  "defer": 1
+ },
+ "candidate_counts": {
+  "reject": 60711,
+  "review_required": 9198,
+  "quarantine": 24660,
+  "defer": 2
+ },
+ "total": 94571
+}

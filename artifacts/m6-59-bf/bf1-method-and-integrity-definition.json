@@ -1,0 +1,6 @@
+{
+ "phase": "M6-59-BF/BF1",
+ "population": "8 P-mapped identities from BE (out of 22)",
+ "method": "Recompute SP/SE/SF/face/cell counts from production c.SP/c.SE/c.sfMap/c.FC; audit direct vs indirect and multiplicity; reconstruct local ordered cycle from production CP cell boundary occurrences at P.",
+ "order_policy": "Use production CP cell boundary wedges only; geometric angle order is diagnostic and not used as topological proof. If a single directed cycle covering all SP neighbors cannot be obtained, status must be ORDERED_BOUNDARY_UNAVAILABLE."
+}

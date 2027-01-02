@@ -1,0 +1,352 @@
+{
+ "phase": "M6-59-CC/CC9",
+ "packages": [
+  {
+   "package_id": "HANDOFF-ENGINEERING",
+   "name": "Engineering Work Package",
+   "scope": "Engineering work packages covering 15 requirements: RD-01, RC-05, RD-04, RD-06, RE-06, RF-03, RF-05, RG-01, RG-03, RG-06, RG-07, RH-01, RH-04, RH-05, RH-06",
+   "owner_role": "ENGINEERING_TEAM",
+   "requirement_ids": [
+    "RC-05",
+    "RD-01",
+    "RD-04",
+    "RD-06",
+    "RE-06",
+    "RF-03",
+    "RF-05",
+    "RG-01",
+    "RG-03",
+    "RG-06",
+    "RG-07",
+    "RH-01",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "prerequisites": [
+    "owner contracts for production semantics",
+    "real provider interfaces",
+    "real infrastructure acceptance"
+   ],
+   "deliverables": [
+    "EP-A",
+    "EP-B",
+    "EP-C",
+    "EP-D",
+    "EP-E",
+    "EP-F"
+   ],
+   "acceptance_criteria": [
+    "canonicalization vector determinism (100 repeats)",
+    "hash changes on payload/envelope tamper",
+    "schema mismatch fail-closed",
+    "verification result contains no source-trust claim",
+    "identity verified + authorization denied stays denied",
+    "signature valid without source trust field",
+    "provider unavailable -> fail closed",
+    "revoked/unknown key -> deny",
+    "missing binding field -> unverified",
+    "valid chain without source trust quarantined",
+    "duplicate import quarantined",
+    "conflict/old snapshot rejected",
+    "dependency pin stale quarantined",
+    "replay boundary closed",
+    "independent replay agrees",
+    "fault injection stage matrix no half-commit success",
+    "stale cache closes gate",
+    "recovery idempotent repeat",
+    "lineage hashes match original/quarantine/recovered",
+    "quarantine reintro rejected",
+    "tamper closes gate",
+    "out-of-band props ignored",
+    "cache stale recomputed and never trusted",
+    "every closed gate has reason/owner/missing evidence",
+    "mock/fixture readiness not claimed as real",
+    "all event classes have schema",
+    "mutating audit record detected",
+    "backup restore hash matches",
+    "gate result carries audit ref",
+    "retention policy fields present"
+   ],
+   "evidence_requirements": [
+    "work package prototypes",
+    "interface contract tests",
+    "evidence artifacts per EP"
+   ],
+   "unresolved_questions": [
+    "algorithm/provider policy pending",
+    "real infrastructure acceptance pending",
+    "R1 contract approval pending"
+   ],
+   "blocking_gates": [
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY"
+   ]
+  },
+  {
+   "package_id": "HANDOFF-POLICY-GOVERNANCE",
+   "name": "Policy/Governance Decision Package",
+   "scope": "Formal policy and governance decisions needed to unblock semantics, rejected audit, authorization, import trust, recovery and override policy",
+   "owner_role": "POLICY_OWNER + GOVERNANCE_OWNER",
+   "requirement_ids": [
+    "RA-01",
+    "RA-03",
+    "RA-04",
+    "RA-02",
+    "RA-06",
+    "RH-03",
+    "RB-01",
+    "RB-02",
+    "RB-04",
+    "RB-05",
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RF-02",
+    "RF-04",
+    "RF-06",
+    "RG-05"
+   ],
+   "prerequisites": [
+    "BT/BO/CA/CB evidence packages",
+    "decision dependency matrix"
+   ],
+   "deliverables": [
+    "DECISION-D01",
+    "DECISION-D02",
+    "DECISION-D03",
+    "DECISION-D04",
+    "DECISION-D05",
+    "DECISION-D06",
+    "DECISION-D07",
+    "DECISION-D08",
+    "DECISION-D09",
+    "DECISION-D10",
+    "DECISION-D11",
+    "DECISION-POL-GATE-OVERRIDE",
+    "DECISION-GOV-R1-CONTRACT",
+    "DECISION-GOV-AUTHZ-POLICY",
+    "DECISION-GOV-IMPORT-TRUST",
+    "DECISION-GOV-RECOVERY-AUTH",
+    "DECISION-GOV-SCHEMA-PUBLISH"
+   ],
+   "acceptance_criteria": [
+    "owner approval records with rationale/scope/policy version/effective date",
+    "conflict/dependency signoff",
+    "approval references"
+   ],
+   "evidence_requirements": [
+    "OWNER_APPROVAL",
+    "GOVERNANCE_CONTRACT"
+   ],
+   "unresolved_questions": [
+    "D01–D11 all pending",
+    "R1 contract pending",
+    "role/import/override policies pending"
+   ],
+   "blocking_gates": [
+    "GATE_POLICY_SEMANTICS_READY",
+    "GATE_AUDIT_OPERATIONS_READY",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_RECOVERY_READY"
+   ]
+  },
+  {
+   "package_id": "HANDOFF-EXTERNAL-INFRA",
+   "name": "Security/Identity & Platform Infrastructure Package",
+   "scope": "Real identity, signature/key lifecycle, authorization registry, source trust, durable platform, crash/recovery, audit infrastructure",
+   "owner_role": "SECURITY_IDENTITY_TEAM + PLATFORM_INFRA_TEAM",
+   "requirement_ids": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RC-04",
+    "RD-02",
+    "RD-03",
+    "RD-05",
+    "RD-04",
+    "RD-06",
+    "RE-04",
+    "RE-05",
+    "RE-06",
+    "RF-01",
+    "RG-01",
+    "RG-02",
+    "RG-03",
+    "RG-07",
+    "RG-06",
+    "RG-04",
+    "RH-02",
+    "RH-05",
+    "RG-05"
+   ],
+   "prerequisites": [
+    "role/authorization policies",
+    "provider selection by organization",
+    "real test environments"
+   ],
+   "deliverables": [
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "SEC-07",
+    "SEC-08",
+    "PLAT-01",
+    "PLAT-02",
+    "PLAT-03",
+    "PLAT-04",
+    "PLAT-05",
+    "PLAT-06",
+    "PLAT-07",
+    "PLAT-08",
+    "PLAT-09"
+   ],
+   "acceptance_criteria": [
+    "Real provider verifies principal identity with issuer/version/auth context/verification ref; registry lists owner/reviewer/service principals",
+    "Revoked/changed identities blocked for new actions; historical verification uses archived lifecycle evidence",
+    "Owner/reviewer fields bind to authenticated principals; mismatch denied",
+    "Real key lifecycle service supports rotation/revocation/historical verification with audit; algorithm policy approved",
+    "Invalid/revoked/unavailable signatures close real gates; valid signature not treated as source trust",
+    "Authorization binding includes principal/operation/resource/policy version/evidence/timestamp; denied/denied/version mismatch behavior verified",
+    "External sources registered/trusted/revocable; chain valid not accepted as source trust; source identity verified",
+    "Service identities separated from human identities; audit evidence links actions to principal role and credential lifecycle",
+    "disposable isolated filesystem with reproducible seed/restore",
+    "real fsync/dir-fsync behavior verified; no success report on failed fsync",
+    "rename+dir fsync durable state verified; old or full new record only",
+    "SIGKILL at every append step and restart replay evidence",
+    "ENOSPC/short write leaves main ledger valid or RECOVERY_REQUIRED; gate closed",
+    "linearizable commit order; storage I/O failure fail-closed",
+    "journal replay, backup manifest, restore and DR runbook evidence",
+    "immutable audit store, monitoring/alerting, retention/backup evidence",
+    "isolated recovery operator environment with authorized role evidence"
+   ],
+   "evidence_requirements": [
+    "IDENTITY_PROVIDER_EVIDENCE",
+    "SIGNATURE_VERIFICATION_EVIDENCE",
+    "KEY_LIFECYCLE_EVIDENCE",
+    "AUTHORIZATION_EVIDENCE",
+    "IMPORT_TRUST_EVIDENCE",
+    "PERSISTENCE_TEST_EVIDENCE",
+    "CRASH_RECOVERY_EVIDENCE",
+    "AUDIT_EVIDENCE"
+   ],
+   "unresolved_questions": [
+    "no provider selected",
+    "real crash/fsync tests not executed",
+    "source trust registry pending"
+   ],
+   "blocking_gates": [
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY"
+   ]
+  },
+  {
+   "package_id": "HANDOFF-INTEGRATION-ACCEPTANCE",
+   "name": "Integration Acceptance Package",
+   "scope": "Cross-layer contract tests, real provider/import/persistence tests, evaluator extension validation, independent audit before owner decision intake",
+   "owner_role": "JOINT_RESPONSIBILITY",
+   "requirement_ids": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05",
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RC-04",
+    "RC-05",
+    "RD-01",
+    "RD-02",
+    "RD-03",
+    "RD-04",
+    "RD-05",
+    "RD-06",
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RE-04",
+    "RE-05",
+    "RE-06",
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06",
+    "RG-01",
+    "RG-02",
+    "RG-03",
+    "RG-04",
+    "RG-05",
+    "RG-06",
+    "RG-07",
+    "RH-01",
+    "RH-02",
+    "RH-03",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "prerequisites": [
+    "all Engineering packages delivered",
+    "all owner/governance approvals",
+    "all security/platform providers delivered"
+   ],
+   "deliverables": [
+    "CC5 compatibility checks",
+    "CC7 evidence acceptance protocol",
+    "CC8 evaluator extension",
+    "real integration test evidence",
+    "independent audit report"
+   ],
+   "acceptance_criteria": [
+    "47 requirements traceable",
+    "all 9 sub-gates OPEN with real evidence",
+    "GATE_OWNER_DECISION_INTAKE_READY OPEN only after integration acceptance and real crash tests pass",
+    "no mock/fixture/expired/revoked evidence accepted"
+   ],
+   "evidence_requirements": [
+    "all 11 evidence types accepted per CC7"
+   ],
+   "unresolved_questions": [
+    "no real integration acceptance executed",
+    "no owner intake authorization"
+   ],
+   "blocking_gates": [
+    "GATE_POLICY_SEMANTICS_READY",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY",
+    "GATE_OWNER_DECISION_INTAKE_READY"
+   ]
+  }
+ ],
+ "package_count": 4
+}

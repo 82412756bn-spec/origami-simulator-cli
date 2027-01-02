@@ -1,0 +1,68 @@
+{
+ "phase": "M6-59-AH/AH5",
+ "contract_version": "canonical-point-identity-contract-v1-proposal",
+ "status": "CANONICAL_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED",
+ "proven_parts": {
+  "endpoint_identity": "stable candidate E:line:side with 0 cross-cluster collisions; must freeze canonical endpoint-side definition independent of tolerance comparator",
+  "fail_closed_rule": "missing/ambiguous provenance identity must not be merged or assigned deterministic survivor"
+ },
+ "unresolved_parts": {
+  "intersection_identity": {
+   "missing": "unique intersection occurrence/branch identity beyond left_lines|right_lines token",
+   "evidence": "19 cross-cluster token collisions, max distance 1.693594e-6 > eps"
+  },
+  "cluster_identity": {
+   "missing": "proven equivalence/merge relation for multi-token and chain clusters",
+   "evidence": "525 multi-token clusters, 214 mixed, 14 spread>eps, token-set collisions 14"
+  },
+  "survivor_priority": {
+   "missing": "proven intersection/cluster identity basis for priority; coordinate/id rules unproven",
+   "evidence": "production survivor intersection=10850 vs endpoint=483; candidate rules change many final-P clusters"
+  },
+  "canonical_vertex_id": {
+   "status": "not_stable",
+   "evidence": "production canonical/vertex ids are discovery-order assigned"
+  }
+ },
+ "required_canonical_id_fields": {
+  "point_kind": [
+   "original_endpoint",
+   "line_intersection",
+   "cluster_multi_source"
+  ],
+  "source_identity": [
+   "original EV edge id + endpoint slot",
+   "canonical sorted source line pair(s) + intersection branch/occurrence id",
+   "sorted provenance token set"
+  ],
+  "geometry": [
+   "exact raw coordinate tuple",
+   "tolerance/eps context if near-degenerate"
+  ],
+  "provenance": [
+   "origin event type",
+   "source line ids",
+   "line/interval role",
+   "rejection/ambiguity flags"
+  ],
+  "cluster": [
+   "canonical identity set",
+   "merge proof status",
+   "selected survivor identity and priority proof"
+  ]
+ },
+ "forbidden": [
+  "using production vertex/canonical ids as stable identity",
+  "using insertion order/AVL path as survivor priority",
+  "using epsilon equality as identity",
+  "merging tokens with unresolved intersection identity"
+ ],
+ "approval_status": "NO_PRODUCTION_FIX_APPROVED",
+ "next_steps": [
+  "enrich intersection provenance with unique branch/occurrence id",
+  "define canonical endpoint side rule independent of point_comp",
+  "define merge proof/ambiguity contract for multi-token clusters",
+  "then re-evaluate survivor priority with proven identities"
+ ],
+ "conclusion": "Partial canonical identity established for endpoints; intersection and multi-source cluster identities remain unresolved; fail-closed contract proposed, no production fix approved."
+}

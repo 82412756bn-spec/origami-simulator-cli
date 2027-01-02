@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BA/BA5",
+ "confirmed": [
+  "generation uses support lines through SU[l]/SU[r], no finite-segment check",
+  "SL bundle semantics; all-line strict overconstraints 8 multi-line events",
+  "AZ 22 NEITHER are extension candidates permitted by support-line generation; AZ 11 SURV_ONLY are endpoint boundary diagnostics"
+ ],
+ "not_proven": [
+  "survivor/z semantic winner",
+  "endpoint/extension policy, canonical identity",
+  "production fix"
+ ],
+ "required_next_work": [
+  "if continuing, separate provenance/topology identity audit from finite-segment diagnostic",
+  "explicit survivor/representative policy contract",
+  "no production change based on AZ finite-segment counts alone"
+ ],
+ "approval_status": "PRODUCTION_SWEEP_SUPPORT_LINE_SEMANTICS_SL_BUNDLES_NOT_INDEPENDENT_CONSTRAINTS_FINITE_SEGMENT_NOT_EVENT_PREDICATE_NO_PRODUCTION_FIX_APPROVED"
+}

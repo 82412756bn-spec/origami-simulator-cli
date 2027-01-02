@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-W/W4",
+ "lost_true_segment_incidence": 0,
+ "valid_face_boundary_unchanged": true,
+ "structure_unchanged": true,
+ "preserved_149_fixed_omissions": 149,
+ "preserved_149_total": 149,
+ "preserved_149_all": true,
+ "r4_real_overlap_cells": 20,
+ "r4_real_overlap_preserved": 20,
+ "r4_real_overlap_all_preserved": true,
+ "r4_noise_cells": 8,
+ "r4_noise_false_positive": 0,
+ "new_true_miss": 0,
+ "added_membership_geometry_refuted": 0,
+ "removed_membership_unsafe_full_containment": 0,
+ "false_positive_mapping": 0,
+ "conclusion": "Normalization candidate changes no SP/SE/SF or face boundary; 149 verified omission fixes and R4 20 real-overlap mappings remain intact; 8 noise cells remain excluded; no new true miss or false-positive mapping."
+}

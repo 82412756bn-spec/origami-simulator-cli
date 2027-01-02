@@ -1,0 +1,273 @@
+{
+ "phase": "M6-59-O/O7-K3",
+ "cases": 6,
+ "decision_counts": {
+  "contradiction_verified_under_admitted_policy": 3,
+  "contradiction_verified_semantics_valid": 2,
+  "review_required": 1
+ },
+ "single_core_tuples": {
+  "Kirigami_miyamotoTower.fold": {
+   "constraint": {
+    "source": "ExF",
+    "type": 1,
+    "F": [
+     38,
+     79,
+     105
+    ],
+    "pair_maps": [
+     [
+      38,
+      105
+     ],
+     [
+      105,
+      79
+     ]
+    ]
+   },
+   "pairs": [
+    {
+     "pair": [
+      38,
+      105
+     ],
+     "key": "&i",
+     "bi": 676,
+     "BA0": 2,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    },
+    {
+     "pair": [
+      105,
+      79
+     ],
+     "key": "Oi",
+     "bi": 902,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    }
+   ],
+   "BA0_tuple": "22",
+   "valid_patterns": [
+    "12",
+    "21"
+   ],
+   "tuple_is_invalid": true,
+   "why_single_constraint_unsat": "EA-derived BA0 assignments for the required pair variables form tuple \"22\", which is not in CON.valid[1]=[\"12\",\"21\"]; initial_assignment immediately conflicts on this constraint",
+   "geometry": {
+    "edge": 10,
+    "EF": [
+     38,
+     79
+    ],
+    "EV": [
+     19,
+     20
+    ],
+    "f3": 105,
+    "ef_class_1e_3": "proper-crossing",
+    "f1f2rel": "positive-area-overlap",
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "proper-crossing"
+    },
+    "flags_by_eps": {
+     "0.0001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.01": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.1": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     }
+    },
+    "eps_sensitive": false
+   },
+   "face_health": [
+    {
+     "face": 38,
+     "validity": "valid",
+     "area": 1702.3778625000123
+    },
+    {
+     "face": 79,
+     "validity": "valid",
+     "area": 176.08730035679037
+    },
+    {
+     "face": 105,
+     "validity": "valid",
+     "area": 1998.4429327867329
+    }
+   ],
+   "constraint_premise_valid": true
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "constraint": {
+    "source": "ExF",
+    "type": 1,
+    "F": [
+     0,
+     115,
+     108
+    ],
+    "pair_maps": [
+     [
+      0,
+      108
+     ],
+     [
+      108,
+      115
+     ]
+    ]
+   },
+   "pairs": [
+    {
+     "pair": [
+      0,
+      108
+     ],
+     "key": "\u0000l",
+     "bi": 29,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    },
+    {
+     "pair": [
+      108,
+      115
+     ],
+     "key": "ls",
+     "bi": 962,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    }
+   ],
+   "BA0_tuple": "11",
+   "valid_patterns": [
+    "12",
+    "21"
+   ],
+   "tuple_is_invalid": true,
+   "why_single_constraint_unsat": "EA-derived BA0 assignments for the required pair variables form tuple \"11\", which is not in CON.valid[1]=[\"12\",\"21\"]; initial_assignment immediately conflicts on this constraint",
+   "geometry": {
+    "edge": 170,
+    "EF": [
+     0,
+     115
+    ],
+    "EV": [
+     3,
+     66
+    ],
+    "f3": 108,
+    "ef_class_1e_3": "proper-crossing",
+    "f1f2rel": "positive-area-overlap",
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "proper-crossing"
+    },
+    "flags_by_eps": {
+     "0.0001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.01": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.1": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     }
+    },
+    "eps_sensitive": false
+   },
+   "face_health": [
+    {
+     "face": 0,
+     "validity": "valid",
+     "area": 55931.83404252687
+    },
+    {
+     "face": 115,
+     "validity": "valid",
+     "area": 2271.7524629999825
+    },
+    {
+     "face": 108,
+     "validity": "valid",
+     "area": 2063.4403259102546
+    }
+   ],
+   "constraint_premise_valid": true
+  }
+ },
+ "eps_flat_crane": {
+  "0.0001": "proper-crossing",
+  "0.001": "proper-crossing",
+  "0.01": "proper-crossing",
+  "0.1": "endpoint-touch"
+ },
+ "eps_sensitive": true,
+ "evidence_preserved": true
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-E/E5-perf",
+ "benchmarks": {
+  "Kirigami_honeycombKiri.fold": {
+   "variables": 37950,
+   "cache_limit": 1024,
+   "cache_hits": 0,
+   "cache_misses": 37950,
+   "cache_size_at_end": 1024,
+   "expanded_triples_streamed": 10398300,
+   "max_triples_per_var": 274,
+   "checksum": {
+    "sum": 1429766250,
+    "xor": 0
+   },
+   "ms": 391,
+   "heapUsed_delta_proxy": null
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "variables": 21894,
+   "cache_limit": 1024,
+   "cache_hits": 0,
+   "cache_misses": 21894,
+   "cache_size_at_end": 1024,
+   "expanded_triples_streamed": 1100233,
+   "max_triples_per_var": 245,
+   "checksum": {
+    "sum": 158907778,
+    "xor": 464
+   },
+   "ms": 2757,
+   "heapUsed_delta_proxy": null
+  },
+  "Tessellations_FTpoly7.fold": {
+   "variables": 16383,
+   "cache_limit": 1024,
+   "cache_hits": 0,
+   "cache_misses": 16383,
+   "cache_size_at_end": 1024,
+   "expanded_triples_streamed": 1203421,
+   "max_triples_per_var": 262,
+   "checksum": {
+    "sum": 191200819,
+    "xor": 419
+   },
+   "ms": 3657,
+   "heapUsed_delta_proxy": null
+  },
+  "honeycombKiri": {
+   "limit_64": {
+    "variables": 37950,
+    "cache_limit": 64,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 64,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 323,
+    "ms_wall": 323,
+    "heapUsed_before": 416083528,
+    "heapUsed_after": 401030416,
+    "rss_after": 796676096
+   },
+   "limit_1024": {
+    "variables": 37950,
+    "cache_limit": 1024,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 1024,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 373,
+    "ms_wall": 374,
+    "heapUsed_before": 401033032,
+    "heapUsed_after": 494629960,
+    "rss_after": 882200576
+   },
+   "limit_10000": {
+    "variables": 37950,
+    "cache_limit": 10000,
+    "cache_hits": 0,
+    "cache_misses": 37950,
+    "cache_size_at_end": 10000,
+    "expanded_triples_streamed": 10398300,
+    "max_triples_per_var": 274,
+    "checksum": {
+     "sum": 1429766250,
+     "xor": 0
+    },
+    "ms": 482,
+    "ms_wall": 482,
+    "heapUsed_before": 494632504,
+    "heapUsed_after": 205660320,
+    "rss_after": 713297920
+   }
+  }
+ },
+ "total_corpus_stream": null
+}

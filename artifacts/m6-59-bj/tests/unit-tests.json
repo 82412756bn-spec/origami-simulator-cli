@@ -1,0 +1,207 @@
+{
+ "phase": "M6-59-BJ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BJ0 22 identities/9 comps/unresolved4/8P",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BJ/BJ0",
+    "identities": 22,
+    "components": 9,
+    "unresolved_components": [
+     1,
+     3,
+     4,
+     9
+    ],
+    "p_identities": 8,
+    "unique_P": 8,
+    "bi4_crosswalk_exact_equal": true,
+    "bi6_all_expected": true,
+    "bh_invariant_reconciliation_present": true,
+    "checks": {
+     "identities_22": true,
+     "components_9": true,
+     "unresolved_4": true,
+     "p_8_unique_8": true,
+     "bi4_reproduced": true,
+     "bi6_conserved": true,
+     "bh0_reconciliation_preserved": true,
+     "bi8_baseline_present": true
+    }
+   }
+  },
+  {
+   "name": "U2 BJ0 BI crosswalk & conservation preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 BJ0 BH reconciliation preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 BJ1 22 profiles; 8 P signature /14 missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 BJ1 missing P fields null not inferred",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BJ1 SF multiplicity preserved",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U7 BJ1 source line endpoints recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 BJ2 18 pairs over 9 comps",
+   "pass": true,
+   "detail": 18
+  },
+  {
+   "name": "U9 BJ2 comparable structural2 / ordered2",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BJ/BJ2",
+    "total_pairs": 18,
+    "pairs_per_component": {
+     "1": 6,
+     "2": 3,
+     "3": 1,
+     "4": 1,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    },
+    "structurally_comparable_pairs": 2,
+    "ordered_boundary_comparable_pairs": 2,
+    "ordered_boundary_unavailable_missing_p_pairs": 16,
+    "rotation_equal_pairs": 0,
+    "orientation_reversing_equal_pairs": 0,
+    "cycle_graph_isomorphic_pairs": 0,
+    "identity_equivalent_true_pairs": 0,
+    "topology_equivalence_claim_true_pairs": 0
+   }
+  },
+  {
+   "name": "U10 BJ2 ordered unavailable missing P16",
+   "pass": true,
+   "detail": 16
+  },
+  {
+   "name": "U11 BJ2 no topology/identity equivalence claims",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BJ/BJ2",
+    "total_pairs": 18,
+    "pairs_per_component": {
+     "1": 6,
+     "2": 3,
+     "3": 1,
+     "4": 1,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    },
+    "structurally_comparable_pairs": 2,
+    "ordered_boundary_comparable_pairs": 2,
+    "ordered_boundary_unavailable_missing_p_pairs": 16,
+    "rotation_equal_pairs": 0,
+    "orientation_reversing_equal_pairs": 0,
+    "cycle_graph_isomorphic_pairs": 0,
+    "identity_equivalent_true_pairs": 0,
+    "topology_equivalence_claim_true_pairs": 0
+   }
+  },
+  {
+   "name": "U12 BJ3 comp1 answers/no P recover2272/3456",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BJ3 comp3/9 missing P signature reason",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BJ3 comp4 shared SP17403 only & C3/C7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BJ4 controls5 all pairs identity distinct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 BJ4 controls no ordered comparison",
+   "pass": true,
+   "detail": [
+    {
+     "c": 2,
+     "o": false
+    },
+    {
+     "c": 5,
+     "o": false
+    },
+    {
+     "c": 6,
+     "o": false
+    },
+    {
+     "c": 7,
+     "o": false
+    },
+    {
+     "c": 8,
+     "o": false
+    }
+   ]
+  },
+  {
+   "name": "U17 BJ5 unresolved4 matrix targets7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 BJ5 topology NOT_ESTABLISHED all / winner NOT_ESTABLISHED",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 BJ6 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U20 BJ7 no topology/winner established",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 BJ7 bothP boundary comps [1,4] / missing P [1,3,9]",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 BJ8 status no production fix",
+   "pass": true,
+   "detail": "IDENTITY_DISCRIMINABILITY_ESTABLISHED_BOUNDARY_CORRESPONDENCE_AND_WINNER_NOT_ESTABLISHED_NO_PRODUCTION_FIX_APPROVED"
+  }
+ ]
+}

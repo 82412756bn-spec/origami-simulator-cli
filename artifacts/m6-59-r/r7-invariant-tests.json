@@ -1,0 +1,127 @@
+{
+ "phase": "M6-59-R/R7-invariants",
+ "total": 18,
+ "passed": 18,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..Q frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 268,
+    "changed": []
+   }
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "Q1 170 registry unchanged",
+   "pass": true,
+   "detail": "91dc0fc56ad5848d5826c42c9e1849d1370a489b9c9f110873a0265881cc2e09"
+  },
+  {
+   "name": "Q3 topology audit unchanged",
+   "pass": true,
+   "detail": "21d703e28638bef5d99031faac16869abd6446610eabe6f928162517a5b0e3ba"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "R1 108 all classified",
+   "pass": true,
+   "detail": {
+    "independent_geometry_evidence_confirmed": 108
+   }
+  },
+  {
+   "name": "R2 48 all classified",
+   "pass": true,
+   "detail": {
+    "independent_observation_confirmed": 48
+   }
+  },
+  {
+   "name": "R3 14 all classified",
+   "pass": true,
+   "detail": {
+    "derived": 14,
+    "independent": 14
+   }
+  },
+  {
+   "name": "R4 2 pending retained without production mutation",
+   "pass": true,
+   "detail": {
+    "pending": 2,
+    "certificate": "R4-CERT-183-233"
+   }
+  },
+  {
+   "name": "R6 unit tests pass",
+   "pass": true,
+   "detail": {
+    "passed": 8,
+    "total": 8
+   }
+  },
+  {
+   "name": "R6 property tests pass",
+   "pass": true,
+   "detail": {
+    "passed": 12,
+    "total": 12
+   }
+  },
+  {
+   "name": "no existing policy decision changed",
+   "pass": true,
+   "detail": "frozen P3/Q4 preserved"
+  },
+  {
+   "name": "unresolved oracle gaps explicitly recorded",
+   "pass": true,
+   "detail": [
+    "GAP-1",
+    "GAP-2",
+    "GAP-3",
+    "GAP-4",
+    "GAP-5"
+   ]
+  }
+ ]
+}

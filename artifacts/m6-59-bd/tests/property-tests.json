@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BD/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 provenance coherence not uniform",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 coherent event coverage36",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 mixed/graph-only event coverage43",
+   "pass": true,
+   "detail": 43
+  },
+  {
+   "name": "P4 partial event7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 final P reachability8 one-to-one",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 components with/without P",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 graph-only comp3/9 no source overlap",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 comp1 mixed not collapsed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-BC frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 all 9 components classified",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 all 9 components have edges",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 all P identities have incidence SP/faces",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 unresolved components recorded4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "P20 comp2 coherent all same source lines [73,4]",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

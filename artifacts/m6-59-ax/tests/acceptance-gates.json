@@ -1,0 +1,188 @@
+{
+ "phase": "M6-59-AX",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "CONVEX_FLIP_EXACT_TURN_SIGN_CHANGE_2_OF_143_TURNS",
+  "PRODUCTION_DOUBLE_MATCHES_EXACT_SIGN_ALL_143_TURNS",
+  "CONVEX_FLIP_NOT_THRESHOLD_ONLY_BUT_THRESHOLD_SENSITIVE",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AX1 143 turns / 33 cell-runs audited with production and exact predicates",
+   "pass": true,
+   "detail": {
+    "turns": 143,
+    "cellRuns": 33
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AX2 2 exact sign flips = cell9319 pos4 vertex1959 seq2746/4334",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 2746,
+     "cell": 9319,
+     "pos": 4,
+     "vertex": 1959
+    },
+    {
+     "seq": 4334,
+     "cell": 9319,
+     "pos": 4,
+     "vertex": 1959
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "criterion": "AX2 exact baseline -1 candidate +1; double matches exact; 0/143 mismatches",
+   "pass": true,
+   "detail": {
+    "flipTurn": {
+     "seq": 2746,
+     "cell": 9319,
+     "pos": 4,
+     "vertex": 1959,
+     "orient_baseline_double": -4.4257766119047777e-10,
+     "orient_candidate_double": 2.434315713070066e-11,
+     "exact_sign_baseline": -1,
+     "exact_sign_candidate": 1,
+     "threshold_sign_baseline": -1,
+     "threshold_sign_candidate": 1,
+     "exact_sign_flip": true,
+     "threshold_sign_flip": true,
+     "exact_vs_double_sign_mismatch": false,
+     "margin_abs_baseline": 4.4257766119047777e-10,
+     "margin_abs_candidate": 2.434315713070066e-11,
+     "margin_to_threshold_baseline": 4.415776611904778e-10,
+     "margin_to_threshold_candidate": 2.334315713070066e-11,
+     "normalized_sin_baseline": -0.0007114095664684917,
+     "normalized_sin_candidate": 0.0000391127918508665
+    },
+    "mismatches": 0
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AX2 convex flips production 2 / exact 2 and all runs production==exact flip",
+   "pass": true,
+   "detail": {
+    "prod": 2,
+    "exact": 2
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AX2 threshold sensitivity: flip persists at4e-10, disappears at4.5e-10; 10470 min margin ~4.64e-12",
+   "pass": true,
+   "detail": {
+    "thresholdSweep": [
+     {
+      "threshold": 1e-12,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 1e-11,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 2.4e-11,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 5e-11,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 1e-10,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 4e-10,
+      "baseline_convex": false,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 4.5e-10,
+      "baseline_convex": true,
+      "candidate_convex": true
+     },
+     {
+      "threshold": 1e-9,
+      "baseline_convex": true,
+      "candidate_convex": true
+     }
+    ],
+    "minAbsByCell": {
+     "9319": {
+      "min_abs_baseline": 4.4257766119047777e-10,
+      "min_abs_candidate": 2.434315713070066e-11,
+      "min_threshold_margin_baseline": 4.415776611904778e-10,
+      "min_threshold_margin_candidate": 2.334315713070066e-11
+     },
+     "10470": {
+      "min_abs_baseline": 4.6484728896925916e-12,
+      "min_abs_candidate": 4.644449452508042e-12,
+      "min_threshold_margin_baseline": 3.648472889692592e-12,
+      "min_threshold_margin_candidate": 3.644449452508042e-12
+     },
+     "11144": {
+      "min_abs_baseline": 0.0000020045907537199984,
+      "min_abs_candidate": 0.0000020045894026776007,
+      "min_threshold_margin_baseline": 0.0000020045897537199986,
+      "min_threshold_margin_candidate": 0.000002004588402677601
+     }
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AX4/5 conclusion: real exact turn sign change, not threshold-only, threshold-sensitive, no semantic/fix claim",
+   "pass": true,
+   "detail": "CONVEX_FLIP_EXACT_TURN_SIGN_CHANGE_2_OF_143_TURNS_NOT_THRESHOLD_ONLY_THRESHOLD_SENSITIVE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G7",
+   "criterion": "AX6 regression + G..AW frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "no production changes; no faceHealth rerun; no production fix",
+   "pass": true,
+   "detail": {
+    "src": "(clean)"
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "exact predicate sign matches double on sample and all turns",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

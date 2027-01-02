@@ -1,0 +1,90 @@
+{
+ "phase": "M6-59-K/K4",
+ "b_condition": "B = solved_under_admitted + blocked_triples=0 + blocked_constraints=0 + unconstrained_vars=0 (+ solution satisfies all accepted constraints + repeatable)",
+ "cases": {
+  "SimpleFolds_brochurefold.fold": {
+   "core_BF": 28,
+   "accepted_ExF": 0,
+   "accepted_ExE": 13,
+   "accepted_constraints": 13,
+   "eligible_transitivity_triples": 56,
+   "eligible_triples_occurrences": 168,
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solver_status": "solved",
+   "solver_assignments": 28,
+   "constraint_coverage": {
+    "accepted": 13,
+    "blocked": 0,
+    "raw_triples": 168,
+    "blocked_triples": 0,
+    "unconstrained_vars": 0
+   },
+   "solution_verification_violations": 0,
+   "checked_items": 69,
+   "repeat_checksum_equal": true,
+   "checksum": "4a70401239707a3ea9017eb1f1d482f7f57861098d93e3fab7230d848dcf14ad",
+   "b_condition_still_satisfied": true
+  },
+  "SimpleFolds_mapfold.fold": {
+   "core_BF": 28,
+   "accepted_ExF": 0,
+   "accepted_ExE": 13,
+   "accepted_constraints": 13,
+   "eligible_transitivity_triples": 56,
+   "eligible_triples_occurrences": 168,
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solver_status": "solved",
+   "solver_assignments": 28,
+   "constraint_coverage": {
+    "accepted": 13,
+    "blocked": 0,
+    "raw_triples": 168,
+    "blocked_triples": 0,
+    "unconstrained_vars": 0
+   },
+   "solution_verification_violations": 0,
+   "checked_items": 69,
+   "repeat_checksum_equal": true,
+   "checksum": "fde108794f26b7c352856e95001dc7f363d0d7f6d731588a003521bf2634ee2e",
+   "b_condition_still_satisfied": true
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "core_BF": 20,
+   "accepted_ExF": 0,
+   "accepted_ExE": 6,
+   "accepted_constraints": 6,
+   "eligible_transitivity_triples": 30,
+   "eligible_triples_occurrences": 90,
+   "blocked_constraints": 0,
+   "blocked_triples": 0,
+   "unconstrained_variables": 0,
+   "solver_status": "solved",
+   "solver_assignments": 20,
+   "constraint_coverage": {
+    "accepted": 6,
+    "blocked": 0,
+    "raw_triples": 90,
+    "blocked_triples": 0,
+    "unconstrained_vars": 0
+   },
+   "solution_verification_violations": 0,
+   "checked_items": 36,
+   "repeat_checksum_equal": true,
+   "checksum": "9a3029acf9c7653f22e84f1ed222fc4a35b8e46f83c3ab7823233cf89354a71f",
+   "b_condition_still_satisfied": true
+  }
+ },
+ "summary": {
+  "b_cases": 3,
+  "cases": [
+   "SimpleFolds_brochurefold.fold",
+   "SimpleFolds_mapfold.fold",
+   "SimpleFolds_russianTriangle.fold"
+  ],
+  "all_still_B": true
+ }
+}

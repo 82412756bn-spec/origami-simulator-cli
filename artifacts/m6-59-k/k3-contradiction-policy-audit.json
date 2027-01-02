@@ -1,0 +1,5605 @@
+{
+ "phase": "M6-59-K/K3",
+ "cases": {
+  "Curved_curvedcrease2.fold": {
+   "core_size": 16,
+   "core_items": [
+    {
+     "uid": "c113",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      32,
+      13,
+      7,
+      7
+     ],
+     "pairs": [
+      {
+       "pair": [
+        32,
+        7
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        13,
+        7
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       32,
+       13,
+       7,
+       7
+      ],
+      "edge": 33,
+      "f3": 7,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c114",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      32,
+      13,
+      4,
+      4
+     ],
+     "pairs": [
+      {
+       "pair": [
+        32,
+        4
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        13,
+        4
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       32,
+       13,
+       4,
+       4
+      ],
+      "edge": 33,
+      "f3": 4,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c218",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        9,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        14,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       9,
+       14,
+       13,
+       13
+      ],
+      "edge": 74,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c219",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      17,
+      17
+     ],
+     "pairs": [
+      {
+       "pair": [
+        9,
+        17
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        14,
+        17
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       9,
+       14,
+       17,
+       17
+      ],
+      "edge": 74,
+      "f3": 17,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c220",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      16,
+      16
+     ],
+     "pairs": [
+      {
+       "pair": [
+        9,
+        16
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        14,
+        16
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       9,
+       14,
+       16,
+       16
+      ],
+      "edge": 74,
+      "f3": 16,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c225",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      13,
+      14,
+      17
+     ],
+     "pairs": [
+      {
+       "pair": [
+        13,
+        17
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        17,
+        14
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       13,
+       14,
+       17
+      ],
+      "edge": 75,
+      "f3": 17,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c230",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      4,
+      9,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        4,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        9,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       4,
+       9,
+       13,
+       13
+      ],
+      "edge": 76,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c233",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      4,
+      9,
+      32,
+      32
+     ],
+     "pairs": [
+      {
+       "pair": [
+        4,
+        32
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        9,
+        32
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       4,
+       9,
+       32,
+       32
+      ],
+      "edge": 76,
+      "f3": 32,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c281",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      17,
+      16,
+      9,
+      9
+     ],
+     "pairs": [
+      {
+       "pair": [
+        17,
+        9
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        16,
+        9
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       17,
+       16,
+       9,
+       9
+      ],
+      "edge": 91,
+      "f3": 9,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c283",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      17,
+      16,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        17,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        16,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       17,
+       16,
+       13,
+       13
+      ],
+      "edge": 91,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c300",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      16,
+      12,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        16,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        12,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       16,
+       12,
+       13,
+       13
+      ],
+      "edge": 93,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c301",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      16,
+      12,
+      14,
+      14
+     ],
+     "pairs": [
+      {
+       "pair": [
+        16,
+        14
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        12,
+        14
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       16,
+       12,
+       14,
+       14
+      ],
+      "edge": 93,
+      "f3": 14,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c317",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      12,
+      10,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        12,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        10,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       12,
+       10,
+       13,
+       13
+      ],
+      "edge": 95,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c333",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      10,
+      7,
+      13,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        10,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        7,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       10,
+       7,
+       13,
+       13
+      ],
+      "edge": 97,
+      "f3": 13,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c336",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      10,
+      7,
+      32,
+      32
+     ],
+     "pairs": [
+      {
+       "pair": [
+        10,
+        32
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        7,
+        32
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       10,
+       7,
+       32,
+       32
+      ],
+      "edge": 97,
+      "f3": 32,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c337",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      9,
+      10,
+      32
+     ],
+     "pairs": [
+      {
+       "pair": [
+        9,
+        32
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        32,
+        10
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       9,
+       10,
+       32
+      ],
+      "edge": 98,
+      "f3": 32,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": false,
+   "policy_dependency_j2": false,
+   "minimal_verified_j2": true,
+   "policy_decision": "contradiction_verified_under_admitted_policy",
+   "decision_reason": "core constraints premise-valid, pairs core_BF, no eps/health/policy dependency",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    2,
+    [
+     12,
+     10,
+     13,
+     13
+    ],
+    [
+     9,
+     10,
+     11,
+     12,
+     13,
+     16
+    ]
+   ]
+  },
+  "Curved_shell6.fold": {
+   "core_size": 72,
+   "core_items": [
+    {
+     "uid": "c82",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        512,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        497,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       512,
+       497,
+       108,
+       108
+      ],
+      "edge": 1779,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c85",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      109,
+      109
+     ],
+     "pairs": [
+      {
+       "pair": [
+        512,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        497,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       512,
+       497,
+       109,
+       109
+      ],
+      "edge": 1779,
+      "f3": 109,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c89",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      118,
+      118
+     ],
+     "pairs": [
+      {
+       "pair": [
+        512,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        497,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       512,
+       497,
+       118,
+       118
+      ],
+      "edge": 1779,
+      "f3": 118,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c91",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      123,
+      123
+     ],
+     "pairs": [
+      {
+       "pair": [
+        512,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        497,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       512,
+       497,
+       123,
+       123
+      ],
+      "edge": 1779,
+      "f3": 123,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c92",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      503,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        127,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        503,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       127,
+       503,
+       414,
+       414
+      ],
+      "edge": 1782,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c100",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      503,
+      470,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        503,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        470,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       503,
+       470,
+       414,
+       414
+      ],
+      "edge": 1783,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c102",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      88,
+      88
+     ],
+     "pairs": [
+      {
+       "pair": [
+        127,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        121,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       127,
+       121,
+       88,
+       88
+      ],
+      "edge": 1786,
+      "f3": 88,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c103",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        127,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        121,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       127,
+       121,
+       414,
+       414
+      ],
+      "edge": 1786,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c106",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      83,
+      83
+     ],
+     "pairs": [
+      {
+       "pair": [
+        127,
+        83
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        121,
+        83
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       127,
+       121,
+       83,
+       83
+      ],
+      "edge": 1786,
+      "f3": 83,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c113",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      470,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        497,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        470,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       497,
+       470,
+       402,
+       402
+      ],
+      "edge": 1789,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c114",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      470,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        497,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        470,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       497,
+       470,
+       108,
+       108
+      ],
+      "edge": 1789,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c123",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      477,
+      88,
+      88
+     ],
+     "pairs": [
+      {
+       "pair": [
+        121,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        477,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       121,
+       477,
+       88,
+       88
+      ],
+      "edge": 1792,
+      "f3": 88,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c129",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      477,
+      439,
+      101,
+      101
+     ],
+     "pairs": [
+      {
+       "pair": [
+        477,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        439,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       477,
+       439,
+       101,
+       101
+      ],
+      "edge": 1793,
+      "f3": 101,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c134",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      120,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        121,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        120,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       121,
+       120,
+       414,
+       414
+      ],
+      "edge": 1795,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c141",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      120,
+      298,
+      298
+     ],
+     "pairs": [
+      {
+       "pair": [
+        121,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        120,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       121,
+       120,
+       298,
+       298
+      ],
+      "edge": 1795,
+      "f3": 298,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c142",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      470,
+      439,
+      101,
+      101
+     ],
+     "pairs": [
+      {
+       "pair": [
+        470,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        439,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       470,
+       439,
+       101,
+       101
+      ],
+      "edge": 1798,
+      "f3": 101,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c163",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      120,
+      112,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        120,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        112,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       120,
+       112,
+       414,
+       414
+      ],
+      "edge": 1806,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c168",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      120,
+      112,
+      298,
+      298
+     ],
+     "pairs": [
+      {
+       "pair": [
+        120,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        112,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       120,
+       112,
+       298,
+       298
+      ],
+      "edge": 1806,
+      "f3": 298,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c193",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      112,
+      107,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        112,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        107,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       112,
+       107,
+       414,
+       414
+      ],
+      "edge": 1815,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c195",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      112,
+      107,
+      298,
+      298
+     ],
+     "pairs": [
+      {
+       "pair": [
+        112,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        107,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       112,
+       107,
+       298,
+       298
+      ],
+      "edge": 1815,
+      "f3": 298,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c643",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      533,
+      136,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        533,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        136
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       533,
+       136,
+       414
+      ],
+      "edge": 2164,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c645",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      136,
+      128,
+      533,
+      533
+     ],
+     "pairs": [
+      {
+       "pair": [
+        136,
+        533
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        128,
+        533
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       136,
+       128,
+       533,
+       533
+      ],
+      "edge": 2165,
+      "f3": 533,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c648",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      136,
+      128,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        136,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        128,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       136,
+       128,
+       402,
+       402
+      ],
+      "edge": 2165,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c664",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      533,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        497,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        533,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       497,
+       533,
+       402,
+       402
+      ],
+      "edge": 2166,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c665",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      533,
+      123,
+      123
+     ],
+     "pairs": [
+      {
+       "pair": [
+        497,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        533,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       497,
+       533,
+       123,
+       123
+      ],
+      "edge": 2166,
+      "f3": 123,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c667",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      533,
+      547,
+      123,
+      123
+     ],
+     "pairs": [
+      {
+       "pair": [
+        533,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        547,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       533,
+       547,
+       123,
+       123
+      ],
+      "edge": 2170,
+      "f3": 123,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c670",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      533,
+      547,
+      128,
+      128
+     ],
+     "pairs": [
+      {
+       "pair": [
+        533,
+        128
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        547,
+        128
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       533,
+       547,
+       128,
+       128
+      ],
+      "edge": 2170,
+      "f3": 128,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c682",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      128,
+      123,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        128,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        123,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       128,
+       123,
+       402,
+       402
+      ],
+      "edge": 2175,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c683",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      128,
+      123,
+      547,
+      547
+     ],
+     "pairs": [
+      {
+       "pair": [
+        128,
+        547
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        123,
+        547
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       128,
+       123,
+       547,
+       547
+      ],
+      "edge": 2175,
+      "f3": 547,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c722",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      123,
+      118,
+      512,
+      512
+     ],
+     "pairs": [
+      {
+       "pair": [
+        123,
+        512
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        118,
+        512
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       123,
+       118,
+       512,
+       512
+      ],
+      "edge": 2185,
+      "f3": 512,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c723",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      123,
+      118,
+      366,
+      366
+     ],
+     "pairs": [
+      {
+       "pair": [
+        123,
+        366
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        118,
+        366
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       123,
+       118,
+       366,
+       366
+      ],
+      "edge": 2185,
+      "f3": 366,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c757",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      118,
+      109,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        118,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        109,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       118,
+       109,
+       414,
+       414
+      ],
+      "edge": 2194,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c758",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      118,
+      109,
+      497,
+      497
+     ],
+     "pairs": [
+      {
+       "pair": [
+        118,
+        497
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        109,
+        497
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       118,
+       109,
+       497,
+       497
+      ],
+      "edge": 2194,
+      "f3": 497,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c809",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      109,
+      108,
+      378,
+      378
+     ],
+     "pairs": [
+      {
+       "pair": [
+        109,
+        378
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        108,
+        378
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       109,
+       108,
+       378,
+       378
+      ],
+      "edge": 2205,
+      "f3": 378,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c811",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      109,
+      108,
+      512,
+      512
+     ],
+     "pairs": [
+      {
+       "pair": [
+        109,
+        512
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        108,
+        512
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       109,
+       108,
+       512,
+       512
+      ],
+      "edge": 2205,
+      "f3": 512,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c848",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      108,
+      101,
+      470,
+      470
+     ],
+     "pairs": [
+      {
+       "pair": [
+        108,
+        470
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        101,
+        470
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       108,
+       101,
+       470,
+       470
+      ],
+      "edge": 2215,
+      "f3": 470,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c850",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      108,
+      101,
+      414,
+      414
+     ],
+     "pairs": [
+      {
+       "pair": [
+        108,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        101,
+        414
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       108,
+       101,
+       414,
+       414
+      ],
+      "edge": 2215,
+      "f3": 414,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c895",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      101,
+      93,
+      477,
+      477
+     ],
+     "pairs": [
+      {
+       "pair": [
+        101,
+        477
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        93,
+        477
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       101,
+       93,
+       477,
+       477
+      ],
+      "edge": 2225,
+      "f3": 477,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c899",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      101,
+      93,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        101,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        93,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       101,
+       93,
+       402,
+       402
+      ],
+      "edge": 2225,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c941",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      93,
+      88,
+      477,
+      477
+     ],
+     "pairs": [
+      {
+       "pair": [
+        93,
+        477
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        88,
+        477
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       93,
+       88,
+       477,
+       477
+      ],
+      "edge": 2234,
+      "f3": 477,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c948",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      93,
+      88,
+      377,
+      377
+     ],
+     "pairs": [
+      {
+       "pair": [
+        93,
+        377
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        88,
+        377
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       93,
+       88,
+       377,
+       377
+      ],
+      "edge": 2234,
+      "f3": 377,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c966",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      378,
+      366,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        378,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        366,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       378,
+       366,
+       108,
+       108
+      ],
+      "edge": 2237,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "degenerate-contact",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c968",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      378,
+      366,
+      109,
+      109
+     ],
+     "pairs": [
+      {
+       "pair": [
+        378,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        366,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       378,
+       366,
+       109,
+       109
+      ],
+      "edge": 2237,
+      "f3": 109,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "degenerate-contact",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1015",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      88,
+      83,
+      127,
+      127
+     ],
+     "pairs": [
+      {
+       "pair": [
+        88,
+        127
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        83,
+        127
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       88,
+       83,
+       127,
+       127
+      ],
+      "edge": 2245,
+      "f3": 127,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1016",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      88,
+      83,
+      366,
+      366
+     ],
+     "pairs": [
+      {
+       "pair": [
+        88,
+        366
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        83,
+        366
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       88,
+       83,
+       366,
+       366
+      ],
+      "edge": 2245,
+      "f3": 366,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1022",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      83,
+      83
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        83
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        83
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       83,
+       83
+      ],
+      "edge": 2248,
+      "f3": 83,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1025",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      88,
+      88
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        88
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       88,
+       88
+      ],
+      "edge": 2248,
+      "f3": 88,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1030",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       108,
+       108
+      ],
+      "edge": 2248,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1032",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      109,
+      109
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       109,
+       109
+      ],
+      "edge": 2248,
+      "f3": 109,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1033",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      118,
+      118
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       118,
+       118
+      ],
+      "edge": 2248,
+      "f3": 118,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1035",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      123,
+      123
+     ],
+     "pairs": [
+      {
+       "pair": [
+        366,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        377,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       366,
+       377,
+       123,
+       123
+      ],
+      "edge": 2248,
+      "f3": 123,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1074",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      83,
+      74,
+      377,
+      377
+     ],
+     "pairs": [
+      {
+       "pair": [
+        83,
+        377
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        74,
+        377
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       83,
+       74,
+       377,
+       377
+      ],
+      "edge": 2254,
+      "f3": 377,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1077",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      83,
+      74,
+      121,
+      121
+     ],
+     "pairs": [
+      {
+       "pair": [
+        83,
+        121
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        74,
+        121
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       83,
+       74,
+       121,
+       121
+      ],
+      "edge": 2254,
+      "f3": 121,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1081",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      74,
+      74
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        74
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        74
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       74,
+       74
+      ],
+      "edge": 2257,
+      "f3": 74,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1088",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      93,
+      93
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        93
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        93
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       93,
+       93
+      ],
+      "edge": 2257,
+      "f3": 93,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1092",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       108,
+       108
+      ],
+      "edge": 2257,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1093",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      109,
+      109
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       109,
+       109
+      ],
+      "edge": 2257,
+      "f3": 109,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1094",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      118,
+      118
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       118,
+       118
+      ],
+      "edge": 2257,
+      "f3": 118,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1095",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      123,
+      123
+     ],
+     "pairs": [
+      {
+       "pair": [
+        377,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        402,
+        123
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       377,
+       402,
+       123,
+       123
+      ],
+      "edge": 2257,
+      "f3": 123,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1104",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      74,
+      298,
+      121
+     ],
+     "pairs": [
+      {
+       "pair": [
+        74,
+        121
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        121,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       74,
+       298,
+       121
+      ],
+      "edge": 2260,
+      "f3": 121,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1107",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      414,
+      298,
+      107,
+      107
+     ],
+     "pairs": [
+      {
+       "pair": [
+        414,
+        107
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        298,
+        107
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       414,
+       298,
+       107,
+       107
+      ],
+      "edge": 2262,
+      "f3": 107,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1108",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      414,
+      298,
+      71,
+      71
+     ],
+     "pairs": [
+      {
+       "pair": [
+        414,
+        71
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        298,
+        71
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       414,
+       298,
+       71,
+       71
+      ],
+      "edge": 2262,
+      "f3": 71,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1133",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      74,
+      71,
+      402,
+      402
+     ],
+     "pairs": [
+      {
+       "pair": [
+        74,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        71,
+        402
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       74,
+       71,
+       402,
+       402
+      ],
+      "edge": 2264,
+      "f3": 402,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1136",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      74,
+      71,
+      298,
+      298
+     ],
+     "pairs": [
+      {
+       "pair": [
+        74,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        71,
+        298
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       74,
+       71,
+       298,
+       298
+      ],
+      "edge": 2264,
+      "f3": 298,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1139",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      71,
+      71
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        71
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        71
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       71,
+       71
+      ],
+      "edge": 2267,
+      "f3": 71,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1149",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      101,
+      101
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        101
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       101,
+       101
+      ],
+      "edge": 2267,
+      "f3": 101,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1150",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      470,
+      470
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        470
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        470
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       470,
+       470
+      ],
+      "edge": 2267,
+      "f3": 470,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1151",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      108,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       108,
+       108
+      ],
+      "edge": 2267,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1153",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      109,
+      109
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        109
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       109,
+       109
+      ],
+      "edge": 2267,
+      "f3": 109,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1154",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      118,
+      118
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        118
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       118,
+       118
+      ],
+      "edge": 2267,
+      "f3": 118,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1155",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      533,
+      533
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        533
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        533
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       533,
+       533
+      ],
+      "edge": 2267,
+      "f3": 533,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c1158",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      136,
+      136
+     ],
+     "pairs": [
+      {
+       "pair": [
+        402,
+        136
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        414,
+        136
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 2,
+      "F": [
+       402,
+       414,
+       136,
+       136
+      ],
+      "edge": 2267,
+      "f3": 136,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": false,
+   "policy_dependency_j2": false,
+   "minimal_verified_j2": true,
+   "policy_decision": "contradiction_verified_under_admitted_policy",
+   "decision_reason": "core constraints premise-valid, pairs core_BF, no eps/health/policy dependency",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    2,
+    [
+     127,
+     503,
+     414,
+     414
+    ],
+    [
+     71,
+     74,
+     83,
+     88,
+     93,
+     101,
+     108,
+     109,
+     118,
+     123,
+     127,
+     128,
+     136,
+     298,
+     414,
+     470,
+     497,
+     503,
+     533
+    ]
+   ]
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "core_size": 1,
+   "core_items": [
+    {
+     "uid": "c9",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      38,
+      79,
+      105
+     ],
+     "pairs": [
+      {
+       "pair": [
+        38,
+        105
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        105,
+        79
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       38,
+       79,
+       105
+      ],
+      "edge": 10,
+      "f3": 105,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": false,
+   "policy_dependency_j2": false,
+   "minimal_verified_j2": true,
+   "policy_decision": "contradiction_verified_semantics_valid",
+   "decision_reason": "single-constraint core; constraint premise valid under accepted policy; contradiction caused by EA initial assignment conflict; not a blocker by itself but needs EA/geometry review",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    1,
+    [
+     38,
+     79,
+     105
+    ],
+    [
+     38,
+     79,
+     105
+    ]
+   ]
+  },
+  "Origami_flat_crane.fold": {
+   "core_size": 2,
+   "core_items": [
+    {
+     "uid": "c704",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      40,
+      11,
+      8
+     ],
+     "pairs": [
+      {
+       "pair": [
+        40,
+        8
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        8,
+        11
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       40,
+       11,
+       8
+      ],
+      "edge": 104,
+      "f3": 8,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "endpoint-touch"
+      },
+      "eps_sensitive": true
+     }
+    },
+    {
+     "uid": "c1085",
+     "source": "ExE",
+     "type": 0,
+     "F": [
+      8,
+      34,
+      40,
+      11
+     ],
+     "pairs": [
+      {
+       "pair": [
+        8,
+        34
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        40,
+        11
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        40,
+        34
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        8,
+        11
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        8,
+        40
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        34,
+        11
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExE",
+      "type": 0,
+      "F": [
+       8,
+       34,
+       40,
+       11
+      ]
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": true,
+   "policy_dependency_j2": true,
+   "minimal_verified_j2": true,
+   "policy_decision": "review_required",
+   "decision_reason": "core ExF edge104/face8 is eps-sensitive (proper-crossing at eps<=1e-2, endpoint-touch at eps=0.1); independent eps policy required",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    1,
+    [
+     40,
+     11,
+     8
+    ],
+    [
+     8,
+     11,
+     40
+    ]
+   ]
+  },
+  "Polygami_polygamiCross.fold": {
+   "core_size": 2,
+   "core_items": [
+    {
+     "uid": "c1184",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      13,
+      17,
+      38
+     ],
+     "pairs": [
+      {
+       "pair": [
+        13,
+        38
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        38,
+        17
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       13,
+       17,
+       38
+      ],
+      "edge": 214,
+      "f3": 38,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    },
+    {
+     "uid": "c2155",
+     "source": "ExE",
+     "type": 1,
+     "F": [
+      38,
+      17,
+      13
+     ],
+     "pairs": [
+      {
+       "pair": [
+        38,
+        13
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        13,
+        17
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExE",
+      "type": 1,
+      "F": [
+       38,
+       17,
+       13
+      ]
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": false,
+   "policy_dependency_j2": false,
+   "minimal_verified_j2": true,
+   "policy_decision": "contradiction_verified_under_admitted_policy",
+   "decision_reason": "core constraints premise-valid, pairs core_BF, no eps/health/policy dependency",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    1,
+    [
+     13,
+     17,
+     38
+    ],
+    [
+     13,
+     17,
+     38
+    ]
+   ]
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "core_size": 1,
+   "core_items": [
+    {
+     "uid": "c923",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      0,
+      115,
+      108
+     ],
+     "pairs": [
+      {
+       "pair": [
+        0,
+        108
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      },
+      {
+       "pair": [
+        108,
+        115
+       ],
+       "v_state": "core_BF",
+       "relation": "positive-area-overlap",
+       "proof": "exact",
+       "threshold_sensitive": false
+      }
+     ],
+     "meta": {
+      "source": "ExF",
+      "type": 1,
+      "F": [
+       0,
+       115,
+       108
+      ],
+      "edge": 170,
+      "f3": 108,
+      "ef_class": "proper-crossing",
+      "f1f2rel": "positive-area-overlap",
+      "ef_class_by_eps": {
+       "0.0001": "proper-crossing",
+       "0.001": "proper-crossing",
+       "0.01": "proper-crossing",
+       "0.1": "proper-crossing"
+      },
+      "eps_sensitive": false
+     }
+    }
+   ],
+   "all_core_pairs_core_BF": true,
+   "any_health_special": false,
+   "any_eps_sensitive": false,
+   "policy_dependency_j2": false,
+   "minimal_verified_j2": true,
+   "policy_decision": "contradiction_verified_semantics_valid",
+   "decision_reason": "single-constraint core; constraint premise valid under accepted policy; contradiction caused by EA initial assignment conflict; not a blocker by itself but needs EA/geometry review",
+   "contradiction_stage": "initial_assignment",
+   "conflict": [
+    1,
+    [
+     115,
+     108,
+     0
+    ],
+    [
+     0,
+     108,
+     115
+    ]
+   ]
+  }
+ },
+ "single_constraint_core_audit": {
+  "Kirigami_miyamotoTower.fold": {
+   "constraint": {
+    "source": "ExF",
+    "type": 1,
+    "F": [
+     38,
+     79,
+     105
+    ],
+    "pair_maps": [
+     [
+      38,
+      105
+     ],
+     [
+      105,
+      79
+     ]
+    ]
+   },
+   "pairs": [
+    {
+     "pair": [
+      38,
+      105
+     ],
+     "key": "&i",
+     "bi": 676,
+     "BA0": 2,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    },
+    {
+     "pair": [
+      105,
+      79
+     ],
+     "key": "Oi",
+     "bi": 902,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    }
+   ],
+   "BA0_tuple": "22",
+   "valid_patterns": [
+    "12",
+    "21"
+   ],
+   "tuple_is_invalid": true,
+   "why_single_constraint_unsat": "EA-derived BA0 assignments for the required pair variables form tuple \"22\", which is not in CON.valid[1]=[\"12\",\"21\"]; initial_assignment immediately conflicts on this constraint",
+   "geometry": {
+    "edge": 10,
+    "EF": [
+     38,
+     79
+    ],
+    "EV": [
+     19,
+     20
+    ],
+    "f3": 105,
+    "ef_class_1e_3": "proper-crossing",
+    "f1f2rel": "positive-area-overlap",
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "proper-crossing"
+    },
+    "flags_by_eps": {
+     "0.0001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.01": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.1": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     }
+    },
+    "eps_sensitive": false
+   },
+   "face_health": [
+    {
+     "face": 38,
+     "validity": "valid",
+     "area": 1702.3778625000123
+    },
+    {
+     "face": 79,
+     "validity": "valid",
+     "area": 176.08730035679037
+    },
+    {
+     "face": 105,
+     "validity": "valid",
+     "area": 1998.4429327867329
+    }
+   ],
+   "constraint_premise_valid": true
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "constraint": {
+    "source": "ExF",
+    "type": 1,
+    "F": [
+     0,
+     115,
+     108
+    ],
+    "pair_maps": [
+     [
+      0,
+      108
+     ],
+     [
+      108,
+      115
+     ]
+    ]
+   },
+   "pairs": [
+    {
+     "pair": [
+      0,
+      108
+     ],
+     "key": "\u0000l",
+     "bi": 29,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    },
+    {
+     "pair": [
+      108,
+      115
+     ],
+     "key": "ls",
+     "bi": 962,
+     "BA0": 1,
+     "v_state": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact"
+    }
+   ],
+   "BA0_tuple": "11",
+   "valid_patterns": [
+    "12",
+    "21"
+   ],
+   "tuple_is_invalid": true,
+   "why_single_constraint_unsat": "EA-derived BA0 assignments for the required pair variables form tuple \"11\", which is not in CON.valid[1]=[\"12\",\"21\"]; initial_assignment immediately conflicts on this constraint",
+   "geometry": {
+    "edge": 170,
+    "EF": [
+     0,
+     115
+    ],
+    "EV": [
+     3,
+     66
+    ],
+    "f3": 108,
+    "ef_class_1e_3": "proper-crossing",
+    "f1f2rel": "positive-area-overlap",
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "proper-crossing"
+    },
+    "flags_by_eps": {
+     "0.0001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.001": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.01": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     },
+     "0.1": {
+      "raw_proper_crossings": 1,
+      "proper_crossings": 1,
+      "endpoint_touches": 2,
+      "collinear_overlaps": 0,
+      "collinear_overlap_max_len": 0,
+      "strict_endpoints_inside": 0
+     }
+    },
+    "eps_sensitive": false
+   },
+   "face_health": [
+    {
+     "face": 0,
+     "validity": "valid",
+     "area": 55931.83404252687
+    },
+    {
+     "face": 115,
+     "validity": "valid",
+     "area": 2271.7524629999825
+    },
+    {
+     "face": 108,
+     "validity": "valid",
+     "area": 2063.4403259102546
+    }
+   ],
+   "constraint_premise_valid": true
+  }
+ },
+ "eps_sensitivity_audit": {
+  "Origami_flat_crane.fold": {
+   "edge": 104,
+   "EF": [
+    40,
+    11
+   ],
+   "EV": [
+    43,
+    47
+   ],
+   "f3": 8,
+   "edge_segment_vf": [
+    [
+     423.3019146281324,
+     1132.056873918043
+    ],
+    [
+     465.41090382417565,
+     1256.0144136555707
+    ]
+   ],
+   "face_polygon": [
+    [
+     423.1902758560192,
+     1132.1088505279429
+    ],
+    [
+     1065.8336219224261,
+     1216.0120983009976
+    ],
+    [
+     465.41090382417565,
+     1256.0144136555707
+    ]
+   ],
+   "class_by_eps": {
+    "0.0001": "proper-crossing",
+    "0.001": "proper-crossing",
+    "0.01": "proper-crossing",
+    "0.1": "endpoint-touch"
+   },
+   "flags_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 1,
+     "endpoint_touches": 2,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_endpoints_inside": 0
+    },
+    "0.001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 1,
+     "endpoint_touches": 2,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_endpoints_inside": 0
+    },
+    "0.01": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 1,
+     "endpoint_touches": 2,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_endpoints_inside": 0
+    },
+    "0.1": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 3,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_endpoints_inside": 0
+    }
+   },
+   "eps_sensitive": true,
+   "policy_requirement": "independent eps_sensitive status; at eps=0.1 class becomes endpoint-touch (premise invalid if that policy chosen), at eps<=1e-2 proper-crossing; contradiction depends on this constraint (removal restores sat per J2 core necessity)"
+  }
+ },
+ "core_policy_decision": {},
+ "summary": {
+  "contradiction_cases": 6,
+  "decisions": {
+   "contradiction_verified_under_admitted_policy": 3,
+   "contradiction_verified_semantics_valid": 2,
+   "review_required": 1
+  },
+  "all_core_pairs_core_BF": true,
+  "no_health_special": true
+ }
+}

@@ -1,0 +1,4 @@
+{"id":"X5-X1","seg":3455,"detail":"SE [76,77] share snapped SP 1705-1744; splitting leaves puts both faces on same cell pair; conflict face1 persists","action":"do not split as repair"}
+{"id":"X5-X2","seg":17403,"detail":"SE 6 edges aggregated to 3.6e-8 SP segment; leaves expose parallel toggles and conflicts persist","action":"preserve fail-closed"}
+{"id":"X5-X3","seg":22225,"detail":"SE 3 edges; union EF matches SF but snapping/clipping provenance missing","action":"annotation only"}
+{"id":"X5-X4","seg":22217,"detail":"SE 2 edges; exact unsnapped decomposition not uniquely reconstructible","action":"mark upstream information loss"}

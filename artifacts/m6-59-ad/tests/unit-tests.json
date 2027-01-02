@@ -1,0 +1,221 @@
+{
+ "phase": "M6-59-AD/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 point_comp equality non-transitive counterexample",
+   "pass": true,
+   "detail": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     2.7716114524150127e-8,
+     0
+    ],
+    "C": [
+     5.5432229048300254e-8,
+     0
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "transitivity_violated": true
+   }
+  },
+  {
+   "name": "U2 point_comp actual 11006/11007 deterministic",
+   "pass": true,
+   "detail": {
+    "cmp_11006_11007": -1,
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "abs_dx_gt_eps": true,
+    "abs_dy_gt_eps": false,
+    "note": "In this pair |dy|<=eps and |dx|>eps, so comparator compares x and is deterministic; the formal non-transitivity risk remains for other point triples."
+   }
+  },
+  {
+   "name": "U3 calibrated P/SP/SE exact production",
+   "pass": true,
+   "detail": {
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true,
+    "P_count": 11333,
+    "SP_count": 22489,
+    "SE_count": 22489,
+    "leaf_segments": 22560,
+    "geometric_segments": 22489,
+    "cells": 11156,
+    "production_cells": 11157,
+    "common_cell_keys": 11156,
+    "missing_production_cells": 1,
+    "extra_cells": 0,
+    "incidence_classifications": {
+     "sp_se_structure": "exact_match",
+     "sf_union": "exact_match",
+     "cell_adjacency": "exact_match",
+     "face_boundary_signature": "exact_match"
+    },
+    "sp_se_missing": 0,
+    "sp_se_extra": 0,
+    "sf_union_mismatch": 0,
+    "cell_adjacency_mismatch": 0,
+    "face_boundary_mismatch": 0
+   }
+  },
+  {
+   "name": "U4 calibrated leaf/geometric count 22560/22489",
+   "pass": true,
+   "detail": {
+    "l": 22560,
+    "g": 22489
+   }
+  },
+  {
+   "name": "U5 calibrated incidence SP/SE/SF/face exact",
+   "pass": true,
+   "detail": {
+    "sp_se_structure": "exact_match",
+    "sf_union": "exact_match",
+    "cell_adjacency": "exact_match",
+    "face_boundary_signature": "exact_match"
+   }
+  },
+  {
+   "name": "U6 calibrated cell adjacency exact on matched cells",
+   "pass": true,
+   "detail": {
+    "independent_cells": 11156,
+    "production_cells": 11157,
+    "matched_cell_vertex_keys": 11156,
+    "exact_boundary_segment_sets": 11156,
+    "mismatched_boundary_segment_sets": 0,
+    "mismatch_samples": []
+   }
+  },
+  {
+   "name": "U7 calibrated cell count difference explicit",
+   "pass": true,
+   "detail": {
+    "cal": 11156,
+    "prod": 11157,
+    "missing": 1
+   }
+  },
+  {
+   "name": "U8 calibrated differential eliminated",
+   "pass": true,
+   "detail": {
+    "m": 0,
+    "e": 0,
+    "c": 0
+   }
+  },
+  {
+   "name": "U9 calibrated micro 11 present",
+   "pass": true,
+   "detail": "11/11"
+  },
+  {
+   "name": "U10 calibrated same_boundary_proven 0",
+   "pass": true,
+   "detail": {
+    "same_cell_pair_boundary_identity_unknown": 29
+   }
+  },
+  {
+   "name": "U11 calibrated conflict faces reproduce production 8",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "U12 calibrated consistent faces 301",
+   "pass": true,
+   "detail": 301
+  },
+  {
+   "name": "U13 calibrated independent_topological_contradiction 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U14 calibrated original 8 classification populated",
+   "pass": true,
+   "detail": [
+    "production_representation_duplicate",
+    "production_boundary_aggregation_ambiguous",
+    "production_boundary_aggregation_ambiguous",
+    "production_representation_duplicate",
+    "production_representation_duplicate",
+    "production_boundary_aggregation_ambiguous",
+    "production_boundary_aggregation_ambiguous",
+    "production_boundary_aggregation_ambiguous"
+   ]
+  },
+  {
+   "name": "U15 calibrated ambiguous pairs recorded",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U16 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144 preserved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "U18 2 pending preserved",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U19 G-AC frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U20 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U21 X20/B4 representation duplicates recorded",
+   "pass": true,
+   "detail": {
+    "x": 20,
+    "b4": 4
+   }
+  },
+  {
+   "name": "U22 calibrated arrangement provenance method explicit",
+   "pass": true,
+   "detail": {
+    "calibrated_to": "production on_line infinite-line + point_comp eps ordering + active sweep",
+    "replay_status": "ok"
+   }
+  }
+ ]
+}

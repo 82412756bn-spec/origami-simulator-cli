@@ -1,0 +1,146 @@
+{
+ "phase": "M6-59-AU/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 base replay exact P/SP/SE, insert 18690 remove 11906",
+   "pass": true,
+   "detail": {
+    "ins": 18690,
+    "rem": 11906
+   }
+  },
+  {
+   "name": "U2 86 rows all status ok",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U3 86 applied",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U4 86 active set matched",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U5 alt precheck equals competing z all",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 P changed 11 equal75",
+   "pass": true,
+   "detail": {
+    "changed": 11,
+    "equal": 75
+   }
+  },
+  {
+   "name": "U7 SP equal86 SE equal86",
+   "pass": true,
+   "detail": {
+    "sp": 86,
+    "se": 86
+   }
+  },
+  {
+   "name": "U8 P len11333 SP22489 SE22489 all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 insertion count all 18690",
+   "pass": true,
+   "detail": [
+    18690
+   ]
+  },
+  {
+   "name": "U10 cat changed13 max3",
+   "pass": true,
+   "detail": {
+    "events": 13,
+    "max": 3
+   }
+  },
+  {
+   "name": "U11 rem changed75 max9745",
+   "pass": true,
+   "detail": {
+    "events": 75,
+    "max": 9745
+   }
+  },
+  {
+   "name": "U12 rem len changed5 (11907)",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U13 all P changed first index1959",
+   "pass": true,
+   "detail": [
+    1959
+   ]
+  },
+  {
+   "name": "U14 P changed max dist exact 7.667e-8",
+   "pass": true,
+   "detail": 7.667352498812746e-8
+  },
+  {
+   "name": "U15 all P changed idxdiff1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 P changed and cat9 / cat unchanged2",
+   "pass": true,
+   "detail": {
+    "a": 9,
+    "b": 2
+   }
+  },
+  {
+   "name": "U17 P equal & rem changed64",
+   "pass": true,
+   "detail": 64
+  },
+  {
+   "name": "U18 no downstream face/cell claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 no production fix",
+   "pass": true,
+   "detail": "PERSISTENT_ALT_TREE_CHANGES_TRAJECTORY_AND_P_COORDS_11_OF_86_SP_SE_UNCHANGED_FACE_CELL_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U20 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 G-AT frozen unchanged + src clean",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "src": "(clean)"
+   }
+  }
+ ]
+}

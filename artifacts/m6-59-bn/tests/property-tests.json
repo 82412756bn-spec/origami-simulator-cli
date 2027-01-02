@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BN/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 no normative Defox point policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 implementation behavior defined",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 implicit semantic consumption confirmed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 other module rules not contract",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 winner not determinable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 experimental rule not main",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 BP non-transitive comment",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no test tiebreak",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no policy doc",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-BM frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 BM winner baseline preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 BL closure preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 needed inputs list explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 validation10/10",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no fix approved",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

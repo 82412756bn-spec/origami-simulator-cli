@@ -1,0 +1,136 @@
+{
+ "phase": "M6-59-BT/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BT0 input freeze all true",
+   "pass": true,
+   "detail": {
+    "bm_winner_none": true,
+    "bn_policy_absent": true,
+    "bo_requirements_missing9_partial3": true,
+    "bo_candidates7_none_approved": true,
+    "bo_readiness0": true,
+    "bl_boundary_closed_v1": true,
+    "bj_topology_unresolved": true,
+    "bs_independence_geometry_closed": true,
+    "bs_manifest49": true,
+    "bs_no_semantic_oracle": true,
+    "bp_no_winner_candidate": true,
+    "br_exact_x86": true
+   }
+  },
+  {
+   "name": "U2 BT1 11 decisions pending",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "U3 BT1 candidate approved count0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 BT2 geometry layer ready true",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 BT2 semantic oracle ready false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BT2 policy layer ready false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 BT2 topology layer ready false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 BT2 oracle phases7",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U9 BT3 package ready owner review",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 BT3 not ready for policy/oracle/winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BT4 policy gate open",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BT4 oracle gate closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BT4 production gate closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BT4 prerequisites6",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BT5 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BS frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 BT4 approval no production fix",
+   "pass": true,
+   "detail": "POLICY_OWNER_DECISION_PACKAGE_READY_SEMANTIC_ORACLE_NOT_READY_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U21 BT2 boundary says not semantic oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 BT1 options all nonempty",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

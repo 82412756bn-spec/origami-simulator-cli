@@ -1,0 +1,174 @@
+{
+ "phase": "M6-59-CA/invariants",
+ "total": 20,
+ "passed": 20,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G-BZ hashes unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "frozen evidence unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "BU ledger empty & 11 pending",
+   "pass": true,
+   "detail": {
+    "accepted_entries": 0,
+    "pending_decisions": 11,
+    "ledger_empty": true,
+    "real_owner_decisions_written": 0,
+    "production_fixes_approved": 0
+   }
+  },
+  {
+   "name": "oracle/production gates closed",
+   "pass": true,
+   "detail": {
+    "oracle_gate": "CLOSED",
+    "production_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED",
+    "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+    "bu5_policy_contract_closed": true,
+    "bu5_oracle_closed": true,
+    "bu5_production_no_fix": true
+   }
+  },
+  {
+   "name": "all CA9 validation checks pass",
+   "pass": true,
+   "detail": "26/26"
+  },
+  {
+   "name": "all CA8 determinism 100",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "all CA7 real gates closed",
+   "pass": true,
+   "detail": {
+    "total_rows": 16,
+    "passed": 16,
+    "real_gate_closed_all_rows": true,
+    "unverified_or_uncertain_rows_blocked_in_fixture_gate": true,
+    "any_bypass_to_open_real_gate": false,
+    "production_gate_closed_all_rows": true
+   }
+  },
+  {
+   "name": "all CA6 lineage not complete",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "all CA5 fault rows pass",
+   "pass": true,
+   "detail": {
+    "total_rows": 37,
+    "fault_rows": 36,
+    "pre_commit_fault_rows": 27,
+    "post_commit_fault_rows": 9,
+    "pre_restart_recovery_required_count": 9,
+    "not_committed_count": 27,
+    "committed_after_restart_count": 9,
+    "corrupt_count": 0,
+    "half_commit_reported_as_success_count": 0,
+    "stage6_write_interrupt_temp_exists": true,
+    "no_undetected_half_commit": true,
+    "all_fault_rows_pass": true
+   }
+  },
+  {
+   "name": "all CA4 scenarios pass",
+   "pass": true,
+   "detail": {
+    "total": 18,
+    "passed": 18,
+    "accepted": 1,
+    "quarantined": 4,
+    "rejected": 13,
+    "chain_valid_but_not_trusted_or_quarantined": 12
+   }
+  },
+  {
+   "name": "all CA3 independence pass",
+   "pass": true,
+   "detail": {
+    "rejected_not_in_accepted_ledger": true,
+    "rejected_not_active_decision_set": true,
+    "rejected_does_not_change_v21_policy_gate": true,
+    "rejected_does_not_trigger_supersede": true,
+    "rejected_does_not_recover_stale_dependents": true,
+    "rejected_cannot_disguise_as_accepted": true,
+    "missing_or_corrupt_rejected_history_not_claimed_complete": true
+   }
+  },
+  {
+   "name": "all CA2 fixtures pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "20/20",
+    "property": "14/14"
+   }
+  }
+ ]
+}

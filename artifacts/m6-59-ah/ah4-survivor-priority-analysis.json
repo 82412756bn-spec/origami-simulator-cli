@@ -1,0 +1,52 @@
+{
+ "phase": "M6-59-AH/AH4",
+ "production_survivor_analysis": {
+  "finalPClusters": 11333,
+  "productionSurvivorEndpoint": 483,
+  "productionSurvivorIntersection": 10850,
+  "productionSurvivorUnmatched": 0
+ },
+ "stable_priority_candidate_rules": {
+  "current_production_path_survivor": {
+   "changed_vs_current": 0,
+   "stable_identity": false,
+   "note": "AVL path/insertion dependent"
+  },
+  "endpoint_first_token": {
+   "changed_finalP_clusters": 900,
+   "chosen_endpoint": 483,
+   "chosen_intersection": 10850,
+   "downstream": {
+    "changed_finalP_clusters": 900,
+    "affected_unique_SP_segments": 3432,
+    "affected_unique_faces": 304
+   }
+  },
+  "min_token": {
+   "changed_finalP_clusters": 900,
+   "chosen_endpoint": 483,
+   "chosen_intersection": 10850,
+   "downstream": {
+    "changed_finalP_clusters": 900,
+    "affected_unique_SP_segments": 3432,
+    "affected_unique_faces": 304
+   }
+  },
+  "min_coordinate": {
+   "changed_finalP_clusters": 1043,
+   "chosen_endpoint": 339,
+   "chosen_intersection": 10994,
+   "downstream": {
+    "changed_finalP_clusters": 1043,
+    "affected_unique_SP_segments": 3935,
+    "affected_unique_faces": 308
+   }
+  }
+ },
+ "interpretation": {
+  "production_survivor_is_mostly_intersection_member": true,
+  "stable_rule_cannot_be_finalized": true,
+  "reason": "intersection identity is unresolved, so token/coordinate rules cannot be proven semantically correct; endpoint-first may change 483-ish endpoint/anchor behavior and all changed coordinates alter downstream P/SP/faces."
+ },
+ "conclusion": "Survivor priority must be defined from proven canonical identities; current production survivor is path-dependent and mostly an intersection member; candidate deterministic rules change many final-P clusters, and cannot be approved until intersection/cluster identity is resolved."
+}

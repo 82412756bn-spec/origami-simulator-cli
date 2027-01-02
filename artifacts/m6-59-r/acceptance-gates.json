@@ -1,0 +1,123 @@
+{
+ "phase": "M6-59-R",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusion": "EVIDENCE_PARTIALLY_CLOSED",
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "108 causal unknown fully audited",
+   "pass": true,
+   "detail": {
+    "independent_geometry_evidence_confirmed": 108
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "48 shared cause mechanism audited with explicit root-cause evidence",
+   "pass": true,
+   "detail": {
+    "independent_observation_confirmed": 48
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "14 derived geometry chains traceable",
+   "pass": true,
+   "detail": {
+    "derived": 14,
+    "independent_exact": 14
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "two topology pending audited with independent conclusion",
+   "pass": true,
+   "detail": {
+    "pending": 2,
+    "certificate": "R4-CERT-183-233",
+    "cells": 28
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "Oracle contract forbids FaceHealth as geometry truth",
+   "pass": true,
+   "detail": [
+    "FaceHealth validity labels as geometry truth",
+    "policy decisions",
+    "quarantine labels",
+    "cell status as overlap proof"
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "exact/sampling/derived/shared/unknown strictly distinguished",
+   "pass": true,
+   "detail": {
+    "unit": 8,
+    "property": 12
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "independent auditor tests all pass",
+   "pass": true,
+   "detail": {
+    "replay_r1": {
+     "total": 108,
+     "independent": 108,
+     "mismatch": 0
+    },
+    "replay_r2": {
+     "total": 48,
+     "independent_observation": 48,
+     "shared_cause": 0,
+     "mismatch": 0
+    },
+    "replay_r3": {
+     "total": 14,
+     "derived": 14,
+     "independent_false": 14,
+     "mismatch": 0
+    },
+    "replay_r4": {
+     "total": 2,
+     "pending_retained": 2,
+     "certificate_present": 2
+    }
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "no existing policy decision changed",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "production baseline and frozen artifacts unchanged",
+   "pass": true,
+   "detail": {
+    "hash_changes": [],
+    "frozen_files": 268
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "unresolved explicitly recorded; no count reduction used as success criterion",
+   "pass": true,
+   "detail": {
+    "oracle_gaps": 5,
+    "pending_retained": 2,
+    "policy_note": "no decision changed"
+   }
+  }
+ ]
+}

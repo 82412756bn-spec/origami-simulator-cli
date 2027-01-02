@@ -1,0 +1,47 @@
+{
+ "phase": "A1E-U02-VERIFICATION",
+ "status": "READ_ONLY_PROTOCOL_COMPATIBILITY_AUDIT",
+ "note": "No Adapter implementation or protocol behavior change; current compatibility constraints preserved.",
+ "protocols": [
+  {
+   "protocol": "CLI",
+   "legacy_behavior": "exitCode 0/nonzero; stdout/stderr text or command-specific --json; deliver videoError exitCode=1 with artifacts; generate warning text with exit0; pipeline FAIL exit1",
+   "partial_error_representable_without_change": false,
+   "candidate_revised_rule_mapping": "internal Result can mark partial + diagnostics; legacy CLI still uses existing exitCode/output; no new visible envelope by default",
+   "compatibility_risk": "cannot expose partial vs failed via exitCode alone; existing deliver videoError behavior is legacy debt/partial example",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "REST",
+   "legacy_behavior": "HTTP 200 + ok:true + exitCode (may nonzero/-1); 400/404/500 error bodies; no operation/partial status",
+   "partial_error_representable_without_change": false,
+   "candidate_revised_rule_mapping": "internal result may carry partial/error; legacy response must preserve ok:true/exitCode/HTTP; new fields require versioned API",
+   "compatibility_risk": "legacy ok:true cannot represent operation failure/partial; changing HTTP status would break clients; outputFile path debt remains",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "MCP",
+   "legacy_behavior": "JSON-RPC error / content text JSON with exitCode / isError=(exitCode!==0); no partial/diagnostics",
+   "partial_error_representable_without_change": false,
+   "candidate_revised_rule_mapping": "internal partial/error maps to future structuredContent/text only under approval; preserve isError/text",
+   "compatibility_risk": "isError is one boolean; cannot distinguish partial/localized/primary; no new tool expansion",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "protocol": "WebSocket",
+   "legacy_behavior": "ack/frame/done/error; done=frame loop end; abort no terminal done; error message only",
+   "partial_error_representable_without_change": false,
+   "candidate_revised_rule_mapping": "streaming session events separate; terminal status/error code only future version; do not force one-shot Result",
+   "compatibility_risk": "no way to represent partial/business failure currently; changing message types would break WS clients",
+   "evidence_status": "VERIFIED"
+  }
+ ],
+ "summary": {
+  "protocols_checked": 4,
+  "no_protocol_changes_required_by_audit": true,
+  "any_protocol_represents_partial_error_losslessly_without_change": false,
+  "adapter_mapping_required_for_all": true,
+  "candidate_revised_rule_can_be_internal_only": true,
+  "legacy_behavior_must_be_preserved": true
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AJ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 every multi-token cluster exactly one primary classification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 every multi-token cluster exactly one merge eligibility",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 classification counts sum equals clusters",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 merge counts sum equals clusters",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 exact vs non-exact split recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 multi-line token clusters fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 non-exact spread fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 same-event only endpoint same EV vertex",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 multiple coincident requires topology proof",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 coincident category exists",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 same-event merge only identity-level",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 survivor policy not solved by AJ",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 approval status fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-AI frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 deterministic classification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

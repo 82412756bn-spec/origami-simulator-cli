@@ -1,0 +1,43 @@
+{
+ "phase": "M6-59-O/O4-root-cause",
+ "root_cause_tag_counts": {
+  "self_intersect": 67156,
+  "sliver": 2841,
+  "zero_area": 3689
+ },
+ "multiple_root_cause_tags": 849,
+ "label_template_count": 48,
+ "label_templates": {
+  "premise_invalid + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 44784,
+  "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 14330,
+  "premise_needs_review_ambiguous + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 4169,
+  "premise_needs_review_strict_inside + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 2058,
+  "required_pair_quarantine:zero-area-face": 1704,
+  "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 1432,
+  "premise_invalid + required_pair_quarantine:zero-area-face": 1039,
+  "premise_invalid + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 668,
+  "premise_invalid + required_pair_quarantine:ambiguous + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 443,
+  "premise_invalid + required_pair_quarantine:degenerate-contact + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 325,
+  "premise_invalid + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact) + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 320,
+  "premise_needs_review_strict_inside + required_pair_quarantine:zero-area-face": 245,
+  "premise_invalid + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous) + required_pair_quarantine:zero-area-face": 227,
+  "premise_invalid + required_pair_quarantine:ambiguous + required_pair_quarantine:zero-area-face": 190,
+  "premise_needs_review_strict_inside + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 145,
+  "premise_needs_review_ambiguous + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact) + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 137,
+  "premise_invalid + required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint) + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 97,
+  "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous) + required_pair_quarantine:zero-area-face": 68,
+  "required_pair_quarantine:ambiguous + required_pair_quarantine:zero-area-face": 67,
+  "premise_needs_review_ambiguous + required_pair_quarantine:ambiguous + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 51,
+  "premise_needs_review_ambiguous + premise_needs_review_strict_inside + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 33,
+  "premise_needs_review_ambiguous + required_pair_quarantine:degenerate-contact + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 32,
+  "premise_needs_review_ambiguous + required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous) + required_pair_quarantine:zero-area-face": 32,
+  "required_pair_quarantine:boundary-touch + required_pair_quarantine:zero-area-face": 32,
+  "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact) + required_pair_quarantine:zero-area-face": 29,
+  "premise_needs_review_strict_inside + required_pair_quarantine:ambiguous + required_pair_quarantine:zero-area-face": 28,
+  "premise_invalid + required_pair_quarantine:ambiguous + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 26,
+  "premise_invalid + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact) + required_pair_quarantine:zero-area-face": 22,
+  "premise_invalid + required_pair_quarantine:degenerate-contact + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 19,
+  "required_pair_quarantine:ambiguous + required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 13
+ },
+ "note": "quarantine_count is policy isolation result, NOT geometry error count; root cause tag duplicates reported separately"
+}

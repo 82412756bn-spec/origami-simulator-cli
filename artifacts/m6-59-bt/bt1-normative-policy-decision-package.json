@@ -1,0 +1,306 @@
+{
+ "phase": "M6-59-BT/BT1",
+ "package_for": "project policy owner",
+ "agent_decision": null,
+ "decisions_required_count": 11,
+ "decisions": [
+  {
+   "id": "D01",
+   "requirement": "RS-01",
+   "decision": "equivalence relation contract",
+   "options": [
+    "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+    "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+    "EXACT_IDENTITY_ONLY",
+    "OWNER_DEFINED_HYBRID"
+   ],
+   "evidence_available": [
+    "AP/AX point_comp non-transitive",
+    "BQ/BR raw geometry vs sweep context",
+    "BS classified geometry"
+   ],
+   "evidence_missing": [
+    "normative equivalence rule",
+    "tolerance owner/meaning"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D02",
+   "requirement": "RS-02",
+   "decision": "grouping scope / identity class",
+   "options": [
+    "EVENT_LOCAL_ACTIVE_SET",
+    "COMPONENT_LEVEL",
+    "CANONICAL_TOPOLOGY_VERTEX",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BC identity graph 22 identities/9 components",
+    "BD provenance coherence mixed/graph-only",
+    "BJ/BL boundary closure"
+   ],
+   "evidence_missing": [
+    "identity semantics for grouping",
+    "topology equivalence criteria"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D03",
+   "requirement": "RS-03",
+   "decision": "representative identity semantics",
+   "options": [
+    "COORDINATE_POINT",
+    "ENDPOINT_PROVENANCE",
+    "INTERSECTION_PROVENANCE",
+    "TOPOLOGY_BOUNDARY_VERTEX"
+   ],
+   "evidence_available": [
+    "BB 86/86 distinct creation identities",
+    "26/29 endpoint survivors non-target line",
+    "BM 86/86 NO_PROVEN_SEMANTIC_WINNER"
+   ],
+   "evidence_missing": [
+    "owner policy choice",
+    "independent correctness criterion"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D04",
+   "requirement": "RS-04",
+   "decision": "tie-break / canonical ordering rule",
+   "options": [
+    "CURRENT_FIRST_AVL_PATH",
+    "STABLE_COORDINATE_KEY",
+    "PROVENANCE_PRIORITY",
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BN no normative Defox policy",
+    "BR/BS C4 fixture-only contract",
+    "BP C1-C7 hypothetical outputs"
+   ],
+   "evidence_missing": [
+    "normative tie-break rule",
+    "canonical key definition"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D05",
+   "requirement": "RS-05",
+   "decision": "insertion-order / AVL tree-shape invariance requirement",
+   "options": [
+    "FIXED_PRODUCTION_ORDER_ONLY",
+    "PERMUTATION_INVARIANT",
+    "TREE_SHAPE_INVARIANT_AND_PERMUTATION_INVARIANT"
+   ],
+   "evidence_available": [
+    "AQ fixed path survivor86",
+    "AR alt tree z86",
+    "AU persistent P changed11"
+   ],
+   "evidence_missing": [
+    "required invariance level",
+    "acceptance test definition"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D06",
+   "requirement": "RS-06",
+   "decision": "downstream invariants and acceptance layers",
+   "options": [
+    "P_SP_SE_EXACT_ONLY",
+    "PLUS_SF_MULTISET_AND_FACE_CELL_MEMBERSHIP",
+    "PLUS_CELL_POLYGON_GEOMETRY_AND_CONVEXITY",
+    "ALL_DOWNSTREAM"
+   ],
+   "evidence_available": [
+    "AS unchanged86",
+    "AU P changed11",
+    "AV/AW/AX cell geometry 3 cells/20 area/convex2",
+    "BF/BG/BH/BI SF/CP occurrence audit"
+   ],
+   "evidence_missing": [
+    "which layers are normative acceptance",
+    "threshold/validity criteria"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D07",
+   "requirement": "RS-07/10",
+   "decision": "independent semantic oracle and correctness labels",
+   "options": [
+    "OWNER_DEFINED_ORACLE_RULES_WITH_EXPECTED_LABELS",
+    "GEOMETRY_ORACLE_ONLY",
+    "TOPOLOGY_ORACLE_ONLY",
+    "COMBINED_GEOMETRY_AND_TOPOLOGY_ORACLE"
+   ],
+   "evidence_available": [
+    "BR/BS exact-x/support/finite geometry independent repro",
+    "BP/BS C1-C7 metamorphic harness"
+   ],
+   "evidence_missing": [
+    "accepted policy semantics",
+    "expected correctness labels",
+    "oracle implementation/spec"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D08",
+   "requirement": "RS-08",
+   "decision": "ambiguity / failure handling policy",
+   "options": [
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "QUARANTINE_PENDING_POLICY",
+    "MERGE_BY_CANONICAL_POLICY",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BL unresolved/boundary closure",
+    "BM no winner",
+    "BP C6 AMBIGUOUS86 hypothetical"
+   ],
+   "evidence_missing": [
+    "operational handling and downstream ambiguity propagation contract"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D09",
+   "requirement": "RS-09",
+   "decision": "provenance and observability required fields",
+   "options": [
+    "CREATION_ID_SEQ_PHASE_SOURCE_LINES",
+    "PLUS_FINAL_P_BOUNDARY_SIGNATURE",
+    "PLUS_SF_MULTISET_AND_CP_OCCURRENCE_PROVENANCE"
+   ],
+   "evidence_available": [
+    "BB/BC/BD identity provenance",
+    "BF/BG/BH/BI/BJ boundary provenance",
+    "BS full-field manifest49"
+   ],
+   "evidence_missing": [
+    "required fields for policy acceptance and audit"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D10",
+   "requirement": "RS-11",
+   "decision": "governance / policy owner / versioning / approval",
+   "options": [
+    "PROJECT_POLICY_OWNER_SIGNOFF",
+    "MULTI_REVIEWER_SIGNOFF",
+    "OTHER_GOVERNANCE"
+   ],
+   "evidence_available": [
+    "BN no repo policy owner",
+    "BO governance missing",
+    "BT evidence package"
+   ],
+   "evidence_missing": [
+    "assigned owner",
+    "versioning/approval authority"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  },
+  {
+   "id": "D11",
+   "requirement": "RS-12",
+   "decision": "migration / rollback / performance acceptance",
+   "options": [
+    "BASELINE_149_R4_V144_CORE_BF_P3_PLUS_ROLLBACK",
+    "ADDITIONAL_PERF_AND_DATA_MIGRATION_PLAN",
+    "OWNER_DEFINED_MIGRATION_POLICY"
+   ],
+   "evidence_available": [
+    "BM/BS regression baselines",
+    "existing 149/R4/V144/core_BF/P3"
+   ],
+   "evidence_missing": [
+    "policy migration/rollback plan",
+    "performance/data migration acceptance"
+   ],
+   "decision_owner_required": "project policy owner",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "agent_default": null,
+   "agent_choice": null
+  }
+ ],
+ "candidate_semantics_available": [
+  {
+   "id": "C1",
+   "name": "KEEP_FIRST_PATH_SURVIVOR",
+   "status": "IMPLEMENTATION_BEHAVIOR_NOT_NORMATIVE_POLICY"
+  },
+  {
+   "id": "C2",
+   "name": "CANONICAL_TRANSITIVE_CLUSTER_REPRESENTATIVE",
+   "status": "CANDIDATE_UNVALIDATED_REQUIRES_EQUIVALENCE_CONTRACT"
+  },
+  {
+   "id": "C3",
+   "name": "PROVENANCE_PRIORITY_ENDPOINT_OR_INTERSECTION",
+   "status": "CANDIDATE_UNVALIDATED_NO_SEMANTIC_WINNER"
+  },
+  {
+   "id": "C4",
+   "name": "NEAREST_EXACT_INTERSECTION",
+   "status": "CANDIDATE_UNVALIDATED_MIXED_EVIDENCE"
+  },
+  {
+   "id": "C5",
+   "name": "STABLE_CANONICAL_COORDINATE_KEY",
+   "status": "CANDIDATE_UNVALIDATED_ARBITRARY_KEY_RISK"
+  },
+  {
+   "id": "C6",
+   "name": "FAIL_CLOSED_AMBIGUOUS_RETAIN_BOTH",
+   "status": "SAFE_FAIL_CLOSED_CANDIDATE_NOT_WINNER"
+  },
+  {
+   "id": "C7",
+   "name": "TOPOLOGY_BOUNDARY_PRESERVING_REPRESENTATIVE",
+   "status": "UNAVAILABLE_NO_BOUNDARY_CORRESPONDENCE"
+  }
+ ],
+ "candidate_approved_count": 0,
+ "note": "BT presents options/evidence only; it does not choose a semantic rule or candidate."
+}

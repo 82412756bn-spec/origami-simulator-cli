@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-BB/BB4",
+ "proven": [
+  "86/86 survivor and z provenance entries found by exact node id; target event replay matches AF2 survivor/vertex",
+  "86/86 pairs have distinct ids and distinct creation sequences",
+  "phase pairs: line_endpoint->intersection 29, intersection->intersection 53, intersection->line_endpoint 4",
+  "26/29 line-endpoint survivors come from a source line not in target source_line_ids, while z intersection in those cases matches target lines 29/29",
+  "40/86 creation source-line sets differ; 46 share same line set but distinct creation events",
+  "final P: survivor present33 / z42; per-event both22 with 0 same P; survivor-only11 / z-only20 / neither33",
+  "survivor endpoint identity vs intersection identity is a real provenance distinction, not just coordinate proximity"
+ ],
+ "not_proven": [
+  "which construction identity is semantically correct",
+  "whether endpoint identity should have priority over intersection identity",
+  "canonical/topological identity policy",
+  "production output corruption or production fix"
+ ],
+ "boundary": "BB establishes provenance chains and distinct identities for 86/86 survivor/z pairs; it does not select a semantic winner or approve a production fix.",
+ "approval_status": "SURVIVOR_Z_INDEPENDENT_TRACEABLE_PROVENANCE_86_OF_86_DISTINCT_CREATION_IDENTITIES_NO_SEMANTIC_WINNER_NO_PRODUCTION_FIX_APPROVED"
+}

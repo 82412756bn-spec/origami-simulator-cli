@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BQ/BQ4",
+ "circular_validation_checks": {
+  "no_winner_correct_approved_in_fixture": true,
+  "no_winner_candidate": true,
+  "no_candidate_approved": true,
+  "no_boundary_topology_claim": true,
+  "no_semantic_oracle_claimed": true
+ },
+ "findings": [
+  "Fixture geometry support-line and finite-segment labels are independently reproducible from raw c.L (86/86) despite being copied from AY/AZ.",
+  "Exact intersection x / exact-x secondary classes are copied from frozen sweep-support context and are NOT independently reproducible from raw original-L line pairs (0/86 exact, 4/86 class).",
+  "C4 adapter uses frozen AY3 deeper derived flags rather than declared raw fixture fields; this is a hidden derived-input dependency, not a winner-label dependency.",
+  "Execution/provenance/boundary features are frozen observation references; they are not raw geometry recomputations and must remain tagged as such.",
+  "No circular winner validation detected: no fixture/adapter reads correct/winner/approved; but exact-x layer and C4 dependency must be refactored before claiming policy-neutral independence."
+ ],
+ "boundary": "BQ does not declare BP invalid as a discussion harness; it identifies which layers are independently reproducible and which depend on frozen sweep/derived inputs. No production change or winner.",
+ "approval_status": "FIXTURE_INDEPENDENCE_PARTIAL_RAW_GEOMETRY_REPRODUCIBLE_EXACT_X_DEPENDENCY_AND_C4_DERIVED_INPUT_FOUND_NO_PRODUCTION_FIX_APPROVED"
+}

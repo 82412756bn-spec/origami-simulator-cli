@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-P/P1",
+ "spec_version": "precedence-spec-v1",
+ "gaps": [
+  {
+   "gap_id": "P1-A",
+   "combination": "topology pending + FaceHealth invalid",
+   "status": "unresolved",
+   "evidence_refs": [
+    "o2-precedence-counterexamples.jsonl case4",
+    "n2-conflict-resolution-report.md",
+    "n3-unresolved-semantics-contract.json"
+   ],
+   "evidence_counts": {
+    "actual_constraints_topology_and_facehealth": 0,
+    "topology_pending_only": 2,
+    "facehealth_only": 72783
+   },
+   "analysis": {
+    "topology_pending": "topology cannot support variable/cell; defer protects topology incomplete",
+    "facehealth_invalid": "independent health quarantine basis",
+    "both_can_coexist": true,
+    "protection": "defer protects topology uncertainty; quarantine protects FaceHealth; both semantics can be recorded as primary decision + secondary status",
+    "fixed_priority_approved": false,
+    "reason": "N2/N1 do not define defer vs quarantine precedence; explicit precedence was implementation convention only"
+   },
+   "missing_evidence": [
+    "policy decision on primary action for topology+health dual condition",
+    "definition of secondary status contract"
+   ],
+   "forbidden_transitions": [
+    "do not silently turn defer into quarantine or quarantine into defer without approved policy",
+    "never upgrade to admit"
+   ],
+   "required_followup": [
+    "policy review of dual-status semantics",
+    "topology evidence contract"
+   ]
+  },
+  {
+   "gap_id": "P1-B",
+   "combination": "independent geometry non-positive + FaceHealth invalid",
+   "status": "unresolved",
+   "evidence_refs": [
+    "o2-precedence-counterexamples.jsonl case5",
+    "n2-conflict-resolution-report.md",
+    "m3-causal-summary.json"
+   ],
+   "evidence_counts": {
+    "actual_constraints_independent_geometry_and_facehealth": 170,
+    "independent_geometry_only": 2191,
+    "facehealth_only": 72783
+   },
+   "analysis": {
+    "geometry_independent_proof": "exact geometry non-positive independent of FaceHealth can support reject",
+    "facehealth_invalid": "supports quarantine",
+    "conflict": "reject (geometry fact false) vs quarantine (health risk) are different semantics; no N2 explicit priority",
+    "need_separation": "keep geometry fact, FaceHealth state, and final policy action separate; primary+secondary status recommended",
+    "fixed_priority_approved": false,
+    "reason": "N2 B/C/D/E/F address FaceHealth-derived cases, not independent geometry+FaceHealth conflict"
+   },
+   "missing_evidence": [
+    "approved precedence between independent geometry reject and FaceHealth quarantine",
+    "policy for dual-status reporting"
+   ],
+   "forbidden_transitions": [
+    "do not treat FaceHealth invalid as proof geometry false",
+    "do not silently turn independent geometry reject into quarantine",
+    "never upgrade to admit"
+   ],
+   "required_followup": [
+    "policy review of reject vs quarantine conflict",
+    "explicit dual-status policy"
+   ]
+  }
+ ],
+ "approved_changes": [],
+ "stage_conclusion": "SPEC_PARTIALLY_CLOSED",
+ "note": "Both precedence gaps remain unresolved/insufficient_evidence; no implementation convention is promoted to approved spec; O baseline decisions preserved."
+}

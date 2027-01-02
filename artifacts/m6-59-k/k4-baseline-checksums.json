@@ -1,0 +1,29 @@
+{
+ "phase": "M6-59-K/K4-checksums",
+ "cases": {
+  "SimpleFolds_brochurefold.fold": {
+   "checksum_1": "4a70401239707a3ea9017eb1f1d482f7f57861098d93e3fab7230d848dcf14ad",
+   "checksum_2": "4a70401239707a3ea9017eb1f1d482f7f57861098d93e3fab7230d848dcf14ad",
+   "equal": true,
+   "solver_status": "solved",
+   "accepted_constraints": 13,
+   "eligible_triples": 56
+  },
+  "SimpleFolds_mapfold.fold": {
+   "checksum_1": "fde108794f26b7c352856e95001dc7f363d0d7f6d731588a003521bf2634ee2e",
+   "checksum_2": "fde108794f26b7c352856e95001dc7f363d0d7f6d731588a003521bf2634ee2e",
+   "equal": true,
+   "solver_status": "solved",
+   "accepted_constraints": 13,
+   "eligible_triples": 56
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "checksum_1": "9a3029acf9c7653f22e84f1ed222fc4a35b8e46f83c3ab7823233cf89354a71f",
+   "checksum_2": "9a3029acf9c7653f22e84f1ed222fc4a35b8e46f83c3ab7823233cf89354a71f",
+   "equal": true,
+   "solver_status": "solved",
+   "accepted_constraints": 6,
+   "eligible_triples": 30
+  }
+ }
+}

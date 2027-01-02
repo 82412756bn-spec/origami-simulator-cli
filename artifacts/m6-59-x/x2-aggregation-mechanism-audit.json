@@ -1,0 +1,363 @@
+{
+ "phase": "M6-59-X/X2",
+ "eps_i": 22,
+ "eps_derived": 3.079568280461125e-8,
+ "production_planarize_source": "src/solver/defox/conversion.js L_2_V_EV_EL / L_eps_2_V_EV_EL",
+ "source_lines": {
+  "point_comparator_eps": "35-39",
+  "Q_endpoint_snapping": "55-75",
+  "on_line_eps_dist": "88-93",
+  "SL_line_overlap_merge": "150-174",
+  "redundant_SP_X_map_combine": "221-233"
+ },
+ "mechanism": "eps-quantized endpoint canonicalization in Q + on_line(eps) inclusion + SL merge + redundant SP combine by snapped P pair",
+ "rows": [
+  {
+   "seg": 3455,
+   "SP_length": 0.09697830420238467,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 1.8189894035458565e-12,
+   "distinct_original_EV_endpoints": 3,
+   "source_edge_ids": [
+    76,
+    77
+   ],
+   "source_EF_faces": [
+    [
+     1,
+     26
+    ],
+    [
+     1,
+     58
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 3958,
+   "SP_length": 0.000005484726066759391,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 4.75541374586294e-9,
+   "distinct_original_EV_endpoints": 4,
+   "source_edge_ids": [
+    26,
+    35
+   ],
+   "source_EF_faces": [
+    [
+     8
+    ],
+    [
+     57,
+     47
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 3959,
+   "SP_length": 0.0000016935941998683242,
+   "SE_count": 3,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 6.885902052219786e-10,
+   "distinct_original_EV_endpoints": 6,
+   "source_edge_ids": [
+    0,
+    31,
+    37
+   ],
+   "source_EF_faces": [
+    [
+     15
+    ],
+    [
+     55,
+     51
+    ],
+    [
+     29,
+     57
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 5842,
+   "SP_length": 0.000001154270780418183,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 1.992445302383228e-9,
+   "distinct_original_EV_endpoints": 3,
+   "source_edge_ids": [
+    85,
+    86
+   ],
+   "source_EF_faces": [
+    [
+     0,
+     32
+    ],
+    [
+     63,
+     14
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 8645,
+   "SP_length": 2.583339735272787e-7,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 5.082895668832505e-10,
+   "distinct_original_EV_endpoints": 4,
+   "source_edge_ids": [
+    188,
+    206
+   ],
+   "source_EF_faces": [
+    [
+     29,
+     34
+    ],
+    [
+     93,
+     39
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 17403,
+   "SP_length": 3.6197067056845726e-8,
+   "SE_count": 6,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 2.5767347421815797e-8,
+   "distinct_original_EV_endpoints": 8,
+   "source_edge_ids": [
+    56,
+    58,
+    60,
+    62,
+    154,
+    160
+   ],
+   "source_EF_faces": [
+    [
+     61,
+     46
+    ],
+    [
+     24,
+     61
+    ],
+    [
+     64,
+     45
+    ],
+    [
+     27,
+     64
+    ],
+    [
+     45,
+     36
+    ],
+    [
+     46,
+     40
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 21897,
+   "SP_length": 3.9659394220991436e-8,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 9.742874704207697e-10,
+   "distinct_original_EV_endpoints": 4,
+   "source_edge_ids": [
+    174,
+    214
+   ],
+   "source_EF_faces": [
+    [
+     28,
+     37
+    ],
+    [
+     34,
+     101
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 22217,
+   "SP_length": 5.682451516615951e-8,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 7.147494290398208e-11,
+   "distinct_original_EV_endpoints": 3,
+   "source_edge_ids": [
+    129,
+    250
+   ],
+   "source_EF_faces": [
+    [
+     102,
+     104
+    ],
+    [
+     104,
+     26
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 22224,
+   "SP_length": 1.4612488370561303e-7,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 2.3646862246096134e-11,
+   "distinct_original_EV_endpoints": 3,
+   "source_edge_ids": [
+    77,
+    78
+   ],
+   "source_EF_faces": [
+    [
+     1,
+     58
+    ],
+    [
+     7,
+     48
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 22225,
+   "SP_length": 3.1535822240135364e-8,
+   "SE_count": 3,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": true,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 2.7297154651887007e-8,
+   "distinct_original_EV_endpoints": 4,
+   "source_edge_ids": [
+    73,
+    77,
+    78
+   ],
+   "source_EF_faces": [
+    [
+     58,
+     48
+    ],
+    [
+     1,
+     58
+    ],
+    [
+     7,
+     48
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  },
+  {
+   "seg": 22459,
+   "SP_length": 0.0000031708121471392818,
+   "SE_count": 2,
+   "union_EF_matches_SF_unique": true,
+   "duplicate_face_incidence": false,
+   "max_perpendicular_distance_of_SP_endpoints_to_SE_lines": 2.249992286656412e-9,
+   "distinct_original_EV_endpoints": 3,
+   "source_edge_ids": [
+    2,
+    3
+   ],
+   "source_EF_faces": [
+    [
+     1
+    ],
+    [
+     7
+    ]
+   ],
+   "mechanism": "eps_snapped_segment_shared_by_multiple_original_lines",
+   "provenance_loss_markers": {
+    "snap_cluster_mapping_stored": false,
+    "per_line_interval_stored": false,
+    "raw_intersection_candidates_stored": false
+   }
+  }
+ ],
+ "all_share_multiple_original_lines": true,
+ "all_union_match": true
+}

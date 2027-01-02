@@ -1,0 +1,142 @@
+{
+ "phase": "M6-59-BK/negative",
+ "total": 9,
+ "passed": 9,
+ "checks": [
+  {
+   "name": "N1 shared SP alone not full correspondence",
+   "pass": true,
+   "detail": [
+    {
+     "comp": 1,
+     "full": false
+    },
+    {
+     "comp": 4,
+     "full": false
+    }
+   ]
+  },
+  {
+   "name": "N2 shared cell/wedge by cell not full wedge triple equality",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 unordered neighbor set not substituted for ordered cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 shared FC reachability not boundary correspondence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 comp3/9 missing P not filled",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "a": 62,
+     "b": 2272
+    },
+    {
+     "component": 1,
+     "a": 62,
+     "b": 3456
+    },
+    {
+     "component": 1,
+     "a": 2272,
+     "b": 3456
+    },
+    {
+     "component": 1,
+     "a": 2272,
+     "b": 7628
+    },
+    {
+     "component": 1,
+     "a": 3456,
+     "b": 7628
+    },
+    {
+     "component": 2,
+     "a": 2599,
+     "b": 3034
+    },
+    {
+     "component": 2,
+     "a": 2599,
+     "b": 3775
+    },
+    {
+     "component": 2,
+     "a": 3034,
+     "b": 3775
+    },
+    {
+     "component": 3,
+     "a": 427,
+     "b": 6011
+    },
+    {
+     "component": 5,
+     "a": 602,
+     "b": 1789
+    },
+    {
+     "component": 5,
+     "a": 602,
+     "b": 2372
+    },
+    {
+     "component": 5,
+     "a": 1789,
+     "b": 2372
+    },
+    {
+     "component": 6,
+     "a": 2742,
+     "b": 3836
+    },
+    {
+     "component": 7,
+     "a": 2627,
+     "b": 5097
+    },
+    {
+     "component": 8,
+     "a": 850,
+     "b": 1839
+    },
+    {
+     "component": 9,
+     "a": 97,
+     "b": 11764
+    }
+   ]
+  },
+  {
+   "name": "N6 shared face count not boundary mapping",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N7 cycle length difference rejects full iso",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N8 shared SE lines only via shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N9 shared SF multiplicities equal on shared SP",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

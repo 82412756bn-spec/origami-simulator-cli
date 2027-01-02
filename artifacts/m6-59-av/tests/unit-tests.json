@@ -1,0 +1,173 @@
+{
+ "phase": "M6-59-AV/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 11 candidate runs",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "U2 all P diff index1959 single",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 P max distance exact",
+   "pass": true,
+   "detail": 7.667352498812746e-8
+  },
+  {
+   "name": "U4 4 unique candidate coords / none in prod P",
+   "pass": true,
+   "detail": {
+    "unique": 4,
+    "inProd": 0
+   }
+  },
+  {
+   "name": "U5 SP/SE equal 11",
+   "pass": true,
+   "detail": {
+    "sp": 11,
+    "se": 11
+   }
+  },
+  {
+   "name": "U6 SF map equal 11",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "U7 CP/SC equal 11",
+   "pass": true,
+   "detail": {
+    "cp": 11,
+    "sc": 11
+   }
+  },
+  {
+   "name": "U8 CF/FC equal 11",
+   "pass": true,
+   "detail": {
+    "cf": 11,
+    "fc": 11
+   }
+  },
+  {
+   "name": "U9 BF/BFcell equal 11",
+   "pass": true,
+   "detail": {
+    "bf": 11,
+    "bfcell": 11
+   }
+  },
+  {
+   "name": "U10 cellPoly diff 3 per run total33",
+   "pass": true,
+   "detail": {
+    "per": [
+     3
+    ],
+    "total": 33
+   }
+  },
+  {
+   "name": "U11 cellPoly indices same [9319,10470,11144]",
+   "pass": true,
+   "detail": [
+    "[9319,10470,11144]"
+   ]
+  },
+  {
+   "name": "U12 cellArea diff total20 / dist10x2+1x0",
+   "pass": true,
+   "detail": {
+    "0": 1,
+    "2": 10
+   }
+  },
+  {
+   "name": "U13 max area delta 7.45e-9",
+   "pass": true,
+   "detail": 7.450580596923828e-9
+  },
+  {
+   "name": "U14 incident SP3 SE[26,35] faces[8,47,57] cells550 all",
+   "pass": true,
+   "detail": {
+    "sp": [
+     3
+    ],
+    "se": [
+     "[26,35]"
+    ],
+    "faces": [
+     "[8,47,57]"
+    ],
+    "cells": [
+     550
+    ]
+   }
+  },
+  {
+   "name": "U15 index not identity boundary recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 boundary no production fix",
+   "pass": true,
+   "detail": "CANDIDATE_P_CHANGE_PROPAGATES_TO_3_CELL_POLYGONS_20_CELL_AREAS_TOPOLOGY_MEMBERSHIP_UNCHANGED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U17 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U18 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 G-AU frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U20 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U21 all 11 seq list",
+   "pass": true,
+   "detail": [
+    1858,
+    2054,
+    2746,
+    3446,
+    3451,
+    3516,
+    3537,
+    4245,
+    4334,
+    4365,
+    4434
+   ]
+  },
+  {
+   "name": "U22 cell area diff includes 0 case seq4245",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-AR/AR2",
+ "events_total": 86,
+ "events_with_valid_different_tree": 86,
+ "events_with_z_hit": 86,
+ "events_with_nonbase_z_hit": 86,
+ "events_with_any_target_change": 86,
+ "active_size_match_all": true,
+ "production_iter_set_exact_all": true,
+ "active_identity_set_preserved_all_valid": true,
+ "totals": {
+  "valid_exact_set": 1978,
+  "valid_different_tree": 1978,
+  "z_hit": 868,
+  "nonbase_z_hit": 850,
+  "changed_target": 877,
+  "survivor": 1101,
+  "new_vertex": 9,
+  "other_existing": 0,
+  "collision_orders": 0
+ },
+ "z_hit_orders_per_event": {
+  "z_hit_orders_per_event_min": 3,
+  "z_hit_orders_per_event_max": 19,
+  "nonbase_z_hit_orders_min": 3,
+  "nonbase_z_hit_orders_max": 18
+ },
+ "note_on_changed_targets": "changed_target = competing z hit + NEW_VERTEX + other existing target; z hits are separated from NEW_VERTEX/other",
+ "conclusion": "For 86/86 AF fixed-order merge decisions, there exists an alternative production AVL construction order preserving the exact active node identity set and using the same comparator/pending event that returns the competing z instead of the original survivor. This proves merge-target sensitivity to AVL tree shape; it does not prove which target is semantically correct or that final P/SP/SE/face/cell outputs change."
+}

@@ -1,0 +1,64 @@
+{
+ "phase": "M6-59-K/K5-rules",
+ "version": "rule-catalog-v1",
+ "rules": [
+  {
+   "rule_id": "PE-ADM-01",
+   "version": 1,
+   "condition": "v_state=core_BF for all required pairs AND pair in BI AND premise=valid AND FaceHealth=valid AND geometry relation=positive-area-overlap proof=exact AND not eps_sensitive AND no ambiguous",
+   "decision": "admit",
+   "note": "admission candidate; not direct production admission"
+  },
+  {
+   "rule_id": "PE-REJ-01",
+   "version": 1,
+   "condition": "constraint premise invalid (ExF edge-face endpoint/collinear/no-intersection or type premise mismatch; ExE non-collinear/non-unique; self-pair)",
+   "decision": "reject"
+  },
+  {
+   "rule_id": "PE-REJ-02",
+   "version": 1,
+   "condition": "required pair geometry relation exact non-positive (disjoint/degenerate-contact/boundary-touch/zero-area) OR required pair not core_BF",
+   "decision": "reject"
+  },
+  {
+   "rule_id": "PE-REV-01",
+   "version": 1,
+   "condition": "required pair relation ambiguous / sampling-estimate / eps-sensitive premise",
+   "decision": "review_required"
+  },
+  {
+   "rule_id": "PE-REV-02",
+   "version": 1,
+   "condition": "premise strict-inside or not-yet-approved semantic class",
+   "decision": "review_required"
+  },
+  {
+   "rule_id": "PE-QUA-01",
+   "version": 1,
+   "condition": "required pair FaceHealth invalid (self-intersecting/degenerate-sliver/folded-area-inconsistent/zero-area/collapsed)",
+   "decision": "quarantine"
+  },
+  {
+   "rule_id": "PE-DEF-01",
+   "version": 1,
+   "condition": "required pair V_topology_pending (no cell support) or variable not admitted due topology",
+   "decision": "defer"
+  },
+  {
+   "rule_id": "PE-REV-99",
+   "version": 1,
+   "condition": "no matching rule",
+   "decision": "review_required",
+   "note": "default never admit"
+  }
+ ],
+ "conflict_resolution": "reject > quarantine > defer > review_required > admit (if multiple match, most restrictive)",
+ "audit_fields": [
+  "rule_id",
+  "rule_version",
+  "inputs_digest",
+  "decision",
+  "reason"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-BW/BW5",
+ "contract_separation_valid": true,
+ "lifecycle_transitions_valid": true,
+ "rejection_checks_valid": true,
+ "tamper_detected": true,
+ "impact_gates_valid": true,
+ "actual_bu_ledger_untouched": true,
+ "real_owner_decisions_written": 0,
+ "approval_status": "GOVERNANCE_CONTRACT_V2_LIFECYCLE_AND_GATE_PROTOTYPE_VALIDATED_REAL_OWNER_DECISIONS_UNTOUCHED_NO_PRODUCTION_FIX_APPROVED"
+}

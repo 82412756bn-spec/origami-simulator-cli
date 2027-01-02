@@ -1,0 +1,566 @@
+{
+ "phase": "M6-59-AP/AP3",
+ "synthetic_ordering_cycle_points": {
+  "points": [
+   {
+    "id": "A",
+    "coord": [
+     -2.5,
+     -0.5
+    ]
+   },
+   {
+    "id": "B",
+    "coord": [
+     -0.5,
+     -1.5
+    ]
+   },
+   {
+    "id": "C",
+    "coord": [
+     1.5,
+     -2.5
+    ]
+   }
+  ],
+  "permutation_analysis": {
+   "permutations": 6,
+   "distinct_outcome_count": 1,
+   "outcomes": [
+    {
+     "group_key": "A|B|C",
+     "count": 6,
+     "sample_order": [
+      "A",
+      "B",
+      "C"
+     ],
+     "groups": [
+      [
+       "A"
+      ],
+      [
+       "B"
+      ],
+      [
+       "C"
+      ]
+     ],
+     "size": 3
+    }
+   ]
+  },
+  "distinct_inorder_outcomes": [
+   "C,A,B",
+   "A,B,C",
+   "B,C,A"
+  ]
+ },
+ "actual_inserted_6_events": {
+  "points": [
+   {
+    "id": "e0",
+    "coord": [
+     8787.675655562782,
+     9344.141043071293
+    ],
+    "event_index": 0,
+    "action": "new_intersection_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e1",
+    "coord": [
+     8787.675655570181,
+     9344.141043070184
+    ],
+    "event_index": 1,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e2",
+    "coord": [
+     8787.675655565741,
+     9344.141043070924
+    ],
+    "event_index": 2,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e3",
+    "coord": [
+     8787.675655601257,
+     9344.141043061674
+    ],
+    "event_index": 3,
+    "action": "new_intersection_vertex",
+    "target_finalP": 11007
+   },
+   {
+    "id": "e4",
+    "coord": [
+     8787.675655596346,
+     9344.141043062566
+    ],
+    "event_index": 4,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11007
+   },
+   {
+    "id": "e5",
+    "coord": [
+     8787.675655599305,
+     9344.141043062566
+    ],
+    "event_index": 5,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11007
+   }
+  ],
+  "production_order_result": {
+   "size": 2,
+   "groups": [
+    [
+     "e0",
+     "e1",
+     "e2"
+    ],
+    [
+     "e3",
+     "e4",
+     "e5"
+    ]
+   ],
+   "items": [
+    "e0",
+    "e3"
+   ],
+   "events": [
+    {
+     "insert": "e0",
+     "merged_into": null
+    },
+    {
+     "insert": "e1",
+     "merged_into": "e0"
+    },
+    {
+     "insert": "e2",
+     "merged_into": "e0"
+    },
+    {
+     "insert": "e3",
+     "merged_into": null
+    },
+    {
+     "insert": "e4",
+     "merged_into": "e3"
+    },
+    {
+     "insert": "e5",
+     "merged_into": "e3"
+    }
+   ]
+  },
+  "permutation_analysis": {
+   "permutations": 720,
+   "distinct_outcome_count": 5,
+   "outcomes": [
+    {
+     "group_key": "e0,e1,e2|e3,e4,e5",
+     "count": 240,
+     "sample_order": [
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "groups": [
+      [
+       "e0",
+       "e1",
+       "e2"
+      ],
+      [
+       "e3",
+       "e4",
+       "e5"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e1,e2,e4,e5|e3",
+     "count": 120,
+     "sample_order": [
+      "e1",
+      "e0",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "groups": [
+      [
+       "e1",
+       "e0",
+       "e2",
+       "e4",
+       "e5"
+      ],
+      [
+       "e3"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e1,e2,e4|e3,e5",
+     "count": 120,
+     "sample_order": [
+      "e2",
+      "e0",
+      "e1",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "groups": [
+      [
+       "e2",
+       "e0",
+       "e1",
+       "e4"
+      ],
+      [
+       "e3",
+       "e5"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0|e1,e2,e3,e4,e5",
+     "count": 120,
+     "sample_order": [
+      "e4",
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e5"
+     ],
+     "groups": [
+      [
+       "e4",
+       "e1",
+       "e2",
+       "e3",
+       "e5"
+      ],
+      [
+       "e0"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e2|e1,e3,e4,e5",
+     "count": 120,
+     "sample_order": [
+      "e5",
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+     ],
+     "groups": [
+      [
+       "e5",
+       "e1",
+       "e3",
+       "e4"
+      ],
+      [
+       "e0",
+       "e2"
+      ]
+     ],
+     "size": 2
+    }
+   ]
+  }
+ },
+ "actual_all_7_events": {
+  "points": [
+   {
+    "id": "e0",
+    "coord": [
+     8787.675655562782,
+     9344.141043071293
+    ],
+    "event_index": 0,
+    "action": "new_intersection_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e1",
+    "coord": [
+     8787.675655570181,
+     9344.141043070184
+    ],
+    "event_index": 1,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e2",
+    "coord": [
+     8787.675655565741,
+     9344.141043070924
+    ],
+    "event_index": 2,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11006
+   },
+   {
+    "id": "e3",
+    "coord": [
+     8787.675655601257,
+     9344.141043061674
+    ],
+    "event_index": 3,
+    "action": "new_intersection_vertex",
+    "target_finalP": 11007
+   },
+   {
+    "id": "e4",
+    "coord": [
+     8787.675655596346,
+     9344.141043062566
+    ],
+    "event_index": 4,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11007
+   },
+   {
+    "id": "e5",
+    "coord": [
+     8787.675655599305,
+     9344.141043062566
+    ],
+    "event_index": 5,
+    "action": "merged_into_existing_vertex",
+    "target_finalP": 11007
+   },
+   {
+    "id": "e6",
+    "coord": [
+     8787.675655602265,
+     9344.141043061085
+    ],
+    "event_index": 6,
+    "action": "skip_behind_within_eps",
+    "target_finalP": null
+   }
+  ],
+  "production_order_result": {
+   "size": 2,
+   "groups": [
+    [
+     "e0",
+     "e1",
+     "e2"
+    ],
+    [
+     "e3",
+     "e4",
+     "e5",
+     "e6"
+    ]
+   ],
+   "items": [
+    "e0",
+    "e3"
+   ],
+   "events": [
+    {
+     "insert": "e0",
+     "merged_into": null
+    },
+    {
+     "insert": "e1",
+     "merged_into": "e0"
+    },
+    {
+     "insert": "e2",
+     "merged_into": "e0"
+    },
+    {
+     "insert": "e3",
+     "merged_into": null
+    },
+    {
+     "insert": "e4",
+     "merged_into": "e3"
+    },
+    {
+     "insert": "e5",
+     "merged_into": "e3"
+    },
+    {
+     "insert": "e6",
+     "merged_into": "e3"
+    }
+   ]
+  },
+  "permutation_analysis": {
+   "permutations": 5040,
+   "distinct_outcome_count": 5,
+   "outcomes": [
+    {
+     "group_key": "e0,e1,e2|e3,e4,e5,e6",
+     "count": 2160,
+     "sample_order": [
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "groups": [
+      [
+       "e0",
+       "e1",
+       "e2"
+      ],
+      [
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e1,e2,e4,e5|e3,e6",
+     "count": 720,
+     "sample_order": [
+      "e1",
+      "e0",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "groups": [
+      [
+       "e1",
+       "e0",
+       "e2",
+       "e4",
+       "e5"
+      ],
+      [
+       "e3",
+       "e6"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e1,e2,e4|e3,e5,e6",
+     "count": 720,
+     "sample_order": [
+      "e2",
+      "e0",
+      "e1",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+     ],
+     "groups": [
+      [
+       "e2",
+       "e0",
+       "e1",
+       "e4"
+      ],
+      [
+       "e3",
+       "e5",
+       "e6"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0|e1,e2,e3,e4,e5,e6",
+     "count": 720,
+     "sample_order": [
+      "e4",
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e5",
+      "e6"
+     ],
+     "groups": [
+      [
+       "e4",
+       "e1",
+       "e2",
+       "e3",
+       "e5",
+       "e6"
+      ],
+      [
+       "e0"
+      ]
+     ],
+     "size": 2
+    },
+    {
+     "group_key": "e0,e2|e1,e3,e4,e5,e6",
+     "count": 720,
+     "sample_order": [
+      "e5",
+      "e0",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e6"
+     ],
+     "groups": [
+      [
+       "e5",
+       "e1",
+       "e3",
+       "e4",
+       "e6"
+      ],
+      [
+       "e0",
+       "e2"
+      ]
+     ],
+     "size": 2
+    }
+   ]
+  }
+ },
+ "conclusion": "Path sensitivity is proven at AVL operation level: exhaustive insertion-order permutations produce multiple distinct final equivalence groupings on actual AO event points, not just different tree shapes or survivor ids."
+}

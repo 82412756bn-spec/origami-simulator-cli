@@ -1,0 +1,197 @@
+{
+ "phase": "M6-59-AK",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "IDENTITY_CANDIDATE_INCIDENCE_PRESERVATION_VERIFIED",
+  "COINCIDENT_INDEPENDENT_EVENTS_NOT_MERGE_ELIGIBLE",
+  "UNRESOLVED_MULTI_TOKEN_CLUSTERS_ISOLATED_FAIL_CLOSED",
+  "TOPOLOGICAL_VERTEX_IDENTITY_PROOF_PARTIAL",
+  "SURVIVOR_PRIORITY_UNRESOLVED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AK1 289 identity candidates with EV vertex mapping and incidence preservation",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-AK/AK1",
+    "identity_layer_candidates": 289,
+    "candidate_unique_original_EV_vertices": 289,
+    "candidate_bad_original_ev_vertex_mapping": 0,
+    "candidates_used_in_final_P": 269,
+    "candidate_ev_vertices_mapped_to_multiple_snap_clusters": 0,
+    "global_ev_vertices_mapped_to_multiple_snap_clusters": 0,
+    "downstream_incidence_of_candidates": {
+     "finalP_vertices": 269,
+     "incident_SP_segments": 752,
+     "incident_SE_lines": 631,
+     "incident_faces": 299,
+     "incident_cells": 680
+    },
+    "incidence_preservation_proof": {
+     "condition": "all candidate endpoint tokens map to one original EV vertex; no EV vertex maps to multiple snap clusters; candidate clusters already correspond to one final P vertex",
+     "single_snap_cluster_per_candidate_ev_vertex": true,
+     "production_structure_change_required": false,
+     "conclusion": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates"
+    },
+    "conclusion": "289 endpoint same-original-vertex clusters form identity-layer merge candidates; their EV vertex identity is stable and incidence preservation is confirmed at production structure level, but no production merge/survivor policy is approved."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AK1 candidate downstream incidence recorded (SP/SE/faces/cells)",
+   "pass": true,
+   "detail": {
+    "finalP_vertices": 269,
+    "incident_SP_segments": 752,
+    "incident_SE_lines": 631,
+    "incident_faces": 299,
+    "incident_cells": 680
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AK2 196 coincident clusters each have topological counterexample/status",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AK2 196 coincident clusters: 191 shared-incidence proof-required + 5 distinct intersection events; no disjoint counterexample fabricated",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AK2 shared incidence cases explicitly require topology proof",
+   "pass": true,
+   "detail": 191
+  },
+  {
+   "id": "G6",
+   "criterion": "AK3 40 unresolved isolated; overlap dimensions accounted",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-AK/AK3",
+    "unresolved_cluster_count": 40,
+    "multi_line_token_clusters": 14,
+    "non_exact_spread_clusters": 33,
+    "both_multi_line_and_non_exact": 7,
+    "neither_multi_line_nor_non_exact": 0,
+    "overlap_note": "multi_line_token and non_exact_spread are problem dimensions and overlap; they are not addable totals",
+    "cluster_ids": [
+     2,
+     4,
+     33,
+     38,
+     45,
+     50,
+     58,
+     62,
+     64,
+     93,
+     95,
+     112,
+     125,
+     129,
+     132,
+     134,
+     138,
+     177,
+     230,
+     268,
+     282,
+     340,
+     362,
+     520,
+     1296,
+     1851,
+     2272,
+     2813,
+     3456,
+     3906,
+     4971,
+     6285,
+     6769,
+     6881,
+     8565,
+     9105,
+     10592,
+     10625,
+     11503,
+     11536
+    ],
+    "merge_eligibility": "fail_closed_not_merge_eligible",
+    "conclusion": "40 unresolved multi-token clusters remain isolated and fail-closed; 14 multi-line and 33 non-exact spread dimensions overlap within this set."
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AK4 topological proof matrix distinguishes proven endpoint identity / coincident unproven / insufficient fail-closed / survivor unresolved",
+   "pass": true,
+   "detail": {
+    "same_original_EV_vertex_endpoint_tokens": {
+     "topological_identity_proven": true,
+     "basis": "identical original EV vertex id plus exact coordinate equality",
+     "incidence_preservation": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates",
+     "allowed_status": "identity_layer_candidate_not_production_merge_approved"
+    },
+    "coincident_independent_events": {
+     "topological_identity_proven": false,
+     "basis": "distinct original EV vertex ids and/or distinct source line-pair events; only coordinate coincidence proven",
+     "incidence_preservation": "191 shared-line cases lack vertex-incidence proof; 5 are multiple distinct intersection events; no disjoint-incidence counterexample claimed; topology proof required",
+     "allowed_status": "not_merge_eligible"
+    },
+    "evidence_insufficient": {
+     "topological_identity_proven": false,
+     "basis": "multi-line token or non-exact spread; no stable unique identity",
+     "allowed_status": "fail_closed_not_merge_eligible"
+    },
+    "survivor_priority": {
+     "status": "unresolved",
+     "reason": "identity-layer endpoint candidates do not settle intersection/multi-source survivor priority; downstream policy required"
+    }
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AK5 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AJ frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "23/23",
+    "property": "20/20",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

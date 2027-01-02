@@ -1,0 +1,46 @@
+{
+ "directory": "artifacts/a1-command-contract-freeze-readiness/",
+ "files": [
+  {
+   "file": "approval-evidence-requirements.md",
+   "sha256": "9020e865defa60dfcda3e9b2f27b9c5eeb7473dd9f95ead6237d20f3bcbccff3",
+   "bytes": 2473
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "5326cf6804e091a15b0a49ff6972450b2913b5578e23d673a815367775f2383e",
+   "bytes": 621
+  },
+  {
+   "file": "build-a1-g.js",
+   "sha256": "37aebb3e73ce0bbb876fed4ba4868592b877fa215feeea4e0ba51e92e95391c7",
+   "bytes": 40184
+  },
+  {
+   "file": "freeze-blocker-register.md",
+   "sha256": "05525a22e2a66a2bff0140a91ef0046a83b9f18645fe749d5276b24a6470b4ba",
+   "bytes": 4677
+  },
+  {
+   "file": "freeze-readiness-decision.md",
+   "sha256": "cc14988a60a7521ff99aae14ef888c2587a224165b3e86badb4e1dae2d03fa8d",
+   "bytes": 5119
+  },
+  {
+   "file": "freeze-scope-matrix.json",
+   "sha256": "f3afd7df65782d2c0abf7fdd22fa25ab5dc1448d456b1bfd77134841d8208996",
+   "bytes": 17272
+  },
+  {
+   "file": "owner-decision-dependency-map.json",
+   "sha256": "775cf1df99d14908c8e4d0473075770eb2a89e7ed84bb369e0e8dd64d722ffeb",
+   "bytes": 28981
+  },
+  {
+   "file": "validation.json",
+   "sha256": "dba0c7bbf0f7e106f45b0ad2c6457f70456bd1a7bff0cf8805710d8bf154f069",
+   "bytes": 1928
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

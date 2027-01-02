@@ -1,0 +1,131 @@
+{
+ "phase": "M6-59-BQ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BQ0 86 fixtures complete",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U2 BQ0 source line ids all valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 BQ1 support-line independent86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U4 BQ1 finite-segment independent86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U5 BQ1 exact_x raw match0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 BQ1 exact-x class raw match4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U7 BQ1 max diff positive ~5.58e-6",
+   "pass": true,
+   "detail": 0.000005575515385084204
+  },
+  {
+   "name": "U8 BQ2 feature provenance support/finite raw reproducible",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 BQ2 exact_x feature sweep-derived not raw reproducible",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 BQ2 execution/provenance/boundary frozen references",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BQ3 C4 undeclared AY derived input",
+   "pass": true,
+   "detail": [
+    "C4"
+   ]
+  },
+  {
+   "name": "U12 BQ3 no adapter reads winner/correct/approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BQ4 no circular winner validation",
+   "pass": true,
+   "detail": {
+    "no_winner_correct_approved_in_fixture": true,
+    "no_winner_candidate": true,
+    "no_candidate_approved": true,
+    "no_boundary_topology_claim": true,
+    "no_semantic_oracle_claimed": true
+   }
+  },
+  {
+   "name": "U14 BQ4 findings include exact_x/C4",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BQ5 remediation 5+",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U16 BQ7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U17 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U18 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 G-BP frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U20 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U21 approval no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 exact_diff samples recorded",
+   "pass": true,
+   "detail": 10
+  }
+ ]
+}

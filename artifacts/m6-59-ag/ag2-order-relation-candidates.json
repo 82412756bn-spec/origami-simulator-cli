@@ -1,0 +1,87 @@
+{
+ "phase": "M6-59-AG/AG2",
+ "eps": 3.079568280461125e-8,
+ "candidates": {
+  "O1_current_point_comp": {
+   "definition": "if |dy|>eps compare y; else if |dx|>eps compare x; else equal",
+   "strict_weak_order": false,
+   "total_order": false,
+   "eps_merge_entangled": true,
+   "permutation_invariant_guaranteed": false,
+   "evidence": {
+    "A": [
+     0,
+     0
+    ],
+    "B": [
+     2.7716114524150127e-8,
+     0
+    ],
+    "C": [
+     5.5432229048300254e-8,
+     0
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "violated": true
+   },
+   "verdict": "current failure; not a valid stable sort order"
+  },
+  "O2_point_comp_plus_id_tiebreak": {
+   "definition": "point_comp, then vertex id when epsilon-equal",
+   "strict_weak_order": false,
+   "total_order": false,
+   "eps_merge_entangled": true,
+   "permutation_invariant_guaranteed": false,
+   "evidence": {
+    "X": {
+     "id": 1,
+     "coord": [
+      2.7716114524150127e-8,
+      0
+     ]
+    },
+    "Y": {
+     "id": 2,
+     "coord": [
+      0,
+      0
+     ]
+    },
+    "Z": {
+     "id": 3,
+     "coord": [
+      -2.7716114524150127e-8,
+      0
+     ]
+    },
+    "cmp_XY": -1,
+    "cmp_YZ": -1,
+    "cmp_ZX": -1,
+    "note": "X<Y and Y<Z (by id tie-break) while Z<X by primary coordinate -> ordering transitivity violates if coords saturate chain, demonstrating tie-break is not a fix by itself",
+    "violated": true
+   },
+   "verdict": "rejected as standalone fix: tie-break creates ordering cycle in epsilon chain and still mixes merge identity with id"
+  },
+  "O3_exact_coordinate_order": {
+   "definition": "exact (y,x) lexicographic then canonical id; no epsilon equivalence",
+   "strict_weak_order": true,
+   "total_order": true,
+   "eps_merge_entangled": false,
+   "permutation_invariant_guaranteed": true,
+   "sample_pair_checks_passed": true,
+   "verdict": "valid total order candidate; eps merge must be a separate explicit operation and representative separate"
+  },
+  "O4_grid_bucket_order": {
+   "definition": "floor(x/eps), floor(y/eps) bucket lexicographic then id",
+   "strict_weak_order": true,
+   "total_order": true,
+   "eps_merge_entangled": true,
+   "permutation_invariant_guaranteed": true,
+   "risk": "bucket boundary artifacts; bucket equality is not epsilon-box equivalence",
+   "verdict": "valid total order but couples order to quantization; not equivalent to current eps merge semantics"
+  }
+ },
+ "conclusion": "Only order candidates independent of epsilon (exact coordinate total order) cleanly satisfy stable AVL ordering; point_comp + id tie-break is not transitive; grid bucket order changes merge semantics. Choosing an order candidate requires separate merge policy."
+}

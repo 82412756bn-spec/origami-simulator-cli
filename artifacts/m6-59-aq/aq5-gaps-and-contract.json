@@ -1,0 +1,24 @@
+{
+ "phase": "M6-59-AQ/AQ5",
+ "confirmed": [
+  "86 fixed-order production merge decisions are comparator-non-transitivity-exposed; each has active competing z off the actual AVL path and would merge to z if path hit z first",
+  "path terminal is the recorded survivor in 86/86; terminal trace ends in comp0 twice in 86/86",
+  "33/86 decisions reach final P survivors (5 unique P)",
+  "through production incidence, 5 P reach 19 SP / 20 SE line ids / 46 SF pairs / 20 faces / 6501 cells via FC",
+  "AO split exemplar separately reaches P11006/P11007 with distinct SP sets (union 5) and same 4 faces / 6543 cells"
+ ],
+ "not_proven": [
+  "historical production output is wrong under fixed order (P/SP/SE replay still exact)",
+  "which alternative survivor/merge target is semantically correct",
+  "cell-level semantic change for the 6501 FC-reachable cells",
+  "geometry/topology/order-variable correctness impact beyond entity incidence exposure",
+  "comparator/merge/survivor fix"
+ ],
+ "boundary": "AQ proves dependency propagation through decision -> canonical survivor -> final P -> incidence entities (SP/SE/SF/face) and FC-reachable cells; it does not prove semantic output corruption or approve any production fix.",
+ "approval_status": "PRODUCTION_MERGE_PATH_DEPENDENCY_PROVEN_DOWNSTREAM_EXPOSURE_TO_CELL_LIMITED_NO_PRODUCTION_FIX_APPROVED",
+ "required_next_work": [
+  "explicit ordering/equivalence contract separate from geometry merge semantics",
+  "per-entity semantic proof before changing comparator or survivor rule",
+  "cell-level impact proof separating incidence reachability from actual semantic change"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "phase": "M6-59-M/M3-summary",
+ "total": 7027,
+ "causal_counts": {
+  "independent": 0,
+  "geometry_derived_from_facehealth": 2814,
+  "facehealth_derived_from_geometry": 0,
+  "shared_underlying_cause": 3746,
+  "unknown": 467,
+  "geometry_invalid_only": 0
+ },
+ "note": "causal direction only assigned where label itself encodes relation derivation; others unknown"
+}

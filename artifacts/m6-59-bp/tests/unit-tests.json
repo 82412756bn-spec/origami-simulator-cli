@@ -1,0 +1,129 @@
+{
+ "phase": "M6-59-BP/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BP2 86 event fixtures",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U2 fixed path86 / alt z86 / support-line both86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 finite classes 53/11/22",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 exact-x classes 65/11/10",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 boundary registry 22/64/0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 candidate harness 7 candidates no approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 C1 outputs survivor86 behavior only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 C4 nearest outputs 47/39",
+   "pass": true,
+   "detail": {
+    "Z": 39,
+    "SURVIVOR": 47
+   }
+  },
+  {
+   "name": "U9 C5 canonical key outputs computed non-approved",
+   "pass": true,
+   "detail": {
+    "SURVIVOR": 59,
+    "Z": 27
+   }
+  },
+  {
+   "name": "U10 C6 ambiguous86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 C7 unavailable86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 C2/C3 not evaluable86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 no winner/correct/approved fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BP7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U15 BP6 infrastructure neutral ready, semantic not ready",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BO frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 boundary fixture all classes recorded",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U21 BP6 status no fix",
+   "pass": true,
+   "detail": "POLICY_NEUTRAL_VERIFICATION_INFRASTRUCTURE_BUILT_86_FIXTURES_NO_WINNER_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U22 candidate output statuses allowed",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

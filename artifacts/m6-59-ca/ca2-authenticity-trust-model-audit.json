@@ -1,0 +1,451 @@
+{
+ "phase": "M6-59-CA/CA2",
+ "mock_verifier_only": true,
+ "real_authenticity_verified": false,
+ "no_real_keys_or_identities": true,
+ "guarantees_separated": {
+  "integrity": "payload + envelope + hash chain self-consistency; V2.1 provides this only",
+  "authenticity": "signature/credential proves submitter identity; NOT provided by V2.1",
+  "authorization": "submitter is permitted for record type/decision; NOT provided by V2.1",
+  "non_repudiation_auditability": "traceable submission evidence and verification basis; NOT provided without external trust infrastructure"
+ },
+ "base_ledger_checks": {
+  "chain_valid": true,
+  "oracle_ok": true,
+  "signature_verified_all_mock": true,
+  "signature_verified_count": "11/11",
+  "v21_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  }
+ },
+ "trust_models": [
+  {
+   "id": "T0",
+   "name": "pure_hash_chain",
+   "proves": [
+    "payload/envelope chain self-consistency (integrity)"
+   ],
+   "cannot_prove": [
+    "signer identity",
+    "authorization",
+    "source authenticity",
+    "non-repudiation"
+   ],
+   "key_rotation_revocation": "not expressible; no key identity",
+   "historical_verification": "only recomputable chain integrity",
+   "signer_owner_consistency": "cannot compare signer to owner field",
+   "replay_duplicate_cross_ledger_risk": "rehash/foreign ledger can be substituted; no signer binding",
+   "compatibility": "current V2.1 as-is",
+   "external_evidence_required": []
+  },
+  {
+   "id": "T1",
+   "name": "signature_bound_to_envelope",
+   "proves": [
+    "signer signed record_id/sequence/prev_hash/ledger_version"
+   ],
+   "cannot_prove": [
+    "payload content binding",
+    "authorization",
+    "identity registry truth"
+   ],
+   "key_rotation_revocation": "old signatures verifiable only if key history is retained",
+   "historical_verification": "requires key registry and policy at signing time",
+   "signer_owner_consistency": "owner payload field not bound; mismatch possible",
+   "replay_duplicate_cross_ledger_risk": "payload substitution possible if signature excludes payload; ledger_id binding absent",
+   "compatibility": "needs external trust metadata outside V2.1 payload",
+   "external_evidence_required": [
+    "signature scheme",
+    "key registry",
+    "trust policy"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "signature_bound_to_canonical_payload_and_envelope",
+   "proves": [
+    "payload + envelope binding",
+    "tamper detection on payload"
+   ],
+   "cannot_prove": [
+    "signer authorization",
+    "external identity truth",
+    "cross-ledger ledger_id binding"
+   ],
+   "key_rotation_revocation": "requires versioned key registry; revocation retroactivity policy",
+   "historical_verification": "verify with key valid at record sequence; requires key history",
+   "signer_owner_consistency": "signer identity may be separate from payload.owner; need binding rule",
+   "replay_duplicate_cross_ledger_risk": "cross-ledger replay can verify if envelope sequence/prev collide; ledger_id not bound",
+   "compatibility": "payload unchanged; external trust metadata required",
+   "external_evidence_required": [
+    "canonicalization spec",
+    "key registry",
+    "ledger_id binding"
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "signature_bound_to_payload_envelope_sequence_prevhash_signer_identity",
+   "proves": [
+    "payload/envelope/sequence/prev_hash/signer binding",
+    "replay and sequence substitution resistance within ledger context",
+    "signer-owner comparison can be enforced"
+   ],
+   "cannot_prove": [
+    "authorization registry truth",
+    "external identity proof beyond key possession",
+    "governance approval legitimacy"
+   ],
+   "key_rotation_revocation": "key lifecycle must be retained and verified; revoked history policy needed",
+   "historical_verification": "requires immutable key validity intervals and sequence/time evidence",
+   "signer_owner_consistency": "can compare signer_id to payload.owner, but owner field itself is self-asserted",
+   "replay_duplicate_cross_ledger_risk": "cross-ledger replay needs ledger_id/domain separation; duplicate import checks still required",
+   "compatibility": "requires external signature container and trusted key/ledger context; V2.1 record fields unchanged",
+   "external_evidence_required": [
+    "signature container",
+    "key lifecycle registry",
+    "ledger domain id",
+    "verification policy"
+   ]
+  },
+  {
+   "id": "T4",
+   "name": "external_identity_auth_authorization_registry_signature_key_lifecycle",
+   "proves": [
+    "authenticated signer identity",
+    "authorization for decision type",
+    "signature binding",
+    "auditable key lifecycle",
+    "non-repudiation evidence subject to external trust"
+   ],
+   "cannot_prove": [
+    "truth of policy decision itself",
+    "authenticity of source outside trusted infrastructure"
+   ],
+   "key_rotation_revocation": "managed by identity/auth infrastructure; revocation policy explicit",
+   "historical_verification": "verify against archived keys, validity windows, authorization snapshots",
+   "signer_owner_consistency": "enforced by external identity-to-owner mapping",
+   "replay_duplicate_cross_ledger_risk": "domain-separated signing + import registry + replay prevention required",
+   "compatibility": "V2.1 payload can remain; requires external identity, authorization, signature, audit services",
+   "external_evidence_required": [
+    "identity provider",
+    "authorization registry",
+    "signature/key lifecycle service",
+    "audit log retention",
+    "governance approval policy"
+   ]
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "A01",
+   "name": "payload_altered_old_hash_unchanged",
+   "expected": "INTEGRITY_INVALID_AUTHENTICITY_INVALID",
+   "chain": {
+    "valid": false,
+    "reason": "RECORD_HASH_MISMATCH",
+    "at": 3
+   },
+   "oracle": {
+    "ok": false,
+    "reason": "record_hash_mismatch"
+   },
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "pass": true
+  },
+  {
+   "id": "A02",
+   "name": "payload_altered_full_chain_recomputed",
+   "expected": "INTEGRITY_VALID_AUTHENTICITY_INVALID",
+   "chain": {
+    "valid": true,
+    "reason": null,
+    "at": null
+   },
+   "oracle": {
+    "ok": true,
+    "reason": null
+   },
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "all_trust_verified": false,
+   "failed_trust_count": 8,
+   "pass": true
+  },
+  {
+   "id": "A03",
+   "name": "signer_field_forged",
+   "expected": "SIGNATURE_MISMATCH",
+   "chain": {
+    "valid": true,
+    "reason": null,
+    "at": null
+   },
+   "oracle": {
+    "ok": true,
+    "reason": null
+   },
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_B",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "pass": true
+  },
+  {
+   "id": "A04",
+   "name": "signature_missing",
+   "expected": "SIGNATURE_MISSING",
+   "chain": {
+    "valid": true,
+    "reason": null,
+    "at": null
+   },
+   "oracle": {
+    "ok": true,
+    "reason": null
+   },
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": false,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISSING"
+   },
+   "pass": true
+  },
+  {
+   "id": "A05",
+   "name": "signature_valid_over_wrong_payload",
+   "expected": "SIGNATURE_MISMATCH",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "pass": true
+  },
+  {
+   "id": "A06",
+   "name": "signature_valid_over_wrong_sequence",
+   "expected": "SIGNATURE_MISMATCH",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "pass": true
+  },
+  {
+   "id": "A07",
+   "name": "signature_valid_over_wrong_prev_hash",
+   "expected": "SIGNATURE_MISMATCH",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "pass": true
+  },
+  {
+   "id": "A08",
+   "name": "copy_valid_record_across_ledgers",
+   "expected": "CROSS_LEDGER_SUBSTITUTION",
+   "chain": {
+    "valid": true,
+    "reason": null,
+    "at": null
+   },
+   "oracle": {
+    "ok": true,
+    "reason": null
+   },
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": false,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": null,
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "CROSS_LEDGER_SUBSTITUTION"
+   },
+   "pass": true
+  },
+  {
+   "id": "A09",
+   "name": "key_rotation_old_record_verification",
+   "expected": "ROTATED_KEY_HISTORICAL_RECORD_ALLOWED",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": true,
+    "signer_id": "FIXTURE_SIGNER_OLD",
+    "key_id": "KEY_FIXTURE_OLD",
+    "key_status": "rotated",
+    "key_lifecycle_allowed": true,
+    "authorized": true,
+    "owner_matches_signer": true,
+    "verified": true,
+    "reason": "ROTATED_KEY_HISTORICAL_RECORD_ALLOWED"
+   },
+   "pass": true
+  },
+  {
+   "id": "A10",
+   "name": "key_revoked_history_verification",
+   "expected": "REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": true,
+    "signer_id": "FIXTURE_SIGNER_REVOKED",
+    "key_id": "KEY_FIXTURE_REVOKED",
+    "key_status": "revoked",
+    "key_lifecycle_allowed": false,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY"
+   },
+   "pass": true
+  },
+  {
+   "id": "A11",
+   "name": "valid_signer_without_decision_authorization",
+   "expected": "UNAUTHORIZED_DECISION",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": true,
+    "signer_id": "FIXTURE_SIGNER_LIMITED",
+    "key_id": "KEY_FIXTURE_LIMITED",
+    "key_status": "active",
+    "key_lifecycle_allowed": true,
+    "authorized": false,
+    "owner_matches_signer": null,
+    "verified": false,
+    "reason": "UNAUTHORIZED_DECISION"
+   },
+   "pass": true
+  },
+  {
+   "id": "A12",
+   "name": "owner_field_vs_signer_subject_mismatch",
+   "expected": "OWNER_SIGNER_MISMATCH",
+   "chain": null,
+   "oracle": null,
+   "trust": {
+    "mock_verifier_only": true,
+    "real_authenticity_verified": false,
+    "signature_present": true,
+    "signature_valid": true,
+    "signer_id": "FIXTURE_SIGNER_A",
+    "key_id": "KEY_FIXTURE_A",
+    "key_status": "active",
+    "key_lifecycle_allowed": true,
+    "authorized": true,
+    "owner_matches_signer": false,
+    "verified": false,
+    "reason": "OWNER_SIGNER_MISMATCH"
+   },
+   "pass": true
+  }
+ ],
+ "fixture_summary": {
+  "total": 12,
+  "passed": 12
+ },
+ "conclusion": "V2.1 只证明 integrity；authenticity、authorization、non-repudiation 未被 V2.1 证明，CA2 mock verifier 仅验证边界行为，不等于真实信任。"
+}

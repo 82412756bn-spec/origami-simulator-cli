@@ -1,0 +1,222 @@
+{
+ "phase": "M6-59-BK/BK3",
+ "pair_cycle_mapping": [
+  {
+   "component": 1,
+   "a_id": 62,
+   "b_id": 7628,
+   "PA": 11182,
+   "PB": 11181,
+   "cycles": {
+    "a": [
+     11181,
+     11184
+    ],
+    "b": [
+     11180,
+     11182,
+     11179
+    ],
+    "length_a": 2,
+    "length_b": 3,
+    "length_equal": false,
+    "rotation_normalized_equal": false,
+    "orientation_reversing_equal": false,
+    "cycle_graph_isomorphism_complete": false
+   },
+   "shared_SP_positions": [
+    {
+     "sp_id": 22225,
+     "at_a_other_endpoint": 11181,
+     "at_a_other_endpoint_in_cycle": 0,
+     "at_b_other_endpoint": 11182,
+     "at_b_other_endpoint_in_cycle": 1,
+     "a_cycle": [
+      11181,
+      11184
+     ],
+     "b_cycle": [
+      11180,
+      11182,
+      11179
+     ]
+    }
+   ],
+   "shared_CP_cells": [
+    1485,
+    9709
+   ],
+   "shared_CP_cell_wedge_pairs": [
+    {
+     "cell": 1485,
+     "a_wedge_id": "P11182:cell1485:pos4",
+     "b_wedge_id": "P11181:cell1485:pos3",
+     "a_raw_triple": [
+      11181,
+      11182,
+      11184
+     ],
+     "b_raw_triple": [
+      11180,
+      11181,
+      11182
+     ],
+     "cell_same": true,
+     "shared_sp_in_a_edges": [
+      22225
+     ],
+     "shared_sp_in_b_edges": [
+      22225
+     ],
+     "wedge_triples_equal": false
+    },
+    {
+     "cell": 9709,
+     "a_wedge_id": "P11182:cell9709:pos3",
+     "b_wedge_id": "P11181:cell9709:pos4",
+     "a_raw_triple": [
+      11184,
+      11182,
+      11181
+     ],
+     "b_raw_triple": [
+      11182,
+      11181,
+      11179
+     ],
+     "cell_same": true,
+     "shared_sp_in_a_edges": [
+      22225
+     ],
+     "shared_sp_in_b_edges": [
+      22225
+     ],
+     "wedge_triples_equal": false
+    }
+   ],
+   "shared_neighbor_vertices": [],
+   "longest_shared_contiguous_edge_path": 1,
+   "matched_shared_sp_edges": 1,
+   "matched_incident_cp_cells": 2,
+   "matched_incident_wedge_pairs_by_cell": 2,
+   "can_extend_past_shared_SP": false,
+   "extension_failure": "cycle_lengths_or_neighbor_sets_differ_at_shared_SP_endpoints",
+   "full_boundary_correspondence": false,
+   "missing_vs_mismatch": "STRUCTURAL_MISMATCH_FOR_FULL_MAPPING"
+  },
+  {
+   "component": 4,
+   "a_id": 50,
+   "b_id": 682,
+   "PA": 8712,
+   "PB": 8711,
+   "cycles": {
+    "a": [
+     8714,
+     8711,
+     8709
+    ],
+    "b": [
+     8712,
+     8692,
+     8694,
+     8695,
+     8696,
+     8697,
+     8698
+    ],
+    "length_a": 3,
+    "length_b": 7,
+    "length_equal": false,
+    "rotation_normalized_equal": false,
+    "orientation_reversing_equal": false,
+    "cycle_graph_isomorphism_complete": false
+   },
+   "shared_SP_positions": [
+    {
+     "sp_id": 17403,
+     "at_a_other_endpoint": 8711,
+     "at_a_other_endpoint_in_cycle": 1,
+     "at_b_other_endpoint": 8712,
+     "at_b_other_endpoint_in_cycle": 0,
+     "a_cycle": [
+      8714,
+      8711,
+      8709
+     ],
+     "b_cycle": [
+      8712,
+      8692,
+      8694,
+      8695,
+      8696,
+      8697,
+      8698
+     ]
+    }
+   ],
+   "shared_CP_cells": [
+    5764,
+    8923
+   ],
+   "shared_CP_cell_wedge_pairs": [
+    {
+     "cell": 5764,
+     "a_wedge_id": "P8712:cell5764:pos7",
+     "b_wedge_id": "P8711:cell5764:pos8",
+     "a_raw_triple": [
+      8714,
+      8712,
+      8711
+     ],
+     "b_raw_triple": [
+      8712,
+      8711,
+      8692
+     ],
+     "cell_same": true,
+     "shared_sp_in_a_edges": [
+      17403
+     ],
+     "shared_sp_in_b_edges": [
+      17403
+     ],
+     "wedge_triples_equal": false
+    },
+    {
+     "cell": 8923,
+     "a_wedge_id": "P8712:cell8923:pos2",
+     "b_wedge_id": "P8711:cell8923:pos1",
+     "a_raw_triple": [
+      8711,
+      8712,
+      8709
+     ],
+     "b_raw_triple": [
+      8698,
+      8711,
+      8712
+     ],
+     "cell_same": true,
+     "shared_sp_in_a_edges": [
+      17403
+     ],
+     "shared_sp_in_b_edges": [
+      17403
+     ],
+     "wedge_triples_equal": false
+    }
+   ],
+   "shared_neighbor_vertices": [],
+   "longest_shared_contiguous_edge_path": 1,
+   "matched_shared_sp_edges": 1,
+   "matched_incident_cp_cells": 2,
+   "matched_incident_wedge_pairs_by_cell": 2,
+   "can_extend_past_shared_SP": false,
+   "extension_failure": "cycle_lengths_or_neighbor_sets_differ_at_shared_SP_endpoints",
+   "full_boundary_correspondence": false,
+   "missing_vs_mismatch": "STRUCTURAL_MISMATCH_FOR_FULL_MAPPING"
+  }
+ ],
+ "conclusions": "Both comp1 and comp4 have exactly one shared SP edge, its two incident CP cells/wedges, shared SE lines on that SP, and shared SF pairs on that SP. Ordered cycles differ (C2 vs C3; C3 vs C7), neighbor sets beyond the shared SP endpoints are disjoint, and full boundary correspondence fails structurally; this is not missing data for these pairs."
+}

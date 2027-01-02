@@ -1,0 +1,117 @@
+{
+ "phase": "M6-59-AA/AA1",
+ "source_audit": [
+  {
+   "concept": "original_input_edge / EV",
+   "source_files": [
+    "src/solver/defox/io.js",
+    "artifacts/m6-59-d/pipeline.js:18-60"
+   ],
+   "producer": "IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE / normalizeFaces+rebuildFaces",
+   "consumer": "M.expand -> raw line L; EV/EF",
+   "identity": "edge index / EV endpoint pair",
+   "multiplicity": "one edge -> one EF face pair",
+   "snap_clip_merge": "none at this layer",
+   "info_loss": "none in edge identity; input normalization performed before",
+   "status": "established_from_source"
+  },
+  {
+   "concept": "raw_line L",
+   "source_files": [
+    "artifacts/m6-59-d/pipeline.js:26-28",
+    "src/solver/defox/math.js M.expand"
+   ],
+   "producer": "EV.map(pq => M.expand(pq, Vf))",
+   "consumer": "production planarize L_2_V_EV_EL",
+   "identity": "line id aligns EV/EF edge id",
+   "multiplicity": "1:1 with original EV",
+   "snap_clip_merge": "none yet",
+   "info_loss": "none; original line endpoints retained",
+   "status": "established_from_source"
+  },
+  {
+   "concept": "SP segment / SE edge list",
+   "source_files": [
+    "src/solver/defox/conversion.js:11-240 (L_2_V_EV_EL / L_eps_2_V_EV_EL)"
+   ],
+   "producer": "planarize eps sweep + Q endpoint snapping + on_line/SL merge + redundant SP combine",
+   "consumer": "CF/FC, BF/BI, constraints; X/Y audit",
+   "identity": "SP = P vertex pair; SE = original line ids",
+   "multiplicity": "many SE source lines -> one SP; many SP -> same cell pair",
+   "snap_clip_merge": "endpoint snap + clipping + SL/SE merge yes",
+   "info_loss": "snap cluster mapping, per-line clipped interval, raw intersections not stored in production SP/SE; partial recovery via provenance replay",
+   "status": "established_but_provenance_loss"
+  },
+  {
+   "concept": "SF_map face incidence",
+   "source_files": [
+    "src/solver/defox/conversion.js:467-475",
+    "artifacts/m6-59-d/validators.js"
+   ],
+   "producer": "EF_FV_P_SP_SE_CP_SC_2_CF_FC",
+   "consumer": "CF/FC construction, parity analysis model A",
+   "identity": "SP segment keyed by encode_order_pair(SP)",
+   "multiplicity": "union of EF faces across SE lines; duplicate entries possible",
+   "snap_clip_merge": "union after SP/SE aggregation",
+   "info_loss": "per-source partition not preserved in SF_map itself",
+   "status": "established_union_only"
+  },
+  {
+   "concept": "cell / CP / SC",
+   "source_files": [
+    "src/solver/defox/conversion.js:467-542 (CF/FC)",
+    "conversion.js V_EV_2_VV_FV/planar faces"
+   ],
+   "producer": "planar arrangement of SP segments; SC adjacency via segment-cell map",
+   "consumer": "CF/FC and parity graph cell adjacency",
+   "identity": "cell index in CP",
+   "multiplicity": "cell adjacent by multiple SP segments possible",
+   "snap_clip_merge": "derived from snapped arrangement",
+   "info_loss": "cell adjacency path-dependence in CF; independent arrangement must reconstruct cells",
+   "status": "cell_geometry_established_but_CF_mapping_path_dependent"
+  },
+  {
+   "concept": "face / FV",
+   "source_files": [
+    "src/solver/defox/conversion.js V_EV_2_VV_FV"
+   ],
+   "producer": "half-edge face traversal of original normalized topology",
+   "consumer": "FaceRelation/FaceHealth and EF face incidence",
+   "identity": "face index",
+   "multiplicity": "face can be invalid/self-intersecting",
+   "snap_clip_merge": "no SP clipping; polygon from original FV/Vf",
+   "info_loss": "face health classification derived later",
+   "status": "established_geometry_source"
+  },
+  {
+   "concept": "geometric boundary vs topological boundary",
+   "source_files": [
+    "src/solver/defox/conversion.js SP/SE/SF; no explicit topological-boundary id producer in src"
+   ],
+   "producer": "not explicitly defined in production source",
+   "consumer": "parity analysis / audit",
+   "identity": "no proven topological boundary identity",
+   "multiplicity": "unknown",
+   "snap_clip_merge": "cannot infer boundary identity from SP/SE alone",
+   "info_loss": "boundary identity not stored",
+   "status": "semantics_not_established"
+  },
+  {
+   "concept": "parity constraint / parity toggle",
+   "source_files": [
+    "artifacts/m6-59-t/cf-fc-remediation-candidate.js",
+    "artifacts/m6-59-y/prototype/parity-aggregation-candidate.js",
+    "artifacts/m6-59-z/prototype/independent-parity-oracle.js"
+   ],
+   "producer": "analysis model from SP + SF_map/cell adjacency (not a production src builder)",
+   "consumer": "M6-59-T..Z parity audits",
+   "identity": "constraint id = SP segment in model A; XOR toggle per face",
+   "multiplicity": "one constraint per SP in model A; multiplicity under B/C/D/E",
+   "snap_clip_merge": "semantic interpretation unresolved",
+   "info_loss": "production has no explicit parity constraint object; semantics_not_established as production definition",
+   "status": "semantics_not_established"
+  }
+ ],
+ "crease_definition": "No distinct crease object found in audited parity path; not used as independent boundary identity.",
+ "conclusion": "SP/SE/SF/cell definitions are traceable in production source; explicit topological boundary identity and production parity constraint semantics are not established in src and remain unresolved."
+}

@@ -1,0 +1,566 @@
+{
+ "phase": "M6-59-AH/AH2",
+ "eps": 3.079568280461125e-8,
+ "snap_cluster_statistics": {
+  "clusters": 11906,
+  "members": 18690,
+  "endpoint_members": 1630,
+  "intersection_members": 17060,
+  "single_token_clusters": 11381,
+  "multi_token_clusters": 525,
+  "no_token_clusters": 0,
+  "endpoint_only_clusters": 289,
+  "intersection_only_clusters": 11403,
+  "mixed_clusters": 214,
+  "clusters_spread_gt_eps": 14,
+  "token_set_collision_clusters": 14,
+  "total_tokens": 13407,
+  "tokens_repeated_within_cluster": 2247,
+  "tokens_cross_cluster_collisions": 19,
+  "endpoint_token_cross_cluster_collisions": 0,
+  "intersection_token_cross_cluster_collisions": 19
+ },
+ "cross_cluster_collision_tokens": 19,
+ "collision_token_details": [
+  {
+   "token": "I:37|31",
+   "clusters": [
+    {
+     "canonical_vertex": 2,
+     "final_P_index": 1961,
+     "snapped_coord": [
+      8660.003791300553,
+      8660.278438117242
+     ]
+    },
+    {
+     "canonical_vertex": 584,
+     "final_P_index": 1960,
+     "snapped_coord": [
+      8660.00379214673,
+      8660.27843665019
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:62|56",
+   "clusters": [
+    {
+     "canonical_vertex": 50,
+     "final_P_index": 8712,
+     "snapped_coord": [
+      6916.17700156759,
+      9087.172829538036
+     ]
+    },
+    {
+     "canonical_vertex": 682,
+     "final_P_index": 8711,
+     "snapped_coord": [
+      6916.177001583965,
+      9087.172829505755
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:78|77",
+   "clusters": [
+    {
+     "canonical_vertex": 62,
+     "final_P_index": 11182,
+     "snapped_coord": [
+      7320.273684847093,
+      9433.525953337581
+     ]
+    },
+    {
+     "canonical_vertex": 2272,
+     "final_P_index": null,
+     "snapped_coord": [
+      7320.273684847078,
+      9433.52595326222
+     ]
+    },
+    {
+     "canonical_vertex": 3456,
+     "final_P_index": null,
+     "snapped_coord": [
+      7320.273684847071,
+      9433.525953218374
+     ]
+    },
+    {
+     "canonical_vertex": 5241,
+     "final_P_index": 11180,
+     "snapped_coord": [
+      7320.273684847059,
+      9433.52595315992
+     ]
+    },
+    {
+     "canonical_vertex": 7628,
+     "final_P_index": 11181,
+     "snapped_coord": [
+      7320.273684847107,
+      9433.525953306045
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:247|246",
+   "clusters": [
+    {
+     "canonical_vertex": 97,
+     "final_P_index": 11165,
+     "snapped_coord": [
+      8452.520961661445,
+      9432.355883415967
+     ]
+    },
+    {
+     "canonical_vertex": 11764,
+     "final_P_index": null,
+     "snapped_coord": [
+      8452.520961623379,
+      9432.355883426908
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:673|783",
+   "clusters": [
+    {
+     "canonical_vertex": 427,
+     "final_P_index": 6372,
+     "snapped_coord": [
+      7221.356825263534,
+      9050.131571569924
+     ]
+    },
+    {
+     "canonical_vertex": 6011,
+     "final_P_index": null,
+     "snapped_coord": [
+      7221.356825230539,
+      9050.131571586093
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:26|35",
+   "clusters": [
+    {
+     "canonical_vertex": 602,
+     "final_P_index": 1959,
+     "snapped_coord": [
+      8660.003796050678,
+      8660.278435375249
+     ]
+    },
+    {
+     "canonical_vertex": 1789,
+     "final_P_index": null,
+     "snapped_coord": [
+      8660.003796088718,
+      8660.278435351474
+     ]
+    },
+    {
+     "canonical_vertex": 2372,
+     "final_P_index": null,
+     "snapped_coord": [
+      8660.003796136269,
+      8660.278435322944
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:189|204",
+   "clusters": [
+    {
+     "canonical_vertex": 850,
+     "final_P_index": null,
+     "snapped_coord": [
+      9116.798308738615,
+      9637.391953291784
+     ]
+    },
+    {
+     "canonical_vertex": 1839,
+     "final_P_index": null,
+     "snapped_coord": [
+      9116.79830875622,
+      9637.391953235445
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:360|330",
+   "clusters": [
+    {
+     "canonical_vertex": 1033,
+     "final_P_index": null,
+     "snapped_coord": [
+      8076.103366524566,
+      8954.5715336809
+     ]
+    },
+    {
+     "canonical_vertex": 1112,
+     "final_P_index": null,
+     "snapped_coord": [
+      8076.103366500761,
+      8954.571533720577
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:327|278",
+   "clusters": [
+    {
+     "canonical_vertex": 1161,
+     "final_P_index": null,
+     "snapped_coord": [
+      8300.395962614763,
+      30956.74349351801
+     ]
+    },
+    {
+     "canonical_vertex": 1268,
+     "final_P_index": null,
+     "snapped_coord": [
+      8300.395962614752,
+      30956.743493573234
+     ]
+    },
+    {
+     "canonical_vertex": 1623,
+     "final_P_index": null,
+     "snapped_coord": [
+      8300.395962614743,
+      30956.743493656068
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:78|76,77",
+   "clusters": [
+    {
+     "canonical_vertex": 2272,
+     "final_P_index": null,
+     "snapped_coord": [
+      7320.273684847078,
+      9433.52595326222
+     ]
+    },
+    {
+     "canonical_vertex": 3456,
+     "final_P_index": null,
+     "snapped_coord": [
+      7320.273684847071,
+      9433.525953218374
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:191|139",
+   "clusters": [
+    {
+     "canonical_vertex": 2576,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.72394097942,
+      30194.043611100016
+     ]
+    },
+    {
+     "canonical_vertex": 2630,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940935026,
+      30194.043610922436
+     ]
+    },
+    {
+     "canonical_vertex": 2646,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940901156,
+      30194.043610803205
+     ]
+    },
+    {
+     "canonical_vertex": 3135,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940935026,
+      30194.04361087804
+     ]
+    },
+    {
+     "canonical_vertex": 3335,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940890632,
+      30194.043610700464
+     ]
+    },
+    {
+     "canonical_vertex": 3396,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940912256,
+      30194.043610758807
+     ]
+    },
+    {
+     "canonical_vertex": 3621,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940856762,
+      30194.04361058123
+     ]
+    },
+    {
+     "canonical_vertex": 10740,
+     "final_P_index": null,
+     "snapped_coord": [
+      14441.723940812368,
+      30194.043610403653
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:73|4",
+   "clusters": [
+    {
+     "canonical_vertex": 2599,
+     "final_P_index": null,
+     "snapped_coord": [
+      6395.784100690284,
+      9967.779872877541
+     ]
+    },
+    {
+     "canonical_vertex": 3034,
+     "final_P_index": null,
+     "snapped_coord": [
+      6395.784100722742,
+      9967.779872858066
+     ]
+    },
+    {
+     "canonical_vertex": 3136,
+     "final_P_index": null,
+     "snapped_coord": [
+      6395.784100794149,
+      9967.77987281587
+     ]
+    },
+    {
+     "canonical_vertex": 3775,
+     "final_P_index": null,
+     "snapped_coord": [
+      6395.7841007552,
+      9967.779872841837
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:252|258",
+   "clusters": [
+    {
+     "canonical_vertex": 2601,
+     "final_P_index": null,
+     "snapped_coord": [
+      9528.99890608332,
+      9163.47101281481
+     ]
+    },
+    {
+     "canonical_vertex": 3939,
+     "final_P_index": null,
+     "snapped_coord": [
+      9528.998906136721,
+      9163.471012845854
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:2|276",
+   "clusters": [
+    {
+     "canonical_vertex": 2627,
+     "final_P_index": null,
+     "snapped_coord": [
+      7475.312862671686,
+      10712.205010822245
+     ]
+    },
+    {
+     "canonical_vertex": 5097,
+     "final_P_index": null,
+     "snapped_coord": [
+      7475.312862650355,
+      10712.205010854486
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:3|2",
+   "clusters": [
+    {
+     "canonical_vertex": 2742,
+     "final_P_index": null,
+     "snapped_coord": [
+      7990.433009428019,
+      9820.24998889919
+     ]
+    },
+    {
+     "canonical_vertex": 3836,
+     "final_P_index": 11308,
+     "snapped_coord": [
+      7990.433009446419,
+      9820.24998886699
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:206|188",
+   "clusters": [
+    {
+     "canonical_vertex": 3508,
+     "final_P_index": 4312,
+     "snapped_coord": [
+      9284.955360116073,
+      9008.057758788977
+     ]
+    },
+    {
+     "canonical_vertex": 3911,
+     "final_P_index": 4313,
+     "snapped_coord": [
+      9284.955360049898,
+      9008.057759038691
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:255|261",
+   "clusters": [
+    {
+     "canonical_vertex": 5149,
+     "final_P_index": null,
+     "snapped_coord": [
+      9746.094679085229,
+      9021.67420914687
+     ]
+    },
+    {
+     "canonical_vertex": 5175,
+     "final_P_index": null,
+     "snapped_coord": [
+      9746.094679027221,
+      9021.674209146606
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:175|214",
+   "clusters": [
+    {
+     "canonical_vertex": 11261,
+     "final_P_index": 11006,
+     "snapped_coord": [
+      8787.675655562782,
+      9344.141043071293
+     ]
+    },
+    {
+     "canonical_vertex": 11503,
+     "final_P_index": 11007,
+     "snapped_coord": [
+      8787.675655601257,
+      9344.141043061674
+     ]
+    }
+   ]
+  },
+  {
+   "token": "I:243|241",
+   "clusters": [
+    {
+     "canonical_vertex": 11343,
+     "final_P_index": null,
+     "snapped_coord": [
+      -11362.594272012439,
+      20251.42345257469
+     ]
+    },
+    {
+     "canonical_vertex": 11474,
+     "final_P_index": null,
+     "snapped_coord": [
+      -11362.59427196277,
+      20251.423452549858
+     ]
+    },
+    {
+     "canonical_vertex": 11594,
+     "final_P_index": null,
+     "snapped_coord": [
+      -11362.594272062108,
+      20251.42345262436
+     ]
+    }
+   ]
+  }
+ ],
+ "affected_clusters_with_collision_token": 50,
+ "clusters_with_repeated_token_members": 2187,
+ "token_set_collision_count": 14,
+ "completeness_assessment": {
+  "endpoint_tokens": {
+   "total_endpoint_members": 1630,
+   "cross_cluster_collisions": 0,
+   "provenance_complete": true
+  },
+  "intersection_tokens": {
+   "total_intersection_members": 17060,
+   "cross_cluster_collisions": 19,
+   "repeated_within_cluster_tokens": 2247,
+   "provenance_complete": false,
+   "missing_fields": [
+    "intersection branch identity beyond left/right line sets",
+    "stable canonical coordinate/branch token",
+    "local topology incidence proof"
+   ]
+  },
+  "cluster_tokens": {
+   "single_token_clusters": 11381,
+   "multi_token_clusters": 525,
+   "mixed_endpoint_intersection_clusters": 214,
+   "spread_gt_eps_clusters": 14,
+   "token_set_collisions": 14
+  }
+ },
+ "conclusion": "Endpoint provenance is complete enough for token identity; intersection provenance lacks a unique branch/occurrence identity (19 cross-cluster token collisions), and 525 multi-token clusters lack merge proof."
+}

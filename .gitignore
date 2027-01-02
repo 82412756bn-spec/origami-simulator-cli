@@ -73,3 +73,22 @@ benchmarks/corpus-rebuilt/
 # Python 字节码（证据生成器 py_compile 产物）
 __pycache__/
 *.pyc
+/artifacts/m6-59-j/j4-blocked-triple-risk-registry.jsonl
+/artifacts/m6-59-n/n5-shadow-decision-registry.jsonl
+/artifacts/m6-59-l/l4-shadow-decision-registry.jsonl
+/artifacts/m6-59-p/p3-canonical-metadata-registry.jsonl
+/artifacts/m6-59-i/i3-eight-case-triples.jsonl
+/artifacts/m6-59-p/p2-metadata-diff-registry.jsonl
+/artifacts/m6-59-g/g4-constraint-failure-registry.jsonl
+/artifacts/m6-59-o/o3-v2-reference-diff.jsonl
+/artifacts/m6-59-o/o4-quarantine-evidence-registry.jsonl
+/artifacts/m6-59-k/k2-policy-decision-registry.jsonl
+/artifacts/m6-59-l/l4-spec-gap-registry.jsonl
+/artifacts/m6-59-e/e3-r3-anomalies.jsonl
+/artifacts/m6-59-m/m2-semantic-case-registry.jsonl
+/artifacts/m6-59-n/n2-decision-precedence-registry.jsonl
+/artifacts/m6-59-d/d3-bf-shadow-provenance.jsonl
+/artifacts/m6-59-n/n5-k2-l1-m-n-decision-diff.jsonl
+/artifacts/m6-59-m/m1-overlap-membership.jsonl
+/artifacts/m6-59-e/e4-missing-attribution.jsonl
+/artifacts/m6-59-d/d3-quarantine.jsonl

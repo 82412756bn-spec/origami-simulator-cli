@@ -1,0 +1,143 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://origami-simulator-cli.local/contracts/a1-command-request.schema.json",
+ "title": "A1 CommandRequest Contract (DRAFT, NOT IMPLEMENTED)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contract_version",
+  "command",
+  "inputs",
+  "options",
+  "context"
+ ],
+ "properties": {
+  "contract_version": {
+   "const": "1.0-draft"
+  },
+  "command": {
+   "type": "string",
+   "enum": [
+    "load",
+    "list",
+    "presets",
+    "screenshot",
+    "simulate",
+    "view",
+    "export",
+    "record",
+    "batch",
+    "verify",
+    "config",
+    "dieline",
+    "bind",
+    "render",
+    "template",
+    "analyze",
+    "generate",
+    "summary",
+    "visualize",
+    "validate",
+    "solve-mv",
+    "layer-order",
+    "piece-match",
+    "import",
+    "cp",
+    "sim-serve",
+    "kawasaki",
+    "maekawa",
+    "selfintersection",
+    "mvalternation",
+    "batch-analyze",
+    "stl",
+    "fold",
+    "diff",
+    "merge",
+    "v2detect",
+    "v2validate",
+    "v2upgrade",
+    "v2downgrade",
+    "obj",
+    "crane",
+    "webgl",
+    "serve",
+    "mcp",
+    "deliver",
+    "remote-verify",
+    "likeness",
+    "pipeline",
+    "help"
+   ],
+   "description": "Canonical CLI command name; aliases remain command identities in 1.0-draft"
+  },
+  "inputs": {
+   "type": "object",
+   "description": "Command-specific inputs. Positional resources map here (file/files/fold/foldA/foldB/outline/pattern); command schema refs define exact fields.",
+   "additionalProperties": true,
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "fold": {
+     "type": "object"
+    },
+    "foldA": {
+     "type": "object"
+    },
+    "foldB": {
+     "type": "object"
+    },
+    "pattern": {
+     "type": "string"
+    }
+   }
+  },
+  "options": {
+   "type": "object",
+   "description": "Command-specific options preserving existing CLI flag semantics (e.g. --json, -o, --all, --search). Command schema refs define validation.",
+   "additionalProperties": true
+  },
+  "context": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "protocol",
+    "request_id"
+   ],
+   "properties": {
+    "protocol": {
+     "enum": [
+      "cli",
+      "rest",
+      "mcp",
+      "websocket",
+      "internal"
+     ]
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "cwd": {
+     "type": "string"
+    },
+    "temp_dir": {
+     "type": "string"
+    },
+    "timeout_ms": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "abort": {
+     "type": "object",
+     "description": "transport-level cancellation token/handle"
+    }
+   }
+  }
+ }
+}

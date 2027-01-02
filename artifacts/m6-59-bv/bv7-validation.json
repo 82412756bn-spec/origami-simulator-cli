@@ -1,0 +1,93 @@
+{
+ "phase": "M6-59-BV/BV7",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "V1 BU actual ledger empty/11 pending",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V2 BU schema missing all7 governance fields",
+   "pass": true,
+   "detail": [
+    "reviewer",
+    "approval_reference",
+    "supersedes",
+    "dependent_decisions",
+    "candidate_impact",
+    "oracle_impact",
+    "production_gate_impact"
+   ]
+  },
+  {
+   "name": "V3 BU validator accepts record without governance fields",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "V4 BU valid fixture accepted without governance fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V5 gate evaluator lacks governance/impact checks",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V6 latent ledger gap no current corruption",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V7 V2 prototype rejects old fixture",
+   "pass": true,
+   "detail": [
+    "missing_reviewer",
+    "missing_approval_reference",
+    "invalid_supersedes",
+    "invalid_dependent_decisions",
+    "missing_candidate_impact",
+    "invalid_oracle_impact",
+    "invalid_production_gate_impact",
+    "missing_decision_version"
+   ]
+  },
+  {
+   "name": "V8 V2 prototype accepts complete fixture",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "V9 V2 prototype rejects missing governance fixture",
+   "pass": true,
+   "detail": [
+    "missing_reviewer",
+    "missing_approval_reference",
+    "invalid_supersedes",
+    "invalid_dependent_decisions",
+    "missing_candidate_impact",
+    "invalid_oracle_impact",
+    "invalid_production_gate_impact",
+    "missing_decision_version"
+   ]
+  },
+  {
+   "name": "V10 V2 enforces same-decision supersedes",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V11 V2 hash chain works",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V12 actual gates closed/no fix",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

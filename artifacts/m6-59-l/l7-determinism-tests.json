@@ -1,0 +1,10 @@
+{
+ "phase": "M6-59-L/L7-determinism",
+ "replay_checksum_1": "0099cffb5a3bdf954f4b41c4ff45905bcd469ae30a95137645c03b209856e23c",
+ "replay_checksum_2": "0099cffb5a3bdf954f4b41c4ff45905bcd469ae30a95137645c03b209856e23c",
+ "replay_identical": true,
+ "unit_test_repeat": true,
+ "unit_test_field_order": true,
+ "unit_test_rule_version": true,
+ "all_deterministic": true
+}

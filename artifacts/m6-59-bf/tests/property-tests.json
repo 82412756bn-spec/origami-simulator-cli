@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BF/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 BE signature counts valid 8/8",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 SF multiplicity loss recorded 12",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 ordered boundary recovered 8/8 from CP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 ordered signatures comp1/comp4 distinct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 cells_via_FC indirect caveat",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 role switches rechecked raw86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 unresolved4 remain",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no topology equivalence claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-BE frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 all 8 cycles cover SP endpoints",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 all 8 cycles single degree1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 SF multiset preserved in BF registry",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 SE direct semantics recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 faces union semantics recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

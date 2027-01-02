@@ -1,0 +1,70 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "scope": "U02 diagnostic/error closure",
+ "u02_summary": {
+  "source_behavior_cases": 9,
+  "source_verified_cases": 8,
+  "conflict_cases": [
+   "SB-03"
+  ],
+  "warning_vs_error_structurally_distinguished": false,
+  "localized_vs_primary_suboperation_boundary_defined": false,
+  "partial_completion_represented_in_current_protocols": false,
+  "diagnostic_fields_have_source_scope_or_severity": false,
+  "u02_internal_decision": "DEFER"
+ },
+ "required_checks": [
+  {
+   "requirement": "warning vs error distinction",
+   "status": "NOT_CLOSED",
+   "evidence": "no structured severity/code/scope diagnostic; generate/deliver warnings display text; videoError string"
+  },
+  {
+   "requirement": "localized error vs primary failure distinction",
+   "status": "NOT_CLOSED",
+   "evidence": "localized_vs_primary_suboperation_boundary_defined=false; SB-01/SB-02/SB-03"
+  },
+  {
+   "requirement": "diagnostic severity/scope/operation association",
+   "status": "NOT_CLOSED",
+   "evidence": "diagnostic_fields_have_source_scope_or_severity=false; no normalized diagnostics"
+  },
+  {
+   "requirement": "pipeline child error complete propagation",
+   "status": "NOT_CLOSED",
+   "evidence": "pipeline drops deliver.videoError; optional threeError/autoSolve not gates; PROP-01..04"
+  },
+  {
+   "requirement": "proof partial + error=null with localized diagnostics",
+   "status": "NOT_CLOSED",
+   "evidence": "branch 1: no structured diagnostics and propagation loss; generic warning insufficient (A1-F condition)"
+  },
+  {
+   "requirement": "proof partial + non-null error for primary sub-operation failure",
+   "status": "NOT_CLOSED",
+   "evidence": "branch 2: no per-command primary/optional declaration; U07 verified partial=0; SB-03 artifact role UNRESOLVED_SEMANTIC_CONFLICT"
+  }
+ ],
+ "branch_assessment": {
+  "branch_1_partial_error_null_localized_diagnostics": {
+   "status": "NOT_SUPPORTED_SUFFICIENT_EVIDENCE",
+   "missing": [
+    "structured diagnostic contract",
+    "localized vs primary boundary",
+    "pipeline error propagation",
+    "per-command partial rule",
+    "operation_status enum/placement"
+   ]
+  },
+  "branch_2_partial_error_nonnull_primary_suboperation_failure": {
+   "status": "NOT_SUPPORTED_SUFFICIENT_EVIDENCE",
+   "missing": [
+    "primary sub-operation definition",
+    "per-command required/optional artifact/step contract",
+    "failed vs partial boundary when artifacts exist"
+   ]
+  }
+ },
+ "conclusion": "Diagnostic/error semantics are NOT CLOSED; neither revised-rule branch has sufficient evidence; U02 remains DEFER/OPEN.",
+ "compatibility_note": "CLI/REST/MCP/WS legacy signals preserved; no protocol behavior change."
+}

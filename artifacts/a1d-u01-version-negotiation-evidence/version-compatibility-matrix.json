@@ -1,0 +1,253 @@
+{
+ "phase": "A1D-U01-VERIFICATION",
+ "decision_id": "A1D-U01",
+ "status": "READ_ONLY_EMPIRICAL_EVIDENCE",
+ "note": "Expected behavior is candidate/undecided unless stated; current evidence is source/artifact-observed. Do not treat expected behavior as implemented.",
+ "baseline": {
+  "package_version": "2.181.0",
+  "cli_commands": 49,
+  "git_head": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+  "a1d_u01_status": "OPEN",
+  "a1g_freeze_decision": "PARTIALLY_READY_WITH_OWNER_DECISIONS_OPEN"
+ },
+ "status_definitions": {
+  "VERIFIED": "Directly observed from source/artifacts and cited.",
+  "DESIGN_ONLY": "Specified in design artifacts, not applied/implemented.",
+  "UNVERIFIED": "Insufficient evidence for expected/current negotiation behavior.",
+  "CONFLICT": "Observed version semantics/artifact claims conflict or cannot be conflated without resolution."
+ },
+ "version_surface_audit": {
+  "adapter_surfaces": [
+   {
+    "protocol": "CLI",
+    "external_version_surface": "package version via `--version` (2.181.0); commands=49",
+    "contract_version_negotiation": "NOT_PRESENT_OBSERVED",
+    "source": "src/index.js",
+    "current_evidence": "CLI --version returns package version; no contract_version flag/field observed"
+   },
+   {
+    "protocol": "REST",
+    "external_version_surface": "URL path /api/v1/:command; GET /health version field",
+    "contract_version_negotiation": "NOT_PRESENT_OBSERVED",
+    "source": "src/api/server.js",
+    "current_evidence": "Path prefix /api/v1 is route namespace, not contract_version; no contract_version request/response field or negotiation header observed"
+   },
+   {
+    "protocol": "MCP",
+    "external_version_surface": "initialize.protocolVersion = 2024-11-05; serverInfo.version = package version; tools/call has no contract_version",
+    "contract_version_negotiation": "NOT_PRESENT_OBSERVED",
+    "source": "src/mcp/server.js",
+    "current_evidence": "MCP protocolVersion is MCP protocol handshake, not Command Contract version"
+   },
+   {
+    "protocol": "WebSocket",
+    "external_version_surface": "path /api/v1/ws/fold; first frame {fold, options}; ack/frame/done/error",
+    "contract_version_negotiation": "NOT_PRESENT_OBSERVED",
+    "source": "src/api/ws-fold.js",
+    "current_evidence": "No contract_version in first frame or event messages observed"
+   }
+  ],
+  "source_checks": [
+   {
+    "file": "src/api/server.js",
+    "line_hint": "148-150",
+    "check": "pathname.startsWith('/api/v1/') -> command substring; no contract_version negotiation field",
+    "observed": true
+   },
+   {
+    "file": "src/api/server.js",
+    "line_hint": "231-235",
+    "check": "/health returns version: VERSION (package version), not contract_version",
+    "observed": true
+   },
+   {
+    "file": "src/api/ws-fold.js",
+    "line_hint": "13-20, 53-100",
+    "check": "WS path /api/v1/ws/fold; first frame {fold, options}; messages ack/frame/done/error; no contract_version",
+    "observed": true
+   },
+   {
+    "file": "src/mcp/server.js",
+    "line_hint": "315-320",
+    "check": "initialize returns protocolVersion 2024-11-05 and serverInfo.version; no contract_version in tools/call",
+    "observed": true
+   },
+   {
+    "file": "src/index.js",
+    "line_hint": "--version",
+    "check": "CLI package version 2.181.0; 49 commands; no contract_version negotiation option observed",
+    "observed": true
+   }
+  ]
+ },
+ "schema_delta_evidence": {
+  "a1_artifact_schema_versions": {
+   "request": "1.0-draft",
+   "result": "1.0-draft"
+  },
+  "a1d_candidate_version": "1.1-draft-candidate",
+  "request_delta_fields": 12,
+  "result_delta_fields": 13,
+  "artifact_delta_fields": 12,
+  "delta_applied": false,
+  "a1d_review_status": "PROPOSED_DELTA_NOT_APPLIED_NOT_APPROVED",
+  "a1e_open_decisions": 21,
+  "a1f_review_decision": "PASS_WITH_CONDITIONS",
+  "a1g_freeze_boundary": {
+   "boundary_id": "FB-02",
+   "boundary": "Schema version / delta freeze",
+   "status": "BLOCKED_PENDING_OWNER_DECISION",
+   "can_freeze_now": "none",
+   "not_freezable_now": [
+    "all 1.1-draft-candidate deltas",
+    "field enums/aliases",
+    "artifact item schema",
+    "context split"
+   ],
+   "linked_decision_ids": [
+    "A1D-U01",
+    "A1D-U02",
+    "A1D-U03",
+    "A1D-U04",
+    "A1D-U05",
+    "A1D-U06",
+    "A1D-U08",
+    "A1D-U09",
+    "A1D-U11",
+    "A1D-U14",
+    "A1E-U01",
+    "A1E-U02",
+    "A1E-U03",
+    "A1E-U05",
+    "A1E-U06"
+   ],
+   "approves_other_boundaries": false,
+   "note": "Original 1.0-draft remains untouched; 1.1 is candidate only."
+  }
+ },
+ "scenario_matrix": [
+  {
+   "scenario_id": "VN-01",
+   "scenario": "Caller does not specify version",
+   "expected_behavior_candidate": "UNDECIDED: must choose default (1.0? current API version? reject?) via A1D-U01; not yet specified.",
+   "current_evidence": "Current CLI/REST/MCP/WS surfaces have no Command Contract version field; no default-version behavior exists to observe. A1 schemas define contract_version const 1.0-draft only; A1-D leaves 1.1 candidate unapplied.",
+   "status": "UNVERIFIED",
+   "unresolved_questions": [
+    "Should omitted version default to 1.0-draft, be inferred per adapter, or be rejected?",
+    "How to distinguish CLI package --version from contract version?"
+   ]
+  },
+  {
+   "scenario_id": "VN-02",
+   "scenario": "Caller explicitly specifies 1.0",
+   "expected_behavior_candidate": "DESIGN_ONLY candidate: accept 1.0-draft and map via legacy adapter; exact wire representation is not approved.",
+   "current_evidence": "A1 request/result schemas have contract_version const 1.0-draft; no current adapter parses or validates contract_version.",
+   "status": "DESIGN_ONLY",
+   "unresolved_questions": [
+    "Which adapter field carries 1.0 (JSON field/header/CLI flag/MCP arg/WS frame)?",
+    "What stable legacy response mapping is required?"
+   ]
+  },
+  {
+   "scenario_id": "VN-03",
+   "scenario": "Caller explicitly specifies 1.1",
+   "expected_behavior_candidate": "DESIGN_ONLY candidate: accept only after 1.1-draft-candidate approval; deltas currently unapplied and no adapter support.",
+   "current_evidence": "A1-D proposes 1.1-draft-candidate and 12+13+12 field deltas, explicitly not applied; A1-G FB-02 schema freeze is BLOCKED; A1D-U01 OPEN.",
+   "status": "DESIGN_ONLY",
+   "unresolved_questions": [
+    "Is 1.1 internal-only or externally addressable?",
+    "Which request/result/artifact fields are normative in 1.1?"
+   ]
+  },
+  {
+   "scenario_id": "VN-04",
+   "scenario": "Caller specifies unknown version",
+   "expected_behavior_candidate": "UNDECIDED: fail-closed rejection expected in principle; exact error code/envelope and discovery info are not specified.",
+   "current_evidence": "No contract_version parser exists in current adapters; therefore no observed rejection behavior or error mapping. A1-C error taxonomy includes E_VALIDATION/E_UNSUPPORTED but mapping is proposal-only.",
+   "status": "UNVERIFIED",
+   "unresolved_questions": [
+    "Reject with E_VALIDATION or E_UNSUPPORTED?",
+    "Should response list supported versions?",
+    "CLI/REST/MCP/WS rejection shapes?"
+   ]
+  },
+  {
+   "scenario_id": "VN-05",
+   "scenario": "Server does not support requested version",
+   "expected_behavior_candidate": "UNDECIDED: fail-closed with explicit available-version information is proposed, not implemented.",
+   "current_evidence": "No multi-version support or negotiation state exists; current adapters expose only legacy surfaces and package/MCP protocol versions. No compatibility matrix tests exist.",
+   "status": "UNVERIFIED",
+   "unresolved_questions": [
+    "Which versions are available in a given build?",
+    "How is availability discovered (header/response/field/capability)?",
+    "What happens to in-flight/streaming sessions?"
+   ]
+  },
+  {
+   "scenario_id": "VN-06",
+   "scenario": "Server supports multiple versions",
+   "expected_behavior_candidate": "UNDECIDED: version selection and per-version routing policy not approved; no dual-version adapter.",
+   "current_evidence": "No adapter implements dual contract versions. REST `/api/v1` path is static; MCP reports one fixed protocolVersion; WS path is fixed; CLI has no contract version option.",
+   "status": "UNVERIFIED",
+   "unresolved_questions": [
+    "Which versions must coexist?",
+    "Where does version selection live (adapter vs shared command service)?",
+    "What deprecation/retirement lifecycle applies?"
+   ]
+  },
+  {
+   "scenario_id": "VN-07",
+   "scenario": "Different protocol adapters express external versions differently",
+   "expected_behavior_candidate": "DESIGN_ONLY candidate: adapters may use different external expressions but map to the same normalized command semantics; no byte-identical requirement.",
+   "current_evidence": "CONFLICT/AMBIGUITY: current source exposes different version concepts—package version in CLI/REST health/serverInfo, `/api/v1` route namespace, MCP protocolVersion 2024-11-05, WS path `/api/v1/ws/fold`. None is a Command Contract version mapping. A1-D/E/F state adapter mapping is directional and non-lossless.",
+   "status": "CONFLICT",
+   "unresolved_questions": [
+    "How are these existing version surfaces named/mapped without conflation?",
+    "Must every adapter carry an explicit contract_version or only internal mapping?",
+    "How to preserve legacy wire responses while recording normalized version?"
+   ]
+  },
+  {
+   "scenario_id": "VN-08",
+   "scenario": "Old-version request maps to new internal semantics",
+   "expected_behavior_candidate": "DESIGN_ONLY candidate: adapter maps legacy request to canonical inputs/options and preserves legacy response shape; exact compatibility window and lossless limits unresolved.",
+   "current_evidence": "A1-D legacy-to-normalized mapping has 11 request + 11 result + 4 protocol rows; it explicitly says directional design, not lossless protocol expressibility. Known REST `200+ok:true+nonzero`, `outputFile` absolute path, `dieline-*` route gap remain compatibility debt. No dual-version adapter tests exist.",
+   "status": "UNVERIFIED",
+   "unresolved_questions": [
+    "Which legacy requests map losslessly?",
+    "How are non-lossless fields represented?",
+    "What compatibility validation tests/evidence are required?"
+   ]
+  },
+  {
+   "scenario_id": "VN-09",
+   "scenario": "Current adapters actual version surfaces (control evidence)",
+   "expected_behavior_candidate": "N/A: observational control, not a negotiation scenario.",
+   "current_evidence": "CLI --version=2.181.0; commands=49; REST /api/v1 path + /health version; MCP initialize protocolVersion=2024-11-05 + serverInfo.version; WS path /api/v1/ws/fold. No `contract_version` string observed in adapter source paths.",
+   "status": "VERIFIED",
+   "unresolved_questions": [
+    "Must legacy version surfaces remain semantically distinct from contract_version?"
+   ]
+  }
+ ],
+ "summary": {
+  "total_scenarios": 9,
+  "status_counts": {
+   "UNVERIFIED": 5,
+   "DESIGN_ONLY": 2,
+   "CONFLICT": 1,
+   "VERIFIED": 1
+  },
+  "sufficient_to_approve_1_1_explicit_negotiation": false,
+  "sufficient_to_reject_1_1": false,
+  "current_internal_decision": "DEFER"
+ },
+ "sources": {
+  "A1": "artifacts/a1-command-contract-design",
+  "A1C": "artifacts/a1-command-contract-supplement",
+  "A1D": "artifacts/a1-command-contract-reconciliation",
+  "A1E": "artifacts/a1-command-contract-invariants",
+  "A1F": "artifacts/a1-command-contract-overall-review",
+  "A1G": "artifacts/a1-command-contract-freeze-readiness"
+ }
+}

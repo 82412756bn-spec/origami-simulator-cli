@@ -1,0 +1,562 @@
+{
+ "phase": "M6-59-AA/AA3",
+ "definitions": {
+  "same_boundary_proven": "identical source edge identity + identical clipped interval + identical geometry support (strict proof)",
+  "same_geometric_support_topology_distinct": "same geometry support but endpoint neighborhood differs; boundary cannot be same",
+  "same_cell_pair_boundary_identity_unknown": "same cell pair or same geometry/topology neighborhood but source/boundary identity not proven -> unknown",
+  "distinct_boundary_proven": "different geometry, cell adjacency, face set, neighborhood and disjoint endpoints",
+  "partial_boundary_overlap": "different support extents/incidence overlap partially; not boundary equality",
+  "unresolved": "insufficient evidence; fail-closed"
+ },
+ "strict_rules": [
+  "same geometry position does not imply same boundary",
+  "same cell pair does not imply same boundary",
+  "same face set does not imply same boundary",
+  "same SF_map union does not imply same boundary",
+  "same source edge different clipped intervals must remain distinct",
+  "different source edges overlapping cannot be merged without proof",
+  "endpoint connectivity and local neighborhood must participate",
+  "unknown -> unresolved fail-closed"
+ ],
+ "observed_relation_counts": {
+  "same_cell_pair_boundary_identity_unknown": 33,
+  "unresolved": 15
+ },
+ "micro_segment_leaf_pairs": [
+  {
+   "seg": 3455,
+   "leaf_a": 76,
+   "leaf_b": 77,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 3958,
+   "leaf_a": 26,
+   "leaf_b": 35,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 3959,
+   "leaf_a": 0,
+   "leaf_b": 31,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 3959,
+   "leaf_a": 0,
+   "leaf_b": 37,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 3959,
+   "leaf_a": 31,
+   "leaf_b": 37,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 5842,
+   "leaf_a": 85,
+   "leaf_b": 86,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 8645,
+   "leaf_a": 188,
+   "leaf_b": 206,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 56,
+   "leaf_b": 58,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 56,
+   "leaf_b": 60,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 56,
+   "leaf_b": 62,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 56,
+   "leaf_b": 154,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 56,
+   "leaf_b": 160,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 58,
+   "leaf_b": 60,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 58,
+   "leaf_b": 62,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 58,
+   "leaf_b": 154,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 58,
+   "leaf_b": 160,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 60,
+   "leaf_b": 62,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 60,
+   "leaf_b": 154,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 60,
+   "leaf_b": 160,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 62,
+   "leaf_b": 154,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 62,
+   "leaf_b": 160,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 17403,
+   "leaf_a": 154,
+   "leaf_b": 160,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 21897,
+   "leaf_a": 174,
+   "leaf_b": 214,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22217,
+   "leaf_a": 129,
+   "leaf_b": 250,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22224,
+   "leaf_a": 77,
+   "leaf_b": 78,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22225,
+   "leaf_a": 73,
+   "leaf_b": 77,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22225,
+   "leaf_a": 73,
+   "leaf_b": 78,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22225,
+   "leaf_a": 77,
+   "leaf_b": 78,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  },
+  {
+   "seg": 22459,
+   "leaf_a": 2,
+   "leaf_b": 3,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same geometry/topology neighborhood but different source edge identity; boundary equivalence unproven"
+  }
+ ],
+ "conflict_pair_classifications": [
+  {
+   "context": "original_conflict_face_1",
+   "a_seg": 3425,
+   "b_seg": 3455,
+   "a_gs": 2593,
+   "b_gs": 2624,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same cell adjacency but different geometry/source boundary; equivalence unproven",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": true,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_45",
+   "a_seg": 17404,
+   "b_seg": 17399,
+   "a_gs": 4036,
+   "b_gs": 4145,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_45",
+   "a_seg": 17404,
+   "b_seg": 17403,
+   "a_gs": 4036,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_45",
+   "a_seg": 17399,
+   "b_seg": 17403,
+   "a_gs": 4145,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_46",
+   "a_seg": 17404,
+   "b_seg": 17399,
+   "a_gs": 4036,
+   "b_gs": 4145,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_46",
+   "a_seg": 17404,
+   "b_seg": 17403,
+   "a_gs": 4036,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_46",
+   "a_seg": 17399,
+   "b_seg": 17403,
+   "a_gs": 4145,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_48",
+   "a_seg": 22226,
+   "b_seg": 22225,
+   "a_gs": 2521,
+   "b_gs": 2511,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same cell adjacency but different geometry/source boundary; equivalence unproven",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": true,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_58",
+   "a_seg": 22226,
+   "b_seg": 22225,
+   "a_gs": 2521,
+   "b_gs": 2511,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same cell adjacency but different geometry/source boundary; equivalence unproven",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": true,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_61",
+   "a_seg": 17404,
+   "b_seg": 17399,
+   "a_gs": 4036,
+   "b_gs": 4145,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_61",
+   "a_seg": 17404,
+   "b_seg": 17403,
+   "a_gs": 4036,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_61",
+   "a_seg": 17399,
+   "b_seg": 17403,
+   "a_gs": 4145,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_64",
+   "a_seg": 17404,
+   "b_seg": 17399,
+   "a_gs": 4036,
+   "b_gs": 4145,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_64",
+   "a_seg": 17404,
+   "b_seg": 17403,
+   "a_gs": 4036,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_64",
+   "a_seg": 17399,
+   "b_seg": 17403,
+   "a_gs": 4145,
+   "b_gs": 1963,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_104",
+   "a_seg": 22214,
+   "b_seg": 22212,
+   "a_gs": 3272,
+   "b_gs": 6003,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_104",
+   "a_seg": 22214,
+   "b_seg": 22217,
+   "a_gs": 3272,
+   "b_gs": 3273,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "original_conflict_face_104",
+   "a_seg": 22212,
+   "b_seg": 22217,
+   "a_gs": 6003,
+   "b_gs": 3273,
+   "classification": "unresolved",
+   "reason": "insufficient topological boundary proof",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": false,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  },
+  {
+   "context": "same_cell_pair_parallel_face1",
+   "a_seg": 3425,
+   "b_seg": 3455,
+   "a_gs": 2593,
+   "b_gs": 2624,
+   "classification": "same_cell_pair_boundary_identity_unknown",
+   "reason": "same cell adjacency but different geometry/source boundary; equivalence unproven",
+   "evidence": {
+    "same_geometry": false,
+    "same_cell_adjacency": true,
+    "same_endpoint_neighborhood": false,
+    "same_incident_face_set": false,
+    "same_source_identity": false,
+    "same_clipped_interval": false
+   }
+  }
+ ],
+ "same_boundary_proven_count": 0,
+ "same_cell_pair_unknown_count": 33,
+ "same_geometry_topology_distinct_count": 0,
+ "distinct_boundary_proven_count": 0,
+ "partial_boundary_overlap_count": 0,
+ "same_geometry_multi_source_micro_segments": 11,
+ "conclusion": "No production boundary equivalence is proven; multi-source micro segments are same_cell_pair_boundary_identity_unknown/unresolved; geometry/cell/face equality is not accepted as boundary equality."
+}

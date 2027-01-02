@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-AL/AL1",
+ "survivor_selection_domains": {
+  "endpoint_identity_candidates": {
+   "count": 289,
+   "finalP_candidates": 269,
+   "survivor_competition_scope": "within one cluster: multiple endpoint tokens same original EV vertex and exact coordinate"
+  },
+  "same_event_multi_cluster_events": {
+   "count": 18,
+   "clusters": 50,
+   "production_finalP_vertices": 15,
+   "scope": "multiple snap clusters / production P vertices for one unique source line-pair intersection event"
+  },
+  "coincident_independent_events_excluded": {
+   "count": 196,
+   "scope": "distinct events at same geometry; no cross-event survivor competition allowed"
+  },
+  "unresolved_events_excluded": {
+   "count": 40,
+   "scope": "identity insufficient; survivor retained fail-closed"
+  }
+ },
+ "conclusion": "Survivor selection separates into stable endpoint identity domain (289), unresolved same-event multi-cluster intersection domain (18 events/50 clusters/15 production P vertices), and excluded non-mergeable domains (196+40)."
+}

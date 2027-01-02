@@ -1,0 +1,94 @@
+{
+ "phase": "M6-59-Q/Q5-invariants",
+ "total": 14,
+ "passed": 14,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..P frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 238,
+    "changed": []
+   }
+  },
+  {
+   "name": "v2 engine hash matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff file unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "no blocked recovery / pending promotion / quarantine promotion",
+   "pass": true,
+   "detail": "frozen G baseline unchanged"
+  },
+  {
+   "name": "Q1 170 records all classified",
+   "pass": true,
+   "detail": {
+    "geometry_derived_from_health": 14,
+    "causal_relation_unknown": 108,
+    "geometry_health_shared_cause": 48
+   }
+  },
+  {
+   "name": "Q4 replay decision changes = 0",
+   "pass": true,
+   "detail": {
+    "diff": 0
+   }
+  },
+  {
+   "name": "Q4 evaluator tests all pass",
+   "pass": true,
+   "detail": {
+    "passed": 14,
+    "total": 14
+   }
+  },
+  {
+   "name": "Q3 zero real topology+health preserved",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "No independent exact geometry false positives in Q1",
+   "pass": true,
+   "detail": 0
+  }
+ ]
+}

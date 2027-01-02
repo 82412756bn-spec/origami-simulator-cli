@@ -1,0 +1,64 @@
+{
+ "phase": "M6-59-BQ/BQ2",
+ "feature_provenance_audit": [
+  {
+   "feature": "support_line_primary",
+   "source": "BP copied AY3",
+   "independently_recomputed_in_bq": true,
+   "match": 86,
+   "classification": "FROZEN_LABEL_BUT_RAW_REPRODUCIBLE"
+  },
+  {
+   "feature": "finite_segment_per_side",
+   "source": "BP copied AZ3",
+   "independently_recomputed_in_bq": true,
+   "match": 86,
+   "classification": "FROZEN_LABEL_BUT_RAW_REPRODUCIBLE"
+  },
+  {
+   "feature": "source_exact_x + exact_x_secondary",
+   "source": "BP copied AY3",
+   "independently_recomputed_in_bq": true,
+   "match": 0,
+   "match_class": 4,
+   "classification": "SWEEP_SUPPORT_CONTEXT_DERIVED_NOT_RAW_L_RECOMPUTABLE"
+  },
+  {
+   "feature": "fixed_path_avoids_z",
+   "source": "AQ frozen execution replay",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+  },
+  {
+   "feature": "alt_tree_returns_z",
+   "source": "AR frozen counterfactual replay",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+  },
+  {
+   "feature": "single_target_p_sp_se_equal",
+   "source": "AS frozen intervention",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+  },
+  {
+   "feature": "persistent_p_equal",
+   "source": "AU frozen persistent-tree replay",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+  },
+  {
+   "feature": "phase_pair,z_target_lines_equal,survivor_lines_subset_target",
+   "source": "BB frozen provenance replay",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_PROVENANCE_REFERENCE"
+  },
+  {
+   "feature": "boundary_status,closure_status",
+   "source": "BJ/BL frozen boundary audit",
+   "independently_recomputed_in_bq": false,
+   "classification": "FROZEN_BOUNDARY_REFERENCE"
+  }
+ ],
+ "conclusions": "Fixture geometry is only partially independent: raw support-line and finite-segment geometry are independently reproducible 86/86; exact intersection x and exact-x class are frozen sweep-context derived and not reproducible from original L line pairs; execution/provenance/boundary features are legitimate frozen observation references but not raw recomputable."
+}

@@ -1,0 +1,343 @@
+{
+ "phase": "M6-59-CC/CC6",
+ "streams": [
+  {
+   "stream_id": "STREAM-A",
+   "name": "Policy & Governance",
+   "owner_roles": [
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER"
+   ],
+   "requirement_ids": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05",
+    "RC-04",
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RF-02",
+    "RF-04",
+    "RF-06",
+    "RG-05",
+    "RH-03"
+   ],
+   "tasks": [
+    "D01–D11 decisions",
+    "R1 rejected log approval",
+    "authorization roles",
+    "import/recovery policy",
+    "manual override/emergency closure"
+   ],
+   "parallel_allowed": "within Stream A tasks except declared decision dependencies",
+   "blocked_by_other_streams_for_start": false,
+   "production_integration_blocked_until": [
+    "Stream A approvals complete"
+   ]
+  },
+  {
+   "stream_id": "STREAM-B",
+   "name": "Security & Identity",
+   "owner_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "requirement_ids": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RD-02",
+    "RD-03",
+    "RD-05",
+    "RE-04",
+    "RE-05",
+    "RF-01"
+   ],
+   "tasks": [
+    "identity provider/registry",
+    "signature/key lifecycle",
+    "authorization registry",
+    "source trust registry"
+   ],
+   "parallel_allowed": "provider interface design may start; real delivery waits on provider/security",
+   "blocked_by_other_streams_for_start": [
+    "role/authorization policy for final acceptance"
+   ],
+   "production_integration_blocked_until": [
+    "real providers delivered and accepted"
+   ]
+  },
+  {
+   "stream_id": "STREAM-C",
+   "name": "Engineering",
+   "owner_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "requirement_ids": [
+    "RC-05",
+    "RD-01",
+    "RD-04",
+    "RD-06",
+    "RE-06",
+    "RF-03",
+    "RF-05",
+    "RG-01",
+    "RG-03",
+    "RG-06",
+    "RG-07",
+    "RH-01",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "work_package_ids": [
+    "EP-A",
+    "EP-B",
+    "EP-C",
+    "EP-D",
+    "EP-E",
+    "EP-F"
+   ],
+   "tasks": [
+    "signing envelope",
+    "adapter interfaces",
+    "import validator",
+    "recovery journal/snapshot/cache",
+    "gate provenance",
+    "audit observability"
+   ],
+   "parallel_allowed": "non-production prototypes EP-A..EP-F may proceed in parallel within dependency constraints",
+   "blocked_by_other_streams_for_start": false,
+   "production_integration_blocked_until": [
+    "owner contracts approved",
+    "real provider/evidence accepted",
+    "integration acceptance passed"
+   ]
+  },
+  {
+   "stream_id": "STREAM-D",
+   "name": "Platform & Infrastructure",
+   "owner_roles": [
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "requirement_ids": [
+    "RG-02",
+    "RG-04",
+    "RH-02"
+   ],
+   "tasks": [
+    "durable storage",
+    "process crash tests",
+    "backup/restore",
+    "monitoring",
+    "recovery environment"
+   ],
+   "parallel_allowed": "environment preparation parallel; real test evidence required for acceptance",
+   "blocked_by_other_streams_for_start": false,
+   "production_integration_blocked_until": [
+    "real persistence/crash/audit evidence accepted"
+   ]
+  },
+  {
+   "stream_id": "STREAM-E",
+   "name": "Integration & Acceptance",
+   "owner_roles": [
+    "JOINT_RESPONSIBILITY"
+   ],
+   "requirement_ids": "ALL_REQUIREMENTS",
+   "tasks": [
+    "cross-layer contract tests",
+    "real provider tests",
+    "real import tests",
+    "persistence tests",
+    "gate readiness evaluation",
+    "independent audit"
+   ],
+   "parallel_allowed": "acceptance design can start; execution requires Stream A-D artifacts",
+   "blocked_by_other_streams_for_start": [
+    "all Stream A-D required deliverables"
+   ],
+   "production_integration_blocked_until": [
+    "all 9 readiness gates OPEN",
+    "integration acceptance PASSED",
+    "real crash tests PASSED"
+   ]
+  }
+ ],
+ "streams_count": 5,
+ "no_named_personnel_or_dates": true,
+ "policy_completion_does_not_unlock_engineering_gates": true,
+ "gate_closure_conditions": [
+  {
+   "gate_id": "GATE_POLICY_SEMANTICS_READY",
+   "gate_name": "Policy semantics readiness",
+   "required_requirement_ids": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06"
+   ],
+   "depends_on_gates": [],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_REJECTED_AUDIT_CONTRACT_READY",
+   "gate_name": "Rejected audit contract readiness",
+   "required_requirement_ids": [
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05"
+   ],
+   "depends_on_gates": [],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_IDENTITY_READY",
+   "gate_name": "Identity readiness",
+   "required_requirement_ids": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RC-04",
+    "RC-05"
+   ],
+   "depends_on_gates": [],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_SIGNATURE_AND_KEY_READY",
+   "gate_name": "Signature and key lifecycle readiness",
+   "required_requirement_ids": [
+    "RD-01",
+    "RD-02",
+    "RD-03",
+    "RD-04",
+    "RD-05",
+    "RD-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_AUTHORIZATION_READY",
+   "gate_name": "Authorization readiness",
+   "required_requirement_ids": [
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RE-04",
+    "RE-05",
+    "RE-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "gate_name": "External import trust readiness",
+   "required_requirement_ids": [
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_DURABLE_PERSISTENCE_READY",
+   "gate_name": "Durable persistence readiness",
+   "required_requirement_ids": [
+    "RG-01",
+    "RG-02",
+    "RG-03",
+    "RG-07"
+   ],
+   "depends_on_gates": [],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_RECOVERY_READY",
+   "gate_name": "Recovery readiness",
+   "required_requirement_ids": [
+    "RG-02",
+    "RG-03",
+    "RG-04",
+    "RG-05",
+    "RG-06",
+    "RG-07"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_AUDIT_OPERATIONS_READY",
+   "gate_name": "Audit operations readiness",
+   "required_requirement_ids": [
+    "RH-01",
+    "RH-02",
+    "RH-03",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "closure_condition": "all required requirements VERIFIED with real evidence and all dependency gates OPEN",
+   "currently_closed": true
+  },
+  {
+   "gate_id": "GATE_OWNER_DECISION_INTAKE_READY",
+   "gate_name": "Owner decision intake readiness",
+   "required_requirement_ids": [],
+   "depends_on_gates": [
+    "GATE_POLICY_SEMANTICS_READY",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "closure_condition": "all 9 prerequisite gates OPEN and integration_acceptance PASSED and real_crash_tests PASSED",
+   "currently_closed": true
+  }
+ ]
+}

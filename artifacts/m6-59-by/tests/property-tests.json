@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BY/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 oracle independent and all cross-checks equal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 diamond/fanout stale+clear",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 multiple upstream propagation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 duplicate/self rejection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 mutual dependency closure",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 failed append no mutation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 truncated ledger closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 gate monotonic all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 production gate never auto opens",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no real owner decisions written",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 G-BX frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 repeated replay deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 mutual dependency active cycle impossible note",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

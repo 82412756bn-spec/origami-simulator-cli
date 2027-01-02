@@ -1,0 +1,65 @@
+{
+ "phase": "M6-59-T/T3",
+ "oracle_170": {
+  "total": 170,
+  "relation_match": 170,
+  "method_match": 170,
+  "invariant_health_scenarios": 170,
+  "fail_closed": 0
+ },
+ "topology_pair_183_233_oracle": {
+  "relation": "positive-area-overlap",
+  "proof": "exact",
+  "method": "triangulation+clip",
+  "area": 1.9249102212488651,
+  "raw_intersection_area": 1.9249102212488651,
+  "ratio": 0.00032796667188826953,
+  "zero_area_snapped": false,
+  "triangles_a": 4,
+  "triangles_b": 4,
+  "health_input": "absent",
+  "dispatch_basis": {
+   "simple_a": true,
+   "simple_b": true,
+   "convex_a": false,
+   "convex_b": false,
+   "source": "raw_geometry_only"
+  },
+  "eps_context": {
+   "positiveRel": 0.0001,
+   "degenerateRel": 0.00001,
+   "boundaryEps": 0.001,
+   "zeroAreaTol": 1e-7
+  },
+  "fail_closed": false,
+  "fingerprint": "d1c0bce401963fc2"
+ },
+ "cf_fc_candidate": {
+  "consistent_faces": 301,
+  "conflict_faces": 8,
+  "conflict_face_list": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "production_parity_violating_edges": 110,
+  "candidate_consistent_face_violating_edges": 0,
+  "true_omissions_fixed": 149,
+  "true_omissions_total": 149,
+  "candidate_true_misses": 0,
+  "r4_real_overlap_cells": 20,
+  "r4_real_overlap_fixed": 20,
+  "r4_noise_cells_excluded": 8
+ },
+ "production_status": {
+  "topology_pending_retained": true,
+  "src_unchanged": true,
+  "policy_changed": false
+ },
+ "readiness": "candidate prototypes ready for review; not production-approved"
+}

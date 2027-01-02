@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AI/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 19 collisions classified exactly once",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 18 same-event unique line pair",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 1 multi-line identity insufficient",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 same-event clusters distributed across >1 cluster",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 same-event max spreads recorded > eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 multi-line token pair intersections nearly identical",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 token collision cause splits into 2 mechanisms",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 multi-token context 525/214 recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 multi-source merge remains unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 survivor priority remains unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 event identity does not auto-authorize cluster merge",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 unresolved identity token listed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 downstream final-P collision clusters recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 downstream SP/faces affected recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AH frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

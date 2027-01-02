@@ -1,0 +1,220 @@
+{
+ "phase": "M6-59-Z/Z4",
+ "oracle_module": "prototype/independent-parity-oracle.js",
+ "capabilities": [
+  "full graph BFS",
+  "parallel edges",
+  "arbitrary-length cycles",
+  "minimal contradiction cores",
+  "cycle XOR",
+  "conflict edge provenance",
+  "unresolved constraints excluded fail-closed",
+  "deterministic output"
+ ],
+ "tests": [
+  {
+   "name": "2-edge parallel conflict",
+   "pass": true,
+   "conflict": true,
+   "cycle_length": 2,
+   "unresolved_constraints": 0,
+   "conflict_detail": {
+    "face": "f",
+    "violations": 2,
+    "minimal_core_length": 2,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "e0",
+      "u": "0",
+      "v": "1",
+      "toggle": 1,
+      "provenance": null
+     },
+     {
+      "id": "e1",
+      "u": "0",
+      "v": "1",
+      "toggle": 0,
+      "provenance": null
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   }
+  },
+  {
+   "name": "3-edge odd cycle",
+   "pass": true,
+   "conflict": true,
+   "cycle_length": 3,
+   "unresolved_constraints": 0,
+   "conflict_detail": {
+    "face": "f",
+    "violations": 2,
+    "minimal_core_length": 3,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "e0",
+      "u": "0",
+      "v": "1",
+      "toggle": 1,
+      "provenance": null
+     },
+     {
+      "id": "e2",
+      "u": "2",
+      "v": "0",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e1",
+      "u": "1",
+      "v": "2",
+      "toggle": 0,
+      "provenance": null
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   }
+  },
+  {
+   "name": "4-edge odd cycle",
+   "pass": true,
+   "conflict": true,
+   "cycle_length": 4,
+   "unresolved_constraints": 0,
+   "conflict_detail": {
+    "face": "f",
+    "violations": 2,
+    "minimal_core_length": 4,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "e1",
+      "u": "1",
+      "v": "2",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e0",
+      "u": "0",
+      "v": "1",
+      "toggle": 1,
+      "provenance": null
+     },
+     {
+      "id": "e3",
+      "u": "3",
+      "v": "0",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e2",
+      "u": "2",
+      "v": "3",
+      "toggle": 0,
+      "provenance": null
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   }
+  },
+  {
+   "name": "6-edge odd cycle",
+   "pass": true,
+   "conflict": true,
+   "cycle_length": 6,
+   "unresolved_constraints": 0,
+   "conflict_detail": {
+    "face": "f",
+    "violations": 2,
+    "minimal_core_length": 6,
+    "minimal_core_simple_cycle": true,
+    "cycle_xor": 1,
+    "cycle_edges": [
+     {
+      "id": "e2",
+      "u": "2",
+      "v": "3",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e1",
+      "u": "1",
+      "v": "2",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e0",
+      "u": "0",
+      "v": "1",
+      "toggle": 1,
+      "provenance": null
+     },
+     {
+      "id": "e5",
+      "u": "5",
+      "v": "0",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e4",
+      "u": "4",
+      "v": "5",
+      "toggle": 0,
+      "provenance": null
+     },
+     {
+      "id": "e3",
+      "u": "3",
+      "v": "4",
+      "toggle": 0,
+      "provenance": null
+     }
+    ],
+    "mathematical_contradiction_established": true,
+    "topology_interpretation_established": false
+   }
+  },
+  {
+   "name": "3-edge even cycle",
+   "pass": true,
+   "conflict": false,
+   "cycle_length": null,
+   "unresolved_constraints": 0,
+   "conflict_detail": null
+  },
+  {
+   "name": "parallel identical toggles consistent",
+   "pass": true,
+   "conflict": false,
+   "cycle_length": null,
+   "unresolved_constraints": 0,
+   "conflict_detail": null
+  },
+  {
+   "name": "unresolved constraint fail-closed",
+   "pass": true,
+   "conflict": false,
+   "cycle_length": null,
+   "unresolved_constraints": 1,
+   "conflict_detail": null
+  }
+ ],
+ "all_tests_pass": true,
+ "fixture_matches": "20/20",
+ "conclusion": "Independent oracle verified on 2/3/4/6-edge odd cycles, even cycles, parallel edges and unresolved fail-closed inputs."
+}

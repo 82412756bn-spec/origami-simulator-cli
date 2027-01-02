@@ -1,0 +1,61 @@
+{
+ "directory": "artifacts/a1d-u11-error-exposure-evidence/",
+ "files": [
+  {
+   "file": "baseline-and-boundary-check.json",
+   "sha256": "5f3b1cc29b6d81638c6f721a20bbcfe55b1ab0f2f7d6fd6879c712216ea5c52f",
+   "bytes": 2161
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "c7a8c990285da2cbee34cbf60b26724cdd16226db708eb247f1f1bcafe0b3d6f",
+   "bytes": 855
+  },
+  {
+   "file": "build-a1d-u11.js",
+   "sha256": "fc00ed6c83b067f57571790eb118e218663a0d44244bb21b61391756c8850bd7",
+   "bytes": 48569
+  },
+  {
+   "file": "candidate-option-comparison.json",
+   "sha256": "0ecf75565e1fffd1606a7d9679c51344bee2427714800a02bea25c5f96b1bb8c",
+   "bytes": 5476
+  },
+  {
+   "file": "error-exposure-surface-inventory.json",
+   "sha256": "9381a4530562e354094bfd1c5ade33f2dc30d6ecc2f2f373c2e4a8e0d4613d41",
+   "bytes": 3540
+  },
+  {
+   "file": "error-flow-and-compatibility-audit.json",
+   "sha256": "3150cf0d2d0ddd04ca02da913b4c7e89f11b4f2c2e91902cd8c317ba9335faa0",
+   "bytes": 4896
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "sha256": "12f6cd4a995a11d17ed0d466b4f20d1e922b97bd492616a9ad63f76da10e82c0",
+   "bytes": 2273
+  },
+  {
+   "file": "remaining-security-gaps.md",
+   "sha256": "beae9087f5a29cbc05aa33237014b814eb53be7ded5827c5c7baccf32dd62fc9",
+   "bytes": 2312
+  },
+  {
+   "file": "sensitive-information-matrix.json",
+   "sha256": "348eab2efda875c26fc29a1ff7bc0973c3dff0dc1f13eac7360e2c42b8946c0e",
+   "bytes": 6387
+  },
+  {
+   "file": "source-callchain-evidence.json",
+   "sha256": "909cafcfd0a26c51606770730706570c1a2805a2910974a25b4891c085f14e35",
+   "bytes": 14017
+  },
+  {
+   "file": "validation-summary.json",
+   "sha256": "0c3083771a6120629c76b7032e60db76e13a8e2eebf0cbfe2a15d2e8f72d0a43",
+   "bytes": 2039
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

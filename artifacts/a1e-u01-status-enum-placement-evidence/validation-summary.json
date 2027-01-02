@@ -1,0 +1,103 @@
+{
+ "phase": "A1E-U01/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "original-enum-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "three-dimension-behavior-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "enum-completeness-audit.json",
+   "exists": true
+  },
+  {
+   "file": "status-combination-counterexamples.json",
+   "exists": true
+  },
+  {
+   "file": "field-placement-comparison.json",
+   "exists": true
+  },
+  {
+   "file": "adapter-compatibility-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "dependency-consistency-audit.json",
+   "exists": true
+  },
+  {
+   "file": "counterexamples-and-gaps.md",
+   "exists": true
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "exists": true
+  }
+ ],
+ "enum_inventory": {
+  "dimensions": 4,
+  "transport_values_3": true,
+  "execution_values_7": true,
+  "operation_values_3": true,
+  "no_fully_defined_enum_dimension": true,
+  "no_approved_enum_table": true
+ },
+ "behavior_matrix": {
+  "cases_8": true,
+  "separation_supported": true,
+  "transport_observed": true,
+  "execution_observed": true,
+  "operation_structured_absent": true,
+  "rest_200_ok_nonzero_case": true,
+  "ws_done_not_success_case": true
+ },
+ "enum_completeness": {
+  "matrix_63_complete": true,
+  "three_dimensions_audited": true,
+  "enum_values_audited_13": true,
+  "no_enum_approved": true,
+  "transport_unknown_unverified": true,
+  "partial_depends_u07_u02": true
+ },
+ "combination_counterexamples": {
+  "tested_cases_7": true,
+  "conflict_case_sc04": true,
+  "unresolved_sc05": true,
+  "matrix_insufficient_for_approval": true
+ },
+ "placement": {
+  "three_options": true,
+  "top_level_preliminary_not_adopted": true,
+  "meta_not_supported": true,
+  "alternate_undefined": true,
+  "recommendation_defer": true
+ },
+ "adapters": {
+  "four_protocols": true,
+  "no_lossless_mapping": true,
+  "adapter_mapping_required": true,
+  "no_protocol_changes": true,
+  "transport_not_operation": true
+ },
+ "dependencies": {
+  "four_dependencies_open": true,
+  "u01_open": true,
+  "cannot_freeze_alone": true,
+  "separation_principle_supported": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_tests_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "u01_open_preserved": true,
+  "dependencies_open_preserved": true,
+  "fb02_blocked_preserved": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

@@ -1,0 +1,159 @@
+{
+ "phase": "M6-59-BH/BH7",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "V1 BG3 12 SF duplicate records",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "V2 BG4 29 raw CP occurrences",
+   "pass": true,
+   "detail": 29
+  },
+  {
+   "name": "V3 BH2 12 records each 2 contributors",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V4 BH2 occurrence indices unique & face value match",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V5 BH3 29 wedges unique cell/pos",
+   "pass": true,
+   "detail": 29
+  },
+  {
+   "name": "V6 BH4 every B has shared_sp nonempty",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V7 BH4 no C marked direct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V8 BH4 counts sum 348",
+   "pass": true,
+   "detail": {
+    "A": 0,
+    "B": 48,
+    "C": 22,
+    "D": 15,
+    "E": 263
+   }
+  },
+  {
+   "name": "N1 remove one contributor detected",
+   "pass": true,
+   "detail": [
+    58
+   ]
+  },
+  {
+   "name": "N2 remove one wedge occurrence detected",
+   "pass": true,
+   "detail": 28
+  },
+  {
+   "name": "N3 mislabel indirect as direct fails",
+   "pass": true,
+   "detail": {
+    "occurrence_id": "50:17403:61",
+    "identity": 50,
+    "P": 8712,
+    "sp": 17403,
+    "face": 61,
+    "wedge_id": "P8711:cell9849:pos1",
+    "wedge_identity": 682,
+    "wedge_P": 8711,
+    "cell": 9849,
+    "relation_level": "B_DIRECT_STRUCTURAL_INCIDENCE",
+    "shared_sp_ids": [],
+    "same_P_context": false,
+    "face_in_CF_cell": true,
+    "evidence": "only face f in CF[cell]/FC reachability; no shared SP id"
+   }
+  },
+  {
+   "name": "N4 merge two distinct line ids fails",
+   "pass": true,
+   "detail": [
+    56,
+    56
+   ]
+  },
+  {
+   "name": "N5 duplicate wedge occurrence detected",
+   "pass": true,
+   "detail": 30
+  },
+  {
+   "name": "N6 shuffle/reverse CP direction detected",
+   "pass": true,
+   "detail": {
+    "wedge_id": "P8712:cell5764:pos7",
+    "identity": 50,
+    "P": 8712,
+    "cell": 5764,
+    "cell_length": 10,
+    "cp_position": 7,
+    "predecessor": 8711,
+    "P_vertex": 8712,
+    "successor": 8714,
+    "raw_triple": [
+     8714,
+     8712,
+     8711
+    ],
+    "direction": "CP cell boundary order prev->P->next",
+    "edge_prev_sp_ids": [
+     17404
+    ],
+    "edge_next_sp_ids": [
+     17403
+    ],
+    "incident_sp_ids": [
+     17404,
+     17403
+    ],
+    "cycle_edge_index": 0,
+    "direct_face_id": null,
+    "cell_faces_via_CF": [
+     0,
+     4,
+     14,
+     30,
+     32,
+     33,
+     42,
+     43,
+     44,
+     75
+    ],
+    "association_evidence": "SP edge ids resolved by consecutive CP vertex pair matching in c.SP; CP itself has no face field"
+   }
+  },
+  {
+   "name": "V9 missing provenance contributor must be unresolved/fail",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V10 no geometric distance used for crosswalk",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V11 shuffle-invariant stable pair keys",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

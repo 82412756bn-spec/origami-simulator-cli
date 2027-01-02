@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-R/R1",
+ "total": 108,
+ "expected_total": 108,
+ "classification_counts": {
+  "independent_geometry_evidence_confirmed": 108
+ },
+ "independent_geometry_confirmed": 108,
+ "invalid_face_in_independent_pair_count": 0,
+ "shared_face_association_only_count": 108,
+ "exact_method_counts": {
+  "triangulation+clip": 101,
+  "convex-clip": 7
+ },
+ "relation_counts": {
+  "boundary-touch": 11,
+  "disjoint": 97
+ },
+ "threshold_sensitive_count": 0,
+ "note": "Classification uses pair-level d3 health_a/health_b mapped to d3 pair order and excludes exact pair faces from invalid-face set. Shared face in pair labels is recorded only as association, not as root-cause evidence."
+}

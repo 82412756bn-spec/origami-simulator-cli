@@ -1,0 +1,1035 @@
+{
+ "phase": "M6-59-B/B4",
+ "generated_at_utc": "2026-12-30T00:24:04.679Z",
+ "files": 33,
+ "definitions": {
+  "eps_list": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1
+  ],
+  "classes": "per-edge-face exclusive priority: proper-crossing > boundary-contact(endpoint or collinear) > strict-inside > no-intersection",
+  "note": "ExF only emits constraint types 1 (taco-tortilla) and 2 (tortilla-tortilla); ExE emits types 0/1/2; transitivity(3) is dynamic from FC/CF cell triple."
+ },
+ "exf_by_type": {
+  "0.0001": {
+   "1": {
+    "proper": 157959,
+    "boundary": 8241,
+    "strict": 15158,
+    "none": 704,
+    "collinear": 4,
+    "endpoint": 19095
+   },
+   "2": {
+    "proper": 35663,
+    "boundary": 2092,
+    "strict": 3478,
+    "none": 90,
+    "collinear": 4,
+    "endpoint": 4380
+   }
+  },
+  "0.001": {
+   "1": {
+    "proper": 155951,
+    "boundary": 10421,
+    "strict": 15012,
+    "none": 678,
+    "collinear": 7,
+    "endpoint": 22397
+   },
+   "2": {
+    "proper": 35461,
+    "boundary": 2351,
+    "strict": 3421,
+    "none": 90,
+    "collinear": 4,
+    "endpoint": 4733
+   }
+  },
+  "0.01": {
+   "1": {
+    "proper": 148139,
+    "boundary": 18644,
+    "strict": 14658,
+    "none": 621,
+    "collinear": 30,
+    "endpoint": 32590
+   },
+   "2": {
+    "proper": 35078,
+    "boundary": 2805,
+    "strict": 3350,
+    "none": 90,
+    "collinear": 9,
+    "endpoint": 5443
+   }
+  },
+  "0.1": {
+   "1": {
+    "proper": 144226,
+    "boundary": 23067,
+    "strict": 14227,
+    "none": 542,
+    "collinear": 32,
+    "endpoint": 38736
+   },
+   "2": {
+    "proper": 34662,
+    "boundary": 3320,
+    "strict": 3251,
+    "none": 90,
+    "collinear": 9,
+    "endpoint": 6399
+   }
+  }
+ },
+ "exe_by_type": {
+  "total": 42536,
+  "by_type": {
+   "0": 41257,
+   "1": 1115,
+   "2": 164
+  },
+  "missing_pair_refs": 382,
+  "non_unique_quads": 176,
+  "edge_pair_sin_angle": {
+   "max_sin": 0.9941617965638345,
+   "count_nonparallel": 250
+  }
+ },
+ "transitivity": {
+  "variables": 161220,
+  "raw_triples": 19406122,
+  "variables_with_triples": 160960,
+  "cc_reduction_note": "not computed in B4; raw FC∩CF triples"
+ },
+ "per_case_summary": {
+  "Bases_birdBase.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 64,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 64
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 46,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 1680
+  },
+  "Bases_boatBase.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 6,
+     "boundary": 10,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 16
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 15,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 324
+  },
+  "Bases_openSinkBase.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 24,
+     "boundary": 8,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 26
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 17,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 324
+  },
+  "Bases_pinwheelBase.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 9,
+     "boundary": 7,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 16
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 48
+  },
+  "Bases_squareBase.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 0
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 2,
+     "boundary": 13,
+     "strict": 2,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 14
+    },
+    "2": {
+     "proper": 4,
+     "boundary": 34,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 36
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 57
+  },
+  "Curved_Improvisation-62.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 1245,
+     "boundary": 0,
+     "strict": 3015,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 5706
+  },
+  "Curved_curvedcrease2.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 119,
+     "boundary": 0,
+     "strict": 10,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 14
+    },
+    "2": {
+     "proper": 313,
+     "boundary": 5,
+     "strict": 9,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 55
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 948
+  },
+  "Curved_shell14.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 3,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 3
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 4,
+     "strict": 0,
+     "none": 50,
+     "collinear": 1,
+     "endpoint": 4
+    }
+   },
+   "exe_by_type": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 1,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 75
+  },
+  "Curved_shell6.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 558,
+     "boundary": 5,
+     "strict": 45,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 16
+    },
+    "2": {
+     "proper": 2775,
+     "boundary": 6,
+     "strict": 106,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 158
+    }
+   },
+   "exe_by_type": {
+    "0": 3,
+    "1": 1,
+    "2": 0,
+    "missing_pair_refs": 4,
+    "non_unique_quads": 4
+   },
+   "transitivity_raw_triples": 6840
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 33300,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 10398300
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 968,
+     "boundary": 37,
+     "strict": 211,
+     "none": 1,
+     "collinear": 0,
+     "endpoint": 124
+    },
+    "2": {
+     "proper": 786,
+     "boundary": 94,
+     "strict": 213,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 189
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 12,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 11420
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 30639,
+     "boundary": 284,
+     "strict": 617,
+     "none": 0,
+     "collinear": 4,
+     "endpoint": 1054
+    },
+    "2": {
+     "proper": 10066,
+     "boundary": 214,
+     "strict": 456,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 513
+    }
+   },
+   "exe_by_type": {
+    "0": 30,
+    "1": 17,
+    "2": 2,
+    "missing_pair_refs": 19,
+    "non_unique_quads": 21
+   },
+   "transitivity_raw_triples": 1100233
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 11409,
+     "boundary": 4657,
+     "strict": 965,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 8014
+    },
+    "2": {
+     "proper": 3353,
+     "boundary": 983,
+     "strict": 570,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 1708
+    }
+   },
+   "exe_by_type": {
+    "0": 1296,
+    "1": 583,
+    "2": 58,
+    "missing_pair_refs": 193,
+    "non_unique_quads": 85
+   },
+   "transitivity_raw_triples": 742722
+  },
+  "Origami_airplane.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 2,
+     "boundary": 1,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 3
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 6,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 105
+  },
+  "Origami_flappingBird.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 197,
+     "boundary": 107,
+     "strict": 2,
+     "none": 0,
+     "collinear": 3,
+     "endpoint": 185
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 13,
+    "1": 2,
+    "2": 0,
+    "missing_pair_refs": 2,
+    "non_unique_quads": 2
+   },
+   "transitivity_raw_triples": 2856
+  },
+  "Origami_flat_crane.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 934,
+     "boundary": 106,
+     "strict": 160,
+     "none": 322,
+     "collinear": 0,
+     "endpoint": 252
+    },
+    "2": {
+     "proper": 80,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 11
+    }
+   },
+   "exe_by_type": {
+    "0": 253,
+    "1": 32,
+    "2": 2,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 50652
+  },
+  "Origami_hypar.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 24626,
+     "boundary": 199,
+     "strict": 42,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 1769
+    },
+    "2": {
+     "proper": 70,
+     "boundary": 17,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 39
+    }
+   },
+   "exe_by_type": {
+    "0": 303,
+    "1": 2,
+    "2": 1,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 2352105
+  },
+  "Origami_singlesquaretwist.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 28,
+     "boundary": 8,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 16
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 108
+  },
+  "Polygami_polygamiCross.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 2498,
+     "boundary": 532,
+     "strict": 108,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 1152
+    },
+    "2": {
+     "proper": 243,
+     "boundary": 144,
+     "strict": 24,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 202
+    }
+   },
+   "exe_by_type": {
+    "0": 376,
+    "1": 270,
+    "2": 11,
+    "missing_pair_refs": 120,
+    "non_unique_quads": 18
+   },
+   "transitivity_raw_triples": 73227
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 60
+  },
+  "Popup_castlePopup.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 2230,
+     "boundary": 45,
+     "strict": 185,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 184
+    },
+    "2": {
+     "proper": 2043,
+     "boundary": 63,
+     "strict": 229,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 243
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 31653
+  },
+  "Popup_geometricPopup.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 5006,
+     "boundary": 158,
+     "strict": 449,
+     "none": 1,
+     "collinear": 0,
+     "endpoint": 494
+    },
+    "2": {
+     "proper": 4680,
+     "boundary": 252,
+     "strict": 472,
+     "none": 0,
+     "collinear": 2,
+     "endpoint": 610
+    }
+   },
+   "exe_by_type": {
+    "0": 17,
+    "1": 22,
+    "2": 18,
+    "missing_pair_refs": 15,
+    "non_unique_quads": 12
+   },
+   "transitivity_raw_triples": 105780
+  },
+  "Popup_popupSimple.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 1314,
+     "boundary": 333,
+     "strict": 20,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 1089
+    },
+    "2": {
+     "proper": 138,
+     "boundary": 200,
+     "strict": 8,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 216
+    }
+   },
+   "exe_by_type": {
+    "0": 567,
+    "1": 145,
+    "2": 56,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 1
+   },
+   "transitivity_raw_triples": 92676
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 13,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 168
+  },
+  "SimpleFolds_mapfold.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 13,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 168
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 6,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 90
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 0
+  },
+  "Tessellations_FTpoly7.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 24723,
+     "boundary": 358,
+     "strict": 7375,
+     "none": 286,
+     "collinear": 0,
+     "endpoint": 1010
+    },
+    "2": {
+     "proper": 3293,
+     "boundary": 67,
+     "strict": 1125,
+     "none": 40,
+     "collinear": 0,
+     "endpoint": 137
+    }
+   },
+   "exe_by_type": {
+    "0": 19,
+    "1": 25,
+    "2": 0,
+    "missing_pair_refs": 24,
+    "non_unique_quads": 26
+   },
+   "transitivity_raw_triples": 1203421
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 4864,
+     "boundary": 70,
+     "strict": 101,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 283
+    },
+    "2": {
+     "proper": 1129,
+     "boundary": 30,
+     "strict": 58,
+     "none": 0,
+     "collinear": 1,
+     "endpoint": 72
+    }
+   },
+   "exe_by_type": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "missing_pair_refs": 0,
+    "non_unique_quads": 0
+   },
+   "transitivity_raw_triples": 90159
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 14596,
+     "boundary": 274,
+     "strict": 407,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 829
+    },
+    "2": {
+     "proper": 2790,
+     "boundary": 74,
+     "strict": 70,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 172
+    }
+   },
+   "exe_by_type": {
+    "0": 3,
+    "1": 4,
+    "2": 1,
+    "missing_pair_refs": 1,
+    "non_unique_quads": 2
+   },
+   "transitivity_raw_triples": 409167
+  },
+  "Tessellations_miura-ori.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 10213,
+     "boundary": 2138,
+     "strict": 123,
+     "none": 68,
+     "collinear": 0,
+     "endpoint": 2752
+    },
+    "2": {
+     "proper": 0,
+     "boundary": 0,
+     "strict": 0,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 0
+    }
+   },
+   "exe_by_type": {
+    "0": 4794,
+    "1": 2,
+    "2": 0,
+    "missing_pair_refs": 2,
+    "non_unique_quads": 4
+   },
+   "transitivity_raw_triples": 1719684
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "exf_by_type_eps1e_3": {
+    "1": {
+     "proper": 19677,
+     "boundary": 1068,
+     "strict": 1175,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 3018
+    },
+    "2": {
+     "proper": 3698,
+     "boundary": 164,
+     "strict": 81,
+     "none": 0,
+     "collinear": 0,
+     "endpoint": 368
+    }
+   },
+   "exe_by_type": {
+    "0": 165,
+    "1": 10,
+    "2": 3,
+    "missing_pair_refs": 1,
+    "non_unique_quads": 1
+   },
+   "transitivity_raw_triples": 1005366
+  }
+ }
+}

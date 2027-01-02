@@ -1,0 +1,92 @@
+{
+ "phase": "M6-59-AP/AP2",
+ "eps": 3.079568280461125e-8,
+ "formal_counterexamples_at_eps": {
+  "eps": 3.079568280461125e-8,
+  "equality_nontransitive": {
+   "A": [
+    -7.698920701152813e-8,
+    -7.698920701152813e-8
+   ],
+   "B": [
+    -7.698920701152813e-8,
+    -4.619352420691688e-8
+   ],
+   "C": [
+    -7.698920701152813e-8,
+    -1.5397841402305626e-8
+   ],
+   "cmp_AB": 0,
+   "cmp_BC": 0,
+   "cmp_AC": -1,
+   "violated": true
+  },
+  "ordering_cycle_nontransitive": {
+   "A": [
+    -7.698920701152813e-8,
+    -1.5397841402305626e-8
+   ],
+   "B": [
+    -1.5397841402305626e-8,
+    -4.619352420691688e-8
+   ],
+   "C": [
+    4.619352420691688e-8,
+    -7.698920701152813e-8
+   ],
+   "cmp_AB": -1,
+   "cmp_BC": -1,
+   "cmp_CA": -1,
+   "cycle": true,
+   "violated": true
+  }
+ },
+ "normalized_eps1_witnesses": {
+  "eps": 1,
+  "equality_nontransitive": {
+   "A": [
+    -2.5,
+    -2.5
+   ],
+   "B": [
+    -2.5,
+    -1.5
+   ],
+   "C": [
+    -2.5,
+    -0.5
+   ],
+   "cmp_AB": 0,
+   "cmp_BC": 0,
+   "cmp_AC": -1,
+   "violated": true
+  },
+  "ordering_cycle_nontransitive": {
+   "A": [
+    -2.5,
+    -0.5
+   ],
+   "B": [
+    -0.5,
+    -1.5
+   ],
+   "C": [
+    1.5,
+    -2.5
+   ],
+   "cmp_AB": -1,
+   "cmp_BC": -1,
+   "cmp_CA": -1,
+   "cycle": true,
+   "violated": true
+  }
+ },
+ "property_results": {
+  "irreflexivity": "passes: point_comp(x,x)=0 for identical point",
+  "antisymmetry": "passes on sampled pairs (sign symmetric)",
+  "transitivity_of_equivalence": "FAILS: A~B and B~C but A≁C",
+  "transitivity_of_less": "FAILS: A<B, B<C, C<A ordering cycle",
+  "strict_weak_order": "FAILS"
+ },
+ "conclusion": "point_comp fails both transitivity of equivalence and transitivity of strict ordering; it is not a strict weak order and not even a strict partial order on arbitrary points."
+}

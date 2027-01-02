@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-AY/AY5",
+ "confirmed": [
+  "BOTH_CONFORMANT 86/86 under source-line constraint",
+  "exact-x secondary split 65/11/10, no unique conformant target",
+  "line max distances survivor 3.22e-9, z 4.76e-9 (< eps)"
+ ],
+ "not_proven": [
+  "survivor vs z semantic correctness",
+  "topological/canonical identity rule",
+  "production fix"
+ ],
+ "required_next_work": [
+  "separate canonical/topological identity and survivor policy audit",
+  "if needed, provenance adjudication for exact-x split without treating it as line constraint failure",
+  "no production change without explicit contract"
+ ],
+ "approval_status": "BOTH_CONFORMANT_86_OF_86_SOURCE_LINE_CONSTRAINT_NO_SURVIVOR_Z_WINNER_NO_PRODUCTION_FIX_APPROVED"
+}

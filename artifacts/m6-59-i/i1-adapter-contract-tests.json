@@ -1,0 +1,35 @@
+{
+ "phase": "M6-59-I/I1-tests",
+ "total": 7,
+ "passed": 7,
+ "checks": [
+  {
+   "name": "exclusive statuses 6",
+   "pass": true
+  },
+  {
+   "name": "triple input required fields",
+   "pass": true
+  },
+  {
+   "name": "priority order declares status precedence",
+   "pass": true
+  },
+  {
+   "name": "blocked states structured",
+   "pass": true
+  },
+  {
+   "name": "dedupe policy declared",
+   "pass": true
+  },
+  {
+   "name": "adapter module exports API",
+   "pass": true
+  },
+  {
+   "name": "unit tests pass",
+   "pass": true
+  }
+ ]
+}

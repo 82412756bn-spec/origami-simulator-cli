@@ -1,0 +1,130 @@
+{
+ "phase": "M6-59-AN/AN1",
+ "lines": {
+  "174": {
+   "line": 174,
+   "endpoints": [
+    [
+     8841.54160801979,
+     9329.586242584914
+    ],
+    [
+     8455.17507724498,
+     9433.9840581609
+    ]
+   ],
+   "ev": [
+    91,
+    115
+   ],
+   "length": 400.22243815158646,
+   "direction": [
+    -386.3665307748106,
+    104.3978155759869
+   ],
+   "ef": [
+    28,
+    37
+   ]
+  },
+  "175": {
+   "line": 175,
+   "endpoints": [
+    [
+     10000.64120034422,
+     9016.392795856953
+    ],
+    [
+     8841.54160801979,
+     9329.586242584914
+    ]
+   ],
+   "ev": [
+    59,
+    91
+   ],
+   "length": 1200.6673144547576,
+   "direction": [
+    -1159.09959232443,
+    313.1934467279607
+   ],
+   "ef": [
+    28,
+    37
+   ]
+  },
+  "214": {
+   "line": 214,
+   "endpoints": [
+    [
+     8661.259587104903,
+     9378.163377524765
+    ],
+    [
+     9226.795801523574,
+     9225.960714788544
+    ]
+   ],
+   "ev": [
+    110,
+    444
+   ],
+   "length": 585.6593381505985,
+   "direction": [
+    565.5362144186711,
+    -152.2026627362211
+   ],
+   "ef": [
+    34,
+    101
+   ]
+  }
+ },
+ "line_174_175_relation": {
+  "shared_EV_vertices": [
+   91
+  ],
+  "shared_endpoint_coord": [
+   8841.54160801979,
+   9329.586242584914
+  ],
+  "shared_endpoint_P_index": -1,
+  "shared_endpoint_exact_P_mapping_found": false,
+  "shared_endpoint_nearest_P_index": 10956,
+  "shared_endpoint_nearest_P_distance": 0.5065776987223839,
+  "relative_determinant": 3.9367640576685275e-16,
+  "denominator": -1.8917489796876907e-10,
+  "collinear_or_parallel": false,
+  "same_EF_faces": true,
+  "conclusion": "lines 174 and 175 are distinct original EV edges sharing one original vertex and are collinear (relative determinant ~3.94e-16); same EF face pair; they form a collinear consecutive edge chain, not a line-identity alias. The shared original EV vertex has no exact P vertex in production (nearest P10956 distance 0.5066), recorded as an additional provenance note."
+ },
+ "intersections_with_214": {
+  "i174_214": {
+   "ok": true,
+   "point": [
+    8787.675655565501,
+    9344.141043071566
+   ],
+   "t": 0.1394167148646835,
+   "u": 0.22353310935276646,
+   "inside_segment_a": true,
+   "inside_segment_b": true
+  },
+  "i175_214": {
+   "ok": true,
+   "point": [
+    8787.675655565523,
+    9344.14104307156
+   ],
+   "t": 1.0464722382882101,
+   "u": 0.22353310935285148,
+   "inside_segment_a": false,
+   "inside_segment_b": true
+  },
+  "point_distance": 2.24996563280965e-11,
+  "i174_inside_line174_segment": true,
+  "i175_inside_line175_segment": false,
+  "conclusion": "line174∩214 lies inside segment 174 (t=0.139); line175∩214 lies beyond line175 endpoint at t=1.046, along the collinear extension into line174; exact intersection points differ by only 2.25e-11."
+ },
+ "conclusion": "The 175/214 token is produced at an intersection point beyond line175 endpoint but on collinear continuation line174; line175 is not an alias of line174."
+}

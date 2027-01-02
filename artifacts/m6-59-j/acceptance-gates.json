@@ -1,0 +1,162 @@
+{
+ "phase": "M6-59-J/gates",
+ "generated_at_utc": "2026-12-30T04:28:08.016Z",
+ "checks": {
+  "J1_coverage_contract_matrix": {
+   "pass": true,
+   "tests": "8/8",
+   "cases": 33
+  },
+  "J2_contradiction_cores": {
+   "pass": true,
+   "summary": {
+    "contradiction_cases": 6,
+    "all_repeat_contradiction": true,
+    "all_cores_verified": true,
+    "any_policy_dependency": true,
+    "any_eps_sensitive": true
+   }
+  },
+  "J3_two_solved": {
+   "pass": true,
+   "summary": {
+    "solved_cases": 2,
+    "both_solved_under_admitted": true,
+    "all_accepted_constraints_satisfied": true,
+    "any_uniqueness_proven": false,
+    "all_have_blocked_triples": true
+   }
+  },
+  "J4_blocked_risk": {
+   "pass": true,
+   "summary": {
+    "occurrences": 553925,
+    "unique_triples": 529711,
+    "unique_pairs": 25073,
+    "by_impact": {
+     "insufficient_evidence": 513388,
+     "potentially_solution_relevant": 16308,
+     "provably_irrelevant_to_current_constrained_solution": 15
+    }
+   }
+  },
+  "J5_all33_status": {
+   "pass": true,
+   "summary": {
+    "cases": 33,
+    "g_status_counts": {
+     "contradiction": 2,
+     "solved": 10,
+     "no_constraints": 4,
+     "incomplete": 8,
+     "complexity_exceeded": 9
+    },
+    "i_status_counts": {
+     "contradiction": 8,
+     "solved": 12,
+     "no_constraints": 4,
+     "complexity_exceeded": 9
+    },
+    "j_semantic_counts": {
+     "C_contradiction_under_admitted_constraints": 8,
+     "A_solved_under_admitted_constraints": 9,
+     "F_no_constraints": 4,
+     "E_complexity_exceeded": 9,
+     "B_solved_with_complete_constraint_coverage": 3
+    },
+    "g_solved_preserved": true,
+    "new_solved": [
+     "Popup_castlePopup.fold",
+     "Popup_popupSimple.fold"
+    ],
+    "new_contradictions": [
+     "Curved_curvedcrease2.fold",
+     "Curved_shell6.fold",
+     "Kirigami_miyamotoTower.fold",
+     "Origami_flat_crane.fold",
+     "Polygami_polygamiCross.fold",
+     "Tessellations_langOvalTessellation.fold"
+    ],
+    "complexity_cases": [
+     "Kirigami_honeycombKiri.fold",
+     "Origami_6ptHypar-anti.fold",
+     "Origami_MoosersTrainRigid-Gardner.fold",
+     "Origami_hypar.fold",
+     "Popup_geometricPopup.fold",
+     "Tessellations_FTpoly7.fold",
+     "Tessellations_langWedgeDoubleFaced.fold",
+     "Tessellations_miura-ori.fold",
+     "Tessellations_miura_sharpangle.fold"
+    ],
+    "no_constraints_cases": [
+     {
+      "file": "Bases_squareBase.fold",
+      "subtype": "true_no_constraints"
+     },
+     {
+      "file": "Curved_Improvisation-62.fold",
+      "subtype": "all_constraints_or_triples_blocked"
+     },
+     {
+      "file": "Curved_shell14.fold",
+      "subtype": "all_constraints_or_triples_blocked"
+     },
+     {
+      "file": "SimpleFolds_simpleVertex.fold",
+      "subtype": "true_no_constraints"
+     }
+    ]
+   }
+  },
+  "J6_invariants": {
+   "pass": true,
+   "tests": "undefined/undefined",
+   "checks": [
+    {
+     "name": "core_BF matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "pending matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "quarantine matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "adapter checksum stable",
+     "pass": true
+    },
+    {
+     "name": "raw triples all have destination (I4)",
+     "pass": true
+    },
+    {
+     "name": "blocked triples provenance retained (J4 registry)",
+     "pass": true
+    },
+    {
+     "name": "contradiction reproducible",
+     "pass": true
+    },
+    {
+     "name": "solved not bypassing variable admission",
+     "pass": true
+    },
+    {
+     "name": "G/H/I baseline files unchanged",
+     "pass": true
+    },
+    {
+     "name": "git status src clean",
+     "pass": true
+    }
+   ]
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G/H/I hashes unchanged"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AF/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 replay output exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 Q operations actually executed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 non-transitive merge events occur operationally",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "P4 missed equivalent active events zero",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 downstream survivor vertices in P",
+   "pass": true,
+   "detail": 33
+  },
+  {
+   "name": "P6 downstream survivor incident segments/faces",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 actual triple order sensitivity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 actual triple non-transitive pattern",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 max coordinate delta positive",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 fixed order deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 permutation invariance not guaranteed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no actual output error claimed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 review required before comparator fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-AE frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 event registry count matches",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

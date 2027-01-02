@@ -1,0 +1,50 @@
+{
+ "phase": "M6-59-O/O1",
+ "module": "reference-policy-evaluator.js",
+ "independence": {
+  "does_not_import_v2": true,
+  "does_not_require_v2": true,
+  "standalone": true
+ },
+ "input_evidence_fields": [
+  "labels",
+  "primary_semantic",
+  "geometry_evidence",
+  "facehealth_evidence",
+  "premise_validation",
+  "required_pairs",
+  "eps_context",
+  "provenance"
+ ],
+ "output_fields": [
+  "constraint_id",
+  "reference_decision",
+  "reference_reason",
+  "evidence_class",
+  "premise_evidence",
+  "facehealth_evidence",
+  "geometry_evidence",
+  "causal_relation",
+  "topology_state",
+  "eps_context",
+  "proof_level",
+  "required_evidence_missing",
+  "unresolved_semantics",
+  "reference_rule_id",
+  "reference_trace",
+  "provenance"
+ ],
+ "policy_semantics": {
+  "N2_A": "independent premise structural -> reject",
+  "N2_B": "premise valid + FaceHealth invalid -> quarantine",
+  "N2_C": "generic premise invalid + FaceHealth invalid -> quarantine, not reject",
+  "N2_D": "derived geometry -> quarantine",
+  "N2_E": "shared cause -> quarantine",
+  "N2_F": "causal unknown -> quarantine",
+  "topology": "defer",
+  "ambiguous_eps": "review_required",
+  "strict_inside": "review_required",
+  "all_exact": "admit_candidate only",
+  "fail_closed": "review_required"
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "phase": "M6-59-BO/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BO0 freeze checks all",
+   "pass": true,
+   "detail": {
+    "bn_policy_absent": true,
+    "bn_behavior_defined": true,
+    "bn_implicit_consumption": true,
+    "bm_winner_none": true,
+    "bl_boundary_closed": true,
+    "boundary_full_not_established": true
+   }
+  },
+  {
+   "name": "U2 BO2 12 requirements 9 missing 3 partial",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BO/BO2",
+    "requirements_count": 12,
+    "requirements": [
+     {
+      "id": "RS-01",
+      "area": "equivalence",
+      "question": "What is the exact equivalence relation for vertices (transitive closure vs epsilon-local box vs exact identity)?",
+      "why": "point_comp equality is non-transitive; path-dependent merging cannot be a semantic contract without defining equivalence",
+      "current_status": "MISSING",
+      "evidence": "AP/AX/BN; point_comp non-transitive; no transitive contract"
+     },
+     {
+      "id": "RS-02",
+      "area": "grouping",
+      "question": "What is the grouping scope/identity class: per event, active-set equivalence class, component, or canonical topology vertex?",
+      "why": "identity graph components are not provenance/coherent topology groups; 22 identities/9 components",
+      "current_status": "MISSING",
+      "evidence": "BC/BD/BJ; comp1 mixed, comp3/9 graph-only, comp4 partial"
+     },
+     {
+      "id": "RS-03",
+      "area": "representative",
+      "question": "What identity does the representative denote: coordinate point, construction event, endpoint/intersection provenance, or boundary/topology vertex?",
+      "why": "survivor/z differ in phase and source provenance in 33/86 events; 26/29 endpoint survivors come from non-target lines",
+      "current_status": "MISSING",
+      "evidence": "BB/BN"
+     },
+     {
+      "id": "RS-04",
+      "area": "ordering",
+      "question": "What deterministic tie-break / canonical ordering rule selects a representative among equivalent identities?",
+      "why": "AVL path returns first equivalent node; no tie-break/canonical key exists",
+      "current_status": "MISSING",
+      "evidence": "AQ/AR/BN"
+     },
+     {
+      "id": "RS-05",
+      "area": "invariance",
+      "question": "Must representative choice be invariant to insertion order / AVL tree shape?",
+      "why": "AR returns z in all 86 alt trees; AU P changes 11/86 persistently",
+      "current_status": "MISSING",
+      "evidence": "AR/AU"
+     },
+     {
+      "id": "RS-06",
+      "area": "downstream_invariants",
+      "question": "Which downstream invariants must hold: P/SP/SE exactness, SF/face/cell membership, cell geometry, convexity, boundary order?",
+      "why": "AS shows 86 single-target no changes; AV/AW/AX/AU show cell geometry and convex-sensitive effects",
+      "current_status": "PARTIAL",
+      "evidence": "AS/AU/AV/AW/AX/BF/BG/BH/BI"
+     },
+     {
+      "id": "RS-07",
+      "area": "semantic_acceptance",
+      "question": "What independent semantic criterion accepts a representative as geometrically/topologically correct?",
+      "why": "support-line both86, exact-x mixed 65/11/10, finite diagnostic 53/11/22; none decides winner",
+      "current_status": "MISSING",
+      "evidence": "AY/AZ/BA/BM"
+     },
+     {
+      "id": "RS-08",
+      "area": "ambiguity_policy",
+      "question": "How should ambiguity (multiple equivalent active nodes, endpoint/extension cases, missing P signatures) be handled: merge, retain both, fail-closed/quarantine?",
+      "why": "22 NEITHER/11 SURV_ONLY endpoint diagnostics; unresolved components and blocked sets remain",
+      "current_status": "PARTIAL",
+      "evidence": "AZ/BA/BJ/BK/BL/BM"
+     },
+     {
+      "id": "RS-09",
+      "area": "provenance_observability",
+      "question": "What provenance/audit fields must a representative retain (creation seq/source lines/phase/event role)?",
+      "why": "identities are creation-distinct; provenance is necessary for audit and non-ambiguous mapping",
+      "current_status": "PARTIAL",
+      "evidence": "BB/BN"
+     },
+     {
+      "id": "RS-10",
+      "area": "oracle",
+      "question": "What independent oracle or ground-truth test proves the policy and its downstream effects?",
+      "why": "existing evidence is shadow/behavioral; no independent representative oracle",
+      "current_status": "MISSING",
+      "evidence": "BN/BM/whole M6-59 chain"
+     },
+     {
+      "id": "RS-11",
+      "area": "governance",
+      "question": "Who has authority to approve/version the representative policy and acceptance criteria?",
+      "why": "repository contains no normative Defox representative policy; policy must have owner/sign-off",
+      "current_status": "MISSING",
+      "evidence": "BN1/BN5"
+     },
+     {
+      "id": "RS-12",
+      "area": "migration",
+      "question": "What are compatibility, rollback, performance, and migration requirements if policy changes representative behavior?",
+      "why": "existing 149/R4/V144/core_BF/P3 baselines and downstream consumer chain must be preserved/gated",
+      "current_status": "MISSING",
+      "evidence": "BN6/BM6"
+     }
+    ],
+    "missing_count": 9,
+    "partial_count": 3,
+    "available_count": 0,
+    "conclusion": "Representative semantics requirements can be enumerated now, but 9/12 are MISSING and 3/12 PARTIAL; no requirement is fully AVAILABLE as an approved normative contract."
+   }
+  },
+  {
+   "name": "U3 RS-01 equivalence missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 RS-04 tie-break missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 RS-10 oracle missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 RS-11 governance missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 BO3 7 candidates none approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 C1 implementation behavior not policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 C2 requires transitive equivalence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 C6 fail-closed not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 C7 unavailable boundary",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BO4 readiness 0 ready /12 blocked",
+   "pass": true,
+   "detail": {
+    "requirements_defined": true,
+    "requirements_ready_count": 0,
+    "requirements_blocked_count": 12,
+    "owner_decision_ready": false,
+    "oracle_ready": false,
+    "policy_approval_ready": false,
+    "production_change_ready": false
+   }
+  },
+  {
+   "name": "U13 BO4 policy approval ready false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BO5 two tracks required",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BO5 stop gates 4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U16 BO7 validation10/10",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BO/BO7",
+    "total": 10,
+    "passed": 10,
+    "checks": [
+     {
+      "name": "N1 current behavior not accepted as policy",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N2 other module rules not Defox policy",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N3 policy without equivalence contract rejected",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N4 policy without oracle rejected",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N5 deterministic fixed order not permutation invariant",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N6 behavioral 86 not winner",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N7 boundary closed does not answer policy",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N8 fail-closed candidate not winner",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N9 no candidate approved",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N10 two-track stop gates explicit",
+      "pass": true,
+      "detail": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "U17 BO6 approval no production fix",
+   "pass": true,
+   "detail": "POLICY_REQUIREMENTS_DEFINED_TWO_TRACKS_REQUIRED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U18 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-BN frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 BM winner baseline preserved",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

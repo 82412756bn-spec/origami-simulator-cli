@@ -1,0 +1,916 @@
+{
+ "phase": "A1-G",
+ "status": "OWNER_DECISION_GATE_ALL_OPEN",
+ "total_decisions": 21,
+ "expected_21": true,
+ "all_open": true,
+ "missing_owner_identity_count": 21,
+ "missing_approval_evidence_count": 21,
+ "dependency_integrity": {
+  "all_dependency_ids_known": true,
+  "no_cycles": true,
+  "note": "Dependencies mirror A1-F owner-decision-traceability; final freeze decision depends on all remaining decisions."
+ },
+ "decisions": [
+  {
+   "decision_id": "A1D-U01",
+   "source_stage": "A1-D",
+   "decision_question": "Approve proposed contract version 1.1-draft-candidate and version negotiation mechanism",
+   "owner_role": "ARCHITECTURE_OWNER + API OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "APPROVE_1.1_CANDIDATE_WITH_EXPLICIT_VERSION_NEGOTIATION",
+    "KEEP_1.0_DRAFT_ONLY",
+    "RETURN_FOR_REWORK"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Result",
+    "Artifact",
+    "Error",
+    "Adapter"
+   ],
+   "dependency_ids": [],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "semantic principles that do not depend on schema version",
+    "legacy 1.0 behavior preservation"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "1.1 schema freeze/serialization",
+    "schema delta application"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U02",
+   "source_stage": "A1-D",
+   "decision_question": "Approve serialized request context shape: explicit request_metadata/execution_context split vs compatibility context object",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "EXPLICIT_REQUEST_METADATA_EXECUTION_CONTEXT_SPLIT",
+    "KEEP_LEGACY_CONTEXT_COMPATIBILITY_OBJECT",
+    "HYBRID_REQUIRES_OWNER_DEFINITION"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "context semantic separation principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "context wire schema freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U03",
+   "source_stage": "A1-D",
+   "decision_question": "Approve wire representation for client timeout hint and server cap; exact field name/nesting and numeric caps",
+   "owner_role": "PLATFORM_OWNER + API OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "EXECUTION_CONTEXT_TIMEOUT_PLUS_REQUESTED_TIMEOUT",
+    "LEGACY_CONTEXT_TIMEOUT_ONLY_WITH_CAP",
+    "NO_CLIENT_TIMEOUT_HINT"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01",
+    "A1D-U02"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "timeout server-cap principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "timeout field/caps freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U04",
+   "source_stage": "A1-D",
+   "decision_question": "Approve removal of abort from JSON and per-protocol cancellation mechanisms",
+   "owner_role": "API/MCP/WS OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "REMOVE_ABORT_FROM_JSON_USE_PROTOCOL_CANCELLATION",
+    "RETAIN_LEGACY_ABORT_COMPATIBILITY_FIELD"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Error",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01",
+    "A1D-U02"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "abort is out-of-band principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "abort field removal/JSON schema implementation"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U05",
+   "source_stage": "A1-D",
+   "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "TOP_LEVEL_TRANSPORT_EXECUTION_OPERATION_STATUS",
+    "PLACE_STATUSES_UNDER_META",
+    "HYBRID_REQUIRES_OWNER_DEFINITION"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "three status dimensions principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "transport/execution/operation field freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U06",
+   "source_stage": "A1-D",
+   "decision_question": "Approve status/operation_status alias/rename policy (keep status required or deprecate)",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "KEEP_STATUS_REQUIRED_AND_OPERATION_STATUS_ALIAS",
+    "RENAME_STATUS_TO_OPERATION_STATUS_WITH_DEPRECATION",
+    "KEEP_STATUS_ONLY_NO_ALIAS"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U05"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "ok==status==ok invariant for candidate"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "status/operation_status rename or alias schema freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U07",
+   "source_stage": "A1-D",
+   "decision_question": "Approve partial-result business rules per command and per-artifact generation separation",
+   "owner_role": "PRODUCT + ENGINEERING",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "PER_COMMAND_PARTIAL_BUSINESS_RULES",
+    "PARTIAL_DISALLOWED_FOR_ALL_COMMANDS",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U05",
+    "A1D-U06"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "partial is business-defined, not exitCode-derived principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "per-command partial policy freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U08",
+   "source_stage": "A1-D",
+   "decision_question": "Approve artifact location split policy and whether legacy location is removed or compatibility-only",
+   "owner_role": "SECURITY/API OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "SPLIT_INTERNAL_EXTERNAL_REMOVE_LEGACY_LOCATION",
+    "SPLIT_INTERNAL_EXTERNAL_KEEP_LEGACY_ALIAS_COMPAT",
+    "OTHER_OWNER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Artifact",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "identity/internal/external split principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "artifact location schema freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U09",
+   "source_stage": "A1-D",
+   "decision_question": "Approve external_access_reference type, authorization, revocability, expiry and legacy REST outputFile compatibility window",
+   "owner_role": "SECURITY/API OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "OPAQUE_SERVER_HANDLE_OR_TOKEN",
+    "SIGNED_SHORT_LIVED_URL",
+    "AUTHORIZED_DOWNLOAD_ENDPOINT_REFERENCE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Artifact",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U08"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "opaque external reference principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "external reference implementation/format freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U10",
+   "source_stage": "A1-D",
+   "decision_question": "Approve cleanup_retention schema values and artifact deletion/audit retention policy",
+   "owner_role": "PLATFORM_OWNER + AUDIT",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "UNIFIED_POLICY_OBJECT_REFERENCE",
+    "TEMP_ONLY_WITH_EXPLICIT_AUDIT_RETENTION",
+    "OTHER_OWNER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U08",
+    "A1D-U09"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "unified retention policy ownership principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "cleanup/retention implementation freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U11",
+   "source_stage": "A1-D",
+   "decision_question": "Approve error.details/cause exposure and redaction policy (stack/path/secret)",
+   "owner_role": "SECURITY_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "DETAILS_ALLOWLIST_CAUSE_REDACTED",
+    "REMOVE_CAUSE_FROM_NORMALIZED_RESULT",
+    "INTERNAL_ONLY_CAUSE_REFERENCE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Error",
+    "Result"
+   ],
+   "dependency_ids": [
+    "A1D-U05"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "error/details sanitization principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "error sanitization field policy freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U12",
+   "source_stage": "A1-D",
+   "decision_question": "Approve per-command request/result schema registry ownership for 49 commands and input/option normalization aliases",
+   "owner_role": "ENGINEERING_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "ENGINEERING_OWNED_PER_COMMAND_SCHEMAS",
+    "COMMAND_OWNER_OWNED_SCHEMAS",
+    "JOINT_ENGINEERING_PRODUCT_OWNERSHIP"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Result",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U01",
+    "A1D-U02",
+    "A1D-U03"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "per-command schema required principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "per-command schema declarations/validation aliases"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U13",
+   "source_stage": "A1-D",
+   "decision_question": "Approve whether HTTP transport/execution/operation statuses can be represented separately in REST compatibility envelope without changing legacy 200+ok:true behavior yet",
+   "owner_role": "API OWNER + ENGINEERING",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "ADD_STATUS_FIELDS_ONLY_IN_NEW_API_VERSION",
+    "ADD_COMPATIBILITY_FIELDS_IN_CURRENT_ENVELOPE",
+    "NO_REST_CHANGE_UNTIL_VERSION_POLICY"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1D-U05",
+    "A1D-U06"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "legacy REST compatibility preservation principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "REST response/status change"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1D-U14",
+   "source_stage": "A1-D",
+   "decision_question": "Approve schema conditional validators and whether JSON Schema can express error/status/artifact invariants or needs runtime validators",
+   "owner_role": "ENGINEERING_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "JSON_SCHEMA_CONDITIONALS",
+    "RUNTIME_VALIDATORS",
+    "HYBRID_SCHEMA_PLUS_RUNTIME"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U01",
+    "A1D-U05"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "candidate invariants as review only"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "conditional schema validators implementation"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U01",
+   "source_stage": "A1-E",
+   "decision_question": "Approve transport_status/execution_status/operation_status enum values and placement (top-level vs meta)",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "TOP_LEVEL_ENUMS_AS_PROPOSED",
+    "META_PLACEMENT",
+    "ALTERNATE_ENUM_SET_REQUIRES_OWNER_DEFINITION"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result"
+   ],
+   "dependency_ids": [
+    "A1D-U05"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "three status separation principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "status enum/placement normative table"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U02",
+   "source_stage": "A1-E",
+   "decision_question": "Approve revised partial/error invariant: partial may have null error with localized error/warning diagnostics, or non-null for primary sub-operation failure",
+   "owner_role": "ARCHITECTURE_OWNER + PRODUCT",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "A1E_REVISED_PARTIAL_ERROR_RULE",
+    "REVERT_TO_A1C_BLANKET_RULE",
+    "OWNER_DEFINED_THIRD_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Error"
+   ],
+   "dependency_ids": [
+    "A1D-U07",
+    "A1E-U01"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "partial is business-defined principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "normative partial/error rule"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U03",
+   "source_stage": "A1-E",
+   "decision_question": "Approve per-command required vs optional artifact declarations and whether optional artifact failure yields ok-with-warning or partial",
+   "owner_role": "PRODUCT + COMMAND OWNERS",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "PER_COMMAND_REQUIRED_OPTIONAL_REGISTRY",
+    "REQUIRED_ONLY_MINIMUM_MODEL",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U07",
+    "A1D-U12"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "required/optional per-command principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "per-command artifact required/optional registry"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U04",
+   "source_stage": "A1-E",
+   "decision_question": "Approve execution_status=running/not_applicable applicability and live-session snapshot distinction",
+   "owner_role": "ARCHITECTURE_OWNER + WS OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "NOT_APPLICABLE_RESTRICTED_RUNNING_SESSION_ONLY",
+    "RUNNING_ALLOWED_IN_META_ONLY",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Result",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "A1E-U01"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "running not terminal one-shot principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "not_applicable/running policy freeze"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U05",
+   "source_stage": "A1-E",
+   "decision_question": "Approve artifact identity/capability/integrity separation and external_access_reference authorization/revocation/expiry",
+   "owner_role": "SECURITY/API OWNER",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "OPAQUE_CAPABILITY_WITH_AUTH_REVOCATION_EXPIRY",
+    "SIGNED_URL_CAPABILITY",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U08",
+    "A1D-U09"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "identity/access/integrity separation principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "external reference auth/revocation/expiry implementation"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U06",
+   "source_stage": "A1-E",
+   "decision_question": "Approve unified cleanup/retention policy ownership and policy reference schema",
+   "owner_role": "PLATFORM_OWNER + AUDIT",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "UNIFIED_PLATFORM_AUDIT_OWNED_POLICY",
+    "PER_COMMAND_POLICY_WITH_REFERENCE",
+    "OWNER_DEFINED_OTHER_RULE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Artifact"
+   ],
+   "dependency_ids": [
+    "A1D-U10"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "unified policy owner principle"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "cleanup_retention schema/implementation"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-02"
+   ]
+  },
+  {
+   "decision_id": "A1E-U07",
+   "source_stage": "A1-E",
+   "decision_question": "Approve final ADR candidate as design freeze candidate (still no implementation authorization)",
+   "owner_role": "OVERALL A1 REVIEW",
+   "owner_identity": null,
+   "owner_identity_named": false,
+   "candidate_options": [
+    "FREEZE_APPROVED_PRINCIPLES_ONLY",
+    "FREEZE_ALL_AFTER_OPEN_DECISIONS_CLOSE",
+    "DEFER_FREEZE"
+   ],
+   "engineering_option_selected": false,
+   "affected_scopes": [
+    "Request",
+    "Result",
+    "Artifact",
+    "Error",
+    "Adapter"
+   ],
+   "dependency_ids": [
+    "ALL_REMAINING_DECISIONS"
+   ],
+   "status": "OPEN",
+   "approved": false,
+   "approval_evidence_ref": null,
+   "approval_evidence_present": false,
+   "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+   "allowed_to_freeze_while_open": [
+    "only approved design principles may be candidate-frozen; no schema/implementation freeze"
+   ],
+   "forbidden_to_freeze_or_implement_while_open": [
+    "final ADR freeze or implementation authorization"
+   ],
+   "required_formal_evidence": [
+    "authenticated owner/role identity",
+    "selected option/decision record",
+    "rationale/scope/effective contract version",
+    "approval reference/audit record",
+    "explicit schema/protocol/implementation scope (no implicit grant)"
+   ],
+   "blocks_freeze_boundaries": [
+    "FB-01",
+    "FB-02",
+    "FB-03",
+    "FB-04",
+    "FB-05"
+   ]
+  }
+ ]
+}

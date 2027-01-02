@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-AY/AY1",
+ "population": "86 AF non-transitive merge events; each mapped to its production sweep intersection source context",
+ "source_context": "At target seq, production sweep intersection loop records source segment line ids SL[l]/SL[r], exact line intersection x, and segment endpoint ids; x matches inserted event coord 86/86.",
+ "constraint_definition": "Primary conformance = point is within production eps of every original source line id (perpendicular distance to infinite line). Secondary = distance to exact line intersection x within eps.",
+ "source_line_id_counts": [
+  2,
+  3
+ ],
+ "method": "line distance = |cross(line_dir, point-line_start)| / |line_dir|; compare with production eps; exact x distance = Euclidean distance to recorded line intersection."
+}

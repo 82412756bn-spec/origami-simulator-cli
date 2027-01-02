@@ -1,0 +1,50 @@
+{
+ "phase": "M6-59-AP/AP1",
+ "avl_source": "src/solver/defox/avl.js",
+ "required_comparator_contract": {
+  "irreflexivity": "comp(x,x)==0",
+  "antisymmetry": "sign(comp(x,y)) == -sign(comp(y,x))",
+  "transitivity_of_less": "comp(x,y)<0 and comp(y,z)<0 => comp(x,z)<0",
+  "transitivity_of_equivalence": "comp(x,y)==0 and comp(y,z)==0 => comp(x,z)==0",
+  "strict_weak_ordering": "equivalence classes are transitive and fully ordered; required for stable inorder/tree invariants"
+ },
+ "avl_uses_comparator_at": [
+  {
+   "function": "#path",
+   "line": 75,
+   "use": "walks left/right by comp(x,node), stops at comp==0"
+  },
+  {
+   "function": "#adj",
+   "line": 87,
+   "use": "uses path from #path for successor/predecessor"
+  },
+  {
+   "function": "insert",
+   "line": 128,
+   "use": "inserts new or returns existing node when comp==0; tree placement assumes order invariant"
+  },
+  {
+   "function": "remove",
+   "line": 175,
+   "use": "#path then comp(x,x_)==0 required"
+  },
+  {
+   "function": "next",
+   "line": 184,
+   "use": "#path + #adj; relies on ordered successor consistency"
+  },
+  {
+   "function": "remove_next",
+   "line": 198,
+   "use": "#path + #adj + remove"
+  },
+  {
+   "function": "iter",
+   "line": 215,
+   "use": "inorder traversal assumes comparator order corresponds to sorted sequence"
+  }
+ ],
+ "contract_assumption": "AVL implementation has no comparator validation or tie-break fallback; it assumes a consistent strict weak ordering for tree invariants, equivalence-class merging, and inorder order.",
+ "conclusion": "AVL requires strict weak ordering; point_comp must be checked against these properties."
+}

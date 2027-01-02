@@ -1,0 +1,22 @@
+{
+ "phase": "M6-59-AM/AM1",
+ "events": 18,
+ "total_clusters": 50,
+ "total_occurrences": 405,
+ "mapped_clusters": 15,
+ "mapped_occurrences": 198,
+ "unmapped_clusters": 35,
+ "unmapped_occurrences": 207,
+ "event_status_counts": {
+  "zero_P": 9,
+  "one_P": 4,
+  "multiple_P": 5
+ },
+ "event_mapping_status_counts": {
+  "event_multiple_P_vertices_mapping_ambiguous": 5,
+  "event_single_P_with_unused_occurrences": 4,
+  "event_occurrences_unmapped_zero_P": 9
+ },
+ "occurrence_mapping_rate": 0.4888888888888889,
+ "conclusion": "All 18 events and 50 clusters were mapped from occurrence → cluster → production P; 15 clusters/occurrences map to production P, 35 clusters remain without production P mapping."
+}

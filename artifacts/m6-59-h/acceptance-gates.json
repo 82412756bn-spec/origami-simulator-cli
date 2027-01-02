@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-H/gates",
+ "generated_at_utc": "2026-12-30T02:49:39.564Z",
+ "checks": {
+  "H1_transitivity_contract_source_evidence": {
+   "pass": true,
+   "tests": "5/5",
+   "contract_file": "h1-transitivity-contract.json"
+  },
+  "H2_8_incomplete_all_explained": {
+   "pass": true,
+   "summary": {
+    "incomplete_cases": 8,
+    "all_reproduced_error": true,
+    "all_have_missing_pairs": true,
+    "same_root_cause": true,
+    "classifications": {
+     "B/C/D: variable-domain incompatible + transitivity missing pair": 8
+    }
+   }
+  },
+  "H2_33_cases_scanned": {
+   "pass": true,
+   "cases": 33,
+   "with_missing": 16,
+   "without_missing": 17,
+   "potential_cases": [
+    "Curved_curvedcrease2.fold",
+    "Curved_shell6.fold",
+    "Kirigami_miyamotoTower.fold",
+    "Origami_6ptHypar-anti.fold",
+    "Origami_MoosersTrainRigid-Gardner.fold",
+    "Origami_flat_crane.fold",
+    "Origami_hypar.fold",
+    "Polygami_polygamiCross.fold",
+    "Popup_castlePopup.fold",
+    "Popup_geometricPopup.fold",
+    "Popup_popupSimple.fold",
+    "Tessellations_FTpoly7.fold",
+    "Tessellations_langOvalTessellation.fold",
+    "Tessellations_langWedgeDoubleFaced.fold",
+    "Tessellations_miura-ori.fold",
+    "Tessellations_miura_sharpangle.fold"
+   ]
+  },
+  "H3_blocked_unique_audit": {
+   "pass": true,
+   "registry_lines": 100482,
+   "unique_constraints": 94571,
+   "duplicate_lines_merged": 5911,
+   "f5_mapping": {
+    "total_refs": 42620,
+    "matched_refs_to_blocked_unique": 42620,
+    "unmatched_refs": 0,
+    "matched_unique_constraints": 23168,
+    "mapped_label_counts": {
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)": 39394,
+     "premise_needs_review_ambiguous": 5978,
+     "required_pair_quarantine:ambiguous": 3403,
+     "premise_needs_review_strict_inside": 4364,
+     "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 164,
+     "required_pair_quarantine:degenerate-contact": 188,
+     "premise_invalid": 22,
+     "required_pair_quarantine:zero-area-face": 223,
+     "required_pair_quarantine:boundary-touch": 24
+    },
+    "unmatched_samples": []
+   }
+  },
+  "H4_policy_matrices": {
+   "pass": true,
+   "facehealth_states": 6,
+   "constraint_premises": 10
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

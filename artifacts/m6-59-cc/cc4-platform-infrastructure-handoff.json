@@ -1,0 +1,193 @@
+{
+ "phase": "M6-59-CC/CC4",
+ "package_id": "EXT-PLATFORM-INFRA-PACKAGE",
+ "owner_role": "PLATFORM_INFRA_TEAM",
+ "provider_selected": false,
+ "test_level_distinction": {
+  "simulated": "CA5 simulation only, not acceptance for real infrastructure",
+  "local_filesystem": "PLANNED_REAL_LOCAL_FS",
+  "isolated_process_level": "PLANNED_ISOLATED_PROCESS_CRASH",
+  "infrastructure_level": "PLANNED_INFRA_LEVEL",
+  "production_level": "OUT_OF_SCOPE"
+ },
+ "scenarios_required": [
+  "P01",
+  "P02",
+  "P03",
+  "P04",
+  "P05",
+  "P06",
+  "P07",
+  "P08",
+  "P09",
+  "P10",
+  "P11",
+  "P12",
+  "P13",
+  "P14"
+ ],
+ "capabilities": [
+  {
+   "capability_id": "PLAT-01",
+   "capability": "Isolated filesystem environment",
+   "requirement_ids": [
+    "RG-01",
+    "RG-02"
+   ],
+   "acceptance_criteria": "disposable isolated filesystem with reproducible seed/restore",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-02",
+   "capability": "Durable write and flush/fsync semantics",
+   "requirement_ids": [
+    "RG-01",
+    "RG-02",
+    "RG-03"
+   ],
+   "acceptance_criteria": "real fsync/dir-fsync behavior verified; no success report on failed fsync",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-03",
+   "capability": "Atomic rename and directory durability",
+   "requirement_ids": [
+    "RG-01",
+    "RG-02",
+    "RG-07"
+   ],
+   "acceptance_criteria": "rename+dir fsync durable state verified; old or full new record only",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-04",
+   "capability": "Process kill and restart recovery",
+   "requirement_ids": [
+    "RG-02",
+    "RG-03",
+    "RG-06"
+   ],
+   "acceptance_criteria": "SIGKILL at every append step and restart replay evidence",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "ISOLATED_PROCESS_OR_INFRA_LEVEL",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-05",
+   "capability": "Disk-full and partial-write injection",
+   "requirement_ids": [
+    "RG-02",
+    "RG-07"
+   ],
+   "acceptance_criteria": "ENOSPC/short write leaves main ledger valid or RECOVERY_REQUIRED; gate closed",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "ISOLATED_PROCESS_OR_INFRA_LEVEL",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-06",
+   "capability": "Concurrent append and storage failure",
+   "requirement_ids": [
+    "RG-07"
+   ],
+   "acceptance_criteria": "linearizable commit order; storage I/O failure fail-closed",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "ISOLATED_PROCESS_OR_INFRA_LEVEL",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-07",
+   "capability": "Recovery journal, backup, restore, DR",
+   "requirement_ids": [
+    "RG-03",
+    "RG-04",
+    "RG-06"
+   ],
+   "acceptance_criteria": "journal replay, backup manifest, restore and DR runbook evidence",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-08",
+   "capability": "Audit/monitoring/alerting infrastructure",
+   "requirement_ids": [
+    "RH-02",
+    "RH-05"
+   ],
+   "acceptance_criteria": "immutable audit store, monitoring/alerting, retention/backup evidence",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  },
+  {
+   "capability_id": "PLAT-09",
+   "capability": "Recovery/operator environment authorization",
+   "requirement_ids": [
+    "RG-05"
+   ],
+   "acceptance_criteria": "isolated recovery operator environment with authorized role evidence",
+   "required_evidence": [
+    "test plan execution report",
+    "raw logs/hashes",
+    "environment setup/rollback record"
+   ],
+   "test_level": "LOCAL_REAL_FILESYSTEM",
+   "status": "PENDING_EXTERNAL_DELIVERY"
+  }
+ ],
+ "requirement_ids": [
+  "RG-01",
+  "RG-02",
+  "RG-03",
+  "RG-07",
+  "RG-06",
+  "RG-04",
+  "RH-02",
+  "RH-05",
+  "RG-05"
+ ],
+ "decision_ids": [
+  "INFRA-PERSISTENCE-STANDARD"
+ ],
+ "status": "PENDING_EXTERNAL_DELIVERY",
+ "tests_executed_in_cc": false
+}

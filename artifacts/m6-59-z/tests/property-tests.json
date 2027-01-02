@@ -1,0 +1,136 @@
+{
+ "phase": "M6-59-Z/property",
+ "total": 24,
+ "passed": 24,
+ "properties": [
+  {
+   "name": "P1 odd cycle XOR=1 conflicts",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 even cycle XOR=0 consistent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 arbitrary cycle lengths 2/3/4/6 detected",
+   "pass": true,
+   "detail": [
+    2,
+    3,
+    4,
+    6
+   ]
+  },
+  {
+   "name": "P4 parallel identical toggles consistent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 parallel different toggles conflict",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 minimal core shortest length",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 conflict core simple cycle",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "P8 all oracle conflict cycles xor=1",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "P9 conflict edge provenance retained",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 unresolved constraints excluded from definite toggles",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 ambiguous components counted",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "P12 oracle deterministic output",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 oracle module has no production require",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 geometry equality not sufficient topology",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 same cell adjacency not sufficient boundary",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 same toggle set not sufficient constraint equivalence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 source multiplicity != parity multiplicity",
+   "pass": true,
+   "detail": "F2"
+  },
+  {
+   "name": "P18 face incidence preserved in Z5 provenance",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 A-E conflict differences explained; no accepted model",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 original8/X20/B4 provenance chains complete",
+   "pass": true,
+   "detail": {
+    "original": 8,
+    "x": 20,
+    "b4": 4
+   }
+  },
+  {
+   "name": "P21 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P22 144 V unresolved preserved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "P23 G-Y frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P24 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

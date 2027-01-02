@@ -1,0 +1,106 @@
+{
+ "phase": "M6-59-BV/BV1",
+ "bu_schema_required_fields": [
+  "decision_id",
+  "requirement_id",
+  "selected_option_id",
+  "decision_status",
+  "owner",
+  "rationale",
+  "scope",
+  "policy_version",
+  "effective_date",
+  "exceptions",
+  "evidence_refs"
+ ],
+ "expected_governance_traceability_fields": [
+  "reviewer",
+  "approval_reference",
+  "supersedes",
+  "dependent_decisions",
+  "candidate_impact",
+  "oracle_impact",
+  "production_gate_impact"
+ ],
+ "missing_fields_in_schema": [
+  "reviewer",
+  "approval_reference",
+  "supersedes",
+  "dependent_decisions",
+  "candidate_impact",
+  "oracle_impact",
+  "production_gate_impact"
+ ],
+ "expected_field_presence": {
+  "reviewer": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "approval_reference": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "supersedes": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "dependent_decisions": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "candidate_impact": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "oracle_impact": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  },
+  "production_gate_impact": {
+   "in_schema_required_fields": false,
+   "in_pending_state": false,
+   "in_valid_fixture": false,
+   "note": "not present in BU schema unless listed"
+  }
+ },
+ "validator_governance_coverage": {
+  "missing_field_checks_expected": [
+   "missing_reviewer",
+   "missing_approval_reference",
+   "missing_supersedes",
+   "missing_dependent_decisions",
+   "missing_candidate_impact",
+   "missing_oracle_impact",
+   "missing_production_gate_impact"
+  ],
+  "detected_in_bu_validator": [],
+  "gaps": [
+   "reviewer",
+   "approval_reference",
+   "supersedes",
+   "dependent_decisions",
+   "candidate_impact",
+   "oracle_impact",
+   "production_gate_impact"
+  ]
+ },
+ "existing_bu_valid_fixture_accepted_without_governance_fields": true,
+ "ledger_technical_fields_in_schema": {
+  "prev_hash": false,
+  "record_hash": false,
+  "decision_version": false
+ },
+ "conclusion": "BU schema/validator lacks reviewer, approval_reference, supersedes, dependent_decisions, candidate_impact, oracle_impact, production_gate_impact (and ledger technical fields are not part of accepted record schema). BU valid fixture was accepted without these fields, confirming a real schema completeness gap."
+}

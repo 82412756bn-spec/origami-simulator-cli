@@ -1,0 +1,142 @@
+{
+ "phase": "M6-59-BS",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "INDEPENDENCE_EVIDENCE_AUDITABLE_GEOMETRY_AND_INPUT_CONTRACT_CLOSED",
+  "EXACT_X_CLASSIFICATION_RECOMPUTED_86_OF_86",
+  "FULL_FIELD_PROVENANCE_MANIFEST_COMPLETE",
+  "C1_C7_ADAPTER_INDEPENDENCE_METAMORPHIC_AUDITED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BS0 frozen BR/BQ/BP checks all",
+   "pass": true,
+   "detail": {
+    "bp_fixtures_86": true,
+    "br_exact_x_86": true,
+    "br2_rows_86": true,
+    "bq_c4_gap": true,
+    "br4_contract_closed": true,
+    "bm_winner_none": true,
+    "bn_policy_absent": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BS1 exact-x classification recomputed86 match AY; distribution 65/11/10; closer flags86; ties0",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BS/BS1",
+    "events": 86,
+    "reconstructed_from_br_context": 86,
+    "classification_distribution": {
+     "Z_ONLY": 10,
+     "SURVIVOR_ONLY": 11,
+     "BOTH": 65
+    },
+    "ay_class_match": 86,
+    "ay_closer_flags_match": 86,
+    "ties": 0,
+    "classification_recomputed_independently": true,
+    "conclusion": "Exact-x secondary classification and closer-than flags are fully recomputed from the BR sweep-context exact_x and fixture coords: 86/86 match AY labels; distribution BOTH65/SURVIVOR_ONLY11/Z_ONLY10; ties0."
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BS2 full-field manifest all leaf paths covered; unclassified0; missing source0",
+   "pass": true,
+   "detail": {
+    "total": 49,
+    "categories": {
+     "FROZEN_RAW_EVENT_REFERENCE": 5,
+     "SWEEP_CONTEXT_RECONSTRUCTED": 3,
+     "FROZEN_GRAPH_REFERENCE": 2,
+     "FROZEN_EXECUTION_EVIDENCE": 4,
+     "RAW_GEOMETRY_RECOMPUTABLE": 2,
+     "FROZEN_PROVENANCE_EVIDENCE": 3,
+     "FROZEN_BOUNDARY_EVIDENCE": 2,
+     "CONSTANT_DECLARATION": 21,
+     "CANDIDATE_CONTRACT_OUTPUT": 7
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BS2 evidence-only fields not adapter inputs; candidate outputs output-only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G5",
+   "criterion": "BS3 C1-C7 adapters audited; C4 fixture-only matches BP86/perturb86 and midpoint flip S/Z/TIE",
+   "pass": true,
+   "detail": {
+    "c4": true,
+    "stable": true,
+    "flip": {
+     "source_x_0_5": "SURVIVOR",
+     "source_x_1_5": "Z",
+     "source_x_1_tie": "TIE"
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BS3 C5 metamorphic ok; frozen BP C4 AY dependency flagged; no winner labels",
+   "pass": true,
+   "detail": {
+    "c5": {
+     "original": "SURVIVOR",
+     "swapped_coords": "Z",
+     "source_x_perturbed": "SURVIVOR"
+    },
+    "frozenC4": true
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BS4 closure all checks true; conclusion auditable not semantic oracle",
+   "pass": true,
+   "detail": {
+    "exact_x_classification_recomputed_vs_ay_86": true,
+    "full_field_provenance_manifest_complete": true,
+    "no_unclassified_fields": true,
+    "evidence_only_fields_not_adapter_inputs": true,
+    "candidates_c1_c7_audited": true,
+    "c4_contract_closed": true,
+    "c5_metamorphic_ok": true,
+    "no_winner_label_leakage": true,
+    "frozen_bp_c4_dependency_flagged": true
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "BS5 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BS6 regression + G..BR frozen baseline unchanged; no production fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

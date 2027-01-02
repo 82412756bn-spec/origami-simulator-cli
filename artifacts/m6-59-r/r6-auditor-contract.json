@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-R/R6",
+ "module": "reference-evidence-auditor.js",
+ "independence": "no require/import; pure functions; does not call v2/O/P/Q evaluators",
+ "functions": [
+  "rankProof",
+  "auditRecord",
+  "dedupRootCausesWithObservations"
+ ],
+ "proof_rank": {
+  "missing": 0,
+  "unknown": 1,
+  "sampling-estimate": 2,
+  "sampling_only": 2,
+  "exact": 3
+ },
+ "classifications": [
+  "independent_geometry_evidence_confirmed",
+  "shared_causal_mechanism_confirmed",
+  "geometry_derived_from_facehealth_confirmed",
+  "causal_relation_still_unknown",
+  "insufficient_geometry_evidence",
+  "provenance_incomplete"
+ ]
+}

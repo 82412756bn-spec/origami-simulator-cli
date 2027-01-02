@@ -1,0 +1,24 @@
+{
+ "phase": "M6-59-AL/AL5",
+ "downstream_exposure": {
+  "endpoint_candidates": {
+   "finalP_vertices": 269,
+   "downstream_change_required": false
+  },
+  "multi_P_intersection_events": {
+   "events": 5,
+   "affected_unique_SP": 36,
+   "affected_unique_faces": 27
+  },
+  "min_all_changed_events": 10
+ },
+ "remaining_gaps": {
+  "intersection_multi_cluster_survivor_rule": "unresolved",
+  "multi_line_token_identity": "unresolved",
+  "coincident_independent_event_survivor_exclusion": "enforced_no_cross_event_selection",
+  "unresolved_cluster_survivor": "fail_closed_retain_original",
+  "topology_incidence_proof_for_coincident_events": "unresolved"
+ },
+ "approval_status": "SURVIVOR_SELECTION_PARTIALLY_PROVEN_FAIL_CLOSED",
+ "conclusion": "No production survivor selection rule is approved for intersection/multi-cluster occurrences; endpoint identity survivor is stable, coincident/unresolved domains excluded, all production occurrences preserved fail-closed."
+}

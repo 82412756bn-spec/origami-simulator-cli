@@ -1,0 +1,45 @@
+{
+ "phase": "M6-59-BV/BV5",
+ "prototype_schema": "prototype/policy-record-v2.schema.json",
+ "prototype_only_not_applied": true,
+ "fields_added": [
+  "reviewer",
+  "approval_reference",
+  "supersedes",
+  "dependent_decisions",
+  "candidate_impact",
+  "oracle_impact",
+  "production_gate_impact",
+  "decision_version"
+ ],
+ "validation_results": {
+  "old_v1_complete_fixture_rejected": true,
+  "old_fixture_errors": [
+   "missing_reviewer",
+   "missing_approval_reference",
+   "invalid_supersedes",
+   "invalid_dependent_decisions",
+   "missing_candidate_impact",
+   "invalid_oracle_impact",
+   "invalid_production_gate_impact",
+   "missing_decision_version"
+  ],
+  "v2_complete_fixture_accepted": true,
+  "v2_missing_fixture_rejected": true,
+  "v2_missing_fixture_errors": [
+   "missing_reviewer",
+   "missing_approval_reference",
+   "invalid_supersedes",
+   "invalid_dependent_decisions",
+   "missing_candidate_impact",
+   "invalid_oracle_impact",
+   "invalid_production_gate_impact",
+   "missing_decision_version"
+  ],
+  "dependent_decisions_validated": true,
+  "impact_enum_validated": true,
+  "supersedes_enforced_for_same_decision": true,
+  "hash_chain_two_records_valid": true
+ },
+ "conclusion": "Prototype V2 adds governance/traceability fields, rejects v1 fixtures missing them, validates dependent decisions/impact enums, enforces supersedes for same decision versioning, and preserves hash-chain ledger integrity. BU frozen artifacts are not modified."
+}

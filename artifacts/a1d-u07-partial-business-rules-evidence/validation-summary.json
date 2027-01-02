@@ -1,0 +1,100 @@
+{
+ "phase": "A1D-U07/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "command-business-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "artifact-role-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "partial-completion-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "composite-command-propagation-audit.json",
+   "exists": true
+  },
+  {
+   "file": "candidate-rule-comparison.json",
+   "exists": true
+  },
+  {
+   "file": "dependency-consistency-audit.json",
+   "exists": true
+  },
+  {
+   "file": "counterexamples-and-gaps.md",
+   "exists": true
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "exists": true
+  }
+ ],
+ "command_inventory": {
+  "total_49": true,
+  "audited_count": 8,
+  "unaudited_marked_unverified": true,
+  "no_verified_partial_business_path": true,
+  "candidate_partial_source_paths": [
+   "deliver",
+   "pipeline",
+   "remote-verify",
+   "batch-analyze"
+  ]
+ },
+ "artifact_roles": {
+  "total_entries": 13,
+  "diagnostic_explicit": true,
+  "no_formally_approved_primary": true,
+  "unverified_primary_candidates_marked": true
+ },
+ "partial_matrix": {
+  "cases_count": 10,
+  "verified_partial_business_path_zero": true,
+  "candidate_partial_commands": [
+   "deliver",
+   "pipeline"
+  ],
+  "failed_with_artifacts_cases": [
+   "PC-03",
+   "PC-06",
+   "PC-07"
+  ],
+  "unresolved_semantic_conflict_present": true
+ },
+ "propagation": {
+  "pipeline_findings_count": 5,
+  "videoerror_loss_recorded": true,
+  "fail_with_artifacts_recorded": true,
+  "three_optional_error_recorded": true,
+  "subcommand_failure_not_fully_propagated": true
+ },
+ "candidate_comparison": {
+  "three_candidates": true,
+  "per_command_partial_plausible_not_adopted": true,
+  "disallow_all_unsupported": true,
+  "third_unverified": true,
+  "recommendation_defer": true
+ },
+ "dependencies": {
+  "both_open": true,
+  "u07_open": true,
+  "cannot_freeze_alone": true,
+  "u05_u06_constraints_recorded": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_tests_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "u07_open_preserved": true,
+  "u05_u06_open_preserved": true,
+  "fb02_blocked_preserved": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

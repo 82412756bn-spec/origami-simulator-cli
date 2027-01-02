@@ -1,0 +1,172 @@
+{
+ "phase": "M6-59-AZ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 86 rows",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U2 per-side strict BOTH53/SURV11/Z0/NEITHER22",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 53,
+    "NEITHER_CONFORMANT": 22,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U3 per-side segdist same 53/11/0/22",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 53,
+    "NEITHER_CONFORMANT": 22,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U4 all-line strict BOTH45/SURV11/Z0/NEITHER30",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 45,
+    "NEITHER_CONFORMANT": 30,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U5 all-line segdist same",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 45,
+    "NEITHER_CONFORMANT": 30,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U6 per-side strict survivor64 z53",
+   "pass": true,
+   "detail": {
+    "s": 64,
+    "z": 53
+   }
+  },
+  {
+   "name": "U7 all-line strict survivor56 z45",
+   "pass": true,
+   "detail": {
+    "s": 56,
+    "z": 45
+   }
+  },
+  {
+   "name": "U8 exact x inside per-side53 all-line45",
+   "pass": true,
+   "detail": {
+    "side": 53,
+    "all": 45
+   }
+  },
+  {
+   "name": "U9 exact x segdist eps per-side62 all-line54",
+   "pass": true,
+   "detail": {
+    "side": 62,
+    "all": 54
+   }
+  },
+  {
+   "name": "U10 survivor-only 11 seqs and all endpoint t~0",
+   "pass": true,
+   "detail": [
+    10094,
+    10174,
+    10341,
+    10498,
+    10622,
+    11100,
+    11118,
+    11132,
+    11176,
+    11279,
+    18431
+   ]
+  },
+  {
+   "name": "U11 survivor-only exact x outside all11",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "U12 survivor-only z segment distance ~3.6744e-8 > eps",
+   "pass": true,
+   "detail": [
+    3.6744296487492e-8,
+    3.6744296487492e-8
+   ]
+  },
+  {
+   "name": "U13 neither22 exact x outside per-side",
+   "pass": true,
+   "detail": {
+    "n": 22,
+    "out": 22
+   }
+  },
+  {
+   "name": "U14 multi line events8",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U15 exact x outside per-side33 all-line41",
+   "pass": true,
+   "detail": {
+    "side": 33,
+    "all": 41
+   }
+  },
+  {
+   "name": "U16 AZ4 boundary no winner/no fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U18 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 G-AY frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U20 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U21 neither sample t outside",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 per-side segment-distance class == strict class all rows",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-S/S2",
+ "total": 170,
+ "classification_counts": {
+  "exact_but_health_dependent_dispatch": 170
+ },
+ "independent_geometry_only_revalidated": 170,
+ "independent_method_matches_source": 170,
+ "source_dispatch_health_dependent": 170,
+ "relation_counts": {
+  "boundary-touch": 67,
+  "disjoint": 103
+ },
+ "method_counts": {
+  "triangulation+clip": 105,
+  "convex-clip": 65
+ },
+ "zero_area_snapped_count": 9,
+ "threshold_sensitive_count": 0,
+ "note": "Independent geometry-only oracle ignores FaceHealth and revalidates all 170 exact non-positive relations. Source faceRelation dispatch remains health.simple/health.convex dependent, so primary classification is exact_but_health_dependent_dispatch.",
+ "counterfactual_method_dispatch_affected_pairs": 170,
+ "counterfactual_relation_changed_pairs": 170,
+ "counterfactual_delete_facehealth_invariant_pairs": 170,
+ "geometry_only_oracle_invariant_pairs": 170
+}

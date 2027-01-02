@@ -1,0 +1,4 @@
+{"id":"W5-X1","type":"unsafe_merge_conflict","seg":17403,"detail":"endpoints have different incident face/neighbor topology; merge would remove real micro-cells and face incidences","action":"preserve fail-closed"}
+{"id":"W5-X2","type":"unsafe_merge_conflict","seg":3455,"detail":"endpoints incident face sets {26,58} vs {1,26,58,50,33} differ; merge would alter face boundary","action":"preserve fail-closed"}
+{"id":"W5-X3","type":"safe_synthetic_merge","detail":"synthetic identical incident face/neighbor sets pass safety; demonstrates policy is not blanket rejection","action":"merge only with strict evidence"}
+{"id":"W5-X4","type":"no_deletion_for_parity","detail":"8 odd cycles are not resolved by deleting core segments; parity remains fail-closed","action":"no algorithm change"}

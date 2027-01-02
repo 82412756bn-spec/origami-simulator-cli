@@ -1,0 +1,409 @@
+{
+ "phase": "A1D-U11-VERIFICATION",
+ "status": "READ_ONLY_SOURCE_CALLCHAIN_AUDIT",
+ "note": "All callchain facts are source-observed; no production tests were run. No real secrets/credentials were found or copied. Potential exposure means source passes a field whose exact runtime content is not verified.",
+ "chains": [
+  {
+   "id": "CC-01",
+   "channel": "CLI",
+   "producer": "cli verify command",
+   "source": [
+    "src/index.js:934-940"
+   ],
+   "flow": "user file argument -> filePath = path.resolve(file) -> if !exists console.error(`❌ File not found: ${filePath}`) -> process.exit(1)",
+   "final_output": "stderr",
+   "user_visible": true,
+   "fields": [
+    "absolute path",
+    "user input path"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE",
+   "note": "path.resolve yields absolute path; source directly interpolates into stderr; no stack."
+  },
+  {
+   "id": "CC-02",
+   "channel": "CLI",
+   "producer": "render / batch render",
+   "source": [
+    "src/commands/render.js:177-180",
+    "src/commands/render.js:232-235"
+   ],
+   "flow": "catch(error) -> console.error(error.message) -> if options.debug console.error(error.stack) -> exit1",
+   "final_output": "stderr",
+   "user_visible": true,
+   "fields": [
+    "error.message",
+    "error.stack (when --debug)",
+    "source paths/module names if stack"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE",
+   "note": "Debug stack exposure verified in source when options.debug is true."
+  },
+  {
+   "id": "CC-03",
+   "channel": "CLI",
+   "producer": "dieline / bind / template / fold helpers / fold diff / fold obj / fold merge",
+   "source": [
+    "src/commands/dieline.js:133-137,207-211,248-252,297-301",
+    "src/commands/bind.js:127-131,181-185,223-227,261-265,289-293,341-345",
+    "src/commands/template.js:261-265,302-306,596-600",
+    "src/commands/fold-helpers.js:64-67,73-77,81-85",
+    "src/commands/fold-diff.js:72-75",
+    "src/commands/fold-obj.js:51-54",
+    "src/commands/fold-merge.js:94-97"
+   ],
+   "flow": "catch(error) -> console.error(error.message) -> if options.debug console.error(error.stack) -> exit",
+   "final_output": "stderr",
+   "user_visible": true,
+   "fields": [
+    "error.message",
+    "error.stack when --debug"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE",
+   "note": "Multiple command families print error.stack under debug flag."
+  },
+  {
+   "id": "CC-04",
+   "channel": "CLI",
+   "producer": "fold-analyzer / JSON parse paths",
+   "source": [
+    "src/commands/fold-helpers.js:64-67",
+    "src/index.js:949-975"
+   ],
+   "flow": "JSON.parse(content) throws SyntaxError -> catch prints error.message (`Failed to parse FOLD JSON: ${error.message}` or `Error verifying file: ${error.message}`)",
+   "final_output": "stderr",
+   "user_visible": true,
+   "fields": [
+    "JSON parse error.message",
+    "potential input snippet depending Node runtime"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "Source passes e.message; exact content (whether Node includes input snippet) not runtime-verified. No source prints raw file content."
+  },
+  {
+   "id": "CC-05",
+   "channel": "CLI",
+   "producer": "DEFOX constraints error -> layer-order --json",
+   "source": [
+    "src/solver/defox/index.js:143-150",
+    "src/commands/layer-order.js:133-136"
+   ],
+   "flow": "DEFOX constraint exception -> error object {ok:false,stage:\"constraints\",error:e.message,stack:first 6 lines} -> layer-order --json prints JSON.stringify({file: fullPath, ...r})",
+   "final_output": "stdout JSON (when --json)",
+   "user_visible": true,
+   "fields": [
+    "stack first 6 lines",
+    "error.message",
+    "internal call structure"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE",
+   "note": "Non-JSON layer-order output prints only stage/error/detail, not stack; JSON output spreads r including stack. Reachability requires DEFOX constraints exception path."
+  },
+  {
+   "id": "CC-06",
+   "channel": "CLI",
+   "producer": "other error.message paths",
+   "source": [
+    "src/index.js:214-216,352-354,403-405,593-595,764-766,973-975",
+    "src/commands/deliver.js:701,844-846,867,881",
+    "src/commands/bind.js:167,181-185,223-227"
+   ],
+   "flow": "catch(error) -> console.error(error.message) or warning err.message; debug stack only where flagged",
+   "final_output": "stderr / warning stdout?",
+   "user_visible": true,
+   "fields": [
+    "error.message",
+    "potential paths/third-party message"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "No raw full error object/stack except explicit debug branches; error.message may contain paths based on thrown source."
+  },
+  {
+   "id": "CC-07",
+   "channel": "REST",
+   "producer": "OrigamiAPIServer.handleCommand JSON parse",
+   "source": [
+    "src/api/server.js:276-281"
+   ],
+   "flow": "JSON.parse(body) throws -> HTTP 400 {ok:false, error: \"Invalid JSON body: \" + e.message}",
+   "final_output": "HTTP response body",
+   "user_visible": true,
+   "fields": [
+    "JSON.parse error.message",
+    "potential input snippet"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "No body/input echoed intentionally; Node SyntaxError message content is runtime-dependent (may include snippet in newer Node, not verified here). No stack."
+  },
+  {
+   "id": "CC-08",
+   "channel": "REST",
+   "producer": "OrigamiAPIServer route/unknown command",
+   "source": [
+    "src/api/server.js:153-155",
+    "src/api/server.js:285-290"
+   ],
+   "flow": "unmatched route -> {ok:false,error:`Not found: ${method} ${pathname}`}; unknown command -> {ok:false,error:`Unknown command: ${command}. Available: ...`}",
+   "final_output": "HTTP 404 JSON body",
+   "user_visible": true,
+   "fields": [
+    "request pathname",
+    "user-controlled command string",
+    "available command list"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE",
+   "note": "Path/command echo is user-controlled; no stack or local filesystem path; query string not part of pathname."
+  },
+  {
+   "id": "CC-09",
+   "channel": "REST",
+   "producer": "OrigamiAPIServer handler catch",
+   "source": [
+    "src/api/server.js:298-300"
+   ],
+   "flow": "runCommand throws (e.g. missing required payload validation) -> HTTP 500 {ok:false,error:error.message,command}",
+   "final_output": "HTTP 500 JSON body",
+   "user_visible": true,
+   "fields": [
+    "error.message",
+    "command"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "No stack; error.message may include validation details or internal text. Tests assert missing fold message."
+  },
+  {
+   "id": "CC-10",
+   "channel": "REST",
+   "producer": "OrigamiAPIServer spawn/runCommand raw stderr",
+   "source": [
+    "src/api/server.js:294-297",
+    "src/api/server.js:395-421"
+   ],
+   "flow": "spawn CLI child -> captures stdout/stderr raw -> close resolves {exitCode,stdout,stderr} -> HTTP 200 {ok:true,...result}; proc error resolves exitCode -1, stderr: err.message",
+   "final_output": "HTTP 200 JSON response fields stdout/stderr",
+   "user_visible": true,
+   "fields": [
+    "raw CLI stderr (can contain error.message, absolute paths, debug stack if CLI emits it)",
+    "raw stdout",
+    "spawn err.message"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "Current COMMAND_FLAGS map does not forward --debug, so CLI debug stack not reachable through current routes; raw stderr flow is verified and any CLI error text/path passes through."
+  },
+  {
+   "id": "CC-11",
+   "channel": "MCP",
+   "producer": "MCP runCli + tools/call result",
+   "source": [
+    "src/mcp/server.js:271-285",
+    "src/mcp/server.js:360-368"
+   ],
+   "flow": "spawn CLI child -> captures stdout/stderr raw -> content[].text = JSON.stringify(result, null, 2) (includes stdout/stderr/exitCode/args) + isError",
+   "final_output": "JSON-RPC response content[].text",
+   "user_visible": true,
+   "fields": [
+    "raw CLI stderr",
+    "stdout",
+    "args array",
+    "exitCode"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "Tool inputSchema does not expose debug flag; raw CLI stderr still exposed to MCP client."
+  },
+  {
+   "id": "CC-12",
+   "channel": "MCP",
+   "producer": "MCP handleRequest tools/call catch",
+   "source": [
+    "src/mcp/server.js:369-374"
+   ],
+   "flow": "handler throws -> content[].text = `Error: ${err.message}`, isError:true",
+   "final_output": "JSON-RPC response content[].text",
+   "user_visible": true,
+   "fields": [
+    "err.message"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "No stack; message only."
+  },
+  {
+   "id": "CC-13",
+   "channel": "MCP",
+   "producer": "MCP JSON-RPC parse/unknown tool/missing arg",
+   "source": [
+    "src/mcp/server.js:299-302",
+    "src/mcp/server.js:345-356",
+    "src/mcp/server.js:393-397"
+   ],
+   "flow": "parse error -> sendError(-32700, \"Parse error: \" + e.message); unknown tool -> -32602 `Unknown tool: ${name}`; missing arg -> -32602 `Missing required argument: ${key}`",
+   "final_output": "JSON-RPC error object",
+   "user_visible": true,
+   "fields": [
+    "parse error.message potential snippet",
+    "tool name",
+    "missing arg key",
+    "method name"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "Unknown tool/arg echo internal/input identifiers; parse error message runtime-dependent; no stack."
+  },
+  {
+   "id": "CC-14",
+   "channel": "WebSocket",
+   "producer": "ws-fold first-frame validation",
+   "source": [
+    "src/api/ws-fold.js:69-84"
+   ],
+   "flow": "JSON.parse error -> fixed `Invalid JSON in first frame`; missing payload.fold -> fixed `Missing \"fold\" in first frame`",
+   "final_output": "WS error text frame + close",
+   "user_visible": true,
+   "fields": [
+    "none of raw input/error.message"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "NO_EVIDENCE_FOUND",
+   "note": "No input echo/stack/path in these fixed messages; fixed message verified from source."
+  },
+  {
+   "id": "CC-15",
+   "channel": "WebSocket",
+   "producer": "ws-fold session catch",
+   "source": [
+    "src/api/ws-fold.js:55-58,99-113"
+   ],
+   "flow": "startFoldSession rejects (solver/constructor error) -> sendTextFrame({type:\"error\",message: err.message}) + close",
+   "final_output": "WS error text frame",
+   "user_visible": true,
+   "fields": [
+    "err.message only"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "No stack; message may include solver/internal info depending thrown error."
+  },
+  {
+   "id": "CC-16",
+   "channel": "internal_log",
+   "producer": "serve REST signals log",
+   "source": [
+    "src/commands/serve.js:15-16,88-105"
+   ],
+   "flow": "request finish/close -> append JSONL {ts,channel:rest,route,method,status,ms,peer_ip} to ~/.origami/signals/rest.jsonl",
+   "final_output": "internal signals JSONL",
+   "user_visible": false,
+   "fields": [
+    "route path",
+    "method",
+    "status",
+    "duration",
+    "peer_ip"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "NO_ERROR_DETAILS_IN_LOG",
+   "note": "Comment says body and query string are never written (query may carry secrets); route = pathname. peer_ip is internal network metadata persisted; not an error field."
+  },
+  {
+   "id": "CC-17",
+   "channel": "internal_log",
+   "producer": "MCP signals log",
+   "source": [
+    "src/mcp/server.js:40-46,78-107"
+   ],
+   "flow": "tools/call -> append JSONL {ts,channel:mcp,tool,args_len,ok,ms,peer} to ~/.origami/signals/mcp.jsonl",
+   "final_output": "internal signals JSONL",
+   "user_visible": false,
+   "fields": [
+    "tool name",
+    "args length only",
+    "ok",
+    "ms",
+    "peer"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "NO_SENSITIVE_ARGS_IN_LOG",
+   "note": "argsLength only serializes to compute length; argument values never written (verified by code and comment). Log-write failure warning writes err.message to stderr (potential path/message exposure in CC-18)."
+  },
+  {
+   "id": "CC-18",
+   "channel": "internal_log/error",
+   "producer": "signals log failure warnings",
+   "source": [
+    "src/commands/serve.js:69-73",
+    "src/mcp/server.js:85-89"
+   ],
+   "flow": "appendFileSync throws -> process.stderr.write(`... signals log unavailable ... (${err.message})`) once",
+   "final_output": "stderr (CLI/MCP server)",
+   "user_visible": "local/log stderr",
+   "fields": [
+    "err.message (may include filesystem path)"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "POTENTIAL_EXPOSURE",
+   "note": "Only on signals logging failure; message could include path from fs error; no stack/secret intentionally."
+  },
+  {
+   "id": "CC-19",
+   "channel": "internal_error_object",
+   "producer": "DEFOX error object",
+   "source": [
+    "src/solver/defox/index.js:143-150"
+   ],
+   "flow": "constraint construction catch -> returns error object with stage/error/stack(first 6 lines); stack in object, exposed only if consumer prints/spreads it (layer-order --json)",
+   "final_output": "internal object; via layer-order --json CC-05",
+   "user_visible": "conditional",
+   "fields": [
+    "stack first 6 lines",
+    "error message"
+   ],
+   "evidence_status": "VERIFIED",
+   "exposure": "VERIFIED_EXPOSURE_VIA_JSON",
+   "note": "Internal object itself not automatically user-visible; layer-order --json spreads r; normal text output omits stack."
+  }
+ ],
+ "summary": {
+  "total_chains": 19,
+  "cli_chains": 6,
+  "rest_chains": 4,
+  "mcp_chains": 3,
+  "ws_chains": 2,
+  "log_chains": 4,
+  "verified_exposure_chains": [
+   "CC-01",
+   "CC-02",
+   "CC-03",
+   "CC-05",
+   "CC-08",
+   "CC-19"
+  ],
+  "potential_exposure_chains": [
+   "CC-04",
+   "CC-06",
+   "CC-07",
+   "CC-09",
+   "CC-10",
+   "CC-11",
+   "CC-12",
+   "CC-13",
+   "CC-15",
+   "CC-18"
+  ],
+  "no_evidence_chains": [
+   "CC-14",
+   "CC-16",
+   "CC-17"
+  ]
+ }
+}

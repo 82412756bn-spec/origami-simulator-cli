@@ -1,0 +1,64 @@
+{
+ "phase": "M6-59-N/N4-rules",
+ "rule_catalog_version": "rule-catalog-v2",
+ "engine_version": "shadow-policy-engine-v2",
+ "rules": [
+  {
+   "rule_id": "V2-ADM-01",
+   "decision": "admit_candidate",
+   "condition": "all required core_BF+BI, premise valid, FaceHealth valid, exact positive-area, no ambiguous/eps/unresolved",
+   "approval": "approved_with_conditions"
+  },
+  {
+   "rule_id": "V2-REJ-01",
+   "decision": "reject",
+   "condition": "independent premise/structure invalid (structural label or premise_invalid without FaceHealth conflict)",
+   "approval": "approved_with_conditions"
+  },
+  {
+   "rule_id": "V2-REJ-02",
+   "decision": "reject",
+   "condition": "exact geometry non-positive independent of FaceHealth (health valid/absent)",
+   "approval": "approved_with_conditions"
+  },
+  {
+   "rule_id": "V2-QUA-01",
+   "decision": "quarantine",
+   "condition": "FaceHealth invalid (self-intersect/sliver/zero-area/collapsed/folded-area), including geometry derived/shared/ambiguous",
+   "approval": "approved_with_conditions"
+  },
+  {
+   "rule_id": "V2-REV-01",
+   "decision": "review_required",
+   "condition": "ambiguous/sampling-estimate/eps-sensitive with FaceHealth valid",
+   "approval": "approved_for_shadow_v2"
+  },
+  {
+   "rule_id": "V2-REV-02",
+   "decision": "review_required",
+   "condition": "strict-inside",
+   "approval": "approved_for_shadow_v2"
+  },
+  {
+   "rule_id": "V2-DEF-01",
+   "decision": "defer",
+   "condition": "V_topology_pending",
+   "approval": "approved_for_shadow_v2"
+  },
+  {
+   "rule_id": "V2-REV-99",
+   "decision": "review_required",
+   "condition": "fail-closed unknown label/missing provenance/no matching rule",
+   "approval": "approved_for_shadow_v2"
+  }
+ ],
+ "precedence": [
+  "reject_independent",
+  "defer_topology",
+  "quarantine_facehealth",
+  "reject_geometry_independent",
+  "review_ambiguous_or_eps",
+  "review_strict_inside",
+  "admit_candidate"
+ ]
+}

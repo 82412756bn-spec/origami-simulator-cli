@@ -1,0 +1,13 @@
+{
+ "phase": "M6-59-J/J1",
+ "version": "solver-coverage-contract-v1",
+ "statuses": {
+  "A_solved_under_admitted_constraints": "accepted constraint/triple subset has a satisfying assignment; blocked triples/constraints or unconstrained vars exist or coverage not complete",
+  "B_solved_with_complete_constraint_coverage": "A plus blocked_triples=0, blocked_constraints=0, unconstrained_vars=0; all confirmed-applicable constraints processed and no unresolved impacting correctness",
+  "C_contradiction_under_admitted_constraints": "accepted constraint/triple subset unsatisfiable (initial_assignment/solve conflict)",
+  "D_incomplete_due_to_blocked_constraints": "cannot decide due to unresolved blocked constraints / adapter guard / solver exception",
+  "E_complexity_exceeded": "budget exceeded; cannot give complete conclusion",
+  "F_no_constraints": "no constraints; subtype true_no_constraints vs all_constraints_blocked"
+ },
+ "rules": "A/B strict separation; never auto-upgrade A to B; no blocked triple silently skipped; unconstrained variables not counted as proven order"
+}

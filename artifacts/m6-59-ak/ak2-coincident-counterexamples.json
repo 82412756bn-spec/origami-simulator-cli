@@ -1,0 +1,658 @@
+{
+ "phase": "M6-59-AK/AK2",
+ "coincident_independent_clusters": 196,
+ "counterexample_status_counts": {
+  "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+  "multiple_distinct_intersection_events_coincident_unproven": 5
+ },
+ "disjoint_original_incidence_count": 0,
+ "shared_original_incidence_requiring_proof_count": 191,
+ "representative_counterexamples": [
+  {
+   "cluster": 7,
+   "finalP": 11318,
+   "endpoint_lines": [
+    5,
+    6,
+    69
+   ],
+   "endpoint_original_vertex_ids": [
+    6
+   ],
+   "intersection_line_pairs": [
+    [
+     69,
+     6
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "intersection_lines": [
+    5,
+    6,
+    69
+   ],
+   "shared_lines": [
+    5,
+    6,
+    69
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 10,
+   "finalP": 4113,
+   "endpoint_lines": [
+    8,
+    9,
+    63
+   ],
+   "endpoint_original_vertex_ids": [
+    8
+   ],
+   "intersection_line_pairs": [
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     63
+    ]
+   ],
+   "intersection_lines": [
+    8,
+    9,
+    63
+   ],
+   "shared_lines": [
+    8,
+    9,
+    63
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 12,
+   "finalP": 8673,
+   "endpoint_lines": [
+    10,
+    11,
+    59
+   ],
+   "endpoint_original_vertex_ids": [
+    10
+   ],
+   "intersection_line_pairs": [
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     59
+    ]
+   ],
+   "intersection_lines": [
+    10,
+    11,
+    59
+   ],
+   "shared_lines": [
+    10,
+    11,
+    59
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 14,
+   "finalP": 8667,
+   "endpoint_lines": [
+    12,
+    13,
+    55
+   ],
+   "endpoint_original_vertex_ids": [
+    12
+   ],
+   "intersection_line_pairs": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     55
+    ]
+   ],
+   "intersection_lines": [
+    12,
+    13,
+    55
+   ],
+   "shared_lines": [
+    12,
+    13,
+    55
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 17,
+   "finalP": 11332,
+   "endpoint_lines": [
+    15,
+    16,
+    49
+   ],
+   "endpoint_original_vertex_ids": [
+    15
+   ],
+   "intersection_line_pairs": [
+    [
+     15,
+     49
+    ],
+    [
+     49,
+     16
+    ]
+   ],
+   "intersection_lines": [
+    15,
+    16,
+    49
+   ],
+   "shared_lines": [
+    15,
+    16,
+    49
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 18,
+   "finalP": 11331,
+   "endpoint_lines": [
+    16,
+    17,
+    47
+   ],
+   "endpoint_original_vertex_ids": [
+    16
+   ],
+   "intersection_line_pairs": [
+    [
+     17,
+     47
+    ]
+   ],
+   "intersection_lines": [
+    17,
+    47
+   ],
+   "shared_lines": [
+    17,
+    47
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 22,
+   "finalP": 11310,
+   "endpoint_lines": [
+    20,
+    21,
+    41
+   ],
+   "endpoint_original_vertex_ids": [
+    28
+   ],
+   "intersection_line_pairs": [
+    [
+     19,
+     21
+    ],
+    [
+     21,
+     41
+    ]
+   ],
+   "intersection_lines": [
+    19,
+    21,
+    41
+   ],
+   "shared_lines": [
+    21,
+    41
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 24,
+   "finalP": 1459,
+   "endpoint_lines": [
+    22,
+    23
+   ],
+   "endpoint_original_vertex_ids": [
+    21
+   ],
+   "intersection_line_pairs": [
+    [
+     22,
+     23
+    ]
+   ],
+   "intersection_lines": [
+    22,
+    23
+   ],
+   "shared_lines": [
+    22,
+    23
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 26,
+   "finalP": 2008,
+   "endpoint_lines": [
+    24,
+    25,
+    34
+   ],
+   "endpoint_original_vertex_ids": [
+    22
+   ],
+   "intersection_line_pairs": [
+    [
+     25,
+     24
+    ],
+    [
+     34,
+     25
+    ]
+   ],
+   "intersection_lines": [
+    24,
+    25,
+    34
+   ],
+   "shared_lines": [
+    24,
+    25,
+    34
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 29,
+   "finalP": 11317,
+   "endpoint_lines": [
+    27,
+    28,
+    126,
+    127
+   ],
+   "endpoint_original_vertex_ids": [
+    414
+   ],
+   "intersection_line_pairs": [
+    [
+     126,
+     127
+    ],
+    [
+     127,
+     28
+    ]
+   ],
+   "intersection_lines": [
+    28,
+    126,
+    127
+   ],
+   "shared_lines": [
+    28,
+    126,
+    127
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 32,
+   "finalP": 3,
+   "endpoint_lines": [
+    33,
+    34,
+    119,
+    120
+   ],
+   "endpoint_original_vertex_ids": [
+    417
+   ],
+   "intersection_line_pairs": [
+    [
+     119,
+     120
+    ]
+   ],
+   "intersection_lines": [
+    119,
+    120
+   ],
+   "shared_lines": [
+    119,
+    120
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 35,
+   "finalP": 1452,
+   "endpoint_lines": [
+    39,
+    40,
+    184,
+    185
+   ],
+   "endpoint_original_vertex_ids": [
+    419
+   ],
+   "intersection_line_pairs": [
+    [
+     184,
+     40
+    ]
+   ],
+   "intersection_lines": [
+    40,
+    184
+   ],
+   "shared_lines": [
+    40,
+    184
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 36,
+   "finalP": 1943,
+   "endpoint_lines": [
+    39,
+    42
+   ],
+   "endpoint_original_vertex_ids": [
+    27
+   ],
+   "intersection_line_pairs": [
+    [
+     42,
+     39
+    ]
+   ],
+   "intersection_lines": [
+    39,
+    42
+   ],
+   "shared_lines": [
+    39,
+    42
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 37,
+   "finalP": 1174,
+   "endpoint_lines": [
+    40,
+    41,
+    113,
+    114
+   ],
+   "endpoint_original_vertex_ids": [
+    418
+   ],
+   "intersection_line_pairs": [
+    [
+     114,
+     113
+    ]
+   ],
+   "intersection_lines": [
+    113,
+    114
+   ],
+   "shared_lines": [
+    113,
+    114
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 40,
+   "finalP": 1938,
+   "endpoint_lines": [
+    45,
+    46,
+    177,
+    178
+   ],
+   "endpoint_original_vertex_ids": [
+    29
+   ],
+   "intersection_line_pairs": [
+    [
+     178,
+     46
+    ]
+   ],
+   "intersection_lines": [
+    46,
+    178
+   ],
+   "shared_lines": [
+    46,
+    178
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 41,
+   "finalP": 11153,
+   "endpoint_lines": [
+    45,
+    109,
+    110
+   ],
+   "endpoint_original_vertex_ids": [
+    421
+   ],
+   "intersection_line_pairs": [
+    [
+     110,
+     109
+    ],
+    [
+     45,
+     110
+    ]
+   ],
+   "intersection_lines": [
+    45,
+    109,
+    110
+   ],
+   "shared_lines": [
+    45,
+    109,
+    110
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 43,
+   "finalP": 8702,
+   "endpoint_lines": [
+    48,
+    50,
+    171,
+    172
+   ],
+   "endpoint_original_vertex_ids": [
+    30
+   ],
+   "intersection_line_pairs": [
+    [
+     171,
+     172
+    ]
+   ],
+   "intersection_lines": [
+    171,
+    172
+   ],
+   "shared_lines": [
+    171,
+    172
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 47,
+   "finalP": 11300,
+   "endpoint_lines": [
+    52,
+    53,
+    99,
+    100
+   ],
+   "endpoint_original_vertex_ids": [
+    424
+   ],
+   "intersection_line_pairs": [
+    [
+     52,
+     53
+    ]
+   ],
+   "intersection_lines": [
+    52,
+    53
+   ],
+   "shared_lines": [
+    52,
+    53
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 54,
+   "finalP": 2241,
+   "endpoint_lines": [
+    64,
+    65,
+    146,
+    147
+   ],
+   "endpoint_original_vertex_ids": [
+    429
+   ],
+   "intersection_line_pairs": [
+    [
+     146,
+     147
+    ],
+    [
+     65,
+     146
+    ]
+   ],
+   "intersection_lines": [
+    65,
+    146,
+    147
+   ],
+   "shared_lines": [
+    65,
+    146,
+    147
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  },
+  {
+   "cluster": 55,
+   "finalP": 8645,
+   "endpoint_lines": [
+    64,
+    67
+   ],
+   "endpoint_original_vertex_ids": [
+    34
+   ],
+   "intersection_line_pairs": [
+    [
+     64,
+     67
+    ]
+   ],
+   "intersection_lines": [
+    64,
+    67
+   ],
+   "shared_lines": [
+    64,
+    67
+   ],
+   "endpoint_vid_in_intersection_line_endpoints": true,
+   "disjoint_line_incidence": false,
+   "status": "shared_original_line_or_vertex_incidence_requires_topology_proof"
+  }
+ ],
+ "topology_argument": "Coincident geometry does not prove one topological vertex: 191 mixed clusters share line/vertex incidence but lack a topological vertex-incidence proof, and 5 intersection-only clusters aggregate distinct intersection events; no disjoint-original-incidence counterexample was found in this data set.",
+ "conclusion": "All 196 coincident independent-event clusters are not merge-eligible: 191 shared-incidence cases lack a topological incidence proof and 5 are multiple distinct intersection events; no disjoint-source counterexample is claimed."
+}

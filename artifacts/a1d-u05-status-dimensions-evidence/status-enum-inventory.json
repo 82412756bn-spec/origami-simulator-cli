@@ -1,0 +1,134 @@
+{
+ "phase": "A1D-U05-VERIFICATION",
+ "status": "DESIGN_ONLY_CANDIDATE_ENUMS",
+ "note": "Enum values are candidate design (A1-D/A1-E); none is frozen or implemented. Field placement and exact enums remain OPEN (A1D-U05).",
+ "dimensions": [
+  {
+   "dimension": "transport_status",
+   "candidate_enum": [
+    "ok",
+    "error",
+    "unknown"
+   ],
+   "source": [
+    "A1-D result-schema-delta",
+    "A1-E state-combination-matrix",
+    "A1-F state review"
+   ],
+   "status": "DESIGN_ONLY",
+   "owner_decision": "A1D-U05",
+   "current_adapter_mapping": "none",
+   "open_questions": [
+    "Does production code expose adapter delivery capability separately from protocol exchange?",
+    "Exact enum set ok/error/unknown needs decision; current example uses success/failure prose in review"
+   ],
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "dimension": "execution_status",
+   "candidate_enum": [
+    "not_started",
+    "running",
+    "completed",
+    "timed_out",
+    "cancelled",
+    "crashed",
+    "not_applicable"
+   ],
+   "source": [
+    "A1-D result-schema-delta",
+    "A1-E state-combination-matrix",
+    "A1-F conditions"
+   ],
+   "status": "DESIGN_ONLY",
+   "owner_decision": "A1D-U05/A1E-U04/GOAL",
+   "current_adapter_mapping": "none; CLI/REST/MCP use process exitCode; WS uses done/no done",
+   "open_questions": [
+    "not_applicable restricted to explicitly declared non-executing commands",
+    "running only live/session snapshots, not terminal one-shot CommandResult",
+    "exact enum naming/values need approval"
+   ],
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "dimension": "operation_status",
+   "candidate_enum": [
+    "ok",
+    "partial",
+    "failed"
+   ],
+   "source": [
+    "A1 original result status enum",
+    "A1-D result delta",
+    "A1-E state matrix",
+    "A1-E partial/error"
+   ],
+   "status": "DESIGN_ONLY",
+   "owner_decision": "A1D-U05/A1D-U07/A1E-U02",
+   "current_adapter_mapping": "none; CLI exitCode / REST ok+exitCode / MCP isError / WS done/error are legacy heuristics",
+   "open_questions": [
+    "status remains operation_status alias? A1D-U06",
+    "partial command-level business rule and error/diagnostics rule A1E-U02",
+    "REST legacy ok:true cannot be treated as operation ok"
+   ],
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "dimension": "status_alias",
+   "candidate_enum": [
+    "status",
+    "operation_status"
+   ],
+   "source": [
+    "A1-D result delta",
+    "A1-F CF-01/OC-05"
+   ],
+   "status": "DESIGN_ONLY",
+   "owner_decision": "A1D-U06",
+   "current_adapter_mapping": "none; current protocol responses have no normalized status field",
+   "open_questions": [
+    "keep status required + operation_status alias vs rename/deprecate",
+    "exact schema placement"
+   ],
+   "evidence_status": "DESIGN_ONLY"
+  }
+ ],
+ "legacy_protocol_status_concepts": [
+  {
+   "protocol": "CLI",
+   "concept": "exitCode 0/nonzero + stdout/stderr; deliver videoError sets exitCode=1 with retained artifacts",
+   "is_normalized_status": false,
+   "evidence": "src/index.js; src/commands/deliver.js:695-703,918-928"
+  },
+  {
+   "protocol": "REST",
+   "concept": "HTTP status + ok:true + exitCode; 200+ok:true+nonzero; spawn error exitCode -1",
+   "is_normalized_status": false,
+   "evidence": "src/api/server.js:271-305,395-420"
+  },
+  {
+   "protocol": "MCP",
+   "concept": "JSON-RPC error / content text {stdout,stderr,exitCode} / isError=(exitCode!==0)",
+   "is_normalized_status": false,
+   "evidence": "src/mcp/server.js:271-285,315-370"
+  },
+  {
+   "protocol": "WS",
+   "concept": "ack/frame/done/error; done=frame loop complete; error has message only",
+   "is_normalized_status": false,
+   "evidence": "src/api/ws-fold.js:13-20,53-150"
+  }
+ ],
+ "summary": {
+  "dimensions": 4,
+  "all_candidate_only": true,
+  "no_current_adapter_emits_normalized_status": true,
+  "unresolved_owner_decisions": [
+   "A1D-U05",
+   "A1D-U06",
+   "A1D-U07",
+   "A1E-U02",
+   "A1E-U04"
+  ]
+ }
+}

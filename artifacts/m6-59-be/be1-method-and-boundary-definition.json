@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-BE/BE1",
+ "population": "22 identity nodes / 9 components / 8 P identities",
+ "boundary_signature": "For each identity mapping to final P: incident SP indices, SE line ids, SF (SP:face) pairs, faces, cells via FC; plus deterministic cross-check counts.",
+ "role_transition": "Per identity sorted event role sequence S/Z; count role switches and both-role status.",
+ "pair_direction": "Per unordered identity pair: events with lower-id survivor vs higher-id survivor direction counts; mixed_direction if both directions occur.",
+ "no_merge_policy": "Boundary signatures are compared only; identities are never merged."
+}

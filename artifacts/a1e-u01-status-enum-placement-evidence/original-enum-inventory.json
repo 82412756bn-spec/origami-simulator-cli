@@ -1,0 +1,130 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "DESIGN_ONLY_SOURCE_ENUM_AUDIT",
+ "note": "All enum values are design candidates from A1-D/A1-E, not implemented/approved. Missing entry/exit conditions are not filled by inference.",
+ "source_artifacts": [
+  "artifacts/a1-command-contract-reconciliation/result-schema-delta.json",
+  "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+  "artifacts/a1-command-contract-supplement/result-contract-invariants.md"
+ ],
+ "dimensions": [
+  {
+   "field": "transport_status",
+   "candidate_values": [
+    "ok",
+    "error",
+    "unknown"
+   ],
+   "original_definition": {
+    "ok": "protocol exchange/response completed",
+    "error": "protocol exchange failed",
+    "unknown": "transport state cannot be determined"
+   },
+   "entry_exit_definitions": {
+    "ok": "protocol exchange/response completed; boundary vs adapter delivery capability not fixed (A1-F CF-04)",
+    "error": "protocol exchange failed; exact rejection/error mapping not fixed",
+    "unknown": "transport state cannot be determined; no entry/exit or resolution rule defined in candidates"
+   },
+   "missing_or_ambiguous": [
+    "unknown resolution rule absent",
+    "transport exchange vs adapter delivery boundary unresolved",
+    "no connection-timeout/cancel transport value defined"
+   ],
+   "enum_status": "PARTIAL_DESIGN_DEFINITION"
+  },
+  {
+   "field": "execution_status",
+   "candidate_values": [
+    "not_started",
+    "running",
+    "completed",
+    "timed_out",
+    "cancelled",
+    "crashed",
+    "not_applicable"
+   ],
+   "original_definition": {
+    "not_started": "execution not started",
+    "running": "execution still running/live",
+    "completed": "execution finished",
+    "timed_out": "execution timed out",
+    "cancelled": "execution cancelled",
+    "crashed": "execution crashed",
+    "not_applicable": "command has no execution lifecycle"
+   },
+   "entry_exit_definitions": {
+    "not_started": "execution not started",
+    "running": "execution still running/live",
+    "completed": "execution finished",
+    "timed_out": "execution timed out",
+    "cancelled": "execution cancelled",
+    "crashed": "execution crashed",
+    "not_applicable": "command has no execution lifecycle"
+   },
+   "missing_or_ambiguous": [
+    "running restricted to live/session; terminal one-shot exclusion is a review condition",
+    "not_applicable command-class registry absent",
+    "mapping of timeout/cancelled/crashed from CLI/REST/MCP/WS not implemented/verified",
+    "not_started pre-execution vs protocol rejection boundary condition"
+   ],
+   "enum_status": "PARTIAL_DESIGN_DEFINITION"
+  },
+  {
+   "field": "operation_status",
+   "candidate_values": [
+    "ok",
+    "partial",
+    "failed"
+   ],
+   "original_definition": {
+    "ok": "business operation fully satisfied",
+    "partial": "business-defined partial outcome",
+    "failed": "business operation failed"
+   },
+   "entry_exit_definitions": {
+    "ok": "all business-required steps/artifacts satisfied (per-command contract absent)",
+    "partial": "business-defined partial outcome; per-command partial rules pending A1D-U07; partial/error rule pending A1E-U02",
+    "failed": "business operation failed; artifact role/requiredness not fully established"
+   },
+   "missing_or_ambiguous": [
+    "partial depends on A1D-U07 and A1E-U02",
+    "artifact primary/optional contract absent",
+    "status alias relation pending A1D-U06"
+   ],
+   "enum_status": "PARTIAL_DESIGN_DEFINITION"
+  },
+  {
+   "field": "status (legacy candidate)",
+   "candidate_values": [
+    "ok",
+    "partial",
+    "failed"
+   ],
+   "original_definition": "A1 original Result.status enum; A1-E maps it semantically to operation_status; alias/rename pending A1D-U06",
+   "entry_exit_definitions": {
+    "ok": "candidate; ok===status===ok invariant design-only",
+    "partial": "candidate; business-defined",
+    "failed": "candidate"
+   },
+   "missing_or_ambiguous": [
+    "status/operation_status alias policy OPEN A1D-U06",
+    "no normalized CommandResult.status in source"
+   ],
+   "enum_status": "DESIGN_ONLY_ALIAS_PENDING"
+  }
+ ],
+ "unchanged_design_definitions": {
+  "a1c_partial_error": "A1-C blanket rule error != null iff status != ok (historical; A1-E revised candidate pending A1E-U02)",
+  "a1e_partial_error": "A1-E revised candidate: ok=>error null; failed=>error non-null; partial may have null error with localized diagnostic or non-null primary failure",
+  "three_dimension_principle": "supported as design principle in A1-F/A1-D-U05; exact field placement/enums not frozen",
+  "a1d_u01_version_status": "OPEN/DEFER; version negotiation unresolved"
+ },
+ "summary": {
+  "dimensions": 4,
+  "total_candidate_values": 16,
+  "fully_defined_enum_dimensions": 0,
+  "partial_design_definition_dimensions": 3,
+  "alias_pending_dimensions": 1,
+  "no_approved_enum_table": true
+ }
+}

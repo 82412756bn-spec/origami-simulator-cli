@@ -1,0 +1,217 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "READ_ONLY_ENUM_COMPLETENESS_AUDIT",
+ "source_matrix": "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+ "matrix_integrity": {
+  "status_values": {
+   "transport_status": [
+    "ok",
+    "error",
+    "unknown"
+   ],
+   "execution_status": [
+    "not_started",
+    "running",
+    "completed",
+    "timed_out",
+    "cancelled",
+    "crashed",
+    "not_applicable"
+   ],
+   "operation_status": [
+    "ok",
+    "partial",
+    "failed"
+   ]
+  },
+  "total_combinations_expected": 63,
+  "matrix_rows": 63,
+  "matrix_complete": true,
+  "classification_counts": {
+   "INVALID": 20,
+   "VALID": 8,
+   "CONDITIONAL": 28,
+   "NOT_APPLICABLE": 7
+  }
+ },
+ "enum_audits": [
+  {
+   "dimension": "transport_status",
+   "values": [
+    {
+     "value": "ok",
+     "defined_semantics": "protocol exchange/response completed",
+     "entry_condition": "protocol response/response frame completed",
+     "exit_condition": "terminal result; boundary vs adapter delivery unresolved",
+     "overlap_or_gap": "adapter delivery capability vs protocol exchange boundary unresolved (A1-F CF-04)",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "error",
+     "defined_semantics": "protocol exchange failed",
+     "entry_condition": "connection/request/response failure",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "no exact mapping for REST 400/404/500 vs connection failure; execution completed with transport error conditional only",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "unknown",
+     "defined_semantics": "transport state cannot be determined",
+     "entry_condition": "NOT_DEFINED",
+     "exit_condition": "NOT_DEFINED; requires reconciliation",
+     "overlap_or_gap": "no event/transition or resolution path defined",
+     "evidence_status": "UNVERIFIED"
+    }
+   ]
+  },
+  {
+   "dimension": "execution_status",
+   "values": [
+    {
+     "value": "not_started",
+     "defined_semantics": "execution not started",
+     "entry_condition": "task not created/pre-exec rejection",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "distinction from protocol rejection must be explicit",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "running",
+     "defined_semantics": "execution running/live",
+     "entry_condition": "live/session progress model",
+     "exit_condition": "not terminal for one-shot CommandResult",
+     "overlap_or_gap": "must not be terminal one-shot result; session contract absent",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "completed",
+     "defined_semantics": "execution finished",
+     "entry_condition": "process/task finished",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "may pair with operation ok/partial/failed",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "timed_out",
+     "defined_semantics": "execution timed out",
+     "entry_condition": "timeout policy/executor event",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "timeout policy/caps OPEN A1D-U03; adapter mapping unverified",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "cancelled",
+     "defined_semantics": "execution cancelled",
+     "entry_condition": "protocol cancellation/local signal",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "per-protocol cancellation mechanisms OPEN A1D-U04",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "crashed",
+     "defined_semantics": "execution crashed",
+     "entry_condition": "process/worker crash",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "crash detection/signal mapping not implemented; no runtime test",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "not_applicable",
+     "defined_semantics": "no execution lifecycle",
+     "entry_condition": "explicitly declared non-executing command class",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "command-class registry absent; cannot be generic bypass",
+     "evidence_status": "DESIGN_ONLY"
+    }
+   ]
+  },
+  {
+   "dimension": "operation_status",
+   "values": [
+    {
+     "value": "ok",
+     "defined_semantics": "business operation fully satisfied",
+     "entry_condition": "all command-required steps/artifacts complete",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "per-command required artifact contract absent (U07)",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "partial",
+     "defined_semantics": "business-defined partial outcome",
+     "entry_condition": "command contract allows partial + usable result + incomplete/failed step",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "depends A1D-U07 and A1E-U02; VERIFIED partial business path = 0; no structured diagnostics",
+     "evidence_status": "DESIGN_ONLY"
+    },
+    {
+     "value": "failed",
+     "defined_semantics": "business operation failed",
+     "entry_condition": "primary business operation not complete",
+     "exit_condition": "terminal",
+     "overlap_or_gap": "artifact role/FAIL+artifacts conflict unresolved; no per-command success contract",
+     "evidence_status": "DESIGN_ONLY"
+    }
+   ]
+  }
+ ],
+ "completeness_findings": [
+  {
+   "id": "EC-01",
+   "finding": "63 matrix combinations are structurally complete, but structural completeness is not enum semantic completeness.",
+   "severity": "info",
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "id": "EC-02",
+   "finding": "transport_status unknown has no entry/exit/resolution rule; transport_status ok/error boundary (exchange vs adapter delivery) unresolved.",
+   "severity": "high",
+   "evidence_status": "UNVERIFIED"
+  },
+  {
+   "id": "EC-03",
+   "finding": "execution_status not_applicable requires declared command-class registry; running requires session/live model; timeout/cancel/crash mappings are not implemented/verified.",
+   "severity": "high",
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "id": "EC-04",
+   "finding": "operation_status partial depends on per-command business rules (U07) and partial/error invariant (U02); zero verified partial business paths exist.",
+   "severity": "high",
+   "evidence_status": "UNVERIFIED"
+  },
+  {
+   "id": "EC-05",
+   "finding": "status and operation_status are two possible authority fields; alias/rename policy remains OPEN (U06).",
+   "severity": "medium",
+   "evidence_status": "DESIGN_ONLY"
+  },
+  {
+   "id": "EC-06",
+   "finding": "No enum value is fully approved/frozen; all are candidates.",
+   "severity": "info",
+   "evidence_status": "DESIGN_ONLY"
+  }
+ ],
+ "summary": {
+  "dimensions_audited": 3,
+  "enum_values_audited": 13,
+  "fully_defined_enum_values": 0,
+  "values_with_missing_or_unverified_semantics": [
+   "transport_status.unknown",
+   "transport_status.boundary",
+   "execution_status.not_started",
+   "execution_status.running",
+   "execution_status.timed_out",
+   "execution_status.cancelled",
+   "execution_status.crashed",
+   "execution_status.not_applicable",
+   "operation_status.ok",
+   "operation_status.partial",
+   "operation_status.failed"
+  ],
+  "matrix_can_generate_all_combos": true,
+  "enum_completeness_approved": false,
+  "conclusion": "Matrix is structurally complete but enum semantics/placement are not sufficiently defined; DEFER."
+ }
+}

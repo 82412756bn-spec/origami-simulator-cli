@@ -1,0 +1,69 @@
+{
+ "phase": "A1",
+ "status": "DESIGN_ONLY_PROPOSED",
+ "risks": [
+  {
+   "risk_id": "A1-RISK-01",
+   "severity": "high",
+   "risk": "Changing CLI behavior/output breaks existing users/automation",
+   "current": "49 commands, mixed human text and 26 --json option declarations; pipeline/deliver use exit codes",
+   "mitigation": "internal contract wraps existing commands; preserve stdout/stderr/JSON/exit code by default; version normalized output opt-in only",
+   "compatibility_requirement": "all existing CLI commands and exit-code semantics unchanged",
+   "approval_needed": "explicit approval before any CLI output migration"
+  },
+  {
+   "risk_id": "A1-RISK-02",
+   "severity": "high",
+   "risk": "REST/MCP subprocess wrapping hides semantic errors and duplicates protocol logic",
+   "current": "REST/MCP spawn CLI and parse stdout/stderr/exitCode",
+   "mitigation": "define normalized internal command request/result/error contract; adapters call a shared application layer in a later authorized phase",
+   "compatibility_requirement": "existing routes/tools/responses remain valid in compatibility mode",
+   "approval_needed": "application layer design/implementation approval"
+  },
+  {
+   "risk_id": "A1-RISK-03",
+   "severity": "medium",
+   "risk": "REST command/status inconsistencies become part of normalized contract",
+   "current": "completed CLI nonzero exit returns HTTP 200 ok:true/exitCode; dieline-export/dieline-parse listed in FILE_OUTPUT_COMMANDS but absent from COMMAND_FLAGS",
+   "mitigation": "explicit legacy-to-normalized mapping table; do not silently change status codes; verify reachable command list before future expansion",
+   "compatibility_requirement": "no silent REST wire behavior change in 1.0-draft; document known gap",
+   "approval_needed": "API version and compatibility policy"
+  },
+  {
+   "risk_id": "A1-RISK-04",
+   "severity": "medium",
+   "risk": "WebSocket streaming forced into one-shot result would break protocol/latency semantics",
+   "current": "WS streams ack/frame/done/error; direct FoldSimulator/SpringMassSolver dependency",
+   "mitigation": "define separate streaming session/event contract; keep one-shot CommandResult for non-streaming; preserve current message types during transition",
+   "compatibility_requirement": "WS message types/fields preserved in A1 transition",
+   "approval_needed": "future WS protocol version approval"
+  },
+  {
+   "risk_id": "A1-RISK-05",
+   "severity": "medium",
+   "risk": "Command-specific options/positional inputs are heterogeneous; generic schema may lose validation precision",
+   "current": "49 commands with varied flags/subcommands, aliases summary/visualize/validate, cp/dieline/template subcommands",
+   "mitigation": "per-command schema registry referenced by request/result schemas; do not collapse all command-specific fields into untyped free-form object in final design",
+   "compatibility_requirement": "existing option names/aliases remain valid",
+   "approval_needed": "per-command schema ownership and validation owner"
+  },
+  {
+   "risk_id": "A1-RISK-06",
+   "severity": "medium",
+   "risk": "Adapter expansion/error taxonomy change may misclassify domain failures vs dependency failures",
+   "current": "no shared error codes; messages/exit codes are the only signal",
+   "mitigation": "map E_EXECUTION vs E_DEPENDENCY explicitly; keep diagnostics separate from error; partial status for retained outputs",
+   "compatibility_requirement": "unknown failures remain non-success and include legacy detail",
+   "approval_needed": "error taxonomy adoption"
+  },
+  {
+   "risk_id": "A1-RISK-07",
+   "severity": "low",
+   "risk": "Design drifts into implementing dirs/code before approval",
+   "current": "all proposals are conceptual; src/input/src/output/src/adapters remain absent/empty",
+   "mitigation": "A1 is documents/schemas only; no directory creation/no code migration",
+   "compatibility_requirement": "no src/docs/frozen/BU changes",
+   "approval_needed": "separate implementation authorization"
+  }
+ ]
+}

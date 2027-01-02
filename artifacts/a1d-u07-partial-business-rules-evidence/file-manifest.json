@@ -1,0 +1,61 @@
+{
+ "directory": "artifacts/a1d-u07-partial-business-rules-evidence/",
+ "files": [
+  {
+   "file": "artifact-role-inventory.json",
+   "sha256": "288e0bdb4866695be06550402b9c775ed48b4eaa1575af31f77293638c8381ba",
+   "bytes": 8895
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "6eedb80be08731e2a361cf14c4574258df2e9f76df4024225ddf4c73c2cadf83",
+   "bytes": 707
+  },
+  {
+   "file": "build-a1d-u07.js",
+   "sha256": "8a2feb7f7685319be0901239f94f8a9583ade67c702ef48fb009ab833f211ff8",
+   "bytes": 45842
+  },
+  {
+   "file": "candidate-rule-comparison.json",
+   "sha256": "7fc94d78524793535bafac44b8071f9e62ad8696faa41be3c288813ce20c6923",
+   "bytes": 2354
+  },
+  {
+   "file": "command-business-inventory.json",
+   "sha256": "93762e045919414cb99bccc3a5cf411cf006314a246e136be14b81ccd3b541f1",
+   "bytes": 36534
+  },
+  {
+   "file": "composite-command-propagation-audit.json",
+   "sha256": "8a054b24e059af820231d061d6c7466fd40e0209de44cfc79870bc3beda75e02",
+   "bytes": 2994
+  },
+  {
+   "file": "counterexamples-and-gaps.md",
+   "sha256": "95c4d5db7b5ac241ae4487ae93b3cf714d6dd9b1406aa9714de8ed83b5aef077",
+   "bytes": 2610
+  },
+  {
+   "file": "dependency-consistency-audit.json",
+   "sha256": "4a2a198432999c48f2acad083a248f44e65f796881fd0c9ad5379d2c32750e48",
+   "bytes": 3287
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "sha256": "7abdd2e6ce8f64319f142cbaaa880cd2109d03fb857bf684a325de4d5552105c",
+   "bytes": 2986
+  },
+  {
+   "file": "partial-completion-matrix.json",
+   "sha256": "b30adb5e47c8f475a1e156af53e3e009f51ff7d9285af51f96517707e3a34ca8",
+   "bytes": 6127
+  },
+  {
+   "file": "validation-summary.json",
+   "sha256": "f7f56e46f0fcb59a9b38a51bce3fd2debdb6f5c90271bfb897944a6a37639773",
+   "bytes": 2221
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

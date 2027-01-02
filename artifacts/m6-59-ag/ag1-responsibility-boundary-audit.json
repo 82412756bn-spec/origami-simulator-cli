@@ -1,0 +1,35 @@
+{
+ "phase": "M6-59-AG/AG1",
+ "current_conflation": [
+  {
+   "responsibility": "AVL/Q key ordering",
+   "current_mechanism": "point_comp eps-lexicographic comparator",
+   "problem": "comparator equality is not transitive; ordering depends on epsilon box chain and insertion path"
+  },
+  {
+   "responsibility": "geometric merge / equivalence",
+   "current_mechanism": "AVL insert returns existing node when point_comp(a,b)==0",
+   "problem": "geometric equivalence is implicit in comparator equality; no separate equivalence relation/provenance checks"
+  },
+  {
+   "responsibility": "representative selection",
+   "current_mechanism": "first node encountered on AVL search path remains survivor",
+   "problem": "survivor depends on Q insertion and tree shape; coordinates downstream use survivor"
+  }
+ ],
+ "observed_evidence": {
+  "af_non_transitive_merge_events": 86,
+  "af_survivor_in_final_P_events": 33,
+  "af_downstream_used_survivors": 5,
+  "af_downstream_unique_SP": 19,
+  "af_downstream_unique_faces": 20,
+  "formal_point_comp_nontransitive": true
+ },
+ "separation_requirement": [
+  "ordering relation must be a strict total order on canonical point identity independent of geometric tolerance",
+  "geometric merge relation must be explicit, symmetric-transitive or ambiguity-flagged, and cannot be encoded as comparator==0",
+  "representative selection must be deterministic/provenance-based and independent of Q insertion order/tree shape",
+  "all three responsibilities must be separately testable and provenance-auditable"
+ ],
+ "conclusion": "Current point_comp conflates ordering, geometric equivalence and representative selection. AF operational evidence shows the three responsibilities cannot be repaired by a tie-break alone."
+}

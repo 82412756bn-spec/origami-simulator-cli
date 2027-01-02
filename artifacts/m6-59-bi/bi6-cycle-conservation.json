@@ -1,0 +1,380 @@
+{
+ "phase": "M6-59-BI/BI6",
+ "per_P": [
+  {
+   "identity": 50,
+   "P": 8712,
+   "incident_SP_count": 3,
+   "CP_wedge_count": 3,
+   "cycle_vertex_count": 3,
+   "total_edge_reference_count": 6,
+   "incoming_edge_reference_count": 3,
+   "outgoing_edge_reference_count": 3,
+   "unique_SP_count": 3,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 3
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 17404,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17403,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17399,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 682,
+   "P": 8711,
+   "incident_SP_count": 7,
+   "CP_wedge_count": 7,
+   "cycle_vertex_count": 7,
+   "total_edge_reference_count": 14,
+   "incoming_edge_reference_count": 7,
+   "outgoing_edge_reference_count": 7,
+   "unique_SP_count": 7,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 7
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 17403,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17366,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17378,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17370,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17372,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17376,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 17374,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 602,
+   "P": 1959,
+   "incident_SP_count": 3,
+   "CP_wedge_count": 3,
+   "cycle_vertex_count": 3,
+   "total_edge_reference_count": 6,
+   "incoming_edge_reference_count": 3,
+   "outgoing_edge_reference_count": 3,
+   "unique_SP_count": 3,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 3
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 3958,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 3952,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 3951,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 427,
+   "P": 6372,
+   "incident_SP_count": 4,
+   "CP_wedge_count": 4,
+   "cycle_vertex_count": 4,
+   "total_edge_reference_count": 8,
+   "incoming_edge_reference_count": 4,
+   "outgoing_edge_reference_count": 4,
+   "unique_SP_count": 4,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 4
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 12711,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 12741,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 12738,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 12740,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 62,
+   "P": 11182,
+   "incident_SP_count": 2,
+   "CP_wedge_count": 2,
+   "cycle_vertex_count": 2,
+   "total_edge_reference_count": 4,
+   "incoming_edge_reference_count": 2,
+   "outgoing_edge_reference_count": 2,
+   "unique_SP_count": 2,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 2
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 22225,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22226,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 7628,
+   "P": 11181,
+   "incident_SP_count": 3,
+   "CP_wedge_count": 3,
+   "cycle_vertex_count": 3,
+   "total_edge_reference_count": 6,
+   "incoming_edge_reference_count": 3,
+   "outgoing_edge_reference_count": 3,
+   "unique_SP_count": 3,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 3
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 22224,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22225,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22222,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 3836,
+   "P": 11308,
+   "incident_SP_count": 3,
+   "CP_wedge_count": 3,
+   "cycle_vertex_count": 3,
+   "total_edge_reference_count": 6,
+   "incoming_edge_reference_count": 3,
+   "outgoing_edge_reference_count": 3,
+   "unique_SP_count": 3,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 3
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 22459,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22453,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22452,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  },
+  {
+   "identity": 97,
+   "P": 11165,
+   "incident_SP_count": 4,
+   "CP_wedge_count": 4,
+   "cycle_vertex_count": 4,
+   "total_edge_reference_count": 8,
+   "incoming_edge_reference_count": 4,
+   "outgoing_edge_reference_count": 4,
+   "unique_SP_count": 4,
+   "wedge_equals_cycle_length": true,
+   "anomaly_counts": {
+    "EXPECTED_TWO_WEDGE_REFERENCES": 4
+   },
+   "per_sp_degrees": [
+    {
+     "sp_id": 21573,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22195,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22188,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    },
+    {
+     "sp_id": 22194,
+     "total_refs": 2,
+     "wedge_count": 2,
+     "cell_count": 2,
+     "incoming": 1,
+     "outgoing": 1
+    }
+   ]
+  }
+ ],
+ "all_expected_two_wedge_references": true,
+ "observed_anomaly_classes": [
+  "EXPECTED_TWO_WEDGE_REFERENCES"
+ ],
+ "missing_edge_or_direction_break_count": 0,
+ "duplicate_cell_occurrence_count": 0,
+ "conclusions": "All 29 (P identity,SP) groups have exactly 2 edge references in 2 distinct wedges and 2 distinct cells, one incoming and one outgoing; 8/8 P cycles have wedge count == cycle length, unique SP count == incident SP count, and no direction/cell anomaly. Both endpoints of the two cross-P shared SPs (17403 and 22225) show the same 2-reference pattern (2+2=4 global)."
+}

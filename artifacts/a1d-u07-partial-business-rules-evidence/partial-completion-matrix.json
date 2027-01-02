@@ -1,0 +1,140 @@
+{
+ "phase": "A1D-U07-VERIFICATION",
+ "status": "READ_ONLY_PARTIAL_COMPLETION_AUDIT",
+ "definitions": {
+  "complete": "All business-required steps/artifacts satisfy the command contract.",
+  "partial_candidate": "Business result exists but at least one requested/required sub-operation incomplete; requires per-command primary/optional rule to confirm.",
+  "failed": "Primary operation not complete; may still retain diagnostic/intermediate artifacts.",
+  "unverified": "No per-command business contract or runtime proof."
+ },
+ "cases": [
+  {
+   "id": "PC-01",
+   "command": "deliver",
+   "scenario": "deliver --video: non-video artifacts generated; video fails; exitCode=1; report.videoError string",
+   "business_result_candidate": "PARTIAL_CANDIDATE_UNVERIFIED_OPTIONAL_VS_PRIMARY",
+   "artifacts_observed": "animation/steps/stepsMd/preview exist; video absent",
+   "exit_or_signal": "CLI exitCode=1; REST would wrap 200 ok:true+exit1; MCP isError true",
+   "partial_path_verified": false,
+   "reason": "No per-command declaration whether video is optional or required primary; no structured error/diagnostics; source shows artifacts retained.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-02",
+   "command": "pipeline",
+   "scenario": "pipeline --video: deliver internal videoError may be lost; deliverOk ignores video; possible verdict PASS/exit0 while video absent",
+   "business_result_candidate": "SUBCOMMAND_FAILURE_LOST_UNVERIFIED",
+   "artifacts_observed": "non-video artifacts exist; video absent",
+   "exit_or_signal": "exitCode 0 if all gates PASS (else 1)",
+   "partial_path_verified": false,
+   "reason": "Source path does not propagate deliver.videoError into pipeline report; business impact depends on per-command contract.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-03",
+   "command": "pipeline",
+   "scenario": "validation gate FAIL while deliver artifacts are generated/returned",
+   "business_result_candidate": "OVERALL_FAILURE_WITH_ARTIFACTS_UNRESOLVED",
+   "artifacts_observed": "artifacts non-null from deliver",
+   "exit_or_signal": "verdict FAIL, exitCode=1",
+   "partial_path_verified": false,
+   "reason": "Artifacts may be primary or intermediate/diagnostic; A1-E failed/no-usable-artifact wording vs source-visible artifacts is UNRESOLVED, not automatically a contradiction.",
+   "evidence_status": "UNRESOLVED_SEMANTIC_CONFLICT"
+  },
+  {
+   "id": "PC-04",
+   "command": "deliver",
+   "scenario": "validation report informational failCount/error; non-video deliverables written; exit usually 0",
+   "business_result_candidate": "COMPLETE_WITH_INFORMATIONAL_DIAGNOSTIC",
+   "artifacts_observed": "primary candidate artifacts present",
+   "exit_or_signal": "exitCode 0 unless videoError",
+   "partial_path_verified": false,
+   "reason": "Validation is explicitly informational—not a gate; warning is not error/failure.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-05",
+   "command": "generate",
+   "scenario": "verification criteria A-F fail/warn; .fold/.svg written; no criteria-based exitCode",
+   "business_result_candidate": "COMPLETE_WITH_WARNING_DIAGNOSTIC",
+   "artifacts_observed": "fold/svg written",
+   "exit_or_signal": "exitCode 0 (no criteria exit observed)",
+   "partial_path_verified": false,
+   "reason": "Warnings are display-only; no structured warning/error status.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-06",
+   "command": "remote-verify",
+   "scenario": "verification ok=false but screenshot captured",
+   "business_result_candidate": "FAILED_WITH_DIAGNOSTIC_ARTIFACT",
+   "artifacts_observed": "screenshot optional diagnostic exists",
+   "exit_or_signal": "result.ok=false, exitCode=1",
+   "partial_path_verified": false,
+   "reason": "Diagnostic artifact is not business partial completion.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-07",
+   "command": "batch-analyze",
+   "scenario": "some files/checks fail; JUnit XML written before exit1",
+   "business_result_candidate": "FAILED_WITH_DIAGNOSTIC_REPORT",
+   "artifacts_observed": "JUnit report includes failures",
+   "exit_or_signal": "exitCode 1 if totalFailures>0",
+   "partial_path_verified": false,
+   "reason": "Diagnostic/CI report retained on failed batch; not partial business success.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-08",
+   "command": "import",
+   "scenario": "importCreaseFile fails/input missing",
+   "business_result_candidate": "FAILED_NO_PRIMARY_ARTIFACT",
+   "artifacts_observed": "none written before ok",
+   "exit_or_signal": "throw/process.exit(1)",
+   "partial_path_verified": false,
+   "reason": "Output written only after success; failure path exits.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-09",
+   "command": "cp",
+   "scenario": "edit/finalize failure",
+   "business_result_candidate": "FAILED_NO_PRIMARY_ARTIFACT",
+   "artifacts_observed": "none written before successful finalize",
+   "exit_or_signal": "throw/process.exit(1)",
+   "partial_path_verified": false,
+   "reason": "Subcommand failure throws; no partial output path observed.",
+   "evidence_status": "VERIFIED"
+  },
+  {
+   "id": "PC-10",
+   "command": "layer-order",
+   "scenario": "DEFOX solve fails after fallback/search attempts",
+   "business_result_candidate": "FAILED_NO_OUTPUT_ARTIFACT",
+   "artifacts_observed": "output only written if r.ok; fallback diagnostics in JSON report only",
+   "exit_or_signal": "exitCode=1",
+   "partial_path_verified": false,
+   "reason": "No partial file output; fallback attempts are report fields.",
+   "evidence_status": "VERIFIED"
+  }
+ ],
+ "summary": {
+  "total_cases": 10,
+  "verified_partial_business_path_commands": [],
+  "candidate_partial_source_path_commands": [
+   "deliver",
+   "pipeline"
+  ],
+  "verified_partial_business_path_count": 0,
+  "verified_failed_with_artifacts_cases": [
+   "PC-03",
+   "PC-06",
+   "PC-07"
+  ],
+  "unresolved_semantic_conflict_cases": [
+   "PC-03"
+  ],
+  "note": "Source shows artifact-retention/nonzero cases but no command has a verified partial business contract; artifact role ambiguity and diagnostics propagation must be resolved."
+ }
+}

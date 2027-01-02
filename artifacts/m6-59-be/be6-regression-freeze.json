@@ -1,0 +1,102 @@
+{
+ "phase": "M6-59-BE/BE6",
+ "identities": 22,
+ "boundary_present": 8,
+ "boundary_missing": 14,
+ "both_role_identities": 5,
+ "mixed_pairs": 2,
+ "component_statuses": [
+  {
+   "component": 1,
+   "class": "MIXED_PROVENANCE_CLUSTERS",
+   "p_present": 2,
+   "p_missing": 2,
+   "status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 2,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 3,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 3,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 4,
+   "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "p_present": 2,
+   "p_missing": 0,
+   "status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 5,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 1,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 6,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 7,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 8,
+   "class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_present": 0,
+   "p_missing": 2,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 9,
+   "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_present": 1,
+   "p_missing": 1,
+   "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  }
+ ],
+ "approval_status": "BOUNDARY_SIGNATURES_8_IDENTITIES_ROLE_TRANSITIONS_5_PAIR_DIRECTIONS_2_MIXED_UNRESOLVED_4_REMAIN_NO_PRODUCTION_FIX_APPROVED",
+ "no_production_changes": true,
+ "preserved_149": 149,
+ "r4_real_overlap": 20,
+ "r4_real_preserved": 20,
+ "r4_noise": 8,
+ "r4_noise_false_positive": 0,
+ "v_unresolved_identity_count": 144,
+ "v_unresolved_all_preserved": true,
+ "topology_pending_retained": 2,
+ "original_8_conflicts": 8,
+ "x_20_conflicts": 20,
+ "y_model_B_extra_4": 4,
+ "consistent_faces": 301,
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "p3_total": 94571,
+ "p3_decision_counts": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p3_decisions_unchanged": true,
+ "G_to_BD_hashes_unchanged": true,
+ "frozen_evidence_files_unchanged": true,
+ "v2_hash_unchanged": true,
+ "src_clean": true
+}

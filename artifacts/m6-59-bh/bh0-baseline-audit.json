@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-BH/BH0",
+ "bg_baseline": {
+  "bg3_rows": 12,
+  "bg3_unique_sp_face_pairs": 6,
+  "all_two_contributors_distinct": true,
+  "bg4_rows": 8,
+  "bg4_occurrences_total": 29,
+  "all_bg4_match_bf": true,
+  "all_bg4_single_cycle": true
+ },
+ "invariant_reconciliation": {
+  "bf_total": 16,
+  "bf_passed": 16,
+  "bg_total": 15,
+  "bg_passed": 15,
+  "bf_names": [
+   "core_BF=132437",
+   "pending=72",
+   "quarantine=68908",
+   "G..BE frozen hashes unchanged",
+   "frozen evidence files unchanged",
+   "v2 hash unchanged",
+   "P3 decisions unchanged",
+   "O3 diff unchanged",
+   "production src clean",
+   "BF signature counts match 8/8",
+   "BF ordered boundary 8/8 from CP",
+   "BF SF multiplicity caveat12",
+   "BF unresolved4 remain / no equivalence / no fix",
+   "149/R4 preserved",
+   "V144/pending2 preserved",
+   "tests pass"
+  ],
+  "bg_names": [
+   "core_BF=132437",
+   "pending=72",
+   "quarantine=68908",
+   "G..BF frozen hashes unchanged",
+   "frozen evidence files unchanged",
+   "v2 hash unchanged",
+   "P3 decisions unchanged",
+   "O3 diff unchanged",
+   "production src clean",
+   "BG SF duplicates12 traced to6 pairs distinct lines",
+   "BG CP cycles8 wedges29 all supported",
+   "BG no production fix",
+   "149/R4 preserved",
+   "V144/pending2 preserved",
+   "tests pass"
+  ],
+  "common_exact_names": [
+   "core_BF=132437",
+   "pending=72",
+   "quarantine=68908",
+   "frozen evidence files unchanged",
+   "v2 hash unchanged",
+   "P3 decisions unchanged",
+   "O3 diff unchanged",
+   "production src clean",
+   "149/R4 preserved",
+   "V144/pending2 preserved",
+   "tests pass"
+  ],
+  "bf_only_names": [
+   "G..BE frozen hashes unchanged",
+   "BF signature counts match 8/8",
+   "BF ordered boundary 8/8 from CP",
+   "BF SF multiplicity caveat12",
+   "BF unresolved4 remain / no equivalence / no fix"
+  ],
+  "bg_only_names": [
+   "G..BF frozen hashes unchanged",
+   "BG SF duplicates12 traced to6 pairs distinct lines",
+   "BG CP cycles8 wedges29 all supported",
+   "BG no production fix"
+  ],
+  "reconciliation": "Exact common check names = 11 because the frozen-hash invariant is renamed G..BE -> G..BF. Counting that renamed check as baseline-equivalent gives 12 common baseline checks. BF has 5 BF-only names (renamed frozen-hash + 4 stage checks); BG has 4 BG-only names (renamed frozen-hash + 3 stage checks). BF stage checks 4 -> BG stage checks 3: BF signature-count + SF-multiplicity map to BG SF duplicates traced; BF ordered-boundary maps to BG CP cycles; BF unresolved4/no-equivalence/no-fix maps only partially to BG no-production-fix. Net total difference = 1 is stage-check consolidation, not deletion of shared baseline semantics; BH adds explicit unresolved4/no-equivalence invariant."
+ }
+}

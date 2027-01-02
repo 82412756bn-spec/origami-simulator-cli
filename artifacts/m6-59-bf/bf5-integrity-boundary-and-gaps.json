@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BF/BF5",
+ "proven": [
+  "BE signature counts match recomputed SP/SE/SF/face counts 8/8; SE duplicates 0",
+  "SF multiplicity loss: 12 duplicate SF entries across 4 identities (set signature loses multiplicity)",
+  "cells_via_FC is indirect face-membership reachability, not direct boundary-cell incidence",
+  "local ordered boundary reconstructed from production CP cell boundary for 8/8 P identities; cycles cover all incident SP neighbors",
+  "comp1 and comp4 P signatures remain distinct in ordered form; unresolved components remain unresolved",
+  "role switch recheck from 86 raw events matches BE [1,1,1,6,4]"
+ ],
+ "not_proven": [
+  "topological equivalence of identities in unresolved components",
+  "direct cell-boundary incidence beyond FC reachability",
+  "multiplicity-aware boundary equality or semantic validity of any identity",
+  "survivor/z winner or production fix"
+ ],
+ "boundary": "BF validates BE signature source semantics and recovers local ordered cycles from production CP where available. It does not establish topology equivalence or merge unresolved identities; SF multiplicity loss and indirect cells_via_FC are explicitly retained as caveats.",
+ "approval_status": "ORDERED_BOUNDARY_FROM_CP_8_OF_8_BE_COUNTS_MATCH_SF_MULTIPLICITY_LOSS_12_UNRESOLVED_4_REMAIN_NO_PRODUCTION_FIX_APPROVED"
+}

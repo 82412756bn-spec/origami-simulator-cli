@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-BY/BY1",
+ "oracle_contract": {
+  "file": "prototype/independent-replay-oracle.js",
+  "independence": "does not import governance-v21.js or BW governance-v2.js; reimplements canonical hashing, chain validation, payload validation, active/superseded reconstruction, reverse-BFS stale propagation, cycle DFS, and gate evaluation",
+  "algorithm": "immutable ledger -> active map + superseded states -> direct stale (hash/version mismatch or missing target) -> reverse-graph BFS transitive stale -> cycle DFS -> gate",
+  "compared_fields": [
+   "ok",
+   "active hashes/versions",
+   "superseded hashes/versions",
+   "reviewRequired set",
+   "gate object"
+  ],
+  "not_shared": [
+   "hash canonicalization implementation",
+   "stale propagation algorithm (iterative fixed point vs reverse BFS)",
+   "gate implementation"
+  ]
+ }
+}

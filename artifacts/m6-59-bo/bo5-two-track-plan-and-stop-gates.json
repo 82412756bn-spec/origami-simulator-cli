@@ -1,0 +1,33 @@
+{
+ "phase": "M6-59-BO/BO5",
+ "two_tracks": {
+  "normative_route": {
+   "owner": "project decision authority (not inferred from code)",
+   "required_decisions": [
+    "choose equivalence relation (RS-01) and grouping scope (RS-02)",
+    "choose representative identity semantics (RS-03) and tie-break/canonical order (RS-04)",
+    "define permutation/insertion-order invariance requirement (RS-05)",
+    "define downstream semantic acceptance and ambiguity/failure policy (RS-06/07/08)",
+    "assign policy owner/versioning and migration/rollback/perf gates (RS-11/12)"
+   ],
+   "status": "PENDING_POLICY_OWNER_DECISION"
+  },
+  "verification_route": {
+   "required_work": [
+    "build independent representative-selection oracle over 86 real events and boundary-case fixtures",
+    "validate all candidate semantics against 53 BOTH / 11 SURV_ONLY / 22 NEITHER finite diagnostic classes and 11 persistent P-change cases",
+    "test insertion-order/tree-shape permutation invariance and canonical identity stability",
+    "differential downstream P/SP/SE/SF/face/cell and cell geometry checks; keep fail-closed ambiguity unresolved",
+    "regression gates 149/R4/V144/core_BF/P3 and rollback/performance plan"
+   ],
+   "status": "NOT_STARTED_REQUIRES_INDEPENDENT_ORACLE"
+  }
+ },
+ "stop_gates": [
+  "no production comparator/AVL/survivor merge change before normative policy decision",
+  "no policy approval before independent oracle and acceptance tests",
+  "no migration before policy versioning and downstream invariant plan",
+  "do not treat C1 behavior or other-module rules as policy"
+ ],
+ "approval_status": "POLICY_REQUIREMENTS_DEFINED_TWO_TRACKS_REQUIRED_NO_PRODUCTION_FIX_APPROVED"
+}

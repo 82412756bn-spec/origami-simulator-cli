@@ -1,0 +1,61 @@
+{
+ "directory": "artifacts/a0-b0-review-supplement/",
+ "files": [
+  {
+   "file": "a0-dependency-direction-analysis.json",
+   "sha256": "27ad1ad072316c50148d4d2d60c6ba32d8ca57625e3c0684dc0bcbef12b9cafd",
+   "bytes": 26705
+  },
+  {
+   "file": "a0-dependency-direction-diagram.md",
+   "sha256": "ec54e38e97a12c7864be4bb65b7ead41140db4e6bddaee51a25215d271688167",
+   "bytes": 3590
+  },
+  {
+   "file": "b0-evidence-ledger-with-verification-scope.json",
+   "sha256": "f23dfcb2c2d956e9c288a245c02c5f68b409ee5c78602487fe35202e06eef6a0",
+   "bytes": 103522
+  },
+  {
+   "file": "b0-evidence-ledger-with-verification-scope.jsonl",
+   "sha256": "20ea801b2116032653b822102447f6bb0a992af0b4e1b42d70c9c847e677264e",
+   "bytes": 41425
+  },
+  {
+   "file": "b0-verification-scope-mapping.json",
+   "sha256": "4f4092080a681227cbe278e079bf34cc864f5e38b220894e12248018580b135a",
+   "bytes": 50829
+  },
+  {
+   "file": "b0-verification-scope-summary.md",
+   "sha256": "0fa267932083275cbe0e6d0f9f1492b02f70f58061665e11101fb39fc203b616",
+   "bytes": 2895
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "3fa7b77c58ee8af874d81156eb303bf030567c82030a0a919b989264eac3a5d3",
+   "bytes": 1647
+  },
+  {
+   "file": "build-supplement.js",
+   "sha256": "7178530b2dbec7def719aa571b3f969b8271f00480bdae54104085a2a4944ebe",
+   "bytes": 34251
+  },
+  {
+   "file": "difference-notes.md",
+   "sha256": "b89a21442b00e62303d4b5d363d03508501d91a998674f511fd44fefaa64885f",
+   "bytes": 941
+  },
+  {
+   "file": "review-supplement-report.md",
+   "sha256": "67e67697deee19fa007807d3f989fdeca2d22fbf9de573cb1b44a29ba0da69d5",
+   "bytes": 1412
+  },
+  {
+   "file": "validation.json",
+   "sha256": "dc9aef0a2e3d1f718bcd6af6e6e084e0ac66f0599d12ddbbf7a58ce6b006fc7d",
+   "bytes": 875
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are generated after other files; they are not self-hashed."
+}

@@ -1,0 +1,41 @@
+{
+ "phase": "M6-59-AB/AB5",
+ "total_differential_events": 30,
+ "segment_differential_events": 28,
+ "cell_mismatch_events": 2,
+ "localized_events": 30,
+ "exact_correctness_resolved_events": 0,
+ "unresolved_events": 30,
+ "provenance_availability": {
+  "endpoints_all_in_y3_snap_clusters": true,
+  "production_source_line_ids_available": true,
+  "independent_leaf_intervals_available": true,
+  "raw_intersection_events_exist_y3": true,
+  "exact_per_endpoint_on_line_decision_for_all_missing_unavailable": true,
+  "exact_snap_cluster_decision_for_near_coincident_pairs_unavailable": true,
+  "provenance_gap": "Y3 provenance records snap clusters and on_line hits, but does not provide a one-to-one decision trace tying every production SP endpoint to the exact sweep on_line/active-segment decision; independent reconstruction uses an explicit eps distance predicate that differs at the boundary."
+ },
+ "closure_status": {
+  "all_differences_event_localized": true,
+  "all_differences_root_cause_proven": false,
+  "all_differences_resolved": false,
+  "fail_closed": true,
+  "reason": "Mechanism localized (eps boundary inclusion / near-coincident vertex assignment) but production-vs-independent correctness cannot be decided from available provenance."
+ },
+ "answers": {
+  "missing_24_explained_mechanism": "20 endpoint projections outside [0,1] but within eps + 4 near-coincident vertex assignment differences",
+  "extra_4_explained_mechanism": "4 near-coincident vertex assignment differences on lines 174/214 (11006/11007, 11078/11080)",
+  "cell_2_explained_mechanism": "both linked to near-coincident vertex substitutions",
+  "which_layer_caused": [
+   "line_interval_projection_within_eps",
+   "vertex_assignment_across_near_coincident_clusters"
+  ],
+  "not_caused_by": [
+   "missing_raw_intersection_event",
+   "missing_snap_cluster",
+   "clipping_order_only",
+   "production_BFS/CF/FC"
+  ]
+ },
+ "conclusion": "Differential and provenance closure localized, but exact correctness remains unresolved and fail-closed; no production repair is justified."
+}

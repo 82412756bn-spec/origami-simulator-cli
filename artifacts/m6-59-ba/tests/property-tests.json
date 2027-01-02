@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BA/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 support-line generation proven from source",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 finite segment not event predicate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 SL bundle semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 all-line strict overconstraint 8 events",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 per-side union diagnostic only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 22 extension events not auto violation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 11 endpoint not survivor priority",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 finite endpoints propagation checks cited",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 boundary no winner claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-AZ frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 source sha recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 line84 SL meaning cited",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 SL merge sites both cited",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 AZ counts frozen consistent",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

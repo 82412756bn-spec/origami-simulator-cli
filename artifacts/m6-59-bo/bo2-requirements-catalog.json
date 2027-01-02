@@ -1,0 +1,106 @@
+{
+ "phase": "M6-59-BO/BO2",
+ "requirements_count": 12,
+ "requirements": [
+  {
+   "id": "RS-01",
+   "area": "equivalence",
+   "question": "What is the exact equivalence relation for vertices (transitive closure vs epsilon-local box vs exact identity)?",
+   "why": "point_comp equality is non-transitive; path-dependent merging cannot be a semantic contract without defining equivalence",
+   "current_status": "MISSING",
+   "evidence": "AP/AX/BN; point_comp non-transitive; no transitive contract"
+  },
+  {
+   "id": "RS-02",
+   "area": "grouping",
+   "question": "What is the grouping scope/identity class: per event, active-set equivalence class, component, or canonical topology vertex?",
+   "why": "identity graph components are not provenance/coherent topology groups; 22 identities/9 components",
+   "current_status": "MISSING",
+   "evidence": "BC/BD/BJ; comp1 mixed, comp3/9 graph-only, comp4 partial"
+  },
+  {
+   "id": "RS-03",
+   "area": "representative",
+   "question": "What identity does the representative denote: coordinate point, construction event, endpoint/intersection provenance, or boundary/topology vertex?",
+   "why": "survivor/z differ in phase and source provenance in 33/86 events; 26/29 endpoint survivors come from non-target lines",
+   "current_status": "MISSING",
+   "evidence": "BB/BN"
+  },
+  {
+   "id": "RS-04",
+   "area": "ordering",
+   "question": "What deterministic tie-break / canonical ordering rule selects a representative among equivalent identities?",
+   "why": "AVL path returns first equivalent node; no tie-break/canonical key exists",
+   "current_status": "MISSING",
+   "evidence": "AQ/AR/BN"
+  },
+  {
+   "id": "RS-05",
+   "area": "invariance",
+   "question": "Must representative choice be invariant to insertion order / AVL tree shape?",
+   "why": "AR returns z in all 86 alt trees; AU P changes 11/86 persistently",
+   "current_status": "MISSING",
+   "evidence": "AR/AU"
+  },
+  {
+   "id": "RS-06",
+   "area": "downstream_invariants",
+   "question": "Which downstream invariants must hold: P/SP/SE exactness, SF/face/cell membership, cell geometry, convexity, boundary order?",
+   "why": "AS shows 86 single-target no changes; AV/AW/AX/AU show cell geometry and convex-sensitive effects",
+   "current_status": "PARTIAL",
+   "evidence": "AS/AU/AV/AW/AX/BF/BG/BH/BI"
+  },
+  {
+   "id": "RS-07",
+   "area": "semantic_acceptance",
+   "question": "What independent semantic criterion accepts a representative as geometrically/topologically correct?",
+   "why": "support-line both86, exact-x mixed 65/11/10, finite diagnostic 53/11/22; none decides winner",
+   "current_status": "MISSING",
+   "evidence": "AY/AZ/BA/BM"
+  },
+  {
+   "id": "RS-08",
+   "area": "ambiguity_policy",
+   "question": "How should ambiguity (multiple equivalent active nodes, endpoint/extension cases, missing P signatures) be handled: merge, retain both, fail-closed/quarantine?",
+   "why": "22 NEITHER/11 SURV_ONLY endpoint diagnostics; unresolved components and blocked sets remain",
+   "current_status": "PARTIAL",
+   "evidence": "AZ/BA/BJ/BK/BL/BM"
+  },
+  {
+   "id": "RS-09",
+   "area": "provenance_observability",
+   "question": "What provenance/audit fields must a representative retain (creation seq/source lines/phase/event role)?",
+   "why": "identities are creation-distinct; provenance is necessary for audit and non-ambiguous mapping",
+   "current_status": "PARTIAL",
+   "evidence": "BB/BN"
+  },
+  {
+   "id": "RS-10",
+   "area": "oracle",
+   "question": "What independent oracle or ground-truth test proves the policy and its downstream effects?",
+   "why": "existing evidence is shadow/behavioral; no independent representative oracle",
+   "current_status": "MISSING",
+   "evidence": "BN/BM/whole M6-59 chain"
+  },
+  {
+   "id": "RS-11",
+   "area": "governance",
+   "question": "Who has authority to approve/version the representative policy and acceptance criteria?",
+   "why": "repository contains no normative Defox representative policy; policy must have owner/sign-off",
+   "current_status": "MISSING",
+   "evidence": "BN1/BN5"
+  },
+  {
+   "id": "RS-12",
+   "area": "migration",
+   "question": "What are compatibility, rollback, performance, and migration requirements if policy changes representative behavior?",
+   "why": "existing 149/R4/V144/core_BF/P3 baselines and downstream consumer chain must be preserved/gated",
+   "current_status": "MISSING",
+   "evidence": "BN6/BM6"
+  }
+ ],
+ "missing_count": 9,
+ "partial_count": 3,
+ "available_count": 0,
+ "conclusion": "Representative semantics requirements can be enumerated now, but 9/12 are MISSING and 3/12 PARTIAL; no requirement is fully AVAILABLE as an approved normative contract."
+}

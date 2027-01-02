@@ -1,0 +1,156 @@
+{
+ "phase": "M6-59-AJ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 multi-token clusters 525",
+   "pass": true,
+   "detail": 525
+  },
+  {
+   "name": "U2 composition endpointOnly289/intersectionOnly22/mixed214",
+   "pass": true,
+   "detail": {
+    "endpoint_only": 289,
+    "mixed": 214,
+    "intersection_only": 22
+   }
+  },
+  {
+   "name": "U3 exact point equality 492 / non-exact 33",
+   "pass": true,
+   "detail": {
+    "exact": 492,
+    "non": 33
+   }
+  },
+  {
+   "name": "U4 multi-line token clusters 14",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "name": "U5 classification counts sum 525",
+   "pass": true,
+   "detail": {
+    "same_event_repeated_records": 289,
+    "evidence_insufficient_to_distinguish": 40,
+    "multiple_independent_events_coincident": 196
+   }
+  },
+  {
+   "name": "U6 same_event_repeated_records count positive",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U7 multiple_independent_events_coincident count positive",
+   "pass": true,
+   "detail": 196
+  },
+  {
+   "name": "U8 evidence_insufficient count positive",
+   "pass": true,
+   "detail": 40
+  },
+  {
+   "name": "U9 merge eligibility counts sum 525",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "name": "U10 same_event merge candidate count equals same_event classification",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "name": "U11 multiple coincident -> topology proof required",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "name": "U12 insufficient -> fail closed",
+   "pass": true,
+   "detail": {
+    "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+    "fail_closed_not_merge_eligible": 40,
+    "not_merge_eligible_topology_proof_required": 196
+   }
+  },
+  {
+   "name": "U13 endpoint shared original vertex clusters 500",
+   "pass": true,
+   "detail": 500
+  },
+  {
+   "name": "U14 endpoint original vertex unresolved clusters 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U15 cross_tab partitions all rows",
+   "pass": true,
+   "detail": {
+    "endpoint_only|same_event_repeated_records": 289,
+    "mixed|evidence_insufficient_to_distinguish": 23,
+    "mixed|multiple_independent_events_coincident": 191,
+    "intersection_only|evidence_insufficient_to_distinguish": 17,
+    "intersection_only|multiple_independent_events_coincident": 5
+   }
+  },
+  {
+   "name": "U16 AJ3 same-event candidate is identity-level only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 AJ3 no production cluster merge approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 AJ4 approval fail-closed",
+   "pass": true,
+   "detail": "MULTI_SOURCE_MERGE_ELIGIBILITY_PARTIALLY_CLASSIFIED_FAIL_CLOSED"
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AI frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "phase": "M6-59-BU/BU0",
+ "input_freeze": {
+  "bt_decisions_11_pending": true,
+  "bt_oracle_not_ready": true,
+  "bt_policy_gate_open": true,
+  "bt_production_gate_closed": true,
+  "bm_winner_none": true,
+  "bs_independence_not_oracle": true
+ },
+ "decision_defs": [
+  {
+   "id": "D01",
+   "requirement": "RS-01",
+   "decision": "equivalence relation contract",
+   "options": [
+    "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+    "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+    "EXACT_IDENTITY_ONLY",
+    "OWNER_DEFINED_HYBRID"
+   ]
+  },
+  {
+   "id": "D02",
+   "requirement": "RS-02",
+   "decision": "grouping scope / identity class",
+   "options": [
+    "EVENT_LOCAL_ACTIVE_SET",
+    "COMPONENT_LEVEL",
+    "CANONICAL_TOPOLOGY_VERTEX",
+    "OTHER_OWNER_RULE"
+   ]
+  },
+  {
+   "id": "D03",
+   "requirement": "RS-03",
+   "decision": "representative identity semantics",
+   "options": [
+    "COORDINATE_POINT",
+    "ENDPOINT_PROVENANCE",
+    "INTERSECTION_PROVENANCE",
+    "TOPOLOGY_BOUNDARY_VERTEX"
+   ]
+  },
+  {
+   "id": "D04",
+   "requirement": "RS-04",
+   "decision": "tie-break / canonical ordering rule",
+   "options": [
+    "CURRENT_FIRST_AVL_PATH",
+    "STABLE_COORDINATE_KEY",
+    "PROVENANCE_PRIORITY",
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "OTHER_OWNER_RULE"
+   ]
+  },
+  {
+   "id": "D05",
+   "requirement": "RS-05",
+   "decision": "insertion-order / AVL tree-shape invariance requirement",
+   "options": [
+    "FIXED_PRODUCTION_ORDER_ONLY",
+    "PERMUTATION_INVARIANT",
+    "TREE_SHAPE_INVARIANT_AND_PERMUTATION_INVARIANT"
+   ]
+  },
+  {
+   "id": "D06",
+   "requirement": "RS-06",
+   "decision": "downstream invariants and acceptance layers",
+   "options": [
+    "P_SP_SE_EXACT_ONLY",
+    "PLUS_SF_MULTISET_AND_FACE_CELL_MEMBERSHIP",
+    "PLUS_CELL_POLYGON_GEOMETRY_AND_CONVEXITY",
+    "ALL_DOWNSTREAM"
+   ]
+  },
+  {
+   "id": "D07",
+   "requirement": "RS-07/10",
+   "decision": "independent semantic oracle and correctness labels",
+   "options": [
+    "OWNER_DEFINED_ORACLE_RULES_WITH_EXPECTED_LABELS",
+    "GEOMETRY_ORACLE_ONLY",
+    "TOPOLOGY_ORACLE_ONLY",
+    "COMBINED_GEOMETRY_AND_TOPOLOGY_ORACLE"
+   ]
+  },
+  {
+   "id": "D08",
+   "requirement": "RS-08",
+   "decision": "ambiguity / failure handling policy",
+   "options": [
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "QUARANTINE_PENDING_POLICY",
+    "MERGE_BY_CANONICAL_POLICY",
+    "OTHER_OWNER_RULE"
+   ]
+  },
+  {
+   "id": "D09",
+   "requirement": "RS-09",
+   "decision": "provenance and observability required fields",
+   "options": [
+    "CREATION_ID_SEQ_PHASE_SOURCE_LINES",
+    "PLUS_FINAL_P_BOUNDARY_SIGNATURE",
+    "PLUS_SF_MULTISET_AND_CP_OCCURRENCE_PROVENANCE"
+   ]
+  },
+  {
+   "id": "D10",
+   "requirement": "RS-11",
+   "decision": "governance / policy owner / versioning / approval",
+   "options": [
+    "PROJECT_POLICY_OWNER_SIGNOFF",
+    "MULTI_REVIEWER_SIGNOFF",
+    "OTHER_GOVERNANCE"
+   ]
+  },
+  {
+   "id": "D11",
+   "requirement": "RS-12",
+   "decision": "migration / rollback / performance acceptance",
+   "options": [
+    "BASELINE_149_R4_V144_CORE_BF_P3_PLUS_ROLLBACK",
+    "ADDITIONAL_PERF_AND_DATA_MIGRATION_PLAN",
+    "OWNER_DEFINED_MIGRATION_POLICY"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "phase": "M6-59-Y/invariants",
+ "total": 16,
+ "passed": 16,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..X frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 438,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "Y1 11 micro/28 SE constraint provenance complete",
+   "pass": true,
+   "detail": {
+    "micro": 11,
+    "se": 28
+   }
+  },
+  {
+   "name": "Y2 five models analyzed",
+   "pass": true,
+   "detail": {
+    "A_current": 8,
+    "B_raw_se_multiplicity": 32,
+    "C_unique_face_incidence": 8,
+    "D_unique_topological_boundary": 8,
+    "E_fail_closed_ambiguity": 8
+   }
+  },
+  {
+   "name": "Y3 replay equals production",
+   "pass": true,
+   "detail": {
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true,
+    "production_eps_i": 22,
+    "replay_eps_i": 22,
+    "eps_equal": true,
+    "production_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    },
+    "replay_counts": {
+     "P": 11333,
+     "SP": 22489,
+     "SE": 22489
+    }
+   }
+  },
+  {
+   "name": "Y4 candidate views complete",
+   "pass": true,
+   "detail": {
+    "leaves": 22560,
+    "intervals": 22560
+   }
+  },
+  {
+   "name": "Y6 149/R4/noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "19/19",
+    "property": "18/18"
+   }
+  },
+  {
+   "name": "144 unresolved and 2 pending preserved",
+   "pass": true,
+   "detail": {
+    "v_unresolved": 144,
+    "pending": 2
+   }
+  }
+ ]
+}

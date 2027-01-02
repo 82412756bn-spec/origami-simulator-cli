@@ -1,0 +1,268 @@
+{
+ "phase": "A0",
+ "planning_status": "Proposed / Not Executed (first-round preparation executed as read-only baseline check)",
+ "baseline": {
+  "package_version": "2.181.0",
+  "git_head": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+  "git_describe": "perf-regression-v1.0-15-g1b1dd32",
+  "package_name": "origami-simulator-cli",
+  "commands_actual_help_count": 49,
+  "status_machine_table": {
+   "version": "2.181.0",
+   "commands": "49",
+   "srcFiles": "175",
+   "srcLines": "46208",
+   "unitSuites": "112",
+   "unitTests": "1241"
+  },
+  "src_actual": {
+   "js_files": 175,
+   "js_lines_split_nl": 46208,
+   "raw_wc_l_minus_note": "doc-check counts split(\"\\n\").length; wc -l omits final empty segment"
+  },
+  "docs_check": {
+   "exit_code": 0,
+   "passed": true
+  },
+  "typecheck": {
+   "exit_code": 2,
+   "passed": false,
+   "diagnostics": [
+    "src/solver/defox/planarize-pipeline.js(133,25): error TS2339: Property 'lastPairs' does not exist on type '(P: any, SP: any, eps: any, scale: any) => any[]'."
+   ]
+  },
+  "git_status": {
+   "src": "",
+   "docs": "",
+   "clean_src": true,
+   "clean_docs": true
+  }
+ },
+ "documents_audited": [
+  "package.json",
+  "docs/STATUS.md",
+  "docs/GOALS.md",
+  "docs/MODULE-MAP.md",
+  "README.md",
+  "docs/INDEX.md"
+ ],
+ "layer_boundary_analysis": {
+  "layers": {
+   "Input": {
+    "declared_or_proposed_directory": "src/input (MISSING)",
+    "listed_files": [
+     "src/commands/fold-import.js",
+     "src/commands/cp-edit.js",
+     "src/commands/piece-match.js",
+     "src/utils/crease-import.js",
+     "src/utils/svg-crease-import.js",
+     "src/utils/cp-editor.js",
+     "src/utils/piece-match.js"
+    ],
+    "file_count": 7,
+    "missing_listed_files": []
+   },
+   "InterfaceAdapter": {
+    "declared_or_proposed_directory": "src/adapters (EMPTY) + src/api + src/mcp + CLI",
+    "listed_files": [
+     "src/index.js",
+     "src/api/server.js",
+     "src/api/ws-fold.js",
+     "src/api/ws-fold-client.html",
+     "src/mcp/server.js",
+     "src/commands/serve.js",
+     "src/commands/mcp.js",
+     "src/commands/remote-verify.js",
+     "src/commands/sim-serve.js"
+    ],
+    "file_count": 9,
+    "missing_listed_files": []
+   },
+   "Solver": {
+    "declared_or_proposed_directory": "src/solver + src/boxpleat + src/utils analysis/simulation",
+    "listed_files": [
+     "src/solver/defox/avl.js",
+     "src/solver/defox/conversion.js",
+     "src/solver/defox/constraints.js",
+     "src/solver/defox/index.js",
+     "src/solver/defox/io.js",
+     "src/solver/defox/solver.js",
+     "src/solver/global-flatfold.js",
+     "src/boxpleat/assignment.js",
+     "src/utils/fold-analyzer.js",
+     "src/utils/crease-pattern-2d.js",
+     "src/utils/crease-pattern-validator.js",
+     "src/utils/crease-pattern-normalizer.js",
+     "src/utils/face-overlap.js",
+     "src/utils/face-orders.js",
+     "src/utils/fold-simulator.js",
+     "src/utils/spring-mass-solver.js",
+     "src/utils/gpu-pbd-solver.js"
+    ],
+    "file_count": 17,
+    "missing_listed_files": []
+   },
+   "Output": {
+    "declared_or_proposed_directory": "src/output (MISSING)",
+    "listed_files": [
+     "src/commands/deliver.js",
+     "src/commands/render.js",
+     "src/commands/fold-webgl.js",
+     "src/commands/fold-crane.js",
+     "src/commands/fold-stl.js",
+     "src/commands/fold-obj.js",
+     "src/commands/bind.js",
+     "src/commands/likeness.js",
+     "src/commands/template.js",
+     "src/commands/dieline.js",
+     "src/utils/commercial-renderer.js",
+     "src/utils/renderer.js",
+     "src/utils/procedural-texture.js",
+     "src/utils/face-binding.js",
+     "src/utils/likeness.js",
+     "src/utils/box-fold.js",
+     "src/utils/dieline-parser.js",
+     "src/utils/dieline-dxf-exporter.js",
+     "src/utils/dieline-pdf-exporter.js",
+     "src/utils/dieline-svg-exporter.js",
+     "src/templates/packaging/box-templates.js",
+     "src/templates/packaging/materials.js",
+     "src/templates/packaging/validator.js"
+    ],
+    "file_count": 23,
+    "missing_listed_files": []
+   }
+  },
+  "directories": {
+   "src/input": {
+    "exists": false,
+    "files": 0,
+    "js_files": 0
+   },
+   "src/output": {
+    "exists": false,
+    "files": 0,
+    "js_files": 0
+   },
+   "src/adapters": {
+    "exists": true,
+    "files": 0,
+    "js_files": 0
+   },
+   "src/commands": {
+    "exists": true,
+    "files": 33,
+    "js_files": 33
+   },
+   "src/utils": {
+    "exists": true,
+    "files": 40,
+    "js_files": 40
+   },
+   "src/solver": {
+    "exists": true,
+    "files": 15,
+    "js_files": 13
+   },
+   "src/boxpleat": {
+    "exists": true,
+    "files": 80,
+    "js_files": 77
+   },
+   "src/api": {
+    "exists": true,
+    "files": 3,
+    "js_files": 2
+   },
+   "src/mcp": {
+    "exists": true,
+    "files": 1,
+    "js_files": 1
+   },
+   "src/types": {
+    "exists": true,
+    "files": 3,
+    "js_files": 0
+   },
+   "src/templates": {
+    "exists": true,
+    "files": 3,
+    "js_files": 3
+   }
+  },
+  "observed_facts": [
+   "src/input does not exist; input capability currently lives in src/commands/{fold-import,cp-edit,piece-match}.js and src/utils/{crease-import,svg-crease-import,cp-editor,piece-match}.js",
+   "src/output does not exist; output capability currently lives in src/commands/{deliver,render,fold-webgl,fold-crane,fold-stl,fold-obj,bind,likeness,template,dieline}.js and src/utils output/render/packaging helpers",
+   "src/adapters exists but has 0 files; CLI lives in src/index.js, REST/WS in src/api/, MCP in src/mcp/, commands in src/commands/",
+   "pipeline command currently directly imports Solver and Output functions (src/commands/pipeline.js requires fold-analyzer, face-overlap, face-orders, defox, global-flatfold, deliver, fold-webgl)",
+   "interface adapters currently use subprocess-based / direct command wrappers; no unified normalized command result contract was found in the inspected entry points"
+  ],
+  "docs_drift_findings": [
+   {
+    "id": "DRIFT-01",
+    "severity": "low",
+    "finding": "docs/STATUS.md prose header says last updated 2026-12-26, v2.137.5 while machine table and package.json are v2.181.0",
+    "evidence": "# 项目现状（STATUS）— 唯一出口\n\n> **本文件是「现在是什么状态」的唯一出口**（最后更新 2026-12-26，v2.137.5）。\n> 其它文档**不再复述**版本号 / 测试数 / 能力清单 —— 一律链到这里。\n> 历史变更看 [CHANGELOG](../CHANGELOG.md)；文档导航看 [INDEX.md](INDEX.md)。\n> 校验：`npm run docs:check`（`scripts/doc-check.js`）会比对下面机器表与磁盘。"
+   },
+   {
+    "id": "DRIFT-02",
+    "severity": "low",
+    "finding": "docs/MODULE-MAP.md header says based on v2.137.5 169 js / 44,166 lines, while current src is 175 js / 46,208 split-lines (doc-check counting)",
+    "evidence": "# 模块与函数地图（MODULE-MAP）\n\n> 基于 2026-12-26 v2.137.5 的 `src/`（169 个 js / 44,166 行）自动扫描（exports / 顶层函数 / class+方法）后人工整理。\n> 只列「对外导出 / 主要函数」；私有小助手（`_` 开头、未导出）从略。\n"
+   },
+   {
+    "id": "DRIFT-03",
+    "severity": "medium",
+    "finding": "docs/STATUS.md P1 says typecheck all green (v2.145.4), but current npm run typecheck exits 2 with TS2339 at src/solver/defox/planarize-pipeline.js:133:25",
+    "evidence": {
+     "exit_code": 2,
+     "passed": false,
+     "diagnostics": [
+      "src/solver/defox/planarize-pipeline.js(133,25): error TS2339: Property 'lastPairs' does not exist on type '(P: any, SP: any, eps: any, scale: any) => any[]'."
+     ]
+    }
+   },
+   {
+    "id": "CONSISTENT-01",
+    "severity": "info",
+    "finding": "docs/STATUS.md machine table commands/srcFiles/srcLines matches observed current values under docs-check counting",
+    "evidence": {
+     "commands": "49",
+     "srcFiles": "175",
+     "srcLines": "46208",
+     "actual": {
+      "commands": 49,
+      "files": 175,
+      "lines": 46208
+     }
+    }
+   }
+  ]
+ },
+ "adr_draft": {
+  "adr_id": "ADR-PRODUCT-LAYERS-001",
+  "status": "PROPOSED_DRAFT_NOT_IMPLEMENTED",
+  "title": "Input / Interface Adapter / Solver / Output boundary for origami-simulator-cli",
+  "decision": "Keep existing CLI/command behavior; introduce explicit layer boundaries incrementally without code movement in A0.",
+  "proposed_layers": {
+   "Input": "load/parse/normalize SVG, CP, FOLD into canonical model; own import/edit UI-facing semantics; no solver policy decisions",
+   "InterfaceAdapter": "CLI, REST, MCP, WebSocket protocol adapters and command dispatch; normalize results/errors; no solver/output business logic duplication",
+   "Solver": "pure geometry analysis, constraint solving, folding simulation, pipeline gates; no protocol-specific formatting",
+   "Output": "render/export/deliver/packaging artifact generation; artifact contract and external dependency declarations; no solver semantic changes"
+  },
+  "dependency_direction": "InterfaceAdapter -> Input/Solver/Output services; Input -> Solver; Solver -> Output (read-only handoff); no reverse imports from Solver into InterfaceAdapter/Output",
+  "migration_sequence_proposal": [
+   "A0 document/ADR only",
+   "A1 interface contract",
+   "A2 output module design then authorized extraction",
+   "A3 input module/GUI design then authorized extraction",
+   "A4 solver API productization after Track B decision for semantic changes"
+  ],
+  "non_goals": [
+   "no production code movement in A0",
+   "no comparator/representative semantics change",
+   "no protocol response equivalence requirement beyond normalized internal semantics",
+   "no M6-59 frozen artifact/BU ledger change"
+  ]
+ }
+}

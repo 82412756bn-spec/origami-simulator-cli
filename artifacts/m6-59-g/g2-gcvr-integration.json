@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-G/G2",
+ "states": [
+  "core_BF",
+  "V_topology_pending",
+  "quarantine_ambiguity",
+  "quarantine_health_invalid",
+  "not_variable"
+ ],
+ "integration_counts": {
+  "core_BF_total": 132437,
+  "pending_total": 72,
+  "quarantine_total": 68908
+ },
+ "rule": "core_BF/V_topology_pending/quarantine are mutually exclusive; R only core_BF; pending and quarantine references blocked with structured diagnostic"
+}

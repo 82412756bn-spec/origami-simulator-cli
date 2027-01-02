@@ -1,0 +1,166 @@
+{
+ "phase": "M6-59-BH/BH5",
+ "per_identity": [
+  {
+   "P": 8712,
+   "identity": 50,
+   "incident_SP_count": 3,
+   "SF_raw_occurrences": 16,
+   "SF_unique_sp_face_pairs": 12,
+   "SF_multiset_set_delta": 4,
+   "CP_wedge_occurrences": 3,
+   "CP_unique_cells": 3,
+   "SF_CP_direct_crosswalk_pairs": 32,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 16
+   },
+   "wedges_with_multiple_SF": 3,
+   "max_wedge_SF_matches": 14,
+   "min_wedge_SF_matches": 4
+  },
+  {
+   "P": 8711,
+   "identity": 682,
+   "incident_SP_count": 7,
+   "SF_raw_occurrences": 24,
+   "SF_unique_sp_face_pairs": 20,
+   "SF_multiset_set_delta": 4,
+   "CP_wedge_occurrences": 7,
+   "CP_unique_cells": 7,
+   "SF_CP_direct_crosswalk_pairs": 48,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 24
+   },
+   "wedges_with_multiple_SF": 7,
+   "max_wedge_SF_matches": 14,
+   "min_wedge_SF_matches": 4
+  },
+  {
+   "P": 1959,
+   "identity": 602,
+   "incident_SP_count": 3,
+   "SF_raw_occurrences": 6,
+   "SF_unique_sp_face_pairs": 6,
+   "SF_multiset_set_delta": 0,
+   "CP_wedge_occurrences": 3,
+   "CP_unique_cells": 3,
+   "SF_CP_direct_crosswalk_pairs": 12,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 6
+   },
+   "wedges_with_multiple_SF": 3,
+   "max_wedge_SF_matches": 5,
+   "min_wedge_SF_matches": 3
+  },
+  {
+   "P": 6372,
+   "identity": 427,
+   "incident_SP_count": 4,
+   "SF_raw_occurrences": 8,
+   "SF_unique_sp_face_pairs": 8,
+   "SF_multiset_set_delta": 0,
+   "CP_wedge_occurrences": 4,
+   "CP_unique_cells": 4,
+   "SF_CP_direct_crosswalk_pairs": 16,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 8
+   },
+   "wedges_with_multiple_SF": 4,
+   "max_wedge_SF_matches": 4,
+   "min_wedge_SF_matches": 4
+  },
+  {
+   "P": 11182,
+   "identity": 62,
+   "incident_SP_count": 2,
+   "SF_raw_occurrences": 8,
+   "SF_unique_sp_face_pairs": 6,
+   "SF_multiset_set_delta": 2,
+   "CP_wedge_occurrences": 2,
+   "CP_unique_cells": 2,
+   "SF_CP_direct_crosswalk_pairs": 16,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 8
+   },
+   "wedges_with_multiple_SF": 2,
+   "max_wedge_SF_matches": 8,
+   "min_wedge_SF_matches": 8
+  },
+  {
+   "P": 11181,
+   "identity": 7628,
+   "incident_SP_count": 3,
+   "SF_raw_occurrences": 12,
+   "SF_unique_sp_face_pairs": 10,
+   "SF_multiset_set_delta": 2,
+   "CP_wedge_occurrences": 3,
+   "CP_unique_cells": 3,
+   "SF_CP_direct_crosswalk_pairs": 24,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 12
+   },
+   "wedges_with_multiple_SF": 3,
+   "max_wedge_SF_matches": 10,
+   "min_wedge_SF_matches": 6
+  },
+  {
+   "P": 11308,
+   "identity": 3836,
+   "incident_SP_count": 3,
+   "SF_raw_occurrences": 4,
+   "SF_unique_sp_face_pairs": 4,
+   "SF_multiset_set_delta": 0,
+   "CP_wedge_occurrences": 3,
+   "CP_unique_cells": 3,
+   "SF_CP_direct_crosswalk_pairs": 8,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 4
+   },
+   "wedges_with_multiple_SF": 3,
+   "max_wedge_SF_matches": 3,
+   "min_wedge_SF_matches": 2
+  },
+  {
+   "P": 11165,
+   "identity": 97,
+   "incident_SP_count": 4,
+   "SF_raw_occurrences": 8,
+   "SF_unique_sp_face_pairs": 8,
+   "SF_multiset_set_delta": 0,
+   "CP_wedge_occurrences": 4,
+   "CP_unique_cells": 4,
+   "SF_CP_direct_crosswalk_pairs": 16,
+   "SF_CP_indirect_crosswalk_pairs": 0,
+   "unmatched_SF_occurrences": 0,
+   "occurrence_wedge_match_distribution": {
+    "2": 8
+   },
+   "wedges_with_multiple_SF": 4,
+   "max_wedge_SF_matches": 4,
+   "min_wedge_SF_matches": 4
+  }
+ ],
+ "special_checks": {
+  "P11182_P11181": {
+   "note": "P11182 cycle length2 [11181,11184], P11181 cycle length3 [11180,11182,11179]; shared local neighbor vertex 11182/11181 but ordered cycles distinct; shared SP 22225 has direct structural crosswalk to wedges at both endpoints; no cross-identity occurrence identity"
+  },
+  "P8712_P8711": {
+   "note": "P8712 cycle length3, P8711 cycle length7; shared SP 17403 has direct structural crosswalk to wedges at both endpoints; no cross-identity occurrence identity"
+  }
+ },
+ "conclusions": "Per P: every raw SF occurrence matches exactly 2 wedges at the same P; all SF occurrences have direct structural crosswalk; 0 unmatched; every wedge has multiple SF matches."
+}

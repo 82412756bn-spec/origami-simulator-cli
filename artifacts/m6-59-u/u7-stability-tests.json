@@ -1,0 +1,207 @@
+{
+ "phase": "M6-59-U/U7",
+ "replay_170": {
+  "total": 170,
+  "relation_match": 170,
+  "fail_closed": 0,
+  "eps_sensitive": 0
+ },
+ "stability_cases_total": 8,
+ "stability_cases_passed": 8,
+ "stability_results": [
+  {
+   "id": "U7-S1",
+   "name": "square exact boundary-touch",
+   "pass": true,
+   "expectation": {
+    "fail": false,
+    "eps_sensitive": false,
+    "relation": "boundary-touch"
+   },
+   "result": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "method": "convex-clip",
+    "fail_closed": false,
+    "eps_sensitive": false,
+    "class_by_eps": {
+     "1e-7": "boundary-touch",
+     "0.000001": "boundary-touch",
+     "0.0001": "boundary-touch",
+     "0.001": "boundary-touch",
+     "0.01": "boundary-touch",
+     "0.1": "boundary-touch"
+    },
+    "polygon_areas": {
+     "a": 1,
+     "b": 1
+    }
+   }
+  },
+  {
+   "id": "U7-S2",
+   "name": "near boundary-touch 1e-7",
+   "pass": true,
+   "expectation": {
+    "fail": false,
+    "eps_sensitive": true,
+    "relation": null
+   },
+   "result": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "method": "convex-clip",
+    "fail_closed": false,
+    "eps_sensitive": true,
+    "class_by_eps": {
+     "1e-7": "disjoint",
+     "0.000001": "boundary-touch",
+     "0.0001": "boundary-touch",
+     "0.001": "boundary-touch",
+     "0.01": "boundary-touch",
+     "0.1": "boundary-touch"
+    },
+    "polygon_areas": {
+     "a": 1,
+     "b": 0.9999998999999998
+    }
+   }
+  },
+  {
+   "id": "U7-S3",
+   "name": "near boundary-touch 1e-3",
+   "pass": true,
+   "expectation": {
+    "fail": false,
+    "eps_sensitive": true,
+    "relation": null
+   },
+   "result": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "method": "convex-clip",
+    "fail_closed": false,
+    "eps_sensitive": true,
+    "class_by_eps": {
+     "1e-7": "disjoint",
+     "0.000001": "disjoint",
+     "0.0001": "disjoint",
+     "0.001": "boundary-touch",
+     "0.01": "boundary-touch",
+     "0.1": "boundary-touch"
+    },
+    "polygon_areas": {
+     "a": 1,
+     "b": 0.9990000000000001
+    }
+   }
+  },
+  {
+   "id": "U7-S4",
+   "name": "zero-area collinear polygon",
+   "pass": true,
+   "expectation": {
+    "fail": true,
+    "eps_sensitive": null,
+    "relation": "unknown"
+   },
+   "result": {
+    "relation": "unknown",
+    "proof": "inconclusive",
+    "method": "fail-closed:degenerate-zero-area-polygon",
+    "fail_closed": true,
+    "fail_closed_reason": "polygon area <= 1e-12 (degenerate/zero-area)",
+    "polygon_areas": {
+     "a": 0,
+     "b": 0
+    }
+   }
+  },
+  {
+   "id": "U7-S5",
+   "name": "very thin polygon 1e-15 area",
+   "pass": true,
+   "expectation": {
+    "fail": true,
+    "eps_sensitive": null,
+    "relation": "unknown"
+   },
+   "result": {
+    "relation": "unknown",
+    "proof": "inconclusive",
+    "method": "fail-closed:degenerate-zero-area-polygon",
+    "fail_closed": true,
+    "fail_closed_reason": "polygon area <= 1e-12 (degenerate/zero-area)",
+    "polygon_areas": {
+     "a": 1e-15,
+     "b": 1.5000000000000001e-15
+    }
+   }
+  },
+  {
+   "id": "U7-S6",
+   "name": "non-simple self-intersecting nonzero-area polygon",
+   "pass": true,
+   "expectation": {
+    "fail": true,
+    "eps_sensitive": null,
+    "relation": "unknown"
+   },
+   "result": {
+    "relation": "unknown",
+    "proof": "inconclusive",
+    "method": "fail-closed:non-simple-raw-geometry",
+    "fail_closed": true,
+    "fail_closed_reason": "raw geometry non-simple/triangulation failed"
+   }
+  },
+  {
+   "id": "U7-S7",
+   "name": "tiny overlap 1e-8 width",
+   "pass": true,
+   "expectation": {
+    "fail": false,
+    "eps_sensitive": null,
+    "relation": null
+   },
+   "result": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "method": "convex-clip",
+    "fail_closed": false,
+    "eps_sensitive": false,
+    "class_by_eps": {
+     "1e-7": "boundary-touch",
+     "0.000001": "boundary-touch",
+     "0.0001": "boundary-touch",
+     "0.001": "boundary-touch",
+     "0.01": "boundary-touch",
+     "0.1": "boundary-touch"
+    },
+    "polygon_areas": {
+     "a": 1,
+     "b": 1.00000001
+    }
+   }
+  },
+  {
+   "id": "U7-S8",
+   "name": "non-finite coordinate",
+   "pass": true,
+   "expectation": {
+    "fail": true,
+    "eps_sensitive": null,
+    "relation": "unknown"
+   },
+   "result": {
+    "relation": "unknown",
+    "proof": "inconclusive",
+    "method": "fail-closed:nonfinite-polygon",
+    "fail_closed": true,
+    "fail_closed_reason": "polygon coordinates missing or non-finite"
+   }
+  }
+ ],
+ "eps_sensitivity_preserved": true,
+ "conclusion": "Guarded candidate adds degenerate/zero-area/non-simple/non-finite fail-closed guards and eps sweep; exact 170 replay preserved; near-boundary cases are flagged eps_sensitive rather than silently exact."
+}

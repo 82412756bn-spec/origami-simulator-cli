@@ -1,0 +1,138 @@
+{
+ "phase": "M6-59-AZ/AZ2",
+ "events_total": 86,
+ "eps": 3.079568280461125e-8,
+ "per_side_strict_counts": {
+  "BOTH_CONFORMANT": 53,
+  "NEITHER_CONFORMANT": 22,
+  "SURVIVOR_ONLY_CONFORMANT": 11
+ },
+ "per_side_segdist_counts": {
+  "BOTH_CONFORMANT": 53,
+  "NEITHER_CONFORMANT": 22,
+  "SURVIVOR_ONLY_CONFORMANT": 11
+ },
+ "all_lines_strict_counts": {
+  "BOTH_CONFORMANT": 45,
+  "NEITHER_CONFORMANT": 30,
+  "SURVIVOR_ONLY_CONFORMANT": 11
+ },
+ "all_lines_segdist_counts": {
+  "BOTH_CONFORMANT": 45,
+  "NEITHER_CONFORMANT": 30,
+  "SURVIVOR_ONLY_CONFORMANT": 11
+ },
+ "survivor_per_side_strict_events": 64,
+ "z_per_side_strict_events": 53,
+ "survivor_all_lines_strict_events": 56,
+ "z_all_lines_strict_events": 45,
+ "exact_x_inside_all_lines_events": 45,
+ "exact_x_inside_per_side_events": 53,
+ "exact_x_segdist_eps_all_lines_events": 54,
+ "exact_x_segdist_eps_per_side_events": 62,
+ "multi_source_line_id_events": 8,
+ "survivor_only_events": [
+  10094,
+  10174,
+  10341,
+  10498,
+  10622,
+  11100,
+  11118,
+  11132,
+  11176,
+  11279,
+  18431
+ ],
+ "survivor_only_all_survivor_at_endpoint": true,
+ "survivor_only_exact_x_outside_per_side": 11,
+ "survivor_only_z_segment_distance_example": [
+  3.6744296487492e-8,
+  3.6744296487492e-8
+ ],
+ "neither_events": [
+  4245,
+  5294,
+  6728,
+  6769,
+  6807,
+  7356,
+  7447,
+  8445,
+  8535,
+  9042,
+  9134,
+  9328,
+  9535,
+  10547,
+  11851,
+  12921,
+  14590,
+  16896,
+  17750,
+  17832,
+  17912,
+  17971
+ ],
+ "neither_exact_x_outside_per_side": 22,
+ "neither_sample": [
+  {
+   "seq": 4245,
+   "source_line_ids": [
+    189,
+    204
+   ],
+   "survivor_ts": [
+    1.6869434724327514,
+    -2.0635295889727847
+   ],
+   "z_ts": [
+    1.6869434723836847,
+    -2.063529588825416
+   ],
+   "x_ts": [
+    1.6869434724085968,
+    -2.063529588900238
+   ]
+  },
+  {
+   "seq": 5294,
+   "source_line_ids": [
+    73,
+    4
+   ],
+   "survivor_ts": [
+    1.6900009072530093,
+    1.9519102580257586
+   ],
+   "z_ts": [
+    1.6900009072285516,
+    1.9519102579975056
+   ],
+   "x_ts": [
+    1.6900009072389643,
+    1.9519102580095342
+   ]
+  },
+  {
+   "seq": 6728,
+   "source_line_ids": [
+    73,
+    4
+   ],
+   "survivor_ts": [
+    1.6900009072285516,
+    1.9519102579975056
+   ],
+   "z_ts": [
+    1.6900009072051436,
+    1.9519102579704648
+   ],
+   "x_ts": [
+    1.6900009072145072,
+    1.9519102579812815
+   ]
+  }
+ ],
+ "conclusion": "AY 86/86 BOTH_CONFORMANT does not survive the finite source-segment layer. Primary per-side finite-segment classification: BOTH 53 / SURVIVOR_ONLY 11 / Z_ONLY 0 / NEITHER 22. Strict all-line union: BOTH 45 / SURVIVOR_ONLY 11 / Z_ONLY 0 / NEITHER 30. The 11 SURVIVOR_ONLY events all have survivor at a finite segment endpoint (t~0) while z is just outside the endpoint (segment distance ~3.67e-8 > eps) and exact x is outside finite segments; the 22 NEITHER events have exact intersection itself outside finite source segments (extension intersections)."
+}

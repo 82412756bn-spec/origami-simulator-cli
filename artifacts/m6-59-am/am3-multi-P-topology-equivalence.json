@@ -1,0 +1,634 @@
+{
+ "phase": "M6-59-AM/AM3",
+ "multi_P_event_count": 5,
+ "events": [
+  {
+   "token": "I:37|31",
+   "source_pair": [
+    37,
+    31
+   ],
+   "finalPs": [
+    1961,
+    1960
+   ],
+   "p_incidences": [
+    {
+     "p_index": 1961,
+     "coord": [
+      8660.003791300553,
+      8660.278438117242
+     ],
+     "incident_SP_segments": [
+      3926,
+      3929,
+      3932,
+      3934,
+      3958,
+      3959,
+      3960,
+      3961
+     ],
+     "incident_SE_lines": [
+      0,
+      26,
+      30,
+      31,
+      33,
+      35,
+      37,
+      191,
+      192,
+      197,
+      198
+     ],
+     "incident_faces": [
+      8,
+      15,
+      25,
+      29,
+      38,
+      39,
+      47,
+      51,
+      55,
+      57
+     ],
+     "incident_cells": [
+      7164,
+      9319,
+      9440,
+      10420,
+      10470,
+      10545,
+      10598,
+      10618
+     ],
+     "signature": "{\"sps\":[3926,3929,3932,3934,3958,3959,3960,3961],\"lines\":[0,26,30,31,33,35,37,191,192,197,198],\"faces\":[8,15,25,29,38,39,47,51,55,57]}"
+    },
+    {
+     "p_index": 1960,
+     "coord": [
+      8660.00379214673,
+      8660.27843665019
+     ],
+     "incident_SP_segments": [
+      3940,
+      3942,
+      3944,
+      3959
+     ],
+     "incident_SE_lines": [
+      0,
+      31,
+      37
+     ],
+     "incident_faces": [
+      15,
+      29,
+      51,
+      55,
+      57
+     ],
+     "incident_cells": [
+      10470,
+      10618,
+      11131,
+      11145
+     ],
+     "signature": "{\"sps\":[3940,3942,3944,3959],\"lines\":[0,31,37],\"faces\":[15,29,51,55,57]}"
+    }
+   ],
+   "comparisons": [
+    {
+     "p_a": 1961,
+     "p_b": 1960,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      3959
+     ],
+     "shared_SE_lines": [
+      0,
+      31,
+      37
+     ],
+     "shared_faces": [
+      15,
+      29,
+      51,
+      55,
+      57
+     ],
+     "shared_cells": [
+      10470,
+      10618
+     ],
+     "jaccard_SP": 0.09090909090909091,
+     "jaccard_lines": 0.2727272727272727,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:62|56",
+   "source_pair": [
+    62,
+    56
+   ],
+   "finalPs": [
+    8712,
+    8711
+   ],
+   "p_incidences": [
+    {
+     "p_index": 8712,
+     "coord": [
+      6916.17700156759,
+      9087.172829538036
+     ],
+     "incident_SP_segments": [
+      17399,
+      17403,
+      17404
+     ],
+     "incident_SE_lines": [
+      56,
+      58,
+      60,
+      62,
+      153,
+      154,
+      159,
+      160
+     ],
+     "incident_faces": [
+      24,
+      27,
+      36,
+      40,
+      45,
+      46,
+      61,
+      64
+     ],
+     "incident_cells": [
+      5764,
+      8923,
+      9594
+     ],
+     "signature": "{\"sps\":[17399,17403,17404],\"lines\":[56,58,60,62,153,154,159,160],\"faces\":[24,27,36,40,45,46,61,64]}"
+    },
+    {
+     "p_index": 8711,
+     "coord": [
+      6916.177001583965,
+      9087.172829505755
+     ],
+     "incident_SP_segments": [
+      17366,
+      17370,
+      17372,
+      17374,
+      17376,
+      17378,
+      17403
+     ],
+     "incident_SE_lines": [
+      56,
+      58,
+      60,
+      62,
+      154,
+      160
+     ],
+     "incident_faces": [
+      24,
+      27,
+      36,
+      40,
+      45,
+      46,
+      61,
+      64
+     ],
+     "incident_cells": [
+      5764,
+      8923,
+      9335,
+      9849,
+      9940,
+      10094,
+      11077
+     ],
+     "signature": "{\"sps\":[17366,17370,17372,17374,17376,17378,17403],\"lines\":[56,58,60,62,154,160],\"faces\":[24,27,36,40,45,46,61,64]}"
+    }
+   ],
+   "comparisons": [
+    {
+     "p_a": 8712,
+     "p_b": 8711,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      17403
+     ],
+     "shared_SE_lines": [
+      56,
+      58,
+      60,
+      62,
+      154,
+      160
+     ],
+     "shared_faces": [
+      24,
+      27,
+      36,
+      40,
+      45,
+      46,
+      61,
+      64
+     ],
+     "shared_cells": [
+      5764,
+      8923
+     ],
+     "jaccard_SP": 0.1111111111111111,
+     "jaccard_lines": 0.75,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:78|77",
+   "source_pair": [
+    78,
+    77
+   ],
+   "finalPs": [
+    11182,
+    11180,
+    11181
+   ],
+   "p_incidences": [
+    {
+     "p_index": 11182,
+     "coord": [
+      7320.273684847093,
+      9433.525953337581
+     ],
+     "incident_SP_segments": [
+      22225,
+      22226
+     ],
+     "incident_SE_lines": [
+      73,
+      74,
+      77,
+      78
+     ],
+     "incident_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "incident_cells": [
+      1485,
+      9709
+     ],
+     "signature": "{\"sps\":[22225,22226],\"lines\":[73,74,77,78],\"faces\":[1,7,48,58]}"
+    },
+    {
+     "p_index": 11180,
+     "coord": [
+      7320.273684847059,
+      9433.52595315992
+     ],
+     "incident_SP_segments": [
+      22219,
+      22221,
+      22224
+     ],
+     "incident_SE_lines": [
+      77,
+      78
+     ],
+     "incident_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "incident_cells": [
+      1485,
+      10234,
+      11147
+     ],
+     "signature": "{\"sps\":[22219,22221,22224],\"lines\":[77,78],\"faces\":[1,7,48,58]}"
+    },
+    {
+     "p_index": 11181,
+     "coord": [
+      7320.273684847107,
+      9433.525953306045
+     ],
+     "incident_SP_segments": [
+      22222,
+      22224,
+      22225
+     ],
+     "incident_SE_lines": [
+      73,
+      77,
+      78
+     ],
+     "incident_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "incident_cells": [
+      1485,
+      9709,
+      10234
+     ],
+     "signature": "{\"sps\":[22222,22224,22225],\"lines\":[73,77,78],\"faces\":[1,7,48,58]}"
+    }
+   ],
+   "comparisons": [
+    {
+     "p_a": 11182,
+     "p_b": 11180,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [],
+     "shared_SE_lines": [
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485
+     ],
+     "jaccard_SP": 0,
+     "jaccard_lines": 0.5,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    },
+    {
+     "p_a": 11182,
+     "p_b": 11181,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      22225
+     ],
+     "shared_SE_lines": [
+      73,
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485,
+      9709
+     ],
+     "jaccard_SP": 0.25,
+     "jaccard_lines": 0.75,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    },
+    {
+     "p_a": 11180,
+     "p_b": 11181,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      22224
+     ],
+     "shared_SE_lines": [
+      77,
+      78
+     ],
+     "shared_faces": [
+      1,
+      7,
+      48,
+      58
+     ],
+     "shared_cells": [
+      1485,
+      10234
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 0.6666666666666666,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:206|188",
+   "source_pair": [
+    206,
+    188
+   ],
+   "finalPs": [
+    4312,
+    4313
+   ],
+   "p_incidences": [
+    {
+     "p_index": 4312,
+     "coord": [
+      9284.955360116073,
+      9008.057758788977
+     ],
+     "incident_SP_segments": [
+      6523,
+      6653,
+      8645
+     ],
+     "incident_SE_lines": [
+      188,
+      206
+     ],
+     "incident_faces": [
+      29,
+      34,
+      39,
+      93
+     ],
+     "incident_cells": [
+      155,
+      3147,
+      5405
+     ],
+     "signature": "{\"sps\":[6523,6653,8645],\"lines\":[188,206],\"faces\":[29,34,39,93]}"
+    },
+    {
+     "p_index": 4313,
+     "coord": [
+      9284.955360049898,
+      9008.057759038691
+     ],
+     "incident_SP_segments": [
+      8645,
+      8646,
+      8647
+     ],
+     "incident_SE_lines": [
+      188,
+      206
+     ],
+     "incident_faces": [
+      29,
+      34,
+      39,
+      93
+     ],
+     "incident_cells": [
+      155,
+      3147,
+      9804
+     ],
+     "signature": "{\"sps\":[8645,8646,8647],\"lines\":[188,206],\"faces\":[29,34,39,93]}"
+    }
+   ],
+   "comparisons": [
+    {
+     "p_a": 4312,
+     "p_b": 4313,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      8645
+     ],
+     "shared_SE_lines": [
+      188,
+      206
+     ],
+     "shared_faces": [
+      29,
+      34,
+      39,
+      93
+     ],
+     "shared_cells": [
+      155,
+      3147
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 1,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  },
+  {
+   "token": "I:175|214",
+   "source_pair": [
+    175,
+    214
+   ],
+   "finalPs": [
+    11006,
+    11007
+   ],
+   "p_incidences": [
+    {
+     "p_index": 11006,
+     "coord": [
+      8787.675655562782,
+      9344.141043071293
+     ],
+     "incident_SP_segments": [
+      21808,
+      21810,
+      21897
+     ],
+     "incident_SE_lines": [
+      174,
+      214
+     ],
+     "incident_faces": [
+      28,
+      34,
+      37,
+      101
+     ],
+     "incident_cells": [
+      165,
+      1369,
+      5976
+     ],
+     "signature": "{\"sps\":[21808,21810,21897],\"lines\":[174,214],\"faces\":[28,34,37,101]}"
+    },
+    {
+     "p_index": 11007,
+     "coord": [
+      8787.675655601257,
+      9344.141043061674
+     ],
+     "incident_SP_segments": [
+      21897,
+      21898,
+      21899
+     ],
+     "incident_SE_lines": [
+      174,
+      214
+     ],
+     "incident_faces": [
+      28,
+      34,
+      37,
+      101
+     ],
+     "incident_cells": [
+      165,
+      1369,
+      4046
+     ],
+     "signature": "{\"sps\":[21897,21898,21899],\"lines\":[174,214],\"faces\":[28,34,37,101]}"
+    }
+   ],
+   "comparisons": [
+    {
+     "p_a": 11006,
+     "p_b": 11007,
+     "identical_incidence_signature": false,
+     "shared_SP_segments": [
+      21897
+     ],
+     "shared_SE_lines": [
+      174,
+      214
+     ],
+     "shared_faces": [
+      28,
+      34,
+      37,
+      101
+     ],
+     "shared_cells": [
+      165,
+      1369
+     ],
+     "jaccard_SP": 0.2,
+     "jaccard_lines": 1,
+     "topology_equivalence_status": "not_equivalent_distinct_incidence_signature"
+    }
+   ]
+  }
+ ],
+ "pairwise_topology_equivalence_counts": {
+  "not_equivalent_distinct_incidence_signature": 7
+ },
+ "any_identical_incidence_signature": false,
+ "conclusion": "All pairwise multi-P comparisons have distinct incidence signatures; no topological equivalence between distinct production P vertices is proven. Same event identity maps to multiple non-equivalent production vertices."
+}

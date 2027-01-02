@@ -1,0 +1,51 @@
+{
+ "directory": "artifacts/a1-command-contract-overall-review/",
+ "files": [
+  {
+   "file": "boundary-check.json",
+   "sha256": "dc5f28f65465118f6d19dae589be4ae701a1e94e0833251347ae02870a9013e9",
+   "bytes": 591
+  },
+  {
+   "file": "build-a1-f.js",
+   "sha256": "89210d492882302c3cf896c9d1ffc228cc732b8b71843299e476e3b726afe3a6",
+   "bytes": 40499
+  },
+  {
+   "file": "cross-stage-conflict-report.md",
+   "sha256": "384474b2cd1b3f77e7aca5b27d564474d68458bf32b48ea91e14b13e00f8b317",
+   "bytes": 2792
+  },
+  {
+   "file": "final-adr-candidate.md",
+   "sha256": "c9c766bc35ac98f7ad6b8679cd2adcce077f8ed0514b25afa609489c836396c1",
+   "bytes": 4953
+  },
+  {
+   "file": "overall-consistency-matrix.json",
+   "sha256": "7488261601bf8e9930855cbdf1dfd233c7c9e9f4a5e557b7011be0877df034b5",
+   "bytes": 12687
+  },
+  {
+   "file": "owner-decision-traceability.json",
+   "sha256": "2cf6c1e7744d75d7c6b346c948e7a46524224fdb4bb849b56380be22511b001b",
+   "bytes": 10851
+  },
+  {
+   "file": "review-decision.md",
+   "sha256": "b33ec7b2645fdc6e65f21d40ecb5d05759ba9c896e0974d9721c68949f8b1c3c",
+   "bytes": 2213
+  },
+  {
+   "file": "state-and-error-review.md",
+   "sha256": "90d1ee2486aaac582c012d68f319388c3afcb82ff7311d6cb0465998e29553ce",
+   "bytes": 5078
+  },
+  {
+   "file": "validation.json",
+   "sha256": "ff887a34291e50726819071134c0587691ff1ff781cad9e7f392c69ca663faf0",
+   "bytes": 2194
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

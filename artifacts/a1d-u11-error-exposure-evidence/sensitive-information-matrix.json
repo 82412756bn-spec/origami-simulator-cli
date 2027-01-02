@@ -1,0 +1,191 @@
+{
+ "phase": "A1D-U11-VERIFICATION",
+ "status": "READ_ONLY_SENSITIVE_INFORMATION_MATRIX",
+ "note": "No real secret/token/password values are present or copied. VERIFIED_EXPOSURE = source visibly emits field; POTENTIAL_EXPOSURE = source passes field whose runtime content may be sensitive; NO_EVIDENCE_FOUND = no source evidence (not proof of impossibility).",
+ "matrix": [
+  {
+   "type": "Stack trace",
+   "classification": "VERIFIED_EXPOSURE",
+   "severity": "HIGH",
+   "where": [
+    "CLI --debug catches (render/bind/dieline/template/fold-helpers/fold-diff/fold-obj/fold-merge/deliver/analyze)",
+    "CLI layer-order --json after DEFOX constraints exception"
+   ],
+   "evidence": [
+    "src/commands/render.js:177-180",
+    "src/commands/dieline.js:133-137",
+    "src/commands/fold-helpers.js:64-67",
+    "src/solver/defox/index.js:143-150",
+    "src/commands/layer-order.js:133-136"
+   ],
+   "note": "Reveals source paths/module names/internal call structure; requires --debug or --json + constraints exception. No stack found in REST/MCP/WS normal paths."
+  },
+  {
+   "type": "Absolute path",
+   "classification": "VERIFIED_EXPOSURE",
+   "severity": "MEDIUM-HIGH",
+   "where": [
+    "CLI File not found messages after path.resolve",
+    "CLI success/error informational path prints",
+    "REST outputFile response path (artifact, adjacent to error flow)"
+   ],
+   "evidence": [
+    "src/index.js:934-940",
+    "src/commands/render.js:145-150",
+    "src/api/server.js:40-57,346-366"
+   ],
+   "note": "Source directly prints user/workspace absolute paths; path exposure verified. REST raw stderr can propagate CLI path text."
+  },
+  {
+   "type": "Relative path",
+   "classification": "VERIFIED_EXPOSURE",
+   "severity": "LOW-MEDIUM",
+   "where": [
+    "CLI input filenames and path.basename outputs",
+    "REST 404 pathname / route logs"
+   ],
+   "evidence": [
+    "src/commands/dieline.js:269-272",
+    "src/api/server.js:153-155",
+    "src/commands/serve.js:88-105"
+   ],
+   "note": "Internal project structure/path names may be exposed."
+  },
+  {
+   "type": "Environment variables",
+   "classification": "NO_EVIDENCE_FOUND",
+   "severity": "LOW",
+   "where": [
+    "error output paths"
+   ],
+   "evidence": [
+    "src/commands/serve.js:34",
+    "src/mcp/server.js:48",
+    "src/utils/local-sim.js:27-53"
+   ],
+   "note": "process.env used for config paths/ports, not directly interpolated into errors; third-party error could theoretically include config; not verified."
+  },
+  {
+   "type": "Credentials",
+   "classification": "NO_EVIDENCE_FOUND",
+   "severity": "UNKNOWN",
+   "where": [
+    "error output paths"
+   ],
+   "evidence": [
+    "source search for password/secret/api key found no credential fields"
+   ],
+   "note": "No credential field found in source; no proof external dependencies/user input cannot contain them."
+  },
+  {
+   "type": "Token / Cookie",
+   "classification": "NO_EVIDENCE_FOUND",
+   "severity": "UNKNOWN",
+   "where": [
+    "REST/MCP/internal logs"
+   ],
+   "evidence": [
+    "src/commands/serve.js:15-16 (body/query excluded from signals)",
+    "no cookie parsing in src"
+   ],
+   "note": "Serve logger comment deliberately excludes query string; no cookie handling found; arbitrary error.message could still contain user-supplied tokens if input echoed by Node/3rd-party."
+  },
+  {
+   "type": "Internal network info",
+   "classification": "VERIFIED_INTERNAL_ONLY_EXPOSURE",
+   "severity": "LOW-MEDIUM",
+   "where": [
+    "REST signals log peer_ip",
+    "CLI serve startup host/port"
+   ],
+   "evidence": [
+    "src/commands/serve.js:90-105,131-133"
+   ],
+   "note": "peer_ip persisted in local internal signals log; route/filename maybe visible; not part of normalized error envelope."
+  },
+  {
+   "type": "User input echo",
+   "classification": "VERIFIED_EXPOSURE",
+   "severity": "MEDIUM",
+   "where": [
+    "REST Not found path/method",
+    "REST Unknown command + available list",
+    "MCP unknown tool/missing arg",
+    "CLI file paths"
+   ],
+   "evidence": [
+    "src/api/server.js:153-155,285-290",
+    "src/mcp/server.js:345-356",
+    "src/index.js:934-940"
+   ],
+   "note": "User-controlled path/command/tool/key echoed; could carry sensitive string in path/command; query excluded for REST pathname."
+  },
+  {
+   "type": "JSON parse exception",
+   "classification": "POTENTIAL_EXPOSURE",
+   "severity": "MEDIUM",
+   "where": [
+    "REST 400 Invalid JSON body + e.message",
+    "MCP -32700 Parse error + e.message",
+    "CLI verify/fold-helpers catch e.message"
+   ],
+   "evidence": [
+    "src/api/server.js:276-281",
+    "src/mcp/server.js:393-397",
+    "src/index.js:949-975",
+    "src/commands/fold-helpers.js:64-67"
+   ],
+   "note": "Source passes SyntaxError message; Node version may include input snippet; runtime not verified here. WS uses fixed message (NO_EVIDENCE_FOUND for input echo)."
+  },
+  {
+   "type": "Third-party exception",
+   "classification": "POTENTIAL_EXPOSURE",
+   "severity": "MEDIUM",
+   "where": [
+    "CLI catch error.message",
+    "REST handler catch error.message",
+    "MCP catch err.message",
+    "WS session catch err.message"
+   ],
+   "evidence": [
+    "src/commands/render.js:177-180",
+    "src/api/server.js:298-300",
+    "src/mcp/server.js:369-373",
+    "src/api/ws-fold.js:55-58"
+   ],
+   "note": "Arbitrary thrown error.message could include URLs, paths, request context; no verified secret values in inspected source."
+  },
+  {
+   "type": "error.details / error.cause fields",
+   "classification": "NO_EVIDENCE_FOUND",
+   "severity": "LOW",
+   "where": [
+    "current source protocols"
+   ],
+   "evidence": [
+    "source search: no normalized CommandResult details/cause; details fields exist in fold-batch/fold-analyzer reports only"
+   ],
+   "note": "Legacy errors are plain strings/objects without standard cause; DEFOX error object has stage/error/stack (no cause)."
+  }
+ ],
+ "summary": {
+  "verified_exposure_types": [
+   "Stack trace",
+   "Absolute path",
+   "Relative path",
+   "User input echo",
+   "Internal network info (internal log)"
+  ],
+  "potential_exposure_types": [
+   "JSON parse exception",
+   "Third-party exception"
+  ],
+  "no_evidence_found_types": [
+   "Environment variables",
+   "Credentials",
+   "Token / Cookie",
+   "error.details / error.cause fields"
+  ],
+  "caveat": "NO_EVIDENCE_FOUND is not proof of absence; no actual secret values were observed or reproduced."
+ }
+}

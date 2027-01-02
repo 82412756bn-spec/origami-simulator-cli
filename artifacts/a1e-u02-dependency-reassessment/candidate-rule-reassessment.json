@@ -1,0 +1,50 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "status": "READ_ONLY_CANDIDATE_REASSESSMENT",
+ "prior_u02_summary": {
+  "support_for_revised_rule": "PARTIAL_SOURCE_SUPPORT_NOT_DECISIVE",
+  "support_for_blanket_rule": "CONFLICT_WITH_A1E_AND_CURRENT_WARNING/PARTIAL CASES",
+  "third_rule_specified": false,
+  "counterexamples_found": [
+   "SB-02 diagnostics lost in pipeline",
+   "SB-03 failed verdict with artifacts",
+   "SB-01/SB-04/SB-05 no structured warning/error distinction"
+  ],
+  "recommendation": "DEFER"
+ },
+ "candidates": [
+  {
+   "candidate": "A1E_REVISED_PARTIAL_ERROR_RULE",
+   "prior_status": "PARTIAL_SOURCE_SUPPORT_NOT_DECISIVE",
+   "reassessment_status": "STILL_NOT_DECISIVE",
+   "new_evidence_from_u07": "verified_partial_business_path_count=0; formally_approved_primary_artifact_count=0; pipeline videoError loss; no per-command partial declarations",
+   "new_evidence_from_u01": "enum_completeness_approved=false; operation_status=partial depends U07/U02; top-level placement not adopted",
+   "branch_1_evidence": "INSUFFICIENT: no structured diagnostics/scope/severity, propagation gap",
+   "branch_2_evidence": "INSUFFICIENT: primary sub-operation boundary/per-command artifact role undefined",
+   "conclusion": "Cannot adopt; remains DEFER/OPEN."
+  },
+  {
+   "candidate": "REVERT_TO_A1C_BLANKET_RULE",
+   "prior_status": "CONFLICT_WITH_A1E_AND_SOURCE_BEHAVIOR",
+   "reassessment_status": "STILL_CONFLICT",
+   "new_evidence_from_u07": "deliver/generate warning/informational cases retain artifacts; blanket error!=null iff status!=ok conflicts with A1-E partial design and doesn't explain localized warning cases",
+   "new_evidence_from_u01": "operation_status=partial remains candidate but A1-C blanket remains historical; no evidence supports revert",
+   "conclusion": "Do not restore blanket rule; conflict/CF-01 remains pending candidate approval."
+  },
+  {
+   "candidate": "OWNER_DEFINED_THIRD_RULE",
+   "prior_status": "UNVERIFIED",
+   "reassessment_status": "STILL_UNVERIFIED",
+   "new_evidence_from_u07": "gaps are artifact role declaration and diagnostic propagation, not a demonstrated need for third status rule",
+   "new_evidence_from_u01": "no alternate enum set defined; no third rule proposed",
+   "conclusion": "No third rule; do not create."
+  }
+ ],
+ "summary": {
+  "revised_rule_adoptable": false,
+  "blanket_rule_revert_supported": false,
+  "third_rule_required": false,
+  "decision": "DEFER",
+  "reason": "Both branches of revised rule lack business boundary and diagnostic evidence; U07/U01 remain DEFER/OPEN."
+ }
+}

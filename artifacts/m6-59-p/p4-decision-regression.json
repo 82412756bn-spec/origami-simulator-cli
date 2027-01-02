@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-P/P4",
+ "baseline": "O independent reference replay",
+ "total": 94571,
+ "decision_changes": 0,
+ "rule_family_changes": 0,
+ "reason_changes": 0,
+ "proof_canonicalization_changes": 73808,
+ "unresolved_canonicalization_changes": 70132,
+ "provenance_changes": 0,
+ "eps_changes": 0,
+ "policy_changes": 0,
+ "precedence_changes": 0,
+ "decisions_unchanged": 94571,
+ "p1_status": "unresolved",
+ "note": "P1 unresolved -> no precedence change; canonicalization does not modify decisions/reason/provenance/eps"
+}

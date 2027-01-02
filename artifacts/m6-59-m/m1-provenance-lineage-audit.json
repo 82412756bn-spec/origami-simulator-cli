@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-M/M1-provenance",
+ "unique_provenance_values": 1,
+ "values": [
+  "h3-semantic+ g4-registry"
+ ],
+ "lineage_resolved": 72953,
+ "constraints_with_multiple_provenance": 0,
+ "decision_id_unique": 72953,
+ "note": "one static provenance string per constraint from H3+G4 registry; no multi-provenance conflicts"
+}

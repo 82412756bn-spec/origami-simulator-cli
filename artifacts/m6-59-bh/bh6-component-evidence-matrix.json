@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-BH/BH6",
+ "component_evidence": [
+  {
+   "component": 1,
+   "coherence_class": "MIXED_PROVENANCE_CLUSTERS",
+   "p_identities": [
+    {
+     "id": 62,
+     "P": 11182
+    },
+    {
+     "id": 7628,
+     "P": 11181
+    }
+   ],
+   "evidence_summary": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence"
+  },
+  {
+   "component": 3,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_identities": [
+    {
+     "id": 427,
+     "P": 6372
+    }
+   ],
+   "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+  },
+  {
+   "component": 4,
+   "coherence_class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "p_identities": [
+    {
+     "id": 50,
+     "P": 8712
+    },
+    {
+     "id": 682,
+     "P": 8711
+    }
+   ],
+   "evidence_summary": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence"
+  },
+  {
+   "component": 9,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_identities": [
+    {
+     "id": 97,
+     "P": 11165
+    }
+   ],
+   "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+  },
+  {
+   "component": 2,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_identities": [],
+   "evidence_summary": "no P boundary signature on either side",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "no P boundary signature on either side"
+  },
+  {
+   "component": 5,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_identities": [
+    {
+     "id": 602,
+     "P": 1959
+    }
+   ],
+   "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+  },
+  {
+   "component": 6,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_identities": [
+    {
+     "id": 3836,
+     "P": 11308
+    }
+   ],
+   "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+  },
+  {
+   "component": 7,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_identities": [],
+   "evidence_summary": "no P boundary signature on either side",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "no P boundary signature on either side"
+  },
+  {
+   "component": 8,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_identities": [],
+   "evidence_summary": "no P boundary signature on either side",
+   "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+   "direct_crosswalk_evidence": "no P boundary signature on either side"
+  }
+ ],
+ "unresolved_components": [
+  1,
+  3,
+  4,
+  9
+ ],
+ "conclusions": "comp1 and comp4 have direct structural SP crosswalk between two P identities, but ordered cycles and occurrence identities differ; comp3/comp9 have only one P identity and one missing P signature. No component qualifies to elevate to topology equivalence; all remain TOPOLOGY_EQUIVALENCE_UNRESOLVED."
+}

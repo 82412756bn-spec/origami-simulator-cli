@@ -1,0 +1,98 @@
+{
+ "phase": "M6-59-BV/invariants",
+ "total": 16,
+ "passed": 16,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..BU frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 877,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "BV schema gap7 confirmed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "BV current ledger empty/no corruption",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "BV v2 prototype fix validated not applied",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "BV gates closed/no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

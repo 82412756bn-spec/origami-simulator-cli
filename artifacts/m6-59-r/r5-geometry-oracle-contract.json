@@ -1,0 +1,60 @@
+{
+ "contract_version": "r5-geometry-oracle-contract-v1",
+ "phase": "M6-59-R/R5",
+ "allowed_inputs": [
+  "raw face polygons / vertices",
+  "raw edge-vertex incidence",
+  "explicit topology index cells",
+  "eps_context"
+ ],
+ "forbidden_inputs": [
+  "FaceHealth validity labels as geometry truth",
+  "policy decisions",
+  "quarantine labels",
+  "cell status as overlap proof"
+ ],
+ "proof_requirements": {
+  "exact": [
+   "exact polygon predicate or clipping computation",
+   "threshold_sensitive flag",
+   "method recorded",
+   "eps_context recorded",
+   "recomputable from raw geometry"
+  ],
+  "sampling_only": [
+   "must be marked sampling-estimate",
+   "cannot satisfy exact_geometry_evidence"
+  ],
+  "unknown_missing": [
+   "fail-closed",
+   "never upgrade to independent or exact"
+  ]
+ },
+ "independence_requirements": {
+  "independent_geometry_evidence": [
+   "proof=exact",
+   "method in convex-clip/triangulation+clip",
+   "both endpoint faces health-valid",
+   "neither endpoint is an invalid face",
+   "not threshold_sensitive",
+   "not eps_sensitive",
+   "no FaceHealth->GeometryProof dependency"
+  ],
+  "shared_cause": [
+   "requires explicit shared upstream event evidence, not shared face alone"
+  ],
+  "derived_geometry": [
+   "requires explicit dependency chain and facehealth_as_geometry_proof=true"
+  ],
+  "facehealth_separation": "FaceHealth status is a separate layer and must not supply geometry truth"
+ },
+ "provenance_requirements": [
+  "source file/registry",
+  "pair-level evidence",
+  "health_a/health_b mapping order",
+  "method",
+  "threshold_sensitive",
+  "eps_context",
+  "missing evidence list"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-BA/BA4",
+ "proven": [
+  "production conversion.js uses support lines extended by SCALE for intersection candidates (lines 188-189)",
+  "candidate acceptance checks only point_comp(x,v) and behind condition; no finite-segment membership check in intersection block",
+  "SL[si] is lines overlapping segment; multi-ID same-side groups are overlapping bundles, merged via seg_comp and SL.push",
+  "finite endpoints used for line propagation/termination (LV[li][1] checks), not event predicate",
+  "8 multi-line AZ events validate all-line strict overconstraint"
+ ],
+ "not_proven": [
+  "semantic correctness of survivor vs z",
+  "whether endpoint priority or extension-event handling should change in production",
+  "canonical/topology identity policy",
+  "production fix"
+ ],
+ "boundary": "BA is source-semantics audit only. It proves AZ finite-segment per-side/all-line classifications are diagnostics, not production constraint violations; it does not select survivor/z winner or approve any production change.",
+ "approval_status": "PRODUCTION_SWEEP_SUPPORT_LINE_SEMANTICS_SL_BUNDLES_NOT_INDEPENDENT_CONSTRAINTS_FINITE_SEGMENT_NOT_EVENT_PREDICATE_NO_PRODUCTION_FIX_APPROVED"
+}

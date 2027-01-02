@@ -1,0 +1,323 @@
+{
+ "phase": "M6-59-BB/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 provenance 11906 / target contexts86 / missing0",
+   "pass": true,
+   "detail": {
+    "prov": 11906,
+    "ctx": 86,
+    "miss": 0
+   }
+  },
+  {
+   "name": "U2 target event mismatch0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U3 phase pairs 29/53/4",
+   "pass": true,
+   "detail": {
+    "line_endpoint->intersection": 29,
+    "intersection->intersection": 53,
+    "intersection->line_endpoint": 4
+   }
+  },
+  {
+   "name": "U4 survivor phases line29/int57",
+   "pass": true,
+   "detail": {
+    "line_endpoint": 29,
+    "intersection": 57
+   }
+  },
+  {
+   "name": "U5 z phases int82/line4",
+   "pass": true,
+   "detail": {
+    "intersection": 82,
+    "line_endpoint": 4
+   }
+  },
+  {
+   "name": "U6 survivor endpoint non-target 26/29",
+   "pass": true,
+   "detail": {
+    "events_total": 86,
+    "provenance_vertices_total": 11906,
+    "target_contexts": 86,
+    "missing_provenance": 0,
+    "target_event_mismatch": 0,
+    "phase_pairs": {
+     "line_endpoint->intersection": 29,
+     "intersection->intersection": 53,
+     "intersection->line_endpoint": 4
+    },
+    "survivor_phases": {
+     "line_endpoint": 29,
+     "intersection": 57
+    },
+    "z_phases": {
+     "intersection": 82,
+     "line_endpoint": 4
+    },
+    "survivor_line_endpoint_events": 29,
+    "survivor_line_endpoint_source_line_in_target": 3,
+    "survivor_line_endpoint_source_line_not_in_target": 26,
+    "z_line_endpoint_events": 4,
+    "survivor_lines_subset_target": 51,
+    "z_lines_equal_target": 80,
+    "z_lines_subset_target": 84,
+    "same_creation_source_lines": 46,
+    "different_creation_source_lines": 40,
+    "survivor_created_before_z": 62,
+    "z_created_before_survivor": 24,
+    "distinct_ids_all": true,
+    "distinct_creation_seq_all": true,
+    "unique_survivor_ids": 14,
+    "unique_z_ids": 13,
+    "survivor_z_id_overlap": 5,
+    "survivor_final_P_present": 33,
+    "z_final_P_present": 42,
+    "both_final_P": 22,
+    "same_final_P_events": 0,
+    "distinct_final_P_when_both": 22,
+    "survivor_only_P": 11,
+    "z_only_P": 20,
+    "neither_P": 33,
+    "unique_survivor_P": 5,
+    "unique_z_P": 5,
+    "unique_P_overlap_across_roles": 2,
+    "line_endpoint_survivor_not_target_examples": [
+     {
+      "seq": 10094,
+      "target_lines": [
+       673,
+       783
+      ],
+      "survivor_line_id": 670,
+      "survivor_id": 427,
+      "z_source_lines": [
+       673,
+       783
+      ]
+     },
+     {
+      "seq": 10174,
+      "target_lines": [
+       673,
+       783
+      ],
+      "survivor_line_id": 670,
+      "survivor_id": 427,
+      "z_source_lines": [
+       673,
+       783
+      ]
+     },
+     {
+      "seq": 10341,
+      "target_lines": [
+       673,
+       783
+      ],
+      "survivor_line_id": 670,
+      "survivor_id": 427,
+      "z_source_lines": [
+       673,
+       783
+      ]
+     },
+     {
+      "seq": 10498,
+      "target_lines": [
+       673,
+       783
+      ],
+      "survivor_line_id": 670,
+      "survivor_id": 427,
+      "z_source_lines": [
+       673,
+       783
+      ]
+     },
+     {
+      "seq": 10622,
+      "target_lines": [
+       673,
+       783
+      ],
+      "survivor_line_id": 670,
+      "survivor_id": 427,
+      "z_source_lines": [
+       673,
+       783
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "U7 z lines equal target80 / subset84",
+   "pass": true,
+   "detail": {
+    "eq": 80,
+    "subset": 84
+   }
+  },
+  {
+   "name": "U8 same source lines46 / diff40",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 survivor earlier62 / z earlier24",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 distinct ids/creation seq all86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 unique ids 14/13 overlap5",
+   "pass": true,
+   "detail": {
+    "s": 14,
+    "z": 13,
+    "overlap": 5
+   }
+  },
+  {
+   "name": "U12 final P present33/42; unique5/5 overlap2",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 bothP22 sameP0 survivorOnly11 zOnly20 neither33",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 example seq10094 endpoint line670 not target",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 10094,
+     "target_lines": [
+      673,
+      783
+     ],
+     "survivor_line_id": 670,
+     "survivor_id": 427,
+     "z_source_lines": [
+      673,
+      783
+     ]
+    },
+    {
+     "seq": 10174,
+     "target_lines": [
+      673,
+      783
+     ],
+     "survivor_line_id": 670,
+     "survivor_id": 427,
+     "z_source_lines": [
+      673,
+      783
+     ]
+    },
+    {
+     "seq": 10341,
+     "target_lines": [
+      673,
+      783
+     ],
+     "survivor_line_id": 670,
+     "survivor_id": 427,
+     "z_source_lines": [
+      673,
+      783
+     ]
+    },
+    {
+     "seq": 10498,
+     "target_lines": [
+      673,
+      783
+     ],
+     "survivor_line_id": 670,
+     "survivor_id": 427,
+     "z_source_lines": [
+      673,
+      783
+     ]
+    },
+    {
+     "seq": 10622,
+     "target_lines": [
+      673,
+      783
+     ],
+     "survivor_line_id": 670,
+     "survivor_id": 427,
+     "z_source_lines": [
+      673,
+      783
+     ]
+    }
+   ]
+  },
+  {
+   "name": "U15 BB4 boundary no winner/no fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BA frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 line endpoint source in target3",
+   "pass": true,
+   "detail": 3
+  },
+  {
+   "name": "U21 z line endpoint4 all subset target",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 all 86 rows distinct ids",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

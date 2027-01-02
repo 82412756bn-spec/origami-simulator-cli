@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-AN/AN3",
+ "classification": "collinear_consecutive_original_edges_plus_infinite_line_on_line_sweep_token_mismatch",
+ "is_true_line_identity_alias_map": false,
+ "evidence_by_layer": {
+  "input_topology": "EV edges 174 and 175 are distinct original edges sharing original vertex 91, collinear, with same EF faces [28,37]; no input alias map.",
+  "line_normalization": "L[174] and L[175] preserve their original EV/Vf endpoints unchanged; both lines exist separately.",
+  "geometry_planarize": "exact line174∩214 point (t174=0.139) and line175∩214 point (t175=1.046 beyond line175 endpoint) differ by 2.25e-11; sweep creates separate canonical vertices 11261→P11006 and 11503→P11007, then final incidence around those P vertices uses line174.",
+  "incidence_construction": "SE of final segments after shared vertex uses line174; line175 remains in 16 SP segments and in overlap segment 21669 with SE [174,175]."
+ },
+ "why_token_says_175": "token I:175|214 records active SL left/right line sets at an intersection event where active segment belonged to line175 (infinite-line on_line extension); it does not encode final segment SE allocation.",
+ "why_final_P_says_174": "the segment containing P11006/P11007 lies on line174 segment after the shared endpoint; production SE assigns line174, not line175.",
+ "forbidden_alias_map": "Mapping 175→174 globally is invalid: it would erase original edge/vertex identity and contradict line175 own 16 SP segments and SE[174,175] overlap segment.",
+ "conclusion": "The observed 175 vs 174 mismatch is explained by collinear consecutive original edges plus infinite-line sweep token construction and final segment SE allocation; no general line alias/substitution map exists or should be created."
+}

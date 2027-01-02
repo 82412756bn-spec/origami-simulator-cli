@@ -1,0 +1,99 @@
+{
+ "phase": "M6-59-J/J3",
+ "cases": {
+  "Popup_castlePopup.fold": {
+   "raw_triples": 14371,
+   "eligible_triples": 9492,
+   "blocked_triples": 4879,
+   "accepted_constraints": 1844,
+   "eligible_unique_triples": 3164,
+   "total_unique_blocked_triples": 7987,
+   "uniqueness": {
+    "uniqueness_proven": false,
+    "uniqueness_on_constrained_variables": false,
+    "solutions_per_component": [
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     4,
+     5
+    ],
+    "exhaustive_within_lim": false,
+    "solution_count_lower_bound": 2560,
+    "unconstrained_vars": 2,
+    "lim": 5
+   },
+   "verification": {
+    "status": "solved",
+    "violations": [],
+    "checked_items": 5008,
+    "assigned_vars": 1489,
+    "unconstrained_vars": 2,
+    "blocked_risk": {
+     "total_unique_blocked_triples": 4823,
+     "potentially_solution_relevant": 4808,
+     "provably_irrelevant_to_current_constrained_solution": 15,
+     "semantics_unresolved": 0,
+     "insufficient_evidence": 0
+    },
+    "accepted_constraints": 1844,
+    "accepted_ExF": 1844,
+    "accepted_ExE": 0,
+    "eligible_unique_triples": 3164,
+    "blocked_triples": 4879,
+    "raw_triples": 14371
+   }
+  },
+  "Popup_popupSimple.fold": {
+   "raw_triples": 59060,
+   "eligible_triples": 47292,
+   "blocked_triples": 11768,
+   "accepted_constraints": 888,
+   "eligible_unique_triples": 15764,
+   "total_unique_blocked_triples": 27264,
+   "uniqueness": {
+    "uniqueness_proven": false,
+    "uniqueness_on_constrained_variables": false,
+    "solutions_per_component": [
+     1,
+     5
+    ],
+    "exhaustive_within_lim": false,
+    "solution_count_lower_bound": 5,
+    "unconstrained_vars": 0,
+    "lim": 5
+   },
+   "verification": {
+    "status": "solved",
+    "violations": [],
+    "checked_items": 16652,
+    "assigned_vars": 1189,
+    "unconstrained_vars": 0,
+    "blocked_risk": {
+     "total_unique_blocked_triples": 11500,
+     "potentially_solution_relevant": 11500,
+     "provably_irrelevant_to_current_constrained_solution": 0,
+     "semantics_unresolved": 0,
+     "insufficient_evidence": 0
+    },
+    "accepted_constraints": 888,
+    "accepted_ExF": 325,
+    "accepted_ExE": 563,
+    "eligible_unique_triples": 15764,
+    "blocked_triples": 11768,
+    "raw_triples": 59060
+   }
+  }
+ },
+ "summary": {
+  "solved_cases": 2,
+  "both_solved_under_admitted": true,
+  "all_accepted_constraints_satisfied": true,
+  "any_uniqueness_proven": false,
+  "all_have_blocked_triples": true
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-S/S6-property",
+ "total": 12,
+ "passed": 12,
+ "properties": [
+  {
+   "name": "P1 health.simple change does not silently upgrade proof",
+   "pass": true,
+   "detail": {
+    "orig_rank": 3,
+    "variant_rank": 2
+   }
+  },
+  {
+   "name": "P2 health.convex change does not masquerade as geometry fact change",
+   "pass": true,
+   "detail": {
+    "relation": "boundary-touch",
+    "methods": [
+     "convex-clip",
+     "triangulation+clip"
+    ]
+   }
+  },
+  {
+   "name": "P3 deleting FaceHealth does not change independent Oracle geometry result",
+   "pass": true,
+   "detail": {
+    "relation": "boundary-touch"
+   }
+  },
+  {
+   "name": "P4 method dispatch dependency on health must be detected",
+   "pass": true,
+   "detail": {
+    "method_dispatch_changed": true,
+    "geometry_result_changed": true,
+    "proof_level_changed": true,
+    "health_dependency_detected": true,
+    "original": {
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip",
+     "area": null
+    },
+    "variant": {
+     "relation": "ambiguous",
+     "proof": "sampling-estimate",
+     "method": "sampling-estimate",
+     "area": null
+    }
+   }
+  },
+  {
+   "name": "P5 geometry input change changes fingerprint",
+   "pass": true,
+   "detail": {
+    "fp1": "664b8b9c01032270",
+    "fp2": "31e6c828010321b4"
+   }
+  },
+  {
+   "name": "P6 eps change preserves eps_context",
+   "pass": true,
+   "detail": "dependent_or_unverified"
+  },
+  {
+   "name": "P7 exact proof deletion cannot upgrade proof",
+   "pass": true,
+   "detail": {
+    "rank": 0
+   }
+  },
+  {
+   "name": "P8 unknown relation fails closed",
+   "pass": true,
+   "detail": "insufficient_or_unknown_fail_closed"
+  },
+  {
+   "name": "P9 derived/shared evidence cannot masquerade as independent",
+   "pass": true,
+   "detail": {
+    "derived": "derived_or_shared_not_independent",
+    "shared": "derived_or_shared_not_independent"
+   }
+  },
+  {
+   "name": "P10 repeated runs deterministic",
+   "pass": true,
+   "detail": "same input twice"
+  },
+  {
+   "name": "P11 field order does not affect result",
+   "pass": true,
+   "detail": "reordered object keys"
+  },
+  {
+   "name": "P12 170 constraint identity and pair mapping preserved",
+   "pass": true,
+   "detail": {
+    "total": 170,
+    "unique": 170,
+    "pair_match": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-AR/AR5",
+ "confirmed": [
+  "exact active node identity set preserved in all 1978 qualified alternative trees (86 events × 23 orders)",
+  "86/86 events have non-base alternative order hitting competing z",
+  "result distribution over qualified different trees: survivor 1101, z 868, NEW_VERTEX 9, other existing 0",
+  "production result remains deterministic under fixed production replay; AR is counterfactual only"
+ ],
+ "not_proven": [
+  "semantic correctness of z vs survivor",
+  "downstream P/SP/SE/SF/face/cell changes",
+  "cell boundary/topology change",
+  "production fix or survivor selection"
+ ],
+ "required_next_work": [
+  "candidate-only full-chain downstream topology diff using alternative merge target",
+  "separate semantic adjudication of survivor vs competing z identity",
+  "explicit ordering/equivalence contract and survivor policy before any production change"
+ ],
+ "approval_status": "COUNTERFACTUAL_AVL_TARGET_SENSITIVITY_PROVEN_86_OF_86_NO_PRODUCTION_FIX_APPROVED"
+}

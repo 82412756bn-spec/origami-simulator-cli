@@ -1,0 +1,153 @@
+{
+ "phase": "M6-59-BL/BL6",
+ "total": 13,
+ "passed": 13,
+ "checks": [
+  {
+   "name": "V1 both certificates valid under V1",
+   "pass": true,
+   "detail": [
+    {
+     "c": 1,
+     "valid": true
+    },
+    {
+     "c": 4,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "V2 comp1 rule R2/R3/R4/R5 violated",
+   "pass": true,
+   "detail": [
+    "R2_CYCLE_LENGTH_EQUAL",
+    "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+    "R4_INCIDENT_SP_SET_EQUAL",
+    "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS"
+   ]
+  },
+  {
+   "name": "V3 comp4 rule R2/R3/R4/R5 violated",
+   "pass": true,
+   "detail": [
+    "R2_CYCLE_LENGTH_EQUAL",
+    "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+    "R4_INCIDENT_SP_SET_EQUAL",
+    "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS"
+   ]
+  },
+  {
+   "name": "V4 maximality passed both",
+   "pass": true,
+   "detail": [
+    {
+     "c": 1,
+     "path": 1,
+     "pass": true
+    },
+    {
+     "c": 4,
+     "path": 1,
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "V5 no additional shared neighbor/wedge/raw triple",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V6 derived SE/SF/cells confined to shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V7 closure decisions 4 statuses",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "pair": [
+      62,
+      7628
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent P boundary signature for 2272/3456",
+      "new direct incidence mapping not derivable from shared SP/SE/SF or FC reachability"
+     ]
+    },
+    {
+     "component": 4,
+     "pair": [
+      50,
+      682
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_OBSTRUCTED",
+     "reason": "valid V1 obstruction certificate + maximality audit passed",
+     "reopen_conditions": [
+      "new independent direct boundary/wedge occurrence evidence beyond shared SP17403",
+      "new independent P boundary signatures/incidence for another identity"
+     ]
+    },
+    {
+     "component": 3,
+     "pair": [
+      427,
+      6011
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "6011 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 6011"
+     ]
+    },
+    {
+     "component": 9,
+     "pair": [
+      97,
+      11764
+     ],
+     "status": "BOUNDARY_CORRESPONDENCE_AUDIT_CLOSED_EVIDENCE_INSUFFICIENT",
+     "reason": "11764 lacks P boundary signature (final_P=null)",
+     "reopen_conditions": [
+      "new independent P boundary signature for 11764"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "V8 no topology/winner/fix claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N1 ignoring cycle length mismatch invalidates cert",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 fake shared neighbor must fail maximality",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 indirect FC cannot certify boundary",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 fake rotation equality must break obstruction",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 shared wedge cell mapping cannot equal wedge triple identity",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "phase": "M6-59-AQ/AQ1",
+ "population": "AF 86 non-transitive merge events in fixed production sweep/Q/AVL replay",
+ "fixed_order_replay": {
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true,
+  "q_insert_operations": 18690,
+  "q_merge_events": 6784,
+  "non_transitive_merge_events": 86
+ },
+ "decision_count": 86,
+ "path_contract_checks": {
+  "all_terminal_is_merged_into": true,
+  "all_terminal_trace_last_two_comp0": true,
+  "all_comp0_nodes_only_terminal": true,
+  "path_length_min": 3,
+  "path_length_max": 10,
+  "path_length_distribution": {
+   "3": 1,
+   "5": 5,
+   "6": 19,
+   "7": 20,
+   "8": 12,
+   "9": 25,
+   "10": 4
+  },
+  "unique_survivor_vertices": 14,
+  "unique_competing_z_vertices": 13
+ },
+ "competing_equivalent_off_path": {
+  "events_with_competing_z_on_path": 0,
+  "events_with_competing_z_off_path": 86,
+  "events_where_z_equivalent_to_inserted": 86,
+  "events_where_z_equivalent_to_survivor": 0,
+  "events_where_would_merge_z_if_hit_first": 86,
+  "interpretation": "For all 86 fixed-order decisions, inserted vertex vi is point_comp-equivalent to both terminal survivor res and active competing z, while res and z are not equivalent. The actual path never visits z and hits res with comp=0; if the path had hit z first, AVL insert would return z. Therefore each merge target depends on the actual AVL path avoiding z."
+ },
+ "conclusion": "All 86 comparator-non-transitivity-exposed merge decisions are path-dependent at the decision layer; fixed production path chooses the recorded survivor."
+}

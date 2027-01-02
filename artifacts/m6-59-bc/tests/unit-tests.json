@@ -1,0 +1,469 @@
+{
+ "phase": "M6-59-BC/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 22 unique identities / 14 survivor /13 z /5 both",
+   "pass": true,
+   "detail": {
+    "u": 22,
+    "s": 14,
+    "z": 13,
+    "both": 5
+   }
+  },
+  {
+   "name": "U2 both-role IDs exact",
+   "pass": true,
+   "detail": [
+    50,
+    682,
+    2272,
+    3034,
+    3775
+   ]
+  },
+  {
+   "name": "U3 reuse multi 17 / single 5",
+   "pass": true,
+   "detail": {
+    "multi": 17,
+    "single": 5
+   }
+  },
+  {
+   "name": "U4 max identity 7628 22 events",
+   "pass": true,
+   "detail": 22
+  },
+  {
+   "name": "U5 13 distinct pairs / 10 repeated / 3 singleton",
+   "pass": true,
+   "detail": {
+    "pairs": 13,
+    "repeated": 10,
+    "single": [
+     "850|1839",
+     "1789|2372",
+     "97|11764"
+    ]
+   }
+  },
+  {
+   "name": "U6 components9 event counts sum86",
+   "pass": true,
+   "detail": [
+    32,
+    19,
+    10,
+    7,
+    7,
+    7,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "U7 largest component32 / top2 51",
+   "pass": true,
+   "detail": {
+    "largest": 32,
+    "top2": 51
+   }
+  },
+  {
+   "name": "U8 component node/event breakdown",
+   "pass": true,
+   "detail": [
+    {
+     "n": 4,
+     "e": 32,
+     "nodes": [
+      62,
+      2272,
+      3456,
+      7628
+     ]
+    },
+    {
+     "n": 3,
+     "e": 19,
+     "nodes": [
+      2599,
+      3034,
+      3775
+     ]
+    },
+    {
+     "n": 2,
+     "e": 10,
+     "nodes": [
+      427,
+      6011
+     ]
+    },
+    {
+     "n": 2,
+     "e": 7,
+     "nodes": [
+      50,
+      682
+     ]
+    },
+    {
+     "n": 3,
+     "e": 7,
+     "nodes": [
+      602,
+      1789,
+      2372
+     ]
+    },
+    {
+     "n": 2,
+     "e": 7,
+     "nodes": [
+      2742,
+      3836
+     ]
+    },
+    {
+     "n": 2,
+     "e": 2,
+     "nodes": [
+      2627,
+      5097
+     ]
+    },
+    {
+     "n": 2,
+     "e": 1,
+     "nodes": [
+      850,
+      1839
+     ]
+    },
+    {
+     "n": 2,
+     "e": 1,
+     "nodes": [
+      97,
+      11764
+     ]
+    }
+   ]
+  },
+  {
+   "name": "U9 final P linked identities8 / unique P8",
+   "pass": true,
+   "detail": {
+    "ids": 8,
+    "P": 8
+   }
+  },
+  {
+   "name": "U10 multiple identity same P groups0 / one-to-one true",
+   "pass": true,
+   "detail": [
+    {
+     "final_P": 1959,
+     "identity_count": 1,
+     "identity_ids": [
+      602
+     ],
+     "identities": [
+      {
+       "id": 602,
+       "survivor_events": 0,
+       "z_events": 6,
+       "creation_seq": 1750,
+       "phase": "intersection",
+       "component_index": 5
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 3,
+      "incident_face_count": 3
+     }
+    },
+    {
+     "final_P": 6372,
+     "identity_count": 1,
+     "identity_ids": [
+      427
+     ],
+     "identities": [
+      {
+       "id": 427,
+       "survivor_events": 10,
+       "z_events": 0,
+       "creation_seq": 1342,
+       "phase": "line_endpoint",
+       "component_index": 3
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 4,
+      "incident_face_count": 4
+     }
+    },
+    {
+     "final_P": 8711,
+     "identity_count": 1,
+     "identity_ids": [
+      682
+     ],
+     "identities": [
+      {
+       "id": 682,
+       "survivor_events": 4,
+       "z_events": 3,
+       "creation_seq": 1854,
+       "phase": "intersection",
+       "component_index": 4
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 7,
+      "incident_face_count": 8
+     }
+    },
+    {
+     "final_P": 8712,
+     "identity_count": 1,
+     "identity_ids": [
+      50
+     ],
+     "identities": [
+      {
+       "id": 50,
+       "survivor_events": 3,
+       "z_events": 4,
+       "creation_seq": 114,
+       "phase": "line_endpoint",
+       "component_index": 4
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 3,
+      "incident_face_count": 8
+     }
+    },
+    {
+     "final_P": 11165,
+     "identity_count": 1,
+     "identity_ids": [
+      97
+     ],
+     "identities": [
+      {
+       "id": 97,
+       "survivor_events": 1,
+       "z_events": 0,
+       "creation_seq": 272,
+       "phase": "line_endpoint",
+       "component_index": 9
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 4,
+      "incident_face_count": 4
+     }
+    },
+    {
+     "final_P": 11181,
+     "identity_count": 1,
+     "identity_ids": [
+      7628
+     ],
+     "identities": [
+      {
+       "id": 7628,
+       "survivor_events": 0,
+       "z_events": 22,
+       "creation_seq": 12166,
+       "phase": "intersection",
+       "component_index": 1
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 3,
+      "incident_face_count": 4
+     }
+    },
+    {
+     "final_P": 11182,
+     "identity_count": 1,
+     "identity_ids": [
+      62
+     ],
+     "identities": [
+      {
+       "id": 62,
+       "survivor_events": 15,
+       "z_events": 0,
+       "creation_seq": 148,
+       "phase": "line_endpoint",
+       "component_index": 1
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 2,
+      "incident_face_count": 4
+     }
+    },
+    {
+     "final_P": 11308,
+     "identity_count": 1,
+     "identity_ids": [
+      3836
+     ],
+     "identities": [
+      {
+       "id": 3836,
+       "survivor_events": 0,
+       "z_events": 7,
+       "creation_seq": 6440,
+       "phase": "intersection",
+       "component_index": 6
+      }
+     ],
+     "incidence": {
+      "incident_SP_count": 3,
+      "incident_face_count": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "U11 cross-role P overlap identities 50/682",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "final_P": 8712
+    },
+    {
+     "id": 682,
+     "final_P": 8711
+    }
+   ]
+  },
+  {
+   "name": "U12 no duplicate creation coords",
+   "pass": true,
+   "detail": {
+    "distinct": 22,
+    "dup": 0
+   }
+  },
+  {
+   "name": "U13 P groups incidence recorded",
+   "pass": true,
+   "detail": [
+    {
+     "p": 1959,
+     "sp": 3,
+     "faces": 3
+    },
+    {
+     "p": 6372,
+     "sp": 4,
+     "faces": 4
+    },
+    {
+     "p": 8711,
+     "sp": 7,
+     "faces": 8
+    },
+    {
+     "p": 8712,
+     "sp": 3,
+     "faces": 8
+    },
+    {
+     "p": 11165,
+     "sp": 4,
+     "faces": 4
+    },
+    {
+     "p": 11181,
+     "sp": 3,
+     "faces": 4
+    },
+    {
+     "p": 11182,
+     "sp": 2,
+     "faces": 4
+    },
+    {
+     "p": 11308,
+     "sp": 3,
+     "faces": 2
+    }
+   ]
+  },
+  {
+   "name": "U14 BC5 boundary no multi identity same P",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BC5 status no fix",
+   "pass": true,
+   "detail": "IDENTITY_GRAPH_22_IDENTITIES_9_COMPONENTS_13_PAIRS_P_MAPPING_ONE_TO_ONE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BB frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 all 86 rows used",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U21 largest component nodes exact",
+   "pass": true,
+   "detail": [
+    62,
+    2272,
+    3456,
+    7628
+   ]
+  },
+  {
+   "name": "U22 second component nodes exact",
+   "pass": true,
+   "detail": [
+    2599,
+    3034,
+    3775
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "phase": "M6-59-Z/Z1",
+ "contract_version": "parity-constraint-contract-v1",
+ "objects": {
+  "A_geometric_segment": "coordinate segment/line support (original or snapped geometry)",
+  "B_original_source_edge": "original input edge with EV endpoints and EF incidence",
+  "C_clipped_edge_interval": "interval [t_min,t_max] on a source line clipped by snapped P endpoints",
+  "D_SP_segment": "snapped planar segment keyed by SP endpoint pair (SP[sp])",
+  "E_SE_edge": "entry in SE[sp] referencing an original source edge id (multiplicity relation)",
+  "F_face_incidence": "face membership on a source edge (EF) or SP union (SF_map)",
+  "G_cell_adjacency": "unordered cell pair sharing an SP segment (SC[sp])",
+  "H_parity_constraint": "edge constraint CF_v(f) = CF_u(f) XOR tau_e(f) for each face f with provenance",
+  "I_parity_toggle": "boolean tau_e(f) in {0,1} for a specific face on one parity constraint edge"
+ },
+ "mappings": [
+  "D SP -> 0..2 cells in SC; D SP -> many SE entries; E SE entry -> one B original source edge (many-to-one)",
+  "D SP + each E SE entry -> one C clipped interval (derived from snapped endpoints and original line)",
+  "E SE entry -> EF face incidence (F); D SP -> union of EF faces = SF_map unique faces (F)",
+  "G cell adjacency is derived from D SP SC; multiple D SP segments may map to the same G cell pair (many-to-one)",
+  "H parity constraint is a semantic object; currently production maps one H per D SP segment, but this one-to-one is not proven in general",
+  "I toggle is per (H, face); source multiplicity of E does not automatically equal parity toggle multiplicity"
+ ],
+ "xor_definition": {
+  "equation": "For every face f and cell pair (u,v): CF_v(f) = CF_u(f) XOR tau_e(f).",
+  "cycle_condition": "Along any closed cycle of parity constraints, XOR of tau_e(f) must equal 0 for satisfiability; XOR=1 is an odd-cycle contradiction.",
+  "caveat": "An odd cycle proves mathematical contradiction only if every constraint in the cycle is semantically valid and boundary-equivalent conditions are established. Parity consistency never proves geometric or topological correctness."
+ },
+ "equivalence_conditions": {
+  "duplicate_constraint": "same cell adjacency AND same face toggle set AND proven topological boundary equivalence (or identical source constraint identity) AND provenance complete",
+  "independent_constraint": "different cell adjacency OR different face toggle set OR same cell pair but distinct proven topological boundary",
+  "unknown_or_ambiguous": "boundary identity unproven, source multiplicity ambiguous, or provenance incomplete -> keep unresolved fail-closed; do not deduplicate or merge",
+  "necessary_not_sufficient": [
+   "same geometric support",
+   "same clipped interval",
+   "same EF incidence",
+   "same SF_map union",
+   "same cell adjacency",
+   "same face toggle set"
+  ]
+ },
+ "unresolved_clauses": [
+  "No proven boundary_identity equivalence exists for the production conflict constraints.",
+  "One-to-one SP segment -> independent parity constraint is not proven when multiple SE sources are aggregated.",
+  "Source multiplicity does not establish parity multiplicity without boundary identity proof."
+ ],
+ "semantic_status_values": [
+  "valid",
+  "ambiguous",
+  "provenance_insufficient",
+  "unresolved",
+  "degenerate_fail_closed"
+ ],
+ "conclusion": "Formal object contract and XOR definition established; boundary equivalence and SP→constraint one-to-one remain unresolved."
+}

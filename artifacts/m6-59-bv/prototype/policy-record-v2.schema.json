@@ -1,0 +1,45 @@
+{
+ "schema_id": "POLICY_DECISION_RECORD_V2",
+ "status": "PROTOTYPE_ONLY_NOT_APPLIED_TO_BU",
+ "required_fields_accepted": [
+  "decision_id",
+  "requirement_id",
+  "selected_option_id",
+  "decision_status",
+  "owner",
+  "rationale",
+  "scope",
+  "policy_version",
+  "effective_date",
+  "exceptions",
+  "evidence_refs",
+  "reviewer",
+  "approval_reference",
+  "supersedes",
+  "dependent_decisions",
+  "candidate_impact",
+  "oracle_impact",
+  "production_gate_impact",
+  "decision_version"
+ ],
+ "field_rules": {
+  "reviewer": "non-empty string or array of non-empty strings",
+  "approval_reference": "non-empty string",
+  "supersedes": "null or previous record_hash/decision reference string",
+  "dependent_decisions": "array of decision IDs (subset of D01-D11)",
+  "candidate_impact": "non-empty string",
+  "oracle_impact": [
+   "NONE",
+   "REQUIRES_ORACLE_SPEC",
+   "REQUIRES_ORACLE_VALIDATION",
+   "BLOCKS_ORACLE"
+  ],
+  "production_gate_impact": [
+   "NONE",
+   "POLICY_ONLY",
+   "REQUIRES_PRODUCTION_REVIEW"
+  ],
+  "decision_version": "non-empty string"
+ },
+ "pending_rule": "governance fields must be null or explicit empty arrays; agent_choice/agent_default null"
+}

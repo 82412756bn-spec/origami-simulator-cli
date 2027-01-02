@@ -1,0 +1,311 @@
+{
+ "phase": "M6-59-CC/CC3",
+ "decision_count": 17,
+ "decisions": [
+  {
+   "decision_id": "D01",
+   "depends_on_decision_ids": [],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-03",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D02",
+    "D03",
+    "D04",
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D02",
+   "depends_on_decision_ids": [
+    "D01"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-03",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D03",
+    "D04",
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D03",
+   "depends_on_decision_ids": [
+    "D01",
+    "D02"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D04",
+    "D07",
+    "D09",
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D04",
+   "depends_on_decision_ids": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D05",
+   "depends_on_decision_ids": [
+    "D04"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-03"
+   ],
+   "downstream_decision_dependents": [
+    "D06",
+    "D10",
+    "D11"
+   ]
+  },
+  {
+   "decision_id": "D06",
+   "depends_on_decision_ids": [
+    "D04",
+    "D05"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11"
+   ]
+  },
+  {
+   "decision_id": "D07",
+   "depends_on_decision_ids": [
+    "D03",
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D08",
+   "depends_on_decision_ids": [
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-03"
+   ],
+   "downstream_decision_dependents": [
+    "D10",
+    "D11"
+   ]
+  },
+  {
+   "decision_id": "D09",
+   "depends_on_decision_ids": [
+    "D03",
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "downstream_decision_dependents": [
+    "D10"
+   ]
+  },
+  {
+   "decision_id": "D10",
+   "depends_on_decision_ids": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-02",
+    "RA-06"
+   ],
+   "downstream_decision_dependents": [
+    "D11"
+   ]
+  },
+  {
+   "decision_id": "D11",
+   "depends_on_decision_ids": [
+    "D05",
+    "D06",
+    "D08",
+    "D10"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-01",
+    "RA-02",
+    "RA-06"
+   ],
+   "downstream_decision_dependents": []
+  },
+  {
+   "decision_id": "POL-GATE-OVERRIDE",
+   "depends_on_decision_ids": [],
+   "required_approval_role": "POLICY_OWNER",
+   "status": "PENDING_POLICY_OWNER_DECISION",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RH-03"
+   ],
+   "downstream_decision_dependents": []
+  },
+  {
+   "decision_id": "GOV-R1-CONTRACT",
+   "depends_on_decision_ids": [],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "status": "PENDING_GOVERNANCE_APPROVAL",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RB-01",
+    "RB-02",
+    "RB-04",
+    "RB-05"
+   ],
+   "downstream_decision_dependents": [
+    "GOV-SCHEMA-PUBLISH"
+   ]
+  },
+  {
+   "decision_id": "GOV-AUTHZ-POLICY",
+   "depends_on_decision_ids": [],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "status": "PENDING_GOVERNANCE_APPROVAL",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RE-01",
+    "RE-02",
+    "RE-03"
+   ],
+   "downstream_decision_dependents": [
+    "GOV-IMPORT-TRUST",
+    "GOV-RECOVERY-AUTH",
+    "GOV-SCHEMA-PUBLISH"
+   ]
+  },
+  {
+   "decision_id": "GOV-IMPORT-TRUST",
+   "depends_on_decision_ids": [
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "status": "PENDING_GOVERNANCE_APPROVAL",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RF-02",
+    "RF-04",
+    "RF-06"
+   ],
+   "downstream_decision_dependents": []
+  },
+  {
+   "decision_id": "GOV-RECOVERY-AUTH",
+   "depends_on_decision_ids": [
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "status": "PENDING_GOVERNANCE_APPROVAL",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RG-05"
+   ],
+   "downstream_decision_dependents": []
+  },
+  {
+   "decision_id": "GOV-SCHEMA-PUBLISH",
+   "depends_on_decision_ids": [
+    "GOV-R1-CONTRACT",
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "status": "PENDING_GOVERNANCE_APPROVAL",
+   "independent_blocker_note": "satisfying one decision does not unlock independent gates or other decisions",
+   "blocking_requirements": [
+    "RA-06",
+    "RB-02"
+   ],
+   "downstream_decision_dependents": []
+  }
+ ],
+ "acyclic_by_construction": true,
+ "rule": "single decision approval never automatically clears other independent blockers"
+}

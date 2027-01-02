@@ -1,0 +1,186 @@
+{
+ "phase": "M6-59-BR",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "SWEEP_CONTEXT_EXACT_X_RECONSTRUCTED_86_OF_86",
+  "EXACT_X_NO_GAPS",
+  "C4_FIXTURE_ONLY_INPUT_CONTRACT_CLOSED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BR0 frozen BQ/BP/BQ issues all present",
+   "pass": true,
+   "detail": {
+    "bq_partial_independence": true,
+    "bq_c4_gap": true,
+    "bp_fixtures_86": true,
+    "bp_no_winner_candidate": true,
+    "bm_winner_none": true,
+    "bn_policy_absent": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BR1/BR2 independent replay contexts86; reconstructed86; unresolved0",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BR/BR1",
+    "replay_status": "ok",
+    "target_contexts": 86,
+    "events": 86,
+    "reconstructed_count": 86,
+    "unresolved_count": 0,
+    "ay_source_x_match_count": 86,
+    "fixture_source_x_match_count": 86,
+    "max_reconstructed_vs_ay_distance": 0,
+    "left_line_ids_match": 86,
+    "right_line_ids_match": 86,
+    "reconstruction_input": "production c.L + production-equivalent sweep V/SU/SA/SD/SCALE captured at target seq; AY/BP read only after reconstruction for comparison",
+    "results": {
+     "exact_x_reconstructed_86_of_86": true,
+     "source_line_grouping_reconstructed_86_of_86": true,
+     "gap_count": 0
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BR1 reconstructed exact_x matches AY source_x86 and fixture source_x86 maxdiff0",
+   "pass": true,
+   "detail": {
+    "ayMatch": 86,
+    "fixtureMatch": 86,
+    "maxDiff": 0
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BR1 left/right source line grouping matches AY86",
+   "pass": true,
+   "detail": {
+    "leftMatch": 86,
+    "rightMatch": 86
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BR2 all support contexts recorded",
+   "pass": true,
+   "detail": {
+    "seq": 1858,
+    "context_vertex": 686,
+    "left_line_ids": [
+     62
+    ],
+    "right_line_ids": [
+     56
+    ],
+    "l": 357,
+    "r": 359,
+    "scale": 4537.981135071889,
+    "support_1": {
+     "anchor": [
+      7319.922736139667,
+      8302.929607754037
+     ],
+     "direction": [
+      -0.4577251104611844,
+      0.8890937651638866
+     ],
+     "angle": 2.0462311740893506,
+     "distance": 10308.557038043778,
+     "segment_vertices": [
+      680,
+      null
+     ]
+    },
+    "support_2": {
+     "anchor": [
+      7319.923096179707,
+      8304.089492213014
+     ],
+     "direction": [
+      -0.45826111204006476,
+      0.8888176152573728
+     ],
+     "angle": 2.046834130534249,
+     "distance": 10311.517875395555,
+     "segment_vertices": [
+      684,
+      null
+     ]
+    },
+    "stored_sweep_x": [
+     6916.177001583965,
+     9087.172829508212
+    ],
+    "reconstructed_exact_x": [
+     6916.177001583965,
+     9087.172829508212
+    ],
+    "reconstruction_status": "RECONSTRUCTED_FROM_SWEEP_SUPPORT_CONTEXT",
+    "ay_source_x_distance": 0,
+    "matches_ay_source_x": true,
+    "matches_fixture_source_x": true
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BR4 C4 explicit fixture-only input contract; outputs 47/39 ties0; matches BP86 and AY86",
+   "pass": true,
+   "detail": {
+    "inputs": [
+     "survivor_coord",
+     "z_coord",
+     "source_exact_x"
+    ],
+    "counts": {
+     "Z": 39,
+     "SURVIVOR": 47
+    },
+    "bpMatch": 86
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BR3 provenance chain complete + BQ raw-L gap explained",
+   "pass": true,
+   "detail": [
+    "raw input L segments (c.L)",
+    "production-equivalent sweep state at target seq: V[vl]/V[vr], SU[l]/SU[r], SA/SD, SCALE",
+    "support line pair: anchor=sweep vertex, direction=segment unit direction, extended by SCALE",
+    "line intersection reconstructed independently from support_1/support_2/scale",
+    "reconstructed exact_x matches frozen AY source_exact_x and BP fixture source_exact_x 86/86 (max diff 0)"
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BR7 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BR6 regression + G..BQ frozen baseline unchanged; no production fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

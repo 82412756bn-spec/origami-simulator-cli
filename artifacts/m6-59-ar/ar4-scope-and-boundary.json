@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AR/AR4",
+ "proven": [
+  "86/86 decisions have at least one non-base alternative active-tree construction order with exact same active identity set that returns competing z",
+  "total exact-set alternative tree outcomes: 1978; z hits 868 (non-base 850); survivor hits 1101; NEW_VERTEX 9; other existing target 0",
+  "alternative tree hash differs from actual production tree hash in all qualified trees",
+  "same production AVL class, same point_comp, same pending vertex/coord"
+ ],
+ "not_proven": [
+  "which merge target (survivor or z) is geometrically or topologically correct",
+  "that an alternative target propagates to final P/SP/SE/SF/face/cell or changes their outputs",
+  "actual cell/face boundary or topology changes under alternative merge target",
+  "a production fix, comparator change, or survivor rule"
+ ],
+ "boundary": "AR proves counterfactual AVL merge-target reachability at the decision layer only. It does not claim production output corruption or approve any fix. Downstream full-chain topology diff requires a separate candidate-only stage.",
+ "approval_status": "COUNTERFACTUAL_AVL_TARGET_SENSITIVITY_PROVEN_86_OF_86_NO_PRODUCTION_FIX_APPROVED"
+}

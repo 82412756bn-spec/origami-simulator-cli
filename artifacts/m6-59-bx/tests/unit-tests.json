@@ -1,0 +1,175 @@
+{
+ "phase": "M6-59-BX/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BX0 BW payload lacks depends_on/replay",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BX/BX0",
+    "input_freeze": {
+     "bw_lifecycle_prototype_validated": true,
+     "bw_actual_bu_untouched": true,
+     "bw_payload19": true,
+     "bw_envelope5": true,
+     "bu_gates_closed": true
+    },
+    "bw_payload_has_depends_on": false,
+    "bw_module_has_replay": false,
+    "bw_module_has_depends_on": false
+   }
+  },
+  {
+   "name": "U2 BX1 BW direct-only stale D06 only",
+   "pass": true,
+   "detail": [
+    "D06"
+   ]
+  },
+  {
+   "name": "U3 BX1 BW D09 not stale immediately after D04 supersede",
+   "pass": true,
+   "detail": {
+    "reviewRequired": [
+     "D06"
+    ],
+    "d09Stale": false
+   }
+  },
+  {
+   "name": "U4 BX1 BW memory mutation chain remains valid",
+   "pass": true,
+   "detail": {
+    "reviewRequired": [],
+    "d01Active": false,
+    "chainValid": true
+   }
+  },
+  {
+   "name": "U5 BX3 complete fixture chain valid/gate eligible",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "U6 BX3 V21 supersede D04 stale D06,D07,D09",
+   "pass": true,
+   "detail": [
+    "D06",
+    "D07",
+    "D09"
+   ]
+  },
+  {
+   "name": "U7 BX3 old pin reapproval rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 BX3 full reapproval clears stale gate eligible",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "U9 BX3 replay equals state before/after",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 BX3 shared D05 stale D06,D09",
+   "pass": true,
+   "detail": [
+    "D06",
+    "D09"
+   ]
+  },
+  {
+   "name": "U11 BX3 shared cleared",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U12 BX3 repeated supersession old v2 pin rejected",
+   "pass": true,
+   "detail": {
+    "repeatedOldPinRejected": true,
+    "rr": [
+     "D07",
+     "D09"
+    ]
+   }
+  },
+  {
+   "name": "U13 BX3 tamper replay invalid",
+   "pass": true,
+   "detail": {
+    "valid": false,
+    "at": 0,
+    "reason": "RECORD_HASH_MISMATCH"
+   }
+  },
+  {
+   "name": "U14 BX4 gate production never opens",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BX6 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U16 actual BU ledger untouched",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 V21 payload fields includes depends_on",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 V21 state uses replay",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 G-BW frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 VT state active11 after clear",
+   "pass": true,
+   "detail": 11
+  }
+ ]
+}

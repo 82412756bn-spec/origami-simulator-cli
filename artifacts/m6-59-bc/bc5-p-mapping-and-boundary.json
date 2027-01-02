@@ -1,0 +1,201 @@
+{
+ "phase": "M6-59-BC/BC5",
+ "final_P_groups": [
+  {
+   "final_P": 1959,
+   "identity_count": 1,
+   "identity_ids": [
+    602
+   ],
+   "identities": [
+    {
+     "id": 602,
+     "survivor_events": 0,
+     "z_events": 6,
+     "creation_seq": 1750,
+     "phase": "intersection",
+     "component_index": 5
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_face_count": 3
+   }
+  },
+  {
+   "final_P": 6372,
+   "identity_count": 1,
+   "identity_ids": [
+    427
+   ],
+   "identities": [
+    {
+     "id": 427,
+     "survivor_events": 10,
+     "z_events": 0,
+     "creation_seq": 1342,
+     "phase": "line_endpoint",
+     "component_index": 3
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 4,
+    "incident_face_count": 4
+   }
+  },
+  {
+   "final_P": 8711,
+   "identity_count": 1,
+   "identity_ids": [
+    682
+   ],
+   "identities": [
+    {
+     "id": 682,
+     "survivor_events": 4,
+     "z_events": 3,
+     "creation_seq": 1854,
+     "phase": "intersection",
+     "component_index": 4
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 7,
+    "incident_face_count": 8
+   }
+  },
+  {
+   "final_P": 8712,
+   "identity_count": 1,
+   "identity_ids": [
+    50
+   ],
+   "identities": [
+    {
+     "id": 50,
+     "survivor_events": 3,
+     "z_events": 4,
+     "creation_seq": 114,
+     "phase": "line_endpoint",
+     "component_index": 4
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_face_count": 8
+   }
+  },
+  {
+   "final_P": 11165,
+   "identity_count": 1,
+   "identity_ids": [
+    97
+   ],
+   "identities": [
+    {
+     "id": 97,
+     "survivor_events": 1,
+     "z_events": 0,
+     "creation_seq": 272,
+     "phase": "line_endpoint",
+     "component_index": 9
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 4,
+    "incident_face_count": 4
+   }
+  },
+  {
+   "final_P": 11181,
+   "identity_count": 1,
+   "identity_ids": [
+    7628
+   ],
+   "identities": [
+    {
+     "id": 7628,
+     "survivor_events": 0,
+     "z_events": 22,
+     "creation_seq": 12166,
+     "phase": "intersection",
+     "component_index": 1
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_face_count": 4
+   }
+  },
+  {
+   "final_P": 11182,
+   "identity_count": 1,
+   "identity_ids": [
+    62
+   ],
+   "identities": [
+    {
+     "id": 62,
+     "survivor_events": 15,
+     "z_events": 0,
+     "creation_seq": 148,
+     "phase": "line_endpoint",
+     "component_index": 1
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 2,
+    "incident_face_count": 4
+   }
+  },
+  {
+   "final_P": 11308,
+   "identity_count": 1,
+   "identity_ids": [
+    3836
+   ],
+   "identities": [
+    {
+     "id": 3836,
+     "survivor_events": 0,
+     "z_events": 7,
+     "creation_seq": 6440,
+     "phase": "intersection",
+     "component_index": 6
+    }
+   ],
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_face_count": 2
+   }
+  }
+ ],
+ "findings": {
+  "different_identities_same_P": 0,
+  "identity_to_P_one_to_one": true,
+  "cross_role_P_overlap_explained_by_same_ids": [
+   {
+    "id": 50,
+    "final_P": 8712
+   },
+   {
+    "id": 682,
+    "final_P": 8711
+   }
+  ],
+  "both_role_ids_count": 5,
+  "both_role_ids_with_final_P": [
+   {
+    "id": 50,
+    "final_P": 8712
+   },
+   {
+    "id": 682,
+    "final_P": 8711
+   }
+  ],
+  "duplicate_creation_coords": 0
+ },
+ "boundary": "P mapping is exact-coordinate identity mapping; there is no multi-identity->same-P convergence. Cross-role P overlap arises from the same identity IDs appearing as survivor and z in different events (50->P8712, 682->P8711), not from distinct identities sharing a P. Seven components have no final-P-linked identity; P incidence counts are reported but do not establish semantic correctness.",
+ "approval_status": "IDENTITY_GRAPH_22_IDENTITIES_9_COMPONENTS_13_PAIRS_P_MAPPING_ONE_TO_ONE_NO_PRODUCTION_FIX_APPROVED"
+}

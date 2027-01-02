@@ -1,0 +1,57 @@
+{
+ "phase": "M6-59-BN/BN7",
+ "total": 10,
+ "passed": 10,
+ "checks": [
+  {
+   "name": "N1 no explicit Defox point-selection policy doc found",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 conversion point_comp comment only comparator",
+   "pass": true,
+   "detail": "const point_comp = ([x1, y1], [x2, y2]) => {    // point comparator"
+  },
+  {
+   "name": "N3 AVL insert only returns equiv node no tie-break",
+   "pass": true,
+   "detail": "insert(x) { // adds x, or returns x equiv if already in set, O(lg n)"
+  },
+  {
+   "name": "N4 conversion intersection comment only near existing point",
+   "pass": true,
+   "detail": "if (vj != undefined) {      // point near existing point"
+  },
+  {
+   "name": "N5 experimental planarize cluster-first not main",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N6 BP status overwrite not point representative",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N7 BP epsilon comparator non-transitive comment recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N8 CP nearVertexTolerance optional default0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N9 index consumes P/SP/SE without rep validation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N10 BM winner baseline retained",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

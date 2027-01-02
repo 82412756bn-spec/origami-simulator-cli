@@ -1,0 +1,93 @@
+{
+ "phase": "M6-59-AB/AB4",
+ "cell_mismatch_count": 2,
+ "events": [
+  {
+   "event_id": "cell_mismatch:0",
+   "cell_key": "10962,11006,11007,11080,11101,11163,11164,11166",
+   "independent_only_segments": [
+    "10962-11007",
+    "11006-11080"
+   ],
+   "production_only_segments": [
+    "10962-11006",
+    "11007-11080"
+   ],
+   "substitution_pattern": [
+    "10962-11007",
+    "11006-11080",
+    "10962-11006",
+    "11007-11080"
+   ],
+   "linked_differential_events": [
+    "extra:10962-11007",
+    "extra:11006-11080",
+    "missing:10962-11006",
+    "missing:11007-11080"
+   ],
+   "root_cause": "near_coincident_vertex_substitution_cell_boundary_mismatch",
+   "explanation": "The two cells differ only by substituting near-coincident vertex 11006/11007 and adjacent 11078/11080 endpoints on lines 174/214; no independent topological contradiction added.",
+   "correctness_decided": false,
+   "fail_closed": true
+  },
+  {
+   "event_id": "cell_mismatch:1",
+   "cell_key": "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078",
+   "independent_only_segments": [
+    "10960-11007",
+    "11006-11078"
+   ],
+   "production_only_segments": [
+    "10960-11006",
+    "11007-11078"
+   ],
+   "substitution_pattern": [
+    "10960-11007",
+    "11006-11078",
+    "10960-11006",
+    "11007-11078"
+   ],
+   "linked_differential_events": [
+    "extra:10960-11007",
+    "extra:11006-11078",
+    "missing:10960-11006",
+    "missing:11007-11078"
+   ],
+   "root_cause": "near_coincident_vertex_substitution_cell_boundary_mismatch",
+   "explanation": "The two cells differ only by substituting near-coincident vertex 11006/11007 and adjacent 11078/11080 endpoints on lines 174/214; no independent topological contradiction added.",
+   "correctness_decided": false,
+   "fail_closed": true
+  }
+ ],
+ "near_coincident_cluster_evidence": [
+  {
+   "a": 11006,
+   "b": 11007,
+   "coord_a": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "coord_b": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "distance": 3.9659394220991436e-8,
+   "distance_over_eps": 1.287823181990073
+  },
+  {
+   "a": 11078,
+   "b": 11080,
+   "coord_a": [
+    8662.0670096979,
+    9377.946076022885
+   ],
+   "coord_b": [
+    8662.317889725997,
+    9378.013223699623
+   ],
+   "distance": 0.2597106062323573,
+   "distance_over_eps": 8433344.630808739
+  }
+ ],
+ "conclusion": "Both cell mismatches are fully traceable to near-coincident vertex assignments; they do not establish a new topology contradiction and remain unresolved/fail-closed."
+}

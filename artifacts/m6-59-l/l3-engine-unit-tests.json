@@ -1,0 +1,825 @@
+{
+ "phase": "M6-59-L/L3",
+ "total": 16,
+ "passed": 16,
+ "all_five_decisions_covered": true,
+ "decisions_seen": [
+  "reject",
+  "review_required",
+  "quarantine",
+  "defer",
+  "admit",
+  null
+ ],
+ "tests": [
+  {
+   "id": "1",
+   "name": "premise invalid -> reject",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-d7c741e93354fe6cf021",
+    "constraint_id": "unit|valid|1",
+    "decision": "reject",
+    "policy_rule_id": "PE-REJ-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "constraint_premise_or_structure_invalid",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "36f98427a96b05d40de5befb282ecfd32f48ff21c2496ab42c79cdda923685dc",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REJ-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REJ-01",
+     "selected_decision": "reject",
+     "matched_rules": [
+      "PE-REJ-01"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [
+     "premise_invalid"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": true,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "2",
+   "name": "geometry fact false -> reject",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-8e10a3bcfa27ffdcc8c9",
+    "constraint_id": "unit|valid|1",
+    "decision": "reject",
+    "policy_rule_id": "PE-REJ-02",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "required_pair_geometry_exact_non_positive_or_not_core",
+    "proof_level": "exact",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "d1ef1f592a5b8fd42c8f3ec7ab06025952e5eaea5395b990548afed210ebefaf",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REJ-02"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REJ-02",
+     "selected_decision": "reject",
+     "matched_rules": [
+      "PE-REJ-02"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+    ],
+    "primary_semantic": "geometry_fact_false",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": true,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "3",
+   "name": "ambiguous evidence -> review_required",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-5af0c20584423520285a",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "ambiguous_or_eps_sensitive_review_required",
+    "proof_level": "ambiguous-or-review",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "76b00f9d202160b5a6d6dd70fe3e11bb1e9ad5b29deb9967083d170e16ac5a27",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REV-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-01",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-01"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [
+     "required_pair_quarantine:ambiguous"
+    ],
+    "primary_semantic": "evidence_insufficient_or_ambiguous",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": true,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "4",
+   "name": "strict-inside -> review_required",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-cdc26cbde0d375175ff4",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-02",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "strict_inside_review_required",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "e8dfaddaccf812021f20537a15f4ec23761f1ac8972e2783ee720ca2a0cbffa1",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REV-02"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-02",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-02"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [
+     "premise_needs_review_strict_inside"
+    ],
+    "primary_semantic": "policy_undecided_strict_inside_or_review",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": true,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "5",
+   "name": "FaceHealth invalid -> quarantine (K5 PE-QUA-01)",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-af8a61f4365dd4b34353",
+    "constraint_id": "unit|valid|1",
+    "decision": "quarantine",
+    "policy_rule_id": "PE-QUA-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "facehealth_invalid_quarantine",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "e33ba1cba7bfdd42f30acbc88d4702ce2d5d5aafdfd030ffc85b85191d1b3caf",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-QUA-01",
+     "PE-REV-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-QUA-01",
+     "selected_decision": "quarantine",
+     "matched_rules": [
+      "PE-QUA-01",
+      "PE-REV-01"
+     ],
+     "matched_count": 2,
+     "fail_closed": false,
+     "conflict": true
+    },
+    "original_labels": [
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "facehealth_or_zero_area_disallowed",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": true,
+     "geometry_false": false,
+     "facehealth_invalid": true,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "6",
+   "name": "topology pending -> defer",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-22e473198937fa9a2358",
+    "constraint_id": "unit|valid|1",
+    "decision": "defer",
+    "policy_rule_id": "PE-DEF-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "topology_pending_defer",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "f2a1bb0af95111d556c3be79a195d46e83d0d271272ae3e13cb95bcd957e236b",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-DEF-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-DEF-01",
+     "selected_decision": "defer",
+     "matched_rules": [
+      "PE-DEF-01"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [
+     "required_pair_V_topology_pending:cell_support_absent"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": true,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "7",
+   "name": "quarantine provenance never auto-admit",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-592d95bcea9d55de0878",
+    "constraint_id": "unit|valid|1",
+    "decision": "reject",
+    "policy_rule_id": "PE-REJ-02",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "required_pair_geometry_exact_non_positive_or_not_core",
+    "proof_level": "exact",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "00df657b9f53e192f1df78b0d6191db0f7a1960ab87092c7400285b4bd90524f",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-QUA-01",
+     "PE-REJ-02"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REJ-02",
+     "selected_decision": "reject",
+     "matched_rules": [
+      "PE-QUA-01",
+      "PE-REJ-02"
+     ],
+     "matched_count": 2,
+     "fail_closed": false,
+     "conflict": true
+    },
+    "original_labels": [
+     "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)"
+    ],
+    "primary_semantic": "facehealth_or_zero_area_disallowed",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": true,
+     "facehealth_invalid": true,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "8",
+   "name": "eps-sensitive preserves eps context and review_required",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-0d950b6b2f3cf4041386",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "ambiguous_or_eps_sensitive_review_required",
+    "proof_level": "ambiguous-or-review",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "55e38d21b7974fda3a2bc01c9f46d5c82490131ceb53bf8aaae527e6a2b52f6b",
+    "eps_context": {
+     "eps_list": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+     ],
+     "class_by_eps": {
+      "0.0001": "proper-crossing",
+      "0.001": "proper-crossing",
+      "0.01": "proper-crossing",
+      "0.1": "endpoint-touch"
+     },
+     "eps_sensitive": true
+    },
+    "matched_rules": [
+     "PE-REV-01",
+     "PE-REV-02"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-01",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-01",
+      "PE-REV-02"
+     ],
+     "matched_count": 2,
+     "fail_closed": false,
+     "conflict": true
+    },
+    "original_labels": [
+     "premise_needs_review_strict_inside"
+    ],
+    "primary_semantic": "policy_undecided_strict_inside_or_review",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": true,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": true,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "9",
+   "name": "unknown label -> fail-closed review_required",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-48c5996c2b6fbbd1ae26",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-99",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "unknown_labels_fail_closed:mystery_unknown_label;no_matching_rule_or_unknown_evidence_fail_closed",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "fbde6387fc510f93ae15c0fd061e4bdbedd91f8fba5165a46dd88f893d564b7c",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REV-99"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-99",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-99"
+     ],
+     "matched_count": 1,
+     "fail_closed": true,
+     "conflict": false
+    },
+    "original_labels": [
+     "mystery_unknown_label"
+    ],
+    "primary_semantic": "valid",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [
+      "mystery_unknown_label"
+     ],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "10",
+   "name": "missing provenance -> fail-closed",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-15814ea51f0c15e1b522",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-99",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "missing_provenance_fail_closed;no_matching_rule_or_unknown_evidence_fail_closed",
+    "proof_level": "artifact-level",
+    "provenance": null,
+    "input_fingerprint": "afba61846860b292c0bfe1b11befce3e82f44ed93ced84f07deb9d533e2e34db",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REV-99"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-99",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-99"
+     ],
+     "matched_count": 1,
+     "fail_closed": true,
+     "conflict": false
+    },
+    "original_labels": [],
+    "primary_semantic": "valid",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": true
+    }
+   }
+  },
+  {
+   "id": "11",
+   "name": "multiple rule conflict -> strict priority reject",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-14ea077eb529dfae723c",
+    "constraint_id": "unit|valid|1",
+    "decision": "reject",
+    "policy_rule_id": "PE-REJ-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "constraint_premise_or_structure_invalid",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "8fbf573a2f36ece2f2c82c46d0454222139186733ccee48bdf3f4362816f2c11",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REJ-01",
+     "PE-REV-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REJ-01",
+     "selected_decision": "reject",
+     "matched_rules": [
+      "PE-REJ-01",
+      "PE-REV-01"
+     ],
+     "matched_count": 2,
+     "fail_closed": false,
+     "conflict": true
+    },
+    "original_labels": [
+     "premise_invalid",
+     "required_pair_quarantine:ambiguous"
+    ],
+    "primary_semantic": "determinate_invalid_constraint_premise_or_structure",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": true,
+     "strict_inside": false,
+     "ambiguous": true,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "12",
+   "name": "repeat same input identical output",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-252a6fd7aa68170daf53",
+    "decision": "admit"
+   }
+  },
+  {
+   "id": "13",
+   "name": "input field/label order normalized fingerprint same",
+   "pass": true,
+   "output": {
+    "fp1": "a931a758e1e8d10bc4866612b98c117a15ab18bd6892978073bf0b931b34db1e",
+    "fp2": "a931a758e1e8d10bc4866612b98c117a15ab18bd6892978073bf0b931b34db1e"
+   }
+  },
+  {
+   "id": "14",
+   "name": "rule version change changes fingerprint",
+   "pass": true,
+   "output": {
+    "fp1": "a931a758e1e8d10bc4866612b98c117a15ab18bd6892978073bf0b931b34db1e",
+    "fp2": "4208d6b3306fd9fe3f00cd5268b6e63f372bb1a4b9650d5ef30a9fb82df4645a"
+   }
+  },
+  {
+   "id": "15",
+   "name": "no matched rule -> review_required not admit",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-2521f27969bedcafb99b",
+    "constraint_id": "unit|valid|1",
+    "decision": "review_required",
+    "policy_rule_id": "PE-REV-99",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "no_matching_rule_or_unknown_evidence_fail_closed",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "443995b8ebf3027ee9869e2e855c6eb922775d91342f5f9abac2d99eb4861419",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-REV-99"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-REV-99",
+     "selected_decision": "review_required",
+     "matched_rules": [
+      "PE-REV-99"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [],
+    "primary_semantic": "valid",
+    "admission_class": null,
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  },
+  {
+   "id": "16",
+   "name": "admit only as admit_candidate (not production admit)",
+   "pass": true,
+   "output": {
+    "decision_id": "SD-252a6fd7aa68170daf53",
+    "constraint_id": "unit|valid|1",
+    "decision": "admit",
+    "policy_rule_id": "PE-ADM-01",
+    "policy_version": "rule-catalog-v1",
+    "engine_version": "shadow-policy-engine-v1",
+    "reason": "all_admission_conditions_satisfied_candidate_only",
+    "proof_level": "artifact-level",
+    "provenance": {
+     "registry": "unit-test",
+     "rule_source": "K5-v1"
+    },
+    "input_fingerprint": "a931a758e1e8d10bc4866612b98c117a15ab18bd6892978073bf0b931b34db1e",
+    "eps_context": null,
+    "matched_rules": [
+     "PE-ADM-01"
+    ],
+    "conflict_resolution": {
+     "priority": [
+      "reject",
+      "quarantine",
+      "defer",
+      "review_required",
+      "admit"
+     ],
+     "selected_rule": "PE-ADM-01",
+     "selected_decision": "admit",
+     "matched_rules": [
+      "PE-ADM-01"
+     ],
+     "matched_count": 1,
+     "fail_closed": false,
+     "conflict": false
+    },
+    "original_labels": [],
+    "primary_semantic": "valid",
+    "admission_class": "admit_candidate",
+    "formal_production_admission": false,
+    "emitted_evidence": {
+     "premise_invalid": false,
+     "strict_inside": false,
+     "ambiguous": false,
+     "geometry_false": false,
+     "facehealth_invalid": false,
+     "topology_pending": false,
+     "eps_sensitive": false,
+     "required_not_core": false,
+     "unknown_labels": [],
+     "provenance_missing": false
+    }
+   }
+  }
+ ]
+}

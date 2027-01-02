@@ -1,0 +1,120 @@
+{
+ "phase": "M6-59-T/T5-invariants",
+ "total": 16,
+ "passed": 16,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..S frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 335,
+    "changed": []
+   }
+  },
+  {
+   "name": "S evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "T1 oracle 170 replay matches",
+   "pass": true,
+   "detail": {
+    "relation": 170,
+    "method": 170
+   }
+  },
+  {
+   "name": "T1 candidate health invariant 1700 runs",
+   "pass": true,
+   "detail": 170
+  },
+  {
+   "name": "T2 consistent faces parity violations zero",
+   "pass": true,
+   "detail": {
+    "edges": 22448,
+    "violating_edges": 0,
+    "violating_face_edges": 0
+   }
+  },
+  {
+   "name": "T2 conflict faces fail-closed",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "T2 true omissions fixed and no new true miss",
+   "pass": true,
+   "detail": {
+    "fixed": 149,
+    "total": 149,
+    "new_miss": 0
+   }
+  },
+  {
+   "name": "T2 R4 real overlap cells fixed",
+   "pass": true,
+   "detail": {
+    "real": 20
+   }
+  },
+  {
+   "name": "T4 tests all pass",
+   "pass": true,
+   "detail": {
+    "unit": "14/14",
+    "property": "12/12"
+   }
+  }
+ ]
+}

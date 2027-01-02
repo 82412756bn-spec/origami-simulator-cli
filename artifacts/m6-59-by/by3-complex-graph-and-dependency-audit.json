@@ -1,0 +1,116 @@
+{
+ "phase": "M6-59-BY/BY3",
+ "diamond_and_fanout": {
+  "graph": {
+   "D04": [
+    "D06",
+    "D07"
+   ],
+   "D05": [
+    "D06"
+   ],
+   "D06": [
+    "D09",
+    "D11"
+   ],
+   "D07": [
+    "D09"
+   ],
+   "D09": [
+    "D10"
+   ]
+  },
+  "before_d04": {
+   "reviewRequired": [],
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  "after_d04_v2": {
+   "expected": [
+    "D06",
+    "D07",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "actual": [
+    "D06",
+    "D07",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09",
+     "D10",
+     "D11"
+    ]
+   }
+  },
+  "after_reapprove_order": {
+   "reviewRequired": [],
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  "oracle_equal_all_steps": true
+ },
+ "multiple_upstream_stale": {
+  "after_D04_D05_supersede": [
+   "D06",
+   "D09"
+  ],
+  "after_D06_reapprove": [
+   "D09"
+  ],
+  "after_D09_reapprove": [],
+  "oracle_equal": true
+ },
+ "duplicate_dependency": {
+  "errors": [
+   "duplicate_depends_on_decision"
+  ],
+  "rejected": true
+ },
+ "self_dependency": {
+  "errors": [
+   "invalid_depends_on_decision"
+  ],
+  "rejected": true
+ },
+ "mutual_dependency_via_supersession": {
+  "reviewRequired": [
+   "D06",
+   "D07"
+  ],
+  "gate": {
+   "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [
+    "D06",
+    "D07"
+   ]
+  },
+  "oracle_equal": true,
+  "note": "hash-pinned active cycle is not constructible through append; old version pin + stale target closes both decisions"
+ },
+ "active_cycle_impossible_with_hash_pinning": true
+}

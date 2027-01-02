@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BH/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 direct structural crosswalk 12/12 via shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 no SF only indirect/context/unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 SF→4 wedges all12",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 wedges 0/4/8 distribution",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 all 29 wedges unique occurrences",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 no direct occurrence IDs",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 CF/FC not direct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 unresolved4 remain",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 topology equivalence unresolved all9",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-BG frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 BH2 occurrence multiplicity preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 BH3 raw triple valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 BH4 face-cell used only as C/evidence not direct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BH7 negative tests all detected",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

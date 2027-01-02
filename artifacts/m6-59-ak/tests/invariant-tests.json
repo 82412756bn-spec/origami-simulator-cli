@@ -1,0 +1,169 @@
+{
+ "phase": "M6-59-AK/invariants",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AJ frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 546,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AK1 289 identity candidates incidence audit",
+   "pass": true,
+   "detail": {
+    "condition": "all candidate endpoint tokens map to one original EV vertex; no EV vertex maps to multiple snap clusters; candidate clusters already correspond to one final P vertex",
+    "single_snap_cluster_per_candidate_ev_vertex": true,
+    "production_structure_change_required": false,
+    "conclusion": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates"
+   }
+  },
+  {
+   "name": "AK2 196 coincident counterexamples quantified",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "name": "AK3 40 unresolved isolated fail-closed",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-AK/AK3",
+    "unresolved_cluster_count": 40,
+    "multi_line_token_clusters": 14,
+    "non_exact_spread_clusters": 33,
+    "both_multi_line_and_non_exact": 7,
+    "neither_multi_line_nor_non_exact": 0,
+    "overlap_note": "multi_line_token and non_exact_spread are problem dimensions and overlap; they are not addable totals",
+    "cluster_ids": [
+     2,
+     4,
+     33,
+     38,
+     45,
+     50,
+     58,
+     62,
+     64,
+     93,
+     95,
+     112,
+     125,
+     129,
+     132,
+     134,
+     138,
+     177,
+     230,
+     268,
+     282,
+     340,
+     362,
+     520,
+     1296,
+     1851,
+     2272,
+     2813,
+     3456,
+     3906,
+     4971,
+     6285,
+     6769,
+     6881,
+     8565,
+     9105,
+     10592,
+     10625,
+     11503,
+     11536
+    ],
+    "merge_eligibility": "fail_closed_not_merge_eligible",
+    "conclusion": "40 unresolved multi-token clusters remain isolated and fail-closed; 14 multi-line and 33 non-exact spread dimensions overlap within this set."
+   }
+  },
+  {
+   "name": "AK4 topological proof matrix established",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AK4 survivor priority unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "23/23",
+    "property": "20/20"
+   }
+  }
+ ]
+}

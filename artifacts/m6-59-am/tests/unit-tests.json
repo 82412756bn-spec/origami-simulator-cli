@@ -1,0 +1,157 @@
+{
+ "phase": "M6-59-AM/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 18 events / 50 clusters / 405 occurrences",
+   "pass": true,
+   "detail": {
+    "e": 18,
+    "c": 50,
+    "o": 405
+   }
+  },
+  {
+   "name": "U2 mapped/unmapped clusters 15/35",
+   "pass": true,
+   "detail": {
+    "mapped": 15,
+    "unmapped": 35
+   }
+  },
+  {
+   "name": "U3 mapped/unmapped occurrences recorded",
+   "pass": true,
+   "detail": {
+    "mapped": 198,
+    "unmapped": 207
+   }
+  },
+  {
+   "name": "U4 event status 0P9/1P4/multiP5",
+   "pass": true,
+   "detail": {
+    "zero": 9,
+    "one": 4,
+    "multi": 5
+   }
+  },
+  {
+   "name": "U5 mapping status counts sum18",
+   "pass": true,
+   "detail": {
+    "event_multiple_P_vertices_mapping_ambiguous": 5,
+    "event_single_P_with_unused_occurrences": 4,
+    "event_occurrences_unmapped_zero_P": 9
+   }
+  },
+  {
+   "name": "U6 multi-P events5",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U7 no identical P incidence signature in multi-P",
+   "pass": true,
+   "detail": false
+  },
+  {
+   "name": "U8 all multi-P comparisons distinct incidence",
+   "pass": true,
+   "detail": {
+    "not_equivalent_distinct_incidence_signature": 7
+   }
+  },
+  {
+   "name": "U9 alias events include I:175|214",
+   "pass": true,
+   "detail": [
+    "I:175|214"
+   ]
+  },
+  {
+   "name": "U10 source line presence counts recorded",
+   "pass": true,
+   "detail": {
+    "both_source_lines_incident": 13,
+    "one_source_line_incident_alias_or_substitution": 2
+   }
+  },
+  {
+   "name": "U11 both-source-line events recorded",
+   "pass": true,
+   "detail": [
+    "I:37|31",
+    "I:62|56",
+    "I:78|77",
+    "I:247|246",
+    "I:673|783",
+    "I:26|35",
+    "I:3|2",
+    "I:206|188"
+   ]
+  },
+  {
+   "name": "U12 zero-P events list populated",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U13 single-P events list length4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U14 multiple-P events list length5",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U15 occurrence identity layers recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 branch identity alias 175/174 recorded",
+   "pass": true,
+   "detail": "P incidence signatures may include different line/SP/face sets; especially source line 175 is absent from P incidence for I:175|214 (alias/substitution to line 174)"
+  },
+  {
+   "name": "U17 AM5 status fail-closed",
+   "pass": true,
+   "detail": "INTERSECTION_OCCURRENCE_IDENTITY_RECONSTRUCTED_MAPPING_UNRESOLVED_FAIL_CLOSED"
+  },
+  {
+   "name": "U18 AM5 unresolved items count >=5",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AL frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

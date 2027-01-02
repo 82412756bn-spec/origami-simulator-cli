@@ -1,0 +1,27 @@
+{
+ "phase": "M6-59-Q/Q2",
+ "contract_version": "q2-facehealth-v1",
+ "layer": "FaceHealth Status",
+ "allowed_values": [
+  "valid",
+  "self_intersect",
+  "zero_area",
+  "sliver_or_degenerate",
+  "collapsed",
+  "folded_area_inconsistent",
+  "unknown"
+ ],
+ "required_fields": [
+  "status",
+  "invalid",
+  "unknown",
+  "basis",
+  "evidence_labels",
+  "missing_evidence"
+ ],
+ "invariants": [
+  "FaceHealth invalid never proves geometry fact false",
+  "FaceHealth valid never converts ambiguous geometry to exact",
+  "unknown remains unknown"
+ ]
+}

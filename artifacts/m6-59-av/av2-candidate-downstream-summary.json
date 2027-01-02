@@ -1,0 +1,66 @@
+{
+ "phase": "M6-59-AV/AV2",
+ "total_candidate_runs": 11,
+ "source_au_P_changed_runs": 11,
+ "all_P_diff_single_index_1959": true,
+ "P_max_coordinate_distance": 7.667352498812746e-8,
+ "unique_candidate_coords_at_P1959": 4,
+ "candidate_coord_present_in_production_P": 0,
+ "SP_equal": 11,
+ "SE_equal": 11,
+ "SF_map_equal_by_SP_SE_EF": 11,
+ "CP_equal": 11,
+ "SC_equal": 11,
+ "CF_equal": 11,
+ "FC_equal": 11,
+ "BF_equal": 11,
+ "BF_cell_equal": 11,
+ "CP_count": 11157,
+ "CF_count": 11157,
+ "FC_count": 309,
+ "BF_count": 16383,
+ "BF_cell_count": 16401,
+ "cellPoly_diff_total": 33,
+ "cellPoly_diff_per_run": [
+  3
+ ],
+ "cellPoly_diff_indices_sets": [
+  "[9319,10470,11144]"
+ ],
+ "cellArea_diff_total": 20,
+ "cellArea_diff_per_run_dist": {
+  "0": 1,
+  "2": 10
+ },
+ "cellArea_diff_indices_sets": [
+  "[10470,11144]",
+  "[9319,10470]",
+  "[]"
+ ],
+ "max_cellArea_delta": 7.450580596923828e-9,
+ "incident_SP_counts": [
+  3
+ ],
+ "incident_SE_sets": [
+  "[26,35]"
+ ],
+ "incident_face_sets": [
+  "[8,47,57]"
+ ],
+ "cells_via_faces_counts": [
+  550
+ ],
+ "cell_ref_P1959_counts": [
+  3
+ ],
+ "layer_results": {
+  "P_geometry": "changed in 11/11 candidate runs at index1959; 4 unique candidate coords; max distance 7.667352498812746e-8",
+  "SP_SE": "exact equal 11/11",
+  "SF_face_incidence": "exact equal by same SP/SE/EF inputs 11/11",
+  "CP_SC": "exact equal 11/11 (cell boundary combinatorics unchanged)",
+  "CF_FC": "exact equal 11/11 (cell-face membership unchanged)",
+  "BF_BF_cell": "exact equal 11/11",
+  "cell_geometry": "cellPoly changed 3 cells per run (total 33); cellArea changed 2 cells in 10 runs and 0 in 1 run (total 20); max area delta 7.450580596923828e-9"
+ },
+ "conclusion": "Candidate P coordinate change propagates to cell polygon geometry in 3 cells per run and cell area in 2 cells for most runs, but does not change SP/SE, SF face incidence, CP/SC topology, CF/FC membership, or BF/BF_cell in these 11 runs."
+}

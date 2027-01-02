@@ -1,0 +1,209 @@
+{
+ "phase": "A1-E",
+ "status": "OPEN_REMAINING_OWNER_DECISIONS",
+ "note": "All A1-D decisions remain OPEN. A1-E adds invariant decisions; none is approved/closed by this audit.",
+ "a1d_decisions_preserved": [
+  {
+   "id": "A1D-U01",
+   "decision": "Approve proposed contract version 1.1-draft-candidate and version negotiation mechanism",
+   "owner_role": "ARCHITECTURE_OWNER + API OWNER",
+   "affected": [
+    "request",
+    "result",
+    "artifact",
+    "adapters"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U02",
+   "decision": "Approve serialized request context shape: explicit request_metadata/execution_context split vs compatibility context object",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "affected": [
+    "request-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U03",
+   "decision": "Approve wire representation for client timeout hint and server cap; exact field name/nesting and numeric caps",
+   "owner_role": "PLATFORM_OWNER + API OWNER",
+   "affected": [
+    "request-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U04",
+   "decision": "Approve removal of abort from JSON and per-protocol cancellation mechanisms",
+   "owner_role": "API/MCP/WS OWNER",
+   "affected": [
+    "request-schema-delta",
+    "error-protocol-mapping"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U05",
+   "decision": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "affected": [
+    "result-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U06",
+   "decision": "Approve status/operation_status alias/rename policy (keep status required or deprecate)",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "affected": [
+    "result-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U07",
+   "decision": "Approve partial-result business rules per command and per-artifact generation separation",
+   "owner_role": "PRODUCT + ENGINEERING",
+   "affected": [
+    "result-schema-delta",
+    "artifact-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U08",
+   "decision": "Approve artifact location split policy and whether legacy location is removed or compatibility-only",
+   "owner_role": "SECURITY/API OWNER",
+   "affected": [
+    "artifact-schema-delta",
+    "legacy-to-normalized-field-mapping"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U09",
+   "decision": "Approve external_access_reference type, authorization, revocability, expiry and legacy REST outputFile compatibility window",
+   "owner_role": "SECURITY/API OWNER",
+   "affected": [
+    "artifact-schema-delta",
+    "legacy-to-normalized-field-mapping"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U10",
+   "decision": "Approve cleanup_retention schema values and artifact deletion/audit retention policy",
+   "owner_role": "PLATFORM_OWNER + AUDIT",
+   "affected": [
+    "artifact-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U11",
+   "decision": "Approve error.details/cause exposure and redaction policy (stack/path/secret)",
+   "owner_role": "SECURITY_OWNER",
+   "affected": [
+    "result-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U12",
+   "decision": "Approve per-command request/result schema registry ownership for 49 commands and input/option normalization aliases",
+   "owner_role": "ENGINEERING_OWNER",
+   "affected": [
+    "request-schema-delta",
+    "result-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U13",
+   "decision": "Approve whether HTTP transport/execution/operation statuses can be represented separately in REST compatibility envelope without changing legacy 200+ok:true behavior yet",
+   "owner_role": "API OWNER + ENGINEERING",
+   "affected": [
+    "result-schema-delta",
+    "legacy-to-normalized-field-mapping"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  },
+  {
+   "id": "A1D-U14",
+   "decision": "Approve schema conditional validators and whether JSON Schema can express error/status/artifact invariants or needs runtime validators",
+   "owner_role": "ENGINEERING_OWNER",
+   "affected": [
+    "result-schema-delta",
+    "artifact-schema-delta"
+   ],
+   "status": "OPEN",
+   "preserved_from": "A1-D unresolved-contract-decisions.json"
+  }
+ ],
+ "a1e_added_decisions": [
+  {
+   "id": "A1E-U01",
+   "decision": "Approve transport_status/execution_status/operation_status enum values and placement (top-level vs meta)",
+   "owner_role": "ARCHITECTURE_OWNER",
+   "status": "OPEN",
+   "impact": "state-combination-matrix"
+  },
+  {
+   "id": "A1E-U02",
+   "decision": "Approve revised partial/error invariant: partial may have null error with localized error/warning diagnostics, or non-null for primary sub-operation failure",
+   "owner_role": "ARCHITECTURE_OWNER + PRODUCT",
+   "status": "OPEN",
+   "impact": "partial-and-error-semantics; supersedes A1-C blanket invariant"
+  },
+  {
+   "id": "A1E-U03",
+   "decision": "Approve per-command required vs optional artifact declarations and whether optional artifact failure yields ok-with-warning or partial",
+   "owner_role": "PRODUCT + COMMAND OWNERS",
+   "status": "OPEN",
+   "impact": "result-artifact-invariants"
+  },
+  {
+   "id": "A1E-U04",
+   "decision": "Approve execution_status=running/not_applicable applicability and live-session snapshot distinction",
+   "owner_role": "ARCHITECTURE_OWNER + WS OWNER",
+   "status": "OPEN",
+   "impact": "state-combination-matrix"
+  },
+  {
+   "id": "A1E-U05",
+   "decision": "Approve artifact identity/capability/integrity separation and external_access_reference authorization/revocation/expiry",
+   "owner_role": "SECURITY/API OWNER",
+   "status": "OPEN",
+   "impact": "result-artifact-invariants"
+  },
+  {
+   "id": "A1E-U06",
+   "decision": "Approve unified cleanup/retention policy ownership and policy reference schema",
+   "owner_role": "PLATFORM_OWNER + AUDIT",
+   "status": "OPEN",
+   "impact": "result-artifact-invariants"
+  },
+  {
+   "id": "A1E-U07",
+   "decision": "Approve final ADR candidate as design freeze candidate (still no implementation authorization)",
+   "owner_role": "OVERALL A1 REVIEW",
+   "status": "OPEN",
+   "impact": "command-contract-final-adr-candidate"
+  }
+ ],
+ "total_open": 21
+}

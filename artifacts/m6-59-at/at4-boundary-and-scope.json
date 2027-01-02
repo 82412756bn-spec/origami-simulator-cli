@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-AT/AT4",
+ "proven": [
+  "9/9 NEW_VERTEX category interventions across 8 events applied; P/SP/SE exactly equal production",
+  "LINE endpoint callsite consumes returned vertex ID (conversion.js:63-75)",
+  "line endpoint phase has 1127 merges / 503 new; 0 active alternative equivalent nodes; 7889 valid alternative-tree tests all returned same survivor"
+ ],
+ "not_proven": [
+  "persistent multi-event/chained alternative tree effects",
+  "exhaustive all-permutation safety of line-endpoint callsite",
+  "independent CP/CF/FC/SF/face/cell recomputation per intervention (not independently recomputed; P/SP/SE exact equality plus fixed EF/FV implies expected identical inputs)",
+  "semantic correctness of survivor vs z; production fix or comparator/survivor rule"
+ ],
+ "boundary": "AT proves two separately-scoped facts: (A) 9 NEW_VERTEX single-point category interventions at conversion.js:196 did not change P/SP/SE; (B) line-endpoint return ID is consumed, but fixed production line-endpoint active sets show no alternative equivalent node and no target/category change across 7 tested construction orders. Downstream CP/CF/FC/SF/face/cell were not independently recomputed; P/SP/SE exact equality plus fixed EF/FV implies expected identical inputs. no production output corruption or fix is claimed.",
+ "approval_status": "NEW_VERTEX_CATEGORY_NO_P_SP_SE_CHANGE_LINE_ENDPOINT_CONSUMED_NO_OBSERVED_TARGET_CHANGE_NO_PRODUCTION_FIX_APPROVED"
+}

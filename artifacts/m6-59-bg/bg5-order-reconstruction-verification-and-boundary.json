@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-BG/BG5",
+ "p_identities": 8,
+ "cp_cycles_reconstructed": 8,
+ "cp_cycles_total": 8,
+ "total_cp_wedges": 29,
+ "cycle_edges_total": 29,
+ "cycle_edges_with_exactly_one_support": 29,
+ "all_cycles_match_frozen_bf": true,
+ "cp_reconstruction_all_ok": true,
+ "sf_duplicate_identity_entries": 12,
+ "sf_unique_pairs": 6,
+ "sf_all_distinct_lines_no_same_line_repeat": true,
+ "cp_occurrence_audit_conclusion": "Every BF local cycle edge is independently matched to exactly one raw c.CP occurrence (cell,pos,prev->P->next), and every P cycle matches the frozen BF cycle after normalization.",
+ "sf_conclusion": "All 12 SF duplicate identity entries are genuine distinct-line/same-face multi-incidence; no same-line repeated record.",
+ "approval_status": "SF_DUP_12_TRACED_6_UNIQUE_PAIRS_DISTINCT_LINES_CP_CYCLES_8_OF_8_OCCURRENCE_SUPPORTED_NO_PRODUCTION_FIX_APPROVED"
+}

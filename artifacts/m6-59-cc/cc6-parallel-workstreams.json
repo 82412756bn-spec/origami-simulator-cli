@@ -1,0 +1,119 @@
+{
+ "phase": "M6-59-CC/CC6",
+ "parallel_groups": [
+  {
+   "group": "policy_and_security_parallel",
+   "streams": [
+    "STREAM-A",
+    "STREAM-B"
+   ],
+   "note": "policy decisions and provider interface work can proceed in parallel; neither substitutes for the other"
+  },
+  {
+   "group": "engineering_nonproduction_parallel",
+   "work_packages": [
+    "EP-A",
+    "EP-B",
+    "EP-C",
+    "EP-D",
+    "EP-E",
+    "EP-F"
+   ],
+   "note": "non-production prototypes can proceed within package dependency limits"
+  },
+  {
+   "group": "platform_environment_preparation",
+   "streams": [
+    "STREAM-D"
+   ],
+   "note": "test environment preparation parallel; acceptance waits on real evidence"
+  }
+ ],
+ "strict_sequential": [
+  [
+   "EP-A",
+   "EP-B"
+  ],
+  [
+   "EP-D",
+   "EP-E"
+  ],
+  [
+   "EP-E",
+   "EP-F"
+  ]
+ ],
+ "stream_requirements": [
+  {
+   "stream_id": "STREAM-A",
+   "requirement_ids": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05",
+    "RC-04",
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RF-02",
+    "RF-04",
+    "RF-06",
+    "RG-05",
+    "RH-03"
+   ]
+  },
+  {
+   "stream_id": "STREAM-B",
+   "requirement_ids": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RD-02",
+    "RD-03",
+    "RD-05",
+    "RE-04",
+    "RE-05",
+    "RF-01"
+   ]
+  },
+  {
+   "stream_id": "STREAM-C",
+   "requirement_ids": [
+    "RC-05",
+    "RD-01",
+    "RD-04",
+    "RD-06",
+    "RE-06",
+    "RF-03",
+    "RF-05",
+    "RG-01",
+    "RG-03",
+    "RG-06",
+    "RG-07",
+    "RH-01",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ]
+  },
+  {
+   "stream_id": "STREAM-D",
+   "requirement_ids": [
+    "RG-02",
+    "RG-04",
+    "RH-02"
+   ]
+  },
+  {
+   "stream_id": "STREAM-E",
+   "requirement_ids": "ALL_REQUIREMENTS"
+  }
+ ]
+}

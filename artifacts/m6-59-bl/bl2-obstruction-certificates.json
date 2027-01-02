@@ -1,0 +1,230 @@
+{
+ "phase": "M6-59-BL/BL2",
+ "rule_set_id": "FULL_BOUNDARY_CORRESPONDENCE_RULESET_V1",
+ "certificates": [
+  {
+   "component": 1,
+   "pair": [
+    62,
+    7628
+   ],
+   "P": [
+    11182,
+    11181
+   ],
+   "premises": {
+    "cycle_lengths": [
+     2,
+     3
+    ],
+    "cycles": [
+     [
+      11181,
+      11184
+     ],
+     [
+      11180,
+      11182,
+      11179
+     ]
+    ],
+    "rotation_equal": false,
+    "reversal_equal": false,
+    "incident_sp_sets": [
+     [
+      22225,
+      22226
+     ],
+     [
+      22222,
+      22224,
+      22225
+     ]
+    ],
+    "shared_sp": [
+     22225
+    ],
+    "shared_neighbor_vertices": []
+   },
+   "obstruction_rules_triggered": [
+    {
+     "rule": "R2_CYCLE_LENGTH_EQUAL",
+     "violated": true,
+     "value": {
+      "a": 2,
+      "b": 3
+     }
+    },
+    {
+     "rule": "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+     "violated": true,
+     "value": {
+      "rotation_equal": false,
+      "reversal_equal": false,
+      "cycle_a": [
+       11181,
+       11184
+      ],
+      "cycle_b": [
+       11180,
+       11182,
+       11179
+      ]
+     }
+    },
+    {
+     "rule": "R4_INCIDENT_SP_SET_EQUAL",
+     "violated": true,
+     "value": {
+      "a": [
+       22225,
+       22226
+      ],
+      "b": [
+       22222,
+       22224,
+       22225
+      ],
+      "shared": [
+       22225
+      ],
+      "shared_count": 1
+     }
+    },
+    {
+     "rule": "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS",
+     "violated": true,
+     "value": {
+      "shared_neighbor_vertices": []
+     }
+    }
+   ],
+   "full_boundary_correspondence_possible_under_V1": false,
+   "certificate_result": "FULL_BOUNDARY_CORRESPONDENCE_IMPOSSIBLE_UNDER_V1",
+   "certificate_valid": true
+  },
+  {
+   "component": 4,
+   "pair": [
+    50,
+    682
+   ],
+   "P": [
+    8712,
+    8711
+   ],
+   "premises": {
+    "cycle_lengths": [
+     3,
+     7
+    ],
+    "cycles": [
+     [
+      8714,
+      8711,
+      8709
+     ],
+     [
+      8712,
+      8692,
+      8694,
+      8695,
+      8696,
+      8697,
+      8698
+     ]
+    ],
+    "rotation_equal": false,
+    "reversal_equal": false,
+    "incident_sp_sets": [
+     [
+      17399,
+      17403,
+      17404
+     ],
+     [
+      17366,
+      17370,
+      17372,
+      17374,
+      17376,
+      17378,
+      17403
+     ]
+    ],
+    "shared_sp": [
+     17403
+    ],
+    "shared_neighbor_vertices": []
+   },
+   "obstruction_rules_triggered": [
+    {
+     "rule": "R2_CYCLE_LENGTH_EQUAL",
+     "violated": true,
+     "value": {
+      "a": 3,
+      "b": 7
+     }
+    },
+    {
+     "rule": "R3_ORDERED_CYCLE_EQUAL_UP_TO_ROTATION_OR_REVERSAL",
+     "violated": true,
+     "value": {
+      "rotation_equal": false,
+      "reversal_equal": false,
+      "cycle_a": [
+       8714,
+       8711,
+       8709
+      ],
+      "cycle_b": [
+       8712,
+       8692,
+       8694,
+       8695,
+       8696,
+       8697,
+       8698
+      ]
+     }
+    },
+    {
+     "rule": "R4_INCIDENT_SP_SET_EQUAL",
+     "violated": true,
+     "value": {
+      "a": [
+       17399,
+       17403,
+       17404
+      ],
+      "b": [
+       17366,
+       17370,
+       17372,
+       17374,
+       17376,
+       17378,
+       17403
+      ],
+      "shared": [
+       17403
+      ],
+      "shared_count": 1
+     }
+    },
+    {
+     "rule": "R5_NEIGHBOR_BIJECTION_BEYOND_SHARED_ENDPOINTS",
+     "violated": true,
+     "value": {
+      "shared_neighbor_vertices": []
+     }
+    }
+   ],
+   "full_boundary_correspondence_possible_under_V1": false,
+   "certificate_result": "FULL_BOUNDARY_CORRESPONDENCE_IMPOSSIBLE_UNDER_V1",
+   "certificate_valid": true
+  }
+ ],
+ "all_certificates_valid": true,
+ "conclusion": "Both comp1 and comp4 have valid obstruction certificates under FULL_BOUNDARY_CORRESPONDENCE_RULESET_V1: cycle lengths differ, ordered cycles are unequal under rotation and reversal, incident SP sets differ beyond one shared edge, and no shared neighbor vertex exists beyond the shared SP endpoints. Full boundary correspondence is impossible under V1."
+}

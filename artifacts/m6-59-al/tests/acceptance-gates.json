@@ -1,0 +1,182 @@
+{
+ "phase": "M6-59-AL",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "ENDPOINT_SURVIVOR_IDENTITY_STABLE",
+  "INTERSECTION_MULTI_CLUSTER_SURVIVOR_UNRESOLVED",
+  "MIN_DISTANCE_SELECTION_CHANGES_PRODUCTION_REPRESENTATION",
+  "COINCIDENT_AND_UNRESOLVED_DOMAINS_EXCLUDED_FAIL_CLOSED",
+  "NO_PRODUCTION_SURVIVOR_RULE_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AL1 survivor domains separated: endpoint289 / same-event18 / excluded196+40",
+   "pass": true,
+   "detail": {
+    "endpoint_identity_candidates": {
+     "count": 289,
+     "finalP_candidates": 269,
+     "survivor_competition_scope": "within one cluster: multiple endpoint tokens same original EV vertex and exact coordinate"
+    },
+    "same_event_multi_cluster_events": {
+     "count": 18,
+     "clusters": 50,
+     "production_finalP_vertices": 15,
+     "scope": "multiple snap clusters / production P vertices for one unique source line-pair intersection event"
+    },
+    "coincident_independent_events_excluded": {
+     "count": 196,
+     "scope": "distinct events at same geometry; no cross-event survivor competition allowed"
+    },
+    "unresolved_events_excluded": {
+     "count": 40,
+     "scope": "identity insufficient; survivor retained fail-closed"
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AL2 endpoint survivor coordinate/identity stable 289/289",
+   "pass": true,
+   "detail": {
+    "candidates": 289,
+    "finalP_candidates": 269,
+    "exact_coord_spread_zero": 289,
+    "snapped_equals_raw": 289,
+    "distinct_original_EV_vertices": 289,
+    "snap_diff_samples": []
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AL3 18 events / 50 clusters / 15 production P vertices / 5 multi-P events",
+   "pass": true,
+   "detail": {
+    "events": 18,
+    "total_clusters": 50,
+    "total_production_finalP_vertices": 15,
+    "events_with_zero_production_finalP": 9,
+    "events_with_one_production_finalP": 4,
+    "events_with_multiple_production_finalP": 5,
+    "min_all_selected_finalP_null": 10,
+    "min_all_changes_production_representation": 10,
+    "min_all_tie_ambiguous": 0,
+    "min_prod_tie_ambiguous": 0
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AL3 min-distance-all selects non-production cluster in 10/18 events and changes representation",
+   "pass": true,
+   "detail": {
+    "events": 18,
+    "total_clusters": 50,
+    "total_production_finalP_vertices": 15,
+    "events_with_zero_production_finalP": 9,
+    "events_with_one_production_finalP": 4,
+    "events_with_multiple_production_finalP": 5,
+    "min_all_selected_finalP_null": 10,
+    "min_all_changes_production_representation": 10,
+    "min_all_tie_ambiguous": 0,
+    "min_prod_tie_ambiguous": 0
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AL3 unresolved/min-all no tie ambiguity",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "id": "G6",
+   "criterion": "AL4 survivor rule matrix statuses clear: only endpoint domain proven; intersection rules not approved; preserve-all fail-closed",
+   "pass": true,
+   "detail": {
+    "S1_current_production_path_survivor": {
+     "domain": "all production clusters",
+     "deterministic_fixed_tree": true,
+     "permutation_invariant": false,
+     "provenance_based": false,
+     "status": "rejected_insertion_tree_dependent"
+    },
+    "S2_endpoint_original_EV_vertex_identity": {
+     "domain": "289 endpoint identity candidates",
+     "deterministic": true,
+     "permutation_invariant": true,
+     "provenance_based": true,
+     "coordinate_source": "exact endpoint raw coordinate (equals production snapped coordinate for all 289)",
+     "status": "proven_for_endpoint_identity_domain_only"
+    },
+    "S3_exact_source_line_intersection_coordinate": {
+     "domain": "18 same-event line-pair events",
+     "deterministic": true,
+     "permutation_invariant": true,
+     "provenance_based": true,
+     "problem": "exact intersection may not be a production P vertex; selecting it changes production vertex/incidence",
+     "status": "deterministic_but_not_production_approved"
+    },
+    "S4_min_distance_to_exact_existing_cluster": {
+     "domain": "18 same-event line-pair events",
+     "deterministic": true,
+     "permutation_invariant": true,
+     "problem": "selected cluster has finalP=null in 10/18 events; changes production representation; ties possible",
+     "status": "not_approved_changes_downstream"
+    },
+    "S5_preserve_all_production_occurrences_fail_closed": {
+     "domain": "18 events + 196 coincident + 40 unresolved",
+     "deterministic": true,
+     "permutation_invariant": true,
+     "provenance_based": true,
+     "problem": "does not choose a single survivor; requires future topology/merge proof",
+     "status": "safe_fail_closed_reference_not_fix"
+    },
+    "S6_provenance_priority_rule": {
+     "domain": "multi-source clusters/intersections",
+     "required_basis": "canonical branch/line-pair identity + original vertex provenance + downstream incidence proof",
+     "status": "unresolved_missing_provenance_and_policy"
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AL5 no production survivor rule approved; approval fail-closed",
+   "pass": true,
+   "detail": "SURVIVOR_SELECTION_PARTIALLY_PROVEN_FAIL_CLOSED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AL6 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AK frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "25/25",
+    "property": "21/21",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

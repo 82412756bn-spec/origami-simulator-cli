@@ -1,0 +1,76 @@
+{
+ "phase": "M6-59-P/gates",
+ "generated_at_utc": "2026-12-30T08:37:48.369Z",
+ "checks": {
+  "P1_precedence_closure": {
+   "pass": true,
+   "statuses": [
+    {
+     "id": "P1-A",
+     "status": "unresolved"
+    },
+    {
+     "id": "P1-B",
+     "status": "unresolved"
+    }
+   ],
+   "note": "unresolved explicitly retained; no implementation convention promoted"
+  },
+  "P2_metadata_diff_classified": {
+   "pass": true,
+   "total": 72533,
+   "categories": {
+    "proof_granularity_mismatch": 69764,
+    "legacy_compatibility": 762,
+    "semantic_content_mismatch": 2007
+   }
+  },
+  "P3_canonical_replay": {
+   "pass": true,
+   "total": 94571,
+   "deterministic": true,
+   "mapping_status": {
+    "mapped": 92380,
+    "unresolved_or_ambiguous": 2191
+   },
+   "canonical_diff_category": {
+    "equivalent": 20763,
+    "proof_and_unresolved_diff": 70132,
+    "proof_diff": 3676
+   }
+  },
+  "P4_decision_regression": {
+   "pass": true,
+   "summary": {
+    "phase": "M6-59-P/P4",
+    "baseline": "O independent reference replay",
+    "total": 94571,
+    "decision_changes": 0,
+    "rule_family_changes": 0,
+    "reason_changes": 0,
+    "proof_canonicalization_changes": 73808,
+    "unresolved_canonicalization_changes": 70132,
+    "provenance_changes": 0,
+    "eps_changes": 0,
+    "policy_changes": 0,
+    "precedence_changes": 0,
+    "decisions_unchanged": 94571,
+    "p1_status": "unresolved",
+    "note": "P1 unresolved -> no precedence change; canonicalization does not modify decisions/reason/provenance/eps"
+   }
+  },
+  "P5_adversarial_properties": {
+   "pass": true,
+   "adversarial": "18/18",
+   "properties": "8/8"
+  },
+  "P6_invariants": {
+   "pass": true,
+   "tests": "14/14"
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G..O hashes unchanged; v2 hash unchanged"
+  }
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "phase": "M6-59-BD",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "COMPONENT_PROVENANCE_5_COHERENT_1_MIXED_2_GRAPH_ONLY_1_PARTIAL",
+  "COHERENT_EVENTS_36_MIXED_32_GRAPH_ONLY_11_PARTIAL_7",
+  "FINAL_P_REACHABILITY_8_IDENTITIES_8_P_ONE_TO_ONE",
+  "UNRESOLVED_COMPONENTS_4_NOT_MERGED_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BD2 9 components/86 events classified 5 coherent /1 mixed /2 graph-only /1 partial",
+   "pass": true,
+   "detail": {
+    "MIXED_PROVENANCE_CLUSTERS": 1,
+    "COHERENT_SHARED_SOURCE_LINES": 5,
+    "GRAPH_ONLY_NO_SHARED_SOURCE": 2,
+    "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE": 1
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BD2 event coverage classes 36/32/11/7",
+   "pass": true,
+   "detail": {
+    "MIXED_PROVENANCE_CLUSTERS": 32,
+    "COHERENT_SHARED_SOURCE_LINES": 36,
+    "GRAPH_ONLY_NO_SHARED_SOURCE": 11,
+    "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE": 7
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BD2 component1 mixed provenance clusters2; comp2/5/6/7/8 coherent; comp3/9 graph-only; comp4 partial",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "class": "MIXED_PROVENANCE_CLUSTERS",
+     "events": 32,
+     "nodes": [
+      62,
+      2272,
+      3456,
+      7628
+     ],
+     "provenance_clusters": 2,
+     "p_count": 2
+    },
+    {
+     "component": 2,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "events": 19,
+     "nodes": [
+      2599,
+      3034,
+      3775
+     ],
+     "provenance_clusters": 1,
+     "p_count": 0
+    },
+    {
+     "component": 3,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "events": 10,
+     "nodes": [
+      427,
+      6011
+     ],
+     "provenance_clusters": 2,
+     "p_count": 1
+    },
+    {
+     "component": 4,
+     "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+     "events": 7,
+     "nodes": [
+      50,
+      682
+     ],
+     "provenance_clusters": 1,
+     "p_count": 2
+    },
+    {
+     "component": 5,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "events": 7,
+     "nodes": [
+      602,
+      1789,
+      2372
+     ],
+     "provenance_clusters": 1,
+     "p_count": 1
+    },
+    {
+     "component": 6,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "events": 7,
+     "nodes": [
+      2742,
+      3836
+     ],
+     "provenance_clusters": 1,
+     "p_count": 1
+    },
+    {
+     "component": 7,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "events": 2,
+     "nodes": [
+      2627,
+      5097
+     ],
+     "provenance_clusters": 1,
+     "p_count": 0
+    },
+    {
+     "component": 8,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "events": 1,
+     "nodes": [
+      850,
+      1839
+     ],
+     "provenance_clusters": 1,
+     "p_count": 0
+    },
+    {
+     "component": 9,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "events": 1,
+     "nodes": [
+      97,
+      11764
+     ],
+     "provenance_clusters": 2,
+     "p_count": 1
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BD4 final P reachability 8 identities/8 unique P; components with P [1,3,4,5,6,9]",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "p_count": 2,
+     "Ps": [
+      11182,
+      11181
+     ]
+    },
+    {
+     "component": 3,
+     "p_count": 1,
+     "Ps": [
+      6372
+     ]
+    },
+    {
+     "component": 4,
+     "p_count": 2,
+     "Ps": [
+      8712,
+      8711
+     ]
+    },
+    {
+     "component": 5,
+     "p_count": 1,
+     "Ps": [
+      1959
+     ]
+    },
+    {
+     "component": 6,
+     "p_count": 1,
+     "Ps": [
+      11308
+     ]
+    },
+    {
+     "component": 9,
+     "p_count": 1,
+     "Ps": [
+      11165
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BD4 P incidence recorded for all 8 identities",
+   "pass": true,
+   "detail": [
+    {
+     "p": 11182,
+     "sp": 2,
+     "faces": 4,
+     "cells": 3180
+    },
+    {
+     "p": 11181,
+     "sp": 3,
+     "faces": 4,
+     "cells": 3180
+    },
+    {
+     "p": 6372,
+     "sp": 4,
+     "faces": 4,
+     "cells": 2552
+    },
+    {
+     "p": 8712,
+     "sp": 3,
+     "faces": 8,
+     "cells": 1228
+    },
+    {
+     "p": 8711,
+     "sp": 7,
+     "faces": 8,
+     "cells": 1228
+    },
+    {
+     "p": 1959,
+     "sp": 3,
+     "faces": 3,
+     "cells": 550
+    },
+    {
+     "p": 11308,
+     "sp": 3,
+     "faces": 2,
+     "cells": 3166
+    },
+    {
+     "p": 11165,
+     "sp": 4,
+     "faces": 4,
+     "cells": 2385
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BD5 unresolved components4 (mixed+graph-only+partial) not merged; boundary no topology proof",
+   "pass": true,
+   "detail": [
+    {
+     "c": 1,
+     "class": "MIXED_PROVENANCE_CLUSTERS"
+    },
+    {
+     "c": 3,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE"
+    },
+    {
+     "c": 4,
+     "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE"
+    },
+    {
+     "c": 9,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE"
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BD5 approval status no fix",
+   "pass": true,
+   "detail": "COMPONENT_PROVENANCE_5_COHERENT_1_MIXED_2_GRAPH_ONLY_1_PARTIAL_P_REACHABILITY_8_ONE_TO_ONE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "BD6 regression + G..BC frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "all components edges/nodes/P registry recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

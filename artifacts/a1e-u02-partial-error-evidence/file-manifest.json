@@ -1,0 +1,56 @@
+{
+ "directory": "artifacts/a1e-u02-partial-error-evidence/",
+ "files": [
+  {
+   "file": "adapter-compatibility-matrix.json",
+   "sha256": "5683e95fb21fbc505b1a64ece53b0bb78bf60fe5b4acf9b1ca5929e69b5db48f",
+   "bytes": 2763
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "be578f2a582fd59b9187d56283433f139911e2395f00c55ada019f1fe8764e5c",
+   "bytes": 692
+  },
+  {
+   "file": "build-a1e-u02.js",
+   "sha256": "982b82c7cc9f20679800168cd59d51ffbaa873fd236a12d2a04d45e56e997822",
+   "bytes": 42252
+  },
+  {
+   "file": "candidate-rule-comparison.json",
+   "sha256": "fb99d1519160b1409f99996506e981d7a8b07abbb18fe7c343a1d77fbd1f9874",
+   "bytes": 4529
+  },
+  {
+   "file": "counterexamples-and-gaps.md",
+   "sha256": "e945f04065ca31ee2b6bf2bb6d34eef4ec7566cd15443788f36f6a9a9a82af9d",
+   "bytes": 3209
+  },
+  {
+   "file": "dependency-consistency-audit.json",
+   "sha256": "61a1fc16114e2acfb4f5e99b500861f6f1664caca8db052a39424a46c1b356cb",
+   "bytes": 3961
+  },
+  {
+   "file": "diagnostic-semantics-matrix.json",
+   "sha256": "c2f895f13f14f214becedc7a346e1bc3c8f3fb806c4edc5cd550beffbc9fd6ae",
+   "bytes": 4813
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "sha256": "3a09f8c3aaad65404dbde4e9b42eb780a7ee142b93d57657458fee9667d3eeb3",
+   "bytes": 2703
+  },
+  {
+   "file": "source-behavior-inventory.json",
+   "sha256": "bcada6cc9f57990fe258eb6cd02a7fe05cc9e76ee9672ec6a85e76681fbc5234",
+   "bytes": 13367
+  },
+  {
+   "file": "validation-summary.json",
+   "sha256": "9c69bf42587fbabc9d0ef153a230da52a9b0f120a269f16648a60f8dc8f6c131",
+   "bytes": 1991
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

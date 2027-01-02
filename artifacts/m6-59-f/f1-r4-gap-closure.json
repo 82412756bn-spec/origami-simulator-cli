@@ -1,0 +1,24 @@
+{
+ "phase": "M6-59-F/F1",
+ "total_gaps": 72,
+ "by_class": {
+  "CF_association_missing_face_geometry_covers_cell": 38,
+  "cell_covers_intersection_but_CF_misses_one_face": 34
+ },
+ "by_file": {
+  "Origami_flat_crane.fold": {
+   "CF_association_missing_face_geometry_covers_cell": 37,
+   "cell_covers_intersection_but_CF_misses_one_face": 32
+  },
+  "Polygami_polygamiCross.fold": {
+   "CF_association_missing_face_geometry_covers_cell": 1,
+   "cell_covers_intersection_but_CF_misses_one_face": 1
+  },
+  "Tessellations_FTpoly7.fold": {
+   "cell_covers_intersection_but_CF_misses_one_face": 1
+  }
+ },
+ "gap_verdicts": {},
+ "unresolved": [],
+ "unresolved_count": 0
+}

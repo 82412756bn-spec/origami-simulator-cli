@@ -1,0 +1,165 @@
+{
+ "phase": "M6-59-I/gates",
+ "generated_at_utc": "2026-12-30T03:14:29.711Z",
+ "checks": {
+  "I1_contract_and_tests": {
+   "pass": true,
+   "tests": "7/7"
+  },
+  "I2_adapter_unit_tests": {
+   "pass": true,
+   "tests": "10/10"
+  },
+  "I3_8_incomplete_regression": {
+   "pass": true,
+   "aggregate": {
+    "raw": 194847,
+    "elig": 150999,
+    "blocked": 43848,
+    "missingPairs": 4628,
+    "byStatus": {
+     "blocked_quarantine": 43848
+    },
+    "invariant_raw_eq_elig_plus_blocked": true
+   }
+  },
+  "I4_all_33_regression": {
+   "pass": true,
+   "aggregate": {
+    "raw": 17888762,
+    "eligible": 17334837,
+    "blocked": 553925,
+    "blocked_by_status": {
+     "blocked_quarantine": 553925
+    },
+    "cases_with_blocked": 16
+   }
+  },
+  "I5_shadow_solver": {
+   "pass": true,
+   "summary": {
+    "total_cases": 33,
+    "g_status_counts": {
+     "contradiction": 2,
+     "solved": 10,
+     "no_constraints": 4,
+     "incomplete": 8,
+     "complexity_exceeded": 9
+    },
+    "i_status_counts": {
+     "contradiction": 8,
+     "solved": 12,
+     "no_constraints": 4,
+     "complexity_exceeded": 9
+    },
+    "illegal_assigned_pairs": 0,
+    "g_solved_preserved": true,
+    "g_incomplete_cases_status": {
+     "Curved_curvedcrease2.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     },
+     "Curved_shell6.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     },
+     "Kirigami_miyamotoTower.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     },
+     "Origami_flat_crane.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     },
+     "Polygami_polygamiCross.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     },
+     "Popup_castlePopup.fold": {
+      "g": "incomplete",
+      "i": "solved",
+      "reason": null
+     },
+     "Popup_popupSimple.fold": {
+      "g": "incomplete",
+      "i": "solved",
+      "reason": null
+     },
+     "Tessellations_langOvalTessellation.fold": {
+      "g": "incomplete",
+      "i": "contradiction",
+      "reason": null
+     }
+    },
+    "any_I_is_not_iterable": false
+   }
+  },
+  "I6_invariants": {
+   "pass": true,
+   "tests": "undefined/undefined",
+   "checks": [
+    {
+     "name": "core_BF count matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "pending count matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "quarantine count matches G baseline",
+     "pass": true
+    },
+    {
+     "name": "illegal_assigned_pairs = 0",
+     "pass": true
+    },
+    {
+     "name": "quarantine/pending not added to BI",
+     "pass": true
+    },
+    {
+     "name": "every eligible triple has 3 legal BI pairs",
+     "pass": true
+    },
+    {
+     "name": "every blocked triple has structured reason",
+     "pass": true
+    },
+    {
+     "name": "raw triples all have destination (I3)",
+     "pass": true
+    },
+    {
+     "name": "raw triples all have destination (I4)",
+     "pass": true
+    },
+    {
+     "name": "I4 raw matches H2 scan baseline",
+     "pass": true
+    },
+    {
+     "name": "repeat run checksum deterministic",
+     "pass": true
+    },
+    {
+     "name": "G/H baseline files unchanged",
+     "pass": true
+    },
+    {
+     "name": "git status src clean",
+     "pass": true
+    }
+   ]
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "src_git_status": "(clean)"
+  }
+ }
+}

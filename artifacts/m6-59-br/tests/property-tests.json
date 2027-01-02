@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BR/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 exact_x reconstructed86 no gaps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 exact_x equals AY/BP 86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 line grouping matches86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 C4 explicit inputs fixture only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 C4 reproduces 47/39 BP86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 C4 matches AY flags86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no winner/correct/approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 BQ raw L gap explained",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no policy/winner approval",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-BQ frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 reconstruction input documented independent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 source x provenance chain complete",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no unresolved exact_x gaps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BM winner baseline preserved",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

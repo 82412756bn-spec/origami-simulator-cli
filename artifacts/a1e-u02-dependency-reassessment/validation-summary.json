@@ -1,0 +1,85 @@
+{
+ "phase": "A1E-U02-REASSESSMENT/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "cross-audit-evidence-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "business-semantics-closure.json",
+   "exists": true
+  },
+  {
+   "file": "status-semantics-closure.json",
+   "exists": true
+  },
+  {
+   "file": "diagnostic-error-closure.json",
+   "exists": true
+  },
+  {
+   "file": "candidate-rule-reassessment.json",
+   "exists": true
+  },
+  {
+   "file": "formal-dependency-vs-semantic-association.json",
+   "exists": true
+  },
+  {
+   "file": "remaining-evidence-gaps.md",
+   "exists": true
+  },
+  {
+   "file": "internal-engineering-decision.md",
+   "exists": true
+  }
+ ],
+ "cross_matrix": {
+  "rows": 14,
+  "all_rows_have_evidence_status": true,
+  "all_required_questions_covered": true,
+  "no_new_decisive_evidence": true
+ },
+ "business_closure": {
+  "verified_partial_zero": true,
+  "no_formal_primary": true,
+  "primary_subop_boundary_undefined": true,
+  "all_four_required_not_closed": true
+ },
+ "status_closure": {
+  "enum_dimensions_zero_approved": true,
+  "enum_values_zero_approved": true,
+  "placement_not_adopted": true,
+  "enum_completeness_not_approved": true
+ },
+ "diagnostic_closure": {
+  "warning_error_not_distinguished": true,
+  "localized_primary_undefined": true,
+  "branch_1_not_supported": true,
+  "branch_2_not_supported": true
+ },
+ "candidate_reassessment": {
+  "revised_not_adoptable": true,
+  "blanket_not_supported": true,
+  "third_not_required": true,
+  "decision_defer": true
+ },
+ "formal_dependencies": {
+  "u02_formal_exact": true,
+  "u01_formal_exact": true,
+  "u07_formal_exact": true,
+  "u06_formal_exact": true,
+  "map_modified_false": true,
+  "distinction_recorded": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_tests_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "all_decisions_open": true,
+  "fb02_blocked": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

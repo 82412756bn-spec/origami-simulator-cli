@@ -1,0 +1,38 @@
+{
+ "phase": "M6-59-R/R7-baseline",
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "expected": {
+  "core_BF": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "counts_equal": true,
+ "G_H_I_J_K_L_M_N_O_P_Q_hashes_unchanged": true,
+ "hash_changes": [],
+ "frozen_file_count": 268,
+ "q1_registry_hash_unchanged": true,
+ "q1_counts": {
+  "geometry_derived_from_health": 14,
+  "causal_relation_unknown": 108,
+  "geometry_health_shared_cause": 48
+ },
+ "q3_topology_hash_unchanged": true,
+ "p3_total": 94571,
+ "p3_decision_counts": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p3_decisions_unchanged": true,
+ "p3_registry_hash_unchanged": true,
+ "o3_diff_hash_unchanged": true,
+ "v2_hash_unchanged": true,
+ "v2_hash": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca",
+ "no_production_changes": true,
+ "blocked_recovery": 0,
+ "pending_promotion": 0,
+ "quarantine_promotion": 0
+}

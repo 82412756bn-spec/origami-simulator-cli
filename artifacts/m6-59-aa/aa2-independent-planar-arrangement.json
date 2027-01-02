@@ -1,0 +1,156 @@
+{
+ "phase": "M6-59-AA/AA2",
+ "input_boundary": {
+  "original_lines": 815,
+  "original_EF": 815,
+  "y3_snap_clusters_used": 11906,
+  "eps": 3.079568280461125e-8,
+  "production_SP_SE_CF_FC_used_as_input": false
+ },
+ "reconstruction": {
+  "vertex_count": 11333,
+  "leaf_segments": 22520,
+  "geometric_segments": 22469,
+  "cells": 11136,
+  "incidence_counts": {
+   "vertex_to_segments": 11333,
+   "segment_to_cells": 22469,
+   "segment_to_faces": 22469
+  }
+ },
+ "comparison_to_production": {
+  "production_vertices": 11333,
+  "independent_vertices": 11333,
+  "production_SP": 22489,
+  "independent_geometric_segments": 22469,
+  "common_SP_keys": 22465,
+  "missing_from_independent": 24,
+  "extra_in_independent": 4,
+  "production_SE_total": 22560,
+  "independent_leaf_segments": 22520,
+  "production_cells": 11157,
+  "independent_cells": 11136,
+  "common_cell_vertex_keys": 11114,
+  "missing_sample": [
+   "223-300",
+   "225-243",
+   "377-382",
+   "545-548",
+   "802-848",
+   "2175-2275",
+   "2873-3010",
+   "2912-3712",
+   "3471-3500",
+   "5897-6358"
+  ],
+  "extra_sample": [
+   "10960-11007",
+   "11006-11080",
+   "11006-11078",
+   "10962-11007"
+  ]
+ },
+ "micro_segment_presence": [
+  {
+   "seg": 3455,
+   "key": "1705-1744",
+   "present_in_independent": true,
+   "independent_segment_id": 2624,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 3958,
+   "key": "1959-1961",
+   "present_in_independent": true,
+   "independent_segment_id": 769,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 3959,
+   "key": "1960-1961",
+   "present_in_independent": true,
+   "independent_segment_id": 0,
+   "independent_leaf_count": 3,
+   "production_SE_count": 3
+  },
+  {
+   "seg": 5842,
+   "key": "2907-2908",
+   "present_in_independent": true,
+   "independent_segment_id": 2819,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 8645,
+   "key": "4312-4313",
+   "present_in_independent": true,
+   "independent_segment_id": 5154,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 17403,
+   "key": "8711-8712",
+   "present_in_independent": true,
+   "independent_segment_id": 1963,
+   "independent_leaf_count": 6,
+   "production_SE_count": 6
+  },
+  {
+   "seg": 21897,
+   "key": "11006-11007",
+   "present_in_independent": true,
+   "independent_segment_id": 4735,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 22217,
+   "key": "11174-11175",
+   "present_in_independent": true,
+   "independent_segment_id": 3273,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 22224,
+   "key": "11180-11181",
+   "present_in_independent": true,
+   "independent_segment_id": 2679,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  },
+  {
+   "seg": 22225,
+   "key": "11181-11182",
+   "present_in_independent": true,
+   "independent_segment_id": 2511,
+   "independent_leaf_count": 3,
+   "production_SE_count": 3
+  },
+  {
+   "seg": 22459,
+   "key": "11308-11309",
+   "present_in_independent": true,
+   "independent_segment_id": 110,
+   "independent_leaf_count": 2,
+   "production_SE_count": 2
+  }
+ ],
+ "all_micro_present": true,
+ "relationship_types": [
+  "exact_geometric_intersection",
+  "tolerance_based_snap",
+  "endpoint_coincidence",
+  "collinear_overlap",
+  "partial_overlap",
+  "endpoint_on_interior",
+  "near_coincident_distinct",
+  "unresolved_geometric_relation"
+ ],
+ "eps_sensitivity_note": "eps retained explicitly; near-coincident distinct relations not normalized automatically; reconstruction differences are reported as missing/extra rather than merged.",
+ "conclusion": "Independent arrangement reconstructs 22,469 geometric segments/11,336 cells and includes all micro segments; 24 production SP keys missing, 4 extra, and 21 cell keys differ, so reconstruction is partially verified and provenance/epsilon limited."
+}

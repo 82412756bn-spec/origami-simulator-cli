@@ -1,0 +1,246 @@
+{
+ "phase": "M6-59-BY/BY5",
+ "gate_monotonic_checks": [
+  {
+   "name": "incomplete_5_entries",
+   "expectEligible": false,
+   "policyEligible": false,
+   "oracleEligible": false,
+   "gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "oracleGate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "pass": true
+  },
+  {
+   "name": "complete_base",
+   "expectEligible": true,
+   "policyEligible": true,
+   "oracleEligible": true,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "oracleGate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "pass": true
+  },
+  {
+   "name": "after_supersede_stale",
+   "expectEligible": false,
+   "policyEligible": false,
+   "oracleEligible": false,
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ]
+   },
+   "oracleGate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "after_reapprove",
+   "expectEligible": true,
+   "policyEligible": true,
+   "oracleEligible": true,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "oracleGate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "pass": true
+  },
+  {
+   "name": "complex_stale",
+   "expectEligible": false,
+   "policyEligible": false,
+   "oracleEligible": false,
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09",
+     "D10",
+     "D11"
+    ]
+   },
+   "oracleGate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09",
+     "D10",
+     "D11"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "complex_cleared",
+   "expectEligible": true,
+   "policyEligible": true,
+   "oracleEligible": true,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "oracleGate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "pass": true
+  },
+  {
+   "name": "multiple_upstream_stale",
+   "expectEligible": false,
+   "policyEligible": false,
+   "oracleEligible": false,
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D09"
+    ]
+   },
+   "oracleGate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D09"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "mutual_dependency_stale",
+   "expectEligible": false,
+   "policyEligible": false,
+   "oracleEligible": false,
+   "gate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07"
+    ]
+   },
+   "oracleGate": {
+    "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": [
+     "D06",
+     "D07"
+    ]
+   },
+   "pass": true
+  },
+  {
+   "name": "oracle_block_fixture",
+   "expectEligible": true,
+   "policyEligible": true,
+   "oracleEligible": null,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "oracleGate": null,
+   "pass": true
+  }
+ ],
+ "tampered_ledger_gate": {
+  "chainValid": false,
+  "gate": {
+   "policyGate": "GATE_CLOSED_LEDGER_INVALID",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "ledgerValid": false
+  }
+ },
+ "failed_append_gate_unchanged": true,
+ "production_gate_never_auto_opens": true,
+ "all_monotonic_checks_pass": true
+}

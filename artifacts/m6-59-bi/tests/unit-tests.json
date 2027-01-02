@@ -1,0 +1,248 @@
+{
+ "phase": "M6-59-BI/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BI0 BH inputs 12/29/48/A0/8P",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BI/BI0",
+    "bh2_rows": 12,
+    "bh3_rows": 29,
+    "bh4_rows": 348,
+    "bh4_B_rows": 48,
+    "bh4_class_counts": {
+     "A": 0,
+     "B": 48,
+     "C": 22,
+     "D": 15,
+     "E": 263
+    },
+    "bh4_A_count": 0,
+    "bh4_sf_with_direct": 12,
+    "bh3_identities": 8,
+    "bh5_per_P_count": 8,
+    "bh6_unresolved": [
+     1,
+     3,
+     4,
+     9
+    ],
+    "checks": {
+     "bh2_12": true,
+     "bh3_29": true,
+     "bh4_B_48": true,
+     "bh4_A_0": true,
+     "bh3_8_p": true,
+     "bh5_8": true,
+     "bh6_unresolved_4": true
+    }
+   }
+  },
+  {
+   "name": "U2 BI1 SP registry all 22489, endpoints order, no direction",
+   "pass": true,
+   "detail": 22489
+  },
+  {
+   "name": "U3 BI1 duplicate SP candidate pairs0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U4 BI2 58 edge refs mapped all",
+   "pass": true,
+   "detail": 58
+  },
+  {
+   "name": "U5 BI2 incoming/outgoing counts29 each",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BI3 29 groups all expected two-wedge",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BI/BI3",
+    "groups": 29,
+    "total_edge_references": 58,
+    "unmapped_edge_references": 0,
+    "patterns": {
+     "2/2/2/in1out1": 29
+    },
+    "anomaly_counts": {
+     "EXPECTED_TWO_WEDGE_REFERENCES": 29
+    },
+    "all_expected_two_wedge_references": true,
+    "duplicate_within_wedge_count": 0,
+    "direction_inconsistent_count": 0
+   }
+  },
+  {
+   "name": "U7 BI3 pattern 2/2/2/in1out1 all29",
+   "pass": true,
+   "detail": {
+    "2/2/2/in1out1": 29
+   }
+  },
+  {
+   "name": "U8 BI3 no dup within wedge/direction mismatch/unmapped",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 BI4 rebuilt48 exact pair set BH",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BI/BI4",
+    "rebuilt_pair_count": 48,
+    "bh_B_pair_count": 48,
+    "rebuilt_sf_coverage": 12,
+    "bh_sf_coverage": 12,
+    "rebuilt_wedge_coverage": 8,
+    "bh_wedge_coverage": 8,
+    "exact_pair_key_set_equal": true,
+    "only_in_rebuilt": [],
+    "only_in_bh": [],
+    "per_identity_counts_equal": true,
+    "per_sp_counts_equal": true,
+    "per_sf_matches_equal": true,
+    "edge_reference_multiplicity_separate": true,
+    "conclusion": "BH4 48 B-level pairs independently reproduced from BH2 SF occurrence registry + raw CP edge references + SP endpoint incidence; exact pair-key sets match."
+   }
+  },
+  {
+   "name": "U10 BI4 per identity/SP/SF matches equal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BI4 edge ref multiplicity separate; each pair 1 ref",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BI5 all duplicates 4 wedges / union8 / dist0:21,4:4,8:4",
+   "pass": true,
+   "detail": {
+    "0": 21,
+    "4": 4,
+    "8": 4
+   }
+  },
+  {
+   "name": "U13 BI5 pair endpoint global sets equal / local disjoint",
+   "pass": true,
+   "detail": [
+    {
+     "pair": "17403:61",
+     "identities": [
+      50,
+      682
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    },
+    {
+     "pair": "17403:46",
+     "identities": [
+      50,
+      682
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    },
+    {
+     "pair": "17403:64",
+     "identities": [
+      50,
+      682
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    },
+    {
+     "pair": "17403:45",
+     "identities": [
+      50,
+      682
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    },
+    {
+     "pair": "22225:58",
+     "identities": [
+      62,
+      7628
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    },
+    {
+     "pair": "22225:48",
+     "identities": [
+      62,
+      7628
+     ],
+     "global_wedge_sets_equal": true,
+     "per_identity_wedge_sets_disjoint": true
+    }
+   ]
+  },
+  {
+   "name": "U14 BI6 8 cycles wedge==cycle length",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BI6 no anomaly classes except expected",
+   "pass": true,
+   "detail": [
+    "EXPECTED_TWO_WEDGE_REFERENCES"
+   ]
+  },
+  {
+   "name": "U16 BI7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U17 BI8 status no fix",
+   "pass": true,
+   "detail": "SP_CP_WEDGE_ADJACENCY_CONSERVATION_CONFIRMED_BH_CROSSWALK_INDEPENDENTLY_REPRODUCED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U18 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-BH frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 cross-P shared SP both endpoints 2 refs",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

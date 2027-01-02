@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-BR/BR1",
+ "replay_status": "ok",
+ "target_contexts": 86,
+ "events": 86,
+ "reconstructed_count": 86,
+ "unresolved_count": 0,
+ "ay_source_x_match_count": 86,
+ "fixture_source_x_match_count": 86,
+ "max_reconstructed_vs_ay_distance": 0,
+ "left_line_ids_match": 86,
+ "right_line_ids_match": 86,
+ "reconstruction_input": "production c.L + production-equivalent sweep V/SU/SA/SD/SCALE captured at target seq; AY/BP read only after reconstruction for comparison",
+ "results": {
+  "exact_x_reconstructed_86_of_86": true,
+  "source_line_grouping_reconstructed_86_of_86": true,
+  "gap_count": 0
+ }
+}

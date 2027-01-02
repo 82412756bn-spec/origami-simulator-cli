@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-O/O4",
+ "total_quarantine": 72837,
+ "audit_classes": {
+  "quarantine_supported_with_unresolved_geometry": 67486,
+  "quarantine_supported": 5351
+ },
+ "unexplained_count": 0,
+ "all_have_destination": true,
+ "note": "no sampling: every quarantine record has row in o4-quarantine-evidence-registry.jsonl"
+}

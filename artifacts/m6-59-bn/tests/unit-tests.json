@@ -1,0 +1,179 @@
+{
+ "phase": "M6-59-BN/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BN1 revision and audited files",
+   "pass": true,
+   "detail": 13
+  },
+  {
+   "name": "U2 BN1 no policy docs for Defox point selection",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 BN2 point_comp anchor line34",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 BN2 Q anchor line55",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 BN2 AVL insert contract lines72/125/136",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BN2 no tie-break in AVL insert",
+   "pass": true,
+   "detail": "insert(x) { // adds x, or returns x equiv if already in set, O(lg n)"
+  },
+  {
+   "name": "U7 BN2 readme no rep policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 BN3 experimental planarize cluster-first",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 BN3 nearVertexTolerance default0 not Defox",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 BN3 normalizer keeps first vertex",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BN3 cp-editor first vertex match",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 BN3 BP status overwrite not Defox policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BN4 consumer chain 4 stages",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BN5 normative policy absent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 BN5 implicit consumption true",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 BN5 winner not determinable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 BN7 validation all10 pass",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BN/BN7",
+    "total": 10,
+    "passed": 10,
+    "checks": [
+     {
+      "name": "N1 no explicit Defox point-selection policy doc found",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N2 conversion point_comp comment only comparator",
+      "pass": true,
+      "detail": "const point_comp = ([x1, y1], [x2, y2]) => {    // point comparator"
+     },
+     {
+      "name": "N3 AVL insert only returns equiv node no tie-break",
+      "pass": true,
+      "detail": "insert(x) { // adds x, or returns x equiv if already in set, O(lg n)"
+     },
+     {
+      "name": "N4 conversion intersection comment only near existing point",
+      "pass": true,
+      "detail": "if (vj != undefined) {      // point near existing point"
+     },
+     {
+      "name": "N5 experimental planarize cluster-first not main",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N6 BP status overwrite not point representative",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N7 BP epsilon comparator non-transitive comment recorded",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N8 CP nearVertexTolerance optional default0",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N9 index consumes P/SP/SE without rep validation",
+      "pass": true,
+      "detail": true
+     },
+     {
+      "name": "N10 BM winner baseline retained",
+      "pass": true,
+      "detail": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "U18 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-BM frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 approval no fix",
+   "pass": true,
+   "detail": "NO_NORMATIVE_REPRESENTATIVE_SELECTION_POLICY_IN_DEFOX_AVL_IMPLEMENTATION_BEHAVIOR_ONLY_NO_PRODUCTION_FIX_APPROVED"
+  }
+ ]
+}

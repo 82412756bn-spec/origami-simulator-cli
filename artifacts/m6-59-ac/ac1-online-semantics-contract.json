@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-AC/AC1",
+ "source": "src/solver/defox/conversion.js L_eps_2_V_EV_EL",
+ "source_ranges": {
+  "point_comp": "35-39",
+  "Q_endpoint_insertion": "55-75",
+  "point_seg_dist_on_line": "88-94",
+  "active_segment_processing_and_SL_merge": "150-174",
+  "redundant_SP_combine": "221-233"
+ },
+ "formal_semantics": {
+  "point_seg_dist": "SD[si] - dot(perp(SU[si]), V[vi]) (signed perpendicular distance to the infinite line supporting active segment si)",
+  "on_line": "abs(point_seg_dist(vi, si)) < eps (strict inequality; no t in [0,1] segment-interval bound)",
+  "point_comp": "if |dy| > eps compare y; else if |dx| > eps compare x; else treat points equal; used by Q/AVL ordering",
+  "consequence_1": "A vertex whose projection t is outside [0,1] but perpendicular distance < eps satisfies production on_line and can participate in active-segment closure/point assignment.",
+  "consequence_2": "Near-equal-projection vertices are processed in production point_comp eps-lexicographic order, not independent exact-t sorting."
+ },
+ "eps": {
+  "eps": 3.079568280461125e-8,
+  "eps_i": 22
+ },
+ "independent_reconstruction_deviation": {
+  "independent_on_line_predicate": "t in [0,1] and perpendicular distance <= eps*1.0000001 (interval-bounded)",
+  "independent_vertex_sort": "exact t then vertex id",
+  "production_predicate": "infinite line distance < eps only",
+  "production_sort": "Q/AVL point_comp eps-lexicographic order",
+  "verdict": "independent reconstruction used stricter interval and different near-tie ordering; differences are independent reconstruction deviations from production contract, not production behavior errors"
+ },
+ "proof_status": "production_on_line_semantics_established_from_source"
+}

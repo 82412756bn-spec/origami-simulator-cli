@@ -1,0 +1,97 @@
+{
+ "phase": "M6-59-BG/BG2",
+ "identity_level_duplicate_entries": 12,
+ "unique_sp_face_duplicate_pairs": 6,
+ "all_occurrence_count_two": true,
+ "all_distinct_contributor_lines_two": true,
+ "same_line_repeated_count": 0,
+ "all_ef_face_count_one": true,
+ "all_classification_distinct_lines": true,
+ "by_identity": {
+  "50": 4,
+  "62": 2,
+  "682": 4,
+  "7628": 2
+ },
+ "unique_pairs": [
+  {
+   "sp": 17403,
+   "face": 61,
+   "contributor_line_ids": [
+    56,
+    58
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    50,
+    682
+   ]
+  },
+  {
+   "sp": 17403,
+   "face": 46,
+   "contributor_line_ids": [
+    56,
+    160
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    50,
+    682
+   ]
+  },
+  {
+   "sp": 17403,
+   "face": 64,
+   "contributor_line_ids": [
+    60,
+    62
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    50,
+    682
+   ]
+  },
+  {
+   "sp": 17403,
+   "face": 45,
+   "contributor_line_ids": [
+    60,
+    154
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    50,
+    682
+   ]
+  },
+  {
+   "sp": 22225,
+   "face": 58,
+   "contributor_line_ids": [
+    73,
+    77
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    62,
+    7628
+   ]
+  },
+  {
+   "sp": 22225,
+   "face": 48,
+   "contributor_line_ids": [
+    73,
+    78
+   ],
+   "occurrence_count": 2,
+   "identities": [
+    62,
+    7628
+   ]
+  }
+ ],
+ "conclusion": "All 12 identity-level SF duplicate entries trace to 6 unique (SP,face) pairs. Each duplicate is occurrence_count=2 from two distinct SE line ids, each line has EF face count 1 for that face; same_line_repeated=0. Therefore these are genuine distinct-line/same-face multi-incidence records in production sfMap, not repeated same-line bookkeeping. Multiset/occurrence-level comparison is required."
+}

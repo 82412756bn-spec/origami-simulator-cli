@@ -1,0 +1,126 @@
+{
+ "phase": "M6-59-CB/CB5",
+ "matrix": [
+  {
+   "case": "chain_valid_source_verified_sig_valid_authz_granted_no_conflict",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "NO_CONFLICT",
+   "disposition": "ACCEPTED_CANDIDATE",
+   "note": "still requires policy owner approval before production import"
+  },
+  {
+   "case": "chain_valid_only",
+   "chain": "VALID",
+   "source_identity": "MISSING",
+   "source_trust": "UNKNOWN",
+   "signature": "UNAVAILABLE",
+   "import_authz": "UNVERIFIED",
+   "schema": "COMPATIBLE",
+   "history": "UNKNOWN",
+   "disposition": "QUARANTINED",
+   "reason": "VALID_EXTERNAL_CHAIN_NOT_SUFFICIENT"
+  },
+  {
+   "case": "chain_valid_source_untrusted",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "UNTRUSTED",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "NO_CONFLICT",
+   "disposition": "QUARANTINED",
+   "reason": "SOURCE_NOT_TRUSTED"
+  },
+  {
+   "case": "signature_invalid",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "INVALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "NO_CONFLICT",
+   "disposition": "REJECTED",
+   "reason": "SIGNATURE_INVALID"
+  },
+  {
+   "case": "import_authorization_denied",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "DENIED",
+   "schema": "COMPATIBLE",
+   "history": "NO_CONFLICT",
+   "disposition": "REJECTED",
+   "reason": "IMPORT_NOT_AUTHORIZED"
+  },
+  {
+   "case": "schema_unknown_or_old",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "UNSUPPORTED",
+   "history": "NO_CONFLICT",
+   "disposition": "REJECTED",
+   "reason": "SCHEMA_UNSUPPORTED"
+  },
+  {
+   "case": "duplicate_import",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "DUPLICATE",
+   "disposition": "QUARANTINED",
+   "reason": "DUPLICATE_IMPORT"
+  },
+  {
+   "case": "conflicting_valid_history",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "CONFLICTING",
+   "disposition": "REJECTED",
+   "reason": "CONFLICTING_HISTORY"
+  },
+  {
+   "case": "old_snapshot_or_reactivation",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "OLD_SNAPSHOT_OR_REACTIVATION",
+   "disposition": "REJECTED",
+   "reason": "STALE_OR_REACTIVATED_STATE"
+  },
+  {
+   "case": "dependency_pin_missing_stale",
+   "chain": "VALID",
+   "source_identity": "VERIFIED",
+   "source_trust": "TRUSTED_BY_POLICY",
+   "signature": "VALID",
+   "import_authz": "GRANTED",
+   "schema": "COMPATIBLE",
+   "history": "DEPENDENCY_UNRESOLVED",
+   "disposition": "QUARANTINED",
+   "reason": "DEPENDENCY_PINS_UNRESOLVED"
+  }
+ ],
+ "note": "disposition is candidate trust contract; source trust policy and authorization registry are not implemented"
+}

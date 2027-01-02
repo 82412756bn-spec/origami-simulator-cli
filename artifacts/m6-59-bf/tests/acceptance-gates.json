@@ -1,0 +1,399 @@
+{
+ "phase": "M6-59-BF",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BE_SIGNATURE_COUNTS_MATCH_8_OF_8",
+  "SF_MULTIPLICITY_LOSS_12_CELLS_VIA_FC_INDIRECT",
+  "ORDERED_BOUNDARY_FROM_CP_8_OF_8",
+  "COMP1_COMP4_ORDERED_DISTINCT_UNRESOLVED_4_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BF2 BE signature counts match recomputed 8/8; SE duplicates0",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BF/BF2",
+    "p_identities": 8,
+    "be_signature_counts_match_recomputed": 8,
+    "SP_semantics": "direct incidence: c.SP indices pairs containing final P",
+    "SE_semantics": "direct per-SP line id list; duplicates in SE arrays 0 across 8 identities",
+    "SE_duplicate_entries_total": 0,
+    "SF_semantics": "c.sfMap entries built by pipeline from SE line ids -> EF faces; SF is segment-face incidence but duplicates exist because multiple line ids can map same face; BE set signature drops multiplicity",
+    "SF_total_entries": 86,
+    "SF_unique_pair_entries": 74,
+    "SF_duplicate_entries_total": 12,
+    "identities_with_SF_multiplicity_loss": [
+     {
+      "id": 50,
+      "total": 16,
+      "unique": 12,
+      "duplicates": 4
+     },
+     {
+      "id": 682,
+      "total": 24,
+      "unique": 20,
+      "duplicates": 4
+     },
+     {
+      "id": 62,
+      "total": 8,
+      "unique": 6,
+      "duplicates": 2
+     },
+     {
+      "id": 7628,
+      "total": 12,
+      "unique": 10,
+      "duplicates": 2
+     }
+    ],
+    "faces_semantics": "union of SF faces; set-level face incidence",
+    "cells_semantics": "indirect via FC face->cells reachability; not direct boundary incidence",
+    "role_switch_recheck_from_86_events": [
+     {
+      "id": 50,
+      "both": true,
+      "switches": 1
+     },
+     {
+      "id": 682,
+      "both": true,
+      "switches": 1
+     },
+     {
+      "id": 2272,
+      "both": true,
+      "switches": 1
+     },
+     {
+      "id": 3034,
+      "both": true,
+      "switches": 6
+     },
+     {
+      "id": 3775,
+      "both": true,
+      "switches": 4
+     }
+    ],
+    "role_switch_recheck_matches_BE": true,
+    "conclusion": "BE signature counts match recomputed direct SP/SE/SF/face counts 8/8. But SF is set-collapsed: 12 duplicate SF entries across 4 identities were dropped, and cells_via_FC is indirect reachability, not direct boundary incidence. Signature integrity is adequate for set comparison but not multiplicity/direct-cell proof."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BF2 SF multiplicity loss 12 across 4 identities; cells_via_FC indirect",
+   "pass": true,
+   "detail": {
+    "sfDup": 12,
+    "ids": [
+     50,
+     682,
+     62,
+     7628
+    ],
+    "cells": "indirect via FC face->cells reachability; not direct boundary incidence"
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BF4 ordered boundary reconstructed from CP 8/8; all cycles cover SP neighbors",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "component": 4,
+     "P": 8712,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      8714,
+      8711,
+      8709
+     ],
+     "cycle_length": 3,
+     "SP_count": 3,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 682,
+     "component": 4,
+     "P": 8711,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      8712,
+      8692,
+      8694,
+      8695,
+      8696,
+      8697,
+      8698
+     ],
+     "cycle_length": 7,
+     "SP_count": 7,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 602,
+     "component": 5,
+     "P": 1959,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      1961,
+      1956,
+      1955
+     ],
+     "cycle_length": 3,
+     "SP_count": 3,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 427,
+     "component": 3,
+     "P": 6372,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      6349,
+      6364,
+      6363,
+      6362
+     ],
+     "cycle_length": 4,
+     "SP_count": 4,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 62,
+     "component": 1,
+     "P": 11182,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      11181,
+      11184
+     ],
+     "cycle_length": 2,
+     "SP_count": 2,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 7628,
+     "component": 1,
+     "P": 11181,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      11180,
+      11182,
+      11179
+     ],
+     "cycle_length": 3,
+     "SP_count": 3,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 3836,
+     "component": 6,
+     "P": 11308,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      11309,
+      11305,
+      11304
+     ],
+     "cycle_length": 3,
+     "SP_count": 3,
+     "matching": true,
+     "single_cycle": true
+    },
+    {
+     "id": 97,
+     "component": 9,
+     "P": 11165,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY",
+     "cycle": [
+      10838,
+      11161,
+      11160,
+      11157
+     ],
+     "cycle_length": 4,
+     "SP_count": 4,
+     "matching": true,
+     "single_cycle": true
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BF4 comp1/comp4 ordered signatures distinct",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "signatures": [
+      {
+       "id": 62,
+       "P": 11182,
+       "cycle": [
+        11181,
+        11184
+       ],
+       "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+      },
+      {
+       "id": 7628,
+       "P": 11181,
+       "cycle": [
+        11180,
+        11182,
+        11179
+       ],
+       "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+      }
+     ],
+     "ordered_signatures_distinct": true
+    },
+    {
+     "component": 4,
+     "signatures": [
+      {
+       "id": 50,
+       "P": 8712,
+       "cycle": [
+        8714,
+        8711,
+        8709
+       ],
+       "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+      },
+      {
+       "id": 682,
+       "P": 8711,
+       "cycle": [
+        8712,
+        8692,
+        8694,
+        8695,
+        8696,
+        8697,
+        8698
+       ],
+       "ordered_status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+      }
+     ],
+     "ordered_signatures_distinct": true
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BF2 role switches rechecked raw86 = [1,1,1,6,4]",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "both": true,
+     "switches": 1
+    },
+    {
+     "id": 682,
+     "both": true,
+     "switches": 1
+    },
+    {
+     "id": 2272,
+     "both": true,
+     "switches": 1
+    },
+    {
+     "id": 3034,
+     "both": true,
+     "switches": 6
+    },
+    {
+     "id": 3775,
+     "both": true,
+     "switches": 4
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BF5 unresolved4 remain; no topology equivalence; no fix",
+   "pass": true,
+   "detail": "ORDERED_BOUNDARY_FROM_CP_8_OF_8_BE_COUNTS_MATCH_SF_MULTIPLICITY_LOSS_12_UNRESOLVED_4_REMAIN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G7",
+   "criterion": "BF6 regression + G..BE frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "all 8 identity SF multisets recorded; geometric order diagnostic only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G10",
+   "criterion": "no ordered boundary unavailable rows silently passed",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 682,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 602,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 427,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 62,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 7628,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 3836,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    },
+    {
+     "id": 97,
+     "status": "LOCAL_ORDER_RECONSTRUCTED_FROM_CP_CELL_BOUNDARY"
+    }
+   ]
+  }
+ ]
+}

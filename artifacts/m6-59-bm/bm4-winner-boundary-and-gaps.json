@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-BM/BM4",
+ "official_closure": {
+  "boundary_correspondence_branch": {
+   "status": "CLOSED_UNDER_RULE_SET_V1",
+   "comp1": "OBSTRUCTED",
+   "comp4": "OBSTRUCTED",
+   "comp3": "EVIDENCE_INSUFFICIENT",
+   "comp9": "EVIDENCE_INSUFFICIENT",
+   "source": "BL"
+  },
+  "winner_branch": {
+   "status": "NO_PROVEN_SEMANTIC_WINNER",
+   "reason": "No explicit policy/semantic criterion; production path/alt path/geometry/provenance/boundary evidence all descriptive or symmetric/non-decisive."
+  },
+  "topology_equivalence": {
+   "status": "NOT_ESTABLISHED"
+  },
+  "production_fix": {
+   "status": "NOT_APPROVED"
+  }
+ },
+ "what_evidence_would_be_needed": [
+  "explicit survivor/z representative policy semantics",
+  "independent correctness criterion tied to original geometry/downstream topology",
+  "complete boundary/topology correspondence or failure certificate for candidate mapping",
+  "downstream semantic differential proof if candidate choice changes outputs"
+ ],
+ "remaining_missing_evidence": [
+  "policy semantics for winner",
+  "topology equivalence or proof of non-equivalence beyond local boundary",
+  "P boundary signatures for identities lacking final_P",
+  "cell/face semantic impact of persistent-tree P coordinate changes if a policy chooses alternative representative"
+ ],
+ "approval_status": "DECISION_EVIDENCE_DESCRIBES_BEHAVIOR_NOT_SEMANTIC_WINNER_NO_PRODUCTION_FIX_APPROVED"
+}

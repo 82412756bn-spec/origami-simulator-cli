@@ -1,0 +1,24 @@
+{
+ "phase": "M6-59-N/N2",
+ "n2_cases": {
+  "C_premise_invalid_and_facehealth_cooccur_no_independent_evidence": 45234,
+  "B_premise_valid_facehealth_invalid": 20658,
+  "D_geometry_derived_from_facehealth": 2790,
+  "A_premise_independent_invalid": 116,
+  "F_causal_unknown": 466,
+  "E_shared_underlying_cause": 3689
+ },
+ "rule": "A reject; B quarantine; C quarantine+unresolved premise; D/E quarantine shared/derived; F quarantine unresolved causal",
+ "overlap1_counts": {
+  "premise_invalid_occurrences": 45268,
+  "evidence_ambiguous": 20658
+ },
+ "overlap2_counts": {
+  "independent": 0,
+  "geometry_derived_from_facehealth": 2814,
+  "facehealth_derived_from_geometry": 0,
+  "shared_underlying_cause": 3746,
+  "unknown": 467,
+  "geometry_invalid_only": 0
+ }
+}

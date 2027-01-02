@@ -1,0 +1,138 @@
+{
+ "phase": "A1D-U11-VERIFICATION",
+ "status": "READ_ONLY_ERROR_EXPOSURE_SURFACE_AUDIT",
+ "channels": {
+  "CLI": {
+   "user_visible_outputs": [
+    "stderr",
+    "stdout",
+    "--json stdout"
+   ],
+   "current_error_shapes": [
+    "plain text prefix + error.message",
+    "stack only when --debug in many commands",
+    "DEFOX error stack via layer-order --json"
+   ],
+   "sensitive_fields_observed": [
+    "absolute paths",
+    "stack (debug)",
+    "JSON parse error.message (potential)",
+    "error.message (potential)"
+   ],
+   "tests_docs": [
+    "e2e/commands tests assert stderr File not found/Unsupported format",
+    "unit fold-commands assert console.error text"
+   ],
+   "evidence_status": "VERIFIED"
+  },
+  "REST": {
+   "user_visible_outputs": [
+    "HTTP JSON body"
+   ],
+   "current_error_shapes": [
+    "400 Invalid JSON body + e.message",
+    "404 Not found: method pathname / Unknown command + list",
+    "500 {ok:false,error:error.message,command}",
+    "200 completed CLI includes raw stdout/stderr + exitCode"
+   ],
+   "sensitive_fields_observed": [
+    "raw CLI stderr",
+    "error.message (potential)",
+    "pathname/user command echo",
+    "outputFile absolute path in success/error-adjacent output"
+   ],
+   "tests_docs": [
+    "api-server.test asserts error text and outputFile absolute path"
+   ],
+   "evidence_status": "VERIFIED"
+  },
+  "MCP": {
+   "user_visible_outputs": [
+    "JSON-RPC error",
+    "content[].text",
+    "isError"
+   ],
+   "current_error_shapes": [
+    "JSON-RPC -32700/-32602/-32601/-32600",
+    "tool content JSON {stdout,stderr,exitCode,args}",
+    "catch Error: err.message"
+   ],
+   "sensitive_fields_observed": [
+    "raw CLI stderr",
+    "err.message (potential)",
+    "parse e.message (potential)",
+    "tool/arg identifiers"
+   ],
+   "tests_docs": [
+    "mcp-server.test asserts JSON-RPC message/isError/stderr File not found"
+   ],
+   "evidence_status": "VERIFIED"
+  },
+  "WebSocket": {
+   "user_visible_outputs": [
+    "error text frame"
+   ],
+   "current_error_shapes": [
+    "fixed invalid JSON/missing fold messages",
+    "err.message on session exception"
+   ],
+   "sensitive_fields_observed": [
+    "err.message (potential)",
+    "no stack",
+    "no input echo in fixed messages"
+   ],
+   "tests_docs": [
+    "no explicit stack/path error assertions found in inspected ws tests"
+   ],
+   "evidence_status": "VERIFIED"
+  },
+  "internal_log": {
+   "outputs": [
+    "~/.origami/signals/rest.jsonl",
+    "~/.origami/signals/mcp.jsonl",
+    "stderr warnings on log failure"
+   ],
+   "current_shapes": [
+    "metadata only (route/method/status/ms/peer_ip; tool/args_len/ok/ms/peer)",
+    "log failure err.message to stderr"
+   ],
+   "sensitive_fields_observed": [
+    "peer_ip",
+    "route pathname",
+    "args length only (no values)",
+    "fs err.message (potential)"
+   ],
+   "evidence_status": "VERIFIED"
+  }
+ },
+ "summary": {
+  "channels_audited": 5,
+  "user_visible_channels": [
+   "CLI",
+   "REST",
+   "MCP",
+   "WebSocket"
+  ],
+  "internal_channels": [
+   "signals logs"
+  ],
+  "verified_source_files": [
+   "src/api/server.js",
+   "src/api/ws-fold.js",
+   "src/commands/bind.js",
+   "src/commands/deliver.js",
+   "src/commands/dieline.js",
+   "src/commands/fold-diff.js",
+   "src/commands/fold-helpers.js",
+   "src/commands/fold-merge.js",
+   "src/commands/fold-obj.js",
+   "src/commands/layer-order.js",
+   "src/commands/render.js",
+   "src/commands/serve.js",
+   "src/commands/template.js",
+   "src/index.js",
+   "src/mcp/server.js",
+   "src/solver/defox/index.js"
+  ]
+ }
+}

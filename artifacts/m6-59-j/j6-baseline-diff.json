@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-J/J6-baseline-diff",
+ "G_baseline": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "recomputed": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "differences": [],
+ "G_H_I_hashes_unchanged": true,
+ "J5_status_diff": {
+  "cases": 33,
+  "g_status_counts": {
+   "contradiction": 2,
+   "solved": 10,
+   "no_constraints": 4,
+   "incomplete": 8,
+   "complexity_exceeded": 9
+  },
+  "i_status_counts": {
+   "contradiction": 8,
+   "solved": 12,
+   "no_constraints": 4,
+   "complexity_exceeded": 9
+  },
+  "j_semantic_counts": {
+   "C_contradiction_under_admitted_constraints": 8,
+   "A_solved_under_admitted_constraints": 9,
+   "F_no_constraints": 4,
+   "E_complexity_exceeded": 9,
+   "B_solved_with_complete_constraint_coverage": 3
+  },
+  "g_solved_preserved": true,
+  "new_solved": [
+   "Popup_castlePopup.fold",
+   "Popup_popupSimple.fold"
+  ],
+  "new_contradictions": [
+   "Curved_curvedcrease2.fold",
+   "Curved_shell6.fold",
+   "Kirigami_miyamotoTower.fold",
+   "Origami_flat_crane.fold",
+   "Polygami_polygamiCross.fold",
+   "Tessellations_langOvalTessellation.fold"
+  ],
+  "complexity_cases": [
+   "Kirigami_honeycombKiri.fold",
+   "Origami_6ptHypar-anti.fold",
+   "Origami_MoosersTrainRigid-Gardner.fold",
+   "Origami_hypar.fold",
+   "Popup_geometricPopup.fold",
+   "Tessellations_FTpoly7.fold",
+   "Tessellations_langWedgeDoubleFaced.fold",
+   "Tessellations_miura-ori.fold",
+   "Tessellations_miura_sharpangle.fold"
+  ],
+  "no_constraints_cases": [
+   {
+    "file": "Bases_squareBase.fold",
+    "subtype": "true_no_constraints"
+   },
+   {
+    "file": "Curved_Improvisation-62.fold",
+    "subtype": "all_constraints_or_triples_blocked"
+   },
+   {
+    "file": "Curved_shell14.fold",
+    "subtype": "all_constraints_or_triples_blocked"
+   },
+   {
+    "file": "SimpleFolds_simpleVertex.fold",
+    "subtype": "true_no_constraints"
+   }
+  ]
+ }
+}

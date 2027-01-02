@@ -1,0 +1,702 @@
+{
+ "phase": "M6-59-G/G6",
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "legacy_BF": 120,
+   "legacy_BF_CF2": 120,
+   "shadow_core_BF": 120,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 110,
+   "shadow_accepted": 110,
+   "shadow_blocked": 0,
+   "solver_status": "contradiction",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 1,
+    "total": 11
+   },
+   "rss_after": 189325312,
+   "heapUsed_after": 86426536
+  },
+  "Bases_boatBase.fold": {
+   "legacy_BF": 50,
+   "legacy_BF_CF2": 50,
+   "shadow_core_BF": 50,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 31,
+   "shadow_accepted": 21,
+   "shadow_blocked": 10,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "rss_after": 189325312,
+   "heapUsed_after": 78446456
+  },
+  "Bases_openSinkBase.fold": {
+   "legacy_BF": 50,
+   "legacy_BF_CF2": 50,
+   "shadow_core_BF": 50,
+   "shadow_pending": 0,
+   "shadow_quarantine": 16,
+   "legacy_ExF_ExE_considered": 49,
+   "shadow_accepted": 41,
+   "shadow_blocked": 8,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "rss_after": 189718528,
+   "heapUsed_after": 86893416
+  },
+  "Bases_pinwheelBase.fold": {
+   "legacy_BF": 20,
+   "legacy_BF_CF2": 20,
+   "shadow_core_BF": 20,
+   "shadow_pending": 0,
+   "shadow_quarantine": 8,
+   "legacy_ExF_ExE_considered": 16,
+   "shadow_accepted": 9,
+   "shadow_blocked": 7,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "rss_after": 190111744,
+   "heapUsed_after": 77408000
+  },
+  "Bases_squareBase.fold": {
+   "legacy_BF": 1,
+   "legacy_BF_CF2": 1,
+   "shadow_core_BF": 1,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 0,
+   "shadow_accepted": 0,
+   "shadow_blocked": 0,
+   "solver_status": "no_constraints",
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 0
+   },
+   "rss_after": 190111744,
+   "heapUsed_after": 77898072
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "legacy_BF": 34,
+   "legacy_BF_CF2": 34,
+   "shadow_core_BF": 34,
+   "shadow_pending": 0,
+   "shadow_quarantine": 109,
+   "legacy_ExF_ExE_considered": 55,
+   "shadow_accepted": 6,
+   "shadow_blocked": 49,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 6,
+    "shadow_build": 1,
+    "total": 20
+   },
+   "rss_after": 196083712,
+   "heapUsed_after": 90299200
+  },
+  "Curved_Improvisation-62.fold": {
+   "legacy_BF": 297,
+   "legacy_BF_CF2": 297,
+   "shadow_core_BF": 0,
+   "shadow_pending": 0,
+   "shadow_quarantine": 300,
+   "legacy_ExF_ExE_considered": 4260,
+   "shadow_accepted": 0,
+   "shadow_blocked": 4260,
+   "solver_status": "no_constraints",
+   "timing_ms": {
+    "load": 302,
+    "shadow_build": 0,
+    "total": 383
+   },
+   "rss_after": 227737600,
+   "heapUsed_after": 119215008
+  },
+  "Curved_curvedcrease2.fold": {
+   "legacy_BF": 268,
+   "legacy_BF_CF2": 268,
+   "shadow_core_BF": 231,
+   "shadow_pending": 0,
+   "shadow_quarantine": 209,
+   "legacy_ExF_ExE_considered": 456,
+   "shadow_accepted": 365,
+   "shadow_blocked": 91,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 31,
+    "shadow_build": 2,
+    "total": 41
+   },
+   "rss_after": 229113856,
+   "heapUsed_after": 122467712
+  },
+  "Curved_shell14.fold": {
+   "legacy_BF": 51,
+   "legacy_BF_CF2": 51,
+   "shadow_core_BF": 0,
+   "shadow_pending": 0,
+   "shadow_quarantine": 5639,
+   "legacy_ExF_ExE_considered": 58,
+   "shadow_accepted": 0,
+   "shadow_blocked": 58,
+   "solver_status": "no_constraints",
+   "timing_ms": {
+    "load": 636,
+    "shadow_build": 69,
+    "total": 709
+   },
+   "rss_after": 274636800,
+   "heapUsed_after": 166232880
+  },
+  "Curved_shell6.fold": {
+   "legacy_BF": 1796,
+   "legacy_BF_CF2": 1796,
+   "shadow_core_BF": 1154,
+   "shadow_pending": 0,
+   "shadow_quarantine": 7316,
+   "legacy_ExF_ExE_considered": 3499,
+   "shadow_accepted": 1846,
+   "shadow_blocked": 1653,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 1013,
+    "shadow_build": 91,
+    "total": 1193
+   },
+   "rss_after": 223334400,
+   "heapUsed_after": 45014224
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "legacy_BF": 37950,
+   "legacy_BF_CF2": 37950,
+   "shadow_core_BF": 37950,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 33300,
+   "shadow_accepted": 33300,
+   "shadow_blocked": 0,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 63,
+    "shadow_build": 95,
+    "total": 769
+   },
+   "rss_after": 377417728,
+   "heapUsed_after": 183252384
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "legacy_BF": 1244,
+   "legacy_BF_CF2": 1245,
+   "shadow_core_BF": 976,
+   "shadow_pending": 0,
+   "shadow_quarantine": 882,
+   "legacy_ExF_ExE_considered": 2322,
+   "shadow_accepted": 1141,
+   "shadow_blocked": 1181,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 246,
+    "shadow_build": 27,
+    "total": 306
+   },
+   "rss_after": 372817920,
+   "heapUsed_after": 208535456
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "legacy_BF": 21894,
+   "legacy_BF_CF2": 21897,
+   "shadow_core_BF": 20274,
+   "shadow_pending": 0,
+   "shadow_quarantine": 3357,
+   "legacy_ExF_ExE_considered": 42325,
+   "shadow_accepted": 36574,
+   "shadow_blocked": 5751,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 7466,
+    "shadow_build": 164,
+    "total": 31029
+   },
+   "rss_after": 389099520,
+   "heapUsed_after": 224969984
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "legacy_BF": 14088,
+   "legacy_BF_CF2": 14091,
+   "shadow_core_BF": 11033,
+   "shadow_pending": 0,
+   "shadow_quarantine": 14719,
+   "legacy_ExF_ExE_considered": 23874,
+   "shadow_accepted": 9592,
+   "shadow_blocked": 14282,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 667,
+    "shadow_build": 5907,
+    "total": 7228
+   },
+   "rss_after": 528560128,
+   "heapUsed_after": 371312872
+  },
+  "Origami_airplane.fold": {
+   "legacy_BF": 21,
+   "legacy_BF_CF2": 21,
+   "shadow_core_BF": 21,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 9,
+   "shadow_accepted": 6,
+   "shadow_blocked": 3,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "rss_after": 528756736,
+   "heapUsed_after": 376559544
+  },
+  "Origami_flappingBird.fold": {
+   "legacy_BF": 196,
+   "legacy_BF_CF2": 196,
+   "shadow_core_BF": 196,
+   "shadow_pending": 0,
+   "shadow_quarantine": 16,
+   "legacy_ExF_ExE_considered": 321,
+   "shadow_accepted": 210,
+   "shadow_blocked": 111,
+   "solver_status": "contradiction",
+   "timing_ms": {
+    "load": 14,
+    "shadow_build": 1,
+    "total": 21
+   },
+   "rss_after": 530329600,
+   "heapUsed_after": 364521928
+  },
+  "Origami_flat_crane.fold": {
+   "legacy_BF": 1423,
+   "legacy_BF_CF2": 1423,
+   "shadow_core_BF": 1151,
+   "shadow_pending": 69,
+   "shadow_quarantine": 474,
+   "legacy_ExF_ExE_considered": 1889,
+   "shadow_accepted": 1203,
+   "shadow_blocked": 686,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 83,
+    "shadow_build": 3,
+    "total": 110
+   },
+   "rss_after": 557658112,
+   "heapUsed_after": 377193376
+  },
+  "Origami_hypar.fold": {
+   "legacy_BF": 15260,
+   "legacy_BF_CF2": 15260,
+   "shadow_core_BF": 15244,
+   "shadow_pending": 0,
+   "shadow_quarantine": 35,
+   "legacy_ExF_ExE_considered": 25260,
+   "shadow_accepted": 24970,
+   "shadow_blocked": 290,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 426,
+    "shadow_build": 35,
+    "total": 1441
+   },
+   "rss_after": 763879424,
+   "heapUsed_after": 505181624
+  },
+  "Origami_singlesquaretwist.fold": {
+   "legacy_BF": 28,
+   "legacy_BF_CF2": 28,
+   "shadow_core_BF": 28,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 36,
+   "shadow_accepted": 28,
+   "shadow_blocked": 8,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 2,
+    "shadow_build": 0,
+    "total": 4
+   },
+   "rss_after": 766435328,
+   "heapUsed_after": 515269968
+  },
+  "Polygami_polygamiCross.fold": {
+   "legacy_BF": 2485,
+   "legacy_BF_CF2": 2485,
+   "shadow_core_BF": 2052,
+   "shadow_pending": 2,
+   "shadow_quarantine": 1297,
+   "legacy_ExF_ExE_considered": 4206,
+   "shadow_accepted": 2195,
+   "shadow_blocked": 2011,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 154,
+    "shadow_build": 12,
+    "total": 228
+   },
+   "rss_after": 749813760,
+   "heapUsed_after": 528592760
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "legacy_BF": 15,
+   "legacy_BF_CF2": 15,
+   "shadow_core_BF": 15,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 1,
+   "shadow_accepted": 1,
+   "shadow_blocked": 0,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "rss_after": 750010368,
+   "heapUsed_after": 531851728
+  },
+  "Popup_castlePopup.fold": {
+   "legacy_BF": 2613,
+   "legacy_BF_CF2": 2613,
+   "shadow_core_BF": 1489,
+   "shadow_pending": 0,
+   "shadow_quarantine": 2455,
+   "legacy_ExF_ExE_considered": 4795,
+   "shadow_accepted": 1844,
+   "shadow_blocked": 2951,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 376,
+    "shadow_build": 14,
+    "total": 459
+   },
+   "rss_after": 813301760,
+   "heapUsed_after": 575102424
+  },
+  "Popup_geometricPopup.fold": {
+   "legacy_BF": 5668,
+   "legacy_BF_CF2": 5668,
+   "shadow_core_BF": 3839,
+   "shadow_pending": 0,
+   "shadow_quarantine": 4262,
+   "legacy_ExF_ExE_considered": 11075,
+   "shadow_accepted": 5072,
+   "shadow_blocked": 6003,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 1311,
+    "shadow_build": 33,
+    "total": 1636
+   },
+   "rss_after": 461537280,
+   "heapUsed_after": 65528272
+  },
+  "Popup_popupSimple.fold": {
+   "legacy_BF": 1884,
+   "legacy_BF_CF2": 1884,
+   "shadow_core_BF": 1189,
+   "shadow_pending": 0,
+   "shadow_quarantine": 1143,
+   "legacy_ExF_ExE_considered": 2781,
+   "shadow_accepted": 888,
+   "shadow_blocked": 1893,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 88,
+    "shadow_build": 7,
+    "total": 150
+   },
+   "rss_after": 433397760,
+   "heapUsed_after": 85134720
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "legacy_BF": 28,
+   "legacy_BF_CF2": 28,
+   "shadow_core_BF": 28,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 13,
+   "shadow_accepted": 13,
+   "shadow_blocked": 0,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 5
+   },
+   "rss_after": 437329920,
+   "heapUsed_after": 75598192
+  },
+  "SimpleFolds_mapfold.fold": {
+   "legacy_BF": 28,
+   "legacy_BF_CF2": 28,
+   "shadow_core_BF": 28,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 13,
+   "shadow_accepted": 13,
+   "shadow_blocked": 0,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 4
+   },
+   "rss_after": 441065472,
+   "heapUsed_after": 80349928
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "legacy_BF": 20,
+   "legacy_BF_CF2": 20,
+   "shadow_core_BF": 20,
+   "shadow_pending": 0,
+   "shadow_quarantine": 1,
+   "legacy_ExF_ExE_considered": 6,
+   "shadow_accepted": 6,
+   "shadow_blocked": 0,
+   "solver_status": "solved",
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "rss_after": 441262080,
+   "heapUsed_after": 84033200
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "legacy_BF": 0,
+   "legacy_BF_CF2": 0,
+   "shadow_core_BF": 0,
+   "shadow_pending": 0,
+   "shadow_quarantine": 0,
+   "legacy_ExF_ExE_considered": 0,
+   "shadow_accepted": 0,
+   "shadow_blocked": 0,
+   "solver_status": "no_constraints",
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 0
+   },
+   "rss_after": 441262080,
+   "heapUsed_after": 84511808
+  },
+  "Tessellations_FTpoly7.fold": {
+   "legacy_BF": 16383,
+   "legacy_BF_CF2": 16401,
+   "shadow_core_BF": 8866,
+   "shadow_pending": 1,
+   "shadow_quarantine": 10643,
+   "legacy_ExF_ExE_considered": 37311,
+   "shadow_accepted": 10811,
+   "shadow_blocked": 26500,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 4336,
+    "shadow_build": 90,
+    "total": 16188
+   },
+   "rss_after": 439721984,
+   "heapUsed_after": 183547856
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "legacy_BF": 3151,
+   "legacy_BF_CF2": 3151,
+   "shadow_core_BF": 976,
+   "shadow_pending": 0,
+   "shadow_quarantine": 3274,
+   "legacy_ExF_ExE_considered": 6252,
+   "shadow_accepted": 1173,
+   "shadow_blocked": 5079,
+   "solver_status": "incomplete",
+   "timing_ms": {
+    "load": 442,
+    "shadow_build": 12,
+    "total": 613
+   },
+   "rss_after": 496750592,
+   "heapUsed_after": 238394584
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "legacy_BF": 9792,
+   "legacy_BF_CF2": 9792,
+   "shadow_core_BF": 7500,
+   "shadow_pending": 0,
+   "shadow_quarantine": 3446,
+   "legacy_ExF_ExE_considered": 18219,
+   "shadow_accepted": 11100,
+   "shadow_blocked": 7119,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 2255,
+    "shadow_build": 41,
+    "total": 4029
+   },
+   "rss_after": 781377536,
+   "heapUsed_after": 503507016
+  },
+  "Tessellations_miura-ori.fold": {
+   "legacy_BF": 11476,
+   "legacy_BF_CF2": 11476,
+   "shadow_core_BF": 11175,
+   "shadow_pending": 0,
+   "shadow_quarantine": 301,
+   "legacy_ExF_ExE_considered": 17338,
+   "shadow_accepted": 14098,
+   "shadow_blocked": 3240,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 334,
+    "shadow_build": 24,
+    "total": 645
+   },
+   "rss_after": 888811520,
+   "heapUsed_after": 585034720
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "legacy_BF": 12886,
+   "legacy_BF_CF2": 12886,
+   "shadow_core_BF": 6727,
+   "shadow_pending": 0,
+   "shadow_quarantine": 9006,
+   "legacy_ExF_ExE_considered": 26041,
+   "shadow_accepted": 8803,
+   "shadow_blocked": 17238,
+   "solver_status": "complexity_exceeded",
+   "timing_ms": {
+    "load": 4134,
+    "shadow_build": 101,
+    "total": 13984
+   },
+   "rss_after": 570032128,
+   "heapUsed_after": 162875776
+  }
+ },
+ "all_84": {
+  "stage_lists": {
+   "ok": [
+    "Bases_birdBase.fold",
+    "Bases_boatBase.fold",
+    "Bases_openSinkBase.fold",
+    "Bases_pinwheelBase.fold",
+    "Bases_squareBase.fold",
+    "Bistable_curvedPleatSimple.fold",
+    "Curved_Improvisation-62.fold",
+    "Curved_curvedcrease2.fold",
+    "Curved_shell14.fold",
+    "Curved_shell6.fold",
+    "Kirigami_honeycombKiri.fold",
+    "Kirigami_miyamotoTower.fold",
+    "Origami_6ptHypar-anti.fold",
+    "Origami_MoosersTrainRigid-Gardner.fold",
+    "Origami_airplane.fold",
+    "Origami_flappingBird.fold",
+    "Origami_flat_crane.fold",
+    "Origami_hypar.fold",
+    "Origami_singlesquaretwist.fold",
+    "Polygami_polygamiCross.fold",
+    "PolygonUnfolding_cubeunwrapping.fold",
+    "Popup_castlePopup.fold",
+    "Popup_geometricPopup.fold",
+    "Popup_popupSimple.fold",
+    "SimpleFolds_brochurefold.fold",
+    "SimpleFolds_mapfold.fold",
+    "SimpleFolds_russianTriangle.fold",
+    "SimpleFolds_simpleVertex.fold",
+    "Tessellations_FTpoly7.fold",
+    "Tessellations_langOvalTessellation.fold",
+    "Tessellations_langWedgeDoubleFaced.fold",
+    "Tessellations_miura-ori.fold",
+    "Tessellations_miura_sharpangle.fold"
+   ],
+   "vf-undefined": [
+    "Bases_frogBase.fold",
+    "Curved_Carved_Cylinder.fold",
+    "Curved_Crossing_curves.fold",
+    "Curved_HexSpiralTess.fold",
+    "Curved_Leafy_Opus_T-69.fold",
+    "Curved_Origami_Sphere_16Flaps.fold",
+    "Curved_Rotating_Star.fold",
+    "Curved_Sweet_Dreams_Opus_T-41.fold",
+    "Curved_Tri-Wing_Boomerang_Tiling.fold",
+    "Curved_comet.fold",
+    "Curved_huffmanTower.fold",
+    "Curved_scale.fold",
+    "Kirigami_auxetic_triangle.fold",
+    "Kirigami_triPerfTess.fold",
+    "Origami_langCardinal.fold",
+    "Origami_langKnlDragon.fold",
+    "Origami_langOrchid.fold",
+    "Origami_randlettflappingbird.fold",
+    "Origami_squaretwistManyAngles.fold",
+    "Origami_traditionalCrane.fold",
+    "Tessellations_HexTriFlatFoldableTess.fold",
+    "Tessellations_huffmanExtrudedBoxes.fold",
+    "Tessellations_huffmanStarsTriangles.fold",
+    "Tessellations_langHoneycomb.fold",
+    "Tessellations_langHyperbolicLimit.fold",
+    "Tessellations_langRattanWeave.fold",
+    "Tessellations_reschTriTessellation.fold",
+    "Tessellations_test.fold",
+    "Tessellations_waterbomb.fold",
+    "Tessellations_whirlpool.fold",
+    "doc_cuts.fold",
+    "doc_hinges.fold",
+    "doc_opacityExamples.fold",
+    "doc_simplePatterns.fold",
+    "doc_triangulations.fold",
+    "doc_triangulationsCurved.fold",
+    "needsCollisions_byu_solar_driven.fold",
+    "needsCollisions_rose.fold"
+   ],
+   "import-error": [
+    "Bases_waterbombBase.fold",
+    "Curved_Treble_Clef.fold",
+    "Curved_wavy_pleats.fold"
+   ],
+   "precision-fail": [
+    "Curved_CircularPleat-antiFacet.fold",
+    "Polygami_polygami.fold",
+    "Popup_housePopup.fold",
+    "Squaremaze_cross.fold",
+    "Squaremaze_helloworld.fold",
+    "Squaremaze_origamisimulator.fold",
+    "Tessellations_huffmanExdentedBoxes.fold",
+    "Tessellations_huffmanRectangularWeave.fold",
+    "Tessellations_huffmanWaterbomb.fold",
+    "Tessellations_reschBarbell.fold"
+   ]
+  },
+  "stage_counts": {
+   "ok": 33,
+   "vf-undefined": 38,
+   "import-error": 3,
+   "precision-fail": 10
+  }
+ },
+ "aggregate": {}
+}

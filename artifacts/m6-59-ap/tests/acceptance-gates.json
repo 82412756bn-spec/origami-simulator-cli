@@ -1,0 +1,336 @@
+{
+ "phase": "M6-59-AP",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "AVL_REQUIRES_STRICT_WEAK_ORDERING",
+  "POINT_COMP_VIOLATES_EQUIVALENCE_TRANSITIVITY",
+  "POINT_COMP_HAS_ORDERING_CYCLE",
+  "AVL_PATH_SENSITIVITY_PROVEN_ON_ACTUAL_EVENTS",
+  "HISTORICAL_OUTPUT_CORRUPTION_NOT_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AP1 AVL comparator contract audited across path/adj/insert/remove/next/iter",
+   "pass": true,
+   "detail": [
+    {
+     "function": "#path",
+     "line": 75,
+     "use": "walks left/right by comp(x,node), stops at comp==0"
+    },
+    {
+     "function": "#adj",
+     "line": 87,
+     "use": "uses path from #path for successor/predecessor"
+    },
+    {
+     "function": "insert",
+     "line": 128,
+     "use": "inserts new or returns existing node when comp==0; tree placement assumes order invariant"
+    },
+    {
+     "function": "remove",
+     "line": 175,
+     "use": "#path then comp(x,x_)==0 required"
+    },
+    {
+     "function": "next",
+     "line": 184,
+     "use": "#path + #adj; relies on ordered successor consistency"
+    },
+    {
+     "function": "remove_next",
+     "line": 198,
+     "use": "#path + #adj + remove"
+    },
+    {
+     "function": "iter",
+     "line": 215,
+     "use": "inorder traversal assumes comparator order corresponds to sorted sequence"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "criterion": "AP2 point_comp equality non-transitivity formal counterexample",
+   "pass": true,
+   "detail": {
+    "A": [
+     -7.698920701152813e-8,
+     -7.698920701152813e-8
+    ],
+    "B": [
+     -7.698920701152813e-8,
+     -4.619352420691688e-8
+    ],
+    "C": [
+     -7.698920701152813e-8,
+     -1.5397841402305626e-8
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "violated": true
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AP2 point_comp strict ordering cycle A<B<C<A",
+   "pass": true,
+   "detail": {
+    "A": [
+     -7.698920701152813e-8,
+     -1.5397841402305626e-8
+    ],
+    "B": [
+     -1.5397841402305626e-8,
+     -4.619352420691688e-8
+    ],
+    "C": [
+     4.619352420691688e-8,
+     -7.698920701152813e-8
+    ],
+    "cmp_AB": -1,
+    "cmp_BC": -1,
+    "cmp_CA": -1,
+    "cycle": true,
+    "violated": true
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AP3 exhaustive actual 6-point permutations produce multiple equivalence groupings",
+   "pass": true,
+   "detail": {
+    "permutations": 720,
+    "outcomes": 5,
+    "outcomes_list": [
+     {
+      "group_key": "e0,e1,e2|e3,e4,e5",
+      "count": 240,
+      "sample_order": [
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e0",
+        "e1",
+        "e2"
+       ],
+       [
+        "e3",
+        "e4",
+        "e5"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4,e5|e3",
+      "count": 120,
+      "sample_order": [
+       "e1",
+       "e0",
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e1",
+        "e0",
+        "e2",
+        "e4",
+        "e5"
+       ],
+       [
+        "e3"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4|e3,e5",
+      "count": 120,
+      "sample_order": [
+       "e2",
+       "e0",
+       "e1",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e2",
+        "e0",
+        "e1",
+        "e4"
+       ],
+       [
+        "e3",
+        "e5"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0|e1,e2,e3,e4,e5",
+      "count": 120,
+      "sample_order": [
+       "e4",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e4",
+        "e1",
+        "e2",
+        "e3",
+        "e5"
+       ],
+       [
+        "e0"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e2|e1,e3,e4,e5",
+      "count": 120,
+      "sample_order": [
+       "e5",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "groups": [
+       [
+        "e5",
+        "e1",
+        "e3",
+        "e4"
+       ],
+       [
+        "e0",
+        "e2"
+       ]
+      ],
+      "size": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AP3 actual 7-point permutations produce 5 distinct outcomes",
+   "pass": true,
+   "detail": [
+    {
+     "k": "e0,e1,e2|e3,e4,e5,e6",
+     "count": 2160
+    },
+    {
+     "k": "e0,e1,e2,e4,e5|e3,e6",
+     "count": 720
+    },
+    {
+     "k": "e0,e1,e2,e4|e3,e5,e6",
+     "count": 720
+    },
+    {
+     "k": "e0|e1,e2,e3,e4,e5,e6",
+     "count": 720
+    },
+    {
+     "k": "e0,e2|e1,e3,e4,e5,e6",
+     "count": 720
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "AP4 production grouping vs alternative grouping differs; fixed-order replay still exact",
+   "pass": true,
+   "detail": {
+    "production": [
+     [
+      "e0",
+      "e1",
+      "e2"
+     ],
+     [
+      "e3",
+      "e4",
+      "e5"
+     ]
+    ],
+    "alternative": [
+     [
+      "e1",
+      "e0",
+      "e2",
+      "e4",
+      "e5"
+     ],
+     [
+      "e3"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AP4 historical P wrong not claimed; per-decision topology impact not proven",
+   "pass": true,
+   "detail": {
+    "avl_contract_violated": true,
+    "path_sensitivity_proven": true,
+    "fixed_order_deterministic": true,
+    "historical_P_wrong_proven": false,
+    "reason": "the comparator contract used by AVL is violated and insertion order changes canonical membership; however current fixed production order reproduces production P/SP/SE exactly, so AP does not prove any historical P is wrong. It proves the data-structure ordering premise is unsound and affected merge decisions must be individually adjudicated."
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AP5 contract gap recorded; no production fix approved",
+   "pass": true,
+   "detail": "AVL_COMPARATOR_CONTRACT_VIOLATED_PATH_SENSITIVITY_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G9",
+   "criterion": "AP6 regression + G..AO frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

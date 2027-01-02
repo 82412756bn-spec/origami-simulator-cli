@@ -1,0 +1,33 @@
+{
+ "phase": "M6-59-BI/BI0",
+ "bh2_rows": 12,
+ "bh3_rows": 29,
+ "bh4_rows": 348,
+ "bh4_B_rows": 48,
+ "bh4_class_counts": {
+  "A": 0,
+  "B": 48,
+  "C": 22,
+  "D": 15,
+  "E": 263
+ },
+ "bh4_A_count": 0,
+ "bh4_sf_with_direct": 12,
+ "bh3_identities": 8,
+ "bh5_per_P_count": 8,
+ "bh6_unresolved": [
+  1,
+  3,
+  4,
+  9
+ ],
+ "checks": {
+  "bh2_12": true,
+  "bh3_29": true,
+  "bh4_B_48": true,
+  "bh4_A_0": true,
+  "bh3_8_p": true,
+  "bh5_8": true,
+  "bh6_unresolved_4": true
+ }
+}

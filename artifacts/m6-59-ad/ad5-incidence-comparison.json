@@ -1,0 +1,56 @@
+{
+ "phase": "M6-59-AD/AD5",
+ "incidence_classifications": {
+  "sp_se_structure": "exact_match",
+  "sf_union": "exact_match",
+  "cell_adjacency": "exact_match",
+  "face_boundary_signature": "exact_match"
+ },
+ "sp_se": {
+  "independent_geometric_segments": 22489,
+  "production_sp": 22489,
+  "common_keys": 22489,
+  "missing_from_independent": 0,
+  "extra_in_independent": 0,
+  "missing_sample": [],
+  "extra_sample": [],
+  "se_line_sets": {
+   "exact": 22489,
+   "partial": 0,
+   "mismatch": 0,
+   "mismatch_samples": []
+  },
+  "sf_union": {
+   "exact": 22489,
+   "mismatch": 0,
+   "mismatch_samples": []
+  }
+ },
+ "cell_adjacency": {
+  "independent_cells": 11156,
+  "production_cells": 11157,
+  "matched_cell_vertex_keys": 11156,
+  "exact_boundary_segment_sets": 11156,
+  "mismatched_boundary_segment_sets": 0,
+  "mismatch_samples": []
+ },
+ "face_boundary": {
+  "faces": 309,
+  "exact": 309,
+  "mismatch": 0,
+  "mismatch_samples": []
+ },
+ "incidence_summary": {
+  "vertex_count": 11333,
+  "leaf_segments": 22560,
+  "geometric_segments": 22489,
+  "cells": 11156,
+  "vertex_to_segment_entries": 44978,
+  "segment_to_face_entries": 44231,
+  "segment_to_cell_entries": 44934
+ },
+ "calibrated_cells": 11156,
+ "production_cells": 11157,
+ "common_cells": 11156,
+ "conclusion": "Calibrated incidence matches production exactly for SP/SE, SF union, face boundary signatures and all matched cells; one production cell key is not reconstructed by the calibrated independent cell traversal."
+}

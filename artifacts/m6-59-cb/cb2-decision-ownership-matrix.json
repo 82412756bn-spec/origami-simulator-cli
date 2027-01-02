@@ -1,0 +1,579 @@
+{
+ "phase": "M6-59-CB/CB2",
+ "decision_count": 20,
+ "decisions": [
+  {
+   "decision_id": "D01",
+   "decision_topic": "equivalence relation contract",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D02",
+   "decision_topic": "grouping scope / identity class",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D03",
+   "decision_topic": "representative identity semantics",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D04",
+   "decision_topic": "tie-break / canonical ordering rule",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D05",
+   "decision_topic": "insertion-order / AVL tree-shape invariance requirement",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D06",
+   "decision_topic": "downstream invariants and acceptance layers",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D07",
+   "decision_topic": "independent semantic oracle and correctness labels",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D08",
+   "decision_topic": "ambiguity / failure handling policy",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D09",
+   "decision_topic": "provenance and observability required fields",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D10",
+   "decision_topic": "governance / policy owner / versioning / approval",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "D11",
+   "decision_topic": "migration / rollback / performance acceptance",
+   "decision_type": "POLICY_SEMANTICS",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_POLICY_OWNER_DECISION",
+   "blocking_gate": "GATE_POLICY_SEMANTICS_READY",
+   "required_approval_evidence": [
+    "accepted owner decision record with schema metadata",
+    "policy version and effective date",
+    "evidence refs and conflict check"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ]
+  },
+  {
+   "decision_id": "GOV-R1-CONTRACT",
+   "decision_topic": "R1 rejected-decision log contract approval",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "consulted_roles": [
+    "ENGINEERING_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_REJECTED_AUDIT_CONTRACT_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "SEC-IDENTITY-PROVIDER",
+   "decision_topic": "Identity provider and registry selection",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "consulted_roles": [
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_IDENTITY_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "SEC-KEY-LIFECYCLE",
+   "decision_topic": "Signature algorithm and key lifecycle policy",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "consulted_roles": [
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_SIGNATURE_AND_KEY_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "GOV-AUTHZ-POLICY",
+   "decision_topic": "Authorization roles and separation of duties",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "consulted_roles": [
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_AUTHORIZATION_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "GOV-IMPORT-TRUST",
+   "decision_topic": "External import trust and disposition policy",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "consulted_roles": [
+    "SECURITY_IDENTITY_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "INFRA-PERSISTENCE-STANDARD",
+   "decision_topic": "Durable persistence and crash-test standard",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "responsible_roles": [
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "consulted_roles": [
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "POLICY_OWNER"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_DURABLE_PERSISTENCE_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "GOV-RECOVERY-AUTH",
+   "decision_topic": "Recovery operator authorization",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "consulted_roles": [
+    "POLICY_OWNER",
+    "AUDIT_COMPLIANCE_ROLE",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_RECOVERY_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "POL-GATE-OVERRIDE",
+   "decision_topic": "Emergency closure and manual override authority",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "POLICY_OWNER",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "consulted_roles": [
+    "GOVERNANCE_OWNER",
+    "AUDIT_COMPLIANCE_ROLE",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_AUDIT_OPERATIONS_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  },
+  {
+   "decision_id": "GOV-SCHEMA-PUBLISH",
+   "decision_topic": "Governance schema publication authority",
+   "decision_type": "GOVERNANCE_OR_INFRA_DECISION",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "consulted_roles": [
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "AUDIT_COMPLIANCE_ROLE"
+   ],
+   "informed_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "current_status": "PENDING_OWNER_OR_INFRA_APPROVAL",
+   "blocking_gate": "GATE_OWNER_DECISION_INTAKE_READY",
+   "required_approval_evidence": [
+    "formal approval reference",
+    "approved policy/spec version",
+    "responsible role assignment evidence"
+   ],
+   "cannot_be_decided_by": [
+    "ENGINEERING_TEAM alone",
+    "AUDIT_COMPLIANCE_ROLE alone"
+   ]
+  }
+ ],
+ "principles": [
+  "no role automatically substitutes for another role",
+  "security/identity team provides infrastructure but does not decide policy semantics",
+  "audit role cannot certify authenticity merely by reading logs",
+  "same-person multi-role is pending organization policy"
+ ]
+}

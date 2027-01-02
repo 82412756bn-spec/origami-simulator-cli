@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-BX/BX5",
+ "bw_gaps_confirmed": "BW lifecycle has three confirmed gaps: no version-pinned depends_on field, direct-only stale propagation (D09 is not stale immediately after D04 supersede; it only becomes stale when D06 itself is reapproved because D06 lists D09 as dependent), and mutable in-memory state not derivable/verified against immutable ledger (memory can be mutated while hash chain remains valid).",
+ "v21_fixes_validated": true,
+ "actual_bu_ledger_untouched": true,
+ "real_owner_decisions_written": 0,
+ "approval_status": "LIFECYCLE_REPLAY_VERSION_PINNED_DEPENDENCIES_GATE_CONSISTENCY_VALIDATED_REAL_OWNER_DECISIONS_UNTOUCHED_NO_PRODUCTION_FIX_APPROVED"
+}

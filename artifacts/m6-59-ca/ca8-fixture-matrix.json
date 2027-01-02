@@ -1,0 +1,634 @@
+{
+ "phase": "M6-59-CA/CA8",
+ "total_fixtures": 30,
+ "category_counts": {
+  "authenticity_trust": 10,
+  "rejected_decision": 6,
+  "external_import_replay": 6,
+  "crash_atomicity": 5,
+  "recovery_lineage": 3
+ },
+ "required_minimums": {
+  "authenticity_trust": 10,
+  "rejected_decision": 6,
+  "external_import_replay": 6,
+  "crash_atomicity": 5,
+  "recovery_lineage": 3
+ },
+ "fixtures": [
+  {
+   "id": "F-A01",
+   "category": "authenticity_trust",
+   "name": "payload_altered_old_hash_unchanged",
+   "input_ref": "ca2.fixtures.A01",
+   "expected": "INTEGRITY_INVALID_AUTHENTICITY_INVALID",
+   "actual": {
+    "pass": true,
+    "chain_valid": false,
+    "oracle_ok": false,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A02",
+   "category": "authenticity_trust",
+   "name": "payload_altered_full_chain_recomputed",
+   "input_ref": "ca2.fixtures.A02",
+   "expected": "INTEGRITY_VALID_AUTHENTICITY_INVALID",
+   "actual": {
+    "pass": true,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A03",
+   "category": "authenticity_trust",
+   "name": "signer_field_forged",
+   "input_ref": "ca2.fixtures.A03",
+   "expected": "SIGNATURE_MISMATCH",
+   "actual": {
+    "pass": true,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A04",
+   "category": "authenticity_trust",
+   "name": "signature_missing",
+   "input_ref": "ca2.fixtures.A04",
+   "expected": "SIGNATURE_MISSING",
+   "actual": {
+    "pass": true,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "trust_reason": "SIGNATURE_MISSING",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A05",
+   "category": "authenticity_trust",
+   "name": "signature_valid_over_wrong_payload",
+   "input_ref": "ca2.fixtures.A05",
+   "expected": "SIGNATURE_MISMATCH",
+   "actual": {
+    "pass": true,
+    "chain_valid": null,
+    "oracle_ok": null,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A06",
+   "category": "authenticity_trust",
+   "name": "signature_valid_over_wrong_sequence",
+   "input_ref": "ca2.fixtures.A06",
+   "expected": "SIGNATURE_MISMATCH",
+   "actual": {
+    "pass": true,
+    "chain_valid": null,
+    "oracle_ok": null,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A07",
+   "category": "authenticity_trust",
+   "name": "signature_valid_over_wrong_prev_hash",
+   "input_ref": "ca2.fixtures.A07",
+   "expected": "SIGNATURE_MISMATCH",
+   "actual": {
+    "pass": true,
+    "chain_valid": null,
+    "oracle_ok": null,
+    "trust_reason": "SIGNATURE_MISMATCH",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A08",
+   "category": "authenticity_trust",
+   "name": "copy_valid_record_across_ledgers",
+   "input_ref": "ca2.fixtures.A08",
+   "expected": "CROSS_LEDGER_SUBSTITUTION",
+   "actual": {
+    "pass": true,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "trust_reason": "CROSS_LEDGER_SUBSTITUTION",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A09",
+   "category": "authenticity_trust",
+   "name": "key_rotation_old_record_verification",
+   "input_ref": "ca2.fixtures.A09",
+   "expected": "ROTATED_KEY_HISTORICAL_RECORD_ALLOWED",
+   "actual": {
+    "pass": true,
+    "chain_valid": null,
+    "oracle_ok": null,
+    "trust_reason": "ROTATED_KEY_HISTORICAL_RECORD_ALLOWED",
+    "trust_verified": true
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT_MOCK_ONLY",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT_MOCK_ONLY",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-A10",
+   "category": "authenticity_trust",
+   "name": "key_revoked_history_verification",
+   "input_ref": "ca2.fixtures.A10",
+   "expected": "REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY",
+   "actual": {
+    "pass": true,
+    "chain_valid": null,
+    "oracle_ok": null,
+    "trust_reason": "REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY",
+    "trust_verified": false
+   },
+   "expected_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "actual_gate_reason": "GATE_CLOSED_AUTHENTICITY_UNVERIFIED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R01",
+   "category": "rejected_decision",
+   "name": "proposal_rejected",
+   "input_ref": "ca3.lifecycle_scenarios.R01",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R02",
+   "category": "rejected_decision",
+   "name": "proposal_accepted_independent_path",
+   "input_ref": "ca3.lifecycle_scenarios.R02",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R03",
+   "category": "rejected_decision",
+   "name": "proposal_rejected_then_new_proposal",
+   "input_ref": "ca3.lifecycle_scenarios.R03",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R04",
+   "category": "rejected_decision",
+   "name": "duplicate_rejected_submission",
+   "input_ref": "ca3.lifecycle_scenarios.R04",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R05",
+   "category": "rejected_decision",
+   "name": "same_decision_multiple_rejected",
+   "input_ref": "ca3.lifecycle_scenarios.R05",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-R06",
+   "category": "rejected_decision",
+   "name": "rejected_decision_resubmitted_as_accepted",
+   "input_ref": "ca3.lifecycle_scenarios.R06",
+   "expected": {
+    "pass": true
+   },
+   "actual": {
+    "pass": true
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E01",
+   "category": "external_import_replay",
+   "name": "valid_full_historical_ledger_trusted_fixture",
+   "input_ref": "ca4.scenarios.E01",
+   "expected": "IMPORT_ACCEPTED",
+   "actual": {
+    "import_status": "IMPORT_ACCEPTED",
+    "import_reason": "VALID_TRUSTED_EXTERNAL_HISTORY_ACCEPTED_IN_HARNESS"
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E02",
+   "category": "external_import_replay",
+   "name": "same_ledger_reimport_duplicate",
+   "input_ref": "ca4.scenarios.E02",
+   "expected": "IMPORT_QUARANTINED",
+   "actual": {
+    "import_status": "IMPORT_QUARANTINED",
+    "import_reason": "DUPLICATE_IMPORT_ALREADY_PRESENT"
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E05",
+   "category": "external_import_replay",
+   "name": "same_sequence_different_record_hash",
+   "input_ref": "ca4.scenarios.E05",
+   "expected": "IMPORT_REJECTED",
+   "actual": {
+    "import_status": "IMPORT_REJECTED",
+    "import_reason": "RECORD_HASH_CONFLICT_WITH_LOCAL"
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E15",
+   "category": "external_import_replay",
+   "name": "two_individually_valid_conflicting_histories",
+   "input_ref": "ca4.scenarios.E15",
+   "expected": "IMPORT_REJECTED",
+   "actual": {
+    "import_status": "IMPORT_REJECTED",
+    "import_reason": "CONFLICTING_VALID_HISTORY"
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E16",
+   "category": "external_import_replay",
+   "name": "old_snapshot_import_over_newer_state",
+   "input_ref": "ca4.scenarios.E16",
+   "expected": "IMPORT_REJECTED",
+   "actual": {
+    "import_status": "IMPORT_REJECTED",
+    "import_reason": "STALE_SNAPSHOT_OLDER_THAN_LOCAL_STATE"
+   },
+   "expected_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-E18",
+   "category": "external_import_replay",
+   "name": "external_record_unverified_signer_source_metadata",
+   "input_ref": "ca4.scenarios.E18",
+   "expected": "IMPORT_QUARANTINED",
+   "actual": {
+    "import_status": "IMPORT_QUARANTINED",
+    "import_reason": "UNVERIFIED_EXTERNAL_SOURCE_METADATA"
+   },
+   "expected_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "actual_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS;REAL_GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-X01",
+   "category": "crash_atomicity",
+   "name": "stage_1_exception",
+   "input_ref": "ca5.fault_injection_results.stage1.exception",
+   "expected": {
+    "classification_after_restart": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED"
+   },
+   "actual": {
+    "classification": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "post_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   },
+   "expected_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "actual_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-X02",
+   "category": "crash_atomicity",
+   "name": "stage_6_write_interrupt",
+   "input_ref": "ca5.fault_injection_results.stage6.write_interrupt",
+   "expected": {
+    "classification_after_restart": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED"
+   },
+   "actual": {
+    "classification": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "post_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   },
+   "expected_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "actual_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-X03",
+   "category": "crash_atomicity",
+   "name": "stage_9_exception",
+   "input_ref": "ca5.fault_injection_results.stage9.exception",
+   "expected": {
+    "classification_after_restart": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED"
+   },
+   "actual": {
+    "classification": "NOT_COMMITTED",
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "post_restart_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS"
+   },
+   "expected_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "actual_gate_reason": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-X04",
+   "category": "crash_atomicity",
+   "name": "stage_10_exception",
+   "input_ref": "ca5.fault_injection_results.stage10.exception",
+   "expected": {
+    "classification_after_restart": "COMMITTED_AFTER_RESTART",
+    "pre_restart_status": "RECOVERY_REQUIRED"
+   },
+   "actual": {
+    "classification": "COMMITTED_AFTER_RESTART",
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "post_restart_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "expected_gate_reason": "GATE_CLOSED_RECOVERY_REQUIRED",
+   "actual_gate_reason": "GATE_CLOSED_RECOVERY_REQUIRED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-X05",
+   "category": "crash_atomicity",
+   "name": "stage_12_exception",
+   "input_ref": "ca5.fault_injection_results.stage12.exception",
+   "expected": {
+    "classification_after_restart": "COMMITTED_AFTER_RESTART",
+    "pre_restart_status": "RECOVERY_REQUIRED"
+   },
+   "actual": {
+    "classification": "COMMITTED_AFTER_RESTART",
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "post_restart_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "expected_gate_reason": "GATE_CLOSED_RECOVERY_REQUIRED",
+   "actual_gate_reason": "GATE_CLOSED_RECOVERY_REQUIRED",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-L01",
+   "category": "recovery_lineage",
+   "name": "tail_payload_tamper_hash_mismatch",
+   "input_ref": "ca6.cases.L01",
+   "expected": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "actual": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "expected_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "actual_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-L02",
+   "category": "recovery_lineage",
+   "name": "middle_payload_tamper_hash_mismatch",
+   "input_ref": "ca6.cases.L02",
+   "expected": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "actual": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "expected_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "actual_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "pass": true,
+   "test_status": "PASS"
+  },
+  {
+   "id": "F-L04",
+   "category": "recovery_lineage",
+   "name": "sequence_gap_missing_record",
+   "input_ref": "ca6.cases.L04",
+   "expected": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "actual": {
+    "lineage_verifiable": true,
+    "original_history_complete": false,
+    "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+   },
+   "expected_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "actual_gate_reason": "RECOVERY_LINEAGE_VALID_BUT_ORIGINAL_HISTORY_INCOMPLETE",
+   "pass": true,
+   "test_status": "PASS"
+  }
+ ],
+ "fixture_summary": {
+  "passed": 30,
+  "failed": 0,
+  "not_tested_environment_limits": 4
+ },
+ "determinism_100": {
+  "note": "关键 fixture 重复执行 100 次，序列化输出完全一致",
+  "fixture_ids": [
+   "F-A02",
+   "F-R01",
+   "F-E02",
+   "F-X10",
+   "F-L01"
+  ],
+  "runs": {
+   "F-A02": {
+    "iterations": 100,
+    "all_identical": true,
+    "sample": {
+     "chain": true,
+     "oracle": true,
+     "trust_all": false,
+     "reason": "SIGNATURE_MISMATCH"
+    }
+   },
+   "F-R01": {
+    "iterations": 100,
+    "all_identical": true,
+    "sample": {
+     "unchanged": true,
+     "entries": 1,
+     "valid": true
+    }
+   },
+   "F-E02": {
+    "iterations": 100,
+    "all_identical": true,
+    "sample": {
+     "status": "IMPORT_QUARANTINED",
+     "reason": "DUPLICATE_IMPORT_ALREADY_PRESENT"
+    }
+   },
+   "F-X10": {
+    "iterations": 100,
+    "all_identical": true,
+    "sample": {
+     "classification": "COMMITTED_AFTER_RESTART",
+     "pre_status": "RECOVERY_REQUIRED",
+     "pre_gate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "post_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+    }
+   },
+   "F-L01": {
+    "iterations": 100,
+    "all_identical": true,
+    "sample": {
+     "prefix": 10,
+     "quarantine": 1,
+     "lineage_verifiable": true,
+     "gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+    }
+   }
+  },
+  "all_identical": true
+ },
+ "environment_limited_not_tested": [
+  {
+   "property": "real_process_kill_crash_consistency",
+   "status": "NOT_TESTED",
+   "reason": "all crash tests are in-process exception + temp-file simulation"
+  },
+  {
+   "property": "real_fsync_durability_power_loss",
+   "status": "NOT_TESTED",
+   "reason": "no power-loss/real filesystem fault injection"
+  },
+  {
+   "property": "real_signature_authenticity",
+   "status": "NOT_TESTED",
+   "reason": "mock verifier/HMAC fixtures only; no real keys or identity provider"
+  },
+  {
+   "property": "real_authorization_identity_lifecycle",
+   "status": "NOT_TESTED",
+   "reason": "authorization registry and key lifecycle are mock fixture tables"
+  }
+ ],
+ "conclusion": "30+ 端到端 fixture 覆盖 5 类；确定性和正反例均覆盖；真实 crash/fsync/签名/身份为 NOT_TESTED。"
+}

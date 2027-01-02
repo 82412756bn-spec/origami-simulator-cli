@@ -1,0 +1,126 @@
+{
+ "phase": "M6-59-AS/unit",
+ "total": 20,
+ "passed": 20,
+ "tests": [
+  {
+   "name": "U1 base replay exact production P/SP/SE",
+   "pass": true,
+   "detail": {
+    "status": "ok",
+    "P_equal": true,
+    "SP_equal": true,
+    "SE_equal": true,
+    "baseMatchesProduction": true
+   }
+  },
+  {
+   "name": "U2 86 events rows",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U3 86 interventions applied and ok",
+   "pass": true,
+   "detail": {
+    "applied": 86,
+    "ok": 86
+   }
+  },
+  {
+   "name": "U4 all 86 P_equal",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U5 all 86 SP_equal",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U6 all 86 SE_equal",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U7 all P/SP/SE equal together",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "U8 P/SP/SE lengths equal all",
+   "pass": true,
+   "detail": {
+    "P": 11333,
+    "SP": 22489,
+    "SE": 22489
+   }
+  },
+  {
+   "name": "U9 all seq after line endpoint 2L=1630",
+   "pass": true,
+   "detail": 1858
+  },
+  {
+   "name": "U10 all target identity z != survivor",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 no row changed status",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 downstream identical by input equality 86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 AS4 boundary no persistent tree claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 AS5 status no fix",
+   "pass": true,
+   "detail": "SINGLE_TARGET_SUBSTITUTION_NO_DOWNSTREAM_CHANGE_AT_86_INTERSECTION_CALLSITE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U15 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U16 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 G-AR frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U18 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U19 line count 815 and 2L 1630",
+   "pass": true,
+   "detail": 815
+  },
+  {
+   "name": "U20 call site source lines recorded 194-201",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,1913 @@
+{
+ "phase": "A1D-U06-VERIFICATION",
+ "status": "READ_ONLY_SOURCE_AND_DESIGN_USAGE",
+ "scans": {
+  "source_status_hits": 29,
+  "source_ok_hits": 190,
+  "source_operation_status_hits": 0,
+  "test_status_hits": 125,
+  "test_operation_status_hits": 0,
+  "docs_operation_status_hits": 0
+ },
+ "source_status_hits": [
+  {
+   "file": "src/boxpleat/bp/sweep/generalIntersector.js",
+   "line": 12,
+   "snippet": "*    unreliable slope calculations would make the status BST comparator",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/generalIntersector.js",
+   "line": 117,
+   "snippet": "// Sort the two by their starting points. The order in the status is",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/generalIntersector.js",
+   "line": 160,
+   "snippet": "// causing the status BST comparator to become inconsistent.",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/statusBST.js",
+   "line": 5,
+   "snippet": "* Simplified sorted-array BST — port substitute for BP Studio's RavlTree (status queue).",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/statusBST.js",
+   "line": 10,
+   "snippet": "/** Simple sorted-array BST substitute for BP RavlTree (status queue). */",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/statusBST.js",
+   "line": 38,
+   "snippet": "// the status queue is small in practice (a few dozen segments).",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 20,
+   "snippet": "const simpleEndProcessor = (event, status) => {",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 22,
+   "snippet": "status.$delete(start);",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 26,
+   "snippet": "const generalEndProcessor = (event, status, intersector) => {",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 28,
+   "snippet": "const prev = status.$getPrev(start);",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 29,
+   "snippet": "const next = status.$getNext(start);",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/boxpleat/bp/sweep/sweepLine.js",
+   "line": 30,
+   "snippet": "status.$delete(start);",
+   "category": "SWEEP_STATUS_STRUCTURE",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is SWEEP_STATUS_STRUCTURE"
+  },
+  {
+   "file": "src/commands/deliver.js",
+   "line": 475,
+   "snippet": "if (r.status !== 0) throw new Error(`ffmpeg failed: ${(r.stderr || '').slice(0, 300)}`);",
+   "category": "FFMPEG_PROCESS_EXIT_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is FFMPEG_PROCESS_EXIT_STATUS"
+  },
+  {
+   "file": "src/commands/fold-batch.js",
+   "line": 293,
+   "snippet": "const status = fr.allPass ? '✅' : '❌';",
+   "category": "DISPLAY_STATUS_LABEL",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is DISPLAY_STATUS_LABEL"
+  },
+  {
+   "file": "src/commands/fold-batch.js",
+   "line": 294,
+   "snippet": "console.log(`  ${status} ${fr.checks.length} checks in ${(fr.timeSec * 1000).toFixed(0)}ms`);",
+   "category": "DISPLAY_STATUS_LABEL",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is DISPLAY_STATUS_LABEL"
+  },
+  {
+   "file": "src/commands/serve.js",
+   "line": 14,
+   "snippet": "* Only route / method / status / duration / peer IP are recorded — never",
+   "category": "HTTP_REQUEST_LOG_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is HTTP_REQUEST_LOG_STATUS"
+  },
+  {
+   "file": "src/commands/serve.js",
+   "line": 79,
+   "snippet": "* response is finished (status code is only final at that point).",
+   "category": "HTTP_REQUEST_LOG_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is HTTP_REQUEST_LOG_STATUS"
+  },
+  {
+   "file": "src/commands/serve.js",
+   "line": 94,
+   "snippet": "const record = (status) => {",
+   "category": "HTTP_REQUEST_LOG_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is HTTP_REQUEST_LOG_STATUS"
+  },
+  {
+   "file": "src/commands/serve.js",
+   "line": 102,
+   "snippet": "status,",
+   "category": "HTTP_REQUEST_LOG_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is HTTP_REQUEST_LOG_STATUS"
+  },
+  {
+   "file": "src/index.js",
+   "line": 269,
+   "snippet": "// Presets Command - 本地缓存管理（status / sync）",
+   "category": "PRESETS_ACTION_NAME",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is PRESETS_ACTION_NAME"
+  },
+  {
+   "file": "src/index.js",
+   "line": 273,
+   "snippet": ".description('Manage the local preset cache (action: status | sync)')",
+   "category": "PRESETS_ACTION_NAME",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is PRESETS_ACTION_NAME"
+  },
+  {
+   "file": "src/index.js",
+   "line": 275,
+   "snippet": ".action(async (action = 'status', options = {}) => {",
+   "category": "PRESETS_ACTION_NAME",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is PRESETS_ACTION_NAME"
+  },
+  {
+   "file": "src/index.js",
+   "line": 292,
+   "snippet": "if (act !== 'status') {",
+   "category": "PRESETS_ACTION_NAME",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is PRESETS_ACTION_NAME"
+  },
+  {
+   "file": "src/index.js",
+   "line": 293,
+   "snippet": "console.error(`未知 action: ${action}（可用：status | sync）`);",
+   "category": "PRESETS_ACTION_NAME",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is PRESETS_ACTION_NAME"
+  },
+  {
+   "file": "src/mcp/server.js",
+   "line": 226,
+   "snippet": "description: 'Validate the analyze() output against the JSON schema (ajv). Returns validation status, schema version match, and any errors.',",
+   "category": "DESCRIPTION_TEXT_ONLY",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is DESCRIPTION_TEXT_ONLY"
+  },
+  {
+   "file": "src/utils/commercial-renderer.js",
+   "line": 213,
+   "snippet": "window.status = 'done';",
+   "category": "BROWSER_WINDOW_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is BROWSER_WINDOW_STATUS"
+  },
+  {
+   "file": "src/utils/commercial-renderer.js",
+   "line": 409,
+   "snippet": "await page.waitForFunction(() => window.status === 'done', { timeout: 30000 });",
+   "category": "BROWSER_WINDOW_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is BROWSER_WINDOW_STATUS"
+  },
+  {
+   "file": "src/utils/crease-pattern-2d.js",
+   "line": 487,
+   "snippet": "* whose Kawasaki/Maekawa status is reported honestly.",
+   "category": "COMMENT_DOMAIN_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is COMMENT_DOMAIN_STATUS"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 96,
+   "snippet": "if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };",
+   "category": "HTTP_RESPONSE_STATUS",
+   "is_commandresult_status_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.status field; hit is HTTP_RESPONSE_STATUS"
+  }
+ ],
+ "source_ok_hits": [
+  {
+   "file": "src/api/server.js",
+   "line": 14,
+   "snippet": "*   { \"ok\": true, \"command\": \"analyze\", \"exitCode\": 0, \"stdout\": \"...\", \"stderr\": \"...\" }",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 17,
+   "snippet": "*   { \"ok\": true, \"command\": \"stl\", \"outputFile\": \"/tmp/origami-api-xxx.stl\", \"sizeBytes\": 1234 }",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 20,
+   "snippet": "*   { \"ok\": true, \"version\": \"2.32.0\", \"uptime\": 12.3 }",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 155,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: `Not found: ${method} ${pathname}` }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 158,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: error.message }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 234,
+   "snippet": "ok: true,",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 248,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: 'Invalid filename' }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 254,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: 'File not found' }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 280,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: 'Invalid JSON body: ' + e.message }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 288,
+   "snippet": "ok: false,",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 297,
+   "snippet": "res.end(JSON.stringify({ ok: true, ...result }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/api/server.js",
+   "line": 300,
+   "snippet": "res.end(JSON.stringify({ ok: false, error: error.message, command }));",
+   "category": "REST_HTTP_ENVELOPE_OR_HEALTH",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is REST_HTTP_ENVELOPE_OR_HEALTH"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 138,
+   "snippet": "* @returns {{ ok: boolean, deviation: number }} deviation 单位：度",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 144,
+   "snippet": "return { ok: Math.abs(even - odd) <= DEFAULT_TOL, deviation: Math.abs(even - odd) * RAD2DEG };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 160,
+   "snippet": "if (!kawa.ok) return { patterns: [], reason: `kawasaki-violation(${kawa.deviation.toFixed(4)}deg)` };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 178,
+   "snippet": "return { patterns, reason: 'ok' };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 287,
+   "snippet": "res = { patterns, reason: patterns.length ? 'ok' : res.reason };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 290,
+   "snippet": "const kawa = info.sectors.length ? kawasakiCheck(info.sectors) : { ok: true, deviation: 0 };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 295,
+   "snippet": "kawasakiOK: kawa.ok,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/assignment.js",
+   "line": 418,
+   "snippet": ": (solved ? (selfCheckFail ? `self-check-failed:${selfCheckFail}` : 'ok')",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/configuration.js",
+   "line": 670,
+   "snippet": "let ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/configuration.js",
+   "line": 672,
+   "snippet": "if (!this._checkJunction(i)) ok = false;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/configuration.js",
+   "line": 674,
+   "snippet": "return ok;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/generalContext.js",
+   "line": 160,
+   "snippet": "let ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/generalContext.js",
+   "line": 164,
+   "snippet": "if (!applied) { ok = false; break; }",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/bp/generalContext.js",
+   "line": 167,
+   "snippet": "if (!ok) continue;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/grid-size.js",
+   "line": 41,
+   "snippet": "if (!check.ok) {",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/packing.js",
+   "line": 147,
+   "snippet": "{ dir: 'right', nx: r.x, ny: r.y, nw: r.w + 1, nh: r.h, ok: cx === r.x + r.w && cy >= r.y && cy < r.y + r.h },",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/packing.js",
+   "line": 148,
+   "snippet": "{ dir: 'left', nx: r.x - 1, ny: r.y, nw: r.w + 1, nh: r.h, ok: cx === r.x - 1 && cy >= r.y && cy < r.y + r.h },",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/packing.js",
+   "line": 149,
+   "snippet": "{ dir: 'down', nx: r.x, ny: r.y, nw: r.w, nh: r.h + 1, ok: cy === r.y + r.h && cx >= r.x && cx < r.x + r.w },",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/packing.js",
+   "line": 150,
+   "snippet": "{ dir: 'up', nx: r.x, ny: r.y - 1, nw: r.w, nh: r.h + 1, ok: cy === r.y - 1 && cx >= r.x && cx < r.x + r.w },",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/packing.js",
+   "line": 153,
+   "snippet": "if (!a.ok) continue;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 144,
+   "snippet": "let ok = false;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 152,
+   "snippet": "ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 162,
+   "snippet": "ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 168,
+   "snippet": "if (!ok) {",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 171,
+   "snippet": "ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 176,
+   "snippet": "ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/pleats.js",
+   "line": 182,
+   "snippet": "if (ok) {",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/stickfigure.js",
+   "line": 56,
+   "snippet": "* Validate tree structure. Returns {ok, errors}.",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/boxpleat/stickfigure.js",
+   "line": 105,
+   "snippet": "return { ok: errors.length === 0, errors };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 52,
+   "snippet": "if (options.json) console.log(JSON.stringify({ ok: true, vertices: f.vertices_coords.length, edges: f.edges_vertices.length, faces: f.faces_vertices.length, out }, null, 2));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 69,
+   "snippet": "if (!r.ok) throw new Error(r.reason);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 72,
+   "snippet": "if (options.json) console.log(JSON.stringify({ ok: true, vertices: f.vertices_coords.length, edges: f.edges_vertices.length, faces: f.faces_vertices.length, out }, null, 2));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 88,
+   "snippet": "if (!r.ok) throw new Error(r.reason);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 91,
+   "snippet": "if (options.json) console.log(JSON.stringify({ ok: true, hit: r.hit, vertices: f.vertices_coords.length, edges: f.edges_vertices.length, faces: f.faces_vertices.length, out }, null, 2));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/cp-edit.js",
+   "line": 104,
+   "snippet": "if (options.json) console.log(JSON.stringify({ ok: true, vertices: f.vertices_coords.length, edges: f.edges_vertices.length, faces: f.faces_vertices.length, out }, null, 2));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/fold-batch.js",
+   "line": 57,
+   "snippet": "return { pass: true, message: `summary v${s.summaryVersion || '?'} ok`, details: s };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/fold-batch.js",
+   "line": 68,
+   "snippet": "? `schema v${v.schemaVersion} ok`",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/fold-batch.js",
+   "line": 379,
+   "snippet": "message: v.valid ? `v${v.schemaVersion} ok` : `${(v.errors || []).length} schema error(s)`,",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/fold-import.js",
+   "line": 28,
+   "snippet": "if (!r.ok) throw new Error(((/** @type {any} */ (r)).errors || ['import failed']).join('; '));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/fold-import.js",
+   "line": 37,
+   "snippet": "console.log(JSON.stringify({ file: full, ok: true, stats: r.stats, out }, null, 2));",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/generate.js",
+   "line": 459,
+   "snippet": "pass: match.ok,",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/generate.js",
+   "line": 482,
+   "snippet": "pass: doc.ok && viewBoxOk && sizeOk && geometry.ok && colorsOk && collinearOk,",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/generate.js",
+   "line": 483,
+   "snippet": "detail: `XML ${doc.ok ? '✓' : '✗'} · viewBox ${viewBox || 'missing'} · size ${width}×${height}`",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/generate.js",
+   "line": 514,
+   "snippet": "const line = (tag, ok, detail) => {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/generate.js",
+   "line": 515,
+   "snippet": "console.log(`   ${tag} ${ok ? '✅' : '⚠️ '} ${detail}`);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 85,
+   "snippet": "if (!r.ok && options.rebuildFaces) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 89,
+   "snippet": "if (r2.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 100,
+   "snippet": "if (!r.ok && !options.rebuildFaces && /** @type {any} */ (r).error === 'vf-undefined') {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 104,
+   "snippet": "if (r2.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 110,
+   "snippet": "if (r3.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 117,
+   "snippet": "if (!r.ok && options.search) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 120,
+   "snippet": "if (s.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 122,
+   "snippet": "r = { ok: true, faceOrders: s.faceOrders, numSolutions: 'search', searched: true, tried: s.tried };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 128,
+   "snippet": "if (options.out && r.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 139,
+   "snippet": "if (!r.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 153,
+   "snippet": "if (options.out && r.ok) console.log(`   Written: ${path.resolve(options.out)}`);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/layer-order.js",
+   "line": 156,
+   "snippet": "if (!r.ok) process.exit(1);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/likeness.js",
+   "line": 114,
+   "snippet": "ok: true,",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 44,
+   "snippet": "if (!r.ok) throw new Error(`import failed: ${((/** @type {any} */ (r)).errors || []).join('; ')}`);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 73,
+   "snippet": "function gate(name, ok, detail) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 74,
+   "snippet": "return { name, ok: !!ok, detail };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 94,
+   "snippet": "if (!fo.ok && options.search) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 97,
+   "snippet": "if (s.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 99,
+   "snippet": "fo = { ok: true, faceOrders: s.faceOrders };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 100,
+   "snippet": "search = { ok: true, tried: s.tried };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 102,
+   "snippet": "search = { ok: false, tried: s.tried, reason: /** @type {any} */ (s).reason };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 105,
+   "snippet": "// fo.ok ≠ 自洽：DEFOX 的 FO 是「pair 关系」（符号由 Ff 定），可能有环（square-twist 实测）",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 107,
+   "snippet": "if (fo.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 110,
+   "snippet": "fo = { ok: false, stage: 'validate', error: `inconsistent faceOrders (cycle=${chk.cycle} conflict=${chk.conflict} self=${chk.self} invalid=${chk.invalid})` };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 113,
+   "snippet": "if (fo.ok) foldData = { ...foldData, faceOrders: fo.faceOrders };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 116,
+   "snippet": "faceOrders: fo.ok",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 117,
+   "snippet": "? { ok: true, count: fo.faceOrders.length }",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 118,
+   "snippet": ": { ok: false, stage: /** @type {any} */ (fo).stage, error: /** @type {any} */ (fo).error },",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 209,
+   "snippet": ": (autoSolve && !autoSolve.faceOrders.ok",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 215,
+   "snippet": "const passed = gates.every((g) => g.ok);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/pipeline.js",
+   "line": 283,
+   "snippet": "for (const g of report.gates) console.log(`   ${g.ok ? '✅' : '❌'} ${g.name}: ${g.detail}`);",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/remote-verify.js",
+   "line": 53,
+   "snippet": "return { ok: false, stage: 'upload', error: 'no <input type=file> on origamisimulator.org', file: filePath };",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/remote-verify.js",
+   "line": 94,
+   "snippet": "ok: !error,",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/remote-verify.js",
+   "line": 135,
+   "snippet": "} else if (result.ok) {",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/commands/remote-verify.js",
+   "line": 143,
+   "snippet": "if (!result.ok) process.exitCode = 1;",
+   "category": "COMMAND_LOCAL_RESULT_OR_CLI_JSON",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is COMMAND_LOCAL_RESULT_OR_CLI_JSON"
+  },
+  {
+   "file": "src/index.js",
+   "line": 187,
+   "snippet": "if (r.ok && !r.cached) console.log(`   （已缓存到 ${presetCache.cachePath(resolvedId, presetFile)}）`);",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/index.js",
+   "line": 283,
+   "snippet": "if (r.ok && r.cached) { hit += 1; console.log(`  = ${p.id.padEnd(22)} 已有缓存 (${r.bytes} B)`); }",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/index.js",
+   "line": 284,
+   "snippet": "else if (r.ok) { fresh += 1; console.log(`  + ${p.id.padEnd(22)} 下载 ${r.bytes} B`); }",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/index.js",
+   "line": 299,
+   "snippet": "const ok = presetCache.hasCache(p.id, p.file);",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/index.js",
+   "line": 300,
+   "snippet": "if (ok) have += 1;",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/index.js",
+   "line": 301,
+   "snippet": "console.log(`  ${ok ? '✓' : '·'} ${p.id.padEnd(22)} ${ok ? presetCache.cachePath(p.id, p.file) : '未缓存'}`);",
+   "category": "CLI_LOCAL_PRESET_OR_COMMAND_RESULT",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is CLI_LOCAL_PRESET_OR_COMMAND_RESULT"
+  },
+  {
+   "file": "src/mcp/server.js",
+   "line": 97,
+   "snippet": "function logToolCall(tool, argsLen, ok, startedAt) {",
+   "category": "MCP_LOG_OR_TOOL_RESULT_AUXILIARY",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is MCP_LOG_OR_TOOL_RESULT_AUXILIARY"
+  },
+  {
+   "file": "src/mcp/server.js",
+   "line": 103,
+   "snippet": "ok: !!ok,",
+   "category": "MCP_LOG_OR_TOOL_RESULT_AUXILIARY",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is MCP_LOG_OR_TOOL_RESULT_AUXILIARY"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 97,
+   "snippet": "return { error: { ok: false, stage: 'import', error: 'face-edge-missing',",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 100,
+   "snippet": "return { error: { ok: false, stage: 'import', error: e && e.message ? e.message : String(e) } };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 103,
+   "snippet": "if (V === undefined) return { error: { ok: false, stage: 'import', error: 'import-failed' } };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 107,
+   "snippet": "ok: false, stage: 'folded-state', error: 'no-faces',",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 124,
+   "snippet": "ok: false, stage: 'folded-state', error: 'vf-undefined', undefVf,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 133,
+   "snippet": "if (/** @type {any} */ (P).length === 0) return { error: { ok: false, stage: 'cell', error: 'precision-error' } };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 149,
+   "snippet": "return { error: { ok: false, stage: 'constraints', error: e.message, stack: (e && e.stack ? String(e.stack).split('\\n').slice(0, 6).join(' | ') : '') } };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 154,
+   "snippet": "return { error: { ok: false, stage: 'cell', error: e && e.message ? e.message : String(e) } };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 173,
+   "snippet": "*   ok: true, faceOrders: number[][], faceOrdersRaw?: number[][], faceMap?: object|null,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 177,
+   "snippet": "*   ok: false, stage?: string, error?: string, detail?: string, undefVf?: number,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 195,
+   "snippet": "ok: false, stage: 'presolve', error: 'assign-error',",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 207,
+   "snippet": "return { ok: false, stage: 'solve', error: 'component-error', component: GA };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 218,
+   "snippet": "ok: true,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 254,
+   "snippet": "*   - 与约束矛盾 → `{ok:false, stage:'presolve', error:'assign-error', ...}`",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 259,
+   "snippet": "* @returns {({ ok: true, faceOrders: number[][], faceOrdersRaw?: number[][], numSolutions?: string, perComponentSolutions?: number[] } | { ok: false, stage?: string, error?: string, detail?: string, undefVf?: number, constraint?: string, faces?: number[], conflict?: any, component?: any })}",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 262,
+   "snippet": "if (!Array.isArray(faceOrders)) return { ok: false, stage: 'input', error: 'faceOrders-not-array' };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 276,
+   "snippet": "if (!inv.has(f) || !inv.has(g)) return { ok: false, stage: 'input', error: 'face-id-not-found' };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 287,
+   "snippet": "ok: false, stage: 'presolve', error: 'assign-error',",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 298,
+   "snippet": "return { ok: false, stage: 'solve', error: 'component-error', component: GA };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/defox/index.js",
+   "line": 308,
+   "snippet": "ok: true,",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 55,
+   "snippet": "* @returns {{ok:true, faceOrders:Array, foldData:object, tried:number}",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 56,
+   "snippet": "*          | {ok:false, tried:number, reason:string, inconclusive?:boolean}}",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 77,
+   "snippet": "if (fo.ok) {",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 90,
+   "snippet": "let ok = true;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 94,
+   "snippet": "if (edgeVal[e] !== null && edgeVal[e] !== val) { ok = false; break; }",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 96,
+   "snippet": "if (!ok) continue;",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 110,
+   "snippet": "if (found) return { ok: true, tried, ...found };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/solver/global-flatfold.js",
+   "line": 114,
+   "snippet": "return { ok: false, tried, reason: (limitHit || timedOut) ? (timedOut && !limitHit ? 'time-limit' : 'solution-limit') : 'no-flat-foldable-assignment', inconclusive: limitHit || timedOut };",
+   "category": "SOLVER_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is SOLVER_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 70,
+   "snippet": "* @returns {{ok:boolean, cp?:object, added?:boolean, reason?:string}}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 77,
+   "snippet": "if (a.idx === b.idx) return { ok: false, reason: 'zero-length line (endpoints coincide)' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 83,
+   "snippet": "if (k === key) return { ok: false, reason: 'edge already exists' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 88,
+   "snippet": "return { ok: true, cp: out, added: true };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 111,
+   "snippet": "* @returns {{ok:boolean, cp?:object, hit?:object, reason?:string}}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 116,
+   "snippet": "if (!V[v]) return { ok: false, reason: `no vertex ${v}` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 118,
+   "snippet": "if (!EV[e]) return { ok: false, reason: `no edge ${e}` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 119,
+   "snippet": "if (EV[e][0] !== v && EV[e][1] !== v) return { ok: false, reason: `edge ${e} not incident to vertex ${v}` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 121,
+   "snippet": "if (e1 === e2) return { ok: false, reason: 'e1 and e2 are the same edge' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 132,
+   "snippet": "if (dl < 1e-9) return { ok: false, reason: 'edges are opposite (180°) — no bisector' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 144,
+   "snippet": "if (!best) return { ok: false, reason: 'bisector ray hit no edge' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 162,
+   "snippet": "if (k === key) return { ok: false, reason: 'bisector edge already exists' };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/cp-editor.js",
+   "line": 168,
+   "snippet": "ok: true,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 77,
+   "snippet": "* @returns {{ok:true, foldData:object, stats:object} | {ok:false, errors:string[]}}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 86,
+   "snippet": "if (parsed.ok) {",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 92,
+   "snippet": "if (!gen.ok) return { ok: false, errors: gen.errors.length ? gen.errors : ['svg parse failed'] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 96,
+   "snippet": "if (!segments.length) return { ok: false, errors: ['no crease paths found in svg'] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 115,
+   "snippet": "if (!edges.length) return { ok: false, errors: ['no crease paths found in svg'] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 118,
+   "snippet": "return { ok: true, foldData: fold, stats: { vertices: fold.vertices_coords.length, edges: fold.edges_vertices.length, faces: (fold.faces_vertices || []).length, via: usedFallback ? 'generic' : 'generator' } };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 149,
+   "snippet": "if (!edges.length) return { ok: false, errors: ['no valid cp lines'] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 151,
+   "snippet": "return { ok: true, foldData: fold, stats: { vertices: fold.vertices_coords.length, edges: fold.edges_vertices.length, faces: (fold.faces_vertices || []).length } };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-import.js",
+   "line": 159,
+   "snippet": "return { ok: false, errors: [`unsupported extension .${ext} (svg | cp)`] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 216,
+   "snippet": "* @returns {Object} { ok, value, error }",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 221,
+   "snippet": "return { ok: false, error: `unknown parameter \"${param}\" for pattern \"${patternName}\"` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 226,
+   "snippet": "return { ok: false, error: `--${param} must be a number, got \"${value}\"` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 229,
+   "snippet": "return { ok: false, error: `--${param} must be an integer, got \"${value}\"` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 233,
+   "snippet": "ok: false,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 237,
+   "snippet": "return { ok: true, value: num };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/crease-pattern-factory.js",
+   "line": 262,
+   "snippet": "if (!result.ok) errors.push(result.error);",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/face-overlap.js",
+   "line": 105,
+   "snippet": "* @returns {{faces:number, overlaps:Array, nested:Array, sumArea:number, hullArea:number, areaRatio:number, ok:boolean, nonSimple?:any, orphanEdges?:any, eulerExpected?:any, eulerActual?:any, connectedComponents?:any, badIncidence?:any}}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/face-overlap.js",
+   "line": 219,
+   "snippet": "//   所以下面 ok 判定里，Euler 只在**已确认适用**时参与，其余仅输出。",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/face-overlap.js",
+   "line": 261,
+   "snippet": "ok: overlaps.length === 0 && nonSimple === 0 && orphanEdges === 0 && badIncidence === 0",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/normalize-faces.js",
+   "line": 75,
+   "snippet": "let ok = true;",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/normalize-faces.js",
+   "line": 78,
+   "snippet": "if (!es.has(a < b ? `${a}-${b}` : `${b}-${a}`)) { ok = false; break; }",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/normalize-faces.js",
+   "line": 80,
+   "snippet": "if (ok) cleaned.push(d);",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 81,
+   "snippet": "* @returns {Promise<{ok:boolean, cached?:boolean, bytes?:number, reason?:string}>}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 86,
+   "snippet": "return { ok: true, cached: true, bytes: fs.statSync(dest).size };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 96,
+   "snippet": "if (!res.ok) return { ok: false, reason: `HTTP ${res.status}` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 100,
+   "snippet": "return { ok: false, reason: `返回内容不像 ${cacheExt(file).slice(1).toUpperCase()}（很可能是错误页）` };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 107,
+   "snippet": "return { ok: true, cached: false, bytes: Buffer.byteLength(text) };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/preset-cache.js",
+   "line": 109,
+   "snippet": "return { ok: false, reason: err.name === 'AbortError' ? '超时' : err.message };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/rebuild-faces.js",
+   "line": 8,
+   "snippet": "* 注意：重建后的面可能仍不连通 / 新错误（sweep 样本 20 里 2 个直接 ok）。",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-import.js",
+   "line": 206,
+   "snippet": "* @returns {{ok:boolean, segments:Array, errors:string[]}}",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-import.js",
+   "line": 210,
+   "snippet": "if (!doc.ok) return { ok: false, segments: [], errors: (doc.errors || []).map((e) => e.message || String(e)) };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-import.js",
+   "line": 252,
+   "snippet": "return { ok: true, segments, errors: [] };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 129,
+   "snippet": "* @returns {Object} { ok, errors, paths, xmlErrors, elementCount }",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 134,
+   "snippet": "if (!doc.ok) {",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 135,
+   "snippet": "return { ok: false, errors: doc.errors, paths: [], xmlErrors: doc.errors, elementCount: doc.elementCount };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 156,
+   "snippet": "return { ok: true, errors: [], paths, xmlErrors: [], elementCount: doc.elementCount };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 278,
+   "snippet": "ok: false,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 279,
+   "snippet": "xmlWellFormed: parsed.ok,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 292,
+   "snippet": "if (!parsed.ok) {",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 382,
+   "snippet": "report.ok = report.edgeCountEqual",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 395,
+   "snippet": "if (report.ok) {",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 417,
+   "snippet": "* @returns {Object} { ok, zeroLengthEdges, duplicateVertices, foldDuplicateVertices }",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 422,
+   "snippet": "ok: false,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 423,
+   "snippet": "xmlWellFormed: parsed.ok,",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 430,
+   "snippet": "if (!parsed.ok) return report;",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/svg-crease-parser.js",
+   "line": 467,
+   "snippet": "report.ok = report.zeroLengthEdges === 0",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/xml-lite.js",
+   "line": 150,
+   "snippet": "* @returns {Object} { ok, errors, root, elementCount }",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/xml-lite.js",
+   "line": 158,
+   "snippet": "return { ok: false, errors: [{ message: 'source is not a string', position: -1 }], root, elementCount: 0 };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  },
+  {
+   "file": "src/utils/xml-lite.js",
+   "line": 257,
+   "snippet": "return { ok: errors.length === 0, errors, root, elementCount };",
+   "category": "UTILITY_LOCAL_RESULT_BOOLEAN",
+   "is_commandresult_ok_field": false,
+   "producer_consumer_note": "Current source has no normalized CommandResult.ok field; hit is UTILITY_LOCAL_RESULT_BOOLEAN"
+  }
+ ],
+ "tests_status_consumers": {
+  "total_hits": 125,
+  "files": [
+   "tests/unit/api-server.test.js",
+   "tests/unit/boxpleat-bp-general-rr.test.js",
+   "tests/unit/deliver.test.js",
+   "tests/unit/generate-cmd.test.js",
+   "tests/unit/origami-signals.test.js",
+   "tests/unit/perf-regression.test.js",
+   "tests/unit/remote-verify.test.js",
+   "tests/unit/template-deliver.test.js",
+   "tests/unit/ws-fold.test.js"
+  ],
+  "semantic_groups": {
+   "HTTP_OR_SPAWN_STATUS": [
+    "tests/unit/api-server.test.js",
+    "tests/unit/origami-signals.test.js",
+    "tests/unit/remote-verify.test.js",
+    "tests/unit/template-deliver.test.js"
+   ],
+   "PERF_REGRESSION_STATUS_ENUM": [
+    "tests/unit/perf-regression.test.js"
+   ],
+   "SWEEP_INTERNAL_STATUS": [
+    "tests/unit/boxpleat-bp-general-rr.test.js"
+   ]
+  }
+ },
+ "design_only_semantics": {
+  "a1_request_contract_version": "1.0-draft",
+  "a1_result_contract_version": "1.0-draft",
+  "a1_result_status_enum": [
+   "ok",
+   "partial",
+   "failed"
+  ],
+  "a1_result_ok_description": "true iff status==ok; partial/failed are not ok",
+  "a1d_result_delta_proposed_version": "1.1-draft-candidate",
+  "a1d_status_fields": [
+   {
+    "field": "status",
+    "delta_action": "RETAIN_AS_OPERATION_STATUS_ALIAS_CANDIDATE",
+    "candidate": {
+     "operation_status": {
+      "enum": [
+       "ok",
+       "partial",
+       "failed"
+      ]
+     },
+     "status": "compatibility alias of operation_status"
+    },
+    "compatibility": "status remains required in 1.1 candidate; operation_status candidate field requires approval",
+    "approval": "REQUIRED"
+   },
+   {
+    "field": "ok",
+    "delta_action": "RETAIN_ADD_CONDITIONAL_INVARIANT",
+    "candidate": {
+     "invariant": "ok === (status === \"ok\")",
+     "json_schema_conditional_candidate": true
+    },
+    "compatibility": "legacy response mapping separate",
+    "approval": "REQUIRED"
+   },
+   {
+    "field": "transport_status",
+    "delta_action": "ADD_CANDIDATE_TOP_LEVEL",
+    "candidate": {
+     "enum": [
+      "ok",
+      "error",
+      "unknown"
+     ],
+     "note": "enum values require approval"
+    },
+    "compatibility": "new field, absent in 1.0; adapters derive only in new contract",
+    "approval": "REQUIRED"
+   },
+   {
+    "field": "execution_status",
+    "delta_action": "ADD_CANDIDATE_TOP_LEVEL",
+    "candidate": {
+     "enum": [
+      "not_started",
+      "running",
+      "completed",
+      "timed_out",
+      "cancelled",
+      "crashed",
+      "not_applicable"
+     ],
+     "note": "running is session/live state; one-shot result likely excludes running; approval required"
+    },
+    "compatibility": "new field; legacy exitCode remains adapter compatibility",
+    "approval": "REQUIRED"
+   },
+   {
+    "field": "operation_status",
+    "delta_action": "ADD_CANDIDATE_ALIAS_OR_RENAME",
+    "candidate": {
+     "enum": [
+      "ok",
+      "partial",
+      "failed"
+     ],
+     "alias_rule": "equals status in 1.1 candidate"
+    },
+    "compatibility": "status retained; rename/alias policy pending",
+    "approval": "REQUIRED"
+   }
+  ],
+  "a1d_delta_applied": false,
+  "a1e_status_values": {
+   "transport_status": [
+    "ok",
+    "error",
+    "unknown"
+   ],
+   "execution_status": [
+    "not_started",
+    "running",
+    "completed",
+    "timed_out",
+    "cancelled",
+    "crashed",
+    "not_applicable"
+   ],
+   "operation_status": [
+    "ok",
+    "partial",
+    "failed"
+   ]
+  },
+  "a1g_u06_open": true,
+  "a1g_u05_open": true
+ },
+ "summary": {
+  "no_operation_status_in_source": true,
+  "no_operation_status_in_tests": true,
+  "no_operation_status_in_docs": true,
+  "source_status_has_multiple_unrelated_semantics": true,
+  "source_ok_hits_are_local_or_protocol_envelopes": true,
+  "no_normalized_commandresult_status_or_ok_implementation": true
+ }
+}

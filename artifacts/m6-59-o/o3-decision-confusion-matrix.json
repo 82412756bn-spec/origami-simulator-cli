@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-O/O3-confusion",
+ "matrix_v2_to_reference": {
+  "reject -> reject": 12534,
+  "review_required -> review_required": 9198,
+  "quarantine -> quarantine": 72837,
+  "defer -> defer": 2
+ },
+ "v2_decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "reference_decisions": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "total": 94571,
+ "decision_mismatch": 0
+}

@@ -1,0 +1,79 @@
+{
+ "phase": "M6-59-AT/AT1",
+ "stream": "insert acceptance category (NEW_VERTEX) intervention",
+ "source": "AR 1,978 qualified exact-active-set alternative trees had 9 NEW_VERTEX outcomes across 8 events",
+ "intervention_semantics": "At exactly one target seq, rebuild Q in the qualified witness active-node order, verify production precheck returns expected survivor, insert pending vertex so alternative tree returns undefined (NEW_VERTEX), then continue production sweep with that tree.",
+ "identity_rule": "all active node ids and witness order are exact node ids; production precheck must equal AF survivor; alternative insert must return undefined",
+ "new_vertex_outcomes_total": 9,
+ "events_with_new_vertex": 8,
+ "events_list": [
+  {
+   "seq": 6728,
+   "survivor": 3034,
+   "z": 3775,
+   "active_size": 465,
+   "orders": 2
+  },
+  {
+   "seq": 6769,
+   "survivor": 3034,
+   "z": 3775,
+   "active_size": 467,
+   "orders": 1
+  },
+  {
+   "seq": 8535,
+   "survivor": 3775,
+   "z": 3034,
+   "active_size": 454,
+   "orders": 1
+  },
+  {
+   "seq": 10547,
+   "survivor": 3775,
+   "z": 3034,
+   "active_size": 445,
+   "orders": 1
+  },
+  {
+   "seq": 12921,
+   "survivor": 3034,
+   "z": 3775,
+   "active_size": 403,
+   "orders": 1
+  },
+  {
+   "seq": 16896,
+   "survivor": 3034,
+   "z": 3775,
+   "active_size": 263,
+   "orders": 1
+  },
+  {
+   "seq": 17750,
+   "survivor": 2599,
+   "z": 3034,
+   "active_size": 184,
+   "orders": 1
+  },
+  {
+   "seq": 17912,
+   "survivor": 2599,
+   "z": 3034,
+   "active_size": 179,
+   "orders": 1
+  }
+ ],
+ "results": {
+  "status_ok": 9,
+  "applied": 9,
+  "P_equal": 9,
+  "SP_equal": 9,
+  "SE_equal": 9,
+  "all_P_SP_SE_equal": 9,
+  "P_length": 11333,
+  "SP_length": 22489,
+  "SE_length": 22489
+ },
+ "conclusion": "All 9 NEW_VERTEX category interventions executed with exact witness active set and undefined return; P/SP/SE remained exactly equal to production in 9/9. This call-site branch change therefore did not alter P/SP/SE in these single-point experiments."
+}

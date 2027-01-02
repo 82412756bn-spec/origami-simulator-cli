@@ -1,0 +1,36 @@
+{
+ "phase": "A0+B0-REVIEW-SUPPLEMENT/BOUNDARY",
+ "written_only_under": "artifacts/a0-b0-review-supplement/",
+ "original_a0_b0_preparation_unchanged": true,
+ "original_a0_b0_changed_files": [],
+ "src_docs_git_clean": true,
+ "src_status": "",
+ "docs_status": "",
+ "b0_referenced_files_integrity": {
+  "checked": 14,
+  "mismatches": [],
+  "all_reference_hashes_match": true
+ },
+ "no_new_fixture_or_simulation_executed": true,
+ "no_shadow_implementation_started": true,
+ "no_b1_a1_a4_b2_b4_b5_started": true,
+ "m6_59_governance_context": {
+  "state": "External Handoff Pending",
+  "bu_accepted_entries": 0,
+  "bu_ledger_bytes": 0,
+  "readiness_gates_all_closed": true,
+  "production_fixes_approved": 0,
+  "real_owner_decisions_written": 0
+ },
+ "original_a0_b0_files_sha256": {
+  "a0-architecture-baseline.json": "be6de4efac3b98d9b00df2c77ed9fdb323b0ff8c4dd208419184ff0dfd8d0895",
+  "a0-module-boundary-adr-draft.md": "13dac8c883adfbc29d3f67457b4e5c94f9fdffbf56bf954b49d3f8c1bae47a89",
+  "a0-module-map-update-suggestions.json": "17930dd676b01306d7309956308b07ee871474345c45653ced915e384978f9e5",
+  "b0-evidence-ledger.json": "342abddcea78d41df9c25c9ba9e3e5674cc1cdb1b2796fc427a16800bad18bf4",
+  "b0-evidence-ledger.jsonl": "16620ebba5f3ed72930b984bd0a4ffae65065261f7e085be09db1a2121176948",
+  "b0-evidence-summary.md": "44173270f1bd7afe4fb97e36a115fca4527db457dee16039c2c71f6d3e998f6b",
+  "build-a0-b0.js": "1795b3d53571d0890786ef53d93f608cd500c90f975e8edd3d939e8a55fdf351",
+  "report.md": "aaffeee8cb945d7feef909e272c4c2424b9df16cb61ae75ce0ef39d0a40c675a",
+  "validation.json": "fd16cde4986783772bcedd74c8d0e8bb879554ccb06c8acdd04d30cb405ac416"
+ }
+}

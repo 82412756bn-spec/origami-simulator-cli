@@ -1,0 +1,368 @@
+{
+ "phase": "M6-59-H/H2-all33",
+ "scan_type": "raw FC∩CF triple without CC pruning over shadow core_BF variables; potential missing pairs checked against core BI",
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "core_BF": 120,
+   "legacy_BF": 120,
+   "raw_transitivity_triples": 1680,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Bases_boatBase.fold": {
+   "core_BF": 50,
+   "legacy_BF": 50,
+   "raw_transitivity_triples": 324,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Bases_openSinkBase.fold": {
+   "core_BF": 50,
+   "legacy_BF": 50,
+   "raw_transitivity_triples": 324,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Bases_pinwheelBase.fold": {
+   "core_BF": 20,
+   "legacy_BF": 20,
+   "raw_transitivity_triples": 48,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Bases_squareBase.fold": {
+   "core_BF": 1,
+   "legacy_BF": 1,
+   "raw_transitivity_triples": 0,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "core_BF": 34,
+   "legacy_BF": 34,
+   "raw_transitivity_triples": 57,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Curved_Improvisation-62.fold": {
+   "core_BF": 0,
+   "legacy_BF": 297,
+   "raw_transitivity_triples": 0,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Curved_curvedcrease2.fold": {
+   "core_BF": 231,
+   "legacy_BF": 268,
+   "raw_transitivity_triples": 848,
+   "missing_pair_unique": 26,
+   "missing_status_counts": {
+    "quarantine": 26
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Curved_shell14.fold": {
+   "core_BF": 0,
+   "legacy_BF": 51,
+   "raw_transitivity_triples": 0,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Curved_shell6.fold": {
+   "core_BF": 1154,
+   "legacy_BF": 1796,
+   "raw_transitivity_triples": 3712,
+   "missing_pair_unique": 516,
+   "missing_status_counts": {
+    "quarantine": 516
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "core_BF": 37950,
+   "legacy_BF": 37950,
+   "raw_transitivity_triples": 10398300,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "core_BF": 976,
+   "legacy_BF": 1244,
+   "raw_transitivity_triples": 9499,
+   "missing_pair_unique": 264,
+   "missing_status_counts": {
+    "quarantine": 264
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "core_BF": 20274,
+   "legacy_BF": 21894,
+   "raw_transitivity_triples": 1059424,
+   "missing_pair_unique": 1612,
+   "missing_status_counts": {
+    "quarantine": 1612
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "core_BF": 11033,
+   "legacy_BF": 14088,
+   "raw_transitivity_triples": 573442,
+   "missing_pair_unique": 2896,
+   "missing_status_counts": {
+    "quarantine": 2896
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Origami_airplane.fold": {
+   "core_BF": 21,
+   "legacy_BF": 21,
+   "raw_transitivity_triples": 105,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Origami_flappingBird.fold": {
+   "core_BF": 196,
+   "legacy_BF": 196,
+   "raw_transitivity_triples": 2856,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Origami_flat_crane.fold": {
+   "core_BF": 1151,
+   "legacy_BF": 1423,
+   "raw_transitivity_triples": 40540,
+   "missing_pair_unique": 272,
+   "missing_status_counts": {
+    "quarantine": 272
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Origami_hypar.fold": {
+   "core_BF": 15244,
+   "legacy_BF": 15260,
+   "raw_transitivity_triples": 2350857,
+   "missing_pair_unique": 16,
+   "missing_status_counts": {
+    "quarantine": 16
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Origami_singlesquaretwist.fold": {
+   "core_BF": 28,
+   "legacy_BF": 28,
+   "raw_transitivity_triples": 108,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Polygami_polygamiCross.fold": {
+   "core_BF": 2052,
+   "legacy_BF": 2485,
+   "raw_transitivity_triples": 61997,
+   "missing_pair_unique": 413,
+   "missing_status_counts": {
+    "quarantine": 413
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "core_BF": 15,
+   "legacy_BF": 15,
+   "raw_transitivity_triples": 60,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Popup_castlePopup.fold": {
+   "core_BF": 1489,
+   "legacy_BF": 2613,
+   "raw_transitivity_triples": 16744,
+   "missing_pair_unique": 963,
+   "missing_status_counts": {
+    "quarantine": 963
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Popup_geometricPopup.fold": {
+   "core_BF": 3839,
+   "legacy_BF": 5668,
+   "raw_transitivity_triples": 72700,
+   "missing_pair_unique": 1656,
+   "missing_status_counts": {
+    "quarantine": 1656
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Popup_popupSimple.fold": {
+   "core_BF": 1189,
+   "legacy_BF": 1884,
+   "raw_transitivity_triples": 61910,
+   "missing_pair_unique": 626,
+   "missing_status_counts": {
+    "quarantine": 626
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "core_BF": 28,
+   "legacy_BF": 28,
+   "raw_transitivity_triples": 168,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "SimpleFolds_mapfold.fold": {
+   "core_BF": 28,
+   "legacy_BF": 28,
+   "raw_transitivity_triples": 168,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "core_BF": 20,
+   "legacy_BF": 20,
+   "raw_transitivity_triples": 90,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "core_BF": 0,
+   "legacy_BF": 0,
+   "raw_transitivity_triples": 0,
+   "missing_pair_unique": 0,
+   "missing_status_counts": {},
+   "potential_domain_mismatch": false,
+   "in_G_incomplete": false
+  },
+  "Tessellations_FTpoly7.fold": {
+   "core_BF": 8866,
+   "legacy_BF": 16383,
+   "raw_transitivity_triples": 659487,
+   "missing_pair_unique": 6607,
+   "missing_status_counts": {
+    "quarantine": 6607
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "core_BF": 976,
+   "legacy_BF": 3151,
+   "raw_transitivity_triples": 28199,
+   "missing_pair_unique": 1548,
+   "missing_status_counts": {
+    "quarantine": 1548
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": true
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "core_BF": 7500,
+   "legacy_BF": 9792,
+   "raw_transitivity_triples": 320526,
+   "missing_pair_unique": 2171,
+   "missing_status_counts": {
+    "quarantine": 2171
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Tessellations_miura-ori.fold": {
+   "core_BF": 11175,
+   "legacy_BF": 11476,
+   "raw_transitivity_triples": 1675106,
+   "missing_pair_unique": 300,
+   "missing_status_counts": {
+    "quarantine": 300
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "core_BF": 6727,
+   "legacy_BF": 12886,
+   "raw_transitivity_triples": 549483,
+   "missing_pair_unique": 5187,
+   "missing_status_counts": {
+    "quarantine": 5187
+   },
+   "potential_domain_mismatch": true,
+   "in_G_incomplete": false
+  }
+ },
+ "summary": {
+  "cases": 33,
+  "cases_with_missing_pairs": 16,
+  "cases_without_missing_pairs": 17,
+  "potential_domain_mismatch_cases": [
+   "Curved_curvedcrease2.fold",
+   "Curved_shell6.fold",
+   "Kirigami_miyamotoTower.fold",
+   "Origami_6ptHypar-anti.fold",
+   "Origami_MoosersTrainRigid-Gardner.fold",
+   "Origami_flat_crane.fold",
+   "Origami_hypar.fold",
+   "Polygami_polygamiCross.fold",
+   "Popup_castlePopup.fold",
+   "Popup_geometricPopup.fold",
+   "Popup_popupSimple.fold",
+   "Tessellations_FTpoly7.fold",
+   "Tessellations_langOvalTessellation.fold",
+   "Tessellations_langWedgeDoubleFaced.fold",
+   "Tessellations_miura-ori.fold",
+   "Tessellations_miura_sharpangle.fold"
+  ],
+  "G_incomplete_cases": [
+   "Curved_curvedcrease2.fold",
+   "Curved_shell6.fold",
+   "Kirigami_miyamotoTower.fold",
+   "Origami_flat_crane.fold",
+   "Polygami_polygamiCross.fold",
+   "Popup_castlePopup.fold",
+   "Popup_popupSimple.fold",
+   "Tessellations_langOvalTessellation.fold"
+  ]
+ }
+}

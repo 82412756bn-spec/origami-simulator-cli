@@ -1,0 +1,93 @@
+{
+ "phase": "M6-59-BZ/BZ1",
+ "conformance_matrix": [
+  {
+   "id": "C01",
+   "rule": "payload required 20 fields incl depends_on",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C02",
+   "rule": "envelope 5 fields separate",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C03",
+   "rule": "duplicate depends_on rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C04",
+   "rule": "self dependency rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C05",
+   "rule": "old version pin rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C06",
+   "rule": "stale target reapproval rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C07",
+   "rule": "bad supersedes rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C08",
+   "rule": "parallel active version rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C09",
+   "rule": "missing reviewer rejected",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C10",
+   "rule": "rejected decision status handled in accepted ledger",
+   "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+  },
+  {
+   "id": "C11",
+   "rule": "old record retained superseded immutable",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C12",
+   "rule": "replay from immutable entries deterministic",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C13",
+   "rule": "production gate never auto opens",
+   "status": "CONFORMS"
+  },
+  {
+   "id": "C14",
+   "rule": "hash chain authenticity not claimed",
+   "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+  }
+ ],
+ "conforming_count": 12,
+ "fail_closed_boundaries": [
+  {
+   "id": "C10",
+   "rule": "rejected decision status handled in accepted ledger",
+   "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+  },
+  {
+   "id": "C14",
+   "rule": "hash chain authenticity not claimed",
+   "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+  }
+ ],
+ "hidden_contract_boundary": {
+  "rejected_owner_decision": "REJECTED_OWNER_DECISION cannot be appended to accepted ledger; fail-closed. Separate rejected-decision log/lifecycle is not specified.",
+  "history_restore": "no restore/revert event; reverting an option requires new version superseding active (must be tested separately)"
+ },
+ "conclusion": "Contract conformance is high for accepted-record lifecycle, but rejected-decision storage and history restore semantics remain explicit boundaries/gaps."
+}

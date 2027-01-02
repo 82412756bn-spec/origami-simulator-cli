@@ -1,0 +1,37 @@
+{
+ "phase": "M6-59-AH/AH1",
+ "candidates": {
+  "I1_production_vertex_id": {
+   "stability": "not_stable",
+   "reason": "assigned during sweep discovery/insertion order; permutation-dependent",
+   "evidence": "AF order sensitivity"
+  },
+  "I2_snap_cluster_canonical_id": {
+   "stability": "not_stable",
+   "reason": "derived from production Q/AVL merge path; inherits insertion-order dependence",
+   "evidence": "AF 86 non-transitive merge events"
+  },
+  "I3_raw_exact_coordinate_key": {
+   "stability": "partial",
+   "reason": "stable for exact duplicate coordinate values only; epsilon-near distinct points collide; does not encode topology identity",
+   "status": "insufficient_for_canonical_identity"
+  },
+  "I4_endpoint_token_E_line_side": {
+   "stability": "stable_candidate",
+   "reason": "endpoint token cross-cluster collisions=0; anchored to original edge id and endpoint side",
+   "caveat": "endpoint side must be canonically defined independent of point_comp tolerance",
+   "status": "stable_endpoint_identity_conditionally_proven"
+  },
+  "I5_intersection_token_I_left_right_lines": {
+   "stability": "unresolved",
+   "reason": "cross-cluster collisions=19, max collision distance=1.693594e-6 > eps; repeated token members within clusters=2247; source line-pair token alone not unique",
+   "status": "intersection_identity_unresolved"
+  },
+  "I6_cluster_token_set_identity": {
+   "stability": "partial",
+   "reason": "token-set collisions=14; multi-token clusters=525; clusters spread>eps=14",
+   "status": "multi-source_merge_identity_unresolved"
+  }
+ },
+ "conclusion": "Endpoint provenance identity is conditionally stable; intersection and multi-source cluster identity are unresolved with current provenance."
+}

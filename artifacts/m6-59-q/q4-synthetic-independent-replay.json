@@ -1,0 +1,641 @@
+{
+ "phase": "M6-59-Q/Q4",
+ "all_synthetic": true,
+ "total": 8,
+ "results": [
+  {
+   "constraint_id": "Q3-S1",
+   "layers": {
+    "geometry_fact": {
+     "relation": "unknown",
+     "non_positive": false,
+     "proof_level": "unknown",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": null,
+     "causal_relation": "none",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [],
+     "missing_evidence": [
+      "exact_geometry_for_self_intersect_face"
+     ]
+    },
+    "facehealth_status": {
+     "status": "self_intersect",
+     "invalid": true,
+     "unknown": false,
+     "basis": [
+      "self_intersect"
+     ],
+     "evidence_labels": [
+      "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+     ],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending with coexisting FaceHealth invalid; precedence unresolved, dual status preserved",
+     "precedence_status": "unresolved",
+     "primary_action": "defer",
+     "secondary_action": "quarantine",
+     "dual_status": {
+      "topology_state": "V_topology_pending",
+      "facehealth_status": "self_intersect",
+      "secondary_action": "quarantine"
+     },
+     "conflict_evidence": [
+      "topology_pending",
+      "facehealth_invalid"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_topology_pending_vs_facehealth_invalid"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_facehealth",
+     "detail": "keep both states; no fixed primary/secondary precedence approved"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": true,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S1",
+   "case_name": "pending + FaceHealth invalid"
+  },
+  {
+   "constraint_id": "Q3-S2",
+   "layers": {
+    "geometry_fact": {
+     "relation": "unknown",
+     "non_positive": false,
+     "proof_level": "unknown",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": null,
+     "causal_relation": "none",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [],
+     "missing_evidence": []
+    },
+    "facehealth_status": {
+     "status": "valid",
+     "invalid": false,
+     "unknown": false,
+     "basis": [
+      "valid"
+     ],
+     "evidence_labels": [],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending: cell support absent",
+     "precedence_status": "approved_with_conditions",
+     "primary_action": "defer",
+     "secondary_action": null,
+     "dual_status": null,
+     "conflict_evidence": [],
+     "conditions": [
+      "topology pending must not be upgraded to variable admission"
+     ],
+     "unresolved_semantics": [],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_pending",
+     "detail": {
+      "facehealth": "valid",
+      "geometry": "unknown"
+     }
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": false,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "approved_with_conditions",
+   "synthetic": true,
+   "case_id": "Q3-S2",
+   "case_name": "pending + FaceHealth valid"
+  },
+  {
+   "constraint_id": "Q3-S3",
+   "layers": {
+    "geometry_fact": {
+     "relation": "unknown",
+     "non_positive": false,
+     "proof_level": "unknown",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": null,
+     "causal_relation": "none",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [],
+     "missing_evidence": []
+    },
+    "facehealth_status": {
+     "status": "unknown",
+     "invalid": false,
+     "unknown": true,
+     "basis": [
+      "unknown"
+     ],
+     "evidence_labels": [],
+     "missing_evidence": [
+      "facehealth_status"
+     ]
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending: cell support absent",
+     "precedence_status": "approved_with_conditions",
+     "primary_action": "defer",
+     "secondary_action": null,
+     "dual_status": null,
+     "conflict_evidence": [],
+     "conditions": [
+      "topology pending must not be upgraded to variable admission"
+     ],
+     "unresolved_semantics": [
+      "facehealth_status_unknown"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_pending",
+     "detail": {
+      "facehealth": "unknown",
+      "geometry": "unknown"
+     }
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": false,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "approved_with_conditions",
+   "synthetic": true,
+   "case_id": "Q3-S3",
+   "case_name": "pending + FaceHealth unknown"
+  },
+  {
+   "constraint_id": "Q3-S4",
+   "layers": {
+    "geometry_fact": {
+     "relation": "disjoint",
+     "non_positive": true,
+     "proof_level": "exact",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": true,
+     "causal_relation": "no_facehealth_conflict",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [],
+     "missing_evidence": []
+    },
+    "facehealth_status": {
+     "status": "unknown",
+     "invalid": false,
+     "unknown": true,
+     "basis": [],
+     "evidence_labels": [],
+     "missing_evidence": [
+      "facehealth_status"
+     ]
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending with independent exact geometry non-positive; precedence unresolved",
+     "precedence_status": "unresolved",
+     "primary_action": "defer",
+     "secondary_action": "reject_candidate",
+     "dual_status": {
+      "topology_state": "V_topology_pending",
+      "geometry_fact": "disjoint",
+      "secondary_action": "reject_candidate"
+     },
+     "conflict_evidence": [
+      "topology_pending",
+      "independent_exact_geometry_non_positive"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_topology_pending_vs_independent_geometry"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_geometry",
+     "detail": "keep topology defer and independent geometry reject candidate"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": false,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S4",
+   "case_name": "pending + independent exact geometry"
+  },
+  {
+   "constraint_id": "Q3-S5",
+   "layers": {
+    "geometry_fact": {
+     "relation": "degenerate-contact",
+     "non_positive": true,
+     "proof_level": "exact",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": false,
+     "causal_relation": "derived_from_facehealth",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [
+      "required_pair_quarantine:boundary-touch",
+      "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)"
+     ],
+     "missing_evidence": [
+      "geometry_proof_not_derived_from_facehealth"
+     ]
+    },
+    "facehealth_status": {
+     "status": "degenerate_sliver",
+     "invalid": true,
+     "unknown": false,
+     "basis": [
+      "degenerate_sliver"
+     ],
+     "evidence_labels": [
+      "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)"
+     ],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending with coexisting FaceHealth invalid; precedence unresolved, dual status preserved",
+     "precedence_status": "unresolved",
+     "primary_action": "defer",
+     "secondary_action": "quarantine",
+     "dual_status": {
+      "topology_state": "V_topology_pending",
+      "facehealth_status": "degenerate_sliver",
+      "secondary_action": "quarantine"
+     },
+     "conflict_evidence": [
+      "topology_pending",
+      "facehealth_invalid"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_topology_pending_vs_facehealth_invalid"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_facehealth",
+     "detail": "keep both states; no fixed primary/secondary precedence approved"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent",
+     "required_pair_quarantine:boundary-touch",
+     "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": false,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S5",
+   "case_name": "pending + geometry derived from FaceHealth"
+  },
+  {
+   "constraint_id": "Q3-S6",
+   "layers": {
+    "geometry_fact": {
+     "relation": "disjoint",
+     "non_positive": true,
+     "proof_level": "exact",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": null,
+     "causal_relation": "unknown",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [
+      "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)"
+     ],
+     "missing_evidence": [
+      "independent_causal_evidence_between_geometry_and_facehealth",
+      "exact_geometry_for_self_intersect_face"
+     ]
+    },
+    "facehealth_status": {
+     "status": "self_intersect",
+     "invalid": true,
+     "unknown": false,
+     "basis": [
+      "self_intersect"
+     ],
+     "evidence_labels": [
+      "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+     ],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending with coexisting FaceHealth invalid; precedence unresolved, dual status preserved",
+     "precedence_status": "unresolved",
+     "primary_action": "defer",
+     "secondary_action": "quarantine",
+     "dual_status": {
+      "topology_state": "V_topology_pending",
+      "facehealth_status": "self_intersect",
+      "secondary_action": "quarantine"
+     },
+     "conflict_evidence": [
+      "topology_pending",
+      "facehealth_invalid"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_topology_pending_vs_facehealth_invalid"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_facehealth",
+     "detail": "keep both states; no fixed primary/secondary precedence approved"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent",
+     "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": true,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S6",
+   "case_name": "pending + causal unknown"
+  },
+  {
+   "constraint_id": "Q3-S7",
+   "layers": {
+    "geometry_fact": {
+     "relation": "boundary-touch",
+     "non_positive": true,
+     "proof_level": "exact",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": true,
+     "causal_relation": "independent",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [
+      "required_pair_quarantine:boundary-touch"
+     ],
+     "missing_evidence": [
+      "exact_geometry_for_self_intersect_face"
+     ]
+    },
+    "facehealth_status": {
+     "status": "self_intersect",
+     "invalid": true,
+     "unknown": false,
+     "basis": [
+      "self_intersect"
+     ],
+     "evidence_labels": [
+      "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+     ],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "defer",
+     "rule_family": "REF-Q-DEF-01",
+     "reason": "topology pending with coexisting FaceHealth invalid; precedence unresolved, dual status preserved",
+     "precedence_status": "unresolved",
+     "primary_action": "defer",
+     "secondary_action": "quarantine",
+     "dual_status": {
+      "topology_state": "V_topology_pending",
+      "facehealth_status": "self_intersect",
+      "secondary_action": "quarantine"
+     },
+     "conflict_evidence": [
+      "topology_pending",
+      "facehealth_invalid"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_topology_pending_vs_facehealth_invalid"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "defer",
+   "decision_trace": [
+    {
+     "step": "topology_facehealth",
+     "detail": "keep both states; no fixed primary/secondary precedence approved"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_V_topology_pending:cell_support_absent",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)",
+     "required_pair_quarantine:boundary-touch"
+    ],
+    "primary_semantic": "variable_not_admitted_topology_pending",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": true,
+    "ambiguous": true,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-DEF-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S7",
+   "case_name": "pending + FaceHealth invalid + independent exact geometry"
+  },
+  {
+   "constraint_id": "Q3-S8",
+   "layers": {
+    "geometry_fact": {
+     "relation": "boundary-touch",
+     "non_positive": true,
+     "proof_level": "exact",
+     "proof_source": "label-derived",
+     "independent_from_facehealth": true,
+     "causal_relation": "independent",
+     "structural_premise": "not_invalid_or_unknown",
+     "generic_premise_invalid": false,
+     "eps_context": null,
+     "evidence_labels": [
+      "required_pair_quarantine:boundary-touch"
+     ],
+     "missing_evidence": [
+      "exact_geometry_for_self_intersect_face"
+     ]
+    },
+    "facehealth_status": {
+     "status": "self_intersect",
+     "invalid": true,
+     "unknown": false,
+     "basis": [
+      "self_intersect"
+     ],
+     "evidence_labels": [
+      "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+     ],
+     "missing_evidence": []
+    },
+    "policy_action": {
+     "action": "quarantine",
+     "rule_family": "REF-Q-QUA-01",
+     "reason": "independent exact geometry non-positive coexists with FaceHealth invalid; precedence unresolved; quarantine is fail-safe",
+     "precedence_status": "unresolved",
+     "primary_action": "quarantine",
+     "secondary_action": "reject_candidate",
+     "dual_status": {
+      "geometry_fact": "exact_non_positive_independent",
+      "facehealth_status": "self_intersect",
+      "secondary_action": "reject_candidate"
+     },
+     "conflict_evidence": [
+      "independent_exact_geometry_non_positive",
+      "facehealth_invalid"
+     ],
+     "conditions": [],
+     "unresolved_semantics": [
+      "precedence_independent_geometry_reject_vs_facehealth_quarantine"
+     ],
+     "fail_closed": false
+    }
+   },
+   "decision": "quarantine",
+   "decision_trace": [
+    {
+     "step": "independent_geometry_vs_facehealth",
+     "detail": "conflict preserved; no approved priority"
+    }
+   ],
+   "evidence_trace": {
+    "labels": [
+     "required_pair_quarantine:boundary-touch",
+     "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+    ],
+    "primary_semantic": "geometry_fact_false",
+    "provenance_present": true,
+    "eps_context": null,
+    "topology_pending": false,
+    "ambiguous": true,
+    "eps_sensitive": false,
+    "strict_inside": false,
+    "unknown_labels": []
+   },
+   "reference_rule_id": "REF-Q-QUA-01",
+   "precedence_status": "unresolved",
+   "synthetic": true,
+   "case_id": "Q3-S8",
+   "case_name": "independent exact geometry + FaceHealth invalid (no topology)"
+  }
+ ]
+}

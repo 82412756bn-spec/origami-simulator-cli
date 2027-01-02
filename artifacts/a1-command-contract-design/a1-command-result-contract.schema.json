@@ -1,0 +1,266 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://origami-simulator-cli.local/contracts/a1-command-result.schema.json",
+ "title": "A1 CommandResult Contract (DRAFT, NOT IMPLEMENTED)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contract_version",
+  "command",
+  "status",
+  "ok",
+  "data",
+  "artifacts",
+  "diagnostics",
+  "error",
+  "meta"
+ ],
+ "properties": {
+  "contract_version": {
+   "const": "1.0-draft"
+  },
+  "command": {
+   "type": "string",
+   "enum": [
+    "load",
+    "list",
+    "presets",
+    "screenshot",
+    "simulate",
+    "view",
+    "export",
+    "record",
+    "batch",
+    "verify",
+    "config",
+    "dieline",
+    "bind",
+    "render",
+    "template",
+    "analyze",
+    "generate",
+    "summary",
+    "visualize",
+    "validate",
+    "solve-mv",
+    "layer-order",
+    "piece-match",
+    "import",
+    "cp",
+    "sim-serve",
+    "kawasaki",
+    "maekawa",
+    "selfintersection",
+    "mvalternation",
+    "batch-analyze",
+    "stl",
+    "fold",
+    "diff",
+    "merge",
+    "v2detect",
+    "v2validate",
+    "v2upgrade",
+    "v2downgrade",
+    "obj",
+    "crane",
+    "webgl",
+    "serve",
+    "mcp",
+    "deliver",
+    "remote-verify",
+    "likeness",
+    "pipeline",
+    "help"
+   ]
+  },
+  "status": {
+   "enum": [
+    "ok",
+    "partial",
+    "failed"
+   ]
+  },
+  "ok": {
+   "type": "boolean",
+   "description": "true iff status==ok; partial/failed are not ok"
+  },
+  "data": {
+   "type": [
+    "object",
+    "array",
+    "null"
+   ],
+   "description": "Structured command result; command-specific schema ref"
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "location"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "media_type": {
+      "type": "string"
+     },
+     "bytes": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "role": {
+      "type": "string"
+     },
+     "metadata": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "diagnostics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "severity",
+     "code",
+     "message"
+    ],
+    "properties": {
+     "severity": {
+      "enum": [
+       "info",
+       "warning",
+       "error"
+      ]
+     },
+     "code": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "details": {
+      "type": "object"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "error": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code",
+      "category",
+      "message",
+      "retriable"
+     ],
+     "properties": {
+      "code": {
+       "enum": [
+        "E_VALIDATION",
+        "E_NOT_FOUND",
+        "E_UNSUPPORTED",
+        "E_DEPENDENCY",
+        "E_EXECUTION",
+        "E_TIMEOUT",
+        "E_CANCELLED",
+        "E_PERMISSION",
+        "E_INTERNAL"
+       ]
+      },
+      "category": {
+       "enum": [
+        "validation",
+        "not_found",
+        "unsupported",
+        "dependency",
+        "execution",
+        "timeout",
+        "cancelled",
+        "permission",
+        "internal"
+       ]
+      },
+      "message": {
+       "type": "string"
+      },
+      "retriable": {
+       "type": "boolean"
+      },
+      "details": {
+       "type": "object"
+      },
+      "cause": {
+       "type": "string"
+      }
+     }
+    }
+   ]
+  },
+  "meta": {
+   "type": "object",
+   "additionalProperties": true,
+   "required": [
+    "protocol",
+    "adapter",
+    "request_id",
+    "duration_ms"
+   ],
+   "properties": {
+    "protocol": {
+     "enum": [
+      "cli",
+      "rest",
+      "mcp",
+      "websocket",
+      "internal"
+     ]
+    },
+    "adapter": {
+     "type": "string"
+    },
+    "request_id": {
+     "type": "string"
+    },
+    "duration_ms": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "command_version": {
+     "type": "string"
+    },
+    "legacy_exit_code": {
+     "type": "integer"
+    },
+    "protocol_meta": {
+     "type": "object"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1214 @@
+{
+ "phase": "M6-59-CC/CC1",
+ "source_inventory": "artifacts/m6-59-cb/cb1-readiness-requirement-inventory.json",
+ "total_requirements": 47,
+ "all_requirement_ids": [
+  "RA-01",
+  "RA-02",
+  "RA-03",
+  "RA-04",
+  "RA-05",
+  "RA-06",
+  "RB-01",
+  "RB-02",
+  "RB-03",
+  "RB-04",
+  "RB-05",
+  "RC-01",
+  "RC-02",
+  "RC-03",
+  "RC-04",
+  "RC-05",
+  "RD-01",
+  "RD-02",
+  "RD-03",
+  "RD-04",
+  "RD-05",
+  "RD-06",
+  "RE-01",
+  "RE-02",
+  "RE-03",
+  "RE-04",
+  "RE-05",
+  "RE-06",
+  "RF-01",
+  "RF-02",
+  "RF-03",
+  "RF-04",
+  "RF-05",
+  "RF-06",
+  "RG-01",
+  "RG-02",
+  "RG-03",
+  "RG-04",
+  "RG-05",
+  "RG-06",
+  "RG-07",
+  "RH-01",
+  "RH-02",
+  "RH-03",
+  "RH-04",
+  "RH-05",
+  "RH-06"
+ ],
+ "delivery_type_counts": {
+  "POLICY_OWNER_DECISION": 10,
+  "GOVERNANCE_APPROVAL": 10,
+  "EXTERNAL_INFRASTRUCTURE": 10,
+  "ENGINEERING": 10,
+  "JOINT_DELIVERY": 1,
+  "EVIDENCE_ACQUISITION": 6
+ },
+ "status_preserved": {
+  "OWNER_DECISION_REQUIRED": 21,
+  "EXTERNAL_INFRASTRUCTURE_REQUIRED": 8,
+  "ENGINEERING_IMPLEMENTATION_REQUIRED": 12,
+  "PARTIALLY_VERIFIED": 5,
+  "NOT_TESTED": 1
+ },
+ "partial_verified_preserved": [
+  "RF-05",
+  "RG-06",
+  "RH-01",
+  "RH-04",
+  "RH-06"
+ ],
+ "not_tested_preserved": [
+  "RG-02"
+ ],
+ "traceability": [
+  {
+   "requirement_id": "RA-01",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RA-01",
+   "acceptance_criteria": "All 11 decisions have accepted owner records with metadata completing BU schema and no pending state",
+   "evidence_required": [
+    "accepted owner decisions D01-D11",
+    "decision metadata fields",
+    "policy version and effective date",
+    "exceptions and evidence refs"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RA-02",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RA-02",
+   "acceptance_criteria": "Every accepted decision field is populated per schema and passes V2.1 validation",
+   "evidence_required": [
+    "accepted decision records",
+    "schema compliance report",
+    "owner approval reference"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RA-03",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RA-03",
+   "acceptance_criteria": "Conflict rules and dependency branches are explicitly resolved or retained as fail-closed policy",
+   "evidence_required": [
+    "conflict adjudication matrix",
+    "owner decisions on CF-01..CF-06 and ED-01"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RA-04",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RA-04",
+   "acceptance_criteria": "Owner defines equivalence relation, grouping scope, representative identity, tie-break, and ambiguity handling",
+   "evidence_required": [
+    "semantic requirement decisions RS-01..RS-12",
+    "approved rule contract",
+    "fail-closed rule table"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RA-05",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RA-05",
+   "acceptance_criteria": "Out-of-scope conditions and non-goals are stated and approved",
+   "evidence_required": [
+    "out-of-scope register",
+    "owner signoff"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RA-06",
+   "domain": "R-A",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RA-01",
+    "RA-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RA-06",
+   "acceptance_criteria": "Policy version increments, change approval flow, re-evaluation rules, and supersession are defined",
+   "evidence_required": [
+    "policy version policy document",
+    "change workflow",
+    "re-approval evidence"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RB-01",
+   "domain": "R-B",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RB-01",
+   "acceptance_criteria": "R1 isolated log is formally approved or rejected by governance owner; candidate is not a contract until approved",
+   "evidence_required": [
+    "signed approval of R1 candidate",
+    "approved contract version",
+    "approval reference"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RB-02",
+   "domain": "R-B",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RB-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RB-02",
+   "acceptance_criteria": "Final schema version fixes all 14 fields and validation rules; no mock identity or fixture reference accepted as real evidence",
+   "evidence_required": [
+    "approved rejection schema JSON",
+    "schema validator",
+    "evidence dependency resolution"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RB-03",
+   "domain": "R-B",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RB-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RB-03",
+   "acceptance_criteria": "Authority roles, reason codes, and minimum evidence for rejection are defined",
+   "evidence_required": [
+    "authority matrix",
+    "reason taxonomy",
+    "evidence rules"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RB-04",
+   "domain": "R-B",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RB-01",
+    "RB-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RB-04",
+   "acceptance_criteria": "Formal states versus events, immutability, correction append-only rules, and resubmission linkage are approved",
+   "evidence_required": [
+    "lifecycle state machine",
+    "transition/event contract",
+    "audit rules"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RB-05",
+   "domain": "R-B",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RB-01",
+    "RB-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RB-05",
+   "acceptance_criteria": "Cross-ledger reference, retention policy, deletion/rollback detection, and fail-closed gate behavior are approved",
+   "evidence_required": [
+    "linkage contract",
+    "retention schedule",
+    "gate behavior rule"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RC-01",
+   "domain": "R-C",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_IDENTITY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RC-01",
+   "acceptance_criteria": "Real identity provider verifies signer principal with issuer, version, authentication context, and verification reference",
+   "evidence_required": [
+    "provider interface spec",
+    "identity verification evidence",
+    "issuer trust policy"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RC-02",
+   "domain": "R-C",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_IDENTITY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RC-02",
+   "acceptance_criteria": "All governance principals are registered, typed, and verifiable; service identities are separated from human identities",
+   "evidence_required": [
+    "identity registry export",
+    "principal type mapping",
+    "verification evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RC-03",
+   "domain": "R-C",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [
+    "RC-01",
+    "RC-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_IDENTITY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RC-03",
+   "acceptance_criteria": "Revoked/changed identities are blocked for new actions while historical verification uses archived lifecycle evidence",
+   "evidence_required": [
+    "revocation records",
+    "identity history",
+    "historical verification policy"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RC-04",
+   "domain": "R-C",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [
+    "RC-01",
+    "RC-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_IDENTITY_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RC-04",
+   "acceptance_criteria": "Organization policy defines how owner/reviewer fields bind to authenticated identities and detects mismatch",
+   "evidence_required": [
+    "owner identity binding policy",
+    "reviewer mapping",
+    "mismatch handling rule"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RC-05",
+   "domain": "R-C",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RC-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_IDENTITY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-B",
+   "acceptance_criteria": "Identity unverification closes protected gates and never falls back to cached identity",
+   "evidence_required": [
+    "failure mode design",
+    "negative tests",
+    "audit log evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RD-01",
+   "domain": "R-D",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-A",
+   "acceptance_criteria": "Spec fixes ledger domain, envelope, payload, sequence, previous hash, signer, and canonicalization fields",
+   "evidence_required": [
+    "canonicalization spec",
+    "signature envelope schema",
+    "test vectors"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RD-02",
+   "domain": "R-D",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RD-02",
+   "acceptance_criteria": "Real key generation/storage provider manages fixture-free keys with access controls and audit",
+   "evidence_required": [
+    "KMS/HSM interface",
+    "key creation audit",
+    "access control evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RD-03",
+   "domain": "R-D",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [
+    "RD-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RD-03",
+   "acceptance_criteria": "Key lifecycle records validity windows; rotation/revocation behavior for historical records is defined",
+   "evidence_required": [
+    "key lifecycle registry",
+    "rotation/revocation policy",
+    "historical verification evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RD-04",
+   "domain": "R-D",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RD-02",
+    "RD-03"
+   ],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-B",
+   "acceptance_criteria": "Compromised/unknown/revoked keys close affected gates and trigger audit workflow",
+   "evidence_required": [
+    "incident runbook",
+    "gate-closing tests",
+    "audit evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RD-05",
+   "domain": "R-D",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [
+    "RD-01",
+    "RD-03"
+   ],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "JOINT_DELIVERY",
+   "deliverable_id": "HANDOFF-RD-05",
+   "acceptance_criteria": "Approved algorithm identifiers, migration window, dual-verification, and retirement rules exist",
+   "evidence_required": [
+    "algorithm policy",
+    "migration plan",
+    "approval reference"
+   ],
+   "implementation_boundary": "technical preparation may start; formal decision/provider remains blocking",
+   "handoff_target": "JOINT_DELIVERY:SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RD-06",
+   "domain": "R-D",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RD-01",
+    "RD-03"
+   ],
+   "blocking_gate_ids": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-B",
+   "acceptance_criteria": "Signature state is a required gate input; invalid/unavailable/revoked signatures close real gates",
+   "evidence_required": [
+    "integration spec",
+    "negative tests",
+    "gate evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RE-01",
+   "domain": "R-E",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RE-01",
+   "acceptance_criteria": "Role matrix defines who can create, approve, reject, and supersede decisions",
+   "evidence_required": [
+    "approved role matrix",
+    "operation-role mapping",
+    "authorization policy version"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RE-02",
+   "domain": "R-E",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RE-02",
+   "acceptance_criteria": "Role matrix defines who can import, recover, publish schema, and evaluate/manual gate actions",
+   "evidence_required": [
+    "approved role matrix",
+    "separation constraints",
+    "authorization policy version"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RE-03",
+   "domain": "R-E",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RE-01",
+    "RE-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RE-03",
+   "acceptance_criteria": "Conflicting roles cannot self-approve; multi-role exceptions require explicit organization approval",
+   "evidence_required": [
+    "separation-of-duties matrix",
+    "multi-role exception policy",
+    "approval evidence"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RE-04",
+   "domain": "R-E",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RE-04",
+   "acceptance_criteria": "Registry evaluates principal/operation/resource/policy version and returns authorization evidence",
+   "evidence_required": [
+    "registry schema",
+    "policy version records",
+    "API contract"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RE-05",
+   "domain": "R-E",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [
+    "RE-04"
+   ],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RE-05",
+   "acceptance_criteria": "Permission changes/revocations are auditable and historical decisions retain evaluation evidence",
+   "evidence_required": [
+    "change log",
+    "revocation records",
+    "retention evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RE-06",
+   "domain": "R-E",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RE-01",
+    "RE-04"
+   ],
+   "blocking_gate_ids": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-B",
+   "acceptance_criteria": "Every authorization request/result binds all six fields and fails closed when registry/policy version unavailable",
+   "evidence_required": [
+    "interface spec",
+    "contract tests",
+    "negative evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RF-01",
+   "domain": "R-F",
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "responsible_role": "SECURITY_IDENTITY_TEAM",
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RF-01",
+   "acceptance_criteria": "External sources are registered, authenticated, trusted by explicit policy, and revocable",
+   "evidence_required": [
+    "source registry",
+    "source identity proof",
+    "trust/revocation policy"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "SECURITY_IDENTITY_TEAM"
+  },
+  {
+   "requirement_id": "RF-02",
+   "domain": "R-F",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RF-02",
+   "acceptance_criteria": "Only authorized principals may request/accept external historical imports",
+   "evidence_required": [
+    "approved import authorization policy",
+    "role assignment evidence",
+    "audit trail"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RF-03",
+   "domain": "R-F",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-C",
+   "acceptance_criteria": "Imported ledger binds ledger identity, genesis/root context, and domain separation to prevent cross-ledger replay",
+   "evidence_required": [
+    "ledger domain ID spec",
+    "genesis context format",
+    "replay tests"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RF-04",
+   "domain": "R-F",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RF-04",
+   "acceptance_criteria": "Explicit policy defines reject/quarantine/reconcile disposition for each conflict class",
+   "evidence_required": [
+    "approved disposition matrix",
+    "exception handling policy",
+    "reconciliation authority"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RF-05",
+   "domain": "R-F",
+   "current_status": "PARTIALLY_VERIFIED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EP-C",
+   "acceptance_criteria": "Validator independently reports schema, chain, source, signature, authorization, duplicate/conflict, dependency, and lineage status",
+   "evidence_required": [
+    "CA4 fixture results",
+    "import validator code",
+    "independent replay evidence"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "ENGINEERING_TEAM + PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RF-06",
+   "domain": "R-F",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RF-01",
+    "RF-04"
+   ],
+   "blocking_gate_ids": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RF-06",
+   "acceptance_criteria": "Revoked sources cannot import; quarantined records require authorized reconciliation with lineage retained",
+   "evidence_required": [
+    "revocation test evidence",
+    "quarantine reconciliation procedure",
+    "lineage records"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RG-01",
+   "domain": "R-G",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_DURABLE_PERSISTENCE_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-D",
+   "acceptance_criteria": "Append protocol defines validation, serialization, temp write, flush, fsync, rename, directory fsync, and recovery states",
+   "evidence_required": [
+    "durability design",
+    "atomic commit spec",
+    "crash matrix"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RG-02",
+   "domain": "R-G",
+   "current_status": "NOT_TESTED",
+   "responsible_role": "PLATFORM_INFRA_TEAM",
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EVID-HANDOFF-RG-02",
+   "acceptance_criteria": "Real isolated environment tests prove durable committed vs not committed states with no undetected half-commit",
+   "evidence_required": [
+    "real crash test logs",
+    "fsync/rename evidence",
+    "disk-full/partial-write results",
+    "rollback proof"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RG-03",
+   "domain": "R-G",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-D",
+   "acceptance_criteria": "Recovery journal/checkpoint can reconstruct replay state and invalidate stale snapshot/cache",
+   "evidence_required": [
+    "journal schema",
+    "checkpoint procedure",
+    "recovery test evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RG-04",
+   "domain": "R-G",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "PLATFORM_INFRA_TEAM",
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RG-04",
+   "acceptance_criteria": "Quarantine records and recovery artifacts are retained, backed up, restorable, and lineage-preserving",
+   "evidence_required": [
+    "retention policy implementation",
+    "backup/restore drill",
+    "DR plan evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RG-05",
+   "domain": "R-G",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "GOVERNANCE_OWNER",
+   "accountable_role": "GOVERNANCE_OWNER",
+   "dependency_ids": [
+    "RE-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "GOVERNANCE_APPROVAL",
+   "deliverable_id": "GOV-HANDOFF-RG-05",
+   "acceptance_criteria": "Only authorized roles can execute recovery; every recovery action records operator evidence and lineage",
+   "evidence_required": [
+    "recovery authorization policy",
+    "operator audit records",
+    "lineage descriptors"
+   ],
+   "implementation_boundary": "formal governance approval required; candidate cannot be upgraded without approval",
+   "handoff_target": "GOVERNANCE_OWNER"
+  },
+  {
+   "requirement_id": "RG-06",
+   "domain": "R-G",
+   "current_status": "PARTIALLY_VERIFIED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RG-03"
+   ],
+   "blocking_gate_ids": [
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EP-D",
+   "acceptance_criteria": "Recovery descriptors preserve original hash/count, prefix boundary, quarantine source positions, recovered hash, replay hash, gate, and operator evidence",
+   "evidence_required": [
+    "CA6 lineage artifacts",
+    "real recovery lineage evidence"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "ENGINEERING_TEAM + PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RG-07",
+   "domain": "R-G",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-D",
+   "acceptance_criteria": "Concurrent append and storage failure cases result in COMMITTED, NOT_COMMITTED, RECOVERY_REQUIRED, or CORRUPT with gate closed on uncertainty",
+   "evidence_required": [
+    "concurrency test plan",
+    "partial write tests",
+    "storage failure evidence"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RH-01",
+   "domain": "R-H",
+   "current_status": "PARTIALLY_VERIFIED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EP-E",
+   "acceptance_criteria": "Gate evaluation records input provenance, evaluator version, policy version, and separates fixture vs real readiness",
+   "evidence_required": [
+    "CA7 matrix",
+    "gate provenance schema",
+    "versioned evaluator evidence"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "ENGINEERING_TEAM + PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RH-02",
+   "domain": "R-H",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "PLATFORM_INFRA_TEAM",
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "EXTERNAL_INFRASTRUCTURE",
+   "deliverable_id": "EXT-HANDOFF-RH-02",
+   "acceptance_criteria": "Audit events, monitoring, alerting, and retention are operational with access controls",
+   "evidence_required": [
+    "audit log schema",
+    "monitoring/alert config",
+    "retention evidence"
+   ],
+   "implementation_boundary": "requires real security/platform infrastructure; no production modification",
+   "handoff_target": "PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RH-03",
+   "domain": "R-H",
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "responsible_role": "POLICY_OWNER",
+   "accountable_role": "POLICY_OWNER",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "POLICY_OWNER_DECISION",
+   "deliverable_id": "HANDOFF-RH-03",
+   "acceptance_criteria": "Who may close gates, override, or reopen them is explicitly authorized with evidence and two-person rule if required",
+   "evidence_required": [
+    "approved emergency policy",
+    "override audit procedure",
+    "approval references"
+   ],
+   "implementation_boundary": "no engineering default; policy owner must decide",
+   "handoff_target": "POLICY_OWNER"
+  },
+  {
+   "requirement_id": "RH-04",
+   "domain": "R-H",
+   "current_status": "PARTIALLY_VERIFIED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EP-E",
+   "acceptance_criteria": "Gate inputs explicitly include authenticity, external source, transaction state, and recovery lineage; unverified inputs close gate",
+   "evidence_required": [
+    "CA7 cross-layer matrix",
+    "gate input contract",
+    "negative test evidence"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "ENGINEERING_TEAM + PLATFORM_INFRA_TEAM"
+  },
+  {
+   "requirement_id": "RH-05",
+   "domain": "R-H",
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RH-02"
+   ],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "ENGINEERING",
+   "deliverable_id": "EP-F",
+   "acceptance_criteria": "Audit records are immutable/append-only, retained per policy, backed up, and verifiable",
+   "evidence_required": [
+    "retention implementation",
+    "immutability/backup evidence",
+    "restore test"
+   ],
+   "implementation_boundary": "non-production prototype allowed now; production integration waits for owner contract and real provider acceptance",
+   "handoff_target": "ENGINEERING_TEAM"
+  },
+  {
+   "requirement_id": "RH-06",
+   "domain": "R-H",
+   "current_status": "PARTIALLY_VERIFIED",
+   "responsible_role": "ENGINEERING_TEAM",
+   "accountable_role": "ENGINEERING_TEAM",
+   "dependency_ids": [
+    "RH-01"
+   ],
+   "blocking_gate_ids": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "delivery_type": "EVIDENCE_ACQUISITION",
+   "deliverable_id": "EP-E",
+   "acceptance_criteria": "Gate cache is versioned and recomputed; stale cache never opens a gate",
+   "evidence_required": [
+    "CA7/CA8 cache evidence",
+    "cache invalidation tests",
+    "gate version records"
+   ],
+   "implementation_boundary": "fixture/partial evidence exists; real evidence acquisition required before VERIFIED",
+   "handoff_target": "ENGINEERING_TEAM + PLATFORM_INFRA_TEAM"
+  }
+ ],
+ "reverse_gate_blockers": {
+  "GATE_POLICY_SEMANTICS_READY": [
+   "RA-01",
+   "RA-02",
+   "RA-03",
+   "RA-04",
+   "RA-05",
+   "RA-06"
+  ],
+  "GATE_REJECTED_AUDIT_CONTRACT_READY": [
+   "RB-01",
+   "RB-02",
+   "RB-03",
+   "RB-04",
+   "RB-05"
+  ],
+  "GATE_IDENTITY_READY": [
+   "RC-01",
+   "RC-02",
+   "RC-03",
+   "RC-04",
+   "RC-05"
+  ],
+  "GATE_SIGNATURE_AND_KEY_READY": [
+   "RD-01",
+   "RD-02",
+   "RD-03",
+   "RD-04",
+   "RD-05",
+   "RD-06"
+  ],
+  "GATE_AUTHORIZATION_READY": [
+   "RE-01",
+   "RE-02",
+   "RE-03",
+   "RE-04",
+   "RE-05",
+   "RE-06"
+  ],
+  "GATE_EXTERNAL_IMPORT_TRUST_READY": [
+   "RF-01",
+   "RF-02",
+   "RF-03",
+   "RF-04",
+   "RF-05",
+   "RF-06"
+  ],
+  "GATE_DURABLE_PERSISTENCE_READY": [
+   "RG-01",
+   "RG-02",
+   "RG-03",
+   "RG-07"
+  ],
+  "GATE_RECOVERY_READY": [
+   "RG-02",
+   "RG-03",
+   "RG-04",
+   "RG-05",
+   "RG-06",
+   "RG-07"
+  ],
+  "GATE_AUDIT_OPERATIONS_READY": [
+   "RH-01",
+   "RH-02",
+   "RH-03",
+   "RH-04",
+   "RH-05",
+   "RH-06"
+  ],
+  "GATE_OWNER_DECISION_INTAKE_READY": []
+ },
+ "integrity": {
+  "all_cb_requirements_mapped": true,
+  "no_new_or_missing_ids": true,
+  "no_status_upgraded": true,
+  "all_gates_reverse_mapped": true
+ }
+}

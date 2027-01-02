@@ -1,0 +1,31 @@
+{
+ "phase": "A0+B0-REVIEW-SUPPLEMENT/VALIDATION",
+ "a0_supplement": {
+  "current_edges_verified": true,
+  "current_edge_count": 48,
+  "current_edges_verified_count": 48,
+  "current_vs_proposed_separated": true,
+  "responsibility_crossing_count": 5,
+  "adapter_gap_count": 4,
+  "proposed_edge_count": 7,
+  "diagram_present": true
+ },
+ "b0_supplement": {
+  "record_count": 14,
+  "all_records_have_scope": true,
+  "original_record_fields_unchanged": true,
+  "original_grade_counts_preserved": true,
+  "verified_claiming_semantic_correctness": 0,
+  "verified_claiming_production_acceptance": 0,
+  "all_semantic_production_claims_unverified": true,
+  "raw_metrics_preserved": true
+ },
+ "boundary": {
+  "original_prep_unchanged": true,
+  "b0_reference_hashes_match": true,
+  "src_docs_clean": true,
+  "m6_59_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

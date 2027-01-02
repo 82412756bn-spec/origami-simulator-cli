@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-AS/AS5",
+ "confirmed": [
+  "86/86 single-point interventions return P/SP/SE exactly equal to production",
+  "AF 86 all occur after line endpoint phase: seq min 1858 > 2*815 = 1630",
+  "callsite conversion.js:196 uses Q.insert return vj only for undefined check; survivor and z both existing -> identical V.pop branch"
+ ],
+ "not_proven": [
+  "persistent alternative tree shape effects on future AVL paths",
+  "line-endpoint merge decisions where returned vertex is stored",
+  "multi-decision combined intervention",
+  "semantic correctness and production fix"
+ ],
+ "required_next_work": [
+  "separate callsite inventory of every Q.insert return usage (line endpoint vs intersection candidate)",
+  "if needed, candidate-only persistent alternative-tree simulation separate from single target substitution",
+  "explicit ordering/equivalence/survivor policy before any code change"
+ ],
+ "approval_status": "SINGLE_TARGET_SUBSTITUTION_NO_DOWNSTREAM_CHANGE_AT_86_INTERSECTION_CALLSITE_NO_PRODUCTION_FIX_APPROVED"
+}

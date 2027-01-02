@@ -1,0 +1,110 @@
+{
+ "phase": "M6-59-AE/AE2",
+ "production_missing_cell": {
+  "cell_index": 11156,
+  "vertex_key": "1260,1261,1262",
+  "vertices": [
+   1260,
+   1261,
+   1262
+  ],
+  "coordinates": [
+   [
+    8661.342571597232,
+    8658.536375751428
+   ],
+   [
+    8661.34258500835,
+    8658.536383556058
+   ],
+   [
+    8661.342582945164,
+    8658.536387132348
+   ]
+  ],
+  "production_cell_area_absolute_formula": 0,
+  "relative_area_formula": 3.2032219286010686e-11,
+  "absolute_area_formula": 0,
+  "boundary_segments": [
+   {
+    "from": 1260,
+    "to": 1261,
+    "sp_index": 2562,
+    "seg": [
+     1260,
+     1261
+    ],
+    "SE_lines": [
+     252
+    ],
+    "SF_map": [
+     89,
+     102
+    ],
+    "EF_by_line": [
+     {
+      "line": 252,
+      "EF": [
+       89,
+       102
+      ]
+     }
+    ]
+   },
+   {
+    "from": 1261,
+    "to": 1262,
+    "sp_index": 2565,
+    "seg": [
+     1261,
+     1262
+    ],
+    "SE_lines": [
+     1
+    ],
+    "SF_map": [
+     1
+    ],
+    "EF_by_line": [
+     {
+      "line": 1,
+      "EF": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "from": 1262,
+    "to": 1260,
+    "sp_index": 2563,
+    "seg": [
+     1260,
+     1262
+    ],
+    "SE_lines": [
+     132
+    ],
+    "SF_map": [
+     104,
+     73
+    ],
+    "EF_by_line": [
+     {
+      "line": 132,
+      "EF": [
+       104,
+       73
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cause": "absolute-coordinate signedArea catastrophic cancellation yields 0; calibrated independent cell traversal filtered area>1e-12, thus dropped the positive tiny cell (relative area 3.203e-11); production CP includes it because production face traversal does not area-filter",
+ "classification": "zero_area_by_catastrophic_cancellation_cell_dropped_by_independent_positive_area_filter",
+ "identity_proven": true,
+ "boundary_proven": true,
+ "source_provenance_complete": true,
+ "conclusion": "Missing cell is production CP cell 11156 [1260,1261,1262] with zero absolute-formula area and relative area 3.2032219286e-11; it is a degenerate tiny cell, not a traversal identity/canonical-key omission. Boundary SP/SE/EF data are fully traceable."
+}

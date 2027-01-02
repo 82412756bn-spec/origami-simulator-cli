@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-S/S6",
+ "module": "reference-oracle-independence-auditor.js",
+ "independence": "no require/import; pure geometry-only oracle; FaceHealth only counterfactual metadata; does not call v2/O/P/Q/R evaluators",
+ "geometry_only_functions": [
+  "signedArea",
+  "areaAbs",
+  "isConvexPoly",
+  "triangulatePoly",
+  "clipConvex",
+  "intersectionAreaGeometryOnly",
+  "geometryOnlyRelation"
+ ],
+ "counterfactual_functions": [
+  "simulateSourceWithHealth",
+  "auditCounterfactual",
+  "fingerprintGeometry"
+ ],
+ "audit_functions": [
+  "rankProof",
+  "auditRecord",
+  "diffFieldOrder"
+ ],
+ "guarantees": [
+  "geometry-only relation ignores FaceHealth",
+  "health.simple/convex/validity changes detected as dispatch dependency",
+  "unknown/derived/shared fail-closed",
+  "repeated runs deterministic"
+ ]
+}

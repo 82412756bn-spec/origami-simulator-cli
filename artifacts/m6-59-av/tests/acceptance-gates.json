@@ -1,0 +1,113 @@
+{
+ "phase": "M6-59-AV",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "CANDIDATE_DOWNSTREAM_REBUILD_11_OF_11",
+  "SP_SE_SF_CP_SC_CF_FC_BF_MEMBERSHIP_UNCHANGED_11_OF_11",
+  "CELL_POLYGONS_CHANGED_3_PER_RUN_CELL_AREAS_CHANGED_20_TOTAL",
+  "P1959_4_UNIQUE_CANDIDATE_COORDS_IDENTITY_NOT_SAME",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AV1 11 candidate runs and downstream rebuilds completed",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "id": "G2",
+   "criterion": "AV2 SP/SE/SF exact equal 11/11",
+   "pass": true,
+   "detail": {
+    "sp": 11,
+    "se": 11,
+    "sf": 11
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AV2 CP/SC/CF/FC/BF/BF_cell exact equal 11/11",
+   "pass": true,
+   "detail": {
+    "cp": 11,
+    "sc": 11,
+    "cf": 11,
+    "fc": 11,
+    "bf": 11,
+    "bfcell": 11
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AV2 cellPoly changed 3/11157 each (33 total), same indices 9319/10470/11144",
+   "pass": true,
+   "detail": {
+    "total": 33,
+    "sets": [
+     "[9319,10470,11144]"
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AV2 cellArea changed 20 total (10 runs 2 cells, 1 run 0), max 7.45e-9",
+   "pass": true,
+   "detail": {
+    "total": 20,
+    "dist": {
+     "0": 1,
+     "2": 10
+    },
+    "max": 7.450580596923828e-9
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AV2 P1959 has 4 unique candidate coords, none in production P; identity/provenance boundary recorded",
+   "pass": true,
+   "detail": {
+    "unique": 4,
+    "inProd": 0
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AV4 boundary: candidate-only, semantic validity/faceHealth not proven, no fix",
+   "pass": true,
+   "detail": "CANDIDATE_P_CHANGE_PROPAGATES_TO_3_CELL_POLYGONS_20_CELL_AREAS_TOPOLOGY_MEMBERSHIP_UNCHANGED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AV5 next work: cell semantic adjudication, provenance mapping, explicit ordering/survivor contract",
+   "pass": true,
+   "detail": [
+    "semantic adjudication of 3 changed cell polygons / 2 changed cell areas per run",
+    "provenance/canonical identity mapping for P index1959 across trajectories",
+    "explicit ordering/equivalence/survivor contract before any production change"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "AV6 regression + G..AU frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

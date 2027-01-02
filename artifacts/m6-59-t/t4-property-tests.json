@@ -1,0 +1,97 @@
+{
+ "phase": "M6-59-T/T4-property",
+ "total": 12,
+ "passed": 12,
+ "properties": [
+  {
+   "name": "P1 candidate oracles invariant across 10 FaceHealth scenarios",
+   "pass": true,
+   "detail": {
+    "invariant": 170,
+    "runs": 1700
+   }
+  },
+  {
+   "name": "P2 geometry change changes fingerprint",
+   "pass": true,
+   "detail": {
+    "fpA": "31e6c828010321b4",
+    "fpB": "664b8b9c01032270"
+   }
+  },
+  {
+   "name": "P3 candidate non-positive exact domain preserved",
+   "pass": true,
+   "detail": {
+    "boundary-touch": 67,
+    "disjoint": 103
+   }
+  },
+  {
+   "name": "P4 CF parity consistency proven on consistent faces",
+   "pass": true,
+   "detail": {
+    "edges": 22448,
+    "violating_edges": 0,
+    "violating_face_edges": 0
+   }
+  },
+  {
+   "name": "P5 conflict faces never claimed resolved",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "P6 true omission count reduced to zero",
+   "pass": true,
+   "detail": {
+    "true": 149,
+    "fixed": 149,
+    "false_positives": 64
+   }
+  },
+  {
+   "name": "P7 no new true omissions introduced",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "P8 R4 noise cells excluded",
+   "pass": true,
+   "detail": {
+    "noise": 8
+   }
+  },
+  {
+   "name": "P9 production case object not mutated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 CF candidate repeat deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 candidate CF/FC reciprocal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 170 identities and pairs preserved",
+   "pass": true,
+   "detail": {
+    "total": 170
+   }
+  }
+ ]
+}

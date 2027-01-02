@@ -1,0 +1,83 @@
+{
+ "phase": "M6-59-J/J1-tests",
+ "total": 8,
+ "passed": 8,
+ "tests": [
+  {
+   "id": "A",
+   "input": {
+    "blocked_triples": 3,
+    "blocked_constraints": 0,
+    "unconstrained_vars": 0
+   },
+   "got": "A_solved_under_admitted_constraints",
+   "expect": "A_solved_under_admitted_constraints",
+   "pass": true
+  },
+  {
+   "id": "B",
+   "input": {
+    "blocked_triples": 0,
+    "blocked_constraints": 0,
+    "unconstrained_vars": 0
+   },
+   "got": "B_solved_with_complete_constraint_coverage",
+   "expect": "B_solved_with_complete_constraint_coverage",
+   "pass": true
+  },
+  {
+   "id": "C",
+   "input": {
+    "solver_status": "contradiction"
+   },
+   "got": "C_contradiction_under_admitted_constraints",
+   "expect": "C_contradiction_under_admitted_constraints",
+   "pass": true
+  },
+  {
+   "id": "D",
+   "input": {
+    "solver_status": "incomplete"
+   },
+   "got": "D_incomplete_due_to_blocked_constraints",
+   "expect": "D_incomplete_due_to_blocked_constraints",
+   "pass": true
+  },
+  {
+   "id": "E",
+   "input": {
+    "solver_status": "complexity_exceeded"
+   },
+   "got": "E_complexity_exceeded",
+   "expect": "E_complexity_exceeded",
+   "pass": true
+  },
+  {
+   "id": "F",
+   "input": {
+    "solver_status": "no_constraints"
+   },
+   "got": "F_no_constraints",
+   "expect": "F_no_constraints",
+   "pass": true
+  },
+  {
+   "id": "A_not_B_when_unconstrained",
+   "input": {
+    "unconstrained_vars": 2
+   },
+   "got": "A_solved_under_admitted_constraints",
+   "expect": "A_solved_under_admitted_constraints",
+   "pass": true
+  },
+  {
+   "id": "A_not_B_when_blocked_constraint",
+   "input": {
+    "blocked_constraints": 1
+   },
+   "got": "A_solved_under_admitted_constraints",
+   "expect": "A_solved_under_admitted_constraints",
+   "pass": true
+  }
+ ]
+}

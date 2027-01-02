@@ -1,0 +1,183 @@
+{
+ "phase": "M6-59-N/N1",
+ "rule_approval_status_set": [
+  "approved_for_shadow_v2",
+  "approved_with_conditions",
+  "not_approved",
+  "insufficient_evidence"
+ ],
+ "rules": [
+  {
+   "rule_id": "P2-ADM-01",
+   "semantic_condition": "all pairs core_BF+BI, premise valid, FaceHealth valid, exact positive-area, no ambiguous/eps",
+   "supporting_evidence": [
+    "M5 exact candidate rule; 0 admit_candidate in K2 replay",
+    "Unit test all-exact yields admit_candidate only"
+   ],
+   "counterexamples": [
+    "no real constraint in 94,571 replay meets all conditions"
+   ],
+   "required_evidence": [
+    "exact FaceRelation positive-area-overlap",
+    "FaceHealth valid",
+    "premise proper-crossing",
+    "provenance complete"
+   ],
+   "excluded_conditions": [
+    "ambiguous/sampling",
+    "FaceHealth invalid",
+    "pending/quarantine",
+    "eps-sensitive"
+   ],
+   "proof_level": "exact",
+   "affected_constraint_count": 0,
+   "affected_case_count": 0,
+   "candidate_decision": "admit_candidate",
+   "approval_status": "approved_with_conditions",
+   "unresolved_questions": [
+    "shadow-only candidate; not production admission"
+   ]
+  },
+  {
+   "rule_id": "P2-REJ-01",
+   "semantic_condition": "constraint premise/structure invalid independent of FaceHealth",
+   "supporting_evidence": [
+    "N2 A cases structural evidence; M2 generic premise+FaceHealth co-occurrence 45,268 cannot be independent reject"
+   ],
+   "counterexamples": [
+    "overlap1 45,268 generic premise_invalid + self-intersect -> must not reject solely by label"
+   ],
+   "required_evidence": [
+    "structural evidence non_unique/non_collinear/relation:self OR premise_invalid without FaceHealth invalid"
+   ],
+   "excluded_conditions": [
+    "generic premise_invalid co-occurring FaceHealth invalid without independent evidence"
+   ],
+   "proof_level": "exact/structural",
+   "affected_constraint_count": 116,
+   "affected_case_count": null,
+   "candidate_decision": "reject",
+   "approval_status": "approved_with_conditions",
+   "unresolved_questions": [
+    "premise-invalid independence evidence source"
+   ]
+  },
+  {
+   "rule_id": "P2-REJ-02",
+   "semantic_condition": "exact geometry non-positive independent of FaceHealth",
+   "supporting_evidence": [
+    "M3 derived 2,814 + shared 3,746 must not be rejected as independent geometry; 467 causal unknown"
+   ],
+   "counterexamples": [
+    "zero-area/sliver derived from FaceHealth: 6,560 constraints; causal unknown 467"
+   ],
+   "required_evidence": [
+    "exact geometry relation disjoint/boundary/degenerate independent of FaceHealth"
+   ],
+   "excluded_conditions": [
+    "FaceHealth invalid / derived / shared / causal unknown"
+   ],
+   "proof_level": "exact",
+   "affected_constraint_count": 1853,
+   "affected_case_count": null,
+   "candidate_decision": "reject",
+   "approval_status": "approved_with_conditions",
+   "unresolved_questions": [
+    "boundary-touch independent semantics"
+   ]
+  },
+  {
+   "rule_id": "P2-QUA-01",
+   "semantic_condition": "FaceHealth invalid (self-intersect/sliver/zero-area/collapsed/folded-area), including geometry ambiguous or derived",
+   "supporting_evidence": [
+    "M2 65,926 all FaceHealth invalid + geometry undetermined; exact geometry proof 0/sampling 100%"
+   ],
+   "counterexamples": [
+    "self-intersect ambiguous cannot prove geometry invalid but quarantine is supported; zero-area/sliver derived share cause"
+   ],
+   "required_evidence": [
+    "FaceHealth invalid fact",
+    "geometry evidence preserved (exact/sampling)"
+   ],
+   "excluded_conditions": [
+    "cannot claim geometry invalid from FaceHealth alone"
+   ],
+   "proof_level": "health-exact; geometry may be sampling",
+   "affected_constraint_count": 65926,
+   "affected_case_count": null,
+   "candidate_decision": "quarantine",
+   "approval_status": "approved_with_conditions",
+   "unresolved_questions": [
+    "folded-area-inconsistent 549 faces policy pending; self-intersect decomposition"
+   ]
+  },
+  {
+   "rule_id": "P2-REV-01",
+   "semantic_condition": "geometry ambiguous/sampling-estimate and FaceHealth valid",
+   "supporting_evidence": [
+    "M4 taxonomy; sampling never exact proof"
+   ],
+   "counterexamples": [
+    "none blocking"
+   ],
+   "required_evidence": [
+    "sampling-estimate/ambiguous/eps context"
+   ],
+   "excluded_conditions": [
+    "FaceHealth invalid -> QUA-01"
+   ],
+   "proof_level": "sampling-estimate",
+   "affected_constraint_count": 9198,
+   "affected_case_count": null,
+   "candidate_decision": "review_required",
+   "approval_status": "approved_for_shadow_v2",
+   "unresolved_questions": [
+    "higher precision/decomposition"
+   ]
+  },
+  {
+   "rule_id": "P2-REV-02",
+   "semantic_condition": "premise strict-inside",
+   "supporting_evidence": [
+    "M4 taxonomy strict-inside semantics undecided; K5 strict-inside review"
+   ],
+   "counterexamples": [
+    "7,259 unique strict-inside constraints lack approved semantics"
+   ],
+   "required_evidence": [
+    "strict-inside exact measure + explicit eps"
+   ],
+   "excluded_conditions": [],
+   "proof_level": "exact measure semantics undecided",
+   "affected_constraint_count": 7259,
+   "affected_case_count": null,
+   "candidate_decision": "review_required",
+   "approval_status": "approved_for_shadow_v2",
+   "unresolved_questions": [
+    "type1/type2 semantics"
+   ]
+  },
+  {
+   "rule_id": "P2-DEF-01",
+   "semantic_condition": "V_topology_pending",
+   "supporting_evidence": [
+    "G2 pending 72; M5 defer rule"
+   ],
+   "counterexamples": [
+    "none blocking"
+   ],
+   "required_evidence": [
+    "topology support absent"
+   ],
+   "excluded_conditions": [],
+   "proof_level": "artifact-level",
+   "affected_constraint_count": 2,
+   "affected_case_count": null,
+   "candidate_decision": "defer",
+   "approval_status": "approved_for_shadow_v2",
+   "unresolved_questions": [
+    "CF association repair policy"
+   ]
+  }
+ ]
+}

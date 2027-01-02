@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-S/S1-method",
+ "methods": [
+  {
+   "method": "FaceHealth",
+   "eligibility": "collapsed-zero-area or E-lib invalid health shortcut",
+   "health_dependency": "health_affects_method_selection",
+   "source": "oracle.js:193-195; e-lib.js:36-44"
+  },
+  {
+   "method": "sampling-estimate",
+   "eligibility": "health.simple=false or geometry non-simple/triangulation failed",
+   "health_dependency": "health_affects_method_selection",
+   "source": "oracle.js:202-207"
+  },
+  {
+   "method": "convex-clip",
+   "eligibility": "health.convex both true; simple polygons",
+   "health_dependency": "health_affects_method_selection",
+   "source": "oracle.js:214-215"
+  },
+  {
+   "method": "triangulation+clip",
+   "eligibility": "not both health.convex; triangulate succeeds",
+   "health_dependency": "health_affects_method_selection",
+   "source": "oracle.js:220-227"
+  }
+ ],
+ "conclusion": "faceRelation method dispatch reads health.simple/health.convex and health.validity; method eligibility is NOT geometry-only unless health arguments are null/computed from raw geometry. Pure geometry-only path exists when healthA/healthB are null (oracle.js:202-205 fallback to selfIntersections/isConvex)."
+}

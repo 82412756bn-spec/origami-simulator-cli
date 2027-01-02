@@ -1,0 +1,120 @@
+{
+ "phase": "M6-59-CB/CB4",
+ "mock_only": true,
+ "real_provider_used": false,
+ "total": 13,
+ "passed": 13,
+ "tests": [
+  {
+   "test_id": "CB4-T01",
+   "name": "missing_identity",
+   "expected": "IDENTITY_UNVERIFIED",
+   "actual": "IDENTITY_UNVERIFIED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T02",
+   "name": "forged_identity",
+   "expected": "IDENTITY_UNVERIFIED",
+   "actual": "IDENTITY_UNVERIFIED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T03",
+   "name": "valid_signature",
+   "expected": "SIGNATURE_VALID",
+   "actual": "SIGNATURE_VALID",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T04",
+   "name": "invalid_signature",
+   "expected": "SIGNATURE_INVALID",
+   "actual": "SIGNATURE_INVALID",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T05",
+   "name": "signature_payload_mismatch",
+   "expected": "SIGNATURE_INVALID",
+   "actual": "SIGNATURE_INVALID",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T06",
+   "name": "revoked_key",
+   "expected": "KEY_REVOKED",
+   "actual": "KEY_REVOKED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T07",
+   "name": "unknown_key",
+   "expected": "SIGNATURE_INVALID",
+   "actual": "SIGNATURE_INVALID",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T08",
+   "name": "unauthorized_operation",
+   "expected": "AUTHORIZATION_DENIED",
+   "actual": "AUTHORIZATION_DENIED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T09",
+   "name": "owner_reviewer_mismatch",
+   "expected": "AUTHORIZATION_DENIED",
+   "actual": "AUTHORIZATION_DENIED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T10",
+   "name": "identity_provider_unavailable",
+   "expected": "IDENTITY_UNVERIFIED",
+   "actual": "IDENTITY_UNVERIFIED",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T11",
+   "name": "key_service_unavailable",
+   "expected": "SIGNATURE_UNAVAILABLE",
+   "actual": "SIGNATURE_UNAVAILABLE",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T12",
+   "name": "historical_key_rotation",
+   "expected": "SIGNATURE_VALID",
+   "actual": "SIGNATURE_VALID",
+   "mock_only": true,
+   "pass": true
+  },
+  {
+   "test_id": "CB4-T13",
+   "name": "authorization_policy_version_mismatch",
+   "expected": "AUTHORIZATION_UNVERIFIED",
+   "actual": "AUTHORIZATION_UNVERIFIED",
+   "mock_only": true,
+   "pass": true
+  }
+ ],
+ "separation_assertions": {
+  "identity_verified_not_equal_authorization": true,
+  "signature_valid_not_equal_source_trusted": true,
+  "authorization_granted_not_equal_policy_correct": true,
+  "all_tests_mock_only": true
+ },
+ "conclusion": "13/13 mock interface contract tests pass; mock only, not real identity/signature/authorization acceptance."
+}

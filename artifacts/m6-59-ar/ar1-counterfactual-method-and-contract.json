@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-AR/AR1",
+ "question": "With the same active AVL node identity set, same production point_comp, same pending insert event, and production AVL implementation, does an alternative AVL construction/tree shape change the returned merge target?",
+ "method": {
+  "replay": "fixed production sweep replay with active AVL set snapshot before each of 86 AF target seqs",
+  "snapshot_verification": "active_size equals AF2 active_size 86/86; production Q.iter sorted set equals snapshot active id set; pending vertex/coord equals AF2 event",
+  "comparator": "production point_comp(a,b,eps) unchanged",
+  "avl": "production src/solver/defox/avl.js AVL class unchanged",
+  "candidate_construction_orders": "base, reverse, id asc/desc, x asc/y tie, y asc/x tie, rotations, 16 deterministic shuffles; deduped per event",
+  "validity_gate": "after inserting all active nodes into a fresh AVL, exact active identity set must equal snapshot active set (same count and same sorted ids), zero collapse/merge; tree hash must differ from actual production tree hash",
+  "target_test": "insert the same pending event into the qualified alternative tree and record returned node (existing survivor, competing z, other existing, or NEW_VERTEX)"
+ },
+ "replay_integrity": {
+  "status": "ok",
+  "snapshots": 86,
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true
+ },
+ "fixed_order_production_result": "all 86 production events record merged_into survivor; actual production path avoided competing z (AQ)"
+}

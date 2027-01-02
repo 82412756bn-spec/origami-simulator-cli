@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-S/S7-invariants",
+ "total": 19,
+ "passed": 19,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..R frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 300,
+    "changed": []
+   }
+  },
+  {
+   "name": "R evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "R1 108 classification unchanged",
+   "pass": true,
+   "detail": 108
+  },
+  {
+   "name": "R2 48 independent observation unchanged",
+   "pass": true,
+   "detail": 48
+  },
+  {
+   "name": "R3 14 derived chain + independent pair unchanged",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "name": "R4 two topology pending retained",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "S2 170 pairs revalidated",
+   "pass": true,
+   "detail": {
+    "total": 170,
+    "revalidated": 170
+   }
+  },
+  {
+   "name": "S3 counterfactual scenarios 10",
+   "pass": true,
+   "detail": {
+    "scenarios": 10,
+    "method_diff": 170
+   }
+  },
+  {
+   "name": "S6 auditor tests all pass",
+   "pass": true,
+   "detail": {
+    "unit": "10/10",
+    "property": "12/12"
+   }
+  },
+  {
+   "name": "P1-B remains unresolved",
+   "pass": true,
+   "detail": "unresolved"
+  },
+  {
+   "name": "P1-A remains unresolved",
+   "pass": true,
+   "detail": "unresolved"
+  },
+  {
+   "name": "S5 FC omission root cause identified",
+   "pass": true,
+   "detail": {
+    "omissions": 213,
+    "faces": 54
+   }
+  }
+ ]
+}

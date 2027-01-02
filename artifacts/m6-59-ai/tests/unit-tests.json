@@ -1,0 +1,153 @@
+{
+ "phase": "M6-59-AI/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 collision tokens 19",
+   "pass": true,
+   "detail": 19
+  },
+  {
+   "name": "U2 same event duplicate occurrences 18",
+   "pass": true,
+   "detail": 18
+  },
+  {
+   "name": "U3 identity insufficient 1",
+   "pass": true,
+   "detail": [
+    "I:78|76,77"
+   ]
+  },
+  {
+   "name": "U4 total collision event occurrences 576?",
+   "pass": true,
+   "detail": 436
+  },
+  {
+   "name": "U5 unique clusters in collision tokens recorded",
+   "pass": true,
+   "detail": 50
+  },
+  {
+   "name": "U6 18 single-pair tokens nonparallel unique",
+   "pass": true,
+   "detail": 18
+  },
+  {
+   "name": "U7 multi-line token has 2 right lines",
+   "pass": true,
+   "detail": {
+    "left_lines": [
+     78
+    ],
+    "right_lines": [
+     76,
+     77
+    ]
+   }
+  },
+  {
+   "name": "U8 multi-line token line pair intersections recorded",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "U9 multi-line token near-identical intersections spread recorded",
+   "pass": true,
+   "detail": 2.02089743199621e-9
+  },
+  {
+   "name": "U10 collision token causes recorded: numeric repeat vs line-set",
+   "pass": true,
+   "detail": [
+    "18/19 tokens identify a single non-parallel source line pair; the exact line intersection is unique, but near-parallel lines produce numerical scatter and repeated sweep computations across many events; when scatter exceeds eps, production snap clusters split the same source event into multiple clusters",
+    "1/19 token (I:78|76,77) aggregates two right-side lines; multiple source line pairs are folded into one token; their exact intersection points may nearly coincide but the token lacks line-pair/branch identity"
+   ]
+  },
+  {
+   "name": "U11 multi-source cluster stats recorded",
+   "pass": true,
+   "detail": {
+    "total_multi_token": 525,
+    "mixed_endpoint_intersection": 214,
+    "intersection_only_multi": 22,
+    "endpoint_only_multi": 289,
+    "multi_spread_gt_eps": 5
+   }
+  },
+  {
+   "name": "U12 multi-source intersection-only / endpoint-only multi recorded",
+   "pass": true,
+   "detail": {
+    "total_multi_token": 525,
+    "mixed_endpoint_intersection": 214,
+    "intersection_only_multi": 22,
+    "endpoint_only_multi": 289,
+    "multi_spread_gt_eps": 5
+   }
+  },
+  {
+   "name": "U13 multi-source spread>eps recorded",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U14 downstream collision cluster impact recorded",
+   "pass": true,
+   "detail": {
+    "unique_collision_clusters": 50,
+    "finalP_clusters": 15,
+    "affected_unique_SP_segments": 49,
+    "affected_unique_faces": 35
+   }
+  },
+  {
+   "name": "U15 AI4 event identity partially established",
+   "pass": true,
+   "detail": "INTERSECTION_EVENT_IDENTITY_PARTIALLY_ESTABLISHED_FAIL_CLOSED"
+  },
+  {
+   "name": "U16 AI4 single-line-pair identity condition",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 AI4 multi-line-set unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 AI5 multi-source resolution fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AH frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

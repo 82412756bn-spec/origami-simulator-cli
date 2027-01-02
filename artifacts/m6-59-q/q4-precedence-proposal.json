@@ -1,0 +1,157 @@
+{
+ "phase": "M6-59-Q/Q4",
+ "spec_version": "precedence-proposal-v1",
+ "overall_status": "PRECEDENCE_PARTIALLY_CLOSED",
+ "real_sample_total": 170,
+ "combinations": [
+  {
+   "id": "Q4-C1",
+   "combination": "independent structural premise invalid + FaceHealth invalid",
+   "geometry_fact": "independent structural premise invalid",
+   "facehealth_status": "invalid",
+   "policy_action": "reject",
+   "precedence": "structural premise invalid precedes FaceHealth",
+   "evidence_basis": "P2-REJ-01 approved; 18/170 real cases (non_unique_quad / non_collinear_edges)",
+   "unresolved_fields": [],
+   "forbidden_transitions": [
+    "do not downgrade structural reject to quarantine"
+   ],
+   "approval_status": "approved"
+  },
+  {
+   "id": "Q4-C2",
+   "combination": "geometry non-positive shared cause + FaceHealth invalid",
+   "geometry_fact": "exact non-positive but shared underlying cause with FaceHealth",
+   "facehealth_status": "zero_area",
+   "policy_action": "quarantine",
+   "precedence": "FaceHealth/shared-cause quarantine; no independent geometry reject claim",
+   "evidence_basis": "N2 D/E shared-cause rules; 48/170 real cases all share faces",
+   "unresolved_fields": [
+    "independent geometry proof absent (shared cause)"
+   ],
+   "forbidden_transitions": [
+    "do not report shared-cause geometry as independent exact",
+    "do not reject on shared-cause geometry alone"
+   ],
+   "approval_status": "approved_with_conditions"
+  },
+  {
+   "id": "Q4-C3",
+   "combination": "geometry derived from FaceHealth + FaceHealth invalid",
+   "geometry_fact": "non-positive relation derived from FaceHealth invalid",
+   "facehealth_status": "degenerate_sliver",
+   "policy_action": "quarantine",
+   "precedence": "FaceHealth quarantine",
+   "evidence_basis": "N2 D; 14/170 real cases (degenerate sliver)",
+   "unresolved_fields": [
+    "independent geometry proof absent (derived)"
+   ],
+   "forbidden_transitions": [
+    "do not promote derived geometry to independent exact",
+    "do not reject on derived geometry alone"
+   ],
+   "approval_status": "approved_with_conditions"
+  },
+  {
+   "id": "Q4-C4",
+   "combination": "geometry relation causal unknown + FaceHealth invalid",
+   "geometry_fact": "exact geometry pair exists but shares face(s) with FaceHealth-invalid pair; independence unknown",
+   "facehealth_status": "self_intersect",
+   "policy_action": "quarantine",
+   "precedence": "FaceHealth quarantine under N2 F causal unknown; precedence not promoted to independent geometry reject",
+   "evidence_basis": "N2 F; 108/170 real cases; G4 shared-face overlap 170/170",
+   "unresolved_fields": [
+    "causal independence between geometry fact and FaceHealth"
+   ],
+   "forbidden_transitions": [
+    "do not promote unknown causality to independent exact geometry",
+    "do not change quarantine to reject without independent proof"
+   ],
+   "approval_status": "approved_with_conditions"
+  },
+  {
+   "id": "Q4-C5",
+   "combination": "independent exact geometry non-positive + FaceHealth invalid (hypothetical)",
+   "geometry_fact": "independent exact non-positive",
+   "facehealth_status": "invalid",
+   "policy_action": "quarantine (fail-safe); secondary reject_candidate",
+   "precedence": "UNRESOLVED: reject vs quarantine conflict",
+   "evidence_basis": "0/170 real cases after Q1 adjudication; synthetic only",
+   "unresolved_fields": [
+    "approved precedence between independent geometry reject and FaceHealth quarantine",
+    "dual-status policy"
+   ],
+   "forbidden_transitions": [
+    "do not auto-reject",
+    "do not silently discard geometry fact",
+    "never upgrade to admit"
+   ],
+   "approval_status": "unresolved"
+  },
+  {
+   "id": "Q4-C6",
+   "combination": "topology pending + FaceHealth invalid (hypothetical)",
+   "geometry_fact": "positive-area-overlap exact; cell support absent",
+   "facehealth_status": "invalid",
+   "policy_action": "defer (fail-safe); secondary quarantine",
+   "precedence": "UNRESOLVED: defer vs quarantine",
+   "evidence_basis": "0 real cases; topology pending exists 2 records without FaceHealth invalid; synthetic only",
+   "unresolved_fields": [
+    "primary/secondary precedence for topology+health dual condition",
+    "dual-status contract approval"
+   ],
+   "forbidden_transitions": [
+    "do not silently turn defer into quarantine or reverse",
+    "never upgrade to admit"
+   ],
+   "approval_status": "unresolved"
+  },
+  {
+   "id": "Q4-C7",
+   "combination": "topology pending + FaceHealth valid",
+   "geometry_fact": "cell support absent",
+   "facehealth_status": "valid",
+   "policy_action": "defer",
+   "precedence": "topology pending defer",
+   "evidence_basis": "synthetic only; N1/N2 topology pending rule",
+   "unresolved_fields": [],
+   "forbidden_transitions": [
+    "do not admit until cell support exists"
+   ],
+   "approval_status": "approved_with_conditions"
+  },
+  {
+   "id": "Q4-C8",
+   "combination": "topology pending + independent exact geometry non-positive",
+   "geometry_fact": "independent exact non-positive",
+   "facehealth_status": "valid/unknown",
+   "policy_action": "defer (fail-safe); secondary reject_candidate",
+   "precedence": "UNRESOLVED: topology defer vs geometry reject",
+   "evidence_basis": "synthetic only",
+   "unresolved_fields": [
+    "approved precedence between topology pending defer and geometry reject"
+   ],
+   "forbidden_transitions": [
+    "do not silently reject",
+    "do not admit"
+   ],
+   "approval_status": "unresolved"
+  },
+  {
+   "id": "Q4-C9",
+   "combination": "unknown/missing evidence",
+   "geometry_fact": "unknown/missing",
+   "facehealth_status": "unknown/missing",
+   "policy_action": "review_required",
+   "precedence": "fail-closed",
+   "evidence_basis": "unknown label/primary/provenance tests",
+   "unresolved_fields": [
+    "missing evidence must be supplied"
+   ],
+   "forbidden_transitions": [
+    "never auto-admit on unknown/missing"
+   ],
+   "approval_status": "approved_with_conditions"
+  }
+ ]
+}

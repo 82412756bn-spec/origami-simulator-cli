@@ -1,0 +1,62 @@
+{
+ "phase": "A1D-U06-VERIFICATION",
+ "status": "DESIGN_ONLY_OPTION_COMPARISON",
+ "note": "Evidence is source/design-observed; no option is adopted; A1D-U05 and A1D-U01 remain OPEN/DEFER.",
+ "options": [
+  {
+   "option": "KEEP_STATUS_REQUIRED_AND_OPERATION_STATUS_ALIAS",
+   "schema_expression": "status required; operation_status candidate alias; requires explicit invariant status === operation_status and one runtime source",
+   "runtime_single_truth": "CONDITIONAL: possible only if one runtime value backs both names; current code has neither normalized field",
+   "serialization_consistency": "CONDITIONAL: two serialized names create divergence risk unless generated from one source and validated",
+   "legacy_compatibility": "BEST: preserves required status in 1.0-draft; no current adapter consumes normalized field",
+   "adapter_migration_cost": "LOW-MEDIUM: adapters map legacy signals to one normalized operation status; no rename required",
+   "error_status_combinations": "Risk: status=\"ok\", operation_status=\"failed\", ok=true contradictory unless invariant enforced; A1-E/F flag dual truth",
+   "version_dependency": "A1D-U01 OPEN/DEFER; A1D-U05 OPEN/DEFER; schema delta not applied",
+   "evidence_status": "DESIGN_ONLY",
+   "assessment": "Preliminary tendency only if single-authority invariant can be enforced; not adopted/frozen."
+  },
+  {
+   "option": "RENAME_STATUS_TO_OPERATION_STATUS_WITH_DEPRECATION",
+   "schema_expression": "operation_status replaces status; requires deprecation window and version negotiation",
+   "runtime_single_truth": "Candidate simpler single field but no implementation; legacy status consumers need migration",
+   "serialization_consistency": "Single field avoids dual-field divergence if fully migrated; migration needs dual-read window if old consumers exist",
+   "legacy_compatibility": "HIGH RISK: A1 1.0 schema and any consumers using status would change; no current normalized implementation, but version dependency unresolved",
+   "adapter_migration_cost": "MEDIUM-HIGH: adapters and schema version negotiation must be defined; A1D-U01 pending",
+   "error_status_combinations": "No dual-field contradiction if no legacy alias; migration state can have old/new mismatch unless versioned",
+   "version_dependency": "A1D-U01 OPEN/DEFER; A1D-U05 OPEN/DEFER",
+   "evidence_status": "DESIGN_ONLY",
+   "assessment": "Long-term naming clean but compatibility/version dependency evidence insufficient; not adopted."
+  },
+  {
+   "option": "KEEP_STATUS_ONLY_NO_ALIAS",
+   "schema_expression": "status remains sole operation outcome field; no operation_status field",
+   "runtime_single_truth": "STRONG: one field, no alias contradiction; current 1.0-draft already has status",
+   "serialization_consistency": "Strong: no dual-field divergence; status values remain ok/partial/failed",
+   "legacy_compatibility": "HIGHEST: matches 1.0-draft schema; no rename; but semantic naming may remain ambiguous with transport/execution",
+   "adapter_migration_cost": "LOW: no rename; still needs adapter status mapping from legacy exitCode/HTTP/isError/WS",
+   "error_status_combinations": "No dual-field contradiction; ok===status==ok invariant candidate still required; status meaning must be documented as operation status",
+   "version_dependency": "A1D-U01 OPEN/DEFER; A1D-U05 OPEN/DEFER",
+   "evidence_status": "DESIGN_ONLY",
+   "assessment": "Lowest schema churn and no dual truth; naming clarity weaker; not adopted."
+  }
+ ],
+ "evidence_summary": {
+  "current_status_has_unique_semantics": false,
+  "current_ok_consistent_with_status_invariant": "NOT_IMPLEMENTED_AND_NOT_OBSERVABLE",
+  "source_operation_status_hits": 0,
+  "current_adapter_consumers_of_commandresult_status": 0,
+  "source_status_hit_categories": [
+   "SWEEP_STATUS_STRUCTURE",
+   "FFMPEG_PROCESS_EXIT_STATUS",
+   "DISPLAY_STATUS_LABEL",
+   "HTTP_REQUEST_LOG_STATUS",
+   "PRESETS_ACTION_NAME",
+   "DESCRIPTION_TEXT_ONLY",
+   "BROWSER_WINDOW_STATUS",
+   "COMMENT_DOMAIN_STATUS",
+   "HTTP_RESPONSE_STATUS"
+  ],
+  "evidence_support_for_alias_necessity": "INSUFFICIENT: no current normalized status consumers; dual field introduces contradiction risk; no rename migration evidence/version decision",
+  "recommendation": "DEFER"
+ }
+}

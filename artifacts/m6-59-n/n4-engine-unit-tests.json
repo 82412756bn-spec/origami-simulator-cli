@@ -1,0 +1,253 @@
+{
+ "phase": "M6-59-N/N4-tests",
+ "total": 18,
+ "passed": 18,
+ "all_five_outputs_covered": true,
+ "decisions_seen": [
+  "admit_candidate",
+  "quarantine",
+  "reject",
+  "review_required",
+  "defer"
+ ],
+ "tests": [
+  {
+   "id": "1",
+   "name": "all valid -> admit_candidate only",
+   "pass": true,
+   "decision": "admit_candidate",
+   "rule": "V2-ADM-01",
+   "matched_rules": [
+    "V2-ADM-01"
+   ],
+   "unresolved_semantics": [],
+   "eps_context": null
+  },
+  {
+   "id": "2",
+   "name": "generic premise_invalid + FaceHealth invalid -> quarantine not reject (N2 C)",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "V2-QUA-01",
+   "matched_rules": [
+    "V2-QUA-01"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved",
+    "premise_invalid_cooccurrence_not_independent"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "3",
+   "name": "structural premise invalid + health -> reject (N2 A)",
+   "pass": true,
+   "decision": "reject",
+   "rule": "V2-REJ-01",
+   "matched_rules": [
+    "V2-QUA-01",
+    "V2-REJ-01"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "4",
+   "name": "independent geometry disjoint -> reject",
+   "pass": true,
+   "decision": "reject",
+   "rule": "V2-REJ-02",
+   "matched_rules": [
+    "V2-REJ-02"
+   ],
+   "unresolved_semantics": [],
+   "eps_context": null
+  },
+  {
+   "id": "5",
+   "name": "derived zero-area/sliver FaceHealth -> quarantine",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "V2-QUA-01",
+   "matched_rules": [
+    "V2-QUA-01"
+   ],
+   "unresolved_semantics": [
+    "geometry_derived_or_shared_from_facehealth"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "6",
+   "name": "shared/degenerate-sliver -> quarantine",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "V2-QUA-01",
+   "matched_rules": [
+    "V2-QUA-01"
+   ],
+   "unresolved_semantics": [
+    "geometry_derived_or_shared_from_facehealth"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "7",
+   "name": "causal unknown geometry+health -> quarantine with causal unknown tag",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "V2-QUA-01",
+   "matched_rules": [
+    "V2-QUA-01"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved",
+    "causal_unknown_geometry_health"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "8",
+   "name": "ambiguous health valid -> review_required",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-01",
+   "matched_rules": [
+    "V2-REV-01"
+   ],
+   "unresolved_semantics": [],
+   "eps_context": null
+  },
+  {
+   "id": "9",
+   "name": "strict-inside -> review_required",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-02",
+   "matched_rules": [
+    "V2-REV-02"
+   ],
+   "unresolved_semantics": [
+    "strict_inside_semantics_unresolved"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "10",
+   "name": "topology pending -> defer",
+   "pass": true,
+   "decision": "defer",
+   "rule": "V2-DEF-01",
+   "matched_rules": [
+    "V2-DEF-01"
+   ],
+   "unresolved_semantics": [
+    "topology_pending"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "11",
+   "name": "unknown label fail-closed review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-99",
+   "matched_rules": [
+    "V2-REV-99"
+   ],
+   "unresolved_semantics": [
+    "fail_closed_unknown_or_missing_evidence"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "12",
+   "name": "missing provenance fail-closed review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-99",
+   "matched_rules": [
+    "V2-REV-99"
+   ],
+   "unresolved_semantics": [
+    "fail_closed_unknown_or_missing_evidence"
+   ],
+   "eps_context": null
+  },
+  {
+   "id": "13",
+   "name": "eps-sensitive review preserves eps context",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-01",
+   "matched_rules": [
+    "V2-REV-01"
+   ],
+   "unresolved_semantics": [
+    "eps_sensitive_context_preserved"
+   ],
+   "eps_context": {
+    "eps_list": [
+     0.0001,
+     0.001,
+     0.01,
+     0.1
+    ],
+    "class_by_eps": {
+     "0.0001": "proper-crossing",
+     "0.001": "proper-crossing",
+     "0.01": "proper-crossing",
+     "0.1": "endpoint-touch"
+    },
+    "eps_sensitive": true
+   }
+  },
+  {
+   "id": "14",
+   "name": "no matching rule -> review not admit",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "V2-REV-99",
+   "matched_rules": [
+    "V2-REV-99"
+   ],
+   "unresolved_semantics": [],
+   "eps_context": null
+  },
+  {
+   "id": "15",
+   "name": "repeat identical deterministic",
+   "pass": true,
+   "decision": "admit_candidate",
+   "rule": "V2-ADM-01"
+  },
+  {
+   "id": "16",
+   "name": "field/label order canonical fingerprint",
+   "pass": true,
+   "decision": "admit_candidate",
+   "rule": "V2-ADM-01"
+  },
+  {
+   "id": "17",
+   "name": "rule version change distinguishes fingerprint",
+   "pass": true,
+   "decision": "admit_candidate",
+   "rule": "V2-ADM-01"
+  },
+  {
+   "id": "18",
+   "name": "premise invalid no health -> reject",
+   "pass": true,
+   "decision": "reject",
+   "rule": "V2-REJ-01",
+   "matched_rules": [
+    "V2-REJ-01"
+   ],
+   "unresolved_semantics": [],
+   "eps_context": null
+  }
+ ]
+}

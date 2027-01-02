@@ -1,0 +1,56 @@
+{
+ "phase": "M6-59-BP/BP1",
+ "fixture_schema": {
+  "event_fixture_fields": [
+   "seq",
+   "survivor_id",
+   "z_id",
+   "survivor_coord",
+   "z_coord",
+   "source_line_ids",
+   "source_exact_x",
+   "component",
+   "pair_key",
+   "event_features"
+  ],
+  "event_features": [
+   "fixed_path_avoids_z",
+   "alt_tree_returns_z",
+   "single_target_p_sp_se_equal",
+   "persistent_p_equal",
+   "support_line_primary",
+   "exact_x_secondary",
+   "finite_segment_per_side",
+   "phase_pair",
+   "z_target_lines_equal",
+   "survivor_lines_subset_target",
+   "boundary_status",
+   "closure_status"
+  ],
+  "boundary_fixture_registry": "classes and counts from AQ..BL; no winner labels",
+  "downstream_observations": "AS single target P/SP/SE; AU persistent P changed; AV/AW/AX cell geometry and convex flips; BL boundary closure; no correctness label"
+ },
+ "candidate_adapter_interface": {
+  "input": "single event fixture + policy-neutral options (no production winner assumptions)",
+  "output_fields_required": [
+   "candidate_id",
+   "selection_status",
+   "selected_identity",
+   "evidence_tags"
+  ],
+  "allowed_selection_status": [
+   "OBSERVED_BEHAVIOR_ONLY",
+   "HYPOTHETICAL_CANDIDATE_OUTPUT",
+   "AMBIGUOUS_RETAIN_BOTH",
+   "UNAVAILABLE",
+   "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+  ],
+  "forbidden_output_fields": [
+   "winner",
+   "correct",
+   "approved"
+  ],
+  "policy_neutrality_rule": "Harness records candidate output/differentials only; it never labels survivor/z as semantically correct and never auto-approves a candidate."
+ },
+ "frozen_evidence_policy": "All fixtures reproducible from frozen AQ..BO; no production geometry mutation; no winner oracle exists yet."
+}

@@ -1,0 +1,101 @@
+{
+ "phase": "A1",
+ "status": "DESIGN_ONLY_PROPOSED",
+ "open_questions": [
+  {
+   "id": "Q-01",
+   "question": "Is the canonical internal contract versioned as 1.0-draft, and what is the approval/versioning authority?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-02",
+   "question": "Should legacy --json output remain command-specific forever, or gain an opt-in normalized envelope flag?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-03",
+   "question": "Who owns per-command request/result schemas and validation?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-04",
+   "question": "What REST compatibility period/API version header is required before changing HTTP status semantics?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-05",
+   "question": "Should MCP tools eventually expose structuredContent in addition to text content, and under which protocol version?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-06",
+   "question": "Should WS streaming use the same contract_version/request_id and which session event schema is approved?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-07",
+   "question": "How are artifacts represented for file-producing commands (path vs bytes vs signed URL) across adapters?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-08",
+   "question": "What is the canonical mapping for partial results (e.g. SVG retained but video failed) and their exit/status?",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-09",
+   "question": "Are error codes part of public API? What deprecation policy applies?",
+   "status": "OPEN"
+  }
+ ],
+ "approval_checklist": [
+  {
+   "id": "A1-AC-01",
+   "item": "Approve CommandRequest/CommandResult draft schema and versioning authority",
+   "role": "ARCHITECTURE_OWNER + ENGINEERING_TEAM",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-02",
+   "item": "Approve per-command schema ownership and validation model",
+   "role": "ENGINEERING_TEAM",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-03",
+   "item": "Approve CLI legacy-output compatibility policy",
+   "role": "PRODUCT/ENGINEERING",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-04",
+   "item": "Approve REST versioning/status compatibility policy",
+   "role": "API OWNER + ENGINEERING_TEAM",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-05",
+   "item": "Approve MCP structured result compatibility policy",
+   "role": "MCP OWNER + ENGINEERING_TEAM",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-06",
+   "item": "Approve WebSocket streaming session/event contract direction",
+   "role": "WS OWNER + ENGINEERING_TEAM",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-07",
+   "item": "Approve error taxonomy and partial-result policy",
+   "role": "ENGINEERING_TEAM + PRODUCT",
+   "status": "PENDING"
+  },
+  {
+   "id": "A1-AC-08",
+   "item": "Authorize any future implementation phase separately",
+   "role": "OWNER APPROVAL",
+   "status": "NOT_REQUESTED"
+  }
+ ]
+}

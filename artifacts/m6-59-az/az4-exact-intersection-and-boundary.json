@@ -1,0 +1,19 @@
+{
+ "phase": "M6-59-AZ/AZ4",
+ "proven": [
+  "Finite source-segment classification differs materially from AY infinite-line BOTH_86: per-side BOTH53/SURV11/Z0/NEITHER22, all-line BOTH45/SURV11/Z0/NEITHER30",
+  "Z_ONLY_CONFORMANT is 0 under both per-side and all-line finite definitions",
+  "Exact intersection x inside all finite source segments: per-side 53/86, all-line 45/86; outside per-side33, all-line41",
+  "11 SURVIVOR_ONLY events: survivor at finite segment endpoint t~0; z and exact x outside finite segments; z segment distance ~3.6744e-8 > eps",
+  "22 NEITHER events: exact intersection x itself is outside finite source segments (extension intersections), so no candidate can satisfy finite segment constraint",
+  "8 events with multi source line ids differ between per-side union and all-line strict; all 8 are BOTH under per-side union"
+ ],
+ "not_proven": [
+  "which of survivor/z is semantically correct",
+  "whether extension-intersection events should be governed by finite segment constraint at all or by line-extension semantics",
+  "whether the 11 endpoint boundary cases should prefer survivor; endpoint t boundary is numerical (<1e-9)",
+  "production fix"
+ ],
+ "boundary": "AZ proves the finite source-segment constraint is stricter than AY line constraint: only per-side 53 BOTH (all-line 45 BOTH), with 11 survivor-only endpoint cases and 22 extension-intersection neither cases; no Z_ONLY. It does not select a survivor/z winner or approve a production fix.",
+ "approval_status": "FINITE_SEGMENT_PER_SIDE_BOTH_53_SURV_ONLY_11_NEITHER_22_Z_ONLY_0_EXACT_X_INSIDE_53_NO_PRODUCTION_FIX_APPROVED"
+}

@@ -1,0 +1,98 @@
+{
+ "phase": "M6-59-L/gates",
+ "generated_at_utc": "2026-12-30T04:59:53.772Z",
+ "checks": {
+  "L1_engine_pure_deterministic": {
+   "pass": true,
+   "note": "see l7-determinism-tests.json"
+  },
+  "L2_rule_catalog_checks": {
+   "pass": true,
+   "file": "l2-rule-catalog-check.json"
+  },
+  "L3_unit_tests": {
+   "pass": true,
+   "tests": "16/16",
+   "decisions_seen": [
+    "reject",
+    "review_required",
+    "quarantine",
+    "defer",
+    "admit",
+    null
+   ]
+  },
+  "L4_k2_94571_replay": {
+   "pass": true,
+   "total": 94571,
+   "decisions": {
+    "reject": 64714,
+    "review_required": 9198,
+    "quarantine": 20658,
+    "defer": 1
+   },
+   "diffs": 22807,
+   "spec_gaps": 72953,
+   "all_diffs_traceable": true
+  },
+  "L5_k1_k3_replay": {
+   "pass": true,
+   "k1": {
+    "provably_irrelevant": 1082,
+    "semantics_unresolved": 15226
+   },
+   "k3": {
+    "verified_under_admitted": 3,
+    "verified_semantics_valid": 2,
+    "review_required": 1,
+    "total_verified_excluding_flat": 5
+   }
+  },
+  "L6_b_regression_and_invariants": {
+   "pass": true,
+   "summary": {
+    "b_cases": 3,
+    "all_still_B": true,
+    "all_checksum_match_k4": true
+   }
+  },
+  "L6_invariants": {
+   "pass": true,
+   "tests": "7/7",
+   "checks": [
+    {
+     "name": "core_BF=132437",
+     "pass": true
+    },
+    {
+     "name": "pending=72",
+     "pass": true
+    },
+    {
+     "name": "quarantine=68908",
+     "pass": true
+    },
+    {
+     "name": "B cases still complete coverage",
+     "pass": true
+    },
+    {
+     "name": "B checksums match K4 baseline",
+     "pass": true
+    },
+    {
+     "name": "G/H/I/J/K hashes unchanged",
+     "pass": true
+    },
+    {
+     "name": "git status src clean",
+     "pass": true
+    }
+   ]
+  },
+  "isolation_src_clean": {
+   "pass": true,
+   "note": "G/H/I/J/K hash unchanged"
+  }
+ }
+}

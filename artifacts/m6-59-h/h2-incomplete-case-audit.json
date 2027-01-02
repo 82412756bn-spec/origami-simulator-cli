@@ -1,0 +1,1984 @@
+{
+ "phase": "M6-59-H/H2",
+ "incomplete_count": 8,
+ "cases": {
+  "Curved_curvedcrease2.fold": {
+   "core_BF": 231,
+   "legacy_BF": 268,
+   "production_BI_pairs": 268,
+   "accepted_constraints": 365,
+   "transitivity_triples_with_CC": 593,
+   "transitivity_all_before_CC": 848,
+   "transitivity_reduced": 593,
+   "missing_pair_unique": 26,
+   "missing_pair_status_counts": {
+    "quarantine": 26
+   },
+   "missing_pair_relation_counts": {
+    "ambiguous": 26
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      14,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      13,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      15,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      23,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 3
+    },
+    {
+     "pair": [
+      23,
+      27
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      15,
+      27
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      23,
+      48
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      15,
+      48
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      23,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      15,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      18,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      18,
+      48
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      18,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      18,
+      27
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      19,
+      26
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      30,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      25,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 10
+    },
+    {
+     "pair": [
+      31,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    },
+    {
+     "pair": [
+      32,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      33,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 3
+    }
+   ]
+  },
+  "Curved_shell6.fold": {
+   "core_BF": 1154,
+   "legacy_BF": 1796,
+   "production_BI_pairs": 1796,
+   "accepted_constraints": 1846,
+   "transitivity_triples_with_CC": 3496,
+   "transitivity_all_before_CC": 3712,
+   "transitivity_reduced": 3496,
+   "missing_pair_unique": 516,
+   "missing_pair_status_counts": {
+    "quarantine": 516
+   },
+   "missing_pair_relation_counts": {
+    "ambiguous": 275,
+    "degenerate-contact": 241
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      41,
+      149
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 8
+    },
+    {
+     "pair": [
+      1,
+      149
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 10
+    },
+    {
+     "pair": [
+      41,
+      960
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:degenerate-sliver (relation=degenerate-contact)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      1,
+      960
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:degenerate-sliver (relation=degenerate-contact)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      44,
+      149
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      44,
+      960
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:degenerate-sliver (relation=degenerate-contact)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      149,
+      162
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      149,
+      174
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 6
+    },
+    {
+     "pair": [
+      149,
+      218
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      149,
+      232
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      149,
+      855
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 31
+    },
+    {
+     "pair": [
+      149,
+      885
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 35
+    },
+    {
+     "pair": [
+      149,
+      927
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 29
+    },
+    {
+     "pair": [
+      149,
+      958
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 30
+    },
+    {
+     "pair": [
+      11,
+      149
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      11,
+      960
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:degenerate-sliver (relation=degenerate-contact)",
+     "occurrence_count": 2
+    },
+    {
+     "pair": [
+      51,
+      149
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 12
+    },
+    {
+     "pair": [
+      51,
+      960
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:degenerate-sliver (relation=degenerate-contact)",
+     "occurrence_count": 1
+    },
+    {
+     "pair": [
+      149,
+      187
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      149,
+      783
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    }
+   ]
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "core_BF": 976,
+   "legacy_BF": 1244,
+   "production_BI_pairs": 1244,
+   "accepted_constraints": 1141,
+   "transitivity_triples_with_CC": 7452,
+   "transitivity_all_before_CC": 9499,
+   "transitivity_reduced": 7452,
+   "missing_pair_unique": 264,
+   "missing_pair_status_counts": {
+    "quarantine": 264
+   },
+   "missing_pair_relation_counts": {
+    "ambiguous": 211,
+    "degenerate-contact": 53
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      8,
+      23
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 15
+    },
+    {
+     "pair": [
+      0,
+      23
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 27
+    },
+    {
+     "pair": [
+      8,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 10
+    },
+    {
+     "pair": [
+      0,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 15
+    },
+    {
+     "pair": [
+      8,
+      137
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      10,
+      23
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 26
+    },
+    {
+     "pair": [
+      10,
+      93
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 6
+    },
+    {
+     "pair": [
+      0,
+      93
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 8
+    },
+    {
+     "pair": [
+      10,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 13
+    },
+    {
+     "pair": [
+      15,
+      23
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 8
+    },
+    {
+     "pair": [
+      15,
+      65
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      0,
+      65
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      15,
+      93
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 3
+    },
+    {
+     "pair": [
+      15,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 7
+    },
+    {
+     "pair": [
+      18,
+      93
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 7
+    },
+    {
+     "pair": [
+      18,
+      23
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      18,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 12
+    },
+    {
+     "pair": [
+      18,
+      134
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "exact",
+     "reason": "ambiguous",
+     "occurrence_count": 9
+    },
+    {
+     "pair": [
+      23,
+      29
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 9
+    },
+    {
+     "pair": [
+      29,
+      129
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 8
+    }
+   ]
+  },
+  "Origami_flat_crane.fold": {
+   "core_BF": 1151,
+   "legacy_BF": 1423,
+   "production_BI_pairs": 1423,
+   "accepted_constraints": 1203,
+   "transitivity_triples_with_CC": 33988,
+   "transitivity_all_before_CC": 40540,
+   "transitivity_reduced": 33988,
+   "missing_pair_unique": 272,
+   "missing_pair_status_counts": {
+    "quarantine": 272
+   },
+   "missing_pair_relation_counts": {
+    "degenerate-contact": 37,
+    "disjoint": 227,
+    "boundary-touch": 8
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      3,
+      6
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      7
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      8
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      9
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      10
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      11
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      12
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      3,
+      13
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      6
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      7
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      8
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      9
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      10
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      11
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      12
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      4,
+      13
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 48
+    },
+    {
+     "pair": [
+      6,
+      16
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 56
+    },
+    {
+     "pair": [
+      6,
+      17
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 56
+    },
+    {
+     "pair": [
+      6,
+      18
+     ],
+     "status": "quarantine",
+     "relation": "disjoint",
+     "proof": "exact",
+     "reason": "CF/BF pseudo-variable (geometry disjoint)",
+     "occurrence_count": 56
+    },
+    {
+     "pair": [
+      6,
+      19
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact",
+     "occurrence_count": 56
+    }
+   ]
+  },
+  "Polygami_polygamiCross.fold": {
+   "core_BF": 2052,
+   "legacy_BF": 2485,
+   "production_BI_pairs": 2485,
+   "accepted_constraints": 2195,
+   "transitivity_triples_with_CC": 52622,
+   "transitivity_all_before_CC": 61997,
+   "transitivity_reduced": 52622,
+   "missing_pair_unique": 413,
+   "missing_pair_status_counts": {
+    "quarantine": 413
+   },
+   "missing_pair_relation_counts": {
+    "ambiguous": 383,
+    "zero-area-face": 30
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      8,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 30
+    },
+    {
+     "pair": [
+      0,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      14,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 30
+    },
+    {
+     "pair": [
+      21,
+      49
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      21,
+      55
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 5
+    },
+    {
+     "pair": [
+      21,
+      73
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 13
+    },
+    {
+     "pair": [
+      7,
+      77
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 15
+    },
+    {
+     "pair": [
+      1,
+      77
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      7,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      1,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 31
+    },
+    {
+     "pair": [
+      11,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      13,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      17,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      20,
+      21
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 31
+    },
+    {
+     "pair": [
+      20,
+      77
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      22,
+      77
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 15
+    },
+    {
+     "pair": [
+      21,
+      29
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      21,
+      35
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      36,
+      77
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 14
+    },
+    {
+     "pair": [
+      21,
+      38
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 30
+    }
+   ]
+  },
+  "Popup_castlePopup.fold": {
+   "core_BF": 1489,
+   "legacy_BF": 2613,
+   "production_BI_pairs": 2613,
+   "accepted_constraints": 1844,
+   "transitivity_triples_with_CC": 14371,
+   "transitivity_all_before_CC": 16744,
+   "transitivity_reduced": 14371,
+   "missing_pair_unique": 963,
+   "missing_pair_status_counts": {
+    "quarantine": 963
+   },
+   "missing_pair_relation_counts": {
+    "zero-area-face": 11,
+    "ambiguous": 942,
+    "degenerate-contact": 10
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      19,
+      216
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 3
+    },
+    {
+     "pair": [
+      0,
+      216
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 10
+    },
+    {
+     "pair": [
+      19,
+      215
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    },
+    {
+     "pair": [
+      0,
+      215
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      19,
+      60
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 3
+    },
+    {
+     "pair": [
+      0,
+      60
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 14
+    },
+    {
+     "pair": [
+      19,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 3
+    },
+    {
+     "pair": [
+      0,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 14
+    },
+    {
+     "pair": [
+      56,
+      169
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 9
+    },
+    {
+     "pair": [
+      0,
+      169
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    },
+    {
+     "pair": [
+      57,
+      172
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 6
+    },
+    {
+     "pair": [
+      0,
+      172
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    },
+    {
+     "pair": [
+      60,
+      80
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    },
+    {
+     "pair": [
+      80,
+      216
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 9
+    },
+    {
+     "pair": [
+      61,
+      81
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    },
+    {
+     "pair": [
+      81,
+      215
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 10
+    },
+    {
+     "pair": [
+      61,
+      83
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 8
+    },
+    {
+     "pair": [
+      60,
+      84
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 9
+    },
+    {
+     "pair": [
+      60,
+      88
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    },
+    {
+     "pair": [
+      61,
+      89
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 4
+    }
+   ]
+  },
+  "Popup_popupSimple.fold": {
+   "core_BF": 1189,
+   "legacy_BF": 1884,
+   "production_BI_pairs": 1884,
+   "accepted_constraints": 888,
+   "transitivity_triples_with_CC": 59060,
+   "transitivity_all_before_CC": 61910,
+   "transitivity_reduced": 59060,
+   "missing_pair_unique": 626,
+   "missing_pair_status_counts": {
+    "quarantine": 626
+   },
+   "missing_pair_relation_counts": {
+    "zero-area-face": 92,
+    "ambiguous": 534
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      1,
+      54
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      0,
+      54
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      1,
+      70
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 32
+    },
+    {
+     "pair": [
+      0,
+      70
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 33
+    },
+    {
+     "pair": [
+      1,
+      38
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      0,
+      38
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      1,
+      55
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 32
+    },
+    {
+     "pair": [
+      0,
+      55
+     ],
+     "status": "quarantine",
+     "relation": "zero-area-face",
+     "proof": "health-shortcut",
+     "reason": "zero-area-face",
+     "occurrence_count": 33
+    },
+    {
+     "pair": [
+      1,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 46
+    },
+    {
+     "pair": [
+      0,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 45
+    },
+    {
+     "pair": [
+      1,
+      47
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 50
+    },
+    {
+     "pair": [
+      0,
+      47
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 50
+    },
+    {
+     "pair": [
+      1,
+      40
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      0,
+      40
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      1,
+      52
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      0,
+      52
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 11
+    },
+    {
+     "pair": [
+      1,
+      57
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 32
+    },
+    {
+     "pair": [
+      0,
+      57
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 33
+    },
+    {
+     "pair": [
+      1,
+      68
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 32
+    },
+    {
+     "pair": [
+      0,
+      68
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 33
+    }
+   ]
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "core_BF": 976,
+   "legacy_BF": 3151,
+   "production_BI_pairs": 3151,
+   "accepted_constraints": 1173,
+   "transitivity_triples_with_CC": 23265,
+   "transitivity_all_before_CC": 28199,
+   "transitivity_reduced": 23265,
+   "missing_pair_unique": 1548,
+   "missing_pair_status_counts": {
+    "quarantine": 1548
+   },
+   "missing_pair_relation_counts": {
+    "ambiguous": 1503,
+    "degenerate-contact": 45
+   },
+   "error_message": "I is not iterable",
+   "classification_tags": [
+    "C_transitivity_premise_missing_needed_pair",
+    "B_production_BI_input_contract_vs_Shadow_BI_incompatible",
+    "D_possible_legal_geometry_excluded_by_health_quarantine"
+   ],
+   "primary_classification": "B/C/D: variable-domain incompatible + transitivity missing pair",
+   "sample_missing_pairs": [
+    {
+     "pair": [
+      1,
+      50
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 23
+    },
+    {
+     "pair": [
+      0,
+      50
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 18
+    },
+    {
+     "pair": [
+      1,
+      53
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 29
+    },
+    {
+     "pair": [
+      0,
+      53
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      1,
+      41
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 19
+    },
+    {
+     "pair": [
+      0,
+      41
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 26
+    },
+    {
+     "pair": [
+      1,
+      57
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      0,
+      57
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      1,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 43
+    },
+    {
+     "pair": [
+      0,
+      61
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 21
+    },
+    {
+     "pair": [
+      1,
+      66
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 19
+    },
+    {
+     "pair": [
+      0,
+      66
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 25
+    },
+    {
+     "pair": [
+      1,
+      114
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    },
+    {
+     "pair": [
+      0,
+      114
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 22
+    },
+    {
+     "pair": [
+      1,
+      5
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 32
+    },
+    {
+     "pair": [
+      0,
+      5
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 27
+    },
+    {
+     "pair": [
+      1,
+      9
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 36
+    },
+    {
+     "pair": [
+      0,
+      9
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    },
+    {
+     "pair": [
+      1,
+      68
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 20
+    },
+    {
+     "pair": [
+      0,
+      68
+     ],
+     "status": "quarantine",
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)",
+     "occurrence_count": 23
+    }
+   ]
+  }
+ },
+ "classifications": {},
+ "summary": {
+  "incomplete_cases": 8,
+  "all_reproduced_error": true,
+  "all_have_missing_pairs": true,
+  "same_root_cause": true,
+  "classifications": {
+   "B/C/D: variable-domain incompatible + transitivity missing pair": 8
+  }
+ }
+}

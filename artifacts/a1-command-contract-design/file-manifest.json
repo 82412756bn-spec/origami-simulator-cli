@@ -1,0 +1,56 @@
+{
+ "directory": "artifacts/a1-command-contract-design/",
+ "files": [
+  {
+   "file": "a1-command-contract-adr.md",
+   "sha256": "c58f799c5a8a10d5ece60cd6079f8664e7cc7f34bd4db37db297b46bae5b0ac9",
+   "bytes": 6237
+  },
+  {
+   "file": "a1-command-inventory.json",
+   "sha256": "beb877944f5f8bb2107778d84c421b7bb9fafa793ccf4f07b14bed6141fb0bc8",
+   "bytes": 22842
+  },
+  {
+   "file": "a1-command-request-contract.schema.json",
+   "sha256": "c9a0f4db4b6468bbdeec1eb4a724399f0522be49611d3428fd0ddd2336991c47",
+   "bytes": 2722
+  },
+  {
+   "file": "a1-command-result-contract.schema.json",
+   "sha256": "8ae5a095d8749b923266154d4f323b1bee9cf35bb6d6ffceb741333628ab2b69",
+   "bytes": 4363
+  },
+  {
+   "file": "a1-compatibility-and-migration-risks.json",
+   "sha256": "d9e8425173d625016d23a0135d747009316c11eba6a9b05706b0366bd87248d4",
+   "bytes": 4026
+  },
+  {
+   "file": "a1-open-questions-and-approval-checklist.json",
+   "sha256": "fdb589f2a5d38107d5a3185c0a8fa5b484bf72f4a1748e134671c1f49220cd65",
+   "bytes": 2862
+  },
+  {
+   "file": "a1-protocol-adapter-mapping.json",
+   "sha256": "4589affda1f9475ac731a6fe8d0b39276351fa0b64a114dd6f178f814cfca69f",
+   "bytes": 8146
+  },
+  {
+   "file": "build-a1-design.js",
+   "sha256": "ab6b20cca3f9b6d1bbbe41602ce2d0d2a629f9a0dd3bb82cb39256f7c51876ab",
+   "bytes": 34731
+  },
+  {
+   "file": "report.md",
+   "sha256": "0064dff277b0fbe4c3ceea2d5c53c39759b741abcf19c5a98276884ea819bfb6",
+   "bytes": 644
+  },
+  {
+   "file": "validation.json",
+   "sha256": "058e7f34826e43e3c9b05fcd18056ae6086ecc88d957fccd8d249d8495f8a755",
+   "bytes": 842
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

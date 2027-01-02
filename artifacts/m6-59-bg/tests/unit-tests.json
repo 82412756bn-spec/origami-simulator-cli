@@ -1,0 +1,138 @@
+{
+ "phase": "M6-59-BG/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 12 SF duplicate identity rows",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "U2 all occurrence count2",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 all distinct contributor lines2",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 same line repeated0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U5 all EF face count1",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 6 unique SP-face pairs",
+   "pass": true,
+   "detail": 6
+  },
+  {
+   "name": "U7 per identity counts 50:4,682:4,62:2,7628:2",
+   "pass": true,
+   "detail": {
+    "50": 4,
+    "62": 2,
+    "682": 4,
+    "7628": 2
+   }
+  },
+  {
+   "name": "U8 all classification distinct lines multi-incidence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 unique pair list [17403 faces61,46,64,45; 22225 faces58,48]",
+   "pass": true,
+   "detail": [
+    "17403:61",
+    "17403:46",
+    "17403:64",
+    "17403:45",
+    "22225:58",
+    "22225:48"
+   ]
+  },
+  {
+   "name": "U10 CP cycles reconstructed 8/8",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U11 total CP wedges29",
+   "pass": true,
+   "detail": 29
+  },
+  {
+   "name": "U12 all 29 cycle edges supported by exactly one occurrence",
+   "pass": true,
+   "detail": {
+    "supported": 29,
+    "total": 29
+   }
+  },
+  {
+   "name": "U13 all cycles match frozen BF cycles",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U14 all CP rows unique cells",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 all CP rows all occurrences used once",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 all CP rows deterministic single cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 BG5 status no fix",
+   "pass": true,
+   "detail": "SF_DUP_12_TRACED_6_UNIQUE_PAIRS_DISTINCT_LINES_CP_CYCLES_8_OF_8_OCCURRENCE_SUPPORTED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U18 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-BF frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 CP row count8",
+   "pass": true,
+   "detail": 8
+  }
+ ]
+}

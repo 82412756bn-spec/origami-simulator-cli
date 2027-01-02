@@ -1,0 +1,31 @@
+{
+ "phase": "M6-59-Q/Q3",
+ "contract_version": "q3-dual-status-v1",
+ "states": [
+  {
+   "state": "V_topology_pending",
+   "meaning": "topology cell support absent",
+   "primary_action": "defer"
+  },
+  {
+   "state": "FaceHealth_invalid",
+   "meaning": "face health invalid without independent geometry proof",
+   "candidate_action": "quarantine"
+  },
+  {
+   "state": "independent_exact_geometry_non_positive",
+   "meaning": "independent exact geometry supports reject",
+   "candidate_action": "reject"
+  }
+ ],
+ "dual_status_rule": "primary_action records the safe immediate action; secondary_action records the competing approved action candidate; both evidence states remain in layers 1/2",
+ "no_loss_rule": "neither topology_pending nor facehealth_invalid nor independent geometry may be dropped when dual status is emitted",
+ "forbidden_transitions": [
+  "do not silently turn defer into quarantine",
+  "do not silently turn quarantine into reject",
+  "do not promote geometry derived/shared/unknown into independent exact",
+  "never upgrade to admit"
+ ],
+ "synthetic_only": true,
+ "real_zero_sample": true
+}

@@ -1,0 +1,36 @@
+{
+ "phase": "M6-59-Q/Q5-baseline",
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "expected": {
+  "core_BF": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "counts_equal": true,
+ "G_H_I_J_K_L_M_N_O_P_hashes_unchanged": true,
+ "hash_changes": [],
+ "frozen_hash_count": 238,
+ "shadow_policy_engine_v2_hash": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca",
+ "shadow_policy_engine_v2_hash_after": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca",
+ "shadow_policy_engine_v2_hash_matches_P": true,
+ "p3_registry_hash_before": "48eb690b18298659048dff12d68d932c0b82118d74422926e0c4e11cfec70c4d",
+ "p3_registry_hash_after": "48eb690b18298659048dff12d68d932c0b82118d74422926e0c4e11cfec70c4d",
+ "p3_registry_unchanged": true,
+ "p3_total": 94571,
+ "p3_decision_counts": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p3_decisions_unchanged": true,
+ "o3_diff_hash_before": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d",
+ "o3_diff_hash_after": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d",
+ "o3_diff_unchanged": true,
+ "no_production_changes": true,
+ "blocked_recovery": 0,
+ "pending_promotion": 0,
+ "quarantine_promotion": 0
+}

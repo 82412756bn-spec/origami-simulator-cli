@@ -1,0 +1,60 @@
+{
+ "phase": "M6-59-CB/CB10",
+ "bu_ledger": {
+  "accepted_entries": 0,
+  "pending_decisions": 11,
+  "ledger_empty": true,
+  "real_owner_decisions_written": 0,
+  "production_fixes_approved": 0
+ },
+ "gates": {
+  "oracle_gate": "CLOSED",
+  "production_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED",
+  "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+  "all_closed": true
+ },
+ "src_clean": true,
+ "G_to_CA_hashes_unchanged": true,
+ "frozen_evidence_files_unchanged": true,
+ "hash_changes_detected": [],
+ "frozen_changes_detected": [],
+ "baseline": {
+  "core_BF": 132437,
+  "pending": 72,
+  "quarantine": 68908,
+  "perf_149": {
+   "preserved": 149,
+   "total": 149
+  },
+  "r4_20": {
+   "preserved": 20,
+   "total": 20,
+   "noise": 8,
+   "noise_false_positive": 0
+  },
+  "v_unresolved_identity_count": 144,
+  "v_unresolved_all_preserved": true,
+  "topology_pending": 2,
+  "original_8_conflicts": 8,
+  "x_20_conflicts": 20,
+  "y_model_B_extra_4": 4,
+  "consistent_faces": 301
+ },
+ "p3": {
+  "total": 94571,
+  "decision_counts": {
+   "reject": 12534,
+   "review_required": 9198,
+   "quarantine": 72837,
+   "defer": 2
+  },
+  "unchanged": true
+ },
+ "hashes": {
+  "v2_hash_unchanged": true,
+  "p3_hash_unchanged": true,
+  "o3_diff_hash_unchanged": true
+ },
+ "ca10_baseline_consistent": true,
+ "conclusion": "G–CA 冻结未变；BU ledger 空、D01–D11 pending、oracle/production gate closed、src clean；基线数值保持不变。"
+}

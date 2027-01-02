@@ -1,0 +1,157 @@
+{
+ "phase": "M6-59-CB/invariants",
+ "total": 18,
+ "passed": 18,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G-CA hashes unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "frozen evidence unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "BU ledger empty/11 pending",
+   "pass": true,
+   "detail": {
+    "accepted_entries": 0,
+    "pending_decisions": 11,
+    "ledger_empty": true,
+    "real_owner_decisions_written": 0,
+    "production_fixes_approved": 0
+   }
+  },
+  {
+   "name": "oracle/production gate closed",
+   "pass": true,
+   "detail": {
+    "oracle_gate": "CLOSED",
+    "production_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED",
+    "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+    "all_closed": true
+   }
+  },
+  {
+   "name": "all CB9 checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "all CB8 fixtures pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CB7 all gates closed",
+   "pass": true,
+   "detail": [
+    [
+     "GATE_POLICY_SEMANTICS_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_REJECTED_AUDIT_CONTRACT_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_IDENTITY_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_SIGNATURE_AND_KEY_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_AUTHORIZATION_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_EXTERNAL_IMPORT_TRUST_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_DURABLE_PERSISTENCE_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_RECOVERY_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_AUDIT_OPERATIONS_READY",
+     "CLOSED"
+    ],
+    [
+     "GATE_OWNER_DECISION_INTAKE_READY",
+     "CLOSED"
+    ]
+   ]
+  },
+  {
+   "name": "CB3 R1 unapproved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CB4 mock only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CB6 not executed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "15/15",
+    "property": "13/13"
+   }
+  }
+ ]
+}

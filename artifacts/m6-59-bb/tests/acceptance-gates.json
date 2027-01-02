@@ -1,0 +1,101 @@
+{
+ "phase": "M6-59-BB",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "SURVIVOR_Z_INDEPENDENT_TRACEABLE_PROVENANCE_86_OF_86",
+  "PHASE_PAIRS_29_ENDPOINT_INTERSECTION_53_INTERSECTION_INTERSECTION_4_INTERSECTION_ENDPOINT",
+  "SURVIVOR_ENDPOINT_NON_TARGET_LINE_26_OF_29",
+  "DISTINCT_CREATION_IDENTITIES_86_OF_86_NO_SEMANTIC_WINNER_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BB1 provenance 86/86 both found; target replay matches AF2",
+   "pass": true,
+   "detail": {
+    "missing": 0,
+    "mismatch": 0
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BB2 distinct node ids/creation seq all86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G3",
+   "criterion": "BB2 phase pairs 29 line_endpoint->intersection /53 intersection->intersection /4 intersection->line_endpoint",
+   "pass": true,
+   "detail": {
+    "line_endpoint->intersection": 29,
+    "intersection->intersection": 53,
+    "intersection->line_endpoint": 4
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BB2 26/29 line-endpoint survivors from non-target source line; z equal target 80/86",
+   "pass": true,
+   "detail": {
+    "nonTarget": 26,
+    "zEq": 80
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BB2 source line sets differ40; same46; survivor earlier62/z earlier24",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G6",
+   "criterion": "BB2 final P roles: survivor33/z42, both22 sameP0, unique P overlap2",
+   "pass": true,
+   "detail": {
+    "sp": 33,
+    "zp": 42,
+    "both": 22,
+    "same": 0
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BB4 boundary no semantic winner/no fix",
+   "pass": true,
+   "detail": "SURVIVOR_Z_INDEPENDENT_TRACEABLE_PROVENANCE_86_OF_86_DISTINCT_CREATION_IDENTITIES_NO_SEMANTIC_WINNER_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "BB5 next work provenance-aware policy contract, semantic adjudication, no production change",
+   "pass": true,
+   "detail": [
+    "explicit provenance-aware representative policy contract if any",
+    "semantic adjudication of endpoint vs intersection identities",
+    "no production change without policy and full downstream candidate validation"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "BB6 regression + G..BA frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

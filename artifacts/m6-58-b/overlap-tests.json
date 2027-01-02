@@ -1,0 +1,515 @@
+{
+ "phase": "M6-58-B",
+ "criteria": {
+  "TRUE_REL": 0.0001,
+  "DEG_REL": 0.00001,
+  "proper_crossing_definition": "strict interior-interior segment crossing with intersection-to-endpoint distance > eps and sin(angle) > 1e-3",
+  "note": "area from exact convex clip; sampling is a cross-check only"
+ },
+ "pairs": {
+  "71_112": {
+   "faceA": 71,
+   "faceB": 112,
+   "convexA": true,
+   "convexB": true,
+   "areaA": 524.6498860000065,
+   "areaB": 189.4684553320949,
+   "minArea": 189.4684553320949,
+   "clip_supported": true,
+   "intersection_polygon": [
+    [
+     245.72235424362233,
+     257.40820898964114
+    ],
+    [
+     245.72214518596292,
+     257.4082089900538
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ]
+   ],
+   "intersection_area": 0.0010157066353713162,
+   "ratio_to_min_area": 0.000005360821850745628,
+   "sensitivity_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 1,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "ambiguous"
+    },
+    "0.001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 5,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "degenerate-contact"
+    },
+    "0.01": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 5,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "degenerate-contact"
+    },
+    "0.1": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 5,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "degenerate-contact"
+    }
+   },
+   "sampling_cross_check": {
+    "N256": {
+     "N": 256,
+     "bbox": [
+      245.72214518596292,
+      245.72277233870665,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 11051,
+     "ratio": 0.1686248779296875,
+     "approx_area": 0.0010276072903865245
+    },
+    "N512": {
+     "N": 512,
+     "bbox": [
+      245.72214518596292,
+      245.72277233870665,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 43947,
+     "ratio": 0.16764450073242188,
+     "approx_area": 0.0010216328293959052
+    }
+   }
+  },
+  "71_113": {
+   "faceA": 71,
+   "faceB": 113,
+   "convexA": true,
+   "convexB": true,
+   "areaA": 524.6498860000065,
+   "areaB": 1801.3386600840277,
+   "minArea": 524.6498860000065,
+   "clip_supported": true,
+   "intersection_polygon": [
+    [
+     245.72214518596292,
+     257.4082089900538
+    ],
+    [
+     245.72214518596292,
+     257.4082089900538
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ]
+   ],
+   "intersection_area": 0,
+   "ratio_to_min_area": 0,
+   "sensitivity_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 9.716999999999985,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [],
+     "classification": "no-overlap"
+    },
+    "0.001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 9.716999999999985,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [],
+     "classification": "no-overlap"
+    },
+    "0.01": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 9.716999999999985,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [],
+     "classification": "no-overlap"
+    },
+    "0.1": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 9.716999999999985,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [],
+     "classification": "no-overlap"
+    }
+   },
+   "sampling_cross_check": {
+    "N256": {
+     "N": 256,
+     "bbox": [
+      245.72214518596292,
+      245.72277233870665,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 0,
+     "ratio": 0,
+     "approx_area": 0
+    },
+    "N512": {
+     "N": 512,
+     "bbox": [
+      245.72214518596292,
+      245.72277233870665,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 0,
+     "ratio": 0,
+     "approx_area": 0
+    }
+   }
+  },
+  "112_113": {
+   "faceA": 112,
+   "faceB": 113,
+   "convexA": true,
+   "convexB": true,
+   "areaA": 189.4684553320949,
+   "areaB": 1801.3386600840277,
+   "minArea": 189.4684553320949,
+   "clip_supported": true,
+   "intersection_polygon": [
+    [
+     245.72214518596292,
+     257.4082089900538
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     234.17085850819936,
+     247.68962538983845
+    ],
+    [
+     234.17085850819936,
+     247.68962538983845
+    ],
+    [
+     224.4687714435147,
+     259.2362950149067
+    ],
+    [
+     243.9689688077002,
+     259.23805110553735
+    ]
+   ],
+   "intersection_area": 187.80237191576816,
+   "ratio_to_min_area": 0.9912065392974969,
+   "sensitivity_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 11.5519139390544,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 1,
+     "raw_proper_crossing_points": [
+      [
+       243.9689688077002,
+       259.23805110553735
+      ],
+      [
+       224.4687714435147,
+       259.2362950149067
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 7,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 11.5519139390544,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       243.9689688077002,
+       259.23805110553735
+      ],
+      [
+       224.4687714435147,
+       259.2362950149067
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 2,
+     "endpoint_touches": 7,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 11.5519139390544,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       243.9689688077002,
+       259.23805110553735
+      ],
+      [
+       224.4687714435147,
+       259.2362950149067
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 1,
+     "endpoint_touches": 8,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 11.5519139390544,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       243.9689688077002,
+       259.23805110553735
+      ],
+      [
+       224.4687714435147,
+       259.2362950149067
+      ]
+     ],
+     "classification": "true-overlap"
+    }
+   },
+   "sampling_cross_check": {
+    "N256": {
+     "N": 256,
+     "bbox": [
+      224.45827556659742,
+      245.72277233870665,
+      247.68962538983845,
+      259.23820899960396
+     ],
+     "hits": 50126,
+     "ratio": 0.764862060546875,
+     "approx_area": 187.8308619963841
+    },
+    "N512": {
+     "N": 512,
+     "bbox": [
+      224.45827556659742,
+      245.72277233870665,
+      247.68962538983845,
+      259.23820899960396
+     ],
+     "hits": 200509,
+     "ratio": 0.7648811340332031,
+     "approx_area": 187.8355459643348
+    }
+   }
+  },
+  "71_46": {
+   "faceA": 71,
+   "faceB": 46,
+   "convexA": true,
+   "convexB": true,
+   "areaA": 524.6498860000065,
+   "areaB": 1129.447334999997,
+   "minArea": 524.6498860000065,
+   "clip_supported": true,
+   "intersection_polygon": [
+    [
+     245.72235424362233,
+     257.40820898964114
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     338.68277220962926,
+     247.69620881672196
+    ],
+    [
+     260.7561452191916,
+     257.40817931159023
+    ]
+   ],
+   "intersection_area": 524.6488702933675,
+   "ratio_to_min_area": 0.9999980640296203,
+   "sensitivity_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 1,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 92.96000000537865,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.001": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 7,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 92.96000000537865,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.01": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 7,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 92.96000000537865,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "true-overlap"
+    },
+    "0.1": {
+     "raw_proper_crossings": 1,
+     "proper_crossings": 0,
+     "endpoint_touches": 7,
+     "collinear_overlaps": 1,
+     "collinear_overlap_max_len": 92.96000000537865,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ],
+     "classification": "true-overlap"
+    }
+   },
+   "sampling_cross_check": {
+    "N256": {
+     "N": 256,
+     "bbox": [
+      245.7222755038868,
+      338.68277220962926,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 38078,
+     "ratio": 0.581024169921875,
+     "approx_area": 524.8374736388317
+    },
+    "N512": {
+     "N": 512,
+     "bbox": [
+      245.7222755038868,
+      338.68277220962926,
+      247.69120901029262,
+      257.4082089900538
+     ],
+     "hits": 152328,
+     "ratio": 0.581085205078125,
+     "approx_area": 524.8926065211931
+    }
+   }
+  }
+ }
+}

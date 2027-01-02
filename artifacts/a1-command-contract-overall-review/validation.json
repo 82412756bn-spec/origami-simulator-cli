@@ -1,0 +1,91 @@
+{
+ "phase": "A1-F/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "overall-consistency-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "cross-stage-conflict-report.md",
+   "exists": true
+  },
+  {
+   "file": "state-and-error-review.md",
+   "exists": true
+  },
+  {
+   "file": "owner-decision-traceability.json",
+   "exists": true
+  },
+  {
+   "file": "final-adr-candidate.md",
+   "exists": true
+  },
+  {
+   "file": "review-decision.md",
+   "exists": true
+  }
+ ],
+ "consistency": {
+  "rows": 13,
+  "all_statuses_present": true,
+  "fatal_contradictions_zero": true,
+  "conflict_supersessions_count": 2,
+  "decision_boundary_consistent": true
+ },
+ "state_matrix_review": {
+  "matrix_total_63": true,
+  "counts_match_a1e_counts": true,
+  "transport_ok_completed_failed_valid": true,
+  "transport_ok_not_started_ok_invalid": true,
+  "transport_ok_timed_out_ok_invalid": true,
+  "transport_error_not_started_failed_valid": true,
+  "transport_unknown_completed_ok_invalid": true,
+  "transport_error_completed_is_conditional": true,
+  "sample_rows_verified": true,
+  "conditions_present": true
+ },
+ "partial_error_review": {
+  "revised_rule_recorded": true,
+  "generic_warning_rejected": true,
+  "primary_failure_rule": true,
+  "conflict_report_has_cf01": true
+ },
+ "artifact_review": {
+  "required_optional_condition": true,
+  "per_command_contract_condition": true,
+  "artifact_identity_access_integrity": true
+ },
+ "owner_decisions": {
+  "total_open": 21,
+  "expected_21": true,
+  "all_open": true,
+  "preserved_14_match": true,
+  "added_7": true,
+  "no_closed": true
+ },
+ "protocol": {
+  "cli_commands_49": true,
+  "rest_routes_12": true,
+  "mcp_tools_10": true,
+  "ws_fold_stream": true,
+  "known_rest_gap_present": true,
+  "legacy_behavior_preservation": true
+ },
+ "decision": {
+  "review_decision_pass_with_conditions": true,
+  "not_owner_approval_not_freeze_not_implementation": true,
+  "final_adr_distinguishes_sections": true
+ },
+ "boundary": {
+  "a1_unchanged": true,
+  "a1c_unchanged": true,
+  "a1d_unchanged": true,
+  "a1e_unchanged": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

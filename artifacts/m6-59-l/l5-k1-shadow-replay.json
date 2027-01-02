@@ -1,0 +1,14 @@
+{
+ "phase": "M6-59-L/L5-K1",
+ "total": 16308,
+ "by_conclusion": {
+  "provably_irrelevant": 1082,
+  "semantics_unresolved": 15226
+ },
+ "verified_provably_irrelevant": 1082,
+ "verified_semantics_unresolved": 15226,
+ "failures": [],
+ "keeps_original_j3_risk_impact": true,
+ "note": "K1 triple-level conclusions are NOT constraint-level decisions; no automatic promotion",
+ "all_verified": true
+}

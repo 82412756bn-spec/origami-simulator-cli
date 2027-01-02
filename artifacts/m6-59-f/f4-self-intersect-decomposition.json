@@ -1,0 +1,394 @@
+{
+ "phase": "M6-59-F/F4",
+ "pairs": [
+  {
+   "file": "Origami_MoosersTrainRigid-Gardner.fold",
+   "pair": [
+    28,
+    312
+   ],
+   "face_health": {
+    "a": {
+     "validity": "self-intersecting",
+     "area": 10470.813171865302,
+     "unfolded_area": 20000,
+     "self_intersections": [
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    "b": {
+     "validity": "valid",
+     "area": 1527.074414578252,
+     "unfolded_area": 2187.5,
+     "self_intersections": []
+    }
+   },
+   "decA": {
+    "ok": true,
+    "crossing_point": [
+     135.00867439187383,
+     1722.8245386024041
+    ],
+    "crossing_edges": [
+     0,
+     4
+    ],
+    "original_area": 10470.813171865302,
+    "parts": [
+     {
+      "part": 0,
+      "simple": true,
+      "area": 10856.929023955789,
+      "nverts": 5,
+      "original_vertex_indices": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "part": 1,
+      "simple": true,
+      "area": 386.115852090501,
+      "nverts": 3,
+      "original_vertex_indices": [
+       5,
+       0
+      ]
+     }
+    ],
+    "sum_part_areas": 11243.04487604629,
+    "area_union_check": {
+     "sum_minus_original": 772.2317041809874
+    }
+   },
+   "decB": {
+    "ok": true,
+    "crossing_point": null,
+    "crossing_edges": null,
+    "original_area": 1527.074414578252,
+    "parts": [
+     {
+      "part": 0,
+      "simple": true,
+      "area": 1527.074414578252,
+      "nverts": 4,
+      "original_vertex_indices": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "sum_part_areas": 1527.074414578252,
+    "area_union_check": {
+     "sum_minus_original": 0
+    }
+   },
+   "checks": {
+    "self_part_overlap_A": {
+     "area": 0,
+     "pairs": [
+      {
+       "i": 0,
+       "j": 1,
+       "inter_area": 0,
+       "relation": "boundary-touch"
+      }
+     ]
+    },
+    "self_part_overlap_B": {
+     "area": 0,
+     "pairs": []
+    },
+    "part_pair_intersections": [
+     {
+      "partA": 0,
+      "partB": 0,
+      "relation": "positive-area-overlap",
+      "proof": "exact",
+      "inter_area": 413.49130663924734,
+      "ratio": 0.2707735148279893
+     },
+     {
+      "partA": 1,
+      "partB": 0,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     }
+    ],
+    "decomposed_total_overlap_area": 413.49130663924734,
+    "decomposed_ratio_to_min_original_area": 0.2707735148279893,
+    "part_pairs_with_overlap": [
+     "0:0"
+    ],
+    "original_vertex_coverage_A": {
+     "total": 6,
+     "covered": 6,
+     "missing": []
+    },
+    "original_vertex_coverage_B": {
+     "total": 4,
+     "covered": 4,
+     "missing": []
+    },
+    "area_sum_consistency": {
+     "A": {
+      "original": 10470.813171865302,
+      "sum_parts": 11243.04487604629,
+      "rel_diff": 0.0737508817611173,
+      "consistent_lt_0_25": true
+     },
+     "B": {
+      "original": 1527.074414578252,
+      "sum_parts": 1527.074414578252,
+      "rel_diff": 0,
+      "consistent_lt_0_25": true
+     }
+    },
+    "part_pair_count": 2,
+    "part_pairs_with_overlap_count": 1,
+    "single_overlap_part_pair": true,
+    "exf_references": {
+     "faceA_refs": 430,
+     "faceB_refs": 72,
+     "both_pair_refs_constraints": 3
+    },
+    "decomposed_ratio": 0.2707735148279893
+   },
+   "verdict": {
+    "parts_simple": true,
+    "all_original_vertices_covered": true,
+    "single_overlap_part_pair": true,
+    "self_part_overlap_zero_or_known": true,
+    "area_sum_consistent": true,
+    "topological_semantics_established": true,
+    "eligible_for_future_V_design": true,
+    "note": "decomposition exact evidence recovered; entry to V requires explicit policy for self-intersecting face decomposition/mapping; not changed in F"
+   }
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    94,
+    121
+   ],
+   "face_health": {
+    "a": {
+     "validity": "self-intersecting",
+     "area": 204110.56118625402,
+     "unfolded_area": 203566.7948367875,
+     "self_intersections": [
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    "b": {
+     "validity": "self-intersecting",
+     "area": 3888.9884319379926,
+     "unfolded_area": 66911.25487802364,
+     "self_intersections": [
+      [
+       0,
+       5
+      ]
+     ]
+    }
+   },
+   "decA": {
+    "ok": true,
+    "crossing_point": [
+     8868.334117267383,
+     9432.682385278436
+    ],
+    "crossing_edges": [
+     0,
+     2
+    ],
+    "original_area": 204110.56118625402,
+    "parts": [
+     {
+      "part": 0,
+      "simple": true,
+      "area": 204110.58000177145,
+      "nverts": 3,
+      "original_vertex_indices": [
+       1,
+       2
+      ]
+     },
+     {
+      "part": 1,
+      "simple": true,
+      "area": 0.018815524876117706,
+      "nverts": 3,
+      "original_vertex_indices": [
+       3,
+       0
+      ]
+     }
+    ],
+    "sum_part_areas": 204110.59881729633,
+    "area_union_check": {
+     "sum_minus_original": 0.037631042301654816
+    }
+   },
+   "decB": {
+    "ok": true,
+    "crossing_point": [
+     8455.540520986273,
+     8662.938948326815
+    ],
+    "crossing_edges": [
+     0,
+     5
+    ],
+    "original_area": 3888.9884319379926,
+    "parts": [
+     {
+      "part": 0,
+      "simple": true,
+      "area": 24234.637999221683,
+      "nverts": 6,
+      "original_vertex_indices": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "part": 1,
+      "simple": true,
+      "area": 20345.64956728369,
+      "nverts": 3,
+      "original_vertex_indices": [
+       6,
+       0
+      ]
+     }
+    ],
+    "sum_part_areas": 44580.28756650537,
+    "area_union_check": {
+     "sum_minus_original": 40691.29913456738
+    }
+   },
+   "checks": {
+    "self_part_overlap_A": {
+     "area": 0,
+     "pairs": [
+      {
+       "i": 0,
+       "j": 1,
+       "inter_area": 0,
+       "relation": "boundary-touch"
+      }
+     ]
+    },
+    "self_part_overlap_B": {
+     "area": 0,
+     "pairs": [
+      {
+       "i": 0,
+       "j": 1,
+       "inter_area": 0,
+       "relation": "boundary-touch"
+      }
+     ]
+    },
+    "part_pair_intersections": [
+     {
+      "partA": 0,
+      "partB": 0,
+      "relation": "positive-area-overlap",
+      "proof": "exact",
+      "inter_area": 2365.062665335834,
+      "ratio": 0.09759017920596917
+     },
+     {
+      "partA": 0,
+      "partB": 1,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     },
+     {
+      "partA": 1,
+      "partB": 0,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     },
+     {
+      "partA": 1,
+      "partB": 1,
+      "relation": "disjoint",
+      "proof": "exact",
+      "inter_area": 0,
+      "ratio": 0
+     }
+    ],
+    "decomposed_total_overlap_area": 2365.062665335834,
+    "decomposed_ratio_to_min_original_area": 0.608143404570956,
+    "part_pairs_with_overlap": [
+     "0:0"
+    ],
+    "original_vertex_coverage_A": {
+     "total": 4,
+     "covered": 4,
+     "missing": []
+    },
+    "original_vertex_coverage_B": {
+     "total": 7,
+     "covered": 7,
+     "missing": []
+    },
+    "area_sum_consistency": {
+     "A": {
+      "original": 204110.56118625402,
+      "sum_parts": 204110.59881729633,
+      "rel_diff": 1.8436597343591598e-7,
+      "consistent_lt_0_25": true
+     },
+     "B": {
+      "original": 3888.9884319379926,
+      "sum_parts": 44580.28756650537,
+      "rel_diff": 10.463209095813577,
+      "consistent_lt_0_25": false
+     }
+    },
+    "part_pair_count": 4,
+    "part_pairs_with_overlap_count": 1,
+    "single_overlap_part_pair": true,
+    "exf_references": {
+     "faceA_refs": 233,
+     "faceB_refs": 356,
+     "both_pair_refs_constraints": 4
+    },
+    "decomposed_ratio": 0.608143404570956
+   },
+   "verdict": {
+    "parts_simple": true,
+    "all_original_vertices_covered": true,
+    "single_overlap_part_pair": true,
+    "self_part_overlap_zero_or_known": true,
+    "area_sum_consistent": false,
+    "topological_semantics_established": false,
+    "eligible_for_future_V_design": false,
+    "note": "decomposition exact evidence recovered; entry to V requires explicit policy for self-intersecting face decomposition/mapping; not changed in F"
+   }
+  }
+ ]
+}

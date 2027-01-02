@@ -1,0 +1,306 @@
+{
+ "phase": "M6-59-AE/unit",
+ "total": 20,
+ "passed": 20,
+ "tests": [
+  {
+   "name": "U1 point_comp formal non-transitivity",
+   "pass": true,
+   "detail": {
+    "points": {
+     "A": [
+      0,
+      0
+     ],
+     "B": [
+      2.7716114524150127e-8,
+      0
+     ],
+     "C": [
+      5.5432229048300254e-8,
+      0
+     ]
+    },
+    "eps": 3.079568280461125e-8,
+    "point_comp_AB": 0,
+    "point_comp_BC": 0,
+    "point_comp_AC": -1,
+    "transitivity_violated": true
+   }
+  },
+  {
+   "name": "U2 AVL insertion-order sensitivity confirmed",
+   "pass": true,
+   "detail": {
+    "A": {
+     "id": "A",
+     "c": [
+      0,
+      0
+     ]
+    },
+    "B": {
+     "id": "B",
+     "c": [
+      2.7716114524150127e-8,
+      0
+     ]
+    },
+    "C": {
+     "id": "C",
+     "c": [
+      5.5432229048300254e-8,
+      0
+     ]
+    },
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "order_A_B_C": {
+     "final_size": 2,
+     "final_items": [
+      "A",
+      "C"
+     ],
+     "steps": [
+      {
+       "insert": "A",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "B",
+       "merged_into": "A",
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": null,
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      }
+     ]
+    },
+    "order_B_A_C": {
+     "final_size": 1,
+     "final_items": [
+      "B"
+     ],
+     "steps": [
+      {
+       "insert": "B",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      },
+      {
+       "insert": "A",
+       "merged_into": "B",
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": "B",
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      }
+     ]
+    },
+    "order_A_C_B": {
+     "final_size": 2,
+     "final_items": [
+      "A",
+      "C"
+     ],
+     "steps": [
+      {
+       "insert": "A",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": null,
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      },
+      {
+       "insert": "B",
+       "merged_into": "A",
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "U3 final P no non-transitive triples",
+   "pass": true,
+   "detail": {
+    "point_count": 11333,
+    "pair_count": 0,
+    "non_transitive_triple_count": 0,
+    "samples": []
+   }
+  },
+  {
+   "name": "U4 raw candidates contain epsilon pairs and non-transitive triples",
+   "pass": true,
+   "detail": {
+    "pairs": 46318,
+    "triples": 75193
+   }
+  },
+  {
+   "name": "U5 final P vs raw candidate distinction explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 missing cell key 1260,1261,1262",
+   "pass": true,
+   "detail": {
+    "key": "1260,1261,1262",
+    "idx": 11156
+   }
+  },
+  {
+   "name": "U7 production absolute area 0, relative area positive",
+   "pass": true,
+   "detail": {
+    "rel": 3.2032219286010686e-11,
+    "abs": 0
+   }
+  },
+  {
+   "name": "U8 missing cell boundary SP 2562/2565/2563",
+   "pass": true,
+   "detail": [
+    2562,
+    2565,
+    2563
+   ]
+  },
+  {
+   "name": "U9 missing cell cause classification",
+   "pass": true,
+   "detail": "zero_area_by_catastrophic_cancellation_cell_dropped_by_independent_positive_area_filter"
+  },
+  {
+   "name": "U10 recovery yields 11157 cells",
+   "pass": true,
+   "detail": 11157
+  },
+  {
+   "name": "U11 recovery missing/extra 0",
+   "pass": true,
+   "detail": {
+    "missing": 0,
+    "extra": 0
+   }
+  },
+  {
+   "name": "U12 target cell recovered",
+   "pass": true,
+   "detail": {
+    "key": "1260,1261,1262",
+    "area": 3.2032219286010686e-11
+   }
+  },
+  {
+   "name": "U13 calibrated v2 incidence exact",
+   "pass": true,
+   "detail": {
+    "sp_se_structure": "exact_match",
+    "sf_union": "exact_match",
+    "cell_adjacency": "exact_match",
+    "face_boundary_signature": "exact_match"
+   }
+  },
+  {
+   "name": "U14 calibrated v2 conflict 8 / consistent 301",
+   "pass": true,
+   "detail": {
+    "c": [
+     1,
+     45,
+     46,
+     48,
+     58,
+     61,
+     64,
+     104
+    ],
+    "cons": 301
+   }
+  },
+  {
+   "name": "U15 independent topo contradiction 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U16 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "U18 G-AD frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 calibrated v2 cell count equals production",
+   "pass": true,
+   "detail": {
+    "cal": 11157,
+    "prod": 11157
+   }
+  }
+ ]
+}

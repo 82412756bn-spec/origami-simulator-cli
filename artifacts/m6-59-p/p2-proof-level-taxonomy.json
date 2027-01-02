@@ -1,0 +1,126 @@
+{
+ "phase": "M6-59-P/P2-proof",
+ "levels": [
+  {
+   "canonical": "exact",
+   "rank": 5,
+   "definition": "explicit exact geometry/structural proof"
+  },
+  {
+   "canonical": "structural",
+   "rank": 4,
+   "definition": "independent structural premise evidence"
+  },
+  {
+   "canonical": "sampling_or_ambiguous",
+   "rank": 3,
+   "definition": "sampling estimate or ambiguous geometry; not exact"
+  },
+  {
+   "canonical": "artifact_summary",
+   "rank": 2,
+   "definition": "artifact-level summary proof; no exact claim"
+  },
+  {
+   "canonical": "inconclusive",
+   "rank": 1,
+   "definition": "review/insufficient/inconclusive"
+  },
+  {
+   "canonical": "unknown",
+   "rank": 0,
+   "definition": "unknown proof level; fail-closed"
+  },
+  {
+   "canonical": "missing",
+   "rank": 0,
+   "definition": "missing proof; fail-closed"
+  },
+  {
+   "canonical": "unresolved_granularity",
+   "rank": 0,
+   "definition": "unresolved granularity (legacy ambiguous)"
+  }
+ ],
+ "allowed_conversions": [
+  "exact -> exact only when explicit exact evidence exists",
+  "artifact_summary cannot be promoted to exact",
+  "sampling_or_ambiguous cannot be promoted to exact",
+  "missing/unknown cannot be promoted",
+  "deleting evidence cannot increase rank"
+ ],
+ "legacy_mapping": {
+  "exact": {
+   "canonical": "exact",
+   "granularity": "exact",
+   "status": "mapped",
+   "basis": "explicit exact proof"
+  },
+  "structural": {
+   "canonical": "structural",
+   "granularity": "structural",
+   "status": "mapped",
+   "basis": "independent structural premise proof"
+  },
+  "sampling-estimate": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "sampling estimate only"
+  },
+  "sampling-or-ambiguous": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "reference sampling-or-ambiguous taxonomy"
+  },
+  "artifact-level": {
+   "canonical": "artifact_summary",
+   "granularity": "summary",
+   "status": "mapped",
+   "basis": "artifact-level summary proof (no exact claim)"
+  },
+  "artifact-level-or-exact-label": {
+   "canonical": "unresolved_granularity",
+   "granularity": "ambiguous",
+   "status": "unresolved",
+   "basis": "legacy label conflates artifact-level and exact; cannot safely map to exact"
+  },
+  "review-or-insufficient": {
+   "canonical": "inconclusive",
+   "granularity": "inconclusive",
+   "status": "mapped",
+   "basis": "review/insufficient proof level"
+  },
+  "inconclusive": {
+   "canonical": "inconclusive",
+   "granularity": "inconclusive",
+   "status": "mapped",
+   "basis": "inconclusive"
+  },
+  "unknown": {
+   "canonical": "unknown",
+   "granularity": "unknown",
+   "status": "unresolved",
+   "basis": "unknown proof level"
+  },
+  "sampling_or_ambiguous": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "canonical idempotent"
+  },
+  "artifact_summary": {
+   "canonical": "artifact_summary",
+   "granularity": "summary",
+   "status": "mapped",
+   "basis": "canonical idempotent"
+  },
+  "unresolved_granularity": {
+   "canonical": "unresolved_granularity",
+   "granularity": "ambiguous",
+   "status": "unresolved",
+   "basis": "canonical idempotent"
+  }
+ }
+}

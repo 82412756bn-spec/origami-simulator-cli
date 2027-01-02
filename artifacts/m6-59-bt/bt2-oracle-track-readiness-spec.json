@@ -1,0 +1,96 @@
+{
+ "phase": "M6-59-BT/BT2",
+ "oracle_readiness_matrix": {
+  "fixture_geometry_independence": {
+   "status": "AVAILABLE",
+   "evidence": "BR exact_x86, BS classification86, support/finite raw86/86",
+   "limits": "exact_x requires sweep support context not raw-L-only"
+  },
+  "provenance_manifest": {
+   "status": "AVAILABLE",
+   "evidence": "BS 49 leaf paths, unclassified0, missing source0",
+   "limits": "frozen execution/provenance/boundary fields remain evidence-only"
+  },
+  "adapter_contract_and_metamorphic_harness": {
+   "status": "PARTIAL",
+   "evidence": "BP C1-C7 harness; BR/BS C4 fixture-only contract; C5 metamorphic",
+   "limits": "C2/C3 require policy params; C7 unavailable; no policy acceptance standard"
+  },
+  "policy_semantics": {
+   "status": "MISSING",
+   "evidence": "BO 9 missing/3 partial; BN no Defox policy",
+   "limits": "cannot instantiate correctness labels"
+  },
+  "independent_expected_correctness_labels": {
+   "status": "MISSING",
+   "evidence": "BM NO_PROVEN_SEMANTIC_WINNER",
+   "limits": "no policy owner/oracle labels"
+  },
+  "topology_boundary_evidence": {
+   "status": "BLOCKED",
+   "evidence": "BJ/BK/BL topology equivalence not established; boundary correspondence closed V1; missing P signatures 2272/3456/6011/11764",
+   "limits": "cannot build topology/boundary oracle for unresolved components"
+  },
+  "downstream_semantic_acceptance": {
+   "status": "PARTIAL",
+   "evidence": "AS/AU/AV/AW/AX cell geometry/convex data; BF/BG/BH/BI incidence audit",
+   "limits": "policy must define accepted layers/thresholds/invariants"
+  },
+  "oracle_implementation_and_validation_protocol": {
+   "status": "MISSING",
+   "evidence": "no independent semantic oracle spec",
+   "limits": "all current fixture/adapters are descriptive"
+  },
+  "production_gate": {
+   "status": "BLOCKED",
+   "evidence": "policy + oracle + topology not ready",
+   "limits": "no production fix/change"
+  }
+ },
+ "readiness_status": {
+  "geometry_fixture_layer_ready": true,
+  "policy_layer_ready": false,
+  "expected_label_layer_ready": false,
+  "topology_layer_ready": false,
+  "semantic_oracle_ready": false,
+  "production_gate_ready": false
+ },
+ "oracle_build_phases": [
+  {
+   "phase": "O1",
+   "name": "Policy owner decision package accepted",
+   "status": "BLOCKED_POLICY_OWNER_DECISION_REQUIRED"
+  },
+  {
+   "phase": "O2",
+   "name": "Oracle specification from accepted policy",
+   "status": "NOT_STARTED_POLICY_DEPENDENT"
+  },
+  {
+   "phase": "O3",
+   "name": "Independent geometry fixture layer",
+   "status": "AVAILABLE_BR_BS_86_OF_86"
+  },
+  {
+   "phase": "O4",
+   "name": "Metamorphic/adapter conformance harness",
+   "status": "PARTIAL_BP_BS_HARNESS"
+  },
+  {
+   "phase": "O5",
+   "name": "Boundary/topology correspondence oracle",
+   "status": "BLOCKED_BL_BJ_BK_UNRESOLVED"
+  },
+  {
+   "phase": "O6",
+   "name": "Downstream semantic differential acceptance",
+   "status": "NOT_READY_POLICY_INVARIANTS_MISSING"
+  },
+  {
+   "phase": "O7",
+   "name": "Production gate",
+   "status": "CLOSED_NO_PRODUCTION_FIX_APPROVED"
+  }
+ ],
+ "boundary": "Current infrastructure is a policy-neutral fixture and metamorphic harness, not a semantic correctness oracle. No semantic oracle exists until policy decisions + expected labels + topology/downstream acceptance are defined."
+}

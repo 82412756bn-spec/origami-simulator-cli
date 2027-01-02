@@ -1,0 +1,68 @@
+{
+ "phase": "M6-59-M/M5-matrix",
+ "rows": [
+  {
+   "policy_id": "P2-ADM-01",
+   "candidate_decision": "admit_candidate",
+   "geometry_relation": "all pairs core_BF+BI, premise valid, FaceHealth valid, exact positive-area overlap, no ambiguous/eps_sensitive",
+   "facehealth_condition": "FaceHealth valid",
+   "proof_level": "exact",
+   "eps_requirement": "eps-stable or explicit eps-context",
+   "provenance_requirement": "complete decision provenance"
+  },
+  {
+   "policy_id": "P2-REJ-01",
+   "candidate_decision": "reject",
+   "geometry_relation": "constraint premise/structure invalid, independent of FaceHealth",
+   "facehealth_condition": null,
+   "proof_level": "exact/structural",
+   "eps_requirement": "n/a",
+   "provenance_requirement": "complete"
+  },
+  {
+   "policy_id": "P2-REJ-02",
+   "candidate_decision": "reject",
+   "geometry_relation": "exact geometry non-positive independent of FaceHealth (disjoint/boundary-touch/degenerate-contact without facehealth derivation)",
+   "facehealth_condition": "no FaceHealth-derived causal link",
+   "proof_level": "exact",
+   "eps_requirement": "explicit eps",
+   "provenance_requirement": "complete"
+  },
+  {
+   "policy_id": "P2-QUA-01",
+   "candidate_decision": "quarantine",
+   "geometry_relation": "FaceHealth invalid (self-intersect/sliver/zero-area/collapsed/folded-area-inconsistent), including when geometry relation ambiguous or derived",
+   "facehealth_condition": "FaceHealth invalid exact/health record",
+   "proof_level": "health-exact; geometry may be sampling-estimate",
+   "eps_requirement": "preserve eps context if geometry split by eps",
+   "provenance_requirement": "complete"
+  },
+  {
+   "policy_id": "P2-REV-01",
+   "candidate_decision": "review_required",
+   "geometry_relation": "geometry ambiguous/sampling-estimate while FaceHealth valid",
+   "facehealth_condition": null,
+   "proof_level": "sampling-estimate",
+   "eps_requirement": "store all eps classes",
+   "provenance_requirement": "complete"
+  },
+  {
+   "policy_id": "P2-REV-02",
+   "candidate_decision": "review_required",
+   "geometry_relation": "premise strict-inside",
+   "facehealth_condition": null,
+   "proof_level": "exact geometric measure but semantics undecided",
+   "eps_requirement": "explicit eps",
+   "provenance_requirement": "complete"
+  },
+  {
+   "policy_id": "P2-DEF-01",
+   "candidate_decision": "defer",
+   "geometry_relation": "V_topology_pending",
+   "facehealth_condition": null,
+   "proof_level": "evidence-level",
+   "eps_requirement": "n/a",
+   "provenance_requirement": "complete"
+  }
+ ]
+}

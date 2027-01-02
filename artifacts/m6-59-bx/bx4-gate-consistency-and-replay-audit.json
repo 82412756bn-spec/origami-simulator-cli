@@ -1,0 +1,43 @@
+{
+ "phase": "M6-59-BX/BX4",
+ "gate_consistency": {
+  "complete_fixture_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "after_d04_v2_gate": {
+   "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [
+    "D06",
+    "D07",
+    "D09"
+   ]
+  },
+  "after_all_reapprove_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "shared_dependency_reapprove_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "production_gate_never_auto_opens": true,
+  "replay_equals_state_complete": true,
+  "replay_equals_state_after_reapprove": true,
+  "tampered_ledger_invalid": true,
+  "stale_state_derived_from_replay": true
+ },
+ "conclusions": "V2.1 lifecycle gate state uses replayLedger state only; stale dependencies, transitive staleness, version-pinned reapprovals, shared dependencies and repeated supersessions all propagate and gate closes/reopens deterministically."
+}

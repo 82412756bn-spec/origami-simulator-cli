@@ -1,0 +1,558 @@
+{
+ "phase": "M6-59-AA/AA4",
+ "incidence_graphs": [
+  "geometric_incidence_graph",
+  "topological_boundary_graph(unresolved_identity)",
+  "cell_adjacency_graph",
+  "face_boundary_incidence_graph"
+ ],
+ "comparison": {
+  "sp_se_comparison": {
+   "independent_geometric_segments": 22469,
+   "production_sp": 22489,
+   "common_keys": 22465,
+   "missing_from_independent": 24,
+   "extra_in_independent": 4,
+   "missing_sample": [
+    "223-300",
+    "225-243",
+    "377-382",
+    "545-548",
+    "802-848",
+    "2175-2275",
+    "2873-3010",
+    "2912-3712",
+    "3471-3500",
+    "5897-6358"
+   ],
+   "extra_sample": [
+    "10960-11007",
+    "11006-11080",
+    "11006-11078",
+    "10962-11007"
+   ],
+   "se_line_sets": {
+    "exact": 22465,
+    "partial": 0,
+    "mismatch": 0,
+    "mismatch_samples": []
+   },
+   "sf_union": {
+    "exact": 22465,
+    "mismatch": 0,
+    "mismatch_samples": []
+   }
+  },
+  "cell_adjacency_comparison": {
+   "independent_cells": 11136,
+   "production_cells": 11157,
+   "matched_cell_vertex_keys": 11114,
+   "exact_boundary_segment_sets": 11112,
+   "mismatched_boundary_segment_sets": 2,
+   "mismatch_samples": [
+    {
+     "cellKey": "10962,11006,11007,11080,11101,11163,11164,11166",
+     "indSegKeys": [
+      "10962-11007",
+      "10962-11163",
+      "11006-11007",
+      "11006-11080",
+      "11080-11101",
+      "11101-11166",
+      "11163-11164",
+      "11164-11166"
+     ],
+     "prodSegKeys": [
+      "10962-11006",
+      "10962-11163",
+      "11006-11007",
+      "11007-11080",
+      "11080-11101",
+      "11101-11166",
+      "11163-11164",
+      "11164-11166"
+     ]
+    },
+    {
+     "cellKey": "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078",
+     "indSegKeys": [
+      "10945-10946",
+      "10945-10953",
+      "10946-11063",
+      "10952-10953",
+      "10952-10960",
+      "10960-11007",
+      "11006-11007",
+      "11006-11078",
+      "11063-11075",
+      "11075-11078"
+     ],
+     "prodSegKeys": [
+      "10945-10946",
+      "10945-10953",
+      "10946-11063",
+      "10952-10953",
+      "10952-10960",
+      "10960-11006",
+      "11006-11007",
+      "11007-11078",
+      "11063-11075",
+      "11075-11078"
+     ]
+    }
+   ]
+  },
+  "face_boundary_comparison": {
+   "faces": 309,
+   "exact": 272,
+   "mismatch": 37,
+   "mismatch_samples": [
+    {
+     "face": 14,
+     "indCount": 50,
+     "prodCount": 51,
+     "missing_from_ind": [
+      "2912-3712"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 20,
+     "indCount": 140,
+     "prodCount": 141,
+     "missing_from_ind": [
+      "11296-11310"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 23,
+     "indCount": 187,
+     "prodCount": 188,
+     "missing_from_ind": [
+      "9994-10158"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 24,
+     "indCount": 93,
+     "prodCount": 94,
+     "missing_from_ind": [
+      "223-300"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 25,
+     "indCount": 98,
+     "prodCount": 99,
+     "missing_from_ind": [
+      "377-382"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 28,
+     "indCount": 131,
+     "prodCount": 132,
+     "missing_from_ind": [
+      "10887-10956",
+      "10960-11006",
+      "11007-11080"
+     ],
+     "extra_in_ind": [
+      "10960-11007",
+      "11006-11080"
+     ]
+    },
+    {
+     "face": 34,
+     "indCount": 140,
+     "prodCount": 140,
+     "missing_from_ind": [
+      "10962-11006",
+      "11007-11078"
+     ],
+     "extra_in_ind": [
+      "10962-11007",
+      "11006-11078"
+     ]
+    },
+    {
+     "face": 35,
+     "indCount": 213,
+     "prodCount": 214,
+     "missing_from_ind": [
+      "9994-10158"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 36,
+     "indCount": 86,
+     "prodCount": 87,
+     "missing_from_ind": [
+      "223-300"
+     ],
+     "extra_in_ind": []
+    },
+    {
+     "face": 37,
+     "indCount": 303,
+     "prodCount": 304,
+     "missing_from_ind": [
+      "10887-10956",
+      "10960-11006",
+      "11007-11080"
+     ],
+     "extra_in_ind": [
+      "10960-11007",
+      "11006-11080"
+     ]
+    }
+   ]
+  },
+  "incidence_summary": {
+   "vertex_count": 11333,
+   "leaf_segments": 22520,
+   "geometric_segments": 22469,
+   "cells": 11136,
+   "vertex_to_segment_entries": 44938,
+   "segment_to_face_entries": 44193,
+   "segment_to_cell_entries": 44894
+  },
+  "classifications": {
+   "sp_se_structure": "partial_match",
+   "sf_union": "exact_match",
+   "cell_adjacency": "partial_match",
+   "face_boundary_signature": "partial_match"
+  }
+ },
+ "micro_segment_incidence": [
+  {
+   "seg": 3455,
+   "key": "1705-1744",
+   "present_in_independent": true,
+   "gs_id": 2624,
+   "independent_source_lines": [
+    76,
+    77
+   ],
+   "production_source_lines": [
+    76,
+    77
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    1,
+    26,
+    58
+   ],
+   "production_faces": [
+    1,
+    26,
+    58
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 3958,
+   "key": "1959-1961",
+   "present_in_independent": true,
+   "gs_id": 769,
+   "independent_source_lines": [
+    26,
+    35
+   ],
+   "production_source_lines": [
+    26,
+    35
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    8,
+    47,
+    57
+   ],
+   "production_faces": [
+    8,
+    47,
+    57
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 3959,
+   "key": "1960-1961",
+   "present_in_independent": true,
+   "gs_id": 0,
+   "independent_source_lines": [
+    0,
+    31,
+    37
+   ],
+   "production_source_lines": [
+    0,
+    31,
+    37
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    15,
+    29,
+    51,
+    55,
+    57
+   ],
+   "production_faces": [
+    15,
+    29,
+    51,
+    55,
+    57
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 5842,
+   "key": "2907-2908",
+   "present_in_independent": true,
+   "gs_id": 2819,
+   "independent_source_lines": [
+    85,
+    86
+   ],
+   "production_source_lines": [
+    85,
+    86
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    0,
+    14,
+    32,
+    63
+   ],
+   "production_faces": [
+    0,
+    14,
+    32,
+    63
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 8645,
+   "key": "4312-4313",
+   "present_in_independent": true,
+   "gs_id": 5154,
+   "independent_source_lines": [
+    188,
+    206
+   ],
+   "production_source_lines": [
+    188,
+    206
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    29,
+    34,
+    39,
+    93
+   ],
+   "production_faces": [
+    29,
+    34,
+    39,
+    93
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 17403,
+   "key": "8711-8712",
+   "present_in_independent": true,
+   "gs_id": 1963,
+   "independent_source_lines": [
+    56,
+    58,
+    60,
+    62,
+    154,
+    160
+   ],
+   "production_source_lines": [
+    56,
+    58,
+    60,
+    62,
+    154,
+    160
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    24,
+    27,
+    36,
+    40,
+    45,
+    46,
+    61,
+    64
+   ],
+   "production_faces": [
+    24,
+    27,
+    36,
+    40,
+    45,
+    46,
+    61,
+    64
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 21897,
+   "key": "11006-11007",
+   "present_in_independent": true,
+   "gs_id": 4735,
+   "independent_source_lines": [
+    174,
+    214
+   ],
+   "production_source_lines": [
+    174,
+    214
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    28,
+    34,
+    37,
+    101
+   ],
+   "production_faces": [
+    28,
+    34,
+    37,
+    101
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 22217,
+   "key": "11174-11175",
+   "present_in_independent": true,
+   "gs_id": 3273,
+   "independent_source_lines": [
+    129,
+    250
+   ],
+   "production_source_lines": [
+    129,
+    250
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    26,
+    102,
+    104
+   ],
+   "production_faces": [
+    26,
+    102,
+    104
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 22224,
+   "key": "11180-11181",
+   "present_in_independent": true,
+   "gs_id": 2679,
+   "independent_source_lines": [
+    77,
+    78
+   ],
+   "production_source_lines": [
+    77,
+    78
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    1,
+    7,
+    48,
+    58
+   ],
+   "production_faces": [
+    1,
+    7,
+    48,
+    58
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 22225,
+   "key": "11181-11182",
+   "present_in_independent": true,
+   "gs_id": 2511,
+   "independent_source_lines": [
+    73,
+    77,
+    78
+   ],
+   "production_source_lines": [
+    73,
+    77,
+    78
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    1,
+    7,
+    48,
+    58
+   ],
+   "production_faces": [
+    1,
+    7,
+    48,
+    58
+   ],
+   "faces_exact": true
+  },
+  {
+   "seg": 22459,
+   "key": "11308-11309",
+   "present_in_independent": true,
+   "gs_id": 110,
+   "independent_source_lines": [
+    2,
+    3
+   ],
+   "production_source_lines": [
+    2,
+    3
+   ],
+   "source_lines_exact": true,
+   "independent_faces": [
+    1,
+    7
+   ],
+   "production_faces": [
+    1,
+    7
+   ],
+   "faces_exact": true
+  }
+ ],
+ "all_micro_source_lines_exact": true,
+ "all_micro_faces_exact": true,
+ "union_equality_not_used_as_full_incidence_equality": true,
+ "conclusion": "Independent incidence reconstruction matches production for the majority of segments/cells/faces but is partial: SP missing/extra and some cell boundaries differ due epsilon/snap reconstruction; micro 11 source-line and face sets are exact."
+}

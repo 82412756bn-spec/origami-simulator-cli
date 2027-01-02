@@ -1,0 +1,26 @@
+{
+ "phase": "M6-59-BT/BT4",
+ "gates": {
+  "policy_owner_decision_gate": "OPEN_REQUIRES_OWNER_DECISION",
+  "semantic_oracle_construction_gate": "CLOSED_PENDING_POLICY_AND_LABELS",
+  "topology_equivalence_gate": "CLOSED_UNRESOLVED_V1",
+  "production_change_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED"
+ },
+ "prerequisites_to_open_oracle_track": [
+  "policy owner decisions D01-D11",
+  "accepted equivalence/grouping/representative/tie-break contract",
+  "expected correctness labels/oracle rule from policy owner",
+  "defined downstream invariant acceptance and ambiguity policy",
+  "topology/boundary proof or explicit unresolved exclusions",
+  "oracle implementation + validation plan + governance/versioning"
+ ],
+ "what_engineering_cannot_decide": [
+  "which equivalence semantics is correct",
+  "representative/winner policy choice",
+  "acceptable downstream thresholds/invariants",
+  "policy ownership/approval authority"
+ ],
+ "policy_owner_decision_status": "PENDING",
+ "oracle_track_status": "NOT_READY_FOR_CONSTRUCTION",
+ "approval_status": "POLICY_OWNER_DECISION_PACKAGE_READY_SEMANTIC_ORACLE_NOT_READY_NO_PRODUCTION_FIX_APPROVED"
+}

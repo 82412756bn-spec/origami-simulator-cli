@@ -1,0 +1,63 @@
+{
+ "phase": "M6-59-AH/AH3",
+ "evidence_levels": {
+  "E1_same_endpoint_token": {
+   "evidence": "identical E:line:side token",
+   "sufficient_for_identity": true,
+   "sufficient_for_merge": "conditionally_yes_for_same_endpoint_identity",
+   "counterexamples": "none found across clusters (0 collisions)",
+   "unknown": "endpoint side canonicalization rule still to freeze"
+  },
+  "E2_same_intersection_token": {
+   "evidence": "identical I:left_lines|right_lines token",
+   "sufficient_for_identity": false,
+   "sufficient_for_merge": false,
+   "counterexamples": "19 tokens map to multiple clusters >eps (max distance 1.693594e-6)",
+   "unknown": "multiple intersections/occurrences per line-set token unresolved"
+  },
+  "E3_same_exact_raw_coordinate": {
+   "evidence": "exact coordinate equality",
+   "sufficient_for_identity": false,
+   "sufficient_for_merge": false,
+   "counterexamples": "same coordinate can come from distinct source tokens; topology identity not proven",
+   "unknown": "coordinate duplicates with distinct provenance"
+  },
+  "E4_distinct_tokens_within_eps": {
+   "evidence": "pairwise epsilon box distance",
+   "sufficient_for_identity": false,
+   "sufficient_for_merge": false,
+   "counterexamples": "non-transitive equivalence; AF 86 merge events; 75,193 raw non-transitive triples",
+   "unknown": "merge requires explicit topology/provenance proof"
+  },
+  "E5_cluster_diameter_gt_eps": {
+   "evidence": "chain closure",
+   "sufficient_for_identity": false,
+   "sufficient_for_merge": false,
+   "counterexamples": "14 production snap clusters have member spread > eps",
+   "unknown": "chain merge policy missing"
+  },
+  "E6_mixed_endpoint_intersection": {
+   "evidence": "endpoint token anchor + intersection members",
+   "sufficient_for_identity": "partial",
+   "sufficient_for_merge": false,
+   "counterexamples": "214 mixed clusters; intersection members still need merge proof"
+  },
+  "E7_missing_token": {
+   "evidence": "no provenance token",
+   "sufficient_for_identity": false,
+   "sufficient_for_merge": false,
+   "counterexamples": "0 clusters missing token in current Y3 data",
+   "unknown": "fail-closed rule if encountered"
+  }
+ },
+ "actual_cluster_evidence_distribution": {
+  "single_token_clusters": 11381,
+  "multi_token_clusters": 525,
+  "endpoint_only_clusters": 289,
+  "intersection_only_clusters": 11403,
+  "mixed_clusters": 214,
+  "spread_gt_eps_clusters": 14,
+  "clusters_with_repeated_token_members": 2187
+ },
+ "conclusion": "No pairwise proximity evidence is sufficient for merge by itself. Only identical endpoint provenance token is conditionally sufficient for identity; intersection token collisions and multi-token cluster merges must remain ambiguous/fail-closed."
+}

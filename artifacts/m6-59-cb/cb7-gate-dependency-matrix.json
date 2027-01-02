@@ -1,0 +1,1088 @@
+{
+ "phase": "M6-59-CB/CB7",
+ "graph_version": "CB7-READINESS-GRAPH-V1",
+ "gates": [
+  {
+   "gate_id": "GATE_POLICY_SEMANTICS_READY",
+   "gate_name": "Policy semantics readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06"
+   ],
+   "depends_on_gates": [],
+   "blocking_gate_dependencies": [],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RA-01",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "accepted owner decisions D01-D11",
+      "decision metadata fields",
+      "policy version and effective date",
+      "exceptions and evidence refs"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RA-02",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "accepted decision records",
+      "schema compliance report",
+      "owner approval reference"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RA-01"
+     ]
+    },
+    {
+     "requirement_id": "RA-03",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "conflict adjudication matrix",
+      "owner decisions on CF-01..CF-06 and ED-01"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RA-01"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "semantic requirement decisions RS-01..RS-12",
+      "approved rule contract",
+      "fail-closed rule table"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RA-01"
+     ]
+    },
+    {
+     "requirement_id": "RA-05",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "out-of-scope register",
+      "owner signoff"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RA-01"
+     ]
+    },
+    {
+     "requirement_id": "RA-06",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "policy version policy document",
+      "change workflow",
+      "re-approval evidence"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RA-01",
+      "DEPENDENCY_NOT_VERIFIED:RA-02"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RA-01=OWNER_DECISION_REQUIRED,RA-02=OWNER_DECISION_REQUIRED,RA-03=OWNER_DECISION_REQUIRED,RA-04=OWNER_DECISION_REQUIRED,RA-05=OWNER_DECISION_REQUIRED,RA-06=OWNER_DECISION_REQUIRED",
+    "RA-01:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-02:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-02:DEPENDENCY_NOT_VERIFIED:RA-01",
+    "RA-03:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-03:DEPENDENCY_NOT_VERIFIED:RA-01",
+    "RA-04:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-04:DEPENDENCY_NOT_VERIFIED:RA-01",
+    "RA-05:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-05:DEPENDENCY_NOT_VERIFIED:RA-01",
+    "RA-06:STATUS:OWNER_DECISION_REQUIRED",
+    "RA-06:DEPENDENCY_NOT_VERIFIED:RA-01",
+    "RA-06:DEPENDENCY_NOT_VERIFIED:RA-02"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_REJECTED_AUDIT_CONTRACT_READY",
+   "gate_name": "Rejected audit contract readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RB-01",
+    "RB-02",
+    "RB-03",
+    "RB-04",
+    "RB-05"
+   ],
+   "depends_on_gates": [],
+   "blocking_gate_dependencies": [],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RB-01",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "signed approval of R1 candidate",
+      "approved contract version",
+      "approval reference"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RB-02",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "approved rejection schema JSON",
+      "schema validator",
+      "evidence dependency resolution"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RB-01"
+     ]
+    },
+    {
+     "requirement_id": "RB-03",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "authority matrix",
+      "reason taxonomy",
+      "evidence rules"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RB-01"
+     ]
+    },
+    {
+     "requirement_id": "RB-04",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "lifecycle state machine",
+      "transition/event contract",
+      "audit rules"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RB-01",
+      "DEPENDENCY_NOT_VERIFIED:RB-02"
+     ]
+    },
+    {
+     "requirement_id": "RB-05",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "linkage contract",
+      "retention schedule",
+      "gate behavior rule"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RB-01",
+      "DEPENDENCY_NOT_VERIFIED:RB-02"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RB-01=OWNER_DECISION_REQUIRED,RB-02=OWNER_DECISION_REQUIRED,RB-03=OWNER_DECISION_REQUIRED,RB-04=OWNER_DECISION_REQUIRED,RB-05=OWNER_DECISION_REQUIRED",
+    "RB-01:STATUS:OWNER_DECISION_REQUIRED",
+    "RB-02:STATUS:OWNER_DECISION_REQUIRED",
+    "RB-02:DEPENDENCY_NOT_VERIFIED:RB-01",
+    "RB-03:STATUS:OWNER_DECISION_REQUIRED",
+    "RB-03:DEPENDENCY_NOT_VERIFIED:RB-01",
+    "RB-04:STATUS:OWNER_DECISION_REQUIRED",
+    "RB-04:DEPENDENCY_NOT_VERIFIED:RB-01",
+    "RB-04:DEPENDENCY_NOT_VERIFIED:RB-02",
+    "RB-05:STATUS:OWNER_DECISION_REQUIRED",
+    "RB-05:DEPENDENCY_NOT_VERIFIED:RB-01",
+    "RB-05:DEPENDENCY_NOT_VERIFIED:RB-02"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_IDENTITY_READY",
+   "gate_name": "Identity readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RC-01",
+    "RC-02",
+    "RC-03",
+    "RC-04",
+    "RC-05"
+   ],
+   "depends_on_gates": [],
+   "blocking_gate_dependencies": [],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RC-01",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "provider interface spec",
+      "identity verification evidence",
+      "issuer trust policy"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RC-02",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "identity registry export",
+      "principal type mapping",
+      "verification evidence"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RC-03",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "revocation records",
+      "identity history",
+      "historical verification policy"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RC-01",
+      "DEPENDENCY_NOT_VERIFIED:RC-02"
+     ]
+    },
+    {
+     "requirement_id": "RC-04",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "owner identity binding policy",
+      "reviewer mapping",
+      "mismatch handling rule"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RC-01",
+      "DEPENDENCY_NOT_VERIFIED:RC-02"
+     ]
+    },
+    {
+     "requirement_id": "RC-05",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "failure mode design",
+      "negative tests",
+      "audit log evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RC-01"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RC-01=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-02=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-03=EXTERNAL_INFRASTRUCTURE_REQUIRED,RC-04=OWNER_DECISION_REQUIRED,RC-05=ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RC-01:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RC-02:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RC-03:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RC-03:DEPENDENCY_NOT_VERIFIED:RC-01",
+    "RC-03:DEPENDENCY_NOT_VERIFIED:RC-02",
+    "RC-04:STATUS:OWNER_DECISION_REQUIRED",
+    "RC-04:DEPENDENCY_NOT_VERIFIED:RC-01",
+    "RC-04:DEPENDENCY_NOT_VERIFIED:RC-02",
+    "RC-05:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RC-05:DEPENDENCY_NOT_VERIFIED:RC-01"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_SIGNATURE_AND_KEY_READY",
+   "gate_name": "Signature and key lifecycle readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RD-01",
+    "RD-02",
+    "RD-03",
+    "RD-04",
+    "RD-05",
+    "RD-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_IDENTITY_READY=CLOSED"
+   ],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RD-01",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "canonicalization spec",
+      "signature envelope schema",
+      "test vectors"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RD-02",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "KMS/HSM interface",
+      "key creation audit",
+      "access control evidence"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RD-03",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "key lifecycle registry",
+      "rotation/revocation policy",
+      "historical verification evidence"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RD-02"
+     ]
+    },
+    {
+     "requirement_id": "RD-04",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "incident runbook",
+      "gate-closing tests",
+      "audit evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RD-02",
+      "DEPENDENCY_NOT_VERIFIED:RD-03"
+     ]
+    },
+    {
+     "requirement_id": "RD-05",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "algorithm policy",
+      "migration plan",
+      "approval reference"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RD-01",
+      "DEPENDENCY_NOT_VERIFIED:RD-03"
+     ]
+    },
+    {
+     "requirement_id": "RD-06",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "integration spec",
+      "negative tests",
+      "gate evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RD-01",
+      "DEPENDENCY_NOT_VERIFIED:RD-03"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RD-01=ENGINEERING_IMPLEMENTATION_REQUIRED,RD-02=EXTERNAL_INFRASTRUCTURE_REQUIRED,RD-03=EXTERNAL_INFRASTRUCTURE_REQUIRED,RD-04=ENGINEERING_IMPLEMENTATION_REQUIRED,RD-05=OWNER_DECISION_REQUIRED,RD-06=ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RD-01:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RD-02:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RD-03:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RD-03:DEPENDENCY_NOT_VERIFIED:RD-02",
+    "RD-04:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RD-04:DEPENDENCY_NOT_VERIFIED:RD-02",
+    "RD-04:DEPENDENCY_NOT_VERIFIED:RD-03",
+    "RD-05:STATUS:OWNER_DECISION_REQUIRED",
+    "RD-05:DEPENDENCY_NOT_VERIFIED:RD-01",
+    "RD-05:DEPENDENCY_NOT_VERIFIED:RD-03",
+    "RD-06:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RD-06:DEPENDENCY_NOT_VERIFIED:RD-01",
+    "RD-06:DEPENDENCY_NOT_VERIFIED:RD-03",
+    "DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_AUTHORIZATION_READY",
+   "gate_name": "Authorization readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RE-01",
+    "RE-02",
+    "RE-03",
+    "RE-04",
+    "RE-05",
+    "RE-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_IDENTITY_READY=CLOSED"
+   ],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RE-01",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "approved role matrix",
+      "operation-role mapping",
+      "authorization policy version"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RE-02",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "approved role matrix",
+      "separation constraints",
+      "authorization policy version"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RE-03",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "separation-of-duties matrix",
+      "multi-role exception policy",
+      "approval evidence"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RE-01",
+      "DEPENDENCY_NOT_VERIFIED:RE-02"
+     ]
+    },
+    {
+     "requirement_id": "RE-04",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "registry schema",
+      "policy version records",
+      "API contract"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RE-05",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "change log",
+      "revocation records",
+      "retention evidence"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RE-04"
+     ]
+    },
+    {
+     "requirement_id": "RE-06",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "interface spec",
+      "contract tests",
+      "negative evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RE-01",
+      "DEPENDENCY_NOT_VERIFIED:RE-04"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RE-01=OWNER_DECISION_REQUIRED,RE-02=OWNER_DECISION_REQUIRED,RE-03=OWNER_DECISION_REQUIRED,RE-04=EXTERNAL_INFRASTRUCTURE_REQUIRED,RE-05=EXTERNAL_INFRASTRUCTURE_REQUIRED,RE-06=ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RE-01:STATUS:OWNER_DECISION_REQUIRED",
+    "RE-02:STATUS:OWNER_DECISION_REQUIRED",
+    "RE-03:STATUS:OWNER_DECISION_REQUIRED",
+    "RE-03:DEPENDENCY_NOT_VERIFIED:RE-01",
+    "RE-03:DEPENDENCY_NOT_VERIFIED:RE-02",
+    "RE-04:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RE-05:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RE-05:DEPENDENCY_NOT_VERIFIED:RE-04",
+    "RE-06:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RE-06:DEPENDENCY_NOT_VERIFIED:RE-01",
+    "RE-06:DEPENDENCY_NOT_VERIFIED:RE-04",
+    "DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_EXTERNAL_IMPORT_TRUST_READY",
+   "gate_name": "External import trust readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RF-01",
+    "RF-02",
+    "RF-03",
+    "RF-04",
+    "RF-05",
+    "RF-06"
+   ],
+   "depends_on_gates": [
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_IDENTITY_READY=CLOSED",
+    "GATE_SIGNATURE_AND_KEY_READY=CLOSED",
+    "GATE_AUTHORIZATION_READY=CLOSED"
+   ],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RF-01",
+     "effective_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+     "owner_role": "SECURITY_IDENTITY_TEAM",
+     "missing_evidence": [
+      "source registry",
+      "source identity proof",
+      "trust/revocation policy"
+     ],
+     "reasons": [
+      "STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RF-02",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "approved import authorization policy",
+      "role assignment evidence",
+      "audit trail"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RF-03",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "ledger domain ID spec",
+      "genesis context format",
+      "replay tests"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RF-04",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "approved disposition matrix",
+      "exception handling policy",
+      "reconciliation authority"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RF-05",
+     "effective_status": "PARTIALLY_VERIFIED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "CA4 fixture results",
+      "import validator code",
+      "independent replay evidence"
+     ],
+     "reasons": [
+      "STATUS:PARTIALLY_VERIFIED"
+     ]
+    },
+    {
+     "requirement_id": "RF-06",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "revocation test evidence",
+      "quarantine reconciliation procedure",
+      "lineage records"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RF-01",
+      "DEPENDENCY_NOT_VERIFIED:RF-04"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RF-01=EXTERNAL_INFRASTRUCTURE_REQUIRED,RF-02=OWNER_DECISION_REQUIRED,RF-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RF-04=OWNER_DECISION_REQUIRED,RF-05=PARTIALLY_VERIFIED,RF-06=OWNER_DECISION_REQUIRED",
+    "RF-01:STATUS:EXTERNAL_INFRASTRUCTURE_REQUIRED",
+    "RF-02:STATUS:OWNER_DECISION_REQUIRED",
+    "RF-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RF-04:STATUS:OWNER_DECISION_REQUIRED",
+    "RF-05:STATUS:PARTIALLY_VERIFIED",
+    "RF-06:STATUS:OWNER_DECISION_REQUIRED",
+    "RF-06:DEPENDENCY_NOT_VERIFIED:RF-01",
+    "RF-06:DEPENDENCY_NOT_VERIFIED:RF-04",
+    "DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_SIGNATURE_AND_KEY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_DURABLE_PERSISTENCE_READY",
+   "gate_name": "Durable persistence readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RG-01",
+    "RG-02",
+    "RG-03",
+    "RG-07"
+   ],
+   "depends_on_gates": [],
+   "blocking_gate_dependencies": [],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RG-01",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "durability design",
+      "atomic commit spec",
+      "crash matrix"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RG-02",
+     "effective_status": "NOT_TESTED",
+     "owner_role": "PLATFORM_INFRA_TEAM",
+     "missing_evidence": [
+      "real crash test logs",
+      "fsync/rename evidence",
+      "disk-full/partial-write results",
+      "rollback proof"
+     ],
+     "reasons": [
+      "STATUS:NOT_TESTED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    },
+    {
+     "requirement_id": "RG-03",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "journal schema",
+      "checkpoint procedure",
+      "recovery test evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    },
+    {
+     "requirement_id": "RG-07",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "concurrency test plan",
+      "partial write tests",
+      "storage failure evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RG-01=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-02=NOT_TESTED,RG-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-07=ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-01:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-02:STATUS:NOT_TESTED",
+    "RG-02:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "RG-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-03:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "RG-07:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-07:DEPENDENCY_NOT_VERIFIED:RG-01"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_RECOVERY_READY",
+   "gate_name": "Recovery readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RG-02",
+    "RG-03",
+    "RG-04",
+    "RG-05",
+    "RG-06",
+    "RG-07"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_DURABLE_PERSISTENCE_READY=CLOSED",
+    "GATE_AUTHORIZATION_READY=CLOSED"
+   ],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RG-02",
+     "effective_status": "NOT_TESTED",
+     "owner_role": "PLATFORM_INFRA_TEAM",
+     "missing_evidence": [
+      "real crash test logs",
+      "fsync/rename evidence",
+      "disk-full/partial-write results",
+      "rollback proof"
+     ],
+     "reasons": [
+      "STATUS:NOT_TESTED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    },
+    {
+     "requirement_id": "RG-03",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "journal schema",
+      "checkpoint procedure",
+      "recovery test evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    },
+    {
+     "requirement_id": "RG-04",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "PLATFORM_INFRA_TEAM",
+     "missing_evidence": [
+      "retention policy implementation",
+      "backup/restore drill",
+      "DR plan evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    },
+    {
+     "requirement_id": "RG-05",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "GOVERNANCE_OWNER",
+     "missing_evidence": [
+      "recovery authorization policy",
+      "operator audit records",
+      "lineage descriptors"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RE-02"
+     ]
+    },
+    {
+     "requirement_id": "RG-06",
+     "effective_status": "PARTIALLY_VERIFIED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "CA6 lineage artifacts",
+      "real recovery lineage evidence"
+     ],
+     "reasons": [
+      "STATUS:PARTIALLY_VERIFIED",
+      "DEPENDENCY_NOT_VERIFIED:RG-03"
+     ]
+    },
+    {
+     "requirement_id": "RG-07",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "concurrency test plan",
+      "partial write tests",
+      "storage failure evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RG-01"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RG-02=NOT_TESTED,RG-03=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-04=ENGINEERING_IMPLEMENTATION_REQUIRED,RG-05=OWNER_DECISION_REQUIRED,RG-06=PARTIALLY_VERIFIED,RG-07=ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-02:STATUS:NOT_TESTED",
+    "RG-02:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "RG-03:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-03:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "RG-04:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-04:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "RG-05:STATUS:OWNER_DECISION_REQUIRED",
+    "RG-05:DEPENDENCY_NOT_VERIFIED:RE-02",
+    "RG-06:STATUS:PARTIALLY_VERIFIED",
+    "RG-06:DEPENDENCY_NOT_VERIFIED:RG-03",
+    "RG-07:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RG-07:DEPENDENCY_NOT_VERIFIED:RG-01",
+    "DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_AUDIT_OPERATIONS_READY",
+   "gate_name": "Audit operations readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [
+    "RH-01",
+    "RH-02",
+    "RH-03",
+    "RH-04",
+    "RH-05",
+    "RH-06"
+   ],
+   "depends_on_gates": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_DURABLE_PERSISTENCE_READY=CLOSED",
+    "GATE_IDENTITY_READY=CLOSED",
+    "GATE_AUTHORIZATION_READY=CLOSED"
+   ],
+   "blocking_requirements": [
+    {
+     "requirement_id": "RH-01",
+     "effective_status": "PARTIALLY_VERIFIED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "CA7 matrix",
+      "gate provenance schema",
+      "versioned evaluator evidence"
+     ],
+     "reasons": [
+      "STATUS:PARTIALLY_VERIFIED"
+     ]
+    },
+    {
+     "requirement_id": "RH-02",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "PLATFORM_INFRA_TEAM",
+     "missing_evidence": [
+      "audit log schema",
+      "monitoring/alert config",
+      "retention evidence"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RH-03",
+     "effective_status": "OWNER_DECISION_REQUIRED",
+     "owner_role": "POLICY_OWNER",
+     "missing_evidence": [
+      "approved emergency policy",
+      "override audit procedure",
+      "approval references"
+     ],
+     "reasons": [
+      "STATUS:OWNER_DECISION_REQUIRED"
+     ]
+    },
+    {
+     "requirement_id": "RH-04",
+     "effective_status": "PARTIALLY_VERIFIED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "CA7 cross-layer matrix",
+      "gate input contract",
+      "negative test evidence"
+     ],
+     "reasons": [
+      "STATUS:PARTIALLY_VERIFIED"
+     ]
+    },
+    {
+     "requirement_id": "RH-05",
+     "effective_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "retention implementation",
+      "immutability/backup evidence",
+      "restore test"
+     ],
+     "reasons": [
+      "STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+      "DEPENDENCY_NOT_VERIFIED:RH-02"
+     ]
+    },
+    {
+     "requirement_id": "RH-06",
+     "effective_status": "PARTIALLY_VERIFIED",
+     "owner_role": "ENGINEERING_TEAM",
+     "missing_evidence": [
+      "CA7/CA8 cache evidence",
+      "cache invalidation tests",
+      "gate version records"
+     ],
+     "reasons": [
+      "STATUS:PARTIALLY_VERIFIED",
+      "DEPENDENCY_NOT_VERIFIED:RH-01"
+     ]
+    }
+   ],
+   "blocking_reasons": [
+    "REQUIREMENTS_NOT_SATISFIED:RH-01=PARTIALLY_VERIFIED,RH-02=ENGINEERING_IMPLEMENTATION_REQUIRED,RH-03=OWNER_DECISION_REQUIRED,RH-04=PARTIALLY_VERIFIED,RH-05=ENGINEERING_IMPLEMENTATION_REQUIRED,RH-06=PARTIALLY_VERIFIED",
+    "RH-01:STATUS:PARTIALLY_VERIFIED",
+    "RH-02:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RH-03:STATUS:OWNER_DECISION_REQUIRED",
+    "RH-04:STATUS:PARTIALLY_VERIFIED",
+    "RH-05:STATUS:ENGINEERING_IMPLEMENTATION_REQUIRED",
+    "RH-05:DEPENDENCY_NOT_VERIFIED:RH-02",
+    "RH-06:STATUS:PARTIALLY_VERIFIED",
+    "RH-06:DEPENDENCY_NOT_VERIFIED:RH-01",
+    "DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  },
+  {
+   "gate_id": "GATE_OWNER_DECISION_INTAKE_READY",
+   "gate_name": "Owner decision intake readiness",
+   "current_status": "CLOSED",
+   "logical_status": "CLOSED",
+   "real_status": "CLOSED",
+   "required_requirements": [],
+   "depends_on_gates": [
+    "GATE_POLICY_SEMANTICS_READY",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "GATE_IDENTITY_READY",
+    "GATE_SIGNATURE_AND_KEY_READY",
+    "GATE_AUTHORIZATION_READY",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY",
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "blocking_gate_dependencies": [
+    "GATE_POLICY_SEMANTICS_READY=CLOSED",
+    "GATE_REJECTED_AUDIT_CONTRACT_READY=CLOSED",
+    "GATE_IDENTITY_READY=CLOSED",
+    "GATE_SIGNATURE_AND_KEY_READY=CLOSED",
+    "GATE_AUTHORIZATION_READY=CLOSED",
+    "GATE_EXTERNAL_IMPORT_TRUST_READY=CLOSED",
+    "GATE_DURABLE_PERSISTENCE_READY=CLOSED",
+    "GATE_RECOVERY_READY=CLOSED",
+    "GATE_AUDIT_OPERATIONS_READY=CLOSED"
+   ],
+   "blocking_requirements": [],
+   "blocking_reasons": [
+    "DEPENDENCY_GATE_CLOSED:GATE_POLICY_SEMANTICS_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_REJECTED_AUDIT_CONTRACT_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_IDENTITY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_SIGNATURE_AND_KEY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_AUTHORIZATION_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_EXTERNAL_IMPORT_TRUST_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_DURABLE_PERSISTENCE_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_RECOVERY_READY",
+    "DEPENDENCY_GATE_CLOSED:GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "re_evaluate_when": "all blocking requirements are VERIFIED with real evidence and all dependency gates are OPEN",
+   "last_evaluated_with": "CB8_READINESS_EVALUATOR_V1"
+  }
+ ],
+ "overall_status": "CLOSED",
+ "evaluation_source": "CB8 evaluator initial pass over real inventory"
+}

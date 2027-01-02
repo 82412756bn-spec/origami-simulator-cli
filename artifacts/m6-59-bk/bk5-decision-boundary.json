@@ -1,0 +1,210 @@
+{
+ "phase": "M6-59-BK/BK5",
+ "correspondence_summary": [
+  {
+   "component": 1,
+   "pair": [
+    62,
+    7628
+   ],
+   "level": "PARTIAL_SHARED_SP_EDGE_AND_TWO_INCIDENT_CP_CELLS",
+   "full_boundary_correspondence": false,
+   "shared_elements": {
+    "SP": [
+     22225
+    ],
+    "SE": [
+     73,
+     77,
+     78
+    ],
+    "SF_count": 4,
+    "cells": [
+     1485,
+     9709
+    ],
+    "neighbors": []
+   },
+   "extension_beyond_shared_SP": false,
+   "failure": "cycle_lengths_or_neighbor_sets_differ_at_shared_SP_endpoints",
+   "missing_vs_mismatch": "STRUCTURAL_MISMATCH_FOR_FULL_MAPPING"
+  },
+  {
+   "component": 4,
+   "pair": [
+    50,
+    682
+   ],
+   "level": "PARTIAL_SHARED_SP_EDGE_AND_TWO_INCIDENT_CP_CELLS",
+   "full_boundary_correspondence": false,
+   "shared_elements": {
+    "SP": [
+     17403
+    ],
+    "SE": [
+     56,
+     58,
+     60,
+     62,
+     154,
+     160
+    ],
+    "SF_count": 8,
+    "cells": [
+     5764,
+     8923
+    ],
+    "neighbors": []
+   },
+   "extension_beyond_shared_SP": false,
+   "failure": "cycle_lengths_or_neighbor_sets_differ_at_shared_SP_endpoints",
+   "missing_vs_mismatch": "STRUCTURAL_MISMATCH_FOR_FULL_MAPPING"
+  }
+ ],
+ "negative_validation": [
+  {
+   "name": "N1 shared SP alone not full correspondence",
+   "pass": true,
+   "detail": [
+    {
+     "comp": 1,
+     "full": false
+    },
+    {
+     "comp": 4,
+     "full": false
+    }
+   ]
+  },
+  {
+   "name": "N2 shared cell/wedge by cell not full wedge triple equality",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 unordered neighbor set not substituted for ordered cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 shared FC reachability not boundary correspondence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 comp3/9 missing P not filled",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "a": 62,
+     "b": 2272
+    },
+    {
+     "component": 1,
+     "a": 62,
+     "b": 3456
+    },
+    {
+     "component": 1,
+     "a": 2272,
+     "b": 3456
+    },
+    {
+     "component": 1,
+     "a": 2272,
+     "b": 7628
+    },
+    {
+     "component": 1,
+     "a": 3456,
+     "b": 7628
+    },
+    {
+     "component": 2,
+     "a": 2599,
+     "b": 3034
+    },
+    {
+     "component": 2,
+     "a": 2599,
+     "b": 3775
+    },
+    {
+     "component": 2,
+     "a": 3034,
+     "b": 3775
+    },
+    {
+     "component": 3,
+     "a": 427,
+     "b": 6011
+    },
+    {
+     "component": 5,
+     "a": 602,
+     "b": 1789
+    },
+    {
+     "component": 5,
+     "a": 602,
+     "b": 2372
+    },
+    {
+     "component": 5,
+     "a": 1789,
+     "b": 2372
+    },
+    {
+     "component": 6,
+     "a": 2742,
+     "b": 3836
+    },
+    {
+     "component": 7,
+     "a": 2627,
+     "b": 5097
+    },
+    {
+     "component": 8,
+     "a": 850,
+     "b": 1839
+    },
+    {
+     "component": 9,
+     "a": 97,
+     "b": 11764
+    }
+   ]
+  },
+  {
+   "name": "N6 shared face count not boundary mapping",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N7 cycle length difference rejects full iso",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N8 shared SE lines only via shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N9 shared SF multiplicities equal on shared SP",
+   "pass": true,
+   "detail": true
+  }
+ ],
+ "evidence_levels": {
+  "IDENTITY_DISCRIMINABILITY_ESTABLISHED": true,
+  "PARTIAL_CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_ESTABLISHED": true,
+  "FULL_CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_ESTABLISHED": false,
+  "TOPOLOGY_EQUIVALENCE_ESTABLISHED": false,
+  "SURVIVOR_Z_WINNER_ESTABLISHED": false
+ },
+ "boundary": "BK proves partial boundary correspondence only at shared SP edge + two incident CP cells/wedges + shared SE/SF provenance on that SP for comp1 (pair62/7628) and comp4 (pair50/682). Full cycle mapping fails due differing cycle lengths (2 vs3; 3 vs7) and disjoint neighbor sets beyond shared SP endpoints. comp3/comp9 lack second P signature. No topology equivalence or winner is established.",
+ "approval_status": "CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_PARTIAL_SHARED_SP_EDGE_ONLY_COMP1_COMP4_FULL_NOT_ESTABLISHED_NO_PRODUCTION_FIX_APPROVED"
+}

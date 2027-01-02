@@ -1,0 +1,51 @@
+{
+ "directory": "artifacts/a1-command-contract-supplement/",
+ "files": [
+  {
+   "file": "a1-c-open-questions.json",
+   "sha256": "1d6bb221346d148f1bcca28ae5642ac34fdb40e1e61d6caecb96f55c1e832926",
+   "bytes": 3105
+  },
+  {
+   "file": "artifact-contract-semantics.md",
+   "sha256": "94fd7ff369fec52079ffb7abf4de4d48bd0d099852276d1a9695401770625ad9",
+   "bytes": 4662
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "c7aaa2666b32107a9d298c2e526a15099a4986716d7e039c96c0a8d641a46f40",
+   "bytes": 554
+  },
+  {
+   "file": "build-a1-c.js",
+   "sha256": "26384ee3771670a3d195237793513a865cbf84cddb5dd895163be168de36b210",
+   "bytes": 39571
+  },
+  {
+   "file": "error-protocol-mapping.json",
+   "sha256": "0a70877a2ab80a4307e6291b319222c8f6113c6acbf047888ea4aaff261750d8",
+   "bytes": 27366
+  },
+  {
+   "file": "request-contract-semantics.md",
+   "sha256": "2bc33394dc2d17afd0bd8c563ff63bd6c7451b4a57064330d96d0765a2a0e3ec",
+   "bytes": 6521
+  },
+  {
+   "file": "result-contract-invariants.md",
+   "sha256": "a020b72fb3bde610a5bea2770f65255b5b453c8d13efe4052b5b6d86b62c40a5",
+   "bytes": 6202
+  },
+  {
+   "file": "review-supplement-report.md",
+   "sha256": "a20484d27d5f575d0bb4799598aeba239ddc16b2039f91645251772bbf9f9aa5",
+   "bytes": 2473
+  },
+  {
+   "file": "validation.json",
+   "sha256": "6c88aa0dd141ef1dfe8ba8f90f68303eb23c0ef8c3b9ff6305c24a516da40944",
+   "bytes": 1544
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

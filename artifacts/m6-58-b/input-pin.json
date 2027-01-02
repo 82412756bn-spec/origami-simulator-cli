@@ -1,0 +1,96 @@
+{
+ "phase": "M6-58-B",
+ "generated_at_utc": "2026-12-29T23:44:19.293Z",
+ "project_commit": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+ "project_dirty_files_excluding_m6_58b": 7,
+ "node_version": "v20.20.2",
+ "input_file": "/tmp/fix84/Kirigami_miyamotoTower.fold",
+ "input_sha256": "0970a76e9ebb3e1e771d65f8eeba0beff12f351bc11c8ab855669d67cbf3863c",
+ "input_bytes": 27705,
+ "original_corpus_file": "/tmp/hw84/Kirigami__miyamotoTower.fold",
+ "original_corpus_sha256": "499da3e455dc077b09ca2c3a6382ba8e48d6d13045a6cdd689d7235710b2ed77",
+ "rebuilt_fold_sha256": "394cbb442503faec07c4aadd9473d2ce2d8506bb7fe4caa0632ccea634fb83ab",
+ "pipeline": [
+  "normalizeFaces(JSON.parse(input)).foldData",
+  "rebuildFaces(...)",
+  "IO.doc_type_side_2_V_VV_EV_EA_EF_FV_FE(JSON.stringify(rb), 'fold', true)",
+  "EF_sanitized = EF.map(e => (e||[]).filter(x => x!==undefined && x!=null))   // M6-57 A1 equivalent",
+  "X.V_FV_EV_EA_2_Vf_Ff(V, FV, EV, EA)",
+  "X.L_2_V_EV_EL(L)",
+  "X.V_EV_2_VV_FV(P, SP) ; X.EV_FV_2_EF_FE(SP, CP)",
+  "X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF_sanitized, FV, P, SP, SE, CP, SC)",
+  "X.EF_SP_SE_CP_CF_2_BF(EF_sanitized, SP, SE, CP, CF) ; X.CF_2_BF(CF)"
+ ],
+ "params": {
+  "side": true,
+  "normalizeFaces_changed": true,
+  "eps_i": 3,
+  "min_line_length": 8.600000009084074e-8,
+  "eps": 1.0750000011355092e-8,
+  "ef_raw_len_counts": {
+   "1": 7,
+   "2": 282
+  },
+  "ef_sanitized_len_counts": {
+   "0": 3,
+   "1": 4,
+   "2": 282
+  },
+  "ef_raw_zero_face_edges": [
+   {
+    "edge": 9,
+    "EV": [
+     17,
+     18
+    ]
+   },
+   {
+    "edge": 21,
+    "EV": [
+     27,
+     119
+    ]
+   },
+   {
+    "edge": 32,
+    "EV": [
+     15,
+     57
+    ]
+   }
+  ],
+  "V_count": 140,
+  "EV_count": 289,
+  "FV_count": 147,
+  "P_count": 776,
+  "SP_count": 1557,
+  "SE_count": 1557,
+  "cell_count": 782,
+  "BF_EF_SP_SE_count": 1244,
+  "BF_CF_2_BF_count": 1245
+ },
+ "face_id_convention": "face ids used in this artifact (71/112/113/46) are the FV indices AFTER IO (M.sort_faces reorders by area). Mapping to rebuildFaces input faces is in face-polygons.json -> face_id_map",
+ "face_id_map": {
+  "46": {
+   "defox_fv_index": 46,
+   "input_rb_face_index": 143,
+   "vertex_set_key": "82,113,116,128"
+  },
+  "71": {
+   "defox_fv_index": 71,
+   "input_rb_face_index": 97,
+   "vertex_set_key": "82,83,106,116"
+  },
+  "112": {
+   "defox_fv_index": 112,
+   "input_rb_face_index": 139,
+   "vertex_set_key": "82,85,120,128"
+  },
+  "113": {
+   "defox_fv_index": 113,
+   "input_rb_face_index": 96,
+   "vertex_set_key": "82,83,120,129"
+  }
+ },
+ "face_id_map_unmapped_total": 0
+}

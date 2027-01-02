@@ -1,0 +1,338 @@
+{
+ "phase": "M6-59-G/G6-perf",
+ "total_ms": 81241,
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 1,
+    "total": 11
+   },
+   "core": 120,
+   "accepted": 110,
+   "solver_status": "contradiction"
+  },
+  "Bases_boatBase.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "core": 50,
+   "accepted": 21,
+   "solver_status": "solved"
+  },
+  "Bases_openSinkBase.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "core": 50,
+   "accepted": 41,
+   "solver_status": "solved"
+  },
+  "Bases_pinwheelBase.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 6
+   },
+   "core": 20,
+   "accepted": 9,
+   "solver_status": "solved"
+  },
+  "Bases_squareBase.fold": {
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 0
+   },
+   "core": 1,
+   "accepted": 0,
+   "solver_status": "no_constraints"
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "timing_ms": {
+    "load": 6,
+    "shadow_build": 1,
+    "total": 20
+   },
+   "core": 34,
+   "accepted": 6,
+   "solver_status": "solved"
+  },
+  "Curved_Improvisation-62.fold": {
+   "timing_ms": {
+    "load": 302,
+    "shadow_build": 0,
+    "total": 383
+   },
+   "core": 0,
+   "accepted": 0,
+   "solver_status": "no_constraints"
+  },
+  "Curved_curvedcrease2.fold": {
+   "timing_ms": {
+    "load": 31,
+    "shadow_build": 2,
+    "total": 41
+   },
+   "core": 231,
+   "accepted": 365,
+   "solver_status": "incomplete"
+  },
+  "Curved_shell14.fold": {
+   "timing_ms": {
+    "load": 636,
+    "shadow_build": 69,
+    "total": 709
+   },
+   "core": 0,
+   "accepted": 0,
+   "solver_status": "no_constraints"
+  },
+  "Curved_shell6.fold": {
+   "timing_ms": {
+    "load": 1013,
+    "shadow_build": 91,
+    "total": 1193
+   },
+   "core": 1154,
+   "accepted": 1846,
+   "solver_status": "incomplete"
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "timing_ms": {
+    "load": 63,
+    "shadow_build": 95,
+    "total": 769
+   },
+   "core": 37950,
+   "accepted": 33300,
+   "solver_status": "complexity_exceeded"
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "timing_ms": {
+    "load": 246,
+    "shadow_build": 27,
+    "total": 306
+   },
+   "core": 976,
+   "accepted": 1141,
+   "solver_status": "incomplete"
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "timing_ms": {
+    "load": 7466,
+    "shadow_build": 164,
+    "total": 31029
+   },
+   "core": 20274,
+   "accepted": 36574,
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "timing_ms": {
+    "load": 667,
+    "shadow_build": 5907,
+    "total": 7228
+   },
+   "core": 11033,
+   "accepted": 9592,
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_airplane.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "core": 21,
+   "accepted": 6,
+   "solver_status": "solved"
+  },
+  "Origami_flappingBird.fold": {
+   "timing_ms": {
+    "load": 14,
+    "shadow_build": 1,
+    "total": 21
+   },
+   "core": 196,
+   "accepted": 210,
+   "solver_status": "contradiction"
+  },
+  "Origami_flat_crane.fold": {
+   "timing_ms": {
+    "load": 83,
+    "shadow_build": 3,
+    "total": 110
+   },
+   "core": 1151,
+   "accepted": 1203,
+   "solver_status": "incomplete"
+  },
+  "Origami_hypar.fold": {
+   "timing_ms": {
+    "load": 426,
+    "shadow_build": 35,
+    "total": 1441
+   },
+   "core": 15244,
+   "accepted": 24970,
+   "solver_status": "complexity_exceeded"
+  },
+  "Origami_singlesquaretwist.fold": {
+   "timing_ms": {
+    "load": 2,
+    "shadow_build": 0,
+    "total": 4
+   },
+   "core": 28,
+   "accepted": 28,
+   "solver_status": "solved"
+  },
+  "Polygami_polygamiCross.fold": {
+   "timing_ms": {
+    "load": 154,
+    "shadow_build": 12,
+    "total": 228
+   },
+   "core": 2052,
+   "accepted": 2195,
+   "solver_status": "incomplete"
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "core": 15,
+   "accepted": 1,
+   "solver_status": "solved"
+  },
+  "Popup_castlePopup.fold": {
+   "timing_ms": {
+    "load": 376,
+    "shadow_build": 14,
+    "total": 459
+   },
+   "core": 1489,
+   "accepted": 1844,
+   "solver_status": "incomplete"
+  },
+  "Popup_geometricPopup.fold": {
+   "timing_ms": {
+    "load": 1311,
+    "shadow_build": 33,
+    "total": 1636
+   },
+   "core": 3839,
+   "accepted": 5072,
+   "solver_status": "complexity_exceeded"
+  },
+  "Popup_popupSimple.fold": {
+   "timing_ms": {
+    "load": 88,
+    "shadow_build": 7,
+    "total": 150
+   },
+   "core": 1189,
+   "accepted": 888,
+   "solver_status": "incomplete"
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 5
+   },
+   "core": 28,
+   "accepted": 13,
+   "solver_status": "solved"
+  },
+  "SimpleFolds_mapfold.fold": {
+   "timing_ms": {
+    "load": 1,
+    "shadow_build": 0,
+    "total": 4
+   },
+   "core": 28,
+   "accepted": 13,
+   "solver_status": "solved"
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 3
+   },
+   "core": 20,
+   "accepted": 6,
+   "solver_status": "solved"
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "timing_ms": {
+    "load": 0,
+    "shadow_build": 0,
+    "total": 0
+   },
+   "core": 0,
+   "accepted": 0,
+   "solver_status": "no_constraints"
+  },
+  "Tessellations_FTpoly7.fold": {
+   "timing_ms": {
+    "load": 4336,
+    "shadow_build": 90,
+    "total": 16188
+   },
+   "core": 8866,
+   "accepted": 10811,
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "timing_ms": {
+    "load": 442,
+    "shadow_build": 12,
+    "total": 613
+   },
+   "core": 976,
+   "accepted": 1173,
+   "solver_status": "incomplete"
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "timing_ms": {
+    "load": 2255,
+    "shadow_build": 41,
+    "total": 4029
+   },
+   "core": 7500,
+   "accepted": 11100,
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_miura-ori.fold": {
+   "timing_ms": {
+    "load": 334,
+    "shadow_build": 24,
+    "total": 645
+   },
+   "core": 11175,
+   "accepted": 14098,
+   "solver_status": "complexity_exceeded"
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "timing_ms": {
+    "load": 4134,
+    "shadow_build": 101,
+    "total": 13984
+   },
+   "core": 6727,
+   "accepted": 8803,
+   "solver_status": "complexity_exceeded"
+  }
+ },
+ "node_rss": 570032128,
+ "node_heapUsed": 164440216
+}

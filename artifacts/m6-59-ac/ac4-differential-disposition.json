@@ -1,0 +1,48 @@
+{
+ "phase": "M6-59-AC/AC4",
+ "total_ab_differential_events": 30,
+ "dispositions": {
+  "missing_24": "20 infinite-line on_line semantics + 4 point_comp eps-lexicographic ordering",
+  "extra_4": "4 point_comp eps-lexicographic ordering",
+  "cell_mismatch_2": "derived from 11006/11007 endpoint order swap"
+ },
+ "counts": {
+  "on_line_infinite_line_semantics": 20,
+  "point_comp_tie_break_ordering": 8,
+  "derived_cell_boundary_swap": 2,
+  "resolved_semantics": 30,
+  "unresolved": 0
+ },
+ "correctness": {
+  "production_matches_source_contract": true,
+  "independent_reconstruction_deviation_confirmed": true,
+  "production_bug_found": false
+ },
+ "cell_mismatch_disposition": [
+  {
+   "event_id": "cell_mismatch:0",
+   "cell_key": "10962,11006,11007,11080,11101,11163,11164,11166",
+   "linked_differential_events": [
+    "extra:10962-11007",
+    "extra:11006-11080",
+    "missing:10962-11006",
+    "missing:11007-11080"
+   ],
+   "classification": "derivative_of_11006_11007_endpoint_order_swap",
+   "correctness_resolved": true
+  },
+  {
+   "event_id": "cell_mismatch:1",
+   "cell_key": "10945,10946,10952,10953,10960,11006,11007,11063,11075,11078",
+   "linked_differential_events": [
+    "extra:10960-11007",
+    "extra:11006-11078",
+    "missing:10960-11006",
+    "missing:11007-11078"
+   ],
+   "classification": "derivative_of_11006_11007_endpoint_order_swap",
+   "correctness_resolved": true
+  }
+ ],
+ "conclusion": "All 30 AB differential events are semantically explained by production source semantics; production behavior is consistent with source; independent arrangement prototype used different on_line interval bound and exact-t sorting."
+}

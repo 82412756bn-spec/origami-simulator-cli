@@ -1,0 +1,64 @@
+{
+ "phase": "A1D-U01/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "version-negotiation-evidence.md",
+   "exists": true
+  },
+  {
+   "file": "version-compatibility-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "unresolved-version-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "a1d-u01-decision-evidence.json",
+   "exists": true
+  }
+ ],
+ "matrix": {
+  "scenarios_total": 9,
+  "required_8_scenarios_present": true,
+  "all_statuses_defined": true,
+  "status_counts": {
+   "UNVERIFIED": 5,
+   "DESIGN_ONLY": 2,
+   "CONFLICT": 1,
+   "VERIFIED": 1
+  },
+  "every_scenario_has_expected_evidence_unresolved": true,
+  "expected_not_claimed_implemented": true
+ },
+ "source_evidence": {
+  "adapter_surfaces_4": true,
+  "no_contract_version_observed": true,
+  "mcp_protocol_version_recorded": true,
+  "cli_version_recorded": true,
+  "current_surface_status_verified": true
+ },
+ "version_evidence": {
+  "a1_original_1_0": true,
+  "candidate_1_1_not_applied": true,
+  "a1d_u01_open": true,
+  "fb02_blocked": true,
+  "sufficient_to_approve_false": true,
+  "recommendation_defer": true
+ },
+ "unresolved": {
+  "unresolved_count": 10,
+  "includes_default_unknown_unsupported_multi_adapter_legacy": true,
+  "all_have_required_evidence": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "decision_open_preserved": true,
+  "freeze_blocked_preserved": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

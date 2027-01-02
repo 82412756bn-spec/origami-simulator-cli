@@ -1,0 +1,10 @@
+{
+ "phase": "M6-59-BU/BU5",
+ "actual_policy_contract_complete": false,
+ "accepted_owner_decisions": 0,
+ "pending_decisions": 11,
+ "policy_contract_gate": "CLOSED_AWAITING_ALL_11_OWNER_DECISIONS",
+ "oracle_gate": "CLOSED",
+ "production_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED",
+ "validation_status": "INTAKE_AND_CONFLICT_FRAMEWORK_VERIFIED_NO_OWNER_DECISIONS_INFERRED"
+}

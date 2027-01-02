@@ -1,0 +1,4523 @@
+{
+ "phase": "M6-59-G/G3",
+ "r4_total": 72,
+ "by_original_class": {
+  "CF_association_missing_face_geometry_covers_cell": {
+   "full_coverage": 38
+  },
+  "cell_covers_intersection_but_CF_misses_one_face": {
+   "full_coverage": 34
+  }
+ },
+ "by_coverage": {
+  "full_coverage": 72
+ },
+ "by_coverage_original": {
+  "cell_covers_point_but_CF_misses_one_face": {
+   "full_coverage": 38
+  },
+  "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)": {
+   "full_coverage": 34
+  }
+ },
+ "gaps": [
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    15
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 29.09520429110853,
+   "covered_total": 29.095180370786693,
+   "uncovered_total": 0.000023920321837067604,
+   "coverage_ratio": 0.9999991778603238,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 29.09520429110853,
+     "cell_hits": [
+      {
+       "cell": 1,
+       "area": 0.01088210241869092,
+       "cell_area": 30814.126005141617,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 2.4828752572648227,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 2.2252996836032253,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 14.036177084082738,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.20619494310813025,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 0.5107180672639515,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 0.46405491372570395,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 9.15897831931943,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 29.095180370786693,
+     "uncovered_area": 0.000023920321837067604,
+     "uncovered_ratio": 8.221396762757096e-7,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000029095204291108527,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    24
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1354.467714895727,
+   "covered_total": 1354.4677148956398,
+   "uncovered_total": 8.731149137020111e-11,
+   "coverage_ratio": 0.9999999999999355,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1354.467714895727,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 2.083670368854655,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8,
+       "area": 34.943338693876285,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.600875898700906,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 619.8980405632465,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 624.6396315739257,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.006416819785954431,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 18.490685918164672,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 18.373088859167183,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009531817224342376,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.4224343826936092,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 10,
+     "cover_sum": 1354.4677148956398,
+     "uncovered_area": 8.731149137020111e-11,
+     "uncovered_ratio": 6.446184756564886e-14,
+     "sample_inside_points": 188,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.001354467714895727,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    25
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1336.0770949002472,
+   "covered_total": 1336.0770949002472,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1336.0770949002472,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.93681549257599,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.5910764883738,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 610.801163768192,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 617.6236929522711,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 18.47966136285686,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 18.36212111567147,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.2825637203059159,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 7,
+     "cover_sum": 1336.0770949002472,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 165,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013360770949002471,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    26
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1354.4710962934769,
+   "covered_total": 1354.4710962934478,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999999785,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1354.4710962934769,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 2.083670368854655,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8,
+       "area": 34.943338693876285,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.600875898700906,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 619.8980405632756,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 624.6396315739839,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.006417606782633811,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 18.490685918193776,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 18.373088859167183,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009531817224342376,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.42581499338848516,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 10,
+     "cover_sum": 1354.4710962934478,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 2.1487228879506263e-14,
+     "sample_inside_points": 188,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013544710962934768,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    27
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1336.0865718032874,
+   "covered_total": 1336.086571803433,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000000000109,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1336.0865718032874,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.93681549257599,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.5910764883738,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 610.8011637682212,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 617.6236929523002,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 18.479661362827756,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 18.362121115700575,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.2920406234334223,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 7,
+     "cover_sum": 1336.086571803433,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 163,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013360865718032872,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    46
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 35.59107648831559,
+   "covered_total": 35.59107648831559,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 35.59107648831559,
+     "cell_hits": [
+      {
+       "cell": 9,
+       "area": 35.59107648831559,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 35.59107648831559,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003559107648831559,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    47
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 36.52901198543259,
+   "covered_total": 36.52901198543259,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 36.52901198543259,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 0.0019039103644900024,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.600875898700906,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 0.4953743201913312,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.005042862787377089,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.42581499338848516,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 36.52901198543259,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1199,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003652901198543259,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    48
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.99636263260618,
+   "covered_total": 34.99636263254797,
+   "uncovered_total": 5.820766091346741e-11,
+   "coverage_ratio": 0.9999999999983368,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.99636263260618,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.94333869393449,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.04349212138913572,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009531817224342376,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 34.99636263254797,
+     "uncovered_area": 5.820766091346741e-11,
+     "uncovered_ratio": 1.66324887887735e-12,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000034996362632606176,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    49
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.02742985030636,
+   "covered_total": 34.027429850248154,
+   "uncovered_total": 5.820766091346741e-11,
+   "coverage_ratio": 0.9999999999982894,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.02742985030636,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 33.73600408522179,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.29142576502636075,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 34.027429850248154,
+     "uncovered_area": 5.820766091346741e-11,
+     "uncovered_ratio": 1.7106099746450096e-12,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003402742985030636,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    50
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 36.525630587682826,
+   "covered_total": 36.525630587741034,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000015936,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 36.525630587682826,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 0.0019039103644900024,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 35.600875898700906,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 0.4953743201913312,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.005042075790697709,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.4224343826936092,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 36.525630587741034,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000036525630587682826,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    51
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 35.59107648831559,
+   "covered_total": 35.59107648831559,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 35.59107648831559,
+     "cell_hits": [
+      {
+       "cell": 9,
+       "area": 35.59107648831559,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 35.59107648831559,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003559107648831559,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    52
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.99636263260618,
+   "covered_total": 34.99636263260618,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.99636263260618,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.94333869393449,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.04349212144734338,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009531817224342376,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 34.99636263260618,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000034996362632606176,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    53
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.017952947178856,
+   "covered_total": 34.01795294706244,
+   "uncovered_total": 1.1641532182693481e-10,
+   "coverage_ratio": 0.9999999999965778,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.017952947178856,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 33.73600408522179,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.2819488618406467,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 34.01795294706244,
+     "uncovered_area": 1.1641532182693481e-10,
+     "uncovered_ratio": 3.4221730510268477e-12,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003401795294717885,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    14
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.475339655706193,
+   "covered_total": 4.475339655706193,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.475339655706193,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 0.5938964410452172,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.7555720812524669,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 18,
+       "area": 0.0033144967164844275,
+       "cell_area": 1644.4615560873644,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 3.1225566366920248,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 4.475339655706193,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004475339655706193,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    24
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1336.0834307637415,
+   "covered_total": 1336.0834307637124,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999999782,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1336.0834307637415,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 2.083670368854655,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8,
+       "area": 35.537235134863295,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.11800064140698,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 618.4283129609539,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 610.6034544898721,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.006416819785954431,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 17.979967850929825,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 17.90903394544148,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009717378590721637,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.40762117301346734,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 10,
+     "cover_sum": 1336.0834307637124,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 2.178294392895597e-14,
+     "sample_inside_points": 163,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013360834307637414,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    25
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1317.7108555043524,
+   "covered_total": 1317.7108555041777,
+   "uncovered_total": 1.7462298274040222e-10,
+   "coverage_ratio": 0.9999999999998674,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1317.7108555043524,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 35.53071193344658,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.108906789449975,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 609.3314361658413,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 603.5875158681592,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 17.9689432955347,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 17.898066201945767,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.28527524980017915,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 7,
+     "cover_sum": 1317.7108555041777,
+     "uncovered_area": 1.7462298274040222e-10,
+     "uncovered_ratio": 1.325199545947168e-13,
+     "sample_inside_points": 132,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013177108555043524,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    26
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1336.0865718034038,
+   "covered_total": 1336.086571803433,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000000218,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1336.0865718034038,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 2.083670368883759,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8,
+       "area": 35.537235134863295,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.11800064140698,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 618.4283129609539,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 610.6034544899012,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.006417606782633811,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 17.979967850929825,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 17.90903394544148,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009717378590721637,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.4107614256790839,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 10,
+     "cover_sum": 1336.086571803433,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 162,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0013360865718034037,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    27
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1317.720519659255,
+   "covered_total": 1317.7205196592258,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999999779,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1317.720519659255,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 35.53071193344658,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.108906789449975,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 609.3314361659286,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 603.5875158681592,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 17.9689432955347,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 17.898066201945767,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.29493940476095304,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 7,
+     "cover_sum": 1317.7205196592258,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 2.2086497115685477e-14,
+     "sample_inside_points": 131,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.001317720519659255,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    46
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 33.108906789449975,
+   "covered_total": 33.108906789449975,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 33.108906789449975,
+     "cell_hits": [
+      {
+       "cell": 9,
+       "area": 33.108906789449975,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 33.108906789449975,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1197,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000033108906789449974,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    47
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.014925246709026,
+   "covered_total": 34.01492524667992,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999991444,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.014925246709026,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 0.0019039103644900024,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.11800064140698,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 0.479216406471096,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.005042862787377089,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.4107614256499801,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 34.01492524667992,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 8.556194154667303e-13,
+     "sample_inside_points": 1199,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000034014925246709026,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    48
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 35.5910764883738,
+   "covered_total": 35.59107648843201,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000016354,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 35.5910764883738,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 35.5372351349215,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.044123974919784814,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009717378590721637,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 35.59107648843201,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000355910764883738,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    49
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.61560753348749,
+   "covered_total": 34.615607533371076,
+   "uncovered_total": 1.1641532182693481e-10,
+   "coverage_ratio": 0.9999999999966369,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.61560753348749,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.32128298707539,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.29432454629568383,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 34.615607533371076,
+     "uncovered_area": 1.1641532182693481e-10,
+     "uncovered_ratio": 3.3630876394214212e-12,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000034615607533487486,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    50
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.011784207075834,
+   "covered_total": 34.01178420704673,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999991444,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.011784207075834,
+     "cell_hits": [
+      {
+       "cell": 7,
+       "area": 0.0019039103644900024,
+       "cell_area": 3725.5650337467087,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9,
+       "area": 33.11800064140698,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 14,
+       "area": 0.479216406471096,
+       "cell_area": 2233.5656457289006,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 23,
+       "area": 0.005042075790697709,
+       "cell_area": 1280.2659839387052,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 30,
+       "area": 0.40762117301346734,
+       "cell_area": 931.7356983947102,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 34.01178420704673,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 8.556984332118315e-13,
+     "sample_inside_points": 1199,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003401178420707583,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    51
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 33.108906789449975,
+   "covered_total": 33.108906789449975,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 33.108906789449975,
+     "cell_hits": [
+      {
+       "cell": 9,
+       "area": 33.108906789449975,
+       "cell_area": 3672.3394136068237,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 33.108906789449975,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1197,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000033108906789449974,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    52
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 35.5910764883738,
+   "covered_total": 35.59107648843201,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000016354,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 35.5910764883738,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 35.5372351349215,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.044123974919784814,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.009717378590721637,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 35.59107648843201,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1198,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000355910764883738,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    53
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 34.60594337846851,
+   "covered_total": 34.60594337846851,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 34.60594337846851,
+     "cell_hits": [
+      {
+       "cell": 8,
+       "area": 34.3212829871336,
+       "cell_area": 3686.226487572596,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 29,
+       "area": 0.28466039133490995,
+       "cell_area": 932.2499330128194,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 34.60594337846851,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 1202,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00003460594337846851,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    3
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 14.893188294721767,
+   "covered_total": 14.89318829466356,
+   "uncovered_total": 5.820766091346741e-11,
+   "coverage_ratio": 0.9999999999960917,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 14.893188294721767,
+     "cell_hits": [
+      {
+       "cell": 0,
+       "area": 0.517805288778618,
+       "cell_area": 32099.933241938037,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 6,
+       "area": 0.0003715589118655771,
+       "cell_area": 3727.088541682635,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.001478359685279429,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.0005789982678834349,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 8.33188019922818,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.8757136721978895,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0010447044915053993,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.598411976970965,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5636062851408496,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 11,
+     "cover_sum": 14.89318829466356,
+     "uncovered_area": 5.820766091346741e-11,
+     "uncovered_ratio": 3.908341166551728e-12,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000014893188294721767,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    30
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.249247145256959,
+   "covered_total": 3.2492471451405436,
+   "uncovered_total": 1.1641532182693481e-10,
+   "coverage_ratio": 0.9999999999641715,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.249247145256959,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0009201463835779577,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 1.4087527326482814,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.4748258334584534,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.000650640344247222,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 0.3640977923059836,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 3.2492471451405436,
+     "uncovered_area": 1.1641532182693481e-10,
+     "uncovered_ratio": 3.5828398586691194e-11,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003249247145256959,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    31
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.249247145256959,
+   "covered_total": 3.249247145256959,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.249247145256959,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0009201463835779577,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 1.408752732706489,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.4748258334875572,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.000650640344247222,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 0.36409779233508743,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 3.249247145256959,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003249247145256959,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    35
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 14.372635635343613,
+   "covered_total": 14.372635635227198,
+   "uncovered_total": 1.1641532182693481e-10,
+   "coverage_ratio": 0.9999999999919003,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 14.372635635343613,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.001478359685279429,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 8.331880199199077,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.8757136721978895,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0010447044915053993,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.5984104935778305,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.561810955085093,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 14.372635635227198,
+     "uncovered_area": 1.1641532182693481e-10,
+     "uncovered_ratio": 8.099789404015711e-12,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000014372635635343612,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    28
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 11.302003559627337,
+   "covered_total": 11.302003559685545,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.00000000000515,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 11.302003559627337,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 0.009817577549256384,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.0005582133308053017,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 6.923162649269216,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.4008878387394361,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0003940640890505165,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.4060268462926615,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5588591194245964,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 9,
+     "cover_sum": 11.302003559685545,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000011302003559627337,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    29
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 11.30200445340597,
+   "covered_total": 11.302004453464178,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.00000000000515,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 11.30200445340597,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 0.009817577549256384,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.0005582133308053017,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 6.923162649269216,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.40088783876853995,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0003940640890505165,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.4060269221081398,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5588599373586476,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 9,
+     "cover_sum": 11.302004453464178,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00001130200445340597,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    34
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 14.375382901635021,
+   "covered_total": 14.37538290154771,
+   "uncovered_total": 8.731149137020111e-11,
+   "coverage_ratio": 0.9999999999939263,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 14.375382901635021,
+     "cell_hits": [
+      {
+       "cell": 6,
+       "area": 0.00037145460373722017,
+       "cell_area": 3727.088541682635,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.001478359685279429,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 13,
+       "area": 0.0005789982678834349,
+       "cell_area": 2239.10880937989,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 8.331880199169973,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.8757136721978895,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0010447044915053993,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.598411976970965,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5636062851699535,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 10,
+     "cover_sum": 14.37538290154771,
+     "uncovered_area": 8.731149137020111e-11,
+     "uncovered_ratio": 6.073681095497673e-12,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00001437538290163502,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    38
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 7.279403899738099,
+   "covered_total": 7.279403899738099,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 7.279403899738099,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.011875936237629503,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.01074695511488244,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036414567148312926,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.687157060630852,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5584208671934903,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 7.279403899738099,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000007279403899738099,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    42
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 7.2709938224288635,
+   "covered_total": 7.270993822487071,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000080054,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 7.2709938224288635,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.007150386896682903,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.007092339947121218,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036094354290980846,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.68715786744724,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.558422168920515,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 7.270993822487071,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000007270993822428863,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    5
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 102.2093448889791,
+   "covered_total": 102.20924349289271,
+   "uncovered_total": 0.00010139608639292419,
+   "coverage_ratio": 0.999999007956792,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 102.2093448889791,
+     "cell_hits": [
+      {
+       "cell": 1,
+       "area": 102.20924349289271,
+       "cell_area": 30814.126005141617,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 102.20924349289271,
+     "uncovered_area": 0.00010139608639292419,
+     "uncovered_ratio": 9.920432080164657e-7,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0001022093448889791,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    38
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1.9274144276278093,
+   "covered_total": 1.9274144275987055,
+   "uncovered_total": 2.9103830456733704e-11,
+   "coverage_ratio": 0.9999999999849001,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1.9274144276278093,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0024165306822396815,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.000438586255768314,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0016288467159029096,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.9229304639447946,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 1.9274144275987055,
+     "uncovered_area": 2.9103830456733704e-11,
+     "uncovered_ratio": 1.5099933900854745e-11,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000019274144276278093,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    42
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1.9271564429509453,
+   "covered_total": 1.9271564429800492,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000000015102,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1.9271564429509453,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0024165306822396815,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.00021225935779511929,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0015968254301697016,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.9229308275098447,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 1.9271564429800492,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000019271564429509454,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    5,
+    32
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.4980895100161433,
+   "covered_total": 3.4980895099579357,
+   "uncovered_total": 5.820766091346741e-11,
+   "coverage_ratio": 0.9999999999833602,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.4980895100161433,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 2.2373677595169283,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.5664002304547466,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0029061055975034833,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 0.6914154143887572,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.4980895099579357,
+     "uncovered_area": 5.820766091346741e-11,
+     "uncovered_ratio": 1.663984319063316e-11,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003498089510016143,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    25,
+    32
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 10.747005694545805,
+   "covered_total": 10.747005694545805,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 10.747005694545805,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 4.4915703102597035,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 5,
+       "area": 2.684447509702295,
+       "cell_area": 11559.095776390022,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.7424535584868863,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.004165312275290489,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 2.82436900382163,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 10.747005694545805,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000010747005694545805,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    28,
+    35
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 11.302003559598234,
+   "covered_total": 11.302003559685545,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000077254,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 11.302003559598234,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 0.009817577549256384,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.0005582133308053017,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 6.923162649269216,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.4008878387394361,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0003940640890505165,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.4060268462926615,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5588591194245964,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 9,
+     "cover_sum": 11.302003559685545,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000011302003559598233,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    29,
+    35
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 11.30200445340597,
+   "covered_total": 11.302004453464178,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.00000000000515,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 11.30200445340597,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 0.009817577549256384,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 11,
+       "area": 0.0005582133308053017,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 6.923162649269216,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.40088783876853995,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0003940640890505165,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.4060269221081398,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5588599373586476,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 9,
+     "cover_sum": 11.302004453464178,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.00001130200445340597,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    34
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.2492471451987512,
+   "covered_total": 3.2492471451987512,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.2492471451987512,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0009201463835779577,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 1.408752732706489,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.4748258334584534,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.000650640344247222,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 0.3640977923059836,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 3.2492471451987512,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003249247145198751,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    38
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.2937764768430497,
+   "covered_total": 3.2937764768721536,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000000008836,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.2937764768430497,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.004706159554189071,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.004512459505349398,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0032473925675731152,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 3.281310465245042,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.2937764768721536,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000032937764768430497,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    42
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.292090868228115,
+   "covered_total": 3.292090868228115,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.292090868228115,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.004706159554189071,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.0028584224928636104,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0032153713109437376,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 3.2813109148701187,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.292090868228115,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003292090868228115,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    34
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.249247145256959,
+   "covered_total": 3.249247145256959,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.249247145256959,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0009201463835779577,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 1.408752732706489,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.4748258334584534,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.000650640344247222,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 0.36409779236419126,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 5,
+     "cover_sum": 3.249247145256959,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003249247145256959,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    38
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.2937764768430497,
+   "covered_total": 3.2937764768721536,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000000008836,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.2937764768430497,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.004706159554189071,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.004512459505349398,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0032473925675731152,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 3.281310465245042,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.2937764768721536,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000032937764768430497,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    42
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.292090868228115,
+   "covered_total": 3.292090868228115,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.292090868228115,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.004706159554189071,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.0028584224928636104,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0032153713109437376,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 3.2813109148701187,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.292090868228115,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000003292090868228115,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    37
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 3.498089509899728,
+   "covered_total": 3.498089509899728,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 3.498089509899728,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 2.2373677594587207,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.5664002304547466,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0029061055975034833,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 0.6914154143887572,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 3.498089509899728,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000034980895098997277,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    38
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 2.2604128784150817,
+   "covered_total": 2.2604128784150817,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 2.2604128784150817,
+     "cell_hits": [
+      {
+       "cell": 15,
+       "area": 0.000007342314347624779,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.004442954726982862,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 2.255962581373751,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 2.2604128784150817,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 33,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000022604128784150816,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    49
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 2.9702237159362994,
+   "covered_total": 2.9702237159362994,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 2.9702237159362994,
+     "cell_hits": [
+      {
+       "cell": 15,
+       "area": 0.000007342372555285692,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.004442954726982862,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 2.9657734188367613,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 2.9702237159362994,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 47,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000029702237159362993,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    55
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 2.9657734188367613,
+   "covered_total": 2.9657734188367613,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 2.9657734188367613,
+     "cell_hits": [
+      {
+       "cell": 26,
+       "area": 2.9657734188367613,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 2.9657734188367613,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000002965773418836761,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    57
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 0.9239909779862501,
+   "covered_total": 0.9239909780444577,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000629958,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 0.9239909779862501,
+     "cell_hits": [
+      {
+       "cell": 4,
+       "area": 0.4578288560733199,
+       "cell_area": 11567.90601321499,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 26,
+       "area": 0.4661621219711378,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 0.9239909780444577,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 9.239909779862501e-7,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    58
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 2.255962581373751,
+   "covered_total": 2.255962581373751,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 2.255962581373751,
+     "cell_hits": [
+      {
+       "cell": 26,
+       "area": 2.255962581373751,
+       "cell_area": 1162.0799279421335,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 2.255962581373751,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000002255962581373751,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    61
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 0.9713699970743619,
+   "covered_total": 0.9713699970743619,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 0.9713699970743619,
+     "cell_hits": [
+      {
+       "cell": 5,
+       "area": 0.9713699970743619,
+       "cell_area": 11559.095776390022,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 0.9713699970743619,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 9.71369997074362e-7,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    33,
+    61
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 0.7297834157070611,
+   "covered_total": 0.7297834157070611,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 0.7297834157070611,
+     "cell_hits": [
+      {
+       "cell": 5,
+       "area": 0.7297834157070611,
+       "cell_area": 11559.095776390022,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 0.7297834157070611,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 7.29783415707061e-7,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    34,
+    35
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 14.372635635343613,
+   "covered_total": 14.372635635256302,
+   "uncovered_total": 8.731149137020111e-11,
+   "coverage_ratio": 0.9999999999939252,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 14.372635635343613,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.001478359685279429,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 8.33188019922818,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 1.8757136721978895,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0010447044915053993,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.5984104935778305,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.561810955085093,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 14.372635635256302,
+     "uncovered_area": 8.731149137020111e-11,
+     "uncovered_ratio": 6.074842053011783e-12,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000014372635635343612,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    35,
+    38
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 7.279403899738099,
+   "covered_total": 7.279403899738099,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 7.279403899738099,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.011875936237629503,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.01074695511488244,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036414567148312926,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.687157060630852,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.5584208671934903,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 7.279403899738099,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000007279403899738099,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    35,
+    42
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 7.2709938224288635,
+   "covered_total": 7.270993822487071,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000080054,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 7.2709938224288635,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 12,
+       "area": 0.0013453215942718089,
+       "cell_area": 2287.8739366128866,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 15,
+       "area": 0.007150386896682903,
+       "cell_area": 1984.7936809223902,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.007092339947121218,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 17,
+       "area": 0.0009519293962512165,
+       "cell_area": 1645.6471791581134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036094354290980846,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.68715786744724,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.558422168920515,
+       "cell_area": 1211.2911192922038,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 8,
+     "cover_sum": 7.270993822487071,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000007270993822428863,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    36,
+    38
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1.9274144275987055,
+   "covered_total": 1.9274144276569132,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000301998,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1.9274144275987055,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.002416530711343512,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.00043858628487214446,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0016288466867990792,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.9229304639738984,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 1.9274144276569132,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000019274144275987052,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    36,
+    42
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1.9271564429800492,
+   "covered_total": 1.927156443009153,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000000015102,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1.9271564429800492,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.0024165306822396815,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 16,
+       "area": 0.00021225935779511929,
+       "cell_area": 1976.90886169867,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0015968254301697016,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 1.9229308275389485,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 4,
+     "cover_sum": 1.927156443009153,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000001927156442980049,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    39
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.604002949345158,
+   "covered_total": 4.604002949374262,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000063214,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.604002949345158,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.003637185785919428,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101390732452,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 4.604002949374262,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004604002949345158,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    41
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.6040068758884445,
+   "covered_total": 4.6040068758884445,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.6040068758884445,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036414567148312926,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101046317723,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 4.6040068758884445,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004604006875888444,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    43
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.6003652522631455,
+   "covered_total": 4.6003652522631455,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.6003652522631455,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595100879407255,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 4.6003652522631455,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004600365252263145,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    44
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.600365252234042,
+   "covered_total": 4.6003652522631455,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.0000000000063265,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.600365252234042,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595100879407255,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 4.6003652522631455,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004600365252234042,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    39,
+    42
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.603971436154097,
+   "covered_total": 4.603971436154097,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.603971436154097,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.003605457575758919,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101605722448,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 4.603971436154097,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000004603971436154097,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    41,
+    42
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.603975069243461,
+   "covered_total": 4.603975069243461,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.603975069243461,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 20,
+       "area": 0.0036094354290980846,
+       "cell_area": 1641.328853793675,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101260958472,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 3,
+     "cover_sum": 4.603975069243461,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000046039750692434605,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    42,
+    43
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.600365466729272,
+   "covered_total": 4.600365466729272,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.600365466729272,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101093873382,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 4.600365466729272,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000046003654667292716,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    42,
+    44
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 4.600365466729272,
+   "covered_total": 4.600365466729272,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 4.600365466729272,
+     "cell_hits": [
+      {
+       "cell": 11,
+       "area": 0.005264372855890542,
+       "cell_area": 2301.3177428383497,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 24,
+       "area": 4.595101093873382,
+       "cell_area": 1215.7959350159508,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 2,
+     "cover_sum": 4.600365466729272,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.0000046003654667292716,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    5,
+    94
+   ],
+   "original_class": "CF_association_missing_face_geometry_covers_cell",
+   "original_E_class": "cell_covers_point_but_CF_misses_one_face",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 0.08062230628183897,
+   "covered_total": 0.08062230628183897,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 0.08062230628183897,
+     "cell_hits": [
+      {
+       "cell": 14,
+       "area": 1.609805622138083e-10,
+       "cell_area": 743.8292607774201,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 25,
+       "area": 2.310944182681851e-7,
+       "cell_area": 371.8906929247605,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 74,
+       "area": 0.020010569588976068,
+       "cell_area": 96.74793688113277,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 89,
+       "area": 0.019154470810008206,
+       "cell_area": 82.6493177546372,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 90,
+       "area": 0.000002278340616612695,
+       "cell_area": 82.64372052760291,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 101,
+       "area": 0.0046465565787912055,
+       "cell_area": 74.37939089350903,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 153,
+       "area": 0.022225753928069025,
+       "cell_area": 41.3187778107108,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 193,
+       "area": 0.00529187882784754,
+       "cell_area": 27.216919346959912,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 204,
+       "area": 0.007741701281247515,
+       "cell_area": 24.796113889098706,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 248,
+       "area": 0.0009434064177185064,
+       "cell_area": 14.353337511754034,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 287,
+       "area": 3.872810339089483e-8,
+       "cell_area": 6.9740345996679025,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 325,
+       "area": 0.0006054205250620726,
+       "cell_area": 3.3537668020198907,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 12,
+     "cover_sum": 0.08062230628183897,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 64,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 8.062230628183897e-8,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    107,
+    110
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 2,
+   "total_intersection_area": 0.0805207536582202,
+   "covered_total": 0.0805207536582202,
+   "uncovered_total": 0,
+   "coverage_ratio": 1,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 0.0000020630286599043757,
+     "cell_hits": [
+      {
+       "cell": 19,
+       "area": 0.0000020630286599043757,
+       "cell_area": 557.8839227695569,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 1,
+     "cover_sum": 0.0000020630286599043757,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 2050,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 1e-9,
+     "coverage_class": "full_coverage"
+    },
+    {
+     "piece_area": 0.0805186906295603,
+     "cell_hits": [
+      {
+       "cell": 19,
+       "area": 0.02833324837956752,
+       "cell_area": 557.8839227695569,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 37,
+       "area": 0.00871442680590917,
+       "cell_area": 226.9279531263478,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 55,
+       "area": 0.01950029491308669,
+       "cell_area": 130.32246733316083,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 117,
+       "area": 0.011921902354515623,
+       "cell_area": 57.64155236945089,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 118,
+       "area": 0.008837261118060269,
+       "cell_area": 55.65343207165415,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 127,
+       "area": 0.003211557058421022,
+       "cell_area": 49.61354975734184,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 6,
+     "cover_sum": 0.0805186906295603,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 4096,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 8.051869062956029e-8,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    233
+   ],
+   "original_class": "cell_covers_intersection_but_CF_misses_one_face",
+   "original_E_class": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)",
+   "intersection_piece_count": 1,
+   "total_intersection_area": 1.9249102212488651,
+   "covered_total": 1.9249102622270584,
+   "uncovered_total": 0,
+   "coverage_ratio": 1.000000021288366,
+   "coverage_class": "full_coverage",
+   "pieces": [
+    {
+     "piece_area": 1.9249102212488651,
+     "cell_hits": [
+      {
+       "cell": 2425,
+       "area": 3.725290298461914e-9,
+       "cell_area": 47.18303348869085,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 3467,
+       "area": 3.725290298461914e-9,
+       "cell_area": 15.225879609584808,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 4334,
+       "area": 3.725290298461914e-9,
+       "cell_area": 6.652940023690462,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 4539,
+       "area": 3.725290298461914e-9,
+       "cell_area": 5.448708653450012,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 4604,
+       "area": 3.725290298461914e-9,
+       "cell_area": 5.16736875846982,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 4741,
+       "area": 3.725290298461914e-9,
+       "cell_area": 4.535609368234873,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 5258,
+       "area": 3.725290298461914e-9,
+       "cell_area": 2.7416045516729355,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 6039,
+       "area": 3.725290298461914e-9,
+       "cell_area": 1.4110375195741653,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 6518,
+       "area": 3.725290298461914e-9,
+       "cell_area": 0.9320382885634899,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 7404,
+       "area": 3.725290298461914e-9,
+       "cell_area": 0.3874541334807873,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 7414,
+       "area": 0.38356951251626015,
+       "cell_area": 0.38356950879096985,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 7893,
+       "area": 0.23364467918872833,
+       "cell_area": 0.23364467918872833,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 7897,
+       "area": 0.23241528496146202,
+       "cell_area": 0.23241528123617172,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8052,
+       "area": 0.19214216992259026,
+       "cell_area": 0.19214216992259026,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8086,
+       "area": 0.18513162806630135,
+       "cell_area": 0.18513162434101105,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8345,
+       "area": 0.13404716551303864,
+       "cell_area": 0.13404716923832893,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8450,
+       "area": 0.11636625975370407,
+       "cell_area": 0.11636625975370407,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8541,
+       "area": 0.10356541350483894,
+       "cell_area": 0.10356542095541954,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8578,
+       "area": 0.09897251427173615,
+       "cell_area": 0.09897251427173615,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8698,
+       "area": 0.08499811962246895,
+       "cell_area": 0.08499811589717865,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 8767,
+       "area": 0.07917939126491547,
+       "cell_area": 0.07917939126491547,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9213,
+       "area": 0.04380863159894943,
+       "cell_area": 0.043808627873659134,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 9777,
+       "area": 0.016398131847381592,
+       "cell_area": 0.016398131847381592,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10060,
+       "area": 0.008945617824792862,
+       "cell_area": 0.008945610374212265,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10386,
+       "area": 0.0036018751561641693,
+       "cell_area": 0.0036018751561641693,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10393,
+       "area": 0.0035406500101089478,
+       "cell_area": 0.0035406500101089478,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10414,
+       "area": 0.0033408738672733307,
+       "cell_area": 0.0033408701419830322,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10639,
+       "area": 0.0011668503284454346,
+       "cell_area": 0.0011668428778648376,
+       "cell_health": "valid"
+      },
+      {
+       "cell": 10994,
+       "area": 0.00007545575499534607,
+       "cell_area": 0.00007546320557594299,
+       "cell_health": "valid"
+      }
+     ],
+     "covering_cell_count": 29,
+     "cover_sum": 1.9249102622270584,
+     "uncovered_area": 0,
+     "uncovered_ratio": 0,
+     "sample_inside_points": 46,
+     "sample_uncovered_points": 0,
+     "sample_uncovered_area": 0,
+     "eps": 0.000001924910221248865,
+     "coverage_class": "full_coverage"
+    }
+   ]
+  }
+ ],
+ "tolerance_definition": "eps_rel = 1e-6 * intersection_area (absolute floor 1e-9); uncovered_area = max(0, area(P) - sum_piece_cell_intersection_area); cell union assumed disjoint; if sum>areaP*(1+1e-6) -> ambiguous_coverage",
+ "notes": "exact intersection polygons; coverage via exact piece-cell clipping (convex clip or triangulated convex clip) + 64-grid sampling cross-check"
+}

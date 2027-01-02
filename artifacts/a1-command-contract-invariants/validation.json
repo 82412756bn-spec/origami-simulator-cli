@@ -1,0 +1,83 @@
+{
+ "phase": "A1-E/VALIDATION",
+ "files_present": [
+  {
+   "file": "state-combination-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "result-artifact-invariants.md",
+   "exists": true
+  },
+  {
+   "file": "partial-and-error-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "command-contract-final-adr-candidate.md",
+   "exists": true
+  },
+  {
+   "file": "remaining-owner-decisions.json",
+   "exists": true
+  },
+  {
+   "file": "review-report.md",
+   "exists": true
+  }
+ ],
+ "state_matrix": {
+  "all_63_combinations": true,
+  "all_classifications_allowed": true,
+  "transport_ok_completed_failed_valid": true,
+  "transport_ok_not_started_ok_invalid": true,
+  "timeout_ok_invalid": true,
+  "transport_error_not_started_failed_valid": true,
+  "transport_unknown_ok_invalid": true,
+  "counts": {
+   "INVALID": 20,
+   "VALID": 8,
+   "CONDITIONAL": 28,
+   "NOT_APPLICABLE": 7
+  },
+  "not_current_protocol_behavior": true
+ },
+ "result_artifact_invariants": {
+  "required_optional_defined": true,
+  "artifact_status_not_one_to_one": true,
+  "partial_artifact_not_complete": true,
+  "identity_access_integrity_separated": true,
+  "cleanup_policy_owner": true
+ },
+ "partial_error": {
+  "partial_conditions_defined": true,
+  "error_diagnostics_split": true,
+  "partial_may_have_null_error": true,
+  "supersedes_a1c_blanket": true,
+  "exit_code_not_partial_rule": true
+ },
+ "final_adr": {
+  "distinguishes_accepted_principles": true,
+  "distinguishes_candidate": true,
+  "distinguishes_remaining_decisions": true,
+  "distinguishes_compat": true,
+  "distinguishes_unauthorized": true,
+  "not_frozen_or_approved": true
+ },
+ "remaining_decisions": {
+  "total_open": 21,
+  "all_open": true,
+  "preserves_14_a1d": true,
+  "added_7": true
+ },
+ "boundary": {
+  "a1_unchanged": true,
+  "a1c_unchanged": true,
+  "a1d_unchanged": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

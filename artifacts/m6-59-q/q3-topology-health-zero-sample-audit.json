@@ -1,0 +1,163 @@
+{
+ "phase": "M6-59-Q/Q3",
+ "actual_topology_pending_records": 2,
+ "actual_topology_pending_and_facehealth_invalid": 0,
+ "actual_topology_pending_only": 2,
+ "actual_facehealth_only": 72783,
+ "actual_facehealth_only_samples": [
+  {
+   "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,2",
+   "decision": "quarantine",
+   "labels": [
+    "premise_invalid",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved",
+    "premise_invalid_cooccurrence_not_independent"
+   ],
+   "provenance": "h3-semantic+ g4-registry"
+  },
+  {
+   "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,15",
+   "decision": "quarantine",
+   "labels": [
+    "premise_invalid",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved",
+    "premise_invalid_cooccurrence_not_independent"
+   ],
+   "provenance": "h3-semantic+ g4-registry"
+  },
+  {
+   "constraint_id": "Curved_Improvisation-62.fold|ExF|1|8,5,19",
+   "decision": "quarantine",
+   "labels": [
+    "premise_invalid",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "unresolved_semantics": [
+    "self_intersect_geometry_unresolved",
+    "premise_invalid_cooccurrence_not_independent"
+   ],
+   "provenance": "h3-semantic+ g4-registry"
+  }
+ ],
+ "topology_records": [
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|221,233,183",
+   "original_decision": "defer",
+   "original_policy_rule_id": "V2-DEF-01",
+   "primary_semantic": "variable_not_admitted_topology_pending",
+   "proof_level": "artifact-level",
+   "unresolved_semantics": [
+    "topology_pending"
+   ],
+   "provenance": "h3-semantic+ g4-registry",
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent"
+   ],
+   "g4_found": true,
+   "required_pairs": [
+    {
+     "pair": [
+      221,
+      183
+     ],
+     "status": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": null
+    },
+    {
+     "pair": [
+      183,
+      233
+     ],
+     "status": "V_topology_pending",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": "cell_support_absent"
+    }
+   ],
+   "topology_pending_pairs": [
+    {
+     "pair": [
+      183,
+      233
+     ],
+     "status": "V_topology_pending",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": "cell_support_absent"
+    }
+   ],
+   "topology_reason": [
+    "cell_support_absent"
+   ],
+   "missing_evidence": [
+    "cell_support_absent"
+   ]
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|286,233,183",
+   "original_decision": "defer",
+   "original_policy_rule_id": "V2-DEF-01",
+   "primary_semantic": "geometry_fact_false",
+   "proof_level": "exact",
+   "unresolved_semantics": [
+    "topology_pending"
+   ],
+   "provenance": "h3-semantic+ g4-registry",
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:degenerate-contact"
+   ],
+   "g4_found": true,
+   "required_pairs": [
+    {
+     "pair": [
+      286,
+      183
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact"
+    },
+    {
+     "pair": [
+      183,
+      233
+     ],
+     "status": "V_topology_pending",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": "cell_support_absent"
+    }
+   ],
+   "topology_pending_pairs": [
+    {
+     "pair": [
+      183,
+      233
+     ],
+     "status": "V_topology_pending",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": "cell_support_absent"
+    }
+   ],
+   "topology_reason": [
+    "cell_support_absent"
+   ],
+   "missing_evidence": [
+    "cell_support_absent"
+   ]
+  }
+ ],
+ "production_condition": "V_topology_pending:cell_support_absent means the positive-area-overlap required pair has exact geometry but no CF/BF cell support in the admitted topology index",
+ "zero_sample_fact": "No real constraint in the 94,571 registry has both V_topology_pending and FaceHealth-invalid labels; synthetic tests do not count as real evidence"
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AZ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 finite segment not AY BOTH86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 Z_ONLY 0 both definitions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 SURV_ONLY11 both definitions",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 NEITHER22 per-side /30 all-line",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 exact x inside per-side53/all45",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 exact x outside per-side33/all41",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 survivor-only endpoint all11",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 neither extension events all exact outside",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 per-side vs all-line 8 multi events",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no survivor/z winner claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 G-AY frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 per-side strict same as segment distance all rows",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 exact x segdist eps per-side62/all54",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 all 86 rows have source line ids 2/3",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

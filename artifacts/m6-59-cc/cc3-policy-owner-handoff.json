@@ -1,0 +1,674 @@
+{
+ "phase": "M6-59-CC/CC3",
+ "handoff_count": 12,
+ "decisions": [
+  {
+   "decision_id": "D01",
+   "decision_question": "equivalence relation contract",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-03",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "EPSILON_LOCAL_NONTRANSITIVE_AS_IS",
+    "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+    "EXACT_IDENTITY_ONLY",
+    "OWNER_DEFINED_HYBRID"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-03",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D02",
+   "decision_question": "grouping scope / identity class",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-03",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "EVENT_LOCAL_ACTIVE_SET",
+    "COMPONENT_LEVEL",
+    "CANONICAL_TOPOLOGY_VERTEX",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-03",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D01"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D03",
+   "decision_question": "representative identity semantics",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "COORDINATE_POINT",
+    "ENDPOINT_PROVENANCE",
+    "INTERSECTION_PROVENANCE",
+    "TOPOLOGY_BOUNDARY_VERTEX"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D01",
+    "D02"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D04",
+   "decision_question": "tie-break / canonical ordering rule",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "CURRENT_FIRST_AVL_PATH",
+    "STABLE_COORDINATE_KEY",
+    "PROVENANCE_PRIORITY",
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D01",
+    "D02",
+    "D03"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D05",
+   "decision_question": "insertion-order / AVL tree-shape invariance requirement",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-03"
+   ],
+   "candidate_options": [
+    "FIXED_PRODUCTION_ORDER_ONLY",
+    "PERMUTATION_INVARIANT",
+    "TREE_SHAPE_INVARIANT_AND_PERMUTATION_INVARIANT"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-03",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D04"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D06",
+   "decision_question": "downstream invariants and acceptance layers",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "P_SP_SE_EXACT_ONLY",
+    "PLUS_SF_MULTISET_AND_FACE_CELL_MEMBERSHIP",
+    "PLUS_CELL_POLYGON_GEOMETRY_AND_CONVEXITY",
+    "ALL_DOWNSTREAM"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D04",
+    "D05"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D07",
+   "decision_question": "independent semantic oracle and correctness labels",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "OWNER_DEFINED_ORACLE_RULES_WITH_EXPECTED_LABELS",
+    "GEOMETRY_ORACLE_ONLY",
+    "TOPOLOGY_ORACLE_ONLY",
+    "COMBINED_GEOMETRY_AND_TOPOLOGY_ORACLE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D03",
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D08",
+   "decision_question": "ambiguity / failure handling policy",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-03"
+   ],
+   "candidate_options": [
+    "FAIL_CLOSED_RETAIN_BOTH",
+    "QUARANTINE_PENDING_POLICY",
+    "MERGE_BY_CANONICAL_POLICY",
+    "OTHER_OWNER_RULE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-03",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D09",
+   "decision_question": "provenance and observability required fields",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-04"
+   ],
+   "candidate_options": [
+    "CREATION_ID_SEQ_PHASE_SOURCE_LINES",
+    "PLUS_FINAL_P_BOUNDARY_SIGNATURE",
+    "PLUS_SF_MULTISET_AND_CP_OCCURRENCE_PROVENANCE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-04",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D03",
+    "D04",
+    "D06"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D10",
+   "decision_question": "governance / policy owner / versioning / approval",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-02",
+    "RA-06"
+   ],
+   "candidate_options": [
+    "PROJECT_POLICY_OWNER_SIGNOFF",
+    "MULTI_REVIEWER_SIGNOFF",
+    "OTHER_GOVERNANCE"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-02",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-06",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "D11",
+   "decision_question": "migration / rollback / performance acceptance",
+   "conflicting_requirements": [
+    "RA-01",
+    "RA-02",
+    "RA-06"
+   ],
+   "candidate_options": [
+    "BASELINE_149_R4_V144_CORE_BF_P3_PLUS_ROLLBACK",
+    "ADDITIONAL_PERF_AND_DATA_MIGRATION_PLAN",
+    "OWNER_DEFINED_MIGRATION_POLICY"
+   ],
+   "evidence_available": [
+    "BT normative policy package",
+    "BO semantic requirements",
+    "BZ/CA audit artifacts",
+    "CB1 readiness inventory"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-01",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-02",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RA-06",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "D05",
+    "D06",
+    "D08",
+    "D10"
+   ],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "POL-GATE-OVERRIDE",
+   "decision_question": "Emergency closure and manual override authority",
+   "conflicting_requirements": [
+    "RH-03"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CA7 cross-layer gate audit",
+    "CB8 readiness evaluator boundaries"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RH-03",
+     "blocked_gate": [
+      "GATE_AUDIT_OPERATIONS_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [],
+   "required_approval_role": "POLICY_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_POLICY_OWNER_DECISION",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  }
+ ],
+ "all_status_pending": true
+}

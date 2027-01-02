@@ -1,0 +1,139 @@
+{
+ "phase": "M6-59-CB/CB4",
+ "contract_version": "CB4-INTERFACE-CONTRACT-V0",
+ "mock_only": true,
+ "real_provider_selected": false,
+ "no_real_algorithm_provider_identity": true,
+ "identity_interface": [
+  {
+   "field": "principal_identity",
+   "type": "string",
+   "required": true,
+   "source": "identity provider"
+  },
+  {
+   "field": "principal_type",
+   "type": "enum",
+   "required": true,
+   "source": "identity registry"
+  },
+  {
+   "field": "identity_issuer",
+   "type": "string",
+   "required": true,
+   "source": "identity provider"
+  },
+  {
+   "field": "identity_version",
+   "type": "string",
+   "required": true,
+   "source": "identity provider"
+  },
+  {
+   "field": "authentication_context",
+   "type": "object",
+   "required": true,
+   "source": "authentication ceremony"
+  },
+  {
+   "field": "identity_verification_reference",
+   "type": "string",
+   "required": true,
+   "source": "verification evidence"
+  },
+  {
+   "field": "revocation_status",
+   "type": "enum",
+   "required": true,
+   "source": "identity lifecycle registry"
+  }
+ ],
+ "signature_interface": [
+  {
+   "field": "canonical_payload_hash",
+   "type": "digest",
+   "required": true,
+   "source": "canonicalizer"
+  },
+  {
+   "field": "envelope_hash",
+   "type": "digest",
+   "required": true,
+   "source": "envelope"
+  },
+  {
+   "field": "signer_identity",
+   "type": "principal",
+   "required": true,
+   "source": "identity provider"
+  },
+  {
+   "field": "key_identifier",
+   "type": "string",
+   "required": true,
+   "source": "key registry"
+  },
+  {
+   "field": "signature_algorithm_identifier",
+   "type": "string",
+   "required": true,
+   "source": "approved algorithm policy"
+  },
+  {
+   "field": "signature_bytes_or_reference",
+   "type": "bytes/reference",
+   "required": true,
+   "source": "signature service"
+  },
+  {
+   "field": "signing_timestamp",
+   "type": "timestamp",
+   "required": true,
+   "source": "trusted timestamp service"
+  },
+  {
+   "field": "key_lifecycle_metadata",
+   "type": "object",
+   "required": true,
+   "source": "key lifecycle registry"
+  }
+ ],
+ "authorization_interface": {
+  "operations": [
+   "CREATE_PROPOSAL",
+   "APPROVE_DECISION",
+   "REJECT_DECISION",
+   "SUPERSEDE_DECISION",
+   "IMPORT_EXTERNAL_LEDGER",
+   "EXECUTE_RECOVERY",
+   "PUBLISH_SCHEMA",
+   "EVALUATE_GATE"
+  ],
+  "binding_fields": [
+   "principal",
+   "operation",
+   "resource",
+   "policy_version",
+   "authorization_evidence",
+   "evaluation_timestamp"
+  ],
+  "rule": "all six binding fields required per evaluation; missing registry/policy version -> AUTHORIZATION_UNVERIFIED"
+ },
+ "trust_result_classifications": [
+  "IDENTITY_VERIFIED",
+  "IDENTITY_UNVERIFIED",
+  "SIGNATURE_VALID",
+  "SIGNATURE_INVALID",
+  "SIGNATURE_UNAVAILABLE",
+  "KEY_REVOKED",
+  "AUTHORIZATION_GRANTED",
+  "AUTHORIZATION_DENIED",
+  "AUTHORIZATION_UNVERIFIED"
+ ],
+ "separation_rules": {
+  "identity_verified_not_equal_authorization": true,
+  "signature_valid_not_equal_source_trusted": true,
+  "authorization_granted_not_equal_policy_correct": true,
+  "all_tests_mock_only": true
+ }
+}

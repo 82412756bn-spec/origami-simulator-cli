@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AO/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 11261/11503 distinct canonical identities",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 split cause dx>eps event0 vs3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 events0-2 merge11261 pointcomp0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 events4-5 merge11503 pointcomp0 to3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 actual nontrans triple 2~4~3, 2!~3",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 event6 skipped behind eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 raw offset max ~1.24 eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 fixed replay deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 canonical IDs not provenance-stable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 P signatures distinct",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no survivor rule approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 mechanism explained fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 member composition 11261=3×175, 11503=1×175+2×174",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 P11006/P11007 lines174,214",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AN frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

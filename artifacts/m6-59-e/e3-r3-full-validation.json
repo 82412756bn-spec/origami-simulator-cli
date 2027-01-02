@@ -1,0 +1,297 @@
+{
+ "phase": "M6-59-E/E3-R3",
+ "total_entries": 1427564,
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "checked": 32,
+   "expected": 32,
+   "counts": {
+    "positive-area-overlap": 32
+   }
+  },
+  "Bases_boatBase.fold": {
+   "checked": 20,
+   "expected": 20,
+   "counts": {
+    "positive-area-overlap": 20
+   }
+  },
+  "Bases_openSinkBase.fold": {
+   "checked": 24,
+   "expected": 24,
+   "counts": {
+    "positive-area-overlap": 24
+   }
+  },
+  "Bases_pinwheelBase.fold": {
+   "checked": 32,
+   "expected": 32,
+   "counts": {
+    "positive-area-overlap": 32
+   }
+  },
+  "Bases_squareBase.fold": {
+   "checked": 2,
+   "expected": 2,
+   "counts": {
+    "positive-area-overlap": 2
+   }
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "checked": 88,
+   "expected": 88,
+   "counts": {
+    "positive-area-overlap": 88
+   }
+  },
+  "Curved_Improvisation-62.fold": {
+   "checked": 5264,
+   "expected": 5264,
+   "counts": {
+    "ambiguous": 5122,
+    "positive-area-overlap": 142
+   }
+  },
+  "Curved_curvedcrease2.fold": {
+   "checked": 788,
+   "expected": 788,
+   "counts": {
+    "positive-area-overlap": 737,
+    "ambiguous": 51
+   }
+  },
+  "Curved_shell14.fold": {
+   "checked": 1376,
+   "expected": 1376,
+   "counts": {
+    "positive-area-overlap": 1124,
+    "disjoint": 40,
+    "boundary-touch": 7,
+    "degenerate-contact": 205
+   }
+  },
+  "Curved_shell6.fold": {
+   "checked": 6518,
+   "expected": 6518,
+   "counts": {
+    "positive-area-overlap": 4759,
+    "ambiguous": 803,
+    "degenerate-contact": 940,
+    "zero-area-face": 16
+   }
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "checked": 276,
+   "expected": 276,
+   "counts": {
+    "positive-area-overlap": 276
+   }
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "checked": 4076,
+   "expected": 4076,
+   "counts": {
+    "positive-area-overlap": 3735,
+    "ambiguous": 284,
+    "disjoint": 4,
+    "boundary-touch": 4,
+    "degenerate-contact": 49
+   }
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "checked": 385593,
+   "expected": 385593,
+   "counts": {
+    "positive-area-overlap": 382444,
+    "ambiguous": 2020,
+    "boundary-touch": 3,
+    "degenerate-contact": 1097,
+    "zero-area-face": 29
+   }
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "checked": 51013,
+   "expected": 51013,
+   "counts": {
+    "positive-area-overlap": 45172,
+    "ambiguous": 5330,
+    "zero-area-face": 510,
+    "boundary-touch": 1
+   }
+  },
+  "Origami_airplane.fold": {
+   "checked": 20,
+   "expected": 20,
+   "counts": {
+    "positive-area-overlap": 20
+   }
+  },
+  "Origami_flappingBird.fold": {
+   "checked": 634,
+   "expected": 634,
+   "counts": {
+    "positive-area-overlap": 580,
+    "degenerate-contact": 50,
+    "zero-area-face": 4
+   }
+  },
+  "Origami_flat_crane.fold": {
+   "checked": 692,
+   "expected": 692,
+   "counts": {
+    "positive-area-overlap": 563,
+    "disjoint": 120,
+    "boundary-touch": 4,
+    "degenerate-contact": 5
+   }
+  },
+  "Origami_hypar.fold": {
+   "checked": 56222,
+   "expected": 56222,
+   "counts": {
+    "positive-area-overlap": 56222
+   }
+  },
+  "Origami_singlesquaretwist.fold": {
+   "checked": 73,
+   "expected": 73,
+   "counts": {
+    "positive-area-overlap": 73
+   }
+  },
+  "Polygami_polygamiCross.fold": {
+   "checked": 5775,
+   "expected": 5775,
+   "counts": {
+    "positive-area-overlap": 5425,
+    "ambiguous": 339,
+    "zero-area-face": 11
+   }
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "checked": 6,
+   "expected": 6,
+   "counts": {
+    "positive-area-overlap": 6
+   }
+  },
+  "Popup_castlePopup.fold": {
+   "checked": 13317,
+   "expected": 13317,
+   "counts": {
+    "positive-area-overlap": 9815,
+    "ambiguous": 3474,
+    "zero-area-face": 10,
+    "degenerate-contact": 18
+   }
+  },
+  "Popup_geometricPopup.fold": {
+   "checked": 35576,
+   "expected": 35576,
+   "counts": {
+    "positive-area-overlap": 29321,
+    "ambiguous": 5481,
+    "boundary-touch": 1,
+    "disjoint": 1,
+    "degenerate-contact": 772
+   }
+  },
+  "Popup_popupSimple.fold": {
+   "checked": 2889,
+   "expected": 2889,
+   "counts": {
+    "positive-area-overlap": 2443,
+    "ambiguous": 325,
+    "zero-area-face": 121
+   }
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "checked": 8,
+   "expected": 8,
+   "counts": {
+    "positive-area-overlap": 8
+   }
+  },
+  "SimpleFolds_mapfold.fold": {
+   "checked": 8,
+   "expected": 8,
+   "counts": {
+    "positive-area-overlap": 8
+   }
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "checked": 12,
+   "expected": 12,
+   "counts": {
+    "positive-area-overlap": 12
+   }
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "checked": 1,
+   "expected": 1,
+   "counts": {
+    "positive-area-overlap": 1
+   }
+  },
+  "Tessellations_FTpoly7.fold": {
+   "checked": 346155,
+   "expected": 346155,
+   "counts": {
+    "ambiguous": 79463,
+    "positive-area-overlap": 263450,
+    "boundary-touch": 95,
+    "disjoint": 3091,
+    "degenerate-contact": 34,
+    "zero-area-face": 22
+   }
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "checked": 36253,
+   "expected": 36253,
+   "counts": {
+    "positive-area-overlap": 21938,
+    "ambiguous": 13948,
+    "degenerate-contact": 367
+   }
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "checked": 139349,
+   "expected": 139349,
+   "counts": {
+    "ambiguous": 11738,
+    "positive-area-overlap": 127243,
+    "degenerate-contact": 368
+   }
+  },
+  "Tessellations_miura-ori.fold": {
+   "checked": 12428,
+   "expected": 12428,
+   "counts": {
+    "positive-area-overlap": 12086,
+    "ambiguous": 243,
+    "disjoint": 73,
+    "boundary-touch": 24,
+    "degenerate-contact": 2
+   }
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "checked": 323044,
+   "expected": 323044,
+   "counts": {
+    "positive-area-overlap": 239990,
+    "ambiguous": 70822,
+    "degenerate-contact": 12232
+   }
+  }
+ },
+ "relation_totals": {
+  "positive-area-overlap": 1207791,
+  "ambiguous": 199443,
+  "disjoint": 3329,
+  "boundary-touch": 139,
+  "degenerate-contact": 16139,
+  "zero-area-face": 723
+ },
+ "anomalies_jsonl": "e3-r3-anomalies.jsonl",
+ "note": "FULL CF entry check (no per-case cap), cached triangulation engine"
+}

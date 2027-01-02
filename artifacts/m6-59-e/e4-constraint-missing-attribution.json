@@ -1,0 +1,2115 @@
+{
+ "phase": "M6-59-E/E4",
+ "exf": {
+  "total": 223385,
+  "missing_refs_total": 124474,
+  "by_type_pair_attribution": {
+   "1": {
+    "4_ambiguous": 97130,
+    "3_boundary_touch": 35,
+    "2_degenerate_contact": 3188,
+    "zero-area-face": 1465,
+    "1_geometry_disjoint": 855
+   },
+   "2": {
+    "4_ambiguous": 16477,
+    "1_geometry_disjoint": 144,
+    "3_boundary_touch": 20,
+    "2_degenerate_contact": 2938,
+    "zero-area-face": 2222
+   }
+  },
+  "by_type_premise_status": {
+   "1": {
+    "invalid": 53207,
+    "valid": 12621,
+    "needs-review": 1213
+   },
+   "2": {
+    "valid": 7377,
+    "needs-review": 6111,
+    "invalid": 1260
+   }
+  },
+  "by_type_primary": {
+   "1": {
+    "7_premise_invalid": 75831,
+    "8_premise_valid_variable_domain_insufficient": 26842
+   },
+   "2": {
+    "8_premise_valid_variable_domain_insufficient": 20187,
+    "7_premise_invalid": 1614
+   }
+  },
+  "combined_counts": {
+   "1|invalid|4_ambiguous": 72257,
+   "2|valid|4_ambiguous": 8028,
+   "1|valid|4_ambiguous": 22482,
+   "2|needs-review|4_ambiguous": 7680,
+   "2|invalid|1_geometry_disjoint": 144,
+   "2|invalid|3_boundary_touch": 17,
+   "1|invalid|3_boundary_touch": 32,
+   "1|invalid|2_degenerate_contact": 1536,
+   "2|invalid|2_degenerate_contact": 278,
+   "2|valid|2_degenerate_contact": 2337,
+   "2|needs-review|2_degenerate_contact": 323,
+   "2|invalid|4_ambiguous": 769,
+   "1|valid|2_degenerate_contact": 1646,
+   "1|needs-review|2_degenerate_contact": 6,
+   "1|needs-review|4_ambiguous": 2391,
+   "1|valid|zero-area-face": 314,
+   "1|invalid|zero-area-face": 1151,
+   "2|valid|zero-area-face": 1497,
+   "2|invalid|zero-area-face": 406,
+   "2|needs-review|zero-area-face": 319,
+   "1|valid|3_boundary_touch": 3,
+   "2|valid|3_boundary_touch": 3,
+   "1|invalid|1_geometry_disjoint": 855
+  },
+  "samples": {
+   "7_premise_invalid": [
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      2
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      2,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 15,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      15
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      15
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 15,
+     "legacyType": 1,
+     "missing_pair": [
+      15,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      15
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      19
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 0,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      19,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      2
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      2,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 15,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      15
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      15
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 15,
+     "legacyType": 1,
+     "missing_pair": [
+      15,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      15
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      19
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      19,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 0,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      0
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      0
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 1,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 0,
+     "legacyType": 1,
+     "missing_pair": [
+      0,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      0
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 0,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      0
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      0
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 0,
+     "legacyType": 1,
+     "missing_pair": [
+      0,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      0
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      2
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 2,
+     "legacyType": 1,
+     "missing_pair": [
+      2,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      2
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      8,
+      19
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    },
+    {
+     "file": "Curved_Improvisation-62.fold",
+     "edge": 2,
+     "EF": [
+      8,
+      5
+     ],
+     "f3": 19,
+     "legacyType": 1,
+     "missing_pair": [
+      19,
+      5
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "strict-inside",
+      "f1f2rel": "ambiguous",
+      "premise": "invalid"
+     },
+     "constraint_F": [
+      8,
+      5,
+      19
+     ]
+    }
+   ],
+   "8_premise_valid_variable_domain_insufficient": [
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 1,
+     "EF": [
+      22,
+      25
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      22,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      22,
+      25,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 1,
+     "EF": [
+      22,
+      25
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      25,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      22,
+      25,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 3,
+     "EF": [
+      19,
+      22
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      19,
+      22,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 3,
+     "EF": [
+      19,
+      22
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      22,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      19,
+      22,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 3,
+     "EF": [
+      19,
+      22
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      19,
+      22,
+      48,
+      48
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 3,
+     "EF": [
+      19,
+      22
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      22,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      19,
+      22,
+      48,
+      48
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 26,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      26
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      26,
+      26
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 26,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      26
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      26,
+      26
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 27,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      27
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      27,
+      27
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 27,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      27
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      27,
+      27
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      48,
+      48
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      48,
+      48
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 5,
+     "EF": [
+      18,
+      19
+     ],
+     "f3": 49,
+     "legacyType": 2,
+     "missing_pair": [
+      19,
+      49
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      18,
+      19,
+      49,
+      49
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 26,
+     "legacyType": 2,
+     "missing_pair": [
+      15,
+      26
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      26,
+      26
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 26,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      26
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      26,
+      26
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 27,
+     "legacyType": 2,
+     "missing_pair": [
+      15,
+      27
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      27,
+      27
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 27,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      27
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      27,
+      27
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      15,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      48,
+      48
+     ]
+    },
+    {
+     "file": "Curved_curvedcrease2.fold",
+     "edge": 7,
+     "EF": [
+      15,
+      18
+     ],
+     "f3": 48,
+     "legacyType": 2,
+     "missing_pair": [
+      18,
+      48
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": {
+      "efCls": "proper-crossing",
+      "f1f2rel": "boundary-touch",
+      "premise": "valid"
+     },
+     "constraint_F": [
+      15,
+      18,
+      48,
+      48
+     ]
+    }
+   ]
+  }
+ },
+ "exe": {
+  "total": 42536,
+  "missing_refs_total": 3323,
+  "by_type_pair_attribution": {
+   "0": {
+    "3_boundary_touch": 65,
+    "4_ambiguous": 1701,
+    "other:self": 17,
+    "2_degenerate_contact": 42,
+    "zero-area-face": 434
+   },
+   "1": {
+    "other:self": 67,
+    "2_degenerate_contact": 128,
+    "4_ambiguous": 365,
+    "3_boundary_touch": 55,
+    "zero-area-face": 308
+   },
+   "2": {
+    "4_ambiguous": 63,
+    "2_degenerate_contact": 9,
+    "3_boundary_touch": 2,
+    "other:self": 16,
+    "zero-area-face": 51
+   }
+  },
+  "by_type_premise_status": {
+   "0": {
+    "invalid": 37,
+    "valid": 593
+   },
+   "1": {
+    "invalid": 122,
+    "valid": 443
+   },
+   "2": {
+    "valid": 104,
+    "invalid": 19
+   }
+  },
+  "by_type_primary": {
+   "0": {
+    "7_premise_invalid": 114,
+    "8_premise_valid_variable_domain_insufficient": 2145
+   },
+   "1": {
+    "7_premise_invalid": 203,
+    "8_premise_valid_variable_domain_insufficient": 720
+   },
+   "2": {
+    "8_premise_valid_variable_domain_insufficient": 120,
+    "7_premise_invalid": 21
+   }
+  },
+  "combined_counts": {
+   "0|invalid|3_boundary_touch": 13,
+   "1|invalid|other:self": 67,
+   "1|invalid|2_degenerate_contact": 27,
+   "0|invalid|4_ambiguous": 54,
+   "0|invalid|other:self": 17,
+   "2|valid|4_ambiguous": 61,
+   "2|valid|2_degenerate_contact": 9,
+   "0|invalid|2_degenerate_contact": 30,
+   "2|invalid|4_ambiguous": 2,
+   "2|invalid|3_boundary_touch": 2,
+   "0|valid|2_degenerate_contact": 12,
+   "0|valid|3_boundary_touch": 52,
+   "2|invalid|other:self": 16,
+   "1|invalid|4_ambiguous": 34,
+   "1|valid|4_ambiguous": 331,
+   "0|valid|4_ambiguous": 1647,
+   "1|invalid|3_boundary_touch": 18,
+   "0|valid|zero-area-face": 434,
+   "1|valid|zero-area-face": 251,
+   "1|valid|3_boundary_touch": 37,
+   "2|valid|zero-area-face": 50,
+   "1|invalid|zero-area-face": 57,
+   "2|invalid|zero-area-face": 1,
+   "1|valid|2_degenerate_contact": 101
+  },
+  "samples": {
+   "7_premise_invalid": [
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      412,
+      653
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      903,
+      354
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      903,
+      653
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      412,
+      354
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      412,
+      903
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell14.fold",
+     "e1": 1343,
+     "e2": 1353,
+     "type": 0,
+     "F": [
+      412,
+      653,
+      903,
+      354
+     ],
+     "missing_pair": [
+      653,
+      354
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "invalid",
+     "unique": true,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2177,
+     "e2": 2179,
+     "type": 1,
+     "F": [
+      1101,
+      531,
+      1101
+     ],
+     "missing_pair": [
+      1101,
+      1101
+     ],
+     "pair_cat": "other:self",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": true
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2177,
+     "e2": 2179,
+     "type": 1,
+     "F": [
+      1101,
+      531,
+      1101
+     ],
+     "missing_pair": [
+      1101,
+      531
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": true
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      498,
+      474
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      474,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      474,
+      474
+     ],
+     "pair_cat": "other:self",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      498,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      498,
+      474
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2178,
+     "e2": 2188,
+     "type": 0,
+     "F": [
+      498,
+      474,
+      474,
+      444
+     ],
+     "missing_pair": [
+      474,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      474,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      432,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      432,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      474,
+      444
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      474,
+      432
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    },
+    {
+     "file": "Curved_shell6.fold",
+     "e1": 2188,
+     "e2": 2197,
+     "type": 0,
+     "F": [
+      474,
+      444,
+      432,
+      444
+     ],
+     "missing_pair": [
+      444,
+      444
+     ],
+     "pair_cat": "other:self",
+     "premise": "invalid",
+     "unique": false,
+     "collinear": false
+    }
+   ],
+   "8_premise_valid_variable_domain_insufficient": [
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 1,
+     "e2": 66,
+     "type": 2,
+     "F": [
+      28,
+      67,
+      9,
+      63
+     ],
+     "missing_pair": [
+      67,
+      63
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 3,
+     "e2": 75,
+     "type": 2,
+     "F": [
+      29,
+      65,
+      10,
+      60
+     ],
+     "missing_pair": [
+      65,
+      60
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 4,
+     "e2": 77,
+     "type": 2,
+     "F": [
+      15,
+      42,
+      0,
+      19
+     ],
+     "missing_pair": [
+      42,
+      19
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 6,
+     "e2": 84,
+     "type": 2,
+     "F": [
+      13,
+      41,
+      4,
+      21
+     ],
+     "missing_pair": [
+      41,
+      21
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 81,
+     "e2": 82,
+     "type": 2,
+     "F": [
+      146,
+      27,
+      62,
+      11
+     ],
+     "missing_pair": [
+      146,
+      62
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 139,
+     "e2": 229,
+     "type": 2,
+     "F": [
+      47,
+      91,
+      25,
+      90
+     ],
+     "missing_pair": [
+      91,
+      90
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 213,
+     "e2": 214,
+     "type": 2,
+     "F": [
+      89,
+      26,
+      145,
+      141
+     ],
+     "missing_pair": [
+      89,
+      145
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 213,
+     "e2": 214,
+     "type": 2,
+     "F": [
+      89,
+      26,
+      145,
+      141
+     ],
+     "missing_pair": [
+      26,
+      141
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 213,
+     "e2": 215,
+     "type": 2,
+     "F": [
+      89,
+      26,
+      28,
+      142
+     ],
+     "missing_pair": [
+      89,
+      28
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Kirigami_miyamotoTower.fold",
+     "e1": 214,
+     "e2": 215,
+     "type": 2,
+     "F": [
+      145,
+      141,
+      28,
+      142
+     ],
+     "missing_pair": [
+      141,
+      142
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 142,
+     "e2": 437,
+     "type": 0,
+     "F": [
+      334,
+      105,
+      91,
+      335
+     ],
+     "missing_pair": [
+      334,
+      105
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 142,
+     "e2": 437,
+     "type": 0,
+     "F": [
+      334,
+      105,
+      91,
+      335
+     ],
+     "missing_pair": [
+      91,
+      335
+     ],
+     "pair_cat": "3_boundary_touch",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 142,
+     "e2": 437,
+     "type": 0,
+     "F": [
+      334,
+      105,
+      91,
+      335
+     ],
+     "missing_pair": [
+      91,
+      105
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 142,
+     "e2": 437,
+     "type": 0,
+     "F": [
+      334,
+      105,
+      91,
+      335
+     ],
+     "missing_pair": [
+      334,
+      335
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 142,
+     "e2": 437,
+     "type": 0,
+     "F": [
+      334,
+      105,
+      91,
+      335
+     ],
+     "missing_pair": [
+      334,
+      91
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 170,
+     "e2": 618,
+     "type": 1,
+     "F": [
+      144,
+      141,
+      123
+     ],
+     "missing_pair": [
+      123,
+      141
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 178,
+     "e2": 184,
+     "type": 0,
+     "F": [
+      128,
+      134,
+      141,
+      133
+     ],
+     "missing_pair": [
+      141,
+      133
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 178,
+     "e2": 184,
+     "type": 0,
+     "F": [
+      128,
+      134,
+      141,
+      133
+     ],
+     "missing_pair": [
+      141,
+      134
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 178,
+     "e2": 184,
+     "type": 0,
+     "F": [
+      128,
+      134,
+      141,
+      133
+     ],
+     "missing_pair": [
+      128,
+      141
+     ],
+     "pair_cat": "4_ambiguous",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    },
+    {
+     "file": "Origami_6ptHypar-anti.fold",
+     "e1": 238,
+     "e2": 428,
+     "type": 0,
+     "F": [
+      320,
+      177,
+      163,
+      322
+     ],
+     "missing_pair": [
+      320,
+      177
+     ],
+     "pair_cat": "2_degenerate_contact",
+     "premise": "valid",
+     "unique": true,
+     "collinear": true
+    }
+   ]
+  }
+ },
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Bases_boatBase.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Bases_openSinkBase.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Bases_pinwheelBase.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Bases_squareBase.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Curved_Improvisation-62.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Curved_curvedcrease2.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Curved_shell14.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Curved_shell6.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_airplane.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_flappingBird.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_flat_crane.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_hypar.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Origami_singlesquaretwist.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Polygami_polygamiCross.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Popup_castlePopup.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Popup_geometricPopup.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Popup_popupSimple.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "SimpleFolds_mapfold.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Tessellations_FTpoly7.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Tessellations_miura-ori.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "exf_missing_refs": 0,
+   "exe_missing_refs": 0
+  }
+ },
+ "note": "missing pair attribution; categories 1-6 pair-level, 7-8 constraint-level"
+}

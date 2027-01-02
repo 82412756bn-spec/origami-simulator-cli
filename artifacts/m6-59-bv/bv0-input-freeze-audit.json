@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-BV/BV0",
+ "freeze_checks": {
+  "bu_11_pending": true,
+  "bu_no_accepted": true,
+  "bu_gates_closed": true,
+  "bu_schema_required_fields": true
+ },
+ "bu_schema_required_fields": [
+  "decision_id",
+  "requirement_id",
+  "selected_option_id",
+  "decision_status",
+  "owner",
+  "rationale",
+  "scope",
+  "policy_version",
+  "effective_date",
+  "exceptions",
+  "evidence_refs"
+ ],
+ "bu_valid_fixture_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE"
+}

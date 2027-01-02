@@ -1,0 +1,31 @@
+{
+ "phase": "M6-59-BT/BT0",
+ "input_freeze": {
+  "bm_winner_none": true,
+  "bn_policy_absent": true,
+  "bo_requirements_missing9_partial3": true,
+  "bo_candidates7_none_approved": true,
+  "bo_readiness0": true,
+  "bl_boundary_closed_v1": true,
+  "bj_topology_unresolved": true,
+  "bs_independence_geometry_closed": true,
+  "bs_manifest49": true,
+  "bs_no_semantic_oracle": true,
+  "bp_no_winner_candidate": true,
+  "br_exact_x86": true
+ },
+ "counts": {
+  "bm_decisions": 86,
+  "bm_winner_none": 86,
+  "bo_requirements": 12,
+  "bo_candidates": 7,
+  "bs_manifest_fields": 49,
+  "bp_fixture_rows": 86,
+  "boundary_unresolved_components": [
+   1,
+   3,
+   4,
+   9
+  ]
+ }
+}

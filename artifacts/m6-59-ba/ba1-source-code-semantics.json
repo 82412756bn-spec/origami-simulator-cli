@@ -1,0 +1,48 @@
+{
+ "phase": "M6-59-BA/BA1",
+ "production_revision": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+ "conversion_path": "src/solver/defox/conversion.js",
+ "conversion_sha256": "aa005fa9ec0d8bd777b6405f7bb1d106276fb4ae432a8da8e35be8518ffc9085",
+ "semantic_anchors": {
+  "original_segment_endpoints_and_support_data": {
+   "lines": "56-76",
+   "behavior": "L[li] finite endpoints seed Q and LV[li]; support direction/angle/distance stored in LU/LA/LD; VL[vi] records lines starting at vertex vi."
+  },
+  "SL_definition": {
+   "line": 84,
+   "text": "const SL = [[]];                        // lines overlapping segment",
+   "meaning": "SL[si] is explicitly the list of lines overlapping segment si, not a list of independent constraints."
+  },
+  "segment_equivalence_and_bundling": {
+   "lines": "88-97",
+   "behavior": "seg_comp treats segments equal when near curr and previous endpoint lies on other support line, with angle tie-break; equal segments cause SL merge."
+  },
+  "endpoint_propagation_checks": {
+   "lines": "116-155",
+   "behavior": "Finite line endpoints LV[li][1] control whether a line propagates past vertex vi; lines ending at vi are not propagated; this is finite-extent bookkeeping during propagation, not a candidate intersection predicate."
+  },
+  "SL_merge_sites": {
+   "lines": "142-143 and 169-174",
+   "behavior": "SL[s0].push(ll) for parallel passing lines; when T.insert(si) returns existing segment sj, SL[sj].push(li). Multi-ID SL groups are overlapping line bundles/alternatives for one active segment."
+  },
+  "intersection_candidate_generation": {
+   "lines": "179-201",
+   "behavior": "For adjacent segments l,r, line_intersect uses support lines through V[vl] and V[vr] with directions SU[l],SU[r] extended by SCALE. It does NOT check membership in finite L[li] segments or loop over SL[l]/SL[r]; filters only point_comp(x,v)==0 and behind condition (c<0 && x.y-v.y<eps); then Q.insert(vx)."
+  }
+ },
+ "source_excerpts": {
+  "line84": "const SL = [[]];                        // lines overlapping segment",
+  "line121": "if (point_comp(V[LV[li][1]], V[vi]) <= 0) {",
+  "line143": "SL[s0].push(ll);",
+  "line153": "if (point_comp(V[LV[li][1]], V[vi]) <= 0) { continue; }",
+  "line164": "SV.push([vi, LV[li][1]]);   // endpoint for comparisons",
+  "line174": "SL[sj].push(li);",
+  "line188": "const x = line_intersect(V[vl], M.add(V[vl], M.mul(SU[l], SCALE)),",
+  "line189": "V[vr], M.add(V[vr], M.mul(SU[r], SCALE)));",
+  "line191": "const c = point_comp(x, v);",
+  "line193": "if ((c < 0) && ((x[1] - v[1]) < eps)) { continue; } // x is behind p",
+  "line196": "const vj = Q.insert(vx);"
+ },
+ "intersection_block_has_finite_segment_membership_check": false,
+ "conclusion": "Production generation uses two adjacent active-segment support lines (infinite lines) to create candidate intersections; finite endpoints are tracked for line propagation and stop behavior, not as candidate membership predicate."
+}

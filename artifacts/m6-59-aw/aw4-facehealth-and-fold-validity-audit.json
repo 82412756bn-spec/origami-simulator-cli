@@ -1,0 +1,39 @@
+{
+ "phase": "M6-59-AW/AW4",
+ "face_health_recompute": {
+  "total_faces": 309,
+  "recomputed_equal_to_baseline": true,
+  "baseline_validity_distribution": {
+   "valid": 239,
+   "self-intersecting": 70
+  },
+  "recomputed_validity_distribution": {
+   "valid": 239,
+   "self-intersecting": 70
+  },
+  "candidate_input_dependency": "oracle.faceHealth(faceId, FV, Vf, V) uses FV/Vf/V fixed original face geometry; P/SP/SE candidate coordinates do not enter faceHealth. Therefore candidate-dependent recomputation on the same fixed face inputs yields same 309/309 faceHealth."
+ },
+ "cell_health": {
+  "validity_all_valid_baseline_and_candidate": true,
+  "simple_all_true": true,
+  "self_intersections_none": true,
+  "convex_changed_runs": [
+   {
+    "seq": 2746,
+    "cell": 9319,
+    "baseline": false,
+    "candidate": true
+   },
+   {
+    "seq": 4334,
+    "cell": 9319,
+    "baseline": false,
+    "candidate": true
+   }
+  ],
+  "min_candidate_isoperimetric_ratio": 0.00024376784781521776,
+  "sliver_threshold": 0.0001,
+  "threshold_crossed": false
+ },
+ "fold_validity_summary": "Production faceHealth validity distribution is unchanged (valid 239 / self-intersecting 70); cell polygon validity remains valid in all 33 cell-runs; no simple/self-intersection/validity transition observed; convex transition occurs in 2 cell-runs and sliver threshold is not crossed."
+}

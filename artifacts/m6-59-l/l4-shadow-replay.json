@@ -1,0 +1,49 @@
+{
+ "phase": "M6-59-L/L4",
+ "k2_unique_constraints": 94571,
+ "shadow_decisions": {
+  "reject": 64714,
+  "review_required": 9198,
+  "quarantine": 20658,
+  "defer": 1
+ },
+ "matched_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 9953,
+  "PE-QUA-01": 72953,
+  "PE-REV-01": 70132,
+  "PE-REJ-02": 9218,
+  "PE-DEF-01": 2
+ },
+ "selected_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 7259,
+  "PE-QUA-01": 20658,
+  "PE-REV-01": 1939,
+  "PE-REJ-02": 5431,
+  "PE-DEF-01": 1
+ },
+ "conflicts": 74543,
+ "no_match": 0,
+ "fail_closed": 0,
+ "provenance_missing": 0,
+ "diffs": 22807,
+ "diff_by_reason": {
+  "K2_review_vs_K5_quarantine_facehealth_ambiguous_priority": 20658,
+  "K2_defer_vs_K5_rule_catalog_decision(quarantine/reject)": 2149
+ },
+ "confusion_matrix_k2_vs_shadow": {
+  "reject -> reject": 62565,
+  "review_required -> review_required": 9198,
+  "review_required -> quarantine": 20658,
+  "defer -> reject": 2149,
+  "defer -> defer": 1
+ },
+ "spec_gaps": 72953,
+ "engine_version": "shadow-policy-engine-v1",
+ "rule_catalog_version": "rule-catalog-v1",
+ "replay_checksum": "0099cffb5a3bdf954f4b41c4ff45905bcd469ae30a95137645c03b209856e23c",
+ "decision_diff_count": 22807,
+ "shadow_admit_count": 0,
+ "admit_candidate_count": 0
+}

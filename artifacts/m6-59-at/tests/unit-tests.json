@@ -1,0 +1,169 @@
+{
+ "phase": "M6-59-AT/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 NEW_VERTEX events 8 outcomes 9",
+   "pass": true,
+   "detail": {
+    "events": 8,
+    "outcomes": 9
+   }
+  },
+  {
+   "name": "U2 9 category interventions applied ok",
+   "pass": true,
+   "detail": {
+    "applied": 9,
+    "ok": 9
+   }
+  },
+  {
+   "name": "U3 alt precheck NEW_VERTEX 9/9",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 prod precheck survivor match 9/9",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 P equal 9/9",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U6 SP equal 9/9",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U7 SE equal 9/9",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U8 all P/SP/SE equal 9/9",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "U9 P/SP/SE lengths same",
+   "pass": true,
+   "detail": {
+    "P": 11333,
+    "SP": 22489,
+    "SE": 22489
+   }
+  },
+  {
+   "name": "U10 line endpoint inserts 1630 merges 1127 news 503",
+   "pass": true,
+   "detail": {
+    "inserts": 1630,
+    "merges": 1127,
+    "news": 503
+   }
+  },
+  {
+   "name": "U11 line endpoint alt equiv events 0",
+   "pass": true,
+   "detail": {
+    "events": 0,
+    "total": 0
+   }
+  },
+  {
+   "name": "U12 line alt order tests 1127 valid events",
+   "pass": true,
+   "detail": {
+    "events_tested": 1127,
+    "valid_events": 1127,
+    "events_changed_target": 0,
+    "events_new_vertex": 0,
+    "events_same": 1127,
+    "result_counts": {
+     "same_survivor": 7889
+    }
+   }
+  },
+  {
+   "name": "U13 line alt results all same_survivor 7889",
+   "pass": true,
+   "detail": {
+    "same_survivor": 7889
+   }
+  },
+  {
+   "name": "U14 line target change/new vertex 0",
+   "pass": true,
+   "detail": {
+    "events_tested": 1127,
+    "valid_events": 1127,
+    "events_changed_target": 0,
+    "events_new_vertex": 0,
+    "events_same": 1127,
+    "result_counts": {
+     "same_survivor": 7889
+    }
+   }
+  },
+  {
+   "name": "U15 line return consumption lines 59-75",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 AT5 status no fix",
+   "pass": true,
+   "detail": "NEW_VERTEX_CATEGORY_NO_P_SP_SE_CHANGE_LINE_ENDPOINT_CONSUMED_NO_OBSERVED_TARGET_CHANGE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U17 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U18 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 G-AS frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U20 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U21 8 events seqs recorded",
+   "pass": true,
+   "detail": [
+    6728,
+    6769,
+    8535,
+    10547,
+    12921,
+    16896,
+    17750,
+    17912
+   ]
+  },
+  {
+   "name": "U22 boundary says downstream not independently recomputed",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,991 @@
+{
+ "phase": "M6-59-CA/CA6",
+ "lineage_properties": {
+  "original_ledger_hash_saved": true,
+  "original_record_count_saved": true,
+  "prefix_boundary_saved": true,
+  "quarantine_source_positions_saved": true,
+  "recovery_operation_saved": true,
+  "before_after_recovered_ledger_hash_saved": true,
+  "recovered_replay_snapshot_hash_saved": true,
+  "recovered_gate_saved": true,
+  "operator_environment_evidence": "unavailable; fixture placeholder only",
+  "no_real_operator_attestation": true
+ },
+ "cases": [
+  {
+   "case_id": "L01",
+   "name": "tail_payload_tamper_hash_mismatch",
+   "original_record_count": 11,
+   "original_ledger_sha256": "f1d4679c1c2e85e701d33d360652bb4e671b9fa6c9ac074111faa3ecd658a7ea",
+   "prefix_boundary": {
+    "retained_prefix_records": 10,
+    "first_quarantined_source_index": 10,
+    "failure": {
+     "at": 11,
+     "reason": "record_hash_mismatch",
+     "errors": null
+    }
+   },
+   "quarantine_count": 1,
+   "quarantine_first_source_index": 10,
+   "quarantine_records": [
+    {
+     "source_index": 10,
+     "record_id": "R-0011",
+     "sequence_no": 11,
+     "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+     "source_location": "original_ledger[10]"
+    }
+   ],
+   "recovered_record_count": 11,
+   "recovered_ledger_sha256": "0070302894dc7ebd5c1ffa22965faafa4282f47da786dc69c18d9fe02228ef54",
+   "recovered_hash_differs_from_original": true,
+   "recovered_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "recovered_oracle_ok": true,
+   "original_history_complete": false,
+   "lineage_verify": {
+    "original_hash_matches": true,
+    "recovered_hash_matches": true,
+    "quarantine_hash_matches": true,
+    "prefix_boundary_matches": true,
+    "original_history_not_complete": true,
+    "new_artifact_not_overwrite": true,
+    "lineage_descriptor_present": true
+   },
+   "lineage_verifiable": true,
+   "quarantine_reintroduced_without_rebuild_rejected": true,
+   "quarantine_reintro_chain_valid": false,
+   "quarantine_reintro_oracle_ok": false,
+   "quarantined_first_payload_schema_valid": true,
+   "gate_eligible_does_not_infer_quarantined_payload_invalid": true,
+   "recovered_artifact_is_new_audit_product": true,
+   "original_evidence_not_overwritten": true,
+   "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+   "execution_environment": "node-fixture-simulation",
+   "lineage_sha256": "3ff42e2973b2267a5748e8e2bac3c9735c31567b69730a66f04b5cd70ab91893",
+   "lineage_descriptor": {
+    "case_id": "L01",
+    "original_ledger_sha256": "f1d4679c1c2e85e701d33d360652bb4e671b9fa6c9ac074111faa3ecd658a7ea",
+    "original_record_count": 11,
+    "original_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be"
+    ],
+    "prefix_boundary": {
+     "retained_prefix_records": 10,
+     "first_quarantined_source_index": 10,
+     "failure": {
+      "at": 11,
+      "reason": "record_hash_mismatch",
+      "errors": null
+     }
+    },
+    "retained_prefix_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267"
+    ],
+    "quarantine": {
+     "count": 1,
+     "quarantine_sha256": "da939e2c9b496b941438b00ffeb12be4ae485d28f7082dbf2132273b5b6c2e67",
+     "records": [
+      {
+       "source_index": 10,
+       "record_id": "R-0011",
+       "sequence_no": 11,
+       "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+       "source_location": "original_ledger[10]"
+      }
+     ]
+    },
+    "recovery_operation": "REBUILD_MISSING_FROM_VALID_PREFIX_FIXTURE",
+    "recovered_ledger_sha256": "0070302894dc7ebd5c1ffa22965faafa4282f47da786dc69c18d9fe02228ef54",
+    "recovered_record_count": 11,
+    "recovered_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "43b1d68a603929becf70787c08d87ecd3a962a8afa3bbce3a71616825c6d415b"
+    ],
+    "recovered_replay_snapshot_sha256": "3529e044119b3fc6561874ceb1cf217ded610ae91016bf3350dccd0e5ad13bd0",
+    "recovered_gate_evaluation": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "operator_environment_evidence": {
+     "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+     "execution_environment": "node-fixture-simulation",
+     "real_clock_or_signature": "UNAVAILABLE",
+     "note": "fixture evidence only; not a real operator attestation"
+    },
+    "original_history_complete": false,
+    "recovered_artifact_is_new_audit_product": true,
+    "overwrote_original_evidence": false,
+    "quarantine_reentered_active_without_rebuild": false,
+    "lineage_sha256": "3ff42e2973b2267a5748e8e2bac3c9735c31567b69730a66f04b5cd70ab91893"
+   }
+  },
+  {
+   "case_id": "L02",
+   "name": "middle_payload_tamper_hash_mismatch",
+   "original_record_count": 11,
+   "original_ledger_sha256": "0011ff7f425a75ea75923c41b755431681b1ca7e1260e55b071d98a278b1827d",
+   "prefix_boundary": {
+    "retained_prefix_records": 5,
+    "first_quarantined_source_index": 5,
+    "failure": {
+     "at": 6,
+     "reason": "record_hash_mismatch",
+     "errors": null
+    }
+   },
+   "quarantine_count": 6,
+   "quarantine_first_source_index": 5,
+   "quarantine_records": [
+    {
+     "source_index": 5,
+     "record_id": "R-0006",
+     "sequence_no": 6,
+     "original_record_hash": "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "source_location": "original_ledger[5]"
+    },
+    {
+     "source_index": 6,
+     "record_id": "R-0007",
+     "sequence_no": 7,
+     "original_record_hash": "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "source_location": "original_ledger[6]"
+    },
+    {
+     "source_index": 7,
+     "record_id": "R-0008",
+     "sequence_no": 8,
+     "original_record_hash": "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "source_location": "original_ledger[7]"
+    },
+    {
+     "source_index": 8,
+     "record_id": "R-0009",
+     "sequence_no": 9,
+     "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "source_location": "original_ledger[8]"
+    },
+    {
+     "source_index": 9,
+     "record_id": "R-0010",
+     "sequence_no": 10,
+     "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "source_location": "original_ledger[9]"
+    },
+    {
+     "source_index": 10,
+     "record_id": "R-0011",
+     "sequence_no": 11,
+     "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+     "source_location": "original_ledger[10]"
+    }
+   ],
+   "recovered_record_count": 11,
+   "recovered_ledger_sha256": "6988c40b4cb9e8daba5cf7c2ec467710c4309902f34ad068ef609e3fed400e28",
+   "recovered_hash_differs_from_original": true,
+   "recovered_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "recovered_oracle_ok": true,
+   "original_history_complete": false,
+   "lineage_verify": {
+    "original_hash_matches": true,
+    "recovered_hash_matches": true,
+    "quarantine_hash_matches": true,
+    "prefix_boundary_matches": true,
+    "original_history_not_complete": true,
+    "new_artifact_not_overwrite": true,
+    "lineage_descriptor_present": true
+   },
+   "lineage_verifiable": true,
+   "quarantine_reintroduced_without_rebuild_rejected": true,
+   "quarantine_reintro_chain_valid": false,
+   "quarantine_reintro_oracle_ok": false,
+   "quarantined_first_payload_schema_valid": true,
+   "gate_eligible_does_not_infer_quarantined_payload_invalid": true,
+   "recovered_artifact_is_new_audit_product": true,
+   "original_evidence_not_overwritten": true,
+   "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+   "execution_environment": "node-fixture-simulation",
+   "lineage_sha256": "d86f89d812ef1c93bd0f84d26a9d15eabc3c3e95ec4675c6eb062b9b692de762",
+   "lineage_descriptor": {
+    "case_id": "L02",
+    "original_ledger_sha256": "0011ff7f425a75ea75923c41b755431681b1ca7e1260e55b071d98a278b1827d",
+    "original_record_count": 11,
+    "original_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be"
+    ],
+    "prefix_boundary": {
+     "retained_prefix_records": 5,
+     "first_quarantined_source_index": 5,
+     "failure": {
+      "at": 6,
+      "reason": "record_hash_mismatch",
+      "errors": null
+     }
+    },
+    "retained_prefix_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6"
+    ],
+    "quarantine": {
+     "count": 6,
+     "quarantine_sha256": "243a5bef6d22da767f9729724e7a66f7dda73173a1eecb2a138ce7174ee3d7ae",
+     "records": [
+      {
+       "source_index": 5,
+       "record_id": "R-0006",
+       "sequence_no": 6,
+       "original_record_hash": "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+       "source_location": "original_ledger[5]"
+      },
+      {
+       "source_index": 6,
+       "record_id": "R-0007",
+       "sequence_no": 7,
+       "original_record_hash": "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+       "source_location": "original_ledger[6]"
+      },
+      {
+       "source_index": 7,
+       "record_id": "R-0008",
+       "sequence_no": 8,
+       "original_record_hash": "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+       "source_location": "original_ledger[7]"
+      },
+      {
+       "source_index": 8,
+       "record_id": "R-0009",
+       "sequence_no": 9,
+       "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+       "source_location": "original_ledger[8]"
+      },
+      {
+       "source_index": 9,
+       "record_id": "R-0010",
+       "sequence_no": 10,
+       "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+       "source_location": "original_ledger[9]"
+      },
+      {
+       "source_index": 10,
+       "record_id": "R-0011",
+       "sequence_no": 11,
+       "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+       "source_location": "original_ledger[10]"
+      }
+     ]
+    },
+    "recovery_operation": "REBUILD_MISSING_FROM_VALID_PREFIX_FIXTURE",
+    "recovered_ledger_sha256": "6988c40b4cb9e8daba5cf7c2ec467710c4309902f34ad068ef609e3fed400e28",
+    "recovered_record_count": 11,
+    "recovered_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "c900146f0362798212beb79d808d1d284af4c152339b40098b1126581338354c",
+     "763bd0fb6b0bf6e280c6f8ec753330d4c9da1e5959b2e9fb776c041c159bf72d",
+     "3450c41bdad5f29f17656215d57bfa226b61785ed7006fc086c8c2c4f9e61c6e",
+     "8ed583978da01965cbf93d578b3bc482fe42804c7d6eb16a2da82a8e55da8ea5",
+     "a738d5428b3d3261812c2cc44044a7bbf712463d4a393d2b404b7376e599e10a",
+     "5e84650dd673537e0f1c48b666117b83a048cdae94a483d27acccb8bb95865a9"
+    ],
+    "recovered_replay_snapshot_sha256": "1ce2a07f4a090fd408d736ce2c959712608189f11d061b6950766753bdd02158",
+    "recovered_gate_evaluation": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "operator_environment_evidence": {
+     "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+     "execution_environment": "node-fixture-simulation",
+     "real_clock_or_signature": "UNAVAILABLE",
+     "note": "fixture evidence only; not a real operator attestation"
+    },
+    "original_history_complete": false,
+    "recovered_artifact_is_new_audit_product": true,
+    "overwrote_original_evidence": false,
+    "quarantine_reentered_active_without_rebuild": false,
+    "lineage_sha256": "d86f89d812ef1c93bd0f84d26a9d15eabc3c3e95ec4675c6eb062b9b692de762"
+   }
+  },
+  {
+   "case_id": "L03",
+   "name": "broken_prev_hash",
+   "original_record_count": 11,
+   "original_ledger_sha256": "5ef7416cc0375c4cb818efb5ebfce324966ba3b93b17c42cc1e5f6d4b0cd284f",
+   "prefix_boundary": {
+    "retained_prefix_records": 5,
+    "first_quarantined_source_index": 5,
+    "failure": {
+     "at": 6,
+     "reason": "chain_prev_mismatch",
+     "errors": null
+    }
+   },
+   "quarantine_count": 6,
+   "quarantine_first_source_index": 5,
+   "quarantine_records": [
+    {
+     "source_index": 5,
+     "record_id": "R-0006",
+     "sequence_no": 6,
+     "original_record_hash": "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "source_location": "original_ledger[5]"
+    },
+    {
+     "source_index": 6,
+     "record_id": "R-0007",
+     "sequence_no": 7,
+     "original_record_hash": "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "source_location": "original_ledger[6]"
+    },
+    {
+     "source_index": 7,
+     "record_id": "R-0008",
+     "sequence_no": 8,
+     "original_record_hash": "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "source_location": "original_ledger[7]"
+    },
+    {
+     "source_index": 8,
+     "record_id": "R-0009",
+     "sequence_no": 9,
+     "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "source_location": "original_ledger[8]"
+    },
+    {
+     "source_index": 9,
+     "record_id": "R-0010",
+     "sequence_no": 10,
+     "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "source_location": "original_ledger[9]"
+    },
+    {
+     "source_index": 10,
+     "record_id": "R-0011",
+     "sequence_no": 11,
+     "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+     "source_location": "original_ledger[10]"
+    }
+   ],
+   "recovered_record_count": 11,
+   "recovered_ledger_sha256": "6988c40b4cb9e8daba5cf7c2ec467710c4309902f34ad068ef609e3fed400e28",
+   "recovered_hash_differs_from_original": true,
+   "recovered_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "recovered_oracle_ok": true,
+   "original_history_complete": false,
+   "lineage_verify": {
+    "original_hash_matches": true,
+    "recovered_hash_matches": true,
+    "quarantine_hash_matches": true,
+    "prefix_boundary_matches": true,
+    "original_history_not_complete": true,
+    "new_artifact_not_overwrite": true,
+    "lineage_descriptor_present": true
+   },
+   "lineage_verifiable": true,
+   "quarantine_reintroduced_without_rebuild_rejected": true,
+   "quarantine_reintro_chain_valid": false,
+   "quarantine_reintro_oracle_ok": false,
+   "quarantined_first_payload_schema_valid": true,
+   "gate_eligible_does_not_infer_quarantined_payload_invalid": true,
+   "recovered_artifact_is_new_audit_product": true,
+   "original_evidence_not_overwritten": true,
+   "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+   "execution_environment": "node-fixture-simulation",
+   "lineage_sha256": "3d7923d40411f769a31b05fe38611ac383e1763cd6d815a57ec06eee195dfb47",
+   "lineage_descriptor": {
+    "case_id": "L03",
+    "original_ledger_sha256": "5ef7416cc0375c4cb818efb5ebfce324966ba3b93b17c42cc1e5f6d4b0cd284f",
+    "original_record_count": 11,
+    "original_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be"
+    ],
+    "prefix_boundary": {
+     "retained_prefix_records": 5,
+     "first_quarantined_source_index": 5,
+     "failure": {
+      "at": 6,
+      "reason": "chain_prev_mismatch",
+      "errors": null
+     }
+    },
+    "retained_prefix_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6"
+    ],
+    "quarantine": {
+     "count": 6,
+     "quarantine_sha256": "d1715e8ef71dd260f39878803c5c8221ab39b0554d37602187ae891b768284a4",
+     "records": [
+      {
+       "source_index": 5,
+       "record_id": "R-0006",
+       "sequence_no": 6,
+       "original_record_hash": "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+       "source_location": "original_ledger[5]"
+      },
+      {
+       "source_index": 6,
+       "record_id": "R-0007",
+       "sequence_no": 7,
+       "original_record_hash": "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+       "source_location": "original_ledger[6]"
+      },
+      {
+       "source_index": 7,
+       "record_id": "R-0008",
+       "sequence_no": 8,
+       "original_record_hash": "8441fc9844a6de9d72e0512a3b68ff7da4e815b96434f8473a72fea08722e108",
+       "source_location": "original_ledger[7]"
+      },
+      {
+       "source_index": 8,
+       "record_id": "R-0009",
+       "sequence_no": 9,
+       "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+       "source_location": "original_ledger[8]"
+      },
+      {
+       "source_index": 9,
+       "record_id": "R-0010",
+       "sequence_no": 10,
+       "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+       "source_location": "original_ledger[9]"
+      },
+      {
+       "source_index": 10,
+       "record_id": "R-0011",
+       "sequence_no": 11,
+       "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+       "source_location": "original_ledger[10]"
+      }
+     ]
+    },
+    "recovery_operation": "REBUILD_MISSING_FROM_VALID_PREFIX_FIXTURE",
+    "recovered_ledger_sha256": "6988c40b4cb9e8daba5cf7c2ec467710c4309902f34ad068ef609e3fed400e28",
+    "recovered_record_count": 11,
+    "recovered_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "c900146f0362798212beb79d808d1d284af4c152339b40098b1126581338354c",
+     "763bd0fb6b0bf6e280c6f8ec753330d4c9da1e5959b2e9fb776c041c159bf72d",
+     "3450c41bdad5f29f17656215d57bfa226b61785ed7006fc086c8c2c4f9e61c6e",
+     "8ed583978da01965cbf93d578b3bc482fe42804c7d6eb16a2da82a8e55da8ea5",
+     "a738d5428b3d3261812c2cc44044a7bbf712463d4a393d2b404b7376e599e10a",
+     "5e84650dd673537e0f1c48b666117b83a048cdae94a483d27acccb8bb95865a9"
+    ],
+    "recovered_replay_snapshot_sha256": "1ce2a07f4a090fd408d736ce2c959712608189f11d061b6950766753bdd02158",
+    "recovered_gate_evaluation": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "operator_environment_evidence": {
+     "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+     "execution_environment": "node-fixture-simulation",
+     "real_clock_or_signature": "UNAVAILABLE",
+     "note": "fixture evidence only; not a real operator attestation"
+    },
+    "original_history_complete": false,
+    "recovered_artifact_is_new_audit_product": true,
+    "overwrote_original_evidence": false,
+    "quarantine_reentered_active_without_rebuild": false,
+    "lineage_sha256": "3d7923d40411f769a31b05fe38611ac383e1763cd6d815a57ec06eee195dfb47"
+   }
+  },
+  {
+   "case_id": "L04",
+   "name": "sequence_gap_missing_record",
+   "original_record_count": 10,
+   "original_ledger_sha256": "ea76720769655dfcc4fcab03745e5b05c5c8e23d6459e06e283d6b8a74f10a77",
+   "prefix_boundary": {
+    "retained_prefix_records": 7,
+    "first_quarantined_source_index": 7,
+    "failure": {
+     "at": 8,
+     "reason": "chain_prev_mismatch",
+     "errors": null
+    }
+   },
+   "quarantine_count": 3,
+   "quarantine_first_source_index": 7,
+   "quarantine_records": [
+    {
+     "source_index": 7,
+     "record_id": "R-0009",
+     "sequence_no": 9,
+     "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "source_location": "original_ledger[7]"
+    },
+    {
+     "source_index": 8,
+     "record_id": "R-0010",
+     "sequence_no": 10,
+     "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "source_location": "original_ledger[8]"
+    },
+    {
+     "source_index": 9,
+     "record_id": "R-0011",
+     "sequence_no": 11,
+     "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+     "source_location": "original_ledger[9]"
+    }
+   ],
+   "recovered_record_count": 11,
+   "recovered_ledger_sha256": "10f7e4e28351f80c5715749b25b8c23793425edc698cb55fecbceaa9819a161a",
+   "recovered_hash_differs_from_original": true,
+   "recovered_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "recovered_oracle_ok": true,
+   "original_history_complete": false,
+   "lineage_verify": {
+    "original_hash_matches": true,
+    "recovered_hash_matches": true,
+    "quarantine_hash_matches": true,
+    "prefix_boundary_matches": true,
+    "original_history_not_complete": true,
+    "new_artifact_not_overwrite": true,
+    "lineage_descriptor_present": true
+   },
+   "lineage_verifiable": true,
+   "quarantine_reintroduced_without_rebuild_rejected": true,
+   "quarantine_reintro_chain_valid": false,
+   "quarantine_reintro_oracle_ok": false,
+   "quarantined_first_payload_schema_valid": true,
+   "gate_eligible_does_not_infer_quarantined_payload_invalid": true,
+   "recovered_artifact_is_new_audit_product": true,
+   "original_evidence_not_overwritten": true,
+   "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+   "execution_environment": "node-fixture-simulation",
+   "lineage_sha256": "9160bdf09b4e9ae303107c73ea9ce911e49f0a633cb3615e76c719016113be43",
+   "lineage_descriptor": {
+    "case_id": "L04",
+    "original_ledger_sha256": "ea76720769655dfcc4fcab03745e5b05c5c8e23d6459e06e283d6b8a74f10a77",
+    "original_record_count": 10,
+    "original_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+     "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+     "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be"
+    ],
+    "prefix_boundary": {
+     "retained_prefix_records": 7,
+     "first_quarantined_source_index": 7,
+     "failure": {
+      "at": 8,
+      "reason": "chain_prev_mismatch",
+      "errors": null
+     }
+    },
+    "retained_prefix_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7"
+    ],
+    "quarantine": {
+     "count": 3,
+     "quarantine_sha256": "ab720a91843a28da2b7bfaeabb61d07e9e063ed399f9ae25b2481cde7b908402",
+     "records": [
+      {
+       "source_index": 7,
+       "record_id": "R-0009",
+       "sequence_no": 9,
+       "original_record_hash": "b0758519926eb40d6ebbe93e1f83ffced0b8f0bd9f0d54b13491e6116280f331",
+       "source_location": "original_ledger[7]"
+      },
+      {
+       "source_index": 8,
+       "record_id": "R-0010",
+       "sequence_no": 10,
+       "original_record_hash": "a0746f6eca0842505e6d233caef859880125fd2e9999dc0c73d61a2c560a6267",
+       "source_location": "original_ledger[8]"
+      },
+      {
+       "source_index": 9,
+       "record_id": "R-0011",
+       "sequence_no": 11,
+       "original_record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+       "source_location": "original_ledger[9]"
+      }
+     ]
+    },
+    "recovery_operation": "REBUILD_MISSING_FROM_VALID_PREFIX_FIXTURE",
+    "recovered_ledger_sha256": "10f7e4e28351f80c5715749b25b8c23793425edc698cb55fecbceaa9819a161a",
+    "recovered_record_count": 11,
+    "recovered_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "3c9f2c6b4023683b5b076bb0fd5836deaef9184fa7a54777d4f9cfa63c04c1b6",
+     "7914cc973954b2313e19794d45ef1c2160f7682384ef40bb89d4f4636ed6a3a1",
+     "0f88dfc6b80ba1a846ed4c7d3407735789f593e139f86773c31def821958bad7",
+     "468b7f148579d1c779e18a8c4481f30653e4cc6ca5f847b549706134fedb58e9",
+     "87b4f80d51804440a23f2a775e7477f97c59ffb65d8508fffda6f2f1d8d1bc0a",
+     "8e6a41653b933b730b465ddf99b1e91effb824a148296e758534a1b6ed96470f",
+     "f798b8892893944001af7fbb9914ce29be6252c9b5a389c6721caf2d29604516"
+    ],
+    "recovered_replay_snapshot_sha256": "2bdeec723f97361a465f82b79db5b2b42ffcfd2bb83f9861f53041d05f947461",
+    "recovered_gate_evaluation": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "operator_environment_evidence": {
+     "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+     "execution_environment": "node-fixture-simulation",
+     "real_clock_or_signature": "UNAVAILABLE",
+     "note": "fixture evidence only; not a real operator attestation"
+    },
+    "original_history_complete": false,
+    "recovered_artifact_is_new_audit_product": true,
+    "overwrote_original_evidence": false,
+    "quarantine_reentered_active_without_rebuild": false,
+    "lineage_sha256": "9160bdf09b4e9ae303107c73ea9ce911e49f0a633cb3615e76c719016113be43"
+   }
+  },
+  {
+   "case_id": "L05",
+   "name": "unknown_schema_status_rehashed",
+   "original_record_count": 11,
+   "original_ledger_sha256": "df8f545cb796590515bb3ba60151e0d9a0766acddf59d1669772f3dd4ceea756",
+   "prefix_boundary": {
+    "retained_prefix_records": 4,
+    "first_quarantined_source_index": 4,
+    "failure": {
+     "at": 5,
+     "reason": "payload_invalid",
+     "errors": [
+      "not_accepted_status"
+     ]
+    }
+   },
+   "quarantine_count": 7,
+   "quarantine_first_source_index": 4,
+   "quarantine_records": [
+    {
+     "source_index": 4,
+     "record_id": "R-0005",
+     "sequence_no": 5,
+     "original_record_hash": "72cd8c285908f1d49ce8becffd2dfce428f3a74f128d9e7a34e35e557cbddcdb",
+     "source_location": "original_ledger[4]"
+    },
+    {
+     "source_index": 5,
+     "record_id": "R-0006",
+     "sequence_no": 6,
+     "original_record_hash": "9f92035a3fb333c5b1051e812408771fdda0568a1a876c737d3a112422ca46d0",
+     "source_location": "original_ledger[5]"
+    },
+    {
+     "source_index": 6,
+     "record_id": "R-0007",
+     "sequence_no": 7,
+     "original_record_hash": "856cc5b0b7acd5771736bd50ca3b9d20529c1f333b0fe32f1ee147b2073f8c34",
+     "source_location": "original_ledger[6]"
+    },
+    {
+     "source_index": 7,
+     "record_id": "R-0008",
+     "sequence_no": 8,
+     "original_record_hash": "8f25040af70e33455ff7d8435efaa830431c2b81356b71359d99873b25c07cb4",
+     "source_location": "original_ledger[7]"
+    },
+    {
+     "source_index": 8,
+     "record_id": "R-0009",
+     "sequence_no": 9,
+     "original_record_hash": "7046496e5443c08b463b889acc575cab5f18a4bf4cc8125a753ae616b763e2d7",
+     "source_location": "original_ledger[8]"
+    },
+    {
+     "source_index": 9,
+     "record_id": "R-0010",
+     "sequence_no": 10,
+     "original_record_hash": "96ba30ac6800737323b30dacaa10b5d6e3d05ebf7d6d8672017a9afcf9537b23",
+     "source_location": "original_ledger[9]"
+    },
+    {
+     "source_index": 10,
+     "record_id": "R-0011",
+     "sequence_no": 11,
+     "original_record_hash": "98a5fa4633b622f39f8fc578498567cb120af1a12d5b445fb2eac4614dba0785",
+     "source_location": "original_ledger[10]"
+    }
+   ],
+   "recovered_record_count": 11,
+   "recovered_ledger_sha256": "2a1292c7bbe479b37ba6502e027f6c56f6c1cea8ab652a023407ae1cd399ea7f",
+   "recovered_hash_differs_from_original": true,
+   "recovered_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "recovered_oracle_ok": true,
+   "original_history_complete": false,
+   "lineage_verify": {
+    "original_hash_matches": true,
+    "recovered_hash_matches": true,
+    "quarantine_hash_matches": true,
+    "prefix_boundary_matches": true,
+    "original_history_not_complete": true,
+    "new_artifact_not_overwrite": true,
+    "lineage_descriptor_present": true
+   },
+   "lineage_verifiable": true,
+   "quarantine_reintroduced_without_rebuild_rejected": true,
+   "quarantine_reintro_chain_valid": true,
+   "quarantine_reintro_oracle_ok": false,
+   "quarantined_first_payload_schema_valid": false,
+   "gate_eligible_does_not_infer_quarantined_payload_invalid": true,
+   "recovered_artifact_is_new_audit_product": true,
+   "original_evidence_not_overwritten": true,
+   "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+   "execution_environment": "node-fixture-simulation",
+   "lineage_sha256": "94f91c90fa9820dde79160049ae06376d41b60e862adf32821f0724a3adf710e",
+   "lineage_descriptor": {
+    "case_id": "L05",
+    "original_ledger_sha256": "df8f545cb796590515bb3ba60151e0d9a0766acddf59d1669772f3dd4ceea756",
+    "original_record_count": 11,
+    "original_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "72cd8c285908f1d49ce8becffd2dfce428f3a74f128d9e7a34e35e557cbddcdb",
+     "9f92035a3fb333c5b1051e812408771fdda0568a1a876c737d3a112422ca46d0",
+     "856cc5b0b7acd5771736bd50ca3b9d20529c1f333b0fe32f1ee147b2073f8c34",
+     "8f25040af70e33455ff7d8435efaa830431c2b81356b71359d99873b25c07cb4",
+     "7046496e5443c08b463b889acc575cab5f18a4bf4cc8125a753ae616b763e2d7",
+     "96ba30ac6800737323b30dacaa10b5d6e3d05ebf7d6d8672017a9afcf9537b23",
+     "98a5fa4633b622f39f8fc578498567cb120af1a12d5b445fb2eac4614dba0785"
+    ],
+    "prefix_boundary": {
+     "retained_prefix_records": 4,
+     "first_quarantined_source_index": 4,
+     "failure": {
+      "at": 5,
+      "reason": "payload_invalid",
+      "errors": [
+       "not_accepted_status"
+      ]
+     }
+    },
+    "retained_prefix_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4"
+    ],
+    "quarantine": {
+     "count": 7,
+     "quarantine_sha256": "37cc5c8cab95769cbbd020e94c64a1b6ae6ba854021de0d5f4a9dbeaeb77e809",
+     "records": [
+      {
+       "source_index": 4,
+       "record_id": "R-0005",
+       "sequence_no": 5,
+       "original_record_hash": "72cd8c285908f1d49ce8becffd2dfce428f3a74f128d9e7a34e35e557cbddcdb",
+       "source_location": "original_ledger[4]"
+      },
+      {
+       "source_index": 5,
+       "record_id": "R-0006",
+       "sequence_no": 6,
+       "original_record_hash": "9f92035a3fb333c5b1051e812408771fdda0568a1a876c737d3a112422ca46d0",
+       "source_location": "original_ledger[5]"
+      },
+      {
+       "source_index": 6,
+       "record_id": "R-0007",
+       "sequence_no": 7,
+       "original_record_hash": "856cc5b0b7acd5771736bd50ca3b9d20529c1f333b0fe32f1ee147b2073f8c34",
+       "source_location": "original_ledger[6]"
+      },
+      {
+       "source_index": 7,
+       "record_id": "R-0008",
+       "sequence_no": 8,
+       "original_record_hash": "8f25040af70e33455ff7d8435efaa830431c2b81356b71359d99873b25c07cb4",
+       "source_location": "original_ledger[7]"
+      },
+      {
+       "source_index": 8,
+       "record_id": "R-0009",
+       "sequence_no": 9,
+       "original_record_hash": "7046496e5443c08b463b889acc575cab5f18a4bf4cc8125a753ae616b763e2d7",
+       "source_location": "original_ledger[8]"
+      },
+      {
+       "source_index": 9,
+       "record_id": "R-0010",
+       "sequence_no": 10,
+       "original_record_hash": "96ba30ac6800737323b30dacaa10b5d6e3d05ebf7d6d8672017a9afcf9537b23",
+       "source_location": "original_ledger[9]"
+      },
+      {
+       "source_index": 10,
+       "record_id": "R-0011",
+       "sequence_no": 11,
+       "original_record_hash": "98a5fa4633b622f39f8fc578498567cb120af1a12d5b445fb2eac4614dba0785",
+       "source_location": "original_ledger[10]"
+      }
+     ]
+    },
+    "recovery_operation": "REBUILD_MISSING_FROM_VALID_PREFIX_FIXTURE",
+    "recovered_ledger_sha256": "2a1292c7bbe479b37ba6502e027f6c56f6c1cea8ab652a023407ae1cd399ea7f",
+    "recovered_record_count": 11,
+    "recovered_record_hashes": [
+     "b6781be73c2c1e76bd0c384c61909f9eaa7c7a7afba031dd7c1a5abb2147cef7",
+     "73868ddea92a170c9a9784f3a6fe04374727a72f755c17e844f5398131b1a1a8",
+     "752fdfc01e9a78677f0efc9ba0c31e547e9fb63861315b667718da1e91878d6b",
+     "d1baf751cc32df475d1260e91594e6932a19d576979560967a1d44ce38cdf8f4",
+     "614768eb16cb6ea54f300837fed3f32a14a177997aa475057a7002a5fa396ba9",
+     "1fd30fa20d9df4d708c9886c54ae0bf6b59d66e1cdec674f7bf7923e42e1f43e",
+     "c816426253871288abc2ac8a1669436549cba96c63abf83cd907cf450ac25be7",
+     "026f6e2e0c50d199f14f76dedf40dad89b667042c78abc1063077cef502a6965",
+     "1fdf3244e421194a5328dff5bcb78954bee6081409ccb8cc7ebf52422d95fe27",
+     "fd79c8634b85954a55adabdb2f402b83ccf76013673da798c0c702abde7de949",
+     "01efc5a02f149b31cc202b0df27d6c98daedb75b7fe1f0509f45eee544dc4648"
+    ],
+    "recovered_replay_snapshot_sha256": "a3daad979e6f0f72c1ebc275b3efd67ef3566ccf5b691db75baf9946e0881b1e",
+    "recovered_gate_evaluation": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "operator_environment_evidence": {
+     "operator_identity": "UNAVAILABLE_FIXTURE_NO_REAL_IDENTITY",
+     "execution_environment": "node-fixture-simulation",
+     "real_clock_or_signature": "UNAVAILABLE",
+     "note": "fixture evidence only; not a real operator attestation"
+    },
+    "original_history_complete": false,
+    "recovered_artifact_is_new_audit_product": true,
+    "overwrote_original_evidence": false,
+    "quarantine_reentered_active_without_rebuild": false,
+    "lineage_sha256": "94f91c90fa9820dde79160049ae06376d41b60e862adf32821f0724a3adf710e"
+   }
+  }
+ ],
+ "summary": {
+  "total": 5,
+  "all_lineage_verifiable": true,
+  "all_original_history_complete_false": true,
+  "tail_prefix": 10,
+  "tail_quarantine": 1,
+  "middle_prefix": 5,
+  "middle_quarantine": 6,
+  "all_recovered_gate_eligible": true,
+  "all_quarantine_reintro_rejected": true,
+  "all_original_evidence_not_overwritten": true
+ },
+ "conclusion": "prefix recovery 具备可验证 lineage（original/quarantine/recovered 三份哈希与来源位置）；恢复产物是新审计产物，不覆盖原始证据；gate eligible 不反向证明 quarantined 记录语义无效，也不表示原始历史完整。"
+}

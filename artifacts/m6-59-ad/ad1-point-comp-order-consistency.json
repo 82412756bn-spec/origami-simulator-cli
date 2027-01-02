@@ -1,0 +1,35 @@
+{
+ "phase": "M6-59-AD/AD1",
+ "comparator": "point_comp(a,b): if |dy|>eps compare y; else if |dx|>eps compare x; else 0",
+ "formal_counterexample": {
+  "A": [
+   0,
+   0
+  ],
+  "B": [
+   2.7716114524150127e-8,
+   0
+  ],
+  "C": [
+   5.5432229048300254e-8,
+   0
+  ],
+  "cmp_AB": 0,
+  "cmp_BC": 0,
+  "cmp_AC": -1,
+  "transitivity_violated": true
+ },
+ "equality_transitivity_violated": true,
+ "strict_weak_order_satisfied": false,
+ "explanation": "The relation point_comp(a,b)==0 means |dx|<=eps and |dy|<=eps; this epsilon-box relation is not transitive: A~B and B~C does not imply A~C. Therefore point_comp is not a strict weak ordering over arbitrary points.",
+ "actual_case_checks": {
+  "cmp_11006_11007": -1,
+  "dx": 3.8475263863801956e-8,
+  "dy": -9.618815965950489e-9,
+  "abs_dx_gt_eps": true,
+  "abs_dy_gt_eps": false,
+  "note": "In this pair |dy|<=eps and |dx|>eps, so comparator compares x and is deterministic; the formal non-transitivity risk remains for other point triples."
+ },
+ "impact": "Production AVL/Q ordering can depend on insertion/tree shape for point triples in epsilon-box chains; no production bug was observed in the audited case, but the comparator cannot be assumed order-invariant without proof/fix.",
+ "conclusion": "point_comp does NOT satisfy strict weak ordering; risk formally confirmed; calibrated arrangement must reproduce the actual comparator behavior, not an idealized exact-t order."
+}

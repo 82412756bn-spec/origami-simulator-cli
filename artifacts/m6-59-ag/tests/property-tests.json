@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AG/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 ordering and merge responsibilities separated in proposal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 current comparator non-transitive",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 id tiebreak not transitive fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 exact order valid candidate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 grid order total but semantic coupling flagged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 closure overmerge quantified",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 grid merge boundary artifacts quantified",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 fail-closed candidate explicitly not an algorithm fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 representative current path dependent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 min_coord deterministic candidate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 min_id construction-order caveat recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 representative changes downstream exposed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 no merge/order candidate approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 required next work explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AF frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

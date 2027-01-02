@@ -1,0 +1,167 @@
+{
+ "phase": "M6-59-BV",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BU_SCHEMA_GOVERNANCE_GAP_CONFIRMED",
+  "BU_LEDGER_EMPTY_NO_CURRENT_CORRUPTION",
+  "V2_PROTOTYPE_VALIDATED_NOT_APPLIED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BV0 BU freeze: 11 pending,0 accepted, ledger empty,gates closed",
+   "pass": true,
+   "detail": {
+    "bu_11_pending": true,
+    "bu_no_accepted": true,
+    "bu_gates_closed": true,
+    "bu_schema_required_fields": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BV1 schema missing all7 governance/traceability fields; validator gaps7",
+   "pass": true,
+   "detail": {
+    "missing_field_checks_expected": [
+     "missing_reviewer",
+     "missing_approval_reference",
+     "missing_supersedes",
+     "missing_dependent_decisions",
+     "missing_candidate_impact",
+     "missing_oracle_impact",
+     "missing_production_gate_impact"
+    ],
+    "detected_in_bu_validator": [],
+    "gaps": [
+     "reviewer",
+     "approval_reference",
+     "supersedes",
+     "dependent_decisions",
+     "candidate_impact",
+     "oracle_impact",
+     "production_gate_impact"
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BV3 behavioral: BU validator accepts accepted record without governance fields; BU valid fixture accepted",
+   "pass": true,
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BV2 ledger actual empty, writer gap latent not triggered",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BV/BV2",
+    "actual_ledger": {
+     "path": "artifacts/m6-59-bu/bu2-policy-decision-ledger.jsonl",
+     "byte_length": 0,
+     "entries": 0,
+     "accepted_entries_declared": 0,
+     "empty_ledger_ok": true
+    },
+    "ledger_writer_audit": {
+     "append_ledger_present": true,
+     "adds_prev_hash_and_record_hash": true,
+     "validates_governance_fields_before_append": false,
+     "validates_supersedes_or_duplicate_decision": false,
+     "has_decision_version": false,
+     "gap": "appendLedger computes hash chain only; no governance/approval validation, no supersedes/duplicate-decision enforcement, no decision_version."
+    },
+    "integrity_findings": [
+     "No current ledger corruption: accepted entries=0, file empty, gates closed.",
+     "Hash-chain fixture works, but writer would accept a record lacking reviewer/approval_reference/impact fields and could append a second record for same decision without supersedes/version guard."
+    ],
+    "gap_classification": "LATENT_LEDGER_INTEGRITY_GAP_NOT_CURRENTLY_TRIGGERED"
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BV4 gate evaluator lacks governance/candidate/oracle/production impact checks; current gates closed",
+   "pass": true,
+   "detail": {
+    "current_gates_closed": true,
+    "evaluator_reads_governance_fields": false,
+    "evaluator_reads_candidate_impact": false,
+    "evaluator_reads_oracle_impact": false,
+    "evaluator_reads_production_gate_impact": false,
+    "evaluator_requires_approval_reference": false,
+    "evaluator_requires_reviewer": false,
+    "gap": "Gate evaluator transitions on decision status/conflicts/dependencies only; it cannot distinguish an unapproved or incomplete-approval record from a properly reviewed decision, and has no per-decision candidate/oracle/production impact gate checks."
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BV5 prototype v2 rejects old fixture, accepts complete, rejects missing7, enforces supersedes, hash chain valid, not applied to BU",
+   "pass": true,
+   "detail": {
+    "old_v1_complete_fixture_rejected": true,
+    "old_fixture_errors": [
+     "missing_reviewer",
+     "missing_approval_reference",
+     "invalid_supersedes",
+     "invalid_dependent_decisions",
+     "missing_candidate_impact",
+     "invalid_oracle_impact",
+     "invalid_production_gate_impact",
+     "missing_decision_version"
+    ],
+    "v2_complete_fixture_accepted": true,
+    "v2_missing_fixture_rejected": true,
+    "v2_missing_fixture_errors": [
+     "missing_reviewer",
+     "missing_approval_reference",
+     "invalid_supersedes",
+     "invalid_dependent_decisions",
+     "missing_candidate_impact",
+     "invalid_oracle_impact",
+     "invalid_production_gate_impact",
+     "missing_decision_version"
+    ],
+    "dependent_decisions_validated": true,
+    "impact_enum_validated": true,
+    "supersedes_enforced_for_same_decision": true,
+    "hash_chain_two_records_valid": true
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BV7 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G8",
+   "criterion": "BV6/BV8 regression + G..BU frozen baseline unchanged; no production fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "gap evidence preserved before prototype fix; BU unmodified",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

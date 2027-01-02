@@ -1,0 +1,89 @@
+{
+ "phase": "M6-59-AJ/AJ1",
+ "multi_token_cluster_count": 525,
+ "composition_counts": {
+  "endpoint_only": 289,
+  "mixed": 214,
+  "intersection_only": 22
+ },
+ "exact_point_equality_clusters": 492,
+ "non_exact_spread_clusters": 33,
+ "multi_line_token_clusters": 14,
+ "endpoints_share_original_vertex_clusters": 500,
+ "endpoint_original_vertex_unresolved_clusters": 0,
+ "classification_counts": {
+  "same_event_repeated_records": 289,
+  "evidence_insufficient_to_distinguish": 40,
+  "multiple_independent_events_coincident": 196
+ },
+ "merge_eligibility_counts": {
+  "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+  "fail_closed_not_merge_eligible": 40,
+  "not_merge_eligible_topology_proof_required": 196
+ },
+ "cross_tab": {
+  "endpoint_only|same_event_repeated_records": 289,
+  "mixed|evidence_insufficient_to_distinguish": 23,
+  "mixed|multiple_independent_events_coincident": 191,
+  "intersection_only|evidence_insufficient_to_distinguish": 17,
+  "intersection_only|multiple_independent_events_coincident": 5
+ },
+ "examples": {
+  "same_event_repeated_records": {
+   "cluster": 1,
+   "finalP": 15,
+   "tokens": [
+    "E:0:0",
+    "E:1:0",
+    "E:28:0"
+   ],
+   "spread": 0,
+   "reason": "multiple endpoint tokens resolve to the same original EV vertex and exact coordinate",
+   "merge_eligibility": "identity_merge_candidate_proven_downstream_policy_unapproved"
+  },
+  "evidence_insufficient_to_distinguish": {
+   "cluster": 2,
+   "finalP": 1961,
+   "tokens": [
+    "E:0:1",
+    "E:191:0",
+    "E:192:1",
+    "E:197:0",
+    "E:198:1",
+    "E:26:1",
+    "E:30:1",
+    "E:31:1",
+    "E:33:1",
+    "E:35:1"
+   ],
+   "spread": 1.7618647230058973e-9,
+   "reason": "multi-line-set intersection token cannot identify a unique source line-pair event",
+   "merge_eligibility": "fail_closed_not_merge_eligible"
+  },
+  "multiple_independent_events_coincident": {
+   "cluster": 7,
+   "finalP": 11318,
+   "tokens": [
+    "E:5:1",
+    "E:69:1",
+    "E:6:1",
+    "I:69|6",
+    "I:6|5"
+   ],
+   "spread": 0,
+   "reason": "different source event identities (original vertex ids and/or distinct source line pairs) coincide at the exact same geometric point",
+   "merge_eligibility": "not_merge_eligible_topology_proof_required"
+  }
+ },
+ "registry_fields": [
+  "cluster",
+  "finalP",
+  "snapped_coord",
+  "tokens",
+  "endpoint_ev_vertex_ids",
+  "exact_point_spread",
+  "classification",
+  "merge_eligibility"
+ ],
+ "conclusion": "All 525 multi-token clusters were inspected at token, original-vertex, and exact-point level and assigned one primary identity classification and one merge eligibility status."
+}

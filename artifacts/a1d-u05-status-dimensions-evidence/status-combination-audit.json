@@ -1,0 +1,204 @@
+{
+ "phase": "A1D-U05-VERIFICATION",
+ "status": "READ_ONLY_MATRIX_AUDIT",
+ "source_matrix": "artifacts/a1-command-contract-invariants/state-combination-matrix.json",
+ "enum_values": {
+  "transport_status": [
+   "ok",
+   "error",
+   "unknown"
+  ],
+  "execution_status": [
+   "not_started",
+   "running",
+   "completed",
+   "timed_out",
+   "cancelled",
+   "crashed",
+   "not_applicable"
+  ],
+  "operation_status": [
+   "ok",
+   "partial",
+   "failed"
+  ]
+ },
+ "matrix_totals": {
+  "expected_combinations": 63,
+  "actual_rows": 63,
+  "all_cross_product_present": true,
+  "classification_counts": {
+   "INVALID": 20,
+   "VALID": 8,
+   "CONDITIONAL": 28,
+   "NOT_APPLICABLE": 7
+  }
+ },
+ "key_combination_checks": [
+  {
+   "combo": [
+    "ok",
+    "completed",
+    "ok"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "normal success"
+  },
+  {
+   "combo": [
+    "ok",
+    "completed",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "business failure after execution completed"
+  },
+  {
+   "combo": [
+    "ok",
+    "completed",
+    "partial"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "business partial after execution completed"
+  },
+  {
+   "combo": [
+    "ok",
+    "timed_out",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "transport delivered request; execution timed out"
+  },
+  {
+   "combo": [
+    "ok",
+    "cancelled",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "transport delivered; execution cancelled"
+  },
+  {
+   "combo": [
+    "ok",
+    "crashed",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "transport delivered; execution crashed"
+  },
+  {
+   "combo": [
+    "ok",
+    "not_started",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "pre-execution failure"
+  },
+  {
+   "combo": [
+    "ok",
+    "not_started",
+    "ok"
+   ],
+   "classification": "INVALID",
+   "expected": "INVALID",
+   "note": "cannot fabricate success without execution"
+  },
+  {
+   "combo": [
+    "ok",
+    "timed_out",
+    "ok"
+   ],
+   "classification": "INVALID",
+   "expected": "INVALID",
+   "note": "timeout cannot be business ok"
+  },
+  {
+   "combo": [
+    "error",
+    "not_started",
+    "failed"
+   ],
+   "classification": "VALID",
+   "expected": "VALID",
+   "note": "transport failure before execution"
+  },
+  {
+   "combo": [
+    "error",
+    "completed",
+    "failed"
+   ],
+   "classification": "CONDITIONAL",
+   "expected": "CONDITIONAL",
+   "note": "internal record only; transport failed"
+  },
+  {
+   "combo": [
+    "unknown",
+    "completed",
+    "ok"
+   ],
+   "classification": "INVALID",
+   "expected": "INVALID",
+   "note": "unknown transport cannot claim ok"
+  },
+  {
+   "combo": [
+    "ok",
+    "running",
+    "ok"
+   ],
+   "classification": "CONDITIONAL",
+   "expected": "CONDITIONAL",
+   "note": "live/session snapshot only, not terminal one-shot"
+  },
+  {
+   "combo": [
+    "ok",
+    "not_applicable",
+    "ok"
+   ],
+   "classification": "CONDITIONAL",
+   "expected": "CONDITIONAL",
+   "note": "only declared non-executing commands"
+  },
+  {
+   "combo": [
+    "ok",
+    "not_applicable",
+    "partial"
+   ],
+   "classification": "NOT_APPLICABLE",
+   "expected": "NOT_APPLICABLE",
+   "note": "no execution lifecycle"
+  }
+ ],
+ "conditions": {
+  "transport_boundary": "A1-F CF-04: define transport_status as protocol exchange vs adapter delivery capability before freezing exact enum/meaning.",
+  "execution_running": "Only allowed in explicitly declared live/session/progress models; not terminal one-shot CommandResult.",
+  "execution_not_applicable": "Only explicitly declared non-executing command classes; protocol rejection before task creation is not_started, not not_applicable.",
+  "operation_partial": "Per-command business rule; not derived from exitCode; A1E-U02 partial/error revision pending (primary failure => failed).",
+  "transport_error_unknown": "Must never be presented as delivered business success; ok combination invalid."
+ },
+ "unresolved_enum_questions": [
+  "transport_status exact enum ok/error/unknown vs success/failure and boundary definition",
+  "execution_status not_applicable and running applicability",
+  "operation_status/partial command-level contracts",
+  "status vs operation_status alias/rename (A1D-U06)",
+  "enum placement top-level vs meta vs hybrid (A1D-U05)"
+ ],
+ "status_audit_result": "63 combinations structurally complete and consistent with A1-E rules; exact enum/field placement not frozen; conditions remain OPEN."
+}

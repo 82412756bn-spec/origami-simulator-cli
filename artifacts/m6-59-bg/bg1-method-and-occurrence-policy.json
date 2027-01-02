@@ -1,0 +1,6 @@
+{
+ "phase": "M6-59-BG/BG1",
+ "population": "8 P-mapped identities from BE/BF; 12 SF duplicate entries; 29 CP wedges",
+ "sf_policy": "For duplicate SF entries: trace each sfMap face occurrence to SE line ids and EF[l]; distinction requires same SP, face, occurrence count, contributor line ids, and EF face multiplicity.",
+ "cp_policy": "Rebuild local cycle solely from raw c.CP occurrences at P; each cycle edge must be supported by exactly one raw occurrence (prev->P->next); compare normalized cycle to BF cycle."
+}

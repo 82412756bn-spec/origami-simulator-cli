@@ -1,0 +1,221 @@
+{
+ "phase": "M6-59-BE/BE4",
+ "component_boundary": [
+  {
+   "component": 1,
+   "coherence_class": "MIXED_PROVENANCE_CLUSTERS",
+   "event_count": 32,
+   "node_count": 4,
+   "boundary_signature_present_count": 2,
+   "boundary_missing_count": 2,
+   "boundary_coverage": 0.5,
+   "p_identities": [
+    {
+     "id": 62,
+     "final_P": 11182,
+     "incident_SP": 2,
+     "incident_SE": 4,
+     "incident_SF": 6,
+     "faces": 4,
+     "cells": 3180
+    },
+    {
+     "id": 7628,
+     "final_P": 11181,
+     "incident_SP": 3,
+     "incident_SE": 3,
+     "incident_SF": 10,
+     "faces": 4,
+     "cells": 3180
+    }
+   ],
+   "pairwise_boundary_comparison": [
+    {
+     "a_id": 62,
+     "b_id": 7628,
+     "a_P": 11182,
+     "b_P": 11181,
+     "shared_SP_count": 1,
+     "shared_SE_count": 3,
+     "shared_SF_count": 4,
+     "shared_face_count": 4,
+     "shared_cell_count": 3180,
+     "signature_equal": false,
+     "SP_distinct": true,
+     "SF_distinct": true
+    }
+   ],
+   "boundary_comparison_status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 2,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "event_count": 19,
+   "node_count": 3,
+   "boundary_signature_present_count": 0,
+   "boundary_missing_count": 3,
+   "boundary_coverage": 0,
+   "p_identities": [],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 3,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "event_count": 10,
+   "node_count": 2,
+   "boundary_signature_present_count": 1,
+   "boundary_missing_count": 1,
+   "boundary_coverage": 0.5,
+   "p_identities": [
+    {
+     "id": 427,
+     "final_P": 6372,
+     "incident_SP": 4,
+     "incident_SE": 4,
+     "incident_SF": 8,
+     "faces": 4,
+     "cells": 2552
+    }
+   ],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 4,
+   "coherence_class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "event_count": 7,
+   "node_count": 2,
+   "boundary_signature_present_count": 2,
+   "boundary_missing_count": 0,
+   "boundary_coverage": 1,
+   "p_identities": [
+    {
+     "id": 50,
+     "final_P": 8712,
+     "incident_SP": 3,
+     "incident_SE": 8,
+     "incident_SF": 12,
+     "faces": 8,
+     "cells": 1228
+    },
+    {
+     "id": 682,
+     "final_P": 8711,
+     "incident_SP": 7,
+     "incident_SE": 6,
+     "incident_SF": 20,
+     "faces": 8,
+     "cells": 1228
+    }
+   ],
+   "pairwise_boundary_comparison": [
+    {
+     "a_id": 50,
+     "b_id": 682,
+     "a_P": 8712,
+     "b_P": 8711,
+     "shared_SP_count": 1,
+     "shared_SE_count": 6,
+     "shared_SF_count": 8,
+     "shared_face_count": 8,
+     "shared_cell_count": 1228,
+     "signature_equal": false,
+     "SP_distinct": true,
+     "SF_distinct": true
+    }
+   ],
+   "boundary_comparison_status": "P_SIGNATURES_DISTINCT"
+  },
+  {
+   "component": 5,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "event_count": 7,
+   "node_count": 3,
+   "boundary_signature_present_count": 1,
+   "boundary_missing_count": 2,
+   "boundary_coverage": 0.3333333333333333,
+   "p_identities": [
+    {
+     "id": 602,
+     "final_P": 1959,
+     "incident_SP": 3,
+     "incident_SE": 2,
+     "incident_SF": 6,
+     "faces": 3,
+     "cells": 550
+    }
+   ],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 6,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "event_count": 7,
+   "node_count": 2,
+   "boundary_signature_present_count": 1,
+   "boundary_missing_count": 1,
+   "boundary_coverage": 0.5,
+   "p_identities": [
+    {
+     "id": 3836,
+     "final_P": 11308,
+     "incident_SP": 3,
+     "incident_SE": 2,
+     "incident_SF": 4,
+     "faces": 2,
+     "cells": 3166
+    }
+   ],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 7,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "event_count": 2,
+   "node_count": 2,
+   "boundary_signature_present_count": 0,
+   "boundary_missing_count": 2,
+   "boundary_coverage": 0,
+   "p_identities": [],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 8,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "event_count": 1,
+   "node_count": 2,
+   "boundary_signature_present_count": 0,
+   "boundary_missing_count": 2,
+   "boundary_coverage": 0,
+   "p_identities": [],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  },
+  {
+   "component": 9,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "event_count": 1,
+   "node_count": 2,
+   "boundary_signature_present_count": 1,
+   "boundary_missing_count": 1,
+   "boundary_coverage": 0.5,
+   "p_identities": [
+    {
+     "id": 97,
+     "final_P": 11165,
+     "incident_SP": 4,
+     "incident_SE": 4,
+     "incident_SF": 8,
+     "faces": 4,
+     "cells": 2385
+    }
+   ],
+   "pairwise_boundary_comparison": [],
+   "boundary_comparison_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+  }
+ ]
+}

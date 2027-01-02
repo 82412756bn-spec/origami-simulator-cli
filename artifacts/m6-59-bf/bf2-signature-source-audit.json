@@ -1,0 +1,69 @@
+{
+ "phase": "M6-59-BF/BF2",
+ "p_identities": 8,
+ "be_signature_counts_match_recomputed": 8,
+ "SP_semantics": "direct incidence: c.SP indices pairs containing final P",
+ "SE_semantics": "direct per-SP line id list; duplicates in SE arrays 0 across 8 identities",
+ "SE_duplicate_entries_total": 0,
+ "SF_semantics": "c.sfMap entries built by pipeline from SE line ids -> EF faces; SF is segment-face incidence but duplicates exist because multiple line ids can map same face; BE set signature drops multiplicity",
+ "SF_total_entries": 86,
+ "SF_unique_pair_entries": 74,
+ "SF_duplicate_entries_total": 12,
+ "identities_with_SF_multiplicity_loss": [
+  {
+   "id": 50,
+   "total": 16,
+   "unique": 12,
+   "duplicates": 4
+  },
+  {
+   "id": 682,
+   "total": 24,
+   "unique": 20,
+   "duplicates": 4
+  },
+  {
+   "id": 62,
+   "total": 8,
+   "unique": 6,
+   "duplicates": 2
+  },
+  {
+   "id": 7628,
+   "total": 12,
+   "unique": 10,
+   "duplicates": 2
+  }
+ ],
+ "faces_semantics": "union of SF faces; set-level face incidence",
+ "cells_semantics": "indirect via FC face->cells reachability; not direct boundary incidence",
+ "role_switch_recheck_from_86_events": [
+  {
+   "id": 50,
+   "both": true,
+   "switches": 1
+  },
+  {
+   "id": 682,
+   "both": true,
+   "switches": 1
+  },
+  {
+   "id": 2272,
+   "both": true,
+   "switches": 1
+  },
+  {
+   "id": 3034,
+   "both": true,
+   "switches": 6
+  },
+  {
+   "id": 3775,
+   "both": true,
+   "switches": 4
+  }
+ ],
+ "role_switch_recheck_matches_BE": true,
+ "conclusion": "BE signature counts match recomputed direct SP/SE/SF/face counts 8/8. But SF is set-collapsed: 12 duplicate SF entries across 4 identities were dropped, and cells_via_FC is indirect reachability, not direct boundary incidence. Signature integrity is adequate for set comparison but not multiplicity/direct-cell proof."
+}

@@ -1,0 +1,26 @@
+{
+ "phase": "M6-59-M/M2",
+ "total": 65926,
+ "case_counts": {
+  "A_health_invalid_geometry_explicit_invalid": 0,
+  "B_health_invalid_geometry_undetermined": 65926,
+  "C_health_valid_geometry_ambiguous": 0,
+  "D_both_insufficient": 0,
+  "E_conflict_or_source_error": 0,
+  "F_other": 0
+ },
+ "primary_semantic_counts": {
+  "determinate_invalid_constraint_premise_or_structure": 45268,
+  "evidence_insufficient_or_ambiguous": 20658
+ },
+ "key_finding": "100% of overlap1 are self-intersect faces (FaceHealth invalid) whose geometry relation is only sampling-estimate ambiguous; FaceHealth invalid is definitive, geometry overlap existence is NOT proven/disproven",
+ "policy_answer": "FaceHealth invalid is sufficient to quarantine the face/pair but NOT sufficient to declare all related geometry relations invalid; do not auto-reject geometry; require exact decomposition/higher-precision for geometry fact",
+ "categories": {
+  "A": "health invalid + geometry explicit invalid",
+  "B": "health invalid + geometry undetermined",
+  "C": "health valid + geometry ambiguous",
+  "D": "both insufficient",
+  "E": "conflict/source error",
+  "F": "other"
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "phase": "M6-59-AK/unit",
+ "total": 23,
+ "passed": 23,
+ "tests": [
+  {
+   "name": "U1 289 identity-layer candidates",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U2 196 coincident independent clusters",
+   "pass": true,
+   "detail": 196
+  },
+  {
+   "name": "U3 40 unresolved clusters",
+   "pass": true,
+   "detail": 40
+  },
+  {
+   "name": "U4 candidate unique EV vertices 289",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U5 candidate bad EV mapping 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U6 candidate used in final P 269",
+   "pass": true,
+   "detail": 269
+  },
+  {
+   "name": "U7 candidate EV multi snap clusters 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U8 global EV multi snap clusters 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U9 incidence preservation proof true",
+   "pass": true,
+   "detail": {
+    "condition": "all candidate endpoint tokens map to one original EV vertex; no EV vertex maps to multiple snap clusters; candidate clusters already correspond to one final P vertex",
+    "single_snap_cluster_per_candidate_ev_vertex": true,
+    "production_structure_change_required": false,
+    "conclusion": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates"
+   }
+  },
+  {
+   "name": "U10 candidate downstream incidences recorded",
+   "pass": true,
+   "detail": {
+    "finalP_vertices": 269,
+    "incident_SP_segments": 752,
+    "incident_SE_lines": 631,
+    "incident_faces": 299,
+    "incident_cells": 680
+   }
+  },
+  {
+   "name": "U11 coincident counterexample statuses all assigned",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "name": "U12 disjoint counterexamples 0, shared proof-required 191, multiple distinct 5",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "name": "U13 shared incidence cases require proof",
+   "pass": true,
+   "detail": 191
+  },
+  {
+   "name": "U14 status counts sum196",
+   "pass": true,
+   "detail": {
+    "shared_original_line_or_vertex_incidence_requires_topology_proof": 191,
+    "multiple_distinct_intersection_events_coincident_unproven": 5
+   }
+  },
+  {
+   "name": "U15 insufficient multi-line14 / non-exact33 / both7",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-AK/AK3",
+    "unresolved_cluster_count": 40,
+    "multi_line_token_clusters": 14,
+    "non_exact_spread_clusters": 33,
+    "both_multi_line_and_non_exact": 7,
+    "neither_multi_line_nor_non_exact": 0,
+    "overlap_note": "multi_line_token and non_exact_spread are problem dimensions and overlap; they are not addable totals",
+    "cluster_ids": [
+     2,
+     4,
+     33,
+     38,
+     45,
+     50,
+     58,
+     62,
+     64,
+     93,
+     95,
+     112,
+     125,
+     129,
+     132,
+     134,
+     138,
+     177,
+     230,
+     268,
+     282,
+     340,
+     362,
+     520,
+     1296,
+     1851,
+     2272,
+     2813,
+     3456,
+     3906,
+     4971,
+     6285,
+     6769,
+     6881,
+     8565,
+     9105,
+     10592,
+     10625,
+     11503,
+     11536
+    ],
+    "merge_eligibility": "fail_closed_not_merge_eligible",
+    "conclusion": "40 unresolved multi-token clusters remain isolated and fail-closed; 14 multi-line and 33 non-exact spread dimensions overlap within this set."
+   }
+  },
+  {
+   "name": "U16 insufficient count 40 and neither0",
+   "pass": true,
+   "detail": 40
+  },
+  {
+   "name": "U17 AK3 unresolved fail-closed",
+   "pass": true,
+   "detail": "fail_closed_not_merge_eligible"
+  },
+  {
+   "name": "U18 AK4 identity matrix distinctions",
+   "pass": true,
+   "detail": {
+    "same_original_EV_vertex_endpoint_tokens": {
+     "topological_identity_proven": true,
+     "basis": "identical original EV vertex id plus exact coordinate equality",
+     "incidence_preservation": "identity-layer endpoint merge/canonicalization does not require changing production P/SP/SE/SF/cell incidence for these candidates",
+     "allowed_status": "identity_layer_candidate_not_production_merge_approved"
+    },
+    "coincident_independent_events": {
+     "topological_identity_proven": false,
+     "basis": "distinct original EV vertex ids and/or distinct source line-pair events; only coordinate coincidence proven",
+     "incidence_preservation": "191 shared-line cases lack vertex-incidence proof; 5 are multiple distinct intersection events; no disjoint-incidence counterexample claimed; topology proof required",
+     "allowed_status": "not_merge_eligible"
+    },
+    "evidence_insufficient": {
+     "topological_identity_proven": false,
+     "basis": "multi-line token or non-exact spread; no stable unique identity",
+     "allowed_status": "fail_closed_not_merge_eligible"
+    },
+    "survivor_priority": {
+     "status": "unresolved",
+     "reason": "identity-layer endpoint candidates do not settle intersection/multi-source survivor priority; downstream policy required"
+    }
+   }
+  },
+  {
+   "name": "U19 survivor priority unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U21 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 G-AJ frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U23 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

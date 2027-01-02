@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-AN/AN4",
+ "incidence_semantics": {
+  "original_line_identity": "line174 and line175 remain distinct original edge identities; both present in SE across 9 and 16 SP segments respectively; overlap segment 21669 has both.",
+  "token_source_semantics": "I:175|214 token records active segment line-set at sweep intersection event; line175 active via infinite-line on_line predicate even where intersection lies beyond line175 finite endpoint.",
+  "final_SE_semantics": "final SP segment SE lists original lines whose clipped intervals cover the snapped segment; around shared vertex the continuation segment is covered by line174, so SE contains 174 not175.",
+  "production_P_incidence": "P11006/P11007 incident SE lines are 174 and214; line175 is absent there by segment coverage, not by renaming.",
+  "no_identity_loss": "line175 identity preserved globally (16 SP segments); line174 identity preserved (9 SP segments); overlap segment preserves both."
+ },
+ "proof_status": "incidence_semantics_proven_no_alias_map",
+ "implications": {
+  "source_token_identity": "source event token I:175|214 identifies an active sweep line-set pair, not necessarily the final SE pair of segment hosting P",
+  "survivor_policy": "AM survivor mapping remains unresolved; AN resolves why 175 is absent in P incidence without creating an alias map",
+  "production_change": "no production change required for identity preservation; no line alias normalization should be introduced based on this case"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "phase": "M6-59-AE/AE4",
+ "calibrated_v2_cells": 11157,
+ "constraints": 22448,
+ "conflict_faces": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "conflict_count": 8,
+ "consistent_faces": 301,
+ "original_8_match": true,
+ "independent_topological_contradiction_count": 0,
+ "boundary_identity_note": "same_boundary_proven remains 0; matching production structure does not establish topological boundary identity",
+ "conclusion": "Recovered calibrated-v2 arrangement reproduces production 8 conflicts and 301 consistent faces; conflicts remain mathematically XOR=1 but topologically unresolved/fail-closed."
+}

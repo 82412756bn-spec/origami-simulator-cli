@@ -1,0 +1,110 @@
+{
+ "phase": "M6-59-AS/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 86/86 single target substitution exact no change",
+   "pass": true,
+   "detail": {
+    "allExactCount": 86,
+    "appliedCount": 86
+   }
+  },
+  {
+   "name": "P2 P/SP/SE exact lengths unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 all events intersection-candidate callsite",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 node identity z != survivor all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 return value discarded explanation recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 no downstream semantic change propagates",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 persistent tree scenario not tested",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 line-endpoint scenario not tested",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no production fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-AR frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 intervention target z from AF registry identity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 survivor mismatch would throw in replay",
+   "pass": true,
+   "detail": "single-intervention-replay.js asserts res === expectedSurvivor before override"
+  },
+  {
+   "name": "P18 status ok all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 downstream structure deterministic from P/SP/SE+EF/FV recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 summary 86/86",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "phase": "M6-59-CC/CC7",
+ "evidence_types": [
+  "OWNER_APPROVAL",
+  "GOVERNANCE_CONTRACT",
+  "IDENTITY_PROVIDER_EVIDENCE",
+  "SIGNATURE_VERIFICATION_EVIDENCE",
+  "KEY_LIFECYCLE_EVIDENCE",
+  "AUTHORIZATION_EVIDENCE",
+  "IMPORT_TRUST_EVIDENCE",
+  "PERSISTENCE_TEST_EVIDENCE",
+  "CRASH_RECOVERY_EVIDENCE",
+  "AUDIT_EVIDENCE",
+  "ENGINEERING_TEST_EVIDENCE"
+ ],
+ "required_fields": [
+  "evidence_id",
+  "requirement_id",
+  "producer_role",
+  "evidence_type",
+  "artifact_reference",
+  "artifact_hash",
+  "schema_version",
+  "created_at",
+  "verification_method",
+  "verification_result",
+  "reviewer_role",
+  "approval_reference",
+  "limitations"
+ ],
+ "acceptance_rules": [
+  "evidence file existence does not prove content trust",
+  "valid artifact hash does not imply valid signature",
+  "valid signature does not imply signer authorization",
+  "mock evidence cannot satisfy real-infrastructure requirement",
+  "reviewer identity must have verifiable source",
+  "missing approval reference is never auto-accepted",
+  "expired/revoked/schema-incompatible evidence requires revalidation",
+  "every VERIFIED requirement must trace to explicit evidence"
+ ],
+ "auto_vs_manual": {
+  "automatic": [
+   "artifact existence",
+   "hash validity",
+   "schema compatibility",
+   "expiration/revocation flags",
+   "verification_result",
+   "mock flag"
+  ],
+  "manual_required": [
+   "owner approval legitimacy",
+   "contract/policy acceptance",
+   "provider trust acceptance",
+   "reviewer role/identity confirmation",
+   "test adequacy and environment acceptance"
+  ]
+ },
+ "bu_written": false
+}

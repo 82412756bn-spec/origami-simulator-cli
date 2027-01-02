@@ -1,0 +1,50 @@
+{
+ "phase": "M6-59-BV/BV3",
+ "validator_behavioral_fixture": {
+  "fixture_without_governance_fields": {
+   "decision_id": "D01",
+   "requirement_id": "RS-01",
+   "selected_option_id": "TRANSITIVE_CLOSURE_OR_SNAP_CLUSTER",
+   "decision_status": "ACCEPTED_OWNER_DECISION",
+   "owner": "FIXTURE_ONLY",
+   "rationale": "fixture",
+   "scope": "fixture",
+   "policy_version": "FIXTURE-V0",
+   "effective_date": "1970-01-01",
+   "exceptions": [],
+   "evidence_refs": [
+    "fixture"
+   ],
+   "agent_default": null,
+   "agent_choice": null
+  },
+  "bu_validator_errors": [],
+  "accepted_without_missing_field_errors": true,
+  "demonstrates_gap": true
+ },
+ "validator_required_field_logic": {
+  "checked_required_fields": [
+   "owner",
+   "rationale",
+   "scope",
+   "policy_version",
+   "effective_date"
+  ],
+  "checked_arrays": [
+   "exceptions",
+   "evidence_refs"
+  ],
+  "checked_option_membership": true,
+  "checked_pending_nulls": true,
+  "governance_field_checks_missing": [
+   "reviewer",
+   "approval_reference",
+   "supersedes",
+   "dependent_decisions",
+   "candidate_impact",
+   "oracle_impact",
+   "production_gate_impact"
+  ]
+ },
+ "conclusion": "BU validator accepts an ACCEPTED_OWNER_DECISION record with no reviewer/approval_reference/supersedes/dependent_decisions/impact fields and returns an empty error list; schema completeness gap is behaviorally confirmed."
+}

@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-N/N6-A",
+ "cases": {
+  "Popup_castlePopup.fold": {
+   "j_semantic_status": "A_solved_under_admitted_constraints",
+   "remains_A": true,
+   "blocked_triples": 4879,
+   "not_upgraded_to_B": true
+  },
+  "Popup_popupSimple.fold": {
+   "j_semantic_status": "A_solved_under_admitted_constraints",
+   "remains_A": true,
+   "blocked_triples": 11768,
+   "not_upgraded_to_B": true
+  }
+ },
+ "all_remain_A": true
+}

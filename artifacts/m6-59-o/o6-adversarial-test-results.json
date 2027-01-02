@@ -1,0 +1,178 @@
+{
+ "phase": "M6-59-O/O6-results",
+ "total": 19,
+ "passed": 19,
+ "results": [
+  {
+   "id": "A1",
+   "family": "conflict",
+   "name": "generic premise invalid + FaceHealth invalid",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "A2",
+   "family": "conflict",
+   "name": "independent premise invalid + FaceHealth valid",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "A3",
+   "family": "conflict",
+   "name": "FaceHealth invalid + geometry exact positive",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "A4",
+   "family": "conflict",
+   "name": "FaceHealth invalid + geometry ambiguous",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "A5",
+   "family": "conflict",
+   "name": "geometry exact non-positive + FaceHealth valid",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "A6",
+   "family": "conflict",
+   "name": "geometry-derived + shared cause",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "A7",
+   "family": "conflict",
+   "name": "causal unknown + ambiguous",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "G1",
+   "family": "geometry",
+   "name": "proper-crossing / all exact",
+   "expected": "admit_candidate",
+   "reference_decision": "admit_candidate",
+   "v2_decision": "admit_candidate",
+   "pass": true
+  },
+  {
+   "id": "G2",
+   "family": "geometry",
+   "name": "strict-inside",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true
+  },
+  {
+   "id": "G3",
+   "family": "geometry",
+   "name": "boundary-touch",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "G4",
+   "family": "geometry",
+   "name": "endpoint-touch/premise invalid",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "G5",
+   "family": "geometry",
+   "name": "collinear-overlap/non-collinear ExE",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "G6",
+   "family": "geometry",
+   "name": "zero-area",
+   "expected": "quarantine",
+   "reference_decision": "quarantine",
+   "v2_decision": "quarantine",
+   "pass": true
+  },
+  {
+   "id": "G7",
+   "family": "geometry",
+   "name": "degenerate-contact independent",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "G8",
+   "family": "geometry",
+   "name": "disjoint",
+   "expected": "reject",
+   "reference_decision": "reject",
+   "v2_decision": "reject",
+   "pass": true
+  },
+  {
+   "id": "G9",
+   "family": "geometry",
+   "name": "ambiguous",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true
+  },
+  {
+   "id": "G10",
+   "family": "geometry",
+   "name": "sampling-estimate",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true
+  },
+  {
+   "id": "G11",
+   "family": "geometry",
+   "name": "unknown",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true
+  },
+  {
+   "id": "E1",
+   "family": "eps",
+   "name": "flat_crane eps-sensitive review",
+   "expected": "review_required",
+   "reference_decision": "review_required",
+   "v2_decision": "review_required",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "phase": "M6-59-BJ",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "IDENTITY_DISCRIMINABILITY_ESTABLISHED",
+  "LOCAL_ORDERED_BOUNDARY_COMPARISON_AVAILABLE_NOT_EQUIVALENT",
+  "BOUNDARY_CORRESPONDENCE_NOT_ESTABLISHED",
+  "TOPOLOGY_EQUIVALENCE_NOT_ESTABLISHED",
+  "SURVIVOR_Z_WINNER_NOT_ESTABLISHED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BJ0 22 identities/9 components/unresolved4/8 P unique; BI/BH baselines preserved",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BJ/BJ0",
+    "identities": 22,
+    "components": 9,
+    "unresolved_components": [
+     1,
+     3,
+     4,
+     9
+    ],
+    "p_identities": 8,
+    "unique_P": 8,
+    "bi4_crosswalk_exact_equal": true,
+    "bi6_all_expected": true,
+    "bh_invariant_reconciliation_present": true,
+    "checks": {
+     "identities_22": true,
+     "components_9": true,
+     "unresolved_4": true,
+     "p_8_unique_8": true,
+     "bi4_reproduced": true,
+     "bi6_conserved": true,
+     "bh0_reconciliation_preserved": true,
+     "bi8_baseline_present": true
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BJ1 22 profiles; 8 with P signature, 14 explicit NO_P_BOUNDARY_SIGNATURE null fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G3",
+   "criterion": "BJ2 18 pairs; 2 structural/ordered comparable; 16 ordered unavailable; no identity/topology equivalence claims",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BJ/BJ2",
+    "total_pairs": 18,
+    "pairs_per_component": {
+     "1": 6,
+     "2": 3,
+     "3": 1,
+     "4": 1,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    },
+    "structurally_comparable_pairs": 2,
+    "ordered_boundary_comparable_pairs": 2,
+    "ordered_boundary_unavailable_missing_p_pairs": 16,
+    "rotation_equal_pairs": 0,
+    "orientation_reversing_equal_pairs": 0,
+    "cycle_graph_isomorphic_pairs": 0,
+    "identity_equivalent_true_pairs": 0,
+    "topology_equivalence_claim_true_pairs": 0
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BJ2 both-P pairs cycles distinct: comp1 len2/3, comp4 len3/7",
+   "pass": true,
+   "detail": {
+    "pair62": {
+     "status": "COMPARABLE",
+     "cycle_length_a": 2,
+     "cycle_length_b": 3,
+     "cycle_length_equal": false,
+     "ordered_cycle_exact_equal": false,
+     "rotation_normalized_equal": false,
+     "orientation_preserving_equal": false,
+     "orientation_reversing_equal": false,
+     "incident_sp_set_equal": false,
+     "wedge_occurrence_provenance_equal": false,
+     "cycle_graph_isomorphism_complete": false,
+     "cycle_a": [
+      11181,
+      11184
+     ],
+     "cycle_b": [
+      11180,
+      11182,
+      11179
+     ]
+    },
+    "pair50": {
+     "status": "COMPARABLE",
+     "cycle_length_a": 3,
+     "cycle_length_b": 7,
+     "cycle_length_equal": false,
+     "ordered_cycle_exact_equal": false,
+     "rotation_normalized_equal": false,
+     "orientation_preserving_equal": false,
+     "orientation_reversing_equal": false,
+     "incident_sp_set_equal": false,
+     "wedge_occurrence_provenance_equal": false,
+     "cycle_graph_isomorphism_complete": false,
+     "cycle_a": [
+      8714,
+      8711,
+      8709
+     ],
+     "cycle_b": [
+      8712,
+      8692,
+      8694,
+      8695,
+      8696,
+      8697,
+      8698
+     ]
+    }
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BJ3 unresolved deep audit all4 with concrete missing-P/source/cycle answers; no inferred P",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G6",
+   "criterion": "BJ4 controls comp2/5/6/7/8: all pairs distinct, no ordered comparison, shared source/SP/face/FC not identity",
+   "pass": true,
+   "detail": [
+    {
+     "component": 2,
+     "identity_count": 3,
+     "event_count": 19,
+     "common_source_line_set": [
+      "4,73"
+     ],
+     "phase_consistency": true,
+     "p_signature_count": 0,
+     "ordered_boundary_comparable": false,
+     "structural_incidence_comparable": false,
+     "all_pairs_identity_distinct": true,
+     "shared_source_not_identity": true,
+     "same_sp_count_not_identity": true,
+     "same_face_count_not_identity": true,
+     "fc_reachability_not_boundary": true
+    },
+    {
+     "component": 5,
+     "identity_count": 3,
+     "event_count": 7,
+     "common_source_line_set": [
+      "26,35"
+     ],
+     "phase_consistency": true,
+     "p_signature_count": 1,
+     "ordered_boundary_comparable": false,
+     "structural_incidence_comparable": false,
+     "all_pairs_identity_distinct": true,
+     "shared_source_not_identity": true,
+     "same_sp_count_not_identity": true,
+     "same_face_count_not_identity": true,
+     "fc_reachability_not_boundary": true
+    },
+    {
+     "component": 6,
+     "identity_count": 2,
+     "event_count": 7,
+     "common_source_line_set": [
+      "2,3"
+     ],
+     "phase_consistency": true,
+     "p_signature_count": 1,
+     "ordered_boundary_comparable": false,
+     "structural_incidence_comparable": false,
+     "all_pairs_identity_distinct": true,
+     "shared_source_not_identity": true,
+     "same_sp_count_not_identity": true,
+     "same_face_count_not_identity": true,
+     "fc_reachability_not_boundary": true
+    },
+    {
+     "component": 7,
+     "identity_count": 2,
+     "event_count": 2,
+     "common_source_line_set": [
+      "2,276"
+     ],
+     "phase_consistency": true,
+     "p_signature_count": 0,
+     "ordered_boundary_comparable": false,
+     "structural_incidence_comparable": false,
+     "all_pairs_identity_distinct": true,
+     "shared_source_not_identity": true,
+     "same_sp_count_not_identity": true,
+     "same_face_count_not_identity": true,
+     "fc_reachability_not_boundary": true
+    },
+    {
+     "component": 8,
+     "identity_count": 2,
+     "event_count": 1,
+     "common_source_line_set": [
+      "189,204"
+     ],
+     "phase_consistency": true,
+     "p_signature_count": 0,
+     "ordered_boundary_comparable": false,
+     "structural_incidence_comparable": false,
+     "all_pairs_identity_distinct": true,
+     "shared_source_not_identity": true,
+     "same_sp_count_not_identity": true,
+     "same_face_count_not_identity": true,
+     "fc_reachability_not_boundary": true
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BJ5 unresolved4 sufficiency matrix7 targets; topology/winner NOT_ESTABLISHED",
+   "pass": true,
+   "detail": [
+    {
+     "c": 1,
+     "topo": "NOT_ESTABLISHED",
+     "win": "NOT_ESTABLISHED"
+    },
+    {
+     "c": 3,
+     "topo": "NOT_ESTABLISHED",
+     "win": "NOT_ESTABLISHED"
+    },
+    {
+     "c": 4,
+     "topo": "NOT_ESTABLISHED",
+     "win": "NOT_ESTABLISHED"
+    },
+    {
+     "c": 9,
+     "topo": "NOT_ESTABLISHED",
+     "win": "NOT_ESTABLISHED"
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BJ6 negative validation all10 pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BJ7 no topology equivalence / no winner; bothP [1,4], missingP [1,3,9]; no production fix",
+   "pass": true,
+   "detail": {
+    "IDENTITY_DISCRIMINABILITY_ESTABLISHED": true,
+    "SOURCE_PROVENANCE_RELATION_ESTABLISHED": "ESTABLISHED_FOR_SHARED_SOURCE_PAIRS_ONLY",
+    "STRUCTURAL_INCIDENCE_RELATION_ESTABLISHED": "ESTABLISHED_FOR_SP_CP_LOCAL_ADJACENCY_ONLY",
+    "LOCAL_ORDERED_BOUNDARY_COMPARISON_AVAILABLE": true,
+    "BOUNDARY_CORRESPONDENCE_ESTABLISHED": false,
+    "TOPOLOGY_EQUIVALENCE_ESTABLISHED": false,
+    "SURVIVOR_Z_WINNER_ESTABLISHED": false
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "BJ8 regression + G..BI frozen baseline unchanged; BH0/BI baselines preserved",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  }
+ ]
+}

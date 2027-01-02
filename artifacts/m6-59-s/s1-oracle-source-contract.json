@@ -1,0 +1,73 @@
+{
+ "phase": "M6-59-S/S1",
+ "contract_version": "oracle-source-contract-v1",
+ "functions": [
+  {
+   "name": "faceRelation",
+   "file": "artifacts/m6-59-d/oracle.js",
+   "lines": "187-269",
+   "inputs": [
+    "polyA",
+    "polyB",
+    "healthA",
+    "healthB",
+    "cfg"
+   ],
+   "outputs": [
+    "relation",
+    "proof",
+    "method",
+    "score",
+    "health_issue",
+    "reason"
+   ]
+  },
+  {
+   "name": "makeRelationCache",
+   "file": "artifacts/m6-59-d/validators.js",
+   "lines": "15-27",
+   "inputs": [
+    "case c"
+   ],
+   "calls": "oracle.faceRelation(c.facePoly[a], c.facePoly[b], c.faceHealth[a], c.faceHealth[b], oracle.CFG)"
+  },
+  {
+   "name": "buildShadowBF",
+   "file": "artifacts/m6-59-d/validators.js",
+   "lines": "60-95",
+   "calls": "relCache.get -> faceRelation"
+  },
+  {
+   "name": "makeFastRelCache",
+   "file": "artifacts/m6-59-e/e-lib.js",
+   "lines": "23-49",
+   "behavior": "invalid FaceHealth shortcuts to health-shortcut without geometry computation"
+  },
+  {
+   "name": "buildShadowFast",
+   "file": "artifacts/m6-59-e/e-lib.js",
+   "lines": "55-86",
+   "calls": "makeFastRelCache"
+  },
+  {
+   "name": "makeR3Engine",
+   "file": "artifacts/m6-59-e/e-lib.js",
+   "lines": "89-145",
+   "behavior": "invalid face/cell health shortcuts to health-shortcut"
+  }
+ ],
+ "call_chain": [
+  "D3 validators.makeRelationCache -> oracle.faceRelation(polyA, polyB, faceHealth[a], faceHealth[b], CFG)",
+  "D3 buildShadowBF -> makeRelationCache -> faceRelation; proof=exact originates from clipConvex/triangulate, proof=health-shortcut from collapsed-zero-area branch",
+  "E-lib buildShadowFast -> makeFastRelCache -> invalid health returns health-shortcut without calling faceRelation",
+  "G4 repro pairStatus -> buildShadowFast quarantine records -> required_pairs proof labels"
+ ],
+ "dependency_categories": [
+  "health_affects_method_selection",
+  "health_affects_geometry_input",
+  "health_affects_result_filtering",
+  "health_affects_proof_label",
+  "no_health_dependency_confirmed",
+  "dependency_unknown"
+ ]
+}

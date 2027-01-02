@@ -1,0 +1,171 @@
+{
+ "phase": "M6-59-O/O1-tests",
+ "total": 15,
+ "passed": 15,
+ "tests": [
+  {
+   "id": "1",
+   "name": "premise structural invalid + health -> reject",
+   "pass": true,
+   "decision": "reject",
+   "rule": "P2-REJ-01",
+   "evidence_class": "A_premise_independent_invalid",
+   "unresolved": [
+    "self_intersect_geometry_unresolved",
+    "ambiguous_geometry_preserved"
+   ]
+  },
+  {
+   "id": "2",
+   "name": "generic premise invalid + health -> quarantine (N2 C)",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "P2-QUA-01",
+   "evidence_class": "C_premise_invalid_and_facehealth_no_independent",
+   "unresolved": [
+    "self_intersect_geometry_unresolved",
+    "premise_invalid_cooccurrence_not_independent",
+    "ambiguous_geometry_preserved"
+   ]
+  },
+  {
+   "id": "3",
+   "name": "health invalid only -> quarantine",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "P2-QUA-01",
+   "evidence_class": "D_geometry_derived_from_facehealth",
+   "unresolved": [
+    "geometry_derived_or_shared_from_facehealth"
+   ]
+  },
+  {
+   "id": "4",
+   "name": "derived geometry -> quarantine not reject",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "P2-QUA-01",
+   "evidence_class": "D_geometry_derived_from_facehealth",
+   "unresolved": [
+    "geometry_derived_or_shared_from_facehealth"
+   ]
+  },
+  {
+   "id": "5",
+   "name": "shared cause zero-area -> quarantine",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "P2-QUA-01",
+   "evidence_class": "E_shared_underlying_cause",
+   "unresolved": [
+    "geometry_derived_or_shared_from_facehealth"
+   ]
+  },
+  {
+   "id": "6",
+   "name": "causal unknown -> quarantine",
+   "pass": true,
+   "decision": "quarantine",
+   "rule": "P2-QUA-01",
+   "evidence_class": "F_causal_unknown",
+   "unresolved": [
+    "self_intersect_geometry_unresolved",
+    "causal_unknown_geometry_health",
+    "ambiguous_geometry_preserved"
+   ]
+  },
+  {
+   "id": "7",
+   "name": "independent geometry false health valid -> reject",
+   "pass": true,
+   "decision": "reject",
+   "rule": "P2-REJ-02",
+   "evidence_class": "G_geometry_independent_false",
+   "unresolved": []
+  },
+  {
+   "id": "8",
+   "name": "topology pending -> defer",
+   "pass": true,
+   "decision": "defer",
+   "rule": "P2-DEF-01",
+   "evidence_class": "J_topology_pending",
+   "unresolved": [
+    "topology_pending"
+   ]
+  },
+  {
+   "id": "9",
+   "name": "ambiguous health valid -> review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "P2-REV-01",
+   "evidence_class": "H_ambiguous_health_valid",
+   "unresolved": [
+    "ambiguous_geometry_preserved"
+   ]
+  },
+  {
+   "id": "10",
+   "name": "strict-inside -> review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "P2-REV-02",
+   "evidence_class": "I_strict_inside",
+   "unresolved": [
+    "strict_inside_semantics_unresolved"
+   ]
+  },
+  {
+   "id": "11",
+   "name": "eps-sensitive -> review with eps preserved",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "P2-REV-01",
+   "evidence_class": "H_eps_sensitive",
+   "unresolved": [
+    "eps_sensitive_context_preserved"
+   ]
+  },
+  {
+   "id": "12",
+   "name": "all exact valid -> admit_candidate",
+   "pass": true,
+   "decision": "admit_candidate",
+   "rule": "P2-ADM-01",
+   "evidence_class": "K_all_exact_valid",
+   "unresolved": []
+  },
+  {
+   "id": "13",
+   "name": "unknown label -> fail-closed review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "REF-FC-01",
+   "evidence_class": "L_fail_closed_unknown_evidence",
+   "unresolved": [
+    "fail_closed_unknown_or_missing_evidence"
+   ]
+  },
+  {
+   "id": "14",
+   "name": "missing provenance -> fail-closed review",
+   "pass": true,
+   "decision": "review_required",
+   "rule": "REF-FC-01",
+   "evidence_class": "L_fail_closed_unknown_evidence",
+   "unresolved": [
+    "fail_closed_unknown_or_missing_evidence"
+   ]
+  },
+  {
+   "id": "15",
+   "name": "independence static check",
+   "pass": true,
+   "decision": "n/a",
+   "rule": "n/a",
+   "evidence_class": "n/a",
+   "unresolved": []
+  }
+ ]
+}

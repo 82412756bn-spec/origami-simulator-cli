@@ -1,0 +1,181 @@
+{
+ "phase": "M6-59-CA",
+ "total": 11,
+ "passed": 11,
+ "failed": 0,
+ "stage_conclusions": [
+  "TRUST_MODELS_COMPARED_MOCK_ONLY_NO_REAL_AUTHENTICITY",
+  "REJECTED_DECISION_AUDIT_CANDIDATE_R1_PROTOTYPED",
+  "EXTERNAL_HISTORY_IMPORT_FAIL_CLOSED_AND_PROVENANCE_SEPARATED",
+  "TRANSACTIONAL_SIMULATION_NO_UNDETECTED_HALF_COMMIT",
+  "RECOVERY_LINEAGE_VERIFIABLE_ORIGINAL_HISTORY_INCOMPLETE",
+  "REAL_GATES_CLOSED_AND_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "CA0 boundary inventory 7 rows and valid statuses",
+   "pass": true,
+   "detail": [
+    [
+     "Hash-chain integrity",
+     "VERIFIED"
+    ],
+    [
+     "Signer identity",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Source authenticity",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Rejected decision",
+     "NOT_VERIFIED"
+    ],
+    [
+     "External replay",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Atomic persistence",
+     "PARTIALLY_VERIFIED"
+    ],
+    [
+     "Recovery provenance",
+     "PARTIALLY_VERIFIED"
+    ]
+   ]
+  },
+  {
+   "id": "G2",
+   "criterion": "CA2 integrity/authenticity separation, 5 models, 12 mock fixtures pass",
+   "pass": true,
+   "detail": {
+    "trust": "11/11",
+    "fixtures": 12
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "CA3 rejected audit field contract, 10 lifecycle scenarios, independence, R1 recommendation",
+   "pass": true,
+   "detail": {
+    "fields": 14,
+    "lifecycle": 10,
+    "independence": {
+     "rejected_not_in_accepted_ledger": true,
+     "rejected_not_active_decision_set": true,
+     "rejected_does_not_change_v21_policy_gate": true,
+     "rejected_does_not_trigger_supersede": true,
+     "rejected_does_not_recover_stale_dependents": true,
+     "rejected_cannot_disguise_as_accepted": true,
+     "missing_or_corrupt_rejected_history_not_claimed_complete": true
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "CA4 18 import/replay scenarios pass, statuses separated",
+   "pass": true,
+   "detail": {
+    "total": 18,
+    "passed": 18,
+    "accepted": 1,
+    "quarantined": 4,
+    "rejected": 13,
+    "chain_valid_but_not_trusted_or_quarantined": 12
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "CA5 36 fault rows pass, simulation flags honest, no half-commit success",
+   "pass": true,
+   "detail": {
+    "total_rows": 37,
+    "fault_rows": 36,
+    "pre_commit_fault_rows": 27,
+    "post_commit_fault_rows": 9,
+    "pre_restart_recovery_required_count": 9,
+    "not_committed_count": 27,
+    "committed_after_restart_count": 9,
+    "corrupt_count": 0,
+    "half_commit_reported_as_success_count": 0,
+    "stage6_write_interrupt_temp_exists": true,
+    "no_undetected_half_commit": true,
+    "all_fault_rows_pass": true
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "CA6 5 recovery lineage cases verified, original incomplete, reintro rejected",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "CA7 16 cross-layer rows pass, real gates closed, no bypass",
+   "pass": true,
+   "detail": {
+    "total_rows": 16,
+    "passed": 16,
+    "real_gate_closed_all_rows": true,
+    "unverified_or_uncertain_rows_blocked_in_fixture_gate": true,
+    "any_bypass_to_open_real_gate": false,
+    "production_gate_closed_all_rows": true
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "CA8 >=30 fixtures required categories all pass and determinism 100",
+   "pass": true,
+   "detail": {
+    "authenticity_trust": 10,
+    "rejected_decision": 6,
+    "external_import_replay": 6,
+    "crash_atomicity": 5,
+    "recovery_lineage": 3
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "CA9 all validation checks pass",
+   "pass": true,
+   "detail": {
+    "passed": 26,
+    "total": 26,
+    "failed": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "CA10 freeze/baseline unchanged; BU/owner/fix untouched",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenChanges": []
+   }
+  },
+  {
+   "id": "G11",
+   "criterion": "unit/property/invariant tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "20/20",
+    "property": "14/14",
+    "invariants": "20/20"
+   }
+  }
+ ]
+}

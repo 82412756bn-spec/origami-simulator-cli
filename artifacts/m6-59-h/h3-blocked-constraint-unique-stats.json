@@ -1,0 +1,273 @@
+{
+ "phase": "M6-59-H/H3-unique",
+ "registry_lines": 100482,
+ "unique_constraint_id_rule": "file|source|type|F.join(\",\")",
+ "unique_constraints": 94571,
+ "duplicate_lines_merged": 5911,
+ "by_source": {
+  "ExF": {
+   "unique": 93069,
+   "occurrences": 98958
+  },
+  "ExE": {
+   "unique": 1502,
+   "occurrences": 1524
+  }
+ },
+ "by_source_type": {
+  "ExF_type1": {
+   "unique": 75467,
+   "occurrences": 81220
+  },
+  "ExF_type2": {
+   "unique": 17602,
+   "occurrences": 17738
+  },
+  "ExE_type0": {
+   "unique": 813,
+   "occurrences": 813
+  },
+  "ExE_type1": {
+   "unique": 570,
+   "occurrences": 588
+  },
+  "ExE_type2": {
+   "unique": 119,
+   "occurrences": 123
+  }
+ },
+ "occurrence_histogram": {
+  "1": 92020,
+  "2": 2121,
+  "3": 32,
+  "4": 57,
+  "5": 29,
+  "6": 35,
+  "7": 16,
+  "8": 40,
+  "9": 27,
+  "10": 194
+ },
+ "top_occurrence": [
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 28,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    22,
+    7,
+    2
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 27,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    0,
+    15,
+    2
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 25,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    12,
+    14,
+    1
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 24,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    16,
+    3,
+    1
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 23,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    22,
+    7,
+    19
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 23,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    0,
+    15,
+    19
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 22,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    8,
+    5,
+    14
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 22,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    11,
+    21,
+    2
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 22,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    11,
+    21,
+    19
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 22,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    19,
+    0,
+    2
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 21,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    8,
+    5,
+    16
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 21,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    11,
+    21,
+    5
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 21,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    15,
+    22,
+    19
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    8,
+    5,
+    19
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    8,
+    5,
+    12
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    8,
+    5,
+    18
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    2,
+    11,
+    8
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    2,
+    11,
+    21
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    11,
+    21,
+    8
+   ]
+  },
+  {
+   "source": "ExF",
+   "type": 1,
+   "occurrences": 20,
+   "file": "Curved_Improvisation-62.fold",
+   "F": [
+    21,
+    8,
+    5
+   ]
+  }
+ ]
+}

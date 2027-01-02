@@ -1,0 +1,62 @@
+{
+ "phase": "M6-59-BH/BH4",
+ "sf_records_total": 12,
+ "cp_wedges_total": 29,
+ "pair_level_relation_counts": {
+  "A": 0,
+  "B": 48,
+  "C": 22,
+  "D": 15,
+  "E": 263
+ },
+ "sf_with_direct_structural": 12,
+ "sf_only_indirect_face_cell": 0,
+ "sf_only_shared_context": 0,
+ "sf_unresolved": 0,
+ "direct_reference_A_count": 0,
+ "direct_structural_B_pair_count": 48,
+ "indirect_face_cell_C_pair_count": 22,
+ "shared_context_D_pair_count": 15,
+ "unresolved_E_pair_count": 263,
+ "sf_to_wedge_match_distribution": {
+  "4": 12
+ },
+ "sf_one_to_multiple_wedges": 12,
+ "wedge_match_distribution": {
+  "0": 21,
+  "4": 4,
+  "8": 4
+ },
+ "wedges_with_multiple_sf": 8,
+ "wedges_with_zero_direct_sf": 21,
+ "face_to_wedge_counts": [
+  {
+   "face": 61,
+   "wedge_count": 4
+  },
+  {
+   "face": 46,
+   "wedge_count": 4
+  },
+  {
+   "face": 64,
+   "wedge_count": 4
+  },
+  {
+   "face": 45,
+   "wedge_count": 4
+  },
+  {
+   "face": 58,
+   "wedge_count": 4
+  },
+  {
+   "face": 48,
+   "wedge_count": 4
+  }
+ ],
+ "face_with_multiple_wedges": 6,
+ "cells_with_multiple_direct_sf_for_same_face": 12,
+ "max_same_cell_face_direct_sf": 4,
+ "conclusions": "No A direct production reference (no shared occurrence IDs exist). All 12 duplicate SF records have B direct structural incidence via shared SP id: each matches 4 CP wedges. 0 SF records are only indirect/context/unresolved. Wedges 8 matched (4 with 8 SF, 4 with 4 SF), 21 have no direct duplicate SF; multiple SF per wedge and one SF to multiple wedges both occur. Face-cell CF/FC is not used as direct boundary incidence."
+}

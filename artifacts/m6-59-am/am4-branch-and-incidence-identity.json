@@ -1,0 +1,51 @@
+{
+ "phase": "M6-59-AM/AM4",
+ "source_line_presence_counts": {
+  "both_source_lines_incident": 13,
+  "one_source_line_incident_alias_or_substitution": 2
+ },
+ "events_all_mapped_P_both_source_lines": [
+  "I:37|31",
+  "I:62|56",
+  "I:78|77",
+  "I:247|246",
+  "I:673|783",
+  "I:26|35",
+  "I:3|2",
+  "I:206|188"
+ ],
+ "events_with_source_line_alias_or_substitution": [
+  {
+   "token": "I:175|214",
+   "source_pair": [
+    175,
+    214
+   ],
+   "source_line_presence": [
+    {
+     "p": 11006,
+     "mode": "one_source_line_incident_alias_or_substitution",
+     "incident_lines": [
+      174,
+      214
+     ]
+    },
+    {
+     "p": 11007,
+     "mode": "one_source_line_incident_alias_or_substitution",
+     "incident_lines": [
+      174,
+      214
+     ]
+    }
+   ]
+  }
+ ],
+ "multiple_cluster_explanation": "For each same-event token there is one unique non-parallel source line pair; multiple clusters arise from repeated numerical intersection computations with near-parallel line scatter > eps, not from distinct source line-pair branch identities.",
+ "branch_identity_layers": {
+  "source_event_identity": "proven by unique source line pair (AI)",
+  "occurrence_branch_identity": "same source line-pair event; no distinct branch identities in token",
+  "production_P_incidence_identity": "P incidence signatures may include different line/SP/face sets; especially source line 175 is absent from P incidence for I:175|214 (alias/substitution to line 174)"
+ },
+ "conclusion": "Source event identity is unique, but production P incidence does not always preserve both source lines as incident (alias case I:175|214); branch/incidence identity at production P layer is not equivalent to source token identity."
+}

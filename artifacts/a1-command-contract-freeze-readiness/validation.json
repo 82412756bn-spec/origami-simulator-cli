@@ -1,0 +1,79 @@
+{
+ "phase": "A1-G/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "freeze-scope-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "owner-decision-dependency-map.json",
+   "exists": true
+  },
+  {
+   "file": "freeze-blocker-register.md",
+   "exists": true
+  },
+  {
+   "file": "approval-evidence-requirements.md",
+   "exists": true
+  },
+  {
+   "file": "freeze-readiness-decision.md",
+   "exists": true
+  }
+ ],
+ "freeze_scope": {
+  "all_four_categories_present": true,
+  "category_counts": {
+   "APPROVED_DESIGN_PRINCIPLE_CANDIDATE": 7,
+   "CONDITIONAL_DESIGN_CANDIDATE": 5,
+   "OWNER_DECISION_REQUIRED": 5,
+   "IMPLEMENTATION_NOT_AUTHORIZED": 1
+  },
+  "approved_principle_candidates_not_schema_or_impl": true,
+  "no_item_allows_implementation": true,
+  "boundaries_count": 5,
+  "all_boundaries_no_implicit_approval": true,
+  "schema_freeze_blocked": true,
+  "implementation_not_authorized": true
+ },
+ "owner_decisions": {
+  "total": 21,
+  "expected_21": true,
+  "all_open": true,
+  "all_missing_owner_identity": true,
+  "all_missing_approval_evidence": true,
+  "all_have_options": true,
+  "all_have_affected_scopes": true,
+  "all_have_allowed_and_forbidden": true,
+  "all_have_required_evidence": true,
+  "dependencies_known": true,
+  "no_approved": true,
+  "all_ids_match_a1f": true
+ },
+ "blocker_register": {
+  "has_all_decisions": true,
+  "freeze_boundary_blockers_present": true,
+  "no_implicit_implementation": true
+ },
+ "approval_evidence": {
+  "owner_identity_required": true,
+  "approval_reference_required": true,
+  "no_mock_allowed": true,
+  "separate_boundaries": true
+ },
+ "decision": {
+  "decision_partially_ready": true,
+  "final_state_pending": true,
+  "no_schema_freeze": true,
+  "no_implementation": true
+ },
+ "boundary": {
+  "original_stages_unchanged_all": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

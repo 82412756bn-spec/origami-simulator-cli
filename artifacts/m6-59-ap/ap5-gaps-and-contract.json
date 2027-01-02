@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-AP/AP5",
+ "confirmed": [
+  "AVL requires strict weak ordering across #path/#adj/insert/remove/next/iter",
+  "point_comp equality is non-transitive",
+  "point_comp strict < has an ordering cycle A<B<C<A",
+  "actual 6-event AO point set has multiple distinct equivalence groupings under exhaustive insertion permutations",
+  "production fixed order grouping is one of multiple possible outcomes"
+ ],
+ "not_proven": [
+  "historical production P/SP/SE are wrong under current fixed order (they reproduce exactly)",
+  "which specific production merge decisions changed actual topology (needs per-decision proof)",
+  "a comparator/ordering/merge fix that preserves all geometry/topology/provenance semantics",
+  "survivor selection rule"
+ ],
+ "required_next_work": [
+  "per-decision affected merge enumeration against production fixed order",
+  "explicit AVL ordering contract separate from geometric merge semantics",
+  "stable canonical identity and deterministic merge policy before code changes"
+ ],
+ "approval_status": "AVL_COMPARATOR_CONTRACT_VIOLATED_PATH_SENSITIVITY_PROVEN_NO_PRODUCTION_FIX_APPROVED",
+ "conclusion": "AP establishes the data-structure contract gap and real path sensitivity, without claiming historical output corruption or approving a fix."
+}

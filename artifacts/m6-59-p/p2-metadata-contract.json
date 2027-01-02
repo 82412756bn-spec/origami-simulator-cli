@@ -1,0 +1,43 @@
+{
+ "phase": "M6-59-P/P2",
+ "version": "canonical-metadata-contract-v1",
+ "separation": {
+  "raw_evidence_untouched": true,
+  "original_fields_preserved": true,
+  "evidence_interpretation": "canonical mapping only",
+  "proof_strength": "canonical proof level is metadata strength, never policy decision",
+  "unresolved_status": "canonical tags retained/propagated as metadata",
+  "policy_decision": "decision is never derived from or written back into proof metadata"
+ },
+ "rules": [
+  "original fields are retained, canonical fields alongside",
+  "policy decision remains unchanged by canonicalization",
+  "legacy values that cannot safely map are marked unresolved and preserved raw",
+  "unknown/tag-unmapped preserved as unmapped, not resolved",
+  "proof level ranks never increase from missing/unknown",
+  "eps_context preserved verbatim",
+  "canonicalization deterministic and idempotent",
+  "unresolved tags canonicalized to taxonomy and deduplicated"
+ ],
+ "diff_classification_categories": [
+  "semantic_content_mismatch",
+  "serialization_or_label_representation",
+  "missing_evidence_reference",
+  "proof_granularity_mismatch",
+  "unresolved_scope_mismatch",
+  "legacy_compatibility",
+  "unexplained"
+ ],
+ "diff_counts": {
+  "proof_granularity_mismatch": 69764,
+  "legacy_compatibility": 762,
+  "semantic_content_mismatch": 2007
+ },
+ "total_diff_rows": 72533,
+ "notes": {
+  "missing_evidence_reference_count": 0,
+  "proof_mismatch_raw_o3": 72379,
+  "unresolved_mismatch_raw_o3": 70132,
+  "diff_rows_o3": 72533
+ }
+}

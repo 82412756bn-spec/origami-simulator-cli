@@ -1,0 +1,798 @@
+{
+ "phase": "A0-REVIEW-SUPPLEMENT",
+ "status": "PROPOSED_DRAFT_NOT_IMPLEMENTED",
+ "scope_note": "Only read-only dependency analysis and diagrams; no source/docs/frozen artifact changes.",
+ "source_dependency_summary": {
+  "cli_entry": "src/index.js",
+  "pipeline_orchestrator": "src/commands/pipeline.js",
+  "rest_ws": [
+   "src/api/server.js",
+   "src/api/ws-fold.js"
+  ],
+  "mcp": "src/mcp/server.js",
+  "current_edges_verified": true,
+  "current_edge_count": 48,
+  "current_edges_verified_count": 48,
+  "current_edges": [
+   {
+    "edge_id": "src/index.js -> src/commands/pipeline.js",
+    "from": "src/index.js",
+    "to": "src/commands/pipeline.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/pipeline",
+    "evidence": {
+     "line": 1100,
+     "snippet": "const { registerPipelineCommand } = require('./commands/pipeline');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers pipeline command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/fold-import.js",
+    "from": "src/index.js",
+    "to": "src/commands/fold-import.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/fold-import",
+    "evidence": {
+     "line": 1073,
+     "snippet": "const { registerImportCommand } = require('./commands/fold-import');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers import command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/cp-edit.js",
+    "from": "src/index.js",
+    "to": "src/commands/cp-edit.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/cp-edit",
+    "evidence": {
+     "line": 1074,
+     "snippet": "const { registerCpCommand } = require('./commands/cp-edit');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers cp edit command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/deliver.js",
+    "from": "src/index.js",
+    "to": "src/commands/deliver.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/deliver",
+    "evidence": {
+     "line": 1097,
+     "snippet": "const { registerDeliverCommand } = require('./commands/deliver');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers deliver command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/fold-webgl.js",
+    "from": "src/index.js",
+    "to": "src/commands/fold-webgl.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/fold-webgl",
+    "evidence": {
+     "line": 1090,
+     "snippet": "const { registerWebGLCommand } = require('./commands/fold-webgl');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers webgl command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/fold-stl.js",
+    "from": "src/index.js",
+    "to": "src/commands/fold-stl.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/fold-stl",
+    "evidence": {
+     "line": 1083,
+     "snippet": "const { registerStlCommand } = require('./commands/fold-stl');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers stl command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/fold-obj.js",
+    "from": "src/index.js",
+    "to": "src/commands/fold-obj.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/fold-obj",
+    "evidence": {
+     "line": 1088,
+     "snippet": "const { registerOBJCommand } = require('./commands/fold-obj');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers obj command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/render.js",
+    "from": "src/index.js",
+    "to": "src/commands/render.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/render",
+    "evidence": {
+     "line": 14,
+     "snippet": "const { registerRenderCommand } = require('./commands/render');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers render command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/bind.js",
+    "from": "src/index.js",
+    "to": "src/commands/bind.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/bind",
+    "evidence": {
+     "line": 13,
+     "snippet": "const { registerBindCommand } = require('./commands/bind');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers bind command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/likeness.js",
+    "from": "src/index.js",
+    "to": "src/commands/likeness.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/likeness",
+    "evidence": {
+     "line": 1099,
+     "snippet": "const { registerLikenessCommand } = require('./commands/likeness');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers likeness command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/template.js",
+    "from": "src/index.js",
+    "to": "src/commands/template.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/template",
+    "evidence": {
+     "line": 15,
+     "snippet": "const { registerTemplateCommand } = require('./commands/template');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers template command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/dieline.js",
+    "from": "src/index.js",
+    "to": "src/commands/dieline.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/dieline",
+    "evidence": {
+     "line": 12,
+     "snippet": "const { registerDielineCommand } = require('./commands/dieline');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers dieline command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/serve.js",
+    "from": "src/index.js",
+    "to": "src/commands/serve.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/serve",
+    "evidence": {
+     "line": 1091,
+     "snippet": "const { registerServeCommand } = require('./commands/serve');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers serve command"
+   },
+   {
+    "edge_id": "src/index.js -> src/commands/mcp.js",
+    "from": "src/index.js",
+    "to": "src/commands/mcp.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./commands/mcp",
+    "evidence": {
+     "line": 1092,
+     "snippet": "const { registerMcpCommand } = require('./commands/mcp');"
+    },
+    "verified": true,
+    "responsibility_note": "CLI registers mcp command"
+   },
+   {
+    "edge_id": "src/commands/serve.js -> src/api/server.js",
+    "from": "src/commands/serve.js",
+    "to": "src/api/server.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../api/server",
+    "evidence": {
+     "line": 26,
+     "snippet": "const { OrigamiAPIServer } = require('../api/server');"
+    },
+    "verified": true,
+    "responsibility_note": "serve command constructs OrigamiAPIServer"
+   },
+   {
+    "edge_id": "src/commands/mcp.js -> src/mcp/server.js",
+    "from": "src/commands/mcp.js",
+    "to": "src/mcp/server.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../mcp/server",
+    "evidence": {
+     "line": 13,
+     "snippet": "const { start } = require('../mcp/server');"
+    },
+    "verified": true,
+    "responsibility_note": "mcp command starts MCP server"
+   },
+   {
+    "edge_id": "src/api/server.js -> src/api/ws-fold.js",
+    "from": "src/api/server.js",
+    "to": "src/api/ws-fold.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./ws-fold",
+    "evidence": {
+     "line": 86,
+     "snippet": "const { handleWebSocketUpgrade } = require('./ws-fold');"
+    },
+    "verified": true,
+    "responsibility_note": "REST server performs WS upgrade via ws-fold"
+   },
+   {
+    "edge_id": "src/api/ws-fold.js -> src/utils/fold-simulator.js",
+    "from": "src/api/ws-fold.js",
+    "to": "src/utils/fold-simulator.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/fold-simulator",
+    "evidence": {
+     "line": 26,
+     "snippet": "const { FoldSimulator } = require('../utils/fold-simulator');"
+    },
+    "verified": true,
+    "responsibility_note": "WS handler directly uses FoldSimulator"
+   },
+   {
+    "edge_id": "src/api/ws-fold.js -> src/utils/spring-mass-solver.js",
+    "from": "src/api/ws-fold.js",
+    "to": "src/utils/spring-mass-solver.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/spring-mass-solver",
+    "evidence": {
+     "line": 27,
+     "snippet": "const { SpringMassSolver } = require('../utils/spring-mass-solver');"
+    },
+    "verified": true,
+    "responsibility_note": "WS handler directly uses SpringMassSolver"
+   },
+   {
+    "edge_id": "src/api/server.js -> node src/index.js",
+    "from": "src/api/server.js",
+    "to": "node src/index.js",
+    "edge_kind": "RUNTIME_SUBPROCESS",
+    "import_specifier": null,
+    "evidence": "src/api/server.js:395-406 spawns node cliPath args",
+    "verified": true,
+    "responsibility_note": "REST adapter spawns CLI subprocess for command execution"
+   },
+   {
+    "edge_id": "src/mcp/server.js -> node src/index.js",
+    "from": "src/mcp/server.js",
+    "to": "node src/index.js",
+    "edge_kind": "RUNTIME_SUBPROCESS",
+    "import_specifier": null,
+    "evidence": "src/mcp/server.js:271-274 runCli spawns node cliPath args",
+    "verified": true,
+    "responsibility_note": "MCP adapter spawns CLI subprocess for tool execution"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/utils/fold-analyzer.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/utils/fold-analyzer.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/fold-analyzer",
+    "evidence": {
+     "line": 25,
+     "snippet": "const { FoldAnalyzer } = require('../utils/fold-analyzer');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline gate G2/G3/G4 analysis"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/utils/face-overlap.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/utils/face-overlap.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/face-overlap",
+    "evidence": {
+     "line": 26,
+     "snippet": "const { detectFaceOverlaps } = require('../utils/face-overlap');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline gate G5b face overlap"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/utils/face-orders.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/utils/face-orders.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/face-orders",
+    "evidence": {
+     "line": 27,
+     "snippet": "const { analyzeFaceOrders } = require('../utils/face-orders');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline gate G5c faceOrders consistency"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/commands/generate.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/commands/generate.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./generate",
+    "evidence": {
+     "line": 28,
+     "snippet": "const { generatePattern } = require('./generate');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline pattern generation"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/commands/deliver.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/commands/deliver.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./deliver",
+    "evidence": {
+     "line": 29,
+     "snippet": "const { deliverFold, buildFrames } = require('./deliver');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline G6 output delivery"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/boxpleat/assignment.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/boxpleat/assignment.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../boxpleat/assignment",
+    "evidence": {
+     "line": 30,
+     "snippet": "const { solveAssignment, applyAssignment } = require('../boxpleat/assignment');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline M/V assignment solver"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/solver/defox/index.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/solver/defox/index.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../solver/defox",
+    "evidence": {
+     "line": 31,
+     "snippet": "const { computeFaceOrders } = require('../solver/defox');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline faceOrders DEFOX solver"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/solver/global-flatfold.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/solver/global-flatfold.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../solver/global-flatfold",
+    "evidence": {
+     "line": 32,
+     "snippet": "const { findFlatFoldableAssignment } = require('../solver/global-flatfold');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline global-flatfold search"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/utils/crease-import.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/utils/crease-import.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/crease-import",
+    "evidence": {
+     "line": 33,
+     "snippet": "const { importCreaseFile } = require('../utils/crease-import');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline imports SVG/CP input"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/utils/normalize-faces.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/utils/normalize-faces.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/normalize-faces",
+    "evidence": {
+     "line": 34,
+     "snippet": "const { normalizeFaces } = require('../utils/normalize-faces');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline face normalization"
+   },
+   {
+    "edge_id": "src/commands/pipeline.js -> src/commands/fold-webgl.js",
+    "from": "src/commands/pipeline.js",
+    "to": "src/commands/fold-webgl.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./fold-webgl",
+    "evidence": {
+     "line": 35,
+     "snippet": "const { generateWebGLHTML } = require('./fold-webgl');"
+    },
+    "verified": true,
+    "responsibility_note": "pipeline --three 3D output"
+   },
+   {
+    "edge_id": "src/commands/fold-import.js -> src/utils/crease-import.js",
+    "from": "src/commands/fold-import.js",
+    "to": "src/utils/crease-import.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/crease-import",
+    "evidence": {
+     "line": 14,
+     "snippet": "const { importCreaseFile } = require('../utils/crease-import');"
+    },
+    "verified": true,
+    "responsibility_note": "input command imports parser"
+   },
+   {
+    "edge_id": "src/utils/crease-import.js -> src/utils/svg-crease-parser.js",
+    "from": "src/utils/crease-import.js",
+    "to": "src/utils/svg-crease-parser.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./svg-crease-parser",
+    "evidence": {
+     "line": 16,
+     "snippet": "const { parseSvgCreasePaths } = require('./svg-crease-parser');"
+    },
+    "verified": true,
+    "responsibility_note": "input parser uses SVG crease parser"
+   },
+   {
+    "edge_id": "src/utils/crease-import.js -> src/utils/svg-crease-import.js",
+    "from": "src/utils/crease-import.js",
+    "to": "src/utils/svg-crease-import.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./svg-crease-import",
+    "evidence": {
+     "line": 17,
+     "snippet": "const { parseSvgCreaseElements } = require('./svg-crease-import');"
+    },
+    "verified": true,
+    "responsibility_note": "input parser uses SVG element import"
+   },
+   {
+    "edge_id": "src/utils/crease-import.js -> src/utils/crease-pattern-2d.js",
+    "from": "src/utils/crease-import.js",
+    "to": "src/utils/crease-pattern-2d.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./crease-pattern-2d",
+    "evidence": {
+     "line": 18,
+     "snippet": "const { extractPlanarFaces, computeVerticesEdges, splitEdgesAtVertices } = require('./crease-pattern-2d');"
+    },
+    "verified": true,
+    "responsibility_note": "input import calls shared 2D geometry utilities; boundary mixing"
+   },
+   {
+    "edge_id": "src/commands/cp-edit.js -> src/utils/cp-editor.js",
+    "from": "src/commands/cp-edit.js",
+    "to": "src/utils/cp-editor.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/cp-editor",
+    "evidence": {
+     "line": 17,
+     "snippet": "const { newSquareCP, addLine, angleBisector, finalizeCP } = require('../utils/cp-editor');"
+    },
+    "verified": true,
+    "responsibility_note": "input CP edit command"
+   },
+   {
+    "edge_id": "src/utils/cp-editor.js -> src/utils/crease-pattern-2d.js",
+    "from": "src/utils/cp-editor.js",
+    "to": "src/utils/crease-pattern-2d.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./crease-pattern-2d",
+    "evidence": {
+     "line": 20,
+     "snippet": "} = require('./crease-pattern-2d');"
+    },
+    "verified": true,
+    "responsibility_note": "CP editor calls shared 2D geometry utilities; boundary mixing"
+   },
+   {
+    "edge_id": "src/commands/deliver.js -> src/utils/fold-analyzer.js",
+    "from": "src/commands/deliver.js",
+    "to": "src/utils/fold-analyzer.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/fold-analyzer",
+    "evidence": {
+     "line": 36,
+     "snippet": "const { FoldAnalyzer } = require('../utils/fold-analyzer');"
+    },
+    "verified": true,
+    "responsibility_note": "output delivery calls analyzer for validation/report"
+   },
+   {
+    "edge_id": "src/commands/deliver.js -> src/utils/spring-mass-solver.js",
+    "from": "src/commands/deliver.js",
+    "to": "src/utils/spring-mass-solver.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/spring-mass-solver",
+    "evidence": {
+     "line": 369,
+     "snippet": "const { SpringMassSolver } = require('../utils/spring-mass-solver');"
+    },
+    "verified": true,
+    "responsibility_note": "output delivery calls simulator"
+   },
+   {
+    "edge_id": "src/commands/deliver.js -> src/utils/fold-simulator.js",
+    "from": "src/commands/deliver.js",
+    "to": "src/utils/fold-simulator.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/fold-simulator",
+    "evidence": {
+     "line": 383,
+     "snippet": "const { FoldSimulator } = require('../utils/fold-simulator');"
+    },
+    "verified": true,
+    "responsibility_note": "output delivery calls simulator"
+   },
+   {
+    "edge_id": "src/commands/deliver.js -> src/commands/generate.js",
+    "from": "src/commands/deliver.js",
+    "to": "src/commands/generate.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./generate",
+    "evidence": {
+     "line": 488,
+     "snippet": "const { generatePattern } = require('./generate');"
+    },
+    "verified": true,
+    "responsibility_note": "deliver --pattern calls generator"
+   },
+   {
+    "edge_id": "src/commands/fold-webgl.js -> src/commands/fold-helpers.js",
+    "from": "src/commands/fold-webgl.js",
+    "to": "src/commands/fold-helpers.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./fold-helpers",
+    "evidence": {
+     "line": 21,
+     "snippet": "const { runWithFold } = require('./fold-helpers');"
+    },
+    "verified": true,
+    "responsibility_note": "output webgl command uses fold helper"
+   },
+   {
+    "edge_id": "src/commands/fold-stl.js -> src/commands/fold-helpers.js",
+    "from": "src/commands/fold-stl.js",
+    "to": "src/commands/fold-helpers.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "./fold-helpers",
+    "evidence": {
+     "line": 18,
+     "snippet": "const { runWithFold } = require('./fold-helpers');"
+    },
+    "verified": true,
+    "responsibility_note": "output stl command uses fold helper"
+   },
+   {
+    "edge_id": "src/commands/render.js -> src/utils/renderer.js",
+    "from": "src/commands/render.js",
+    "to": "src/utils/renderer.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/renderer",
+    "evidence": {
+     "line": 15,
+     "snippet": "const { Renderer, BatchRenderSettings } = require('../utils/renderer');"
+    },
+    "verified": true,
+    "responsibility_note": "output render uses Renderer"
+   },
+   {
+    "edge_id": "src/commands/render.js -> src/utils/commercial-renderer.js",
+    "from": "src/commands/render.js",
+    "to": "src/utils/commercial-renderer.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/commercial-renderer",
+    "evidence": {
+     "line": 21,
+     "snippet": "} = require('../utils/commercial-renderer');"
+    },
+    "verified": true,
+    "responsibility_note": "output render uses CommercialRenderer"
+   },
+   {
+    "edge_id": "src/commands/likeness.js -> src/utils/likeness.js",
+    "from": "src/commands/likeness.js",
+    "to": "src/utils/likeness.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/likeness",
+    "evidence": {
+     "line": 25,
+     "snippet": "} = require('../utils/likeness');"
+    },
+    "verified": true,
+    "responsibility_note": "output likeness uses similarity metrics"
+   },
+   {
+    "edge_id": "src/commands/likeness.js -> src/utils/fold-simulator.js",
+    "from": "src/commands/likeness.js",
+    "to": "src/utils/fold-simulator.js",
+    "edge_kind": "STATIC_REQUIRE",
+    "import_specifier": "../utils/fold-simulator",
+    "evidence": {
+     "line": 21,
+     "snippet": "const { FoldSimulator } = require('../utils/fold-simulator');"
+    },
+    "verified": true,
+    "responsibility_note": "output likeness uses simulator"
+   }
+  ],
+  "current_cross_responsibility": [
+   {
+    "id": "CROSS-01",
+    "observation": "CLI command modules are both interface handlers and business orchestrators; pipeline.js directly composes Input, Solver, and Output.",
+    "evidence": [
+     "src/commands/pipeline.js",
+     "src/index.js"
+    ]
+   },
+   {
+    "id": "CROSS-02",
+    "observation": "REST and MCP adapters execute the CLI via node subprocess and parse stdout/exitCode rather than calling a normalized internal command contract; wire envelopes are implementation artifacts.",
+    "evidence": [
+     "src/api/server.js",
+     "src/mcp/server.js"
+    ]
+   },
+   {
+    "id": "CROSS-03",
+    "observation": "WebSocket adapter imports FoldSimulator and SpringMassSolver directly, bypassing CLI and any command result contract.",
+    "evidence": [
+     "src/api/ws-fold.js"
+    ]
+   },
+   {
+    "id": "CROSS-04",
+    "observation": "Input utils import shared 2D geometry utilities directly (crease-pattern-2d); output commands import analyzer/simulators directly; responsibilities are not isolated by directory.",
+    "evidence": [
+     "src/utils/crease-import.js",
+     "src/utils/cp-editor.js",
+     "src/commands/deliver.js",
+     "src/commands/likeness.js"
+    ]
+   },
+   {
+    "id": "CROSS-05",
+    "observation": "Output commands invoke simulation/analysis directly (deliver/likeness) and fold-webgl/fold-stl use fold-helpers; Output is not currently a standalone layer.",
+    "evidence": [
+     "src/commands/deliver.js",
+     "src/commands/likeness.js",
+     "src/commands/fold-webgl.js",
+     "src/commands/fold-stl.js"
+    ]
+   }
+  ],
+  "adapter_gaps": [
+   "no unified normalized command result/error contract; REST/MCP currently inherit CLI stdout/stderr and exit codes",
+   "src/adapters exists but is empty; protocol adapters live in src/index.js, src/api, src/mcp, src/commands",
+   "WebSocket path directly couples protocol adapter to solver/simulator modules",
+   "pipeline orchestration is embedded in a command module; no explicit application/service seam"
+  ]
+ },
+ "proposed_dependency_model": {
+  "layers": {
+   "Input": {
+    "owns": [
+     "parse/import SVG/CP/FOLD",
+     "CP edit/new/line/bisector/finalize",
+     "normalize input into canonical fold model"
+    ],
+    "may_depend_on": [
+     "shared geometry/data primitives (read-only, no solver policy)"
+    ],
+    "must_not_depend_on": [
+     "InterfaceAdapter",
+     "Output",
+     "protocol envelopes"
+    ]
+   },
+   "InterfaceAdapter": {
+    "owns": [
+     "CLI",
+     "REST",
+     "MCP",
+     "WebSocket protocol adapters",
+     "command registration/dispatch",
+     "normalized command result/error model"
+    ],
+    "may_depend_on": [
+     "Input service contracts",
+     "Solver service contracts",
+     "Output service contracts",
+     "application orchestration service"
+    ],
+    "must_not_depend_on": [
+     "no duplicated solver/input/output business logic"
+    ]
+   },
+   "Solver": {
+    "owns": [
+     "geometry analysis",
+     "M/V assignment",
+     "DEFOX faceOrders",
+     "global-flatfold search",
+     "kinematic/PBD simulation",
+     "pipeline validation gates"
+    ],
+    "may_depend_on": [
+     "shared geometry/data primitives and types"
+    ],
+    "must_not_depend_on": [
+     "InterfaceAdapter",
+     "protocol envelopes",
+     "Output rendering/delivery"
+    ]
+   },
+   "Output": {
+    "owns": [
+     "deliver/render/webgl/stl/obj/packaging artifact generation",
+     "artifact contract",
+     "external dependency declaration"
+    ],
+    "may_depend_on": [
+     "canonical fold model/types",
+     "precomputed simulation frames or solver service contract via orchestration"
+    ],
+    "must_not_depend_on": [
+     "InterfaceAdapter protocol concerns",
+     "Solver semantic policy changes"
+    ]
+   }
+  },
+  "proposed_edges": [
+   {
+    "from": "InterfaceAdapter: CLI/REST/MCP/WebSocket",
+    "to": "Command/Application orchestration",
+    "note": "protocol adapters normalize request/response; business result contract shared; wire bytes may differ"
+   },
+   {
+    "from": "Command/Application orchestration",
+    "to": "Input",
+    "note": "loads/imports/edits canonical input"
+   },
+   {
+    "from": "Command/Application orchestration",
+    "to": "Solver",
+    "note": "runs analysis/assignment/faceOrders/fold/validation"
+   },
+   {
+    "from": "Command/Application orchestration",
+    "to": "Output",
+    "note": "renders/exports/delivers artifacts after solver/validation"
+   },
+   {
+    "from": "Input",
+    "to": "Shared geometry/data primitives",
+    "note": "allowed shared primitives, not solver policy"
+   },
+   {
+    "from": "Solver",
+    "to": "Shared geometry/data primitives",
+    "note": "shared primitives/types"
+   },
+   {
+    "from": "Output",
+    "to": "Canonical artifact/data contracts",
+    "note": "no solver policy dependency; may consume prepared frames/result"
+   }
+  ],
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "note": "Input/Interface Adapter/Solver/Output are responsibility boundaries; this does not mandate creating four directories immediately."
+ }
+}

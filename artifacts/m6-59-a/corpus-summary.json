@@ -1,0 +1,1125 @@
+{
+ "corpus": "/tmp/fix84",
+ "files_scanned": 84,
+ "generated_at_utc": "2026-12-30T00:02:24.209Z",
+ "project_commit": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+ "node_version": "v20.20.2",
+ "pipeline": "M6-58-B rebuild path: normalizeFaces -> rebuildFaces -> IO -> EF_sanitized -> V_FV_EV_EA_2_Vf_Ff -> L_2_V_EV_EL -> CF/FC -> BF/BF_cell (see repro-m6-59a.js)",
+ "thresholds": {
+  "EPS_LIST": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1
+  ],
+  "ANG_EPS_LIST": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1
+  ],
+  "TRUE_REL": 0.0001,
+  "DEG_REL": 0.00001,
+  "SLIVER_REL_THRESHOLDS": [
+   0.0001,
+   0.00001,
+   0.000001,
+   1e-7
+  ]
+ },
+ "funnel": {
+  "rebuild_path_stage_counts": {
+   "ok": 33,
+   "vf-undefined": 38,
+   "import-error": 3,
+   "precision-fail": 10
+  },
+  "direct_path_stage_counts": {
+   "ok": 12,
+   "vf-undefined": 68,
+   "error": 2,
+   "no-faces": 1,
+   "precision-fail": 1
+  },
+  "ok_count": 33
+ },
+ "ok_cases": [
+  "Bases_birdBase.fold",
+  "Bases_boatBase.fold",
+  "Bases_openSinkBase.fold",
+  "Bases_pinwheelBase.fold",
+  "Bases_squareBase.fold",
+  "Bistable_curvedPleatSimple.fold",
+  "Curved_Improvisation-62.fold",
+  "Curved_curvedcrease2.fold",
+  "Curved_shell14.fold",
+  "Curved_shell6.fold",
+  "Kirigami_honeycombKiri.fold",
+  "Kirigami_miyamotoTower.fold",
+  "Origami_6ptHypar-anti.fold",
+  "Origami_MoosersTrainRigid-Gardner.fold",
+  "Origami_airplane.fold",
+  "Origami_flappingBird.fold",
+  "Origami_flat_crane.fold",
+  "Origami_hypar.fold",
+  "Origami_singlesquaretwist.fold",
+  "Polygami_polygamiCross.fold",
+  "PolygonUnfolding_cubeunwrapping.fold",
+  "Popup_castlePopup.fold",
+  "Popup_geometricPopup.fold",
+  "Popup_popupSimple.fold",
+  "SimpleFolds_brochurefold.fold",
+  "SimpleFolds_mapfold.fold",
+  "SimpleFolds_russianTriangle.fold",
+  "SimpleFolds_simpleVertex.fold",
+  "Tessellations_FTpoly7.fold",
+  "Tessellations_langOvalTessellation.fold",
+  "Tessellations_langWedgeDoubleFaced.fold",
+  "Tessellations_miura-ori.fold",
+  "Tessellations_miura_sharpangle.fold"
+ ],
+ "aggregate_over_ok_cases": {
+  "total_self_intersecting_faces": 422,
+  "cases_with_self_intersecting_faces": 15,
+  "total_zero_area_faces": 31,
+  "total_tiny_faces_rel_bbox_1e_10": 467,
+  "cases_with_tiny_faces_rel_bbox_1e_10": 10,
+  "cases_with_zero_area_faces": 4,
+  "total_dual_segments": 136099,
+  "total_dual_violations": 1532,
+  "cases_with_dual_violations": 14,
+  "total_cells": 68049,
+  "cases_with_bfs_path_dependence": 10,
+  "total_bfs_cells_changed": 10185,
+  "total_bfs_cells_compared": 68049,
+  "cases_with_sliver_cells_rel1e_6": 19,
+  "total_sliver_cells_rel1e_6": 34899,
+  "cases_with_exf_missing_pair_refs": 7,
+  "total_exf_missing_pair_refs": 2456,
+  "total_exf_constraints": 223385,
+  "cases_with_near_collinear_sin_1e_3": 27,
+  "total_near_collinear_sin_1e_3": 128918,
+  "cases_with_endpoint_contacts_1e_3": 14,
+  "total_endpoint_contacts_1e_3": 15776,
+  "cases_with_bf_diff": 4,
+  "total_bf_diff_pairs": 25,
+  "cases_with_true_overlap_missed_by_BF": 3,
+  "total_true_overlap_missed_by_BF": 8
+ },
+ "degenerate_case_count": 33,
+ "degenerate_by_flag": {
+  "near-collinear-at-vertex": 27,
+  "sliver-cell": 19,
+  "endpoint-contact": 14,
+  "self-intersecting-faces": 15,
+  "cf-duality-violation": 14,
+  "bfs-path-dependence": 10,
+  "exf-missing-pair": 7,
+  "bf-missed-true-overlap": 3
+ },
+ "exf_missing_geometry": {
+  "total_missing_refs": 2456,
+  "by_class_eps1e_3": {
+   "proper-crossing": 1679,
+   "boundary-contact": 451,
+   "strict-inside": 307,
+   "no-intersection": 19
+  },
+  "by_class_eps1e_4": {
+   "proper-crossing": 1737,
+   "boundary-contact": 368,
+   "strict-inside": 332,
+   "no-intersection": 19
+  },
+  "missing_refs_any_proper_crossing_eps1e_3": 1679,
+  "missing_refs_any_proper_crossing_eps1e_4": 1737,
+  "missing_refs_any_boundary_contact_eps1e_3": 807,
+  "missing_refs_any_strict_inside_eps1e_3": 1440,
+  "missing_refs_no_intersection_eps1e_3": 19,
+  "missing_refs_pair_geometry_classification": {
+   "zero-area-face": 2098,
+   "degenerate-contact": 247,
+   "true-overlap-candidate": 111
+  },
+  "missing_refs_pair_geometry_true_overlap_by_method": {
+   "convex-clip": 87,
+   "sampling-128": 24
+  },
+  "missing_refs_pair_true_overlap_in_BF_cell": 28,
+  "missing_refs_pair_true_overlap_not_in_BF_cell": 83,
+  "missing_refs_pair_true_overlap_with_proper_crossing_eps1e_3": 50,
+  "missing_refs_pair_true_overlap_without_proper_crossing_eps1e_3": 61,
+  "missing_refs_pair_degenerate_contact": 247,
+  "missing_refs_pair_ambiguous": 0,
+  "missing_refs_pair_unknown": 0
+ },
+ "exf_missing_unique_pairs": {
+  "total": 810,
+  "by_pair_geometry": {
+   "zero-area-face": 658,
+   "degenerate-contact": 107,
+   "true-overlap-candidate": 45
+  },
+  "true_overlap_in_BF_cell": 8,
+  "true_overlap_not_in_BF_cell": 37,
+  "true_overlap_pairs": [
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     132,
+     264
+    ],
+    "ratio": 0.0070559666404095564,
+    "method": "convex-clip",
+    "in_BF_cell": true,
+    "edge": 181,
+    "f3": 264,
+    "constraint_F": [
+     145,
+     132,
+     264,
+     264
+    ]
+   },
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     132,
+     265
+    ],
+    "ratio": 0.010801116232465427,
+    "method": "convex-clip",
+    "in_BF_cell": true,
+    "edge": 181,
+    "f3": 265,
+    "constraint_F": [
+     145,
+     132,
+     265,
+     265
+    ]
+   },
+   {
+    "file": "Origami_6ptHypar-anti.fold",
+    "pair": [
+     159,
+     264
+    ],
+    "ratio": 0.011494653426532393,
+    "method": "convex-clip",
+    "in_BF_cell": true,
+    "edge": 196,
+    "f3": 264,
+    "constraint_F": [
+     138,
+     159,
+     264,
+     264
+    ]
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     51,
+     61
+    ],
+    "ratio": 0.045500981693438435,
+    "method": "convex-clip",
+    "in_BF_cell": true,
+    "edge": 161,
+    "f3": 51,
+    "constraint_F": [
+     28,
+     61,
+     51
+    ]
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     28,
+     312
+    ],
+    "ratio": 0.27028253123087026,
+    "method": "sampling-128",
+    "in_BF_cell": true,
+    "edge": 161,
+    "f3": 312,
+    "constraint_F": [
+     28,
+     61,
+     312
+    ]
+   },
+   {
+    "file": "Origami_MoosersTrainRigid-Gardner.fold",
+    "pair": [
+     312,
+     61
+    ],
+    "ratio": 0.2707735148279893,
+    "method": "convex-clip",
+    "in_BF_cell": true,
+    "edge": 161,
+    "f3": 312,
+    "constraint_F": [
+     28,
+     61,
+     312
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     5
+    ],
+    "ratio": 0.5000183237398057,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 46,
+    "f3": 5,
+    "constraint_F": [
+     121,
+     68,
+     5,
+     5
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     11
+    ],
+    "ratio": 1,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 46,
+    "f3": 11,
+    "constraint_F": [
+     121,
+     68,
+     11,
+     11
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     13
+    ],
+    "ratio": 0.9999999993377329,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 46,
+    "f3": 13,
+    "constraint_F": [
+     121,
+     68,
+     13,
+     13
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     17
+    ],
+    "ratio": 0.9999999993377329,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 46,
+    "f3": 17,
+    "constraint_F": [
+     121,
+     68,
+     17,
+     17
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     60
+    ],
+    "ratio": 0.49991006561188683,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 46,
+    "f3": 60,
+    "constraint_F": [
+     121,
+     68,
+     60,
+     60
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     7
+    ],
+    "ratio": 0.500035806277901,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 7,
+    "constraint_F": [
+     71,
+     122,
+     7,
+     7
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     11
+    ],
+    "ratio": 1,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 11,
+    "constraint_F": [
+     71,
+     122,
+     11,
+     11
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     13
+    ],
+    "ratio": 0.9999999974171574,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 13,
+    "constraint_F": [
+     71,
+     122,
+     13,
+     13
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     17
+    ],
+    "ratio": 0.999999997384044,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 17,
+    "constraint_F": [
+     71,
+     122,
+     17,
+     17
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     22
+    ],
+    "ratio": 0.5000672744398854,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 22,
+    "constraint_F": [
+     71,
+     122,
+     22,
+     22
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     28
+    ],
+    "ratio": 0.5078035504504401,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 28,
+    "constraint_F": [
+     71,
+     122,
+     28,
+     28
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     59
+    ],
+    "ratio": 0.5,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 59,
+    "constraint_F": [
+     71,
+     122,
+     59,
+     59
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     89
+    ],
+    "ratio": 0.5000311894136654,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 89,
+    "constraint_F": [
+     71,
+     122,
+     89,
+     89
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     36
+    ],
+    "ratio": 0.11152163365267206,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 36,
+    "constraint_F": [
+     71,
+     122,
+     36,
+     36
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     85
+    ],
+    "ratio": 0.08462063822997241,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 48,
+    "f3": 85,
+    "constraint_F": [
+     71,
+     122,
+     85,
+     85
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     5
+    ],
+    "ratio": 0.5001082581215599,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 62,
+    "f3": 5,
+    "constraint_F": [
+     133,
+     83,
+     5,
+     5
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     11
+    ],
+    "ratio": 0.9999999993708232,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 62,
+    "f3": 11,
+    "constraint_F": [
+     133,
+     83,
+     11,
+     11
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     13
+    ],
+    "ratio": 1,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 62,
+    "f3": 13,
+    "constraint_F": [
+     133,
+     83,
+     13,
+     13
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     17
+    ],
+    "ratio": 0.9999999993708232,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 62,
+    "f3": 17,
+    "constraint_F": [
+     133,
+     83,
+     17,
+     17
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     60
+    ],
+    "ratio": 0.5,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 62,
+    "f3": 60,
+    "constraint_F": [
+     133,
+     83,
+     60,
+     60
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     7
+    ],
+    "ratio": 0.5000541293454229,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 7,
+    "constraint_F": [
+     121,
+     91,
+     7,
+     7
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     22
+    ],
+    "ratio": 0.5000855988231387,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 22,
+    "constraint_F": [
+     121,
+     91,
+     22,
+     22
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     28
+    ],
+    "ratio": 0.507793890624375,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 28,
+    "constraint_F": [
+     121,
+     91,
+     28,
+     28
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     59
+    ],
+    "ratio": 0.5000183230775385,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 59,
+    "constraint_F": [
+     121,
+     91,
+     59,
+     59
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     89
+    ],
+    "ratio": 0.5000495138070132,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 89,
+    "constraint_F": [
+     121,
+     91,
+     89,
+     89
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     36
+    ],
+    "ratio": 0.11153506237287067,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 36,
+    "constraint_F": [
+     121,
+     91,
+     36,
+     36
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     121,
+     85
+    ],
+    "ratio": 0.08472635758247331,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 91,
+    "f3": 85,
+    "constraint_F": [
+     121,
+     91,
+     85,
+     85
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     5
+    ],
+    "ratio": 0.5000366455030612,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 94,
+    "f3": 5,
+    "constraint_F": [
+     90,
+     122,
+     5,
+     5
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     122,
+     60
+    ],
+    "ratio": 0.499928388702506,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 94,
+    "f3": 60,
+    "constraint_F": [
+     90,
+     122,
+     60,
+     60
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     7
+    ],
+    "ratio": 0.4999641924199054,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 7,
+    "constraint_F": [
+     133,
+     94,
+     7,
+     7
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     22
+    ],
+    "ratio": 0.49999566364696113,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 22,
+    "constraint_F": [
+     133,
+     94,
+     22,
+     22
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     28
+    ],
+    "ratio": 0.5078125,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 28,
+    "constraint_F": [
+     133,
+     94,
+     28,
+     28
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     59
+    ],
+    "ratio": 0.49992838616439367,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 59,
+    "constraint_F": [
+     133,
+     94,
+     59,
+     59
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     89
+    ],
+    "ratio": 0.49995957598382723,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 89,
+    "constraint_F": [
+     133,
+     94,
+     89,
+     89
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     36
+    ],
+    "ratio": 0.11149715561096508,
+    "method": "convex-clip",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 36,
+    "constraint_F": [
+     133,
+     94,
+     36,
+     36
+    ]
+   },
+   {
+    "file": "Polygami_polygamiCross.fold",
+    "pair": [
+     133,
+     85
+    ],
+    "ratio": 0.08472267860807824,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 115,
+    "f3": 85,
+    "constraint_F": [
+     133,
+     94,
+     85,
+     85
+    ]
+   },
+   {
+    "file": "Tessellations_FTpoly7.fold",
+    "pair": [
+     94,
+     121
+    ],
+    "ratio": 0.6079649888107438,
+    "method": "sampling-128",
+    "in_BF_cell": true,
+    "edge": 276,
+    "f3": 121,
+    "constraint_F": [
+     85,
+     94,
+     121,
+     121
+    ]
+   },
+   {
+    "file": "Tessellations_FTpoly7.fold",
+    "pair": [
+     183,
+     221
+    ],
+    "ratio": 0.0005276855417012133,
+    "method": "sampling-128",
+    "in_BF_cell": true,
+    "edge": 599,
+    "f3": 221,
+    "constraint_F": [
+     244,
+     183,
+     221,
+     221
+    ]
+   },
+   {
+    "file": "Tessellations_FTpoly7.fold",
+    "pair": [
+     183,
+     233
+    ],
+    "ratio": 0.0001940788130894409,
+    "method": "sampling-128",
+    "in_BF_cell": false,
+    "edge": 647,
+    "f3": 183,
+    "constraint_F": [
+     221,
+     233,
+     183
+    ]
+   }
+  ]
+ },
+ "stage_file_lists": {
+  "ok": [
+   "Bases_birdBase.fold",
+   "Bases_boatBase.fold",
+   "Bases_openSinkBase.fold",
+   "Bases_pinwheelBase.fold",
+   "Bases_squareBase.fold",
+   "Bistable_curvedPleatSimple.fold",
+   "Curved_Improvisation-62.fold",
+   "Curved_curvedcrease2.fold",
+   "Curved_shell14.fold",
+   "Curved_shell6.fold",
+   "Kirigami_honeycombKiri.fold",
+   "Kirigami_miyamotoTower.fold",
+   "Origami_6ptHypar-anti.fold",
+   "Origami_MoosersTrainRigid-Gardner.fold",
+   "Origami_airplane.fold",
+   "Origami_flappingBird.fold",
+   "Origami_flat_crane.fold",
+   "Origami_hypar.fold",
+   "Origami_singlesquaretwist.fold",
+   "Polygami_polygamiCross.fold",
+   "PolygonUnfolding_cubeunwrapping.fold",
+   "Popup_castlePopup.fold",
+   "Popup_geometricPopup.fold",
+   "Popup_popupSimple.fold",
+   "SimpleFolds_brochurefold.fold",
+   "SimpleFolds_mapfold.fold",
+   "SimpleFolds_russianTriangle.fold",
+   "SimpleFolds_simpleVertex.fold",
+   "Tessellations_FTpoly7.fold",
+   "Tessellations_langOvalTessellation.fold",
+   "Tessellations_langWedgeDoubleFaced.fold",
+   "Tessellations_miura-ori.fold",
+   "Tessellations_miura_sharpangle.fold"
+  ],
+  "vf-undefined": [
+   "Bases_frogBase.fold",
+   "Curved_Carved_Cylinder.fold",
+   "Curved_Crossing_curves.fold",
+   "Curved_HexSpiralTess.fold",
+   "Curved_Leafy_Opus_T-69.fold",
+   "Curved_Origami_Sphere_16Flaps.fold",
+   "Curved_Rotating_Star.fold",
+   "Curved_Sweet_Dreams_Opus_T-41.fold",
+   "Curved_Tri-Wing_Boomerang_Tiling.fold",
+   "Curved_comet.fold",
+   "Curved_huffmanTower.fold",
+   "Curved_scale.fold",
+   "Kirigami_auxetic_triangle.fold",
+   "Kirigami_triPerfTess.fold",
+   "Origami_langCardinal.fold",
+   "Origami_langKnlDragon.fold",
+   "Origami_langOrchid.fold",
+   "Origami_randlettflappingbird.fold",
+   "Origami_squaretwistManyAngles.fold",
+   "Origami_traditionalCrane.fold",
+   "Tessellations_HexTriFlatFoldableTess.fold",
+   "Tessellations_huffmanExtrudedBoxes.fold",
+   "Tessellations_huffmanStarsTriangles.fold",
+   "Tessellations_langHoneycomb.fold",
+   "Tessellations_langHyperbolicLimit.fold",
+   "Tessellations_langRattanWeave.fold",
+   "Tessellations_reschTriTessellation.fold",
+   "Tessellations_test.fold",
+   "Tessellations_waterbomb.fold",
+   "Tessellations_whirlpool.fold",
+   "doc_cuts.fold",
+   "doc_hinges.fold",
+   "doc_opacityExamples.fold",
+   "doc_simplePatterns.fold",
+   "doc_triangulations.fold",
+   "doc_triangulationsCurved.fold",
+   "needsCollisions_byu_solar_driven.fold",
+   "needsCollisions_rose.fold"
+  ],
+  "import-error": [
+   "Bases_waterbombBase.fold",
+   "Curved_Treble_Clef.fold",
+   "Curved_wavy_pleats.fold"
+  ],
+  "precision-fail": [
+   "Curved_CircularPleat-antiFacet.fold",
+   "Polygami_polygami.fold",
+   "Popup_housePopup.fold",
+   "Squaremaze_cross.fold",
+   "Squaremaze_helloworld.fold",
+   "Squaremaze_origamisimulator.fold",
+   "Tessellations_huffmanExdentedBoxes.fold",
+   "Tessellations_huffmanRectangularWeave.fold",
+   "Tessellations_huffmanWaterbomb.fold",
+   "Tessellations_reschBarbell.fold"
+  ]
+ },
+ "exf_all_constraints_geometry": {
+  "eps_0.0001": {
+   "total": 223385,
+   "proper_crossing": 193622,
+   "boundary_contact": 10333,
+   "strict_inside": 18636,
+   "no_intersection": 794,
+   "any_endpoint_touch": 23475,
+   "any_collinear_overlap": 8,
+   "any_proper_crossing": 193622,
+   "any_strict_inside": 107213
+  },
+  "eps_0.001": {
+   "total": 223385,
+   "proper_crossing": 191412,
+   "boundary_contact": 12772,
+   "strict_inside": 18433,
+   "no_intersection": 768,
+   "any_endpoint_touch": 27130,
+   "any_collinear_overlap": 11,
+   "any_proper_crossing": 191412,
+   "any_strict_inside": 104666
+  },
+  "eps_0.01": {
+   "total": 223385,
+   "proper_crossing": 183217,
+   "boundary_contact": 21449,
+   "strict_inside": 18008,
+   "no_intersection": 711,
+   "any_endpoint_touch": 38033,
+   "any_collinear_overlap": 39,
+   "any_proper_crossing": 183217,
+   "any_strict_inside": 96129
+  },
+  "eps_0.1": {
+   "total": 223385,
+   "proper_crossing": 178888,
+   "boundary_contact": 26387,
+   "strict_inside": 17478,
+   "no_intersection": 632,
+   "any_endpoint_touch": 45135,
+   "any_collinear_overlap": 41,
+   "any_proper_crossing": 178888,
+   "any_strict_inside": 91320
+  }
+ },
+ "dual_violation_attribution": {
+  "total_violations": 1532,
+  "violations_involving_self_intersect_face": 816,
+  "violations_with_adjacent_sliver_cell_rel_median_1e_3": 104,
+  "violations_with_adjacent_sliver_cell_rel_bbox_1e_5": 1220,
+  "violating_cases_with_self_intersect_faces": 11,
+  "violating_cases_total": 14,
+  "violating_cases_with_sliver_cells_rel_bbox_1e_6": 13,
+  "violating_cases_with_near_collinear_sin_1e_3": 14,
+  "violating_cases_with_endpoint_contacts_1e_3": 11
+ }
+}

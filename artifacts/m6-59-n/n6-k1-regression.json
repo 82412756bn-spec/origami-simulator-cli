@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-N/N6-K1",
+ "conclusions": {
+  "provably_irrelevant": 1082,
+  "semantics_unresolved": 15226
+ },
+ "provably_irrelevant": 1082,
+ "semantics_unresolved": 15226,
+ "evidence_preserved": true,
+ "note": "K1 triple-level evidence retained; no auto-resolution"
+}

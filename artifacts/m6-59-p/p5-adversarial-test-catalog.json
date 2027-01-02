@@ -1,0 +1,172 @@
+{
+ "phase": "M6-59-P/P5-catalog",
+ "total": 18,
+ "cases": [
+  {
+   "id": "1",
+   "name": "topology pending alone",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "topology_pending"
+    ]
+   }
+  },
+  {
+   "id": "2",
+   "name": "FaceHealth invalid alone",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "self_intersect_geometry_unresolved"
+    ]
+   }
+  },
+  {
+   "id": "3",
+   "name": "topology + FaceHealth",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "topology_pending"
+    ]
+   }
+  },
+  {
+   "id": "4",
+   "name": "independent geometry alone",
+   "input": {
+    "proof": "exact",
+    "unresolved": []
+   }
+  },
+  {
+   "id": "5",
+   "name": "independent geometry + FaceHealth",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "causal_unknown_geometry_health"
+    ]
+   }
+  },
+  {
+   "id": "6",
+   "name": "derived geometry + FaceHealth",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "geometry_derived_or_shared_from_facehealth"
+    ]
+   }
+  },
+  {
+   "id": "7",
+   "name": "shared cause + FaceHealth",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "geometry_derived_or_shared_from_facehealth"
+    ]
+   }
+  },
+  {
+   "id": "8",
+   "name": "causal unknown",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "causal_unknown_geometry_health"
+    ]
+   }
+  },
+  {
+   "id": "9",
+   "name": "exact proof delete",
+   "input": {
+    "proof": null,
+    "unresolved": []
+   }
+  },
+  {
+   "id": "10",
+   "name": "provenance delete",
+   "input": {
+    "proof": "artifact-level"
+   }
+  },
+  {
+   "id": "11",
+   "name": "unresolved tag add",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "ambiguous_geometry_preserved"
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "name": "proof field downgrade",
+   "input": {
+    "proof": "artifact-level"
+   }
+  },
+  {
+   "id": "13",
+   "name": "field order same",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "strict_inside_semantics_unresolved",
+     "ambiguous_geometry_preserved"
+    ]
+   }
+  },
+  {
+   "id": "14",
+   "name": "legacy+canonical labels together",
+   "input": {
+    "unresolved": [
+     "ambiguous_geometry_preserved",
+     "AMBIGUOUS_GEOMETRY_PRESERVED"
+    ]
+   }
+  },
+  {
+   "id": "15",
+   "name": "unknown label",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "mystery_tag"
+    ]
+   }
+  },
+  {
+   "id": "16",
+   "name": "canonical mapping incomplete",
+   "input": {
+    "proof": "artifact-level-or-exact-label"
+   }
+  },
+  {
+   "id": "17",
+   "name": "duplicate root cause",
+   "input": {
+    "proof": "artifact-level",
+    "unresolved": [
+     "geometry_derived_or_shared_from_facehealth",
+     "geometry_derived_or_shared_from_facehealth"
+    ]
+   }
+  },
+  {
+   "id": "18",
+   "name": "eps missing/change preserved",
+   "input": {
+    "proof": "artifact-level"
+   }
+  }
+ ]
+}

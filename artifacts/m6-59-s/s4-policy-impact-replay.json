@@ -1,0 +1,35 @@
+{
+ "phase": "M6-59-S/S4-impact",
+ "baseline_decisions": {
+  "quarantine": 152,
+  "reject": 18
+ },
+ "candidates": {
+  "baseline_decisions": {
+   "quarantine": 152,
+   "reject": 18
+  },
+  "candidate_A_changes": {
+   "quarantine_to_reject": 152,
+   "reject_unchanged": 18,
+   "applied": 0
+  },
+  "candidate_B_changes": {
+   "unchanged": 170,
+   "applied": 0
+  },
+  "candidate_C_changes": {
+   "dual_status_recorded": 170,
+   "policy_action_unresolved": 152,
+   "structural_reject_kept": 18,
+   "applied": 0
+  },
+  "candidate_D_changes": {
+   "eligible_for_fixed_action": 0,
+   "reason": "source dispatch health-dependent 170/170; production independent Oracle not approved",
+   "applied": 0
+  }
+ },
+ "decision_changes_applied": 0,
+ "note": "read-only impact analysis; no policy decision changed"
+}

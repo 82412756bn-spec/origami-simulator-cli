@@ -1,0 +1,118 @@
+{
+ "phase": "M6-59-Y/property",
+ "total": 18,
+ "passed": 18,
+ "properties": [
+  {
+   "name": "P1 original edge identity complete",
+   "pass": true,
+   "detail": 22560
+  },
+  {
+   "name": "P2 snap cluster identity complete",
+   "pass": true,
+   "detail": 11906
+  },
+  {
+   "name": "P3 clipped interval traceable",
+   "pass": true,
+   "detail": 22560
+  },
+  {
+   "name": "P4 raw intersection provenance traceable",
+   "pass": true,
+   "detail": 22628
+  },
+  {
+   "name": "P5 SP to SE provenance bidirectional",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 SE to EF incidence bidirectional",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 SF_map union incidence consistent",
+   "pass": true,
+   "detail": 22489
+  },
+  {
+   "name": "P8 duplicate source not treated as independent topology",
+   "pass": true,
+   "detail": {
+    "D_constraints": 22290
+   }
+  },
+  {
+   "name": "P9 different EF incidence not wrongly deduped in D",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "P10 parallel edge parity present",
+   "pass": true,
+   "detail": [
+    1,
+    48,
+    58
+   ]
+  },
+  {
+   "name": "P11 3-edge cycle parity present",
+   "pass": true,
+   "detail": [
+    45,
+    104
+   ]
+  },
+  {
+   "name": "P12 full BFS detects all original conflicts",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "P13 provenance loss fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 deterministic replay",
+   "pass": true,
+   "detail": 3.0795682804611245e-8
+  },
+  {
+   "name": "P15 aggregated/leaf views consistent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 geometry/topology invariants unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "P18 V 144 unresolved preserved",
+   "pass": true,
+   "detail": 144
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "phase": "M6-59-BH",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "SF_CP_DIRECT_STRUCTURAL_CROSSWALK_12_OF_12_VIA_SHARED_SP",
+  "NO_DIRECT_PRODUCTION_OCCURRENCE_IDS_A0",
+  "TOPOLOGY_EQUIVALENCE_UNRESOLVED_ALL_COMPONENTS",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BH0 baseline audit: BG3 12/6 pairs, BG4 29 occurrences, all BG4 match BF; BF16 vs BG15 invariants reconciled",
+   "pass": true,
+   "detail": {
+    "bf_total": 16,
+    "bf_passed": 16,
+    "bg_total": 15,
+    "bg_passed": 15,
+    "bf_names": [
+     "core_BF=132437",
+     "pending=72",
+     "quarantine=68908",
+     "G..BE frozen hashes unchanged",
+     "frozen evidence files unchanged",
+     "v2 hash unchanged",
+     "P3 decisions unchanged",
+     "O3 diff unchanged",
+     "production src clean",
+     "BF signature counts match 8/8",
+     "BF ordered boundary 8/8 from CP",
+     "BF SF multiplicity caveat12",
+     "BF unresolved4 remain / no equivalence / no fix",
+     "149/R4 preserved",
+     "V144/pending2 preserved",
+     "tests pass"
+    ],
+    "bg_names": [
+     "core_BF=132437",
+     "pending=72",
+     "quarantine=68908",
+     "G..BF frozen hashes unchanged",
+     "frozen evidence files unchanged",
+     "v2 hash unchanged",
+     "P3 decisions unchanged",
+     "O3 diff unchanged",
+     "production src clean",
+     "BG SF duplicates12 traced to6 pairs distinct lines",
+     "BG CP cycles8 wedges29 all supported",
+     "BG no production fix",
+     "149/R4 preserved",
+     "V144/pending2 preserved",
+     "tests pass"
+    ],
+    "common_exact_names": [
+     "core_BF=132437",
+     "pending=72",
+     "quarantine=68908",
+     "frozen evidence files unchanged",
+     "v2 hash unchanged",
+     "P3 decisions unchanged",
+     "O3 diff unchanged",
+     "production src clean",
+     "149/R4 preserved",
+     "V144/pending2 preserved",
+     "tests pass"
+    ],
+    "bf_only_names": [
+     "G..BE frozen hashes unchanged",
+     "BF signature counts match 8/8",
+     "BF ordered boundary 8/8 from CP",
+     "BF SF multiplicity caveat12",
+     "BF unresolved4 remain / no equivalence / no fix"
+    ],
+    "bg_only_names": [
+     "G..BF frozen hashes unchanged",
+     "BG SF duplicates12 traced to6 pairs distinct lines",
+     "BG CP cycles8 wedges29 all supported",
+     "BG no production fix"
+    ],
+    "reconciliation": "Exact common check names = 11 because the frozen-hash invariant is renamed G..BE -> G..BF. Counting that renamed check as baseline-equivalent gives 12 common baseline checks. BF has 5 BF-only names (renamed frozen-hash + 4 stage checks); BG has 4 BG-only names (renamed frozen-hash + 3 stage checks). BF stage checks 4 -> BG stage checks 3: BF signature-count + SF-multiplicity map to BG SF duplicates traced; BF ordered-boundary maps to BG CP cycles; BF unresolved4/no-equivalence/no-fix maps only partially to BG no-production-fix. Net total difference = 1 is stage-check consolidation, not deletion of shared baseline semantics; BH adds explicit unresolved4/no-equivalence invariant."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BH1 production semantics audited: SP/SE/SF/CP/CF/FC sources, multiplicity and directness recorded",
+   "pass": true,
+   "detail": {
+    "SP": {
+     "created": "conversion.js:221-240 X array combines redundant SV segments by PP key; XP=SP",
+     "fields": "ordered vertex pair [p0,p1] from X_map key; no explicit occurrence index except SP array index; duplicate SP pairs count=0"
+    },
+    "SE": {
+     "created": "conversion.js:223-240 XL/SE line ids collected from SL[si] arrays; sorted only, no dedupe",
+     "multiplicity": "line-id list per SP preserves appended line occurrences (sorted); observed SE duplicates 0 in BF"
+    },
+    "EF": {
+     "created": "pipeline.js:22-23 from IO doc type; EF line-id -> face list",
+     "multiplicity": "face list filtered for undefined; original order preserved"
+    },
+    "SF": {
+     "created": "pipeline.js:37-43: for sp i, for ei in SE[i], for f in EF[ei] Fs.push(f); sfMap key=encode_order_pair(SP[i])",
+     "multiplicity": "array Fs preserves duplicates; no set/dedupe; BE/BF set signatures dropped duplicates"
+    },
+    "CP": {
+     "created": "pipeline.js:27 X.V_EV_2_VV_FV(P,SP)[1] -> CP; conversion.js:242-279 builds planar faces by sorted adjacency",
+     "multiplicity": "cell boundary vertex sequence; occurrence identity is (cell,pos) only; no explicit wedge ID/face field"
+    },
+    "CF_FC": {
+     "created": "pipeline.js:29 X.EF_FV_P_SP_SE_CP_SC_2_CF_FC; CF=cell->faces, FC=face->cells",
+     "multiplicity": "membership arrays; FC is face->cell reachability, not CP boundary occurrence identity"
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BH2 12 expanded records, each 2 distinct contributor occurrences, sf indices/face values verified",
+   "pass": true,
+   "detail": {
+    "rows": 12
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BH3 29 raw wedges with unique cell/pos, raw triple, incident SP ids and cycle edge index",
+   "pass": true,
+   "detail": {
+    "n": 29
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BH4 direct structural crosswalk 12/12 SF; A0; only C/D/E occurrence 0; pair counts sum348",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BH/BH4",
+    "sf_records_total": 12,
+    "cp_wedges_total": 29,
+    "pair_level_relation_counts": {
+     "A": 0,
+     "B": 48,
+     "C": 22,
+     "D": 15,
+     "E": 263
+    },
+    "sf_with_direct_structural": 12,
+    "sf_only_indirect_face_cell": 0,
+    "sf_only_shared_context": 0,
+    "sf_unresolved": 0,
+    "direct_reference_A_count": 0,
+    "direct_structural_B_pair_count": 48,
+    "indirect_face_cell_C_pair_count": 22,
+    "shared_context_D_pair_count": 15,
+    "unresolved_E_pair_count": 263,
+    "sf_to_wedge_match_distribution": {
+     "4": 12
+    },
+    "sf_one_to_multiple_wedges": 12,
+    "wedge_match_distribution": {
+     "0": 21,
+     "4": 4,
+     "8": 4
+    },
+    "wedges_with_multiple_sf": 8,
+    "wedges_with_zero_direct_sf": 21,
+    "face_to_wedge_counts": [
+     {
+      "face": 61,
+      "wedge_count": 4
+     },
+     {
+      "face": 46,
+      "wedge_count": 4
+     },
+     {
+      "face": 64,
+      "wedge_count": 4
+     },
+     {
+      "face": 45,
+      "wedge_count": 4
+     },
+     {
+      "face": 58,
+      "wedge_count": 4
+     },
+     {
+      "face": 48,
+      "wedge_count": 4
+     }
+    ],
+    "face_with_multiple_wedges": 6,
+    "cells_with_multiple_direct_sf_for_same_face": 12,
+    "max_same_cell_face_direct_sf": 4,
+    "conclusions": "No A direct production reference (no shared occurrence IDs exist). All 12 duplicate SF records have B direct structural incidence via shared SP id: each matches 4 CP wedges. 0 SF records are only indirect/context/unresolved. Wedges 8 matched (4 with 8 SF, 4 with 4 SF), 21 have no direct duplicate SF; multiple SF per wedge and one SF to multiple wedges both occur. Face-cell CF/FC is not used as direct boundary incidence."
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BH4 multiplicity questions: SF→4 wedges all12; wedges 0:21/4:4/8:4; faces6 each4 wedges; same cell-face multi12 max4",
+   "pass": true,
+   "detail": {
+    "sfMatchDist": {
+     "4": 12
+    },
+    "wedgeMatchDist": {
+     "0": 21,
+     "4": 4,
+     "8": 4
+    },
+    "face": [
+     {
+      "f": 61,
+      "w": 4
+     },
+     {
+      "f": 46,
+      "w": 4
+     },
+     {
+      "f": 64,
+      "w": 4
+     },
+     {
+      "f": 45,
+      "w": 4
+     },
+     {
+      "f": 58,
+      "w": 4
+     },
+     {
+      "f": 48,
+      "w": 4
+     }
+    ],
+    "cellFace": 12
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BH5 per-P crosswalk all8: every raw SF matches2 wedges; direct pairs172; no unmatched",
+   "pass": true,
+   "detail": [
+    {
+     "P": 8712,
+     "identity": 50,
+     "incident_SP_count": 3,
+     "SF_raw_occurrences": 16,
+     "SF_unique_sp_face_pairs": 12,
+     "SF_multiset_set_delta": 4,
+     "CP_wedge_occurrences": 3,
+     "CP_unique_cells": 3,
+     "SF_CP_direct_crosswalk_pairs": 32,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 16
+     },
+     "wedges_with_multiple_SF": 3,
+     "max_wedge_SF_matches": 14,
+     "min_wedge_SF_matches": 4
+    },
+    {
+     "P": 8711,
+     "identity": 682,
+     "incident_SP_count": 7,
+     "SF_raw_occurrences": 24,
+     "SF_unique_sp_face_pairs": 20,
+     "SF_multiset_set_delta": 4,
+     "CP_wedge_occurrences": 7,
+     "CP_unique_cells": 7,
+     "SF_CP_direct_crosswalk_pairs": 48,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 24
+     },
+     "wedges_with_multiple_SF": 7,
+     "max_wedge_SF_matches": 14,
+     "min_wedge_SF_matches": 4
+    },
+    {
+     "P": 1959,
+     "identity": 602,
+     "incident_SP_count": 3,
+     "SF_raw_occurrences": 6,
+     "SF_unique_sp_face_pairs": 6,
+     "SF_multiset_set_delta": 0,
+     "CP_wedge_occurrences": 3,
+     "CP_unique_cells": 3,
+     "SF_CP_direct_crosswalk_pairs": 12,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 6
+     },
+     "wedges_with_multiple_SF": 3,
+     "max_wedge_SF_matches": 5,
+     "min_wedge_SF_matches": 3
+    },
+    {
+     "P": 6372,
+     "identity": 427,
+     "incident_SP_count": 4,
+     "SF_raw_occurrences": 8,
+     "SF_unique_sp_face_pairs": 8,
+     "SF_multiset_set_delta": 0,
+     "CP_wedge_occurrences": 4,
+     "CP_unique_cells": 4,
+     "SF_CP_direct_crosswalk_pairs": 16,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 8
+     },
+     "wedges_with_multiple_SF": 4,
+     "max_wedge_SF_matches": 4,
+     "min_wedge_SF_matches": 4
+    },
+    {
+     "P": 11182,
+     "identity": 62,
+     "incident_SP_count": 2,
+     "SF_raw_occurrences": 8,
+     "SF_unique_sp_face_pairs": 6,
+     "SF_multiset_set_delta": 2,
+     "CP_wedge_occurrences": 2,
+     "CP_unique_cells": 2,
+     "SF_CP_direct_crosswalk_pairs": 16,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 8
+     },
+     "wedges_with_multiple_SF": 2,
+     "max_wedge_SF_matches": 8,
+     "min_wedge_SF_matches": 8
+    },
+    {
+     "P": 11181,
+     "identity": 7628,
+     "incident_SP_count": 3,
+     "SF_raw_occurrences": 12,
+     "SF_unique_sp_face_pairs": 10,
+     "SF_multiset_set_delta": 2,
+     "CP_wedge_occurrences": 3,
+     "CP_unique_cells": 3,
+     "SF_CP_direct_crosswalk_pairs": 24,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 12
+     },
+     "wedges_with_multiple_SF": 3,
+     "max_wedge_SF_matches": 10,
+     "min_wedge_SF_matches": 6
+    },
+    {
+     "P": 11308,
+     "identity": 3836,
+     "incident_SP_count": 3,
+     "SF_raw_occurrences": 4,
+     "SF_unique_sp_face_pairs": 4,
+     "SF_multiset_set_delta": 0,
+     "CP_wedge_occurrences": 3,
+     "CP_unique_cells": 3,
+     "SF_CP_direct_crosswalk_pairs": 8,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 4
+     },
+     "wedges_with_multiple_SF": 3,
+     "max_wedge_SF_matches": 3,
+     "min_wedge_SF_matches": 2
+    },
+    {
+     "P": 11165,
+     "identity": 97,
+     "incident_SP_count": 4,
+     "SF_raw_occurrences": 8,
+     "SF_unique_sp_face_pairs": 8,
+     "SF_multiset_set_delta": 0,
+     "CP_wedge_occurrences": 4,
+     "CP_unique_cells": 4,
+     "SF_CP_direct_crosswalk_pairs": 16,
+     "SF_CP_indirect_crosswalk_pairs": 0,
+     "unmatched_SF_occurrences": 0,
+     "occurrence_wedge_match_distribution": {
+      "2": 8
+     },
+     "wedges_with_multiple_SF": 4,
+     "max_wedge_SF_matches": 4,
+     "min_wedge_SF_matches": 4
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "BH6 unresolved4 remain; all topology equivalence unresolved; special comp1/comp4 shared SP but distinct cycles",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "coherence_class": "MIXED_PROVENANCE_CLUSTERS",
+     "p_identities": [
+      {
+       "id": 62,
+       "P": 11182
+      },
+      {
+       "id": 7628,
+       "P": 11181
+      }
+     ],
+     "evidence_summary": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence"
+    },
+    {
+     "component": 3,
+     "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "p_identities": [
+      {
+       "id": 427,
+       "P": 6372
+      }
+     ],
+     "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+    },
+    {
+     "component": 4,
+     "coherence_class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+     "p_identities": [
+      {
+       "id": 50,
+       "P": 8712
+      },
+      {
+       "id": 682,
+       "P": 8711
+      }
+     ],
+     "evidence_summary": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "shared SP direct structural crosswalk; ordered cycles distinct; no topology equivalence"
+    },
+    {
+     "component": 9,
+     "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "p_identities": [
+      {
+       "id": 97,
+       "P": 11165
+      }
+     ],
+     "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+    },
+    {
+     "component": 2,
+     "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_identities": [],
+     "evidence_summary": "no P boundary signature on either side",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "no P boundary signature on either side"
+    },
+    {
+     "component": 5,
+     "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_identities": [
+      {
+       "id": 602,
+       "P": 1959
+      }
+     ],
+     "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+    },
+    {
+     "component": 6,
+     "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_identities": [
+      {
+       "id": 3836,
+       "P": 11308
+      }
+     ],
+     "evidence_summary": "single-side P boundary only; second identity no P boundary signature",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "single-side P boundary only; second identity no P boundary signature"
+    },
+    {
+     "component": 7,
+     "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_identities": [],
+     "evidence_summary": "no P boundary signature on either side",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "no P boundary signature on either side"
+    },
+    {
+     "component": 8,
+     "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_identities": [],
+     "evidence_summary": "no P boundary signature on either side",
+     "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+     "direct_crosswalk_evidence": "no P boundary signature on either side"
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "BH7 validation all checks including negative fixtures pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G10",
+   "criterion": "BH8 regression + G..BG frozen unchanged; explicit invariant reconciliation check present; no production change",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "phase": "M6-59-AT/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 9 NEW_VERTEX interventions no P/SP/SE change",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 all alt prechecks NEW_VERTEX",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 line endpoint return consumed audited",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 line endpoint 1127 merges 0 alternative equivalents",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 line endpoint 7889 valid alt trees all same survivor",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 line endpoint no target/new category changes",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 streams separate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no downstream independent recompute claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no production corruption claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-AS frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 P/SP/SE lengths 11333/22489/22489",
+   "pass": true,
+   "detail": {
+    "P": 11333,
+    "SP": 22489,
+    "SE": 22489
+   }
+  },
+  {
+   "name": "P18 line endpoints 1630 = 2*815",
+   "pass": true,
+   "detail": 1630
+  },
+  {
+   "name": "P19 status no fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 8 events list explicit",
+   "pass": true,
+   "detail": [
+    6728,
+    6769,
+    8535,
+    10547,
+    12921,
+    16896,
+    17750,
+    17912
+   ]
+  }
+ ]
+}

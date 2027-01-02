@@ -1,0 +1,141 @@
+{
+ "phase": "M6-59-AN/invariants",
+ "total": 19,
+ "passed": 19,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AM frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 572,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AN1 174/175 shared EV vertex91 collinear same faces",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AN1 i175 outside segment t>1 / i174 inside / point dist2.25e-11",
+   "pass": true,
+   "detail": {
+    "t175": 1.0464722382882101,
+    "t174": 0.1394167148646835,
+    "dist": 2.24996563280965e-11
+   }
+  },
+  {
+   "name": "AN2 raw events 7 split 175→P11006 / 174→P11007",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "AN2 P11006/P11007 incident lines 174,214; line175 still 16 SP; overlap21669",
+   "pass": true,
+   "detail": {
+    "lines": [
+     [
+      174,
+      214
+     ],
+     [
+      174,
+      214
+     ]
+    ],
+    "l175": 16,
+    "overlap": 21669
+   }
+  },
+  {
+   "name": "AN3 cause is collinear consecutive sweep token mismatch, no alias map",
+   "pass": true,
+   "detail": "collinear_consecutive_original_edges_plus_infinite_line_on_line_sweep_token_mismatch"
+  },
+  {
+   "name": "AN4 incidence semantics proven no identity loss",
+   "pass": true,
+   "detail": "incidence_semantics_proven_no_alias_map"
+  },
+  {
+   "name": "AN5 survivor unresolved fail-closed",
+   "pass": true,
+   "detail": [
+    "why raw 175/214 occurrences split across canonical vertices 11261/11503 while 174/214 merges into 11503 (sweep epsilon/numerical occurrence issue; AM multi-P mapping unresolved)",
+    "survivor selection among P11006/P11007 remains unresolved",
+    "intersection event identity vs production P identity semantic bridge still partial",
+    "multi-P topological equivalence unproven"
+   ]
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20"
+   }
+  }
+ ]
+}

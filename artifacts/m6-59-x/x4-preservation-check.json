@@ -1,0 +1,28 @@
+{
+ "phase": "M6-59-X/X4",
+ "source_structure_unchanged": true,
+ "candidate_conflicts_remaining": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "consistent_faces": 301,
+ "consistent_face_violations": {
+  "edges": 22448,
+  "violating_edges": 0,
+  "violating_face_edges": 0
+ },
+ "preserved_149": 149,
+ "preserved_149_total": 149,
+ "r4_real_overlap": 20,
+ "r4_real_preserved": 20,
+ "r4_noise": 8,
+ "new_true_miss": 0,
+ "false_positive_mapping": 0,
+ "production_unchanged": true
+}

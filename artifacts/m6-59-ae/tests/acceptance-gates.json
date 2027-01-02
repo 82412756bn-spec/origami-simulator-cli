@@ -1,0 +1,372 @@
+{
+ "phase": "M6-59-AE",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "POINT_COMP_AVL_ORDER_SENSITIVITY_CONFIRMED",
+  "ACTUAL_CASE_RAW_NON_TRANSITIVE_TRIPLES_PRESENT",
+  "MISSING_CELL_IDENTITY_AND_CAUSE_PROVEN",
+  "RELATIVE_AREA_CELL_RECOVERY_EXACT",
+  "CALIBRATED_V2_PRODUCTION_STRUCTURE_EXACT",
+  "TOPOLOGY_BOUNDARY_UNRESOLVED_FAIL_CLOSED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AE1 point_comp non-transitivity formal counterexample",
+   "pass": true,
+   "detail": {
+    "points": {
+     "A": [
+      0,
+      0
+     ],
+     "B": [
+      2.7716114524150127e-8,
+      0
+     ],
+     "C": [
+      5.5432229048300254e-8,
+      0
+     ]
+    },
+    "eps": 3.079568280461125e-8,
+    "point_comp_AB": 0,
+    "point_comp_BC": 0,
+    "point_comp_AC": -1,
+    "transitivity_violated": true
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AE1 production AVL insertion-order sensitivity demonstrated",
+   "pass": true,
+   "detail": {
+    "A": {
+     "id": "A",
+     "c": [
+      0,
+      0
+     ]
+    },
+    "B": {
+     "id": "B",
+     "c": [
+      2.7716114524150127e-8,
+      0
+     ]
+    },
+    "C": {
+     "id": "C",
+     "c": [
+      5.5432229048300254e-8,
+      0
+     ]
+    },
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "order_A_B_C": {
+     "final_size": 2,
+     "final_items": [
+      "A",
+      "C"
+     ],
+     "steps": [
+      {
+       "insert": "A",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "B",
+       "merged_into": "A",
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": null,
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      }
+     ]
+    },
+    "order_B_A_C": {
+     "final_size": 1,
+     "final_items": [
+      "B"
+     ],
+     "steps": [
+      {
+       "insert": "B",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      },
+      {
+       "insert": "A",
+       "merged_into": "B",
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": "B",
+       "size": 1,
+       "iter": [
+        "B"
+       ]
+      }
+     ]
+    },
+    "order_A_C_B": {
+     "final_size": 2,
+     "final_items": [
+      "A",
+      "C"
+     ],
+     "steps": [
+      {
+       "insert": "A",
+       "merged_into": null,
+       "size": 1,
+       "iter": [
+        "A"
+       ]
+      },
+      {
+       "insert": "C",
+       "merged_into": null,
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      },
+      {
+       "insert": "B",
+       "merged_into": "A",
+       "size": 2,
+       "iter": [
+        "A",
+        "C"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AE1 actual data: final P triples 0, raw candidate triples >0",
+   "pass": true,
+   "detail": {
+    "final": {
+     "point_count": 11333,
+     "pair_count": 0,
+     "non_transitive_triple_count": 0,
+     "samples": []
+    },
+    "raw": {
+     "pairs": 46318,
+     "triples": 75193
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AE2 missing cell identity/boundary/source proven",
+   "pass": true,
+   "detail": {
+    "cell_index": 11156,
+    "vertex_key": "1260,1261,1262",
+    "vertices": [
+     1260,
+     1261,
+     1262
+    ],
+    "coordinates": [
+     [
+      8661.342571597232,
+      8658.536375751428
+     ],
+     [
+      8661.34258500835,
+      8658.536383556058
+     ],
+     [
+      8661.342582945164,
+      8658.536387132348
+     ]
+    ],
+    "production_cell_area_absolute_formula": 0,
+    "relative_area_formula": 3.2032219286010686e-11,
+    "absolute_area_formula": 0,
+    "boundary_segments": [
+     {
+      "from": 1260,
+      "to": 1261,
+      "sp_index": 2562,
+      "seg": [
+       1260,
+       1261
+      ],
+      "SE_lines": [
+       252
+      ],
+      "SF_map": [
+       89,
+       102
+      ],
+      "EF_by_line": [
+       {
+        "line": 252,
+        "EF": [
+         89,
+         102
+        ]
+       }
+      ]
+     },
+     {
+      "from": 1261,
+      "to": 1262,
+      "sp_index": 2565,
+      "seg": [
+       1261,
+       1262
+      ],
+      "SE_lines": [
+       1
+      ],
+      "SF_map": [
+       1
+      ],
+      "EF_by_line": [
+       {
+        "line": 1,
+        "EF": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "from": 1262,
+      "to": 1260,
+      "sp_index": 2563,
+      "seg": [
+       1260,
+       1262
+      ],
+      "SE_lines": [
+       132
+      ],
+      "SF_map": [
+       104,
+       73
+      ],
+      "EF_by_line": [
+       {
+        "line": 132,
+        "EF": [
+         104,
+         73
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AE2 absolute-area cancellation cause proven",
+   "pass": true,
+   "detail": {
+    "relArea": 3.2032219286010686e-11,
+    "absArea": 0
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AE3 relative-area recovery yields 11157 cells exact match",
+   "pass": true,
+   "detail": {
+    "count": 11157,
+    "missing": [],
+    "extra": 0
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AE4 calibrated v2 incidence all exact (including cell adjacency)",
+   "pass": true,
+   "detail": {
+    "sp_se_structure": "exact_match",
+    "sf_union": "exact_match",
+    "cell_adjacency": "exact_match",
+    "face_boundary_signature": "exact_match"
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "AE4 topology conflicts unchanged 8/consistent 301; topo contradiction not claimed",
+   "pass": true,
+   "detail": {
+    "conflicts": [
+     1,
+     45,
+     46,
+     48,
+     58,
+     61,
+     64,
+     104
+    ],
+    "consistent": 301,
+    "topo": 0
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "AE5 regression + G..AD frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "p3Counts": {
+     "reject": 12534,
+     "review_required": 9198,
+     "quarantine": 72837,
+     "defer": 2
+    }
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "20/20",
+    "property": "20/20",
+    "invariants": "20/20"
+   }
+  }
+ ]
+}

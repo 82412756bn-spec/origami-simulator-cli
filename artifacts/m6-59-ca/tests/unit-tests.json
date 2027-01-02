@@ -1,0 +1,172 @@
+{
+ "phase": "M6-59-CA/unit",
+ "total": 20,
+ "passed": 20,
+ "tests": [
+  {
+   "name": "U1 CA0 boundary inventory 7 rows/status labels",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U2 CA2 base integrity/trust split",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 CA2 trust models 5 and fixtures 12 pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U4 CA2 A02 integrity valid signature invalid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 CA3 field specs 14 + independence",
+   "pass": true,
+   "detail": {
+    "rejected_not_in_accepted_ledger": true,
+    "rejected_not_active_decision_set": true,
+    "rejected_does_not_change_v21_policy_gate": true,
+    "rejected_does_not_trigger_supersede": true,
+    "rejected_does_not_recover_stale_dependents": true,
+    "rejected_cannot_disguise_as_accepted": true,
+    "missing_or_corrupt_rejected_history_not_claimed_complete": true
+   }
+  },
+  {
+   "name": "U6 CA3 10 lifecycle scenarios pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U7 CA3 recommendation R1 only candidate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 CA4 18 external scenarios pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U9 CA4 summary statuses",
+   "pass": true,
+   "detail": {
+    "total": 18,
+    "passed": 18,
+    "accepted": 1,
+    "quarantined": 4,
+    "rejected": 13,
+    "chain_valid_but_not_trusted_or_quarantined": 12
+   }
+  },
+  {
+   "name": "U10 CA5 fault rows 36 all pass",
+   "pass": true,
+   "detail": {
+    "total_rows": 37,
+    "fault_rows": 36,
+    "pre_commit_fault_rows": 27,
+    "post_commit_fault_rows": 9,
+    "pre_restart_recovery_required_count": 9,
+    "not_committed_count": 27,
+    "committed_after_restart_count": 9,
+    "corrupt_count": 0,
+    "half_commit_reported_as_success_count": 0,
+    "stage6_write_interrupt_temp_exists": true,
+    "no_undetected_half_commit": true,
+    "all_fault_rows_pass": true
+   }
+  },
+  {
+   "name": "U11 CA5 stage6 temp interrupt and post-rename recovery",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 CA6 5 lineage cases all verifiable/not complete",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "U13 CA6 tail/middle counts and reintro rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 CA7 16 rows pass and real gates closed",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U15 CA8 30 fixtures category counts",
+   "pass": true,
+   "detail": {
+    "authenticity_trust": 10,
+    "rejected_decision": 6,
+    "external_import_replay": 6,
+    "crash_atomicity": 5,
+    "recovery_lineage": 3
+   }
+  },
+  {
+   "name": "U16 CA8 determinism 100 identical",
+   "pass": true,
+   "detail": {
+    "F-A02": true,
+    "F-R01": true,
+    "F-E02": true,
+    "F-X10": true,
+    "F-L01": true
+   }
+  },
+  {
+   "name": "U17 CA8 environment NOT_TESTED separated",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U18 CA9 all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U19 CA10 freeze/baseline",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenChanges": [],
+    "core": 132437,
+    "pending": 72,
+    "quar": 68908,
+    "preserved149": 149,
+    "r4Preserved": 20
+   }
+  },
+  {
+   "name": "U20 BU untouched/no owner decision/no fix",
+   "pass": true,
+   "detail": {
+    "accepted_entries": 0,
+    "pending_decisions": 11,
+    "ledger_empty": true,
+    "real_owner_decisions_written": 0,
+    "production_fixes_approved": 0
+   }
+  }
+ ]
+}

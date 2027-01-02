@@ -1,0 +1,28 @@
+{
+ "phase": "M6-59-AD/AD3",
+ "differential_summary": {
+  "production_sp": 22489,
+  "independent_geometric_segments": 22489,
+  "common_sp_keys": 22489,
+  "missing_from_independent": 0,
+  "extra_in_independent": 0,
+  "production_se_total": 22560,
+  "independent_leaf_segments": 22560,
+  "independent_cells": 11156,
+  "production_cells": 11157,
+  "common_cell_vertex_keys": 11156,
+  "cell_boundary_mismatches": 0
+ },
+ "missing_production_sp": 0,
+ "extra_independent_segments": 0,
+ "cell_mismatch_events": 0,
+ "root_cause_counts": {},
+ "all_ab_differential_eliminated": true,
+ "comparison_to_AB": {
+  "AB_missing": 24,
+  "AB_extra": 4,
+  "AB_cell_mismatch": 2,
+  "AB_leaf_diff": -40
+ },
+ "conclusion": "Production-semantics calibration eliminates the AB 24 missing / 4 extra / 2 cell mismatches: calibrated arrangement has 0 differential segment events and 0 cell mismatches."
+}

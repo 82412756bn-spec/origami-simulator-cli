@@ -1,0 +1,279 @@
+{
+ "phase": "M6-59-CC/CC3",
+ "handoff_count": 5,
+ "decisions": [
+  {
+   "decision_id": "GOV-R1-CONTRACT",
+   "decision_question": "R1 rejected-decision log contract approval",
+   "conflicting_requirements": [
+    "RB-01",
+    "RB-02",
+    "RB-04",
+    "RB-05"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CA3 R1 candidate",
+    "CB3 field/lifecycle contract candidate",
+    "CB3 approval checklist"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RB-01",
+     "blocked_gate": [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY"
+     ]
+    },
+    {
+     "requirement_id": "RB-02",
+     "blocked_gate": [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY"
+     ]
+    },
+    {
+     "requirement_id": "RB-04",
+     "blocked_gate": [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY"
+     ]
+    },
+    {
+     "requirement_id": "RB-05",
+     "blocked_gate": [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_GOVERNANCE_APPROVAL",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "GOV-AUTHZ-POLICY",
+   "decision_question": "Authorization roles and separation of duties",
+   "conflicting_requirements": [
+    "RE-01",
+    "RE-02",
+    "RE-03"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CA2 authority separation boundaries",
+    "CB4 authorization interface",
+    "CB1 RE requirements"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RE-01",
+     "blocked_gate": [
+      "GATE_AUTHORIZATION_READY"
+     ]
+    },
+    {
+     "requirement_id": "RE-02",
+     "blocked_gate": [
+      "GATE_AUTHORIZATION_READY"
+     ]
+    },
+    {
+     "requirement_id": "RE-03",
+     "blocked_gate": [
+      "GATE_AUTHORIZATION_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_GOVERNANCE_APPROVAL",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "GOV-IMPORT-TRUST",
+   "decision_question": "External import trust and disposition policy",
+   "conflicting_requirements": [
+    "RF-02",
+    "RF-04",
+    "RF-06"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CA4 external history audit",
+    "CB5 trust contract",
+    "CB5 disposition matrix"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RF-02",
+     "blocked_gate": [
+      "GATE_EXTERNAL_IMPORT_TRUST_READY"
+     ]
+    },
+    {
+     "requirement_id": "RF-04",
+     "blocked_gate": [
+      "GATE_EXTERNAL_IMPORT_TRUST_READY"
+     ]
+    },
+    {
+     "requirement_id": "RF-06",
+     "blocked_gate": [
+      "GATE_EXTERNAL_IMPORT_TRUST_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_GOVERNANCE_APPROVAL",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "GOV-RECOVERY-AUTH",
+   "decision_question": "Recovery operator authorization",
+   "conflicting_requirements": [
+    "RG-05"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CA5/CA6 recovery evidence",
+    "CB6 persistence/recovery test plan"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RG-05",
+     "blocked_gate": [
+      "GATE_RECOVERY_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_GOVERNANCE_APPROVAL",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  },
+  {
+   "decision_id": "GOV-SCHEMA-PUBLISH",
+   "decision_question": "Governance schema publication authority",
+   "conflicting_requirements": [
+    "RA-06",
+    "RB-02"
+   ],
+   "candidate_options": [
+    "APPROVE_CANDIDATE_AS_SPECIFIED",
+    "APPROVE_WITH_EXPLICIT_CONDITIONS",
+    "REJECT_AND_REQUEST_REWORK"
+   ],
+   "evidence_available": [
+    "CB3 schema candidate",
+    "CB5/CB6 candidate contracts",
+    "CB7 dependency graph"
+   ],
+   "evidence_missing": [
+    "formal owner decision record",
+    "approval reference",
+    "approved policy version/effective date",
+    "conflict and dependency signoff"
+   ],
+   "downstream_impact": [
+    {
+     "requirement_id": "RA-06",
+     "blocked_gate": [
+      "GATE_POLICY_SEMANTICS_READY"
+     ]
+    },
+    {
+     "requirement_id": "RB-02",
+     "blocked_gate": [
+      "GATE_REJECTED_AUDIT_CONTRACT_READY"
+     ]
+    }
+   ],
+   "dependent_decisions": [
+    "GOV-R1-CONTRACT",
+    "GOV-AUTHZ-POLICY"
+   ],
+   "required_approval_role": "GOVERNANCE_OWNER",
+   "approval_evidence": [
+    "signed/attested owner decision record",
+    "rationale/scope/policy version/effective date",
+    "approval reference",
+    "supersession/version reference"
+   ],
+   "decision_status": "PENDING_GOVERNANCE_APPROVAL",
+   "engineering_recommendation_not_policy_default": true,
+   "no_option_selected_by_engineering": true
+  }
+ ],
+ "all_status_pending": true
+}

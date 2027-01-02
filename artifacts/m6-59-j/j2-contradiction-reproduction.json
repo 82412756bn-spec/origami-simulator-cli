@@ -1,0 +1,1196 @@
+{
+ "phase": "M6-59-J/J2-repro",
+ "cases": {
+  "Curved_curvedcrease2.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 16,
+   "core_items": [
+    {
+     "uid": "c113",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      32,
+      13,
+      7,
+      7
+     ]
+    },
+    {
+     "uid": "c114",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      32,
+      13,
+      4,
+      4
+     ]
+    },
+    {
+     "uid": "c218",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c219",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      17,
+      17
+     ]
+    },
+    {
+     "uid": "c220",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      9,
+      14,
+      16,
+      16
+     ]
+    },
+    {
+     "uid": "c225",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      13,
+      14,
+      17
+     ]
+    },
+    {
+     "uid": "c230",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      4,
+      9,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c233",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      4,
+      9,
+      32,
+      32
+     ]
+    },
+    {
+     "uid": "c281",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      17,
+      16,
+      9,
+      9
+     ]
+    },
+    {
+     "uid": "c283",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      17,
+      16,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c300",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      16,
+      12,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c301",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      16,
+      12,
+      14,
+      14
+     ]
+    },
+    {
+     "uid": "c317",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      12,
+      10,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c333",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      10,
+      7,
+      13,
+      13
+     ]
+    },
+    {
+     "uid": "c336",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      10,
+      7,
+      32,
+      32
+     ]
+    },
+    {
+     "uid": "c337",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      9,
+      10,
+      32
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  },
+  "Curved_shell6.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 72,
+   "core_items": [
+    {
+     "uid": "c82",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c85",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      109,
+      109
+     ]
+    },
+    {
+     "uid": "c89",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      118,
+      118
+     ]
+    },
+    {
+     "uid": "c91",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      512,
+      497,
+      123,
+      123
+     ]
+    },
+    {
+     "uid": "c92",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      503,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c100",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      503,
+      470,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c102",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      88,
+      88
+     ]
+    },
+    {
+     "uid": "c103",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c106",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      127,
+      121,
+      83,
+      83
+     ]
+    },
+    {
+     "uid": "c113",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      470,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c114",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      470,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c123",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      477,
+      88,
+      88
+     ]
+    },
+    {
+     "uid": "c129",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      477,
+      439,
+      101,
+      101
+     ]
+    },
+    {
+     "uid": "c134",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      120,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c141",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      121,
+      120,
+      298,
+      298
+     ]
+    },
+    {
+     "uid": "c142",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      470,
+      439,
+      101,
+      101
+     ]
+    },
+    {
+     "uid": "c163",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      120,
+      112,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c168",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      120,
+      112,
+      298,
+      298
+     ]
+    },
+    {
+     "uid": "c193",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      112,
+      107,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c195",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      112,
+      107,
+      298,
+      298
+     ]
+    },
+    {
+     "uid": "c643",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      533,
+      136,
+      414
+     ]
+    },
+    {
+     "uid": "c645",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      136,
+      128,
+      533,
+      533
+     ]
+    },
+    {
+     "uid": "c648",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      136,
+      128,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c664",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      533,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c665",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      497,
+      533,
+      123,
+      123
+     ]
+    },
+    {
+     "uid": "c667",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      533,
+      547,
+      123,
+      123
+     ]
+    },
+    {
+     "uid": "c670",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      533,
+      547,
+      128,
+      128
+     ]
+    },
+    {
+     "uid": "c682",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      128,
+      123,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c683",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      128,
+      123,
+      547,
+      547
+     ]
+    },
+    {
+     "uid": "c722",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      123,
+      118,
+      512,
+      512
+     ]
+    },
+    {
+     "uid": "c723",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      123,
+      118,
+      366,
+      366
+     ]
+    },
+    {
+     "uid": "c757",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      118,
+      109,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c758",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      118,
+      109,
+      497,
+      497
+     ]
+    },
+    {
+     "uid": "c809",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      109,
+      108,
+      378,
+      378
+     ]
+    },
+    {
+     "uid": "c811",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      109,
+      108,
+      512,
+      512
+     ]
+    },
+    {
+     "uid": "c848",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      108,
+      101,
+      470,
+      470
+     ]
+    },
+    {
+     "uid": "c850",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      108,
+      101,
+      414,
+      414
+     ]
+    },
+    {
+     "uid": "c895",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      101,
+      93,
+      477,
+      477
+     ]
+    },
+    {
+     "uid": "c899",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      101,
+      93,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c941",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      93,
+      88,
+      477,
+      477
+     ]
+    },
+    {
+     "uid": "c948",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      93,
+      88,
+      377,
+      377
+     ]
+    },
+    {
+     "uid": "c966",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      378,
+      366,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c968",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      378,
+      366,
+      109,
+      109
+     ]
+    },
+    {
+     "uid": "c1015",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      88,
+      83,
+      127,
+      127
+     ]
+    },
+    {
+     "uid": "c1016",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      88,
+      83,
+      366,
+      366
+     ]
+    },
+    {
+     "uid": "c1022",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      83,
+      83
+     ]
+    },
+    {
+     "uid": "c1025",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      88,
+      88
+     ]
+    },
+    {
+     "uid": "c1030",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c1032",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      109,
+      109
+     ]
+    },
+    {
+     "uid": "c1033",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      118,
+      118
+     ]
+    },
+    {
+     "uid": "c1035",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      366,
+      377,
+      123,
+      123
+     ]
+    },
+    {
+     "uid": "c1074",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      83,
+      74,
+      377,
+      377
+     ]
+    },
+    {
+     "uid": "c1077",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      83,
+      74,
+      121,
+      121
+     ]
+    },
+    {
+     "uid": "c1081",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      74,
+      74
+     ]
+    },
+    {
+     "uid": "c1088",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      93,
+      93
+     ]
+    },
+    {
+     "uid": "c1092",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c1093",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      109,
+      109
+     ]
+    },
+    {
+     "uid": "c1094",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      118,
+      118
+     ]
+    },
+    {
+     "uid": "c1095",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      377,
+      402,
+      123,
+      123
+     ]
+    },
+    {
+     "uid": "c1104",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      74,
+      298,
+      121
+     ]
+    },
+    {
+     "uid": "c1107",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      414,
+      298,
+      107,
+      107
+     ]
+    },
+    {
+     "uid": "c1108",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      414,
+      298,
+      71,
+      71
+     ]
+    },
+    {
+     "uid": "c1133",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      74,
+      71,
+      402,
+      402
+     ]
+    },
+    {
+     "uid": "c1136",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      74,
+      71,
+      298,
+      298
+     ]
+    },
+    {
+     "uid": "c1139",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      71,
+      71
+     ]
+    },
+    {
+     "uid": "c1149",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      101,
+      101
+     ]
+    },
+    {
+     "uid": "c1150",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      470,
+      470
+     ]
+    },
+    {
+     "uid": "c1151",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      108,
+      108
+     ]
+    },
+    {
+     "uid": "c1153",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      109,
+      109
+     ]
+    },
+    {
+     "uid": "c1154",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      118,
+      118
+     ]
+    },
+    {
+     "uid": "c1155",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      533,
+      533
+     ]
+    },
+    {
+     "uid": "c1158",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 2,
+     "F": [
+      402,
+      414,
+      136,
+      136
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 1,
+   "core_items": [
+    {
+     "uid": "c9",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      38,
+      79,
+      105
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  },
+  "Origami_flat_crane.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 2,
+   "core_items": [
+    {
+     "uid": "c704",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      40,
+      11,
+      8
+     ]
+    },
+    {
+     "uid": "c1085",
+     "kind": "constraint",
+     "source": "ExE",
+     "type": 0,
+     "F": [
+      8,
+      34,
+      40,
+      11
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  },
+  "Polygami_polygamiCross.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 2,
+   "core_items": [
+    {
+     "uid": "c1184",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      13,
+      17,
+      38
+     ]
+    },
+    {
+     "uid": "c2155",
+     "kind": "constraint",
+     "source": "ExE",
+     "type": 1,
+     "F": [
+      38,
+      17,
+      13
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "repeat_same_status": true,
+   "repeat_same_conflict": true,
+   "constraint_order_shuffle_still_contradiction": true,
+   "variable_order_reverse_still_contradiction": true,
+   "variable_order_shuffle_still_contradiction": true,
+   "minimal_core_verified": true,
+   "core_size": 1,
+   "core_items": [
+    {
+     "uid": "c923",
+     "kind": "constraint",
+     "source": "ExF",
+     "type": 1,
+     "F": [
+      0,
+      115,
+      108
+     ]
+    }
+   ],
+   "core_necessity_verified": true
+  }
+ }
+}

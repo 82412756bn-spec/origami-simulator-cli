@@ -1,0 +1,110 @@
+{
+ "phase": "M6-59-AQ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 86 decisions all path-dependent via off-path competing z",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 fixed-order terminal survivor 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 path length range",
+   "pass": true,
+   "detail": {
+    "min": 3,
+    "max": 10
+   }
+  },
+  {
+   "name": "P4 33/86 reach final P; 5 unique",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 downstream SP/SE/SF/faces/cells",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 per-P mapping exists for 5 P",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 AO 7 events separate population",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 AO P11006/P11007 distinct SP same faces/cells",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 propagation layers L0-L5 explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no semantic output corruption claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 cell level caveat explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 G-AP frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 cell exposure via FC denominator explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 AO union SF count 12",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

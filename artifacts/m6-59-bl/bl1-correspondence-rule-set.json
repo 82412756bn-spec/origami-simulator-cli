@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-BL/BL1",
+ "rule_set_id": "FULL_BOUNDARY_CORRESPONDENCE_RULESET_V1",
+ "scope": "Only the correspondence rules defined in BK/BJ; not a claim about arbitrary geometric homeomorphisms or all possible topology.",
+ "necessary_conditions": [
+  "R0 both identities have P boundary signatures",
+  "R1 both ordered local cycles exist",
+  "R2 cycle lengths equal",
+  "R3 ordered cycle equal up to cyclic rotation (orientation-preserving) or explicitly orientation-reversing diagnostic",
+  "R4 incident SP sets equal",
+  "R5 cycle adjacency maps every incident edge/vertex bijectively and continuously (no missing/gap)",
+  "R6 boundary element provenance mapping at mapped wedge/cell positions is compatible"
+ ],
+ "obstruction_sufficient": "Violation of any necessary condition R2/R3/R4/R5 is a machine-verifiable obstruction to full boundary correspondence under this rule set.",
+ "boundary": "Absence of a certificate under rules V1 would not establish equivalence; failure of rules V1 does not rule out mappings outside this rule set."
+}

@@ -1,0 +1,138 @@
+{
+ "phase": "A1E-U02-REASSESSMENT",
+ "status": "READ_ONLY_CROSS_AUDIT_MATRIX",
+ "rows": [
+  {
+   "id": "X-01",
+   "question": "Primary artifact verifiable definition",
+   "source_evidence": "U07 artifact-role-inventory.json",
+   "finding": "formally_approved_primary_artifact_count=0; unverified primary candidates=8; no approved per-command artifact contract",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "partial + null error localized diagnostic cannot be confirmed without primary/optional artifact semantics"
+  },
+  {
+   "id": "X-02",
+   "question": "Optional sub-operation verifiable definition",
+   "source_evidence": "U07 command-business-inventory.json / partial-completion-matrix.json",
+   "finding": "49 commands: audited 8, unaudited 41; verified_partial_business_path_count=0; candidate source paths=deliver,pipeline",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "cannot distinguish optional local failure from primary sub-operation failure"
+  },
+  {
+   "id": "X-03",
+   "question": "Per-command partial is business-defined and operational",
+   "source_evidence": "U07 candidate-rule-comparison.json/internal-engineering-assessment.md",
+   "finding": "PER_COMMAND_PARTIAL_BUSINESS_RULES=PLAUSIBLE_BUT_NOT_PROVEN; no command has verified partial business path",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "DESIGN_ONLY",
+   "blocking_for_u02": "partial branch condition remains unverified"
+  },
+  {
+   "id": "X-04",
+   "question": "Primary sub-operation failure operational boundary",
+   "source_evidence": "U07 partial-completion/propagation + U02 diagnostic-semantics-matrix",
+   "finding": "localized_vs_primary_suboperation_boundary_defined=false; pipeline videoError loss; no primary sub-op declaration",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "partial + non-null error primary-failure branch cannot be operationalized"
+  },
+  {
+   "id": "X-05",
+   "question": "operation_status=partial normative semantics",
+   "source_evidence": "U01 original-enum-inventory/enum-completeness-audit",
+   "finding": "fully_defined_enum_dimensions=0; fully_defined_enum_values=0; partial depends U07/U02; enum_completeness_approved=false",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "DESIGN_ONLY",
+   "blocking_for_u02": "U02 cannot rely on a frozen operation_status enum/placement"
+  },
+  {
+   "id": "X-06",
+   "question": "partial/ok/failed exclusivity and status placement",
+   "source_evidence": "U01 enum matrix/placement",
+   "finding": "matrix structurally complete 63, but top-level placement only preliminary tendency (adopted=false); operation partial semantics not closed",
+   "closure_status": "PARTIAL_STRUCTURAL_ONLY",
+   "evidence_status": "DESIGN_ONLY",
+   "blocking_for_u02": "matrix structure is not semantic approval"
+  },
+  {
+   "id": "X-07",
+   "question": "warning vs error structured distinction",
+   "source_evidence": "U02 diagnostic-semantics-matrix.json",
+   "finding": "warning_vs_error_structurally_distinguished=false; no structured diagnostic severity/scope",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "generic warning cannot justify partial"
+  },
+  {
+   "id": "X-08",
+   "question": "localized error vs primary failure distinction",
+   "source_evidence": "U02 diagnostic-semantics-matrix + source-behavior-inventory",
+   "finding": "localized_vs_primary_suboperation_boundary_defined=false; cases SB-01/SB-02/SB-03",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "USER_VERIFIED_GAP",
+   "blocking_for_u02": "both branches of revised rule remain ambiguous"
+  },
+  {
+   "id": "X-09",
+   "question": "diagnostic severity/scope/operation association",
+   "source_evidence": "U02 diagnostic-semantics-matrix",
+   "finding": "diagnostic_fields_have_source_scope_or_severity=false; partial_completion_represented_in_current_protocols=false",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "cannot prove error=null + localized diagnostics is sufficient"
+  },
+  {
+   "id": "X-10",
+   "question": "pipeline sub-operation error propagation",
+   "source_evidence": "U07 composite-command-propagation-audit / U02 SB-02",
+   "finding": "subcommand_failure_propagated_completely=false; findings=PROP-01,PROP-02,PROP-03,PROP-04,PROP-05",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "VERIFIED_GAP",
+   "blocking_for_u02": "diagnostics may be lost before normalization"
+  },
+  {
+   "id": "X-11",
+   "question": "partial + error=null + localized diagnostics branch",
+   "source_evidence": "U02 candidate-rule-comparison/source-behavior-inventory",
+   "finding": "PARTIAL_SOURCE_SUPPORT_NOT_DECISIVE; no structured diagnostics; pipeline loss; no per-command rule",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "UNVERIFIED",
+   "blocking_for_u02": "branch 1 lacks sufficient evidence"
+  },
+  {
+   "id": "X-12",
+   "question": "partial + non-null error + primary sub-operation failure branch",
+   "source_evidence": "U02 source behavior + U07 primary/optional gaps",
+   "finding": "primary sub-operation boundary undefined; SB-01 video optional vs primary ambiguous; SB-03 artifacts role unresolved",
+   "closure_status": "NOT_CLOSED",
+   "evidence_status": "UNVERIFIED",
+   "blocking_for_u02": "branch 2 lacks sufficient evidence"
+  },
+  {
+   "id": "X-13",
+   "question": "Formal dependencies vs semantic associations",
+   "source_evidence": "A1G owner-decision-dependency-map.json + U01/U02 audits",
+   "finding": "U02 formal=[A1D-U07,A1E-U01]; U01 formal=[A1D-U05]; U07 formal=[A1D-U05,A1D-U06]; U06/U07/U02 for U01 are semantic associations, not formal dependency_ids in original map",
+   "closure_status": "VERIFIED_MAP_DISTINCTION",
+   "evidence_status": "VERIFIED",
+   "blocking_for_u02": "none; governance relationship preserved"
+  },
+  {
+   "id": "X-14",
+   "question": "Candidate 1/2/3 evidence change",
+   "source_evidence": "U02/U07/U01 candidate comparisons",
+   "finding": "U02 revised rule still PARTIAL_SOURCE_SUPPORT_NOT_DECISIVE; blanket CONFLICT; third UNSPECIFIED; U07 per-command PLAUSIBLE_NOT_PROVEN; U01 top-level preliminary not adopted",
+   "closure_status": "NO_NEW_DECISIVE_EVIDENCE",
+   "evidence_status": "DESIGN_ONLY",
+   "blocking_for_u02": "DEFER remains"
+  }
+ ],
+ "summary": {
+  "total": 14,
+  "not_closed_count": 11,
+  "verified_map_distinction_count": 1,
+  "no_new_decisive_evidence_count": 1
+ }
+}

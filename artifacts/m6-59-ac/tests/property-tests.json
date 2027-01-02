@@ -1,0 +1,133 @@
+{
+ "phase": "M6-59-AC/property",
+ "total": 22,
+ "passed": 22,
+ "properties": [
+  {
+   "name": "P1 production on_line matches source formula",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 independent interval predicate rejects same endpoint",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 point_comp comparison deterministic",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 all 20 missing predicate mismatch",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 all 8 ordering events explained",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 all 2 cell mismatches derivative",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 all 30 events semantics resolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no unresolved AB differential semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 production behavior source-consistent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 independent reconstruction deviation confirmed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 source ranges recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 20 on_line hits logged by y3",
+   "pass": true,
+   "detail": 20
+  },
+  {
+   "name": "P13 line174/214 ordering swaps recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 point_comp dx > eps at 11006/11007",
+   "pass": true,
+   "detail": {
+    "vertices": [
+     11006,
+     11007
+    ],
+    "point_comp_11006_vs_11007": -1,
+    "dx": 3.8475263863801956e-8,
+    "dy": -9.618815965950489e-9,
+    "abs_dx_gt_eps": true,
+    "abs_dy_gt_eps": false,
+    "line_174_t_11006": 0.13941671487106538,
+    "line_174_t_11007": 0.13941671477198972,
+    "line_214_t_11006": 0.223533109348403,
+    "line_214_t_11007": 0.22353310941610963,
+    "production_order": "11006 before 11007 (Q point_comp eps-lexicographic x order)",
+    "independent_order": "11007 before 11006 (exact t slightly smaller for 11007)"
+   }
+  },
+  {
+   "name": "P15 AC5 remaining gap explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AB frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P21 AC2 hit trace count recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P22 11006/11007 coordinates recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

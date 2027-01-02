@@ -1,0 +1,13 @@
+{
+ "phase": "M6-59-S/S6-replay",
+ "total": 170,
+ "geometry_only_relation_match": 170,
+ "mismatch": 0,
+ "dispatch_health_dependent_pairs": 170,
+ "counterfactual_any_method_diff": 170,
+ "counterfactual_delete_facehealth_invariant": 170,
+ "results": {
+  "mismatch_rows": [],
+  "pair_ids_unique": 170
+ }
+}

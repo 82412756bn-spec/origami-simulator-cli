@@ -1,0 +1,32 @@
+{
+ "phase": "M6-59-BX/BX1",
+ "bw_schema_gaps": {
+  "has_depends_on_payload_field": false,
+  "has_pinned_dependency_resolution": false,
+  "has_replay_api": false,
+  "has_transitive_stale_propagation": false
+ },
+ "behavioral_gap_evidence": {
+  "direct_only_review_after_d04_supersede": [
+   "D06"
+  ],
+  "d09_stale_immediately_after_d04_supersede": false,
+  "transitive_d09_stale_bw_after_d06_reapprove": true,
+  "bw_after_d06_reapprove": {
+   "reviewRequired": [
+    "D09"
+   ],
+   "d09Stale": true,
+   "chainValid": true
+  },
+  "memory_mutation_vs_chain": {
+   "chainValidBefore": true,
+   "after": {
+    "reviewRequired": [],
+    "d01Active": false,
+    "chainValid": true
+   }
+  }
+ },
+ "conclusion": "BW lifecycle has three confirmed gaps: no version-pinned depends_on field, direct-only stale propagation (D09 is not stale immediately after D04 supersede; it only becomes stale when D06 itself is reapproved because D06 lists D09 as dependent), and mutable in-memory state not derivable/verified against immutable ledger (memory can be mutated while hash chain remains valid)."
+}

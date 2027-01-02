@@ -1,0 +1,70 @@
+{
+ "phase": "M6-59-BP/BP3",
+ "boundary_classes": {
+  "support_line": {
+   "total": 86,
+   "BOTH_CONFORMANT": 86
+  },
+  "finite_segment_per_side": {
+   "total": 86,
+   "BOTH_CONFORMANT": 53,
+   "SURVIVOR_ONLY_CONFORMANT": 11,
+   "Z_ONLY_CONFORMANT": 0,
+   "NEITHER_CONFORMANT": 22
+  },
+  "exact_x_secondary": {
+   "total": 86,
+   "BOTH": 65,
+   "SURVIVOR_ONLY": 11,
+   "Z_ONLY": 10,
+   "NEITHER": 0
+  },
+  "phase_pairs": {
+   "line_endpoint_to_intersection": 29,
+   "intersection_to_intersection": 53,
+   "intersection_to_line_endpoint": 4
+  },
+  "persistent_p_change_events": 11,
+  "boundary_correspondence": {
+   "comparable_events": 22,
+   "missing_p_events": 64,
+   "full_correspondence_established": 0,
+   "comp1": "CLOSED_OBSTRUCTED",
+   "comp4": "CLOSED_OBSTRUCTED",
+   "comp3": "CLOSED_EVIDENCE_INSUFFICIENT",
+   "comp9": "CLOSED_EVIDENCE_INSUFFICIENT"
+  },
+  "sf_cp_occurrence_fixture": {
+   "sf_duplicate_records": 12,
+   "unique_sp_face_pairs": 6,
+   "cp_wedges": 29,
+   "cp_edge_refs": 58,
+   "adjacency_conserved_groups": 29
+  },
+  "cell_geometry_fixture": {
+   "affected_cells": [
+    9319,
+    10470,
+    11144
+   ],
+   "cellPoly_changed_per_run": 3,
+   "cellArea_changed_total": 20,
+   "max_area_delta": 7.450580596923828e-9,
+   "convex_flips": [
+    2746,
+    4334
+   ]
+  },
+  "winner_baseline": {
+   "winner_status": "NO_PROVEN_SEMANTIC_WINNER",
+   "no_winner_events": 86
+  }
+ },
+ "expected_for_future_oracle": [
+  "candidate selected identity must be one of the original event candidates or explicitly AMBIGUOUS/UNAVAILABLE/NOT_EVALUABLE",
+  "do not infer correctness from fixed path, alt path, support-line both, finite diagnostic, exact-x proximity or provenance without policy",
+  "validate permutation and insertion-order invariance before production",
+  "validate downstream P/SP/SE/SF/face/cell and cell geometry against policy-defined invariants",
+  "require explicit policy parameter values for C2/C3 before evaluation"
+ ]
+}

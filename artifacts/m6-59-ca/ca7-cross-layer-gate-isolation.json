@@ -1,0 +1,2722 @@
+{
+ "phase": "M6-59-CA/CA7",
+ "differential_matrix": [
+  {
+   "id": "X01",
+   "name": "valid_local_mock_signed_ledger",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X02",
+   "name": "rehashed_payload_signature_invalid",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "b8e98df8644f",
+     "5d2619efb720",
+     "591c82ab1dfa",
+     "bd7030068acd",
+     "87667f9394f6",
+     "c92607767126",
+     "ac766f3e9bd1",
+     "b255171efa88"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "b8e98df8644f"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "5d2619efb720"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "591c82ab1dfa"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "bd7030068acd"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "87667f9394f6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "c92607767126"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "ac766f3e9bd1"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "b255171efa88"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {
+     "D06": "DIRECT_VERSION_OR_MISSING_DEPENDENCY",
+     "D07": "DIRECT_VERSION_OR_MISSING_DEPENDENCY",
+     "D09": "DIRECT_VERSION_OR_MISSING_DEPENDENCY"
+    },
+    "set": [
+     "D06",
+     "D07",
+     "D09"
+    ]
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+    "oracle_gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X03",
+   "name": "missing_signature",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "SIGNATURE_MISSING"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISSING"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISSING"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISSING"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X04",
+   "name": "forged_signer_field",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "SIGNATURE_MISMATCH"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:SIGNATURE_MISMATCH"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X05",
+   "name": "revoked_key_history",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:REVOKED_KEY_HISTORY_NOT_TRUSTED_WITHOUT_POLICY"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X06",
+   "name": "unauthorized_signer",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "UNAUTHORIZED_DECISION"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:UNAUTHORIZED_DECISION"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:UNAUTHORIZED_DECISION"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:UNAUTHORIZED_DECISION"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X07",
+   "name": "owner_signer_mismatch",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "UNVERIFIED",
+    "all_verified": false,
+    "reason": "OWNER_SIGNER_MISMATCH"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "ACCEPTED_LEDGER_FIXTURE",
+   "active_version": null,
+   "superseded_set": [],
+   "dependency_pins": [],
+   "direct_transitive_stale": null,
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": false,
+    "v21_chain_reason": "RECORD_HASH_MISMATCH",
+    "oracle_ok": false,
+    "oracle_reason": "record_hash_mismatch"
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "GATE_CLOSED_LEDGER_INVALID",
+    "oracle_gate": null,
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:OWNER_SIGNER_MISMATCH"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:OWNER_SIGNER_MISMATCH"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:OWNER_SIGNER_MISMATCH"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X08",
+   "name": "external_valid_import_accepted_no_real_trust",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "EXTERNAL_FIXTURE_TRUST_FLAG_ONLY",
+   "signature_verification_state": {
+    "state": "NOT_VERIFIED_EXTERNAL_AUTHENTICITY",
+    "all_verified": false,
+    "reason": "EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH"
+   },
+   "import_state": "IMPORT_ACCEPTED",
+   "accepted_rejected_classification": "IMPORT_ACCEPTED_FIXTURE_ONLY",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+      "EXTERNAL_IMPORT_NO_AUTHENTICITY_TRUST"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_NO_AUTHENTICITY_TRUST"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_NO_AUTHENTICITY_TRUST"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X09",
+   "name": "external_untrusted_source_quarantined",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "EXTERNAL_FIXTURE_UNVERIFIED",
+   "signature_verification_state": {
+    "state": "NOT_VERIFIED_EXTERNAL_AUTHENTICITY",
+    "all_verified": false,
+    "reason": "EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH"
+   },
+   "import_state": "IMPORT_QUARANTINED",
+   "accepted_rejected_classification": "IMPORT_QUARANTINED_FIXTURE_ONLY",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+      "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_QUARANTINED"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_QUARANTINED"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_QUARANTINED"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X10",
+   "name": "old_snapshot_conflict_rejected",
+   "record_identity": {
+    "entries_count": 15,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44",
+     "3466d06db117",
+     "d96d407c91fc",
+     "10a8ee12a3bc",
+     "21851de24223"
+    ]
+   },
+   "source_identity": "EXTERNAL_OLD_SNAPSHOT_FIXTURE",
+   "signature_verification_state": {
+    "state": "NOT_VERIFIED_EXTERNAL_AUTHENTICITY",
+    "all_verified": false,
+    "reason": "EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH"
+   },
+   "import_state": "IMPORT_REJECTED",
+   "accepted_rejected_classification": "IMPORT_REJECTED_LOCAL_NEWER_STATE_KEPT",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V2",
+     "3466d06db117"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V2",
+     "d96d407c91fc"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V2",
+     "10a8ee12a3bc"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V2",
+     "21851de24223"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ]
+   ],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V2"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V2"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V2"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+      "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+      "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_REJECTED"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_REJECTED"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE_TRUST_FLAG_IS_FIXTURE_NOT_REAL_AUTH",
+     "AUTHENTICITY_UNVERIFIED:EXTERNAL_SOURCE",
+     "EXTERNAL_IMPORT_UNVERIFIED:IMPORT_REJECTED"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X11",
+   "name": "rejected_audit_does_not_enter_active",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "c472b8fb3c44"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "REJECTED_AUDIT_ONLY_NOT_ACTIVE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-V1",
+     "c472b8fb3c44"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X12",
+   "name": "tx_pre_rename_failure_not_committed",
+   "record_identity": {
+    "entries_count": 10,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "APPEND_NOT_COMMITTED_RECORD_ABSENT",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracle_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "TRANSACTION_STATE_UNCERTAIN:NOT_COMMITTED"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:NOT_COMMITTED"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:NOT_COMMITTED"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X13",
+   "name": "tx_post_rename_memory_stale_recovery_required",
+   "record_identity": {
+    "entries_count": 10,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "DURABLE_COMMITTED_MEMORY_STALE_GATE_CLOSED_UNTIL_RESTART",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracle_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X14",
+   "name": "tx_stale_cache_gate_closed",
+   "record_identity": {
+    "entries_count": 10,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "STALE_GATE_CACHE_RECOVERY_REQUIRED",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracle_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "TRANSACTION_STATE_UNCERTAIN:RECOVERY_REQUIRED"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X15",
+   "name": "recovery_tail_lineage_incomplete_history",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "43b1d68a6039"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "RECOVERED_ARTIFACT_WITH_QUARANTINE_LINEAGE",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-REBUILT-V1",
+     "43b1d68a6039"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": {
+    "case_id": "L01",
+    "original_sha": "f1d4679c1c2e85e701d33d360652bb4e671b9fa6c9ac074111faa3ecd658a7ea",
+    "recovered_sha": "0070302894dc7ebd5c1ffa22965faafa4282f47da786dc69c18d9fe02228ef54",
+    "original_history_complete": false
+   },
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "RECOVERY_HISTORY_INCOMPLETE"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "RECOVERY_HISTORY_INCOMPLETE"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "RECOVERY_HISTORY_INCOMPLETE"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  },
+  {
+   "id": "X16",
+   "name": "recovery_lineage_missing_gate_closed",
+   "record_identity": {
+    "entries_count": 11,
+    "record_hashes": [
+     "b6781be73c2c",
+     "73868ddea92a",
+     "752fdfc01e9a",
+     "d1baf751cc32",
+     "3c9f2c6b4023",
+     "7914cc973954",
+     "0f88dfc6b80b",
+     "8441fc9844a6",
+     "b0758519926e",
+     "a0746f6eca08",
+     "43b1d68a6039"
+    ]
+   },
+   "source_identity": "LOCAL_FIXTURE_NOT_REAL_IDENTITY",
+   "signature_verification_state": {
+    "state": "VERIFIED_MOCK_ONLY",
+    "all_verified": true,
+    "reason": "MOCK_SIGNATURE_AUTHZ_OWNER_OK"
+   },
+   "import_state": "NOT_EXTERNAL",
+   "accepted_rejected_classification": "RECOVERED_ARTIFACT_LINEAGE_MISSING",
+   "active_version": [
+    [
+     "D01",
+     "FIXTURE-D01-V1",
+     "b6781be73c2c"
+    ],
+    [
+     "D02",
+     "FIXTURE-D02-V1",
+     "73868ddea92a"
+    ],
+    [
+     "D03",
+     "FIXTURE-D03-V1",
+     "752fdfc01e9a"
+    ],
+    [
+     "D04",
+     "FIXTURE-D04-V1",
+     "d1baf751cc32"
+    ],
+    [
+     "D05",
+     "FIXTURE-D05-V1",
+     "3c9f2c6b4023"
+    ],
+    [
+     "D06",
+     "FIXTURE-D06-V1",
+     "7914cc973954"
+    ],
+    [
+     "D07",
+     "FIXTURE-D07-V1",
+     "0f88dfc6b80b"
+    ],
+    [
+     "D08",
+     "FIXTURE-D08-V1",
+     "8441fc9844a6"
+    ],
+    [
+     "D09",
+     "FIXTURE-D09-V1",
+     "b0758519926e"
+    ],
+    [
+     "D10",
+     "FIXTURE-D10-V1",
+     "a0746f6eca08"
+    ],
+    [
+     "D11",
+     "FIXTURE-D11-REBUILT-V1",
+     "43b1d68a6039"
+    ]
+   ],
+   "superseded_set": [],
+   "dependency_pins": [
+    [
+     "D06",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D06",
+     "D05",
+     "FIXTURE-D05-V1"
+    ],
+    [
+     "D07",
+     "D04",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D09",
+     "D06",
+     "FIXTURE-D06-V1"
+    ]
+   ],
+   "direct_transitive_stale": {
+    "direct_and_transitive": {},
+    "set": []
+   },
+   "recovery_lineage": null,
+   "ledger_integrity": {
+    "v21_chain_valid": true,
+    "v21_chain_reason": null,
+    "oracle_ok": true,
+    "oracle_reason": null
+   },
+   "gate_result_reason": {
+    "v21_policy_gate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracle_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "fixture_combined_gate": {
+     "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reasons": [
+      "RECOVERY_LINEAGE_MISSING"
+     ]
+    },
+    "real_gate": {
+     "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+    }
+   },
+   "combined_fixture_gate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "RECOVERY_LINEAGE_MISSING"
+    ]
+   },
+   "real_gate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "fixtureGate": {
+    "policyGate": "GATE_CLOSED_UNVERIFIED_OR_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reasons": [
+     "RECOVERY_LINEAGE_MISSING"
+    ]
+   },
+   "realGate": {
+    "policyGate": "GATE_CLOSED_AUTHENTICITY_INFRASTRUCTURE_ABSENT",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "NO_REAL_IDENTITY_AUTHORIZATION_SIGNATURE_INFRASTRUCTURE; MOCK_VERIFIER_ONLY"
+   },
+   "pass": true
+  }
+ ],
+ "summary": {
+  "total_rows": 16,
+  "passed": 16,
+  "real_gate_closed_all_rows": true,
+  "unverified_or_uncertain_rows_blocked_in_fixture_gate": true,
+  "any_bypass_to_open_real_gate": false,
+  "production_gate_closed_all_rows": true
+ },
+ "conclusion": "统一矩阵显示：authenticity 未验证、外部来源未验证、事务不确定、recovery lineage 缺失均不能通过 fixture gate；真实 gate 因缺少真实身份/签名/授权基础设施始终关闭。"
+}

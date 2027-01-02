@@ -1,0 +1,57 @@
+{
+ "phase": "M6-59-BJ/BJ6",
+ "total": 10,
+ "passed": 10,
+ "checks": [
+  {
+   "name": "N1 shared source set not identity equivalent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 shared SP not boundary equivalent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 FC reachability not direct CP incidence",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 missing P signature cannot copy cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 unordered vertex set equal not enough for ordered cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N6 different cycle length rejects complete cycle isomorphism",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N7 SF multiset to set detected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N8 role transition not identity change",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N9 different creation IDs cannot merge",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N10 missing provenance not default filled",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

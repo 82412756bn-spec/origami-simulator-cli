@@ -1,0 +1,68 @@
+{
+ "phase": "A1-C/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "request-contract-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "result-contract-invariants.md",
+   "exists": true
+  },
+  {
+   "file": "error-protocol-mapping.json",
+   "exists": true
+  },
+  {
+   "file": "artifact-contract-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "a1-c-open-questions.json",
+   "exists": true
+  },
+  {
+   "file": "review-supplement-report.md",
+   "exists": true
+  }
+ ],
+ "request_semantics": {
+  "inputs_vs_options_defined": true,
+  "metadata_context_cancellation_split": true,
+  "cwd_temp_trust_defined": true,
+  "timeout_principle_defined": true,
+  "abort_not_json_defined": true
+ },
+ "result_invariants": {
+  "three_status_dimensions": true,
+  "status_ok_partial_failed_defined": true,
+  "ok_equals_status_ok": true,
+  "partial_business_defined": true,
+  "artifact_path_security": true,
+  "error_sanitization": true,
+  "field_invariants_all": true
+ },
+ "artifact_semantics": {
+  "identity_kind_media": true,
+  "internal_external": true,
+  "bytes_sha_status": true,
+  "cleanup_retention": true,
+  "partial_artifact": true
+ },
+ "error_mapping": {
+  "error_codes_count": 9,
+  "all_nine_codes": true,
+  "all_four_protocols_per_code": true,
+  "each_has_required_fields": true,
+  "no_protocol_behavior_changed": true
+ },
+ "open_questions_count": 12,
+ "boundary": {
+  "original_a1_unchanged": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

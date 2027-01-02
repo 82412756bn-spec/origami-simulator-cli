@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-BB/BB2",
+ "events_total": 86,
+ "provenance_vertices_total": 11906,
+ "target_contexts": 86,
+ "missing_provenance": 0,
+ "target_event_mismatch": 0,
+ "phase_pairs": {
+  "line_endpoint->intersection": 29,
+  "intersection->intersection": 53,
+  "intersection->line_endpoint": 4
+ },
+ "survivor_phases": {
+  "line_endpoint": 29,
+  "intersection": 57
+ },
+ "z_phases": {
+  "intersection": 82,
+  "line_endpoint": 4
+ },
+ "survivor_line_endpoint_events": 29,
+ "survivor_line_endpoint_source_line_in_target": 3,
+ "survivor_line_endpoint_source_line_not_in_target": 26,
+ "z_line_endpoint_events": 4,
+ "survivor_lines_subset_target": 51,
+ "z_lines_equal_target": 80,
+ "z_lines_subset_target": 84,
+ "same_creation_source_lines": 46,
+ "different_creation_source_lines": 40,
+ "survivor_created_before_z": 62,
+ "z_created_before_survivor": 24,
+ "distinct_ids_all": true,
+ "distinct_creation_seq_all": true,
+ "unique_survivor_ids": 14,
+ "unique_z_ids": 13,
+ "survivor_z_id_overlap": 5,
+ "survivor_final_P_present": 33,
+ "z_final_P_present": 42,
+ "both_final_P": 22,
+ "same_final_P_events": 0,
+ "distinct_final_P_when_both": 22,
+ "survivor_only_P": 11,
+ "z_only_P": 20,
+ "neither_P": 33,
+ "unique_survivor_P": 5,
+ "unique_z_P": 5,
+ "unique_P_overlap_across_roles": 2,
+ "line_endpoint_survivor_not_target_examples": [
+  {
+   "seq": 10094,
+   "target_lines": [
+    673,
+    783
+   ],
+   "survivor_line_id": 670,
+   "survivor_id": 427,
+   "z_source_lines": [
+    673,
+    783
+   ]
+  },
+  {
+   "seq": 10174,
+   "target_lines": [
+    673,
+    783
+   ],
+   "survivor_line_id": 670,
+   "survivor_id": 427,
+   "z_source_lines": [
+    673,
+    783
+   ]
+  },
+  {
+   "seq": 10341,
+   "target_lines": [
+    673,
+    783
+   ],
+   "survivor_line_id": 670,
+   "survivor_id": 427,
+   "z_source_lines": [
+    673,
+    783
+   ]
+  },
+  {
+   "seq": 10498,
+   "target_lines": [
+    673,
+    783
+   ],
+   "survivor_line_id": 670,
+   "survivor_id": 427,
+   "z_source_lines": [
+    673,
+    783
+   ]
+  },
+  {
+   "seq": 10622,
+   "target_lines": [
+    673,
+    783
+   ],
+   "survivor_line_id": 670,
+   "survivor_id": 427,
+   "z_source_lines": [
+    673,
+    783
+   ]
+  }
+ ],
+ "interpretation": {
+  "identity_chain": "Every survivor and every competing z has an independent creation provenance chain: creation seq, phase, source lines, creation coord, and final P mapping. All 86 pairs have distinct node ids and distinct creation sequences.",
+  "not_same_identity": "Per event, survivor and z are never same id or same creation seq; 40/86 have different creation source-line sets; 46/86 share source-line sets but were created by different events/times.",
+  "endpoint_vs_intersection": "33/86 events differ in creation phase (29 line_endpoint->intersection, 4 intersection->line_endpoint); 53/86 are intersection->intersection. 26/29 line_endpoint survivors come from a line id not in the target source line set (e.g. seq10094 target [673,783], survivor endpoint line670, z intersection [673,783]).",
+  "final_P_roles": "Survivor present in final P 33 events (5 unique P); z present 42 events (5 unique P); per-event both present 22, never same P; only survivor 11, only z 20, neither 33."
+ },
+ "conclusion": "BB establishes independent, traceable provenance chains for survivor and competing z for 86/86 events. They are distinct construction identities (different creation seq; phase differs in 33; source lines differ in 40; 26/29 line-endpoint survivors come from a non-target line) even when geometrically close and both conformant on support lines."
+}

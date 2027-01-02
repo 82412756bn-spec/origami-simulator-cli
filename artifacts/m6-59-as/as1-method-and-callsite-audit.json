@@ -1,0 +1,25 @@
+{
+ "phase": "M6-59-AS/AS1",
+ "population": "AF 86 fixed-production non-transitive merge decisions; each independently intervened once",
+ "intervention_semantics": "For exactly one target seq, run production sweep with same comparator/AVL logic and after production Q.insert returns expected survivor, substitute only the returned merge target with competing z node id. All other operations and production tree path otherwise unchanged.",
+ "identity_rule": "competing z is the exact AF registry triple z node id; comparison is node identity, not coordinate or alias. Assert z != survivor and Q.insert return == expected survivor before substitution.",
+ "call_site_audit": {
+  "line_endpoint_phase_inserts": 1630,
+  "line_count": 815,
+  "event_seq_min": 1858,
+  "event_seq_max": 18637,
+  "all_events_after_line_endpoint_phase": true,
+  "source_file": "src/solver/defox/conversion.js",
+  "source_lines": "194-201",
+  "source_behavior": "const vx=V.length; V.push(x); const vj=Q.insert(vx); if (vj != undefined) { V.pop(); } else { VL.push([]); }",
+  "return_usage": "vj is only tested for undefined; if both production survivor and competing z are existing active nodes, both branches produce identical V.pop() and no VL.push(). The actual target id returned by Q.insert is not stored."
+ },
+ "base_replay": {
+  "status": "ok",
+  "P_equal": true,
+  "SP_equal": true,
+  "SE_equal": true,
+  "baseMatchesProduction": true
+ },
+ "conclusion": "All 86 AF decisions occur at the intersection-candidate insertion call site where the returned target id is discarded. Single-target substitution cannot change subsequent sweep state at these call sites."
+}

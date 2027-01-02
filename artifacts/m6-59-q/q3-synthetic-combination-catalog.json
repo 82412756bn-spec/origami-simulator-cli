@@ -1,0 +1,112 @@
+{
+ "phase": "M6-59-Q/Q3",
+ "all_synthetic": true,
+ "total": 8,
+ "combinations": [
+  {
+   "case_id": "Q3-S1",
+   "name": "pending + FaceHealth invalid",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending"
+  },
+  {
+   "case_id": "Q3-S2",
+   "name": "pending + FaceHealth valid",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending",
+   "facehealth_evidence": {
+    "status": "valid",
+    "valid": true
+   }
+  },
+  {
+   "case_id": "Q3-S3",
+   "name": "pending + FaceHealth unknown",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending",
+   "facehealth_evidence": {
+    "status": "unknown"
+   }
+  },
+  {
+   "case_id": "Q3-S4",
+   "name": "pending + independent exact geometry",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending",
+   "geometry_evidence": {
+    "relation": "disjoint",
+    "proof": "exact",
+    "exact_non_positive": true,
+    "independent_from_facehealth": true
+   }
+  },
+  {
+   "case_id": "Q3-S5",
+   "name": "pending + geometry derived from FaceHealth",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:boundary-touch",
+    "required_pair_quarantine:face-health-invalid:degenerate-sliver (relation=degenerate-contact)"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending"
+  },
+  {
+   "case_id": "Q3-S6",
+   "name": "pending + causal unknown",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:CF/BF pseudo-variable (geometry disjoint)",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending"
+  },
+  {
+   "case_id": "Q3-S7",
+   "name": "pending + FaceHealth invalid + independent exact geometry",
+   "synthetic": true,
+   "labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)",
+    "required_pair_quarantine:boundary-touch"
+   ],
+   "primary_semantic": "variable_not_admitted_topology_pending",
+   "geometry_evidence": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "exact_non_positive": true,
+    "independent_from_facehealth": true
+   }
+  },
+  {
+   "case_id": "Q3-S8",
+   "name": "independent exact geometry + FaceHealth invalid (no topology)",
+   "synthetic": true,
+   "labels": [
+    "required_pair_quarantine:boundary-touch",
+    "required_pair_quarantine:face-health-invalid:self-intersecting (relation=ambiguous)"
+   ],
+   "primary_semantic": "geometry_fact_false",
+   "geometry_evidence": {
+    "relation": "boundary-touch",
+    "proof": "exact",
+    "exact_non_positive": true,
+    "independent_from_facehealth": true
+   }
+  }
+ ]
+}

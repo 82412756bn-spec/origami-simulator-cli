@@ -1,0 +1,141 @@
+{
+ "phase": "M6-59-S/S4",
+ "p1b": "independent geometry non-positive + FaceHealth invalid",
+ "status": "unresolved",
+ "overall_recommendation": "Do not approve a fixed precedence from S1-S3 alone. Geometry fact is independently revalidated for 170/170 on a geometry-only path, but the source Oracle method dispatch is health-dependent for 170/170; policy action remains unresolved pending production independent Oracle and explicit policy decision.",
+ "candidates": [
+  {
+   "id": "A",
+   "name": "geometry reject precedence",
+   "policy_action": "reject",
+   "semantic_basis": "exact independent geometry non-positive makes required pair invalid; FaceHealth invalid kept as secondary status",
+   "conditions": [
+    "geometry-only Oracle proof exact",
+    "method dispatch independent of FaceHealth",
+    "both endpoint faces valid",
+    "eps/threshold stable",
+    "pair identity verified"
+   ],
+   "counterexamples": [
+    "source faceRelation simple=false flips exact clip to sampling-estimate",
+    "invalid health shortcut can produce exact/health-shortcut labels without geometry",
+    "derived/shared evidence cannot be independent"
+   ],
+   "error_risks": [
+    "false reject if method dispatch or shortcut is health-dependent",
+    "hiding FaceHealth status"
+   ],
+   "forbidden_transitions": [
+    "never reject from shared/derived/unknown geometry",
+    "never reject from sampling-estimate",
+    "never discard FaceHealth layer"
+   ],
+   "real_170_coverage": 170,
+   "uncovered": "source path dispatch health-dependent 170/170; production independent Oracle not approved"
+  },
+  {
+   "id": "B",
+   "name": "FaceHealth quarantine precedence",
+   "policy_action": "quarantine",
+   "semantic_basis": "FaceHealth invalid controls safety action; independent geometry kept as secondary evidence",
+   "conditions": [
+    "FaceHealth invalid",
+    "geometry fact retained as evidence layer",
+    "no promotion to reject or admit"
+   ],
+   "counterexamples": [
+    "does not resolve independent geometry fact",
+    "baseline decision match is not normative proof"
+   ],
+   "error_risks": [
+    "hides valid geometry reject evidence",
+    "policy priority untested against real independent proof"
+   ],
+   "forbidden_transitions": [
+    "never use FaceHealth as geometry truth",
+    "never treat baseline quarantine as approved precedence"
+   ],
+   "real_170_coverage": 170,
+   "uncovered": "normative precedence review still needed; source dispatch health-dependent"
+  },
+  {
+   "id": "C",
+   "name": "dual-layer representation, policy unresolved",
+   "policy_action": "unresolved",
+   "semantic_basis": "record Geometry Fact and FaceHealth Status separately; no fixed policy action until precedence approved",
+   "conditions": [
+    "both evidence layers retained",
+    "dual status trace",
+    "fail-closed on unknown"
+   ],
+   "counterexamples": [
+    "production consumers may expect one action"
+   ],
+   "error_risks": [
+    "implementation ambiguity if action not resolved"
+   ],
+   "forbidden_transitions": [
+    "never compress layers into one label",
+    "never auto-admit"
+   ],
+   "real_170_coverage": 170,
+   "uncovered": "policy action remains unresolved"
+  },
+  {
+   "id": "D",
+   "name": "conditional policy",
+   "policy_action": "conditional (unresolved for production)",
+   "semantic_basis": "allow fixed action only when independence, proof level, object identity, eps stability and policy approval all satisfied",
+   "conditions": [
+    "geometry-only independent proof",
+    "source method dispatch health-independent",
+    "valid faces",
+    "threshold_sensitive=false",
+    "eps stable",
+    "policy precedence approved",
+    "provenance complete"
+   ],
+   "counterexamples": [
+    "source path fails dispatch independence 170/170",
+    "shared/derived/unknown excluded"
+   ],
+   "error_risks": [
+    "condition too weak would promote derived/shortcut evidence"
+   ],
+   "forbidden_transitions": [
+    "never promote sampling/derived/shared to independent",
+    "never apply without production Oracle approval"
+   ],
+   "real_170_coverage": 170,
+   "uncovered": "production condition not met (dispatch health-dependent 170/170); policy approval missing"
+  }
+ ],
+ "impact_summary": {
+  "baseline_decisions": {
+   "quarantine": 152,
+   "reject": 18
+  },
+  "candidate_A_changes": {
+   "quarantine_to_reject": 152,
+   "reject_unchanged": 18,
+   "applied": 0
+  },
+  "candidate_B_changes": {
+   "unchanged": 170,
+   "applied": 0
+  },
+  "candidate_C_changes": {
+   "dual_status_recorded": 170,
+   "policy_action_unresolved": 152,
+   "structural_reject_kept": 18,
+   "applied": 0
+  },
+  "candidate_D_changes": {
+   "eligible_for_fixed_action": 0,
+   "reason": "source dispatch health-dependent 170/170; production independent Oracle not approved",
+   "applied": 0
+  }
+ },
+ "p1a_status": "unresolved",
+ "p1a_note": "topology pending + FaceHealth invalid still has 0 real samples; no precedence approved"
+}

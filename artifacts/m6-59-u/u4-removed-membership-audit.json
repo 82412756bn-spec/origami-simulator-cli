@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-U/U4",
+ "total_removed": 3237,
+ "category_counts": {
+  "geometry_refuted_zero_overlap": 3195,
+  "geometry_partial_ambiguous": 2,
+  "invalid_face_not_geometry_adjudicable": 40
+ },
+ "deletion_safe_zero_overlap": 3195,
+ "deletion_unsafe_full_containment": 0,
+ "partial_ambiguous": 2,
+ "invalid_face_not_adjudicable": 40,
+ "boundary_sf_has_face_count": 115,
+ "needs_followup": 42,
+ "conclusion": "Removed memberships are safe when independent geometry shows zero cell∩face overlap; full-containment removals would be unsafe (count 0). Invalid/partial cases fail-closed."
+}

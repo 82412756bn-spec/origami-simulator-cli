@@ -1,0 +1,115 @@
+{
+ "phase": "M6-59-P/P6-invariants",
+ "total": 14,
+ "passed": 14,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..O hashes unchanged",
+   "pass": true,
+   "detail": "hash compare"
+  },
+  {
+   "name": "v2 engine hash unchanged",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "no production code changes",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "no blocked recovery / pending quarantine promotion",
+   "pass": true,
+   "detail": "offline only; core/pending/quarantine unchanged"
+  },
+  {
+   "name": "P1 precedence gaps have explicit status",
+   "pass": true,
+   "detail": [
+    {
+     "id": "P1-A",
+     "status": "unresolved"
+    },
+    {
+     "id": "P1-B",
+     "status": "unresolved"
+    }
+   ]
+  },
+  {
+   "name": "O3 diff fully classified",
+   "pass": true,
+   "detail": {
+    "total": 72533,
+    "cats": {
+     "proof_granularity_mismatch": 69764,
+     "legacy_compatibility": 762,
+     "semantic_content_mismatch": 2007
+    }
+   }
+  },
+  {
+   "name": "P3 canonicalization deterministic",
+   "pass": true,
+   "detail": {
+    "total": 94571,
+    "det": true
+   }
+  },
+  {
+   "name": "decision regression no changes",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-P/P4",
+    "baseline": "O independent reference replay",
+    "total": 94571,
+    "decision_changes": 0,
+    "rule_family_changes": 0,
+    "reason_changes": 0,
+    "proof_canonicalization_changes": 73808,
+    "unresolved_canonicalization_changes": 70132,
+    "provenance_changes": 0,
+    "eps_changes": 0,
+    "policy_changes": 0,
+    "precedence_changes": 0,
+    "decisions_unchanged": 94571,
+    "p1_status": "unresolved",
+    "note": "P1 unresolved -> no precedence change; canonicalization does not modify decisions/reason/provenance/eps"
+   }
+  },
+  {
+   "name": "P5 adversarial & properties pass",
+   "pass": true,
+   "detail": {
+    "adv": "18/18",
+    "prop": "8/8"
+   }
+  },
+  {
+   "name": "K1/K3/K4/A/B baselines retained",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

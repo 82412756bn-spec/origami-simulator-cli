@@ -1,0 +1,180 @@
+{
+ "phase": "M6-59-BM",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "DECISION_EVIDENCE_DESCRIBES_BEHAVIOR_NOT_SEMANTIC_WINNER",
+  "NO_EXPLICIT_POLICY_SEMANTICS_FOR_WINNER",
+  "BOUNDARY_CORRESPONDENCE_BRANCH_CLOSED_UNDER_V1",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BM1 decision framework layers explicit and winner sufficiency rule",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BM/BM1",
+    "question": "Across the 86 real production merge decisions, is there provable semantic priority between survivor and competing z?",
+    "decision_evidence_layers": {
+     "L1_production_fixed_path_behavior": "AQ fixed production path result / path avoids z",
+     "L2_counterfactual_avl_behavior": "AR qualified alternative tree returns z; alternative path behavior",
+     "L3_single_decision_intervention": "AS same-callsite target substitution downstream P/SP/SE equality",
+     "L4_persistent_tree_effect": "AU persistent alternative tree trajectory/P change (not per-event semantic winner)",
+     "L5_geometric_support_line_conformance": "AY both conformant?",
+     "L6_finite_segment_diagnostic": "AZ per-side finite-segment diagnostic (BA says not production predicate)",
+     "L7_creation_provenance": "BB distinct creation ids/seq/phase/source lines and final P roles",
+     "L8_boundary_identity": "BJ/BK/BL boundary discriminability/partial correspondence/closure",
+     "L9_policy_semantics": "No explicit survivor/z policy criterion exists"
+    },
+    "winner_sufficiency_rule": "A semantic winner can be declared only if an independent policy/semantic criterion distinguishes survivor vs z and survives all relevant evidence layers. Descriptive production path, alternate tree reachability, geometric conformance, provenance difference, or partial boundary correspondence alone are insufficient.",
+    "required_for_winner": [
+     "explicit policy rule defining preferred representative semantics",
+     "independent proof that one identity is correct under that rule",
+     "downstream semantic validation for both candidate choices",
+     "boundary/topology status consistent with chosen identity"
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BM2 86 rows complete and all winner_status NO_PROVEN_SEMANTIC_WINNER",
+   "pass": true,
+   "detail": {
+    "total": 86,
+    "fixed_path_survivor": 86,
+    "alt_tree_z": 86,
+    "support_line_both": 86,
+    "finite_per_side": {
+     "BOTH_CONFORMANT": 53,
+     "SURVIVOR_ONLY_CONFORMANT": 11,
+     "Z_ONLY_CONFORMANT": 0,
+     "NEITHER_CONFORMANT": 22
+    },
+    "as_no_p_sp_se_change": 86,
+    "au_p_changed": 11,
+    "provenance_distinct_ids_seq": 86,
+    "z_target_lines_equal": 80,
+    "survivor_lines_subset_target": 51,
+    "phase_pairs": {
+     "line_endpoint->intersection": 29,
+     "intersection->intersection": 53,
+     "intersection->line_endpoint": 4
+    },
+    "boundary_available_pairs_events": 22,
+    "boundary_missing_p_events": 64,
+    "winner_none": 86
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BM3 behavioral layers fixed path86 / alt tree86 / support-line both86",
+   "pass": true,
+   "detail": {
+    "fixed": 86,
+    "alt": 86,
+    "both": 86
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BM3 finite diagnostic 53/11/22/0 not predicate; AS unchanged86; AU P changed11",
+   "pass": true,
+   "detail": {
+    "total": 86,
+    "fixed_path_survivor": 86,
+    "alt_tree_z": 86,
+    "support_line_both": 86,
+    "finite_per_side": {
+     "BOTH_CONFORMANT": 53,
+     "SURVIVOR_ONLY_CONFORMANT": 11,
+     "Z_ONLY_CONFORMANT": 0,
+     "NEITHER_CONFORMANT": 22
+    },
+    "as_no_p_sp_se_change": 86,
+    "au_p_changed": 11,
+    "provenance_distinct_ids_seq": 86,
+    "z_target_lines_equal": 80,
+    "survivor_lines_subset_target": 51,
+    "phase_pairs": {
+     "line_endpoint->intersection": 29,
+     "intersection->intersection": 53,
+     "intersection->line_endpoint": 4
+    },
+    "boundary_available_pairs_events": 22,
+    "boundary_missing_p_events": 64,
+    "winner_none": 86
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BM3 provenance distinct86 / z target equal80 / survivor subset51 / phases29-53-4",
+   "pass": true,
+   "detail": {
+    "line_endpoint->intersection": 29,
+    "intersection->intersection": 53,
+    "intersection->line_endpoint": 4
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BM3 boundary evidence available22 / missing64 / full correspondence false all; closure BL preserved",
+   "pass": true,
+   "detail": {
+    "a": 22,
+    "m": 64
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BM4 winner branch NO_PROVEN_SEMANTIC_WINNER, topo not established, fix not approved; evidence needed explicit",
+   "pass": true,
+   "detail": {
+    "boundary_correspondence_branch": {
+     "status": "CLOSED_UNDER_RULE_SET_V1",
+     "comp1": "OBSTRUCTED",
+     "comp4": "OBSTRUCTED",
+     "comp3": "EVIDENCE_INSUFFICIENT",
+     "comp9": "EVIDENCE_INSUFFICIENT",
+     "source": "BL"
+    },
+    "winner_branch": {
+     "status": "NO_PROVEN_SEMANTIC_WINNER",
+     "reason": "No explicit policy/semantic criterion; production path/alt path/geometry/provenance/boundary evidence all descriptive or symmetric/non-decisive."
+    },
+    "topology_equivalence": {
+     "status": "NOT_ESTABLISHED"
+    },
+    "production_fix": {
+     "status": "NOT_APPROVED"
+    }
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "BM5 negative validation 10/10 pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BM6 regression + G..BL frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

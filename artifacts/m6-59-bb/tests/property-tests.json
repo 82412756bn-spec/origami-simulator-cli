@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BB/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 provenance chain complete 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 identity distinct all events",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 phase differs in 33 events",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 endpoint survivor often non-target 26/29",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 source line sets differ40",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 z target lines equal80",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 final P roles distinct per event",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no semantic winner claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-BA frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 final P sets overlap only2 across roles",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 id sets overlap5 across roles",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 survivor earlier62",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 z earlier24",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 creation seq equal0",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

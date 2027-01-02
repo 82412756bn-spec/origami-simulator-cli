@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-BL/BL0",
+ "bk_premise_counts": {
+  "bk2_rows": 33,
+  "bk3_pairs": 2,
+  "bk5_status": "CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_PARTIAL_SHARED_SP_EDGE_ONLY_COMP1_COMP4_FULL_NOT_ESTABLISHED_NO_PRODUCTION_FIX_APPROVED"
+ },
+ "checks": {
+  "bk2_present": true,
+  "bk3_two_pairs": true,
+  "bi4_reproduced": true,
+  "bi6_conserved": true,
+  "bk6_baseline": true,
+  "bk_approval_contains_not_established": true
+ }
+}

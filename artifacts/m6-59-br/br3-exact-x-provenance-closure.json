@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-BR/BR3",
+ "provenance_chain": [
+  "raw input L segments (c.L)",
+  "production-equivalent sweep state at target seq: V[vl]/V[vr], SU[l]/SU[r], SA/SD, SCALE",
+  "support line pair: anchor=sweep vertex, direction=segment unit direction, extended by SCALE",
+  "line intersection reconstructed independently from support_1/support_2/scale",
+  "reconstructed exact_x matches frozen AY source_exact_x and BP fixture source_exact_x 86/86 (max diff 0)"
+ ],
+ "bq_gap_resolution": {
+  "bq_raw_L_pair_match": 0,
+  "bq_class_match": 4,
+  "explanation": "BQ used original L endpoints only; sweep support lines are anchored at current sweep vertices with SU directions and SCALE, so raw L endpoint chord intersection is not the same computational object. BR reconstructs the actual sweep support context.",
+  "reconstructed_match": 86,
+  "remaining_gaps": []
+ },
+ "conclusion": "Exact-x provenance chain is closed for all 86 events under complete sweep support context; no unresolved exact-x gaps. This does not validate a candidate semantics or make source_x a raw-L-only feature."
+}

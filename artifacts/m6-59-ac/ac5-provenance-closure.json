@@ -1,0 +1,22 @@
+{
+ "phase": "M6-59-AC/AC5",
+ "on_line_hit_trace_backing": {
+  "missing_projection_events": 20,
+  "events_with_y3_hit": 20
+ },
+ "source_proof_established": {
+  "on_line_formula": "conversion.js:88-94",
+  "point_comp_formula": "conversion.js:35-39",
+  "sweep_ordering": "conversion.js:55-75 / 150-174",
+  "all_20_missing_predicate_mismatch_proven": true,
+  "all_8_ordering_events_proven": false,
+  "all_2_cell_mismatches_derived": true
+ },
+ "remaining_gaps": {
+  "independent_prototype_recalibration_needed": true,
+  "independent_prototype_current_deviation": "uses interval-bounded t and exact-t sort instead of production infinite-line on_line and point_comp eps order",
+  "top_boundary_identity_problem_unresolved": true,
+  "note": "AC resolves the AB differential semantics, not topological boundary identity or parity precedence."
+ },
+ "status": "AB_DIFFERENTIAL_SEMANTICS_RESOLVED_FAIL_CLOSED_FOR_TOPOLOGY"
+}

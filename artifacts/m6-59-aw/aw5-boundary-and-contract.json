@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-AW/AW5",
+ "proven": [
+  "polygon changes in 33 cell-runs are single-vertex coordinate substitutions with unchanged boundary order and P1959 exactly once per affected cell",
+  "vertex displacement max 2.4897491468072466 eps; edge length delta max 7.667280037034573e-8; area delta max 7.450580596923828e-9",
+  "area relative delta max 0.7407407% (cell11144 tiny polygon), while cell9319 max 2.02e-7 and cell10470 max 2.68e-6; bbox relative max ~4.27e-16",
+  "cell validity/simple/self-intersection unchanged across 33 cell-runs; convex changes false->true in 2 cell-runs (cell9319, seq2746/4334)",
+  "faceHealth recomputed 309/309 equal; validity distribution valid239/self-intersecting70 unchanged; faceHealth does not depend on candidate P/SP/SE"
+ ],
+ "not_proven": [
+  "semantic acceptability of the 3 cell geometry changes or 2 convex flag changes",
+  "whether candidate survivor/z selection is geometrically correct",
+  "candidate-dependent fold validity beyond fixed faceHealth input closure (original face polygons are fixed; no alternate face polygon model exists in this oracle)",
+  "production fix or comparator/survivor rule"
+ ],
+ "boundary": "AW distinguishes coordinate substitution from boundary-order/topology change: 3 cells per run have one vertex coordinate replaced, with unchanged boundary order and unchanged validity/simple/self-intersection; 2 cell-runs change convex flag; faceHealth 309/309 unchanged. No production output corruption or fix is claimed.",
+ "approval_status": "CELL_POLYGON_COORD_SUB_33_CELL_RUNS_VALIDITY_SIMPLE_UNCHANGED_CONVEX_2_FACEHEALTH_309_EQUAL_NO_PRODUCTION_FIX_APPROVED"
+}

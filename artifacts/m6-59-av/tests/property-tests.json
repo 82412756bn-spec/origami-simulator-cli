@@ -1,0 +1,111 @@
+{
+ "phase": "M6-59-AV/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 11/11 candidate rebuild topology membership equal",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 cellPoly changed 3 per run",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 cellArea changed per run 2 mostly",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 max area delta recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 same P1959 index but 4 coords",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 P1959 incident SP/SE/faces/cells stable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no claim semantic validity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no claim faceHealth change",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 G-AU frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 all 11 P diff exactly index1959 one coord",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 SP/SE exact equal all 11",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 BF/BF_cell exact equal all11",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 cellPoly different cell indices same all11",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 cellArea diff sets vary incl empty",
+   "pass": true,
+   "detail": [
+    "[10470,11144]",
+    "[9319,10470]",
+    "[]"
+   ]
+  }
+ ]
+}

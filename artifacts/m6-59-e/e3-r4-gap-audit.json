@@ -1,0 +1,3284 @@
+{
+ "phase": "M6-59-E/E3-R4",
+ "gaps_total": 72,
+ "by_class": {
+  "cell_covers_point_but_CF_misses_one_face": 38,
+  "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)": 34
+ },
+ "gaps": [
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    15
+   ],
+   "ratio": 0.0008021031327595695,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      308.79287251081917,
+      1010.3303864641173
+     ],
+     "cells": [
+      {
+       "cell": 30,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      319.0612609146141,
+      1020.5911593923519
+     ],
+     "cells": [
+      {
+       "cell": 30,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      329.32964931840905,
+      1030.8519323205865
+     ],
+     "cells": [
+      {
+       "cell": 30,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      339.59803772220397,
+      1041.112705248821
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    },
+    {
+     "point": [
+      349.8664261259989,
+      1051.3734781770556
+     ],
+     "cells": [
+      {
+       "cell": 14,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 32
+      }
+     ]
+    },
+    {
+     "point": [
+      360.1348145297938,
+      1061.63425110529
+     ],
+     "cells": [
+      {
+       "cell": 14,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 32
+      }
+     ]
+    },
+    {
+     "point": [
+      370.4032029335888,
+      1071.8950240335248
+     ],
+     "cells": [
+      {
+       "cell": 14,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 32
+      }
+     ]
+    },
+    {
+     "point": [
+      380.6715913373837,
+      1082.1557969617593
+     ],
+     "cells": [
+      {
+       "cell": 14,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 32
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    24
+   ],
+   "ratio": 0.04140603875831277,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    25
+   ],
+   "ratio": 0.04086138833542727,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    26
+   ],
+   "ratio": 0.041431308553552273,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    27
+   ],
+   "ratio": 0.0408689525838696,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    46
+   ],
+   "ratio": 0.003259020540847062,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.83132513611383,
+      1040.4478402448785
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    },
+    {
+     "point": [
+      340.20216855720764,
+      1044.1581392180235
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    47
+   ],
+   "ratio": 0.0033445890131590284,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.7334084800336,
+      1040.4478402448785
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    },
+    {
+     "point": [
+      340.10841856734356,
+      1044.1581392180237
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    48
+   ],
+   "ratio": 0.0032028572813249945,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      511.11623720461154,
+      1215.0864559286508
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    },
+    {
+     "point": [
+      514.828976518458,
+      1220.459411426778
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    49
+   ],
+   "ratio": 0.0031139470510131413,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      514.8445382808766,
+      1220.4573917317603
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    50
+   ],
+   "ratio": 0.004494709079776963,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.7334084800336,
+      1040.4478402448785
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    },
+    {
+     "point": [
+      340.10841856734356,
+      1044.1581392180237
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    51
+   ],
+   "ratio": 0.004383808229529984,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.83132513611383,
+      1040.4478402448785
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    },
+    {
+     "point": [
+      340.20216855720764,
+      1044.1581392180235
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    52
+   ],
+   "ratio": 0.004310556399236751,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      511.11623720461154,
+      1215.092726605989
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    },
+    {
+     "point": [
+      514.828976518458,
+      1220.4615016525574
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    0,
+    53
+   ],
+   "ratio": 0.004186000971823467,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      514.8445382808766,
+      1220.4573917317603
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    14
+   ],
+   "ratio": 0.00012337716972491179,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 5,
+   "point_cell_hits": [
+    {
+     "point": [
+      503.9899532459327,
+      1205.3539474559818
+     ],
+     "cells": [
+      {
+       "cell": 13,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      514.256104694442,
+      1215.608625799097
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    },
+    {
+     "point": [
+      524.5222561429514,
+      1225.8633041422122
+     ],
+     "cells": [
+      {
+       "cell": 29,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      534.7884075914608,
+      1236.1179824853273
+     ],
+     "cells": [
+      {
+       "cell": 29,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      545.0545590399702,
+      1246.3726608284423
+     ],
+     "cells": [
+      {
+       "cell": 29,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 12
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    24
+   ],
+   "ratio": 0.040844031725630246,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    25
+   ],
+   "ratio": 0.04029969167654314,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    26
+   ],
+   "ratio": 0.04086895258387308,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    27
+   ],
+   "ratio": 0.04030716165649408,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    46
+   ],
+   "ratio": 0.0030317320507917828,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.83132513611383,
+      1040.5612542697086
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    47
+   ],
+   "ratio": 0.003114399735446921,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.7334084800336,
+      1040.5612542697086
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    48
+   ],
+   "ratio": 0.003257285326412043,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      511.165531759488,
+      1215.0864559286508
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    },
+    {
+     "point": [
+      514.8819225218439,
+      1220.459411426778
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    49
+   ],
+   "ratio": 0.003167772866541114,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      514.8974842842624,
+      1220.4573917317603
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    50
+   ],
+   "ratio": 0.004185364436843161,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.7334084800336,
+      1040.5612542697086
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    51
+   ],
+   "ratio": 0.0040780755283415454,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      334.83132513611383,
+      1040.5612542697086
+     ],
+     "cells": [
+      {
+       "cell": 9,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 36
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    52
+   ],
+   "ratio": 0.004383808229537122,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      511.165531759488,
+      1215.092726605989
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    },
+    {
+     "point": [
+      514.8819225218439,
+      1220.4615016525574
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    1,
+    53
+   ],
+   "ratio": 0.004258354782195984,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      514.8974842842624,
+      1220.4573917317603
+     ],
+     "cells": [
+      {
+       "cell": 8,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 28
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    3
+   ],
+   "ratio": 0.0002719763994513018,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 5,
+   "point_cell_hits": [
+    {
+     "point": [
+      435.1628134923665,
+      1120.1841237442784
+     ],
+     "cells": [
+      {
+       "cell": 25,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      450.81476160061965,
+      1104.5217711157798
+     ],
+     "cells": [
+      {
+       "cell": 25,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      466.4667097088729,
+      1088.8594184872811
+     ],
+     "cells": [
+      {
+       "cell": 15,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      482.118657817126,
+      1073.1970658587827
+     ],
+     "cells": [
+      {
+       "cell": 15,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      497.7706059253792,
+      1057.534713230284
+     ],
+     "cells": [
+      {
+       "cell": 15,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    30
+   ],
+   "ratio": 0.00010272301655984567,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    31
+   ],
+   "ratio": 0.00010272301655984558,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    2,
+    35
+   ],
+   "ratio": 0.0007154767083525228,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    28
+   ],
+   "ratio": 0.0003571156038845179,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      462.727661143942,
+      1092.5586961104548
+     ],
+     "cells": [
+      {
+       "cell": 15,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 12
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    29
+   ],
+   "ratio": 0.0003572919184281548,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    34
+   ],
+   "ratio": 0.000715613468588642,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    38
+   ],
+   "ratio": 0.00040203882037617093,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    3,
+    42
+   ],
+   "ratio": 0.00047525227233193344,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    5
+   ],
+   "ratio": 0.0018673255827341764,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 14,
+   "point_cell_hits": [
+    {
+     "point": [
+      137.77277319603758,
+      1417.7697620086126
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      153.41866882525372,
+      1402.109286025838
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      169.06456445446986,
+      1386.448810043063
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      184.71046008368603,
+      1370.7883340602884
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      200.35635571290217,
+      1355.1278580775138
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      216.0022513421183,
+      1339.4673820947392
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      231.64814697133448,
+      1323.8069061119643
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    },
+    {
+     "point": [
+      247.29404260055065,
+      1308.1464301291896
+     ],
+     "cells": [
+      {
+       "cell": 1,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 12
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    38
+   ],
+   "ratio": 0.00010645039532527885,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    4,
+    42
+   ],
+   "ratio": 0.00012596427682641227,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    5,
+    32
+   ],
+   "ratio": 0.00015128018379839076,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    25,
+    32
+   ],
+   "ratio": 0.0004647705532114124,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    28,
+    35
+   ],
+   "ratio": 0.0005626191681033677,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    29,
+    35
+   ],
+   "ratio": 0.0005626192125975463,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    34
+   ],
+   "ratio": 0.000161749084235729,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    38
+   ],
+   "ratio": 0.00018191407257679484,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    30,
+    42
+   ],
+   "ratio": 0.00021518016712136005,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    34
+   ],
+   "ratio": 0.0001617490842386266,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    38
+   ],
+   "ratio": 0.00018191407257679484,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    31,
+    42
+   ],
+   "ratio": 0.00021518016712136005,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    37
+   ],
+   "ratio": 0.00017437963638437847,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    38
+   ],
+   "ratio": 0.00012484177821673017,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    49
+   ],
+   "ratio": 0.00027181363452302763,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      559.2431395144686,
+      1103.3022519441936
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    55
+   ],
+   "ratio": 0.000599132346276704,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      551.4125,
+      1095.5345311821898
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      554.0375,
+      1098.1585936850754
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      556.6625,
+      1100.7826561879608
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      559.2875,
+      1103.4067186908464
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      561.9125,
+      1106.030781193732
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      564.5375,
+      1108.6548436966175
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      567.1625,
+      1111.2789061995031
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      569.7875,
+      1113.9029687023885
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    57
+   ],
+   "ratio": 0.00018655565020874248,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    58
+   ],
+   "ratio": 0.0004555033513896078,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      551.4125,
+      1095.5345311821898
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      554.0375,
+      1098.1585936850754
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      556.6625,
+      1100.7826561879608
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      559.2875,
+      1103.4067186908464
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      561.9125,
+      1106.030781193732
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      564.5375,
+      1108.6548436966175
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      567.1625,
+      1111.2789061995031
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      569.7875,
+      1113.9029687023885
+     ],
+     "cells": [
+      {
+       "cell": 26,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 20
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    32,
+    61
+   ],
+   "ratio": 0.00019630836528538779,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    33,
+    61
+   ],
+   "ratio": 0.0001474850878463693,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    34,
+    35
+   ],
+   "ratio": 0.0007154767083525228,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      431.77426586888237,
+      1123.5047683072075
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.2078618740276,
+      1120.0721528936645
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      438.64145787917295,
+      1116.6395374801216
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      442.0750538843182,
+      1113.2069220665787
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      445.50864988946347,
+      1109.7743066530359
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      448.94224589460873,
+      1106.3416912394928
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      452.37584189975405,
+      1102.90907582595
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      455.8094379048993,
+      1099.476460412407
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    35,
+    38
+   ],
+   "ratio": 0.00040203882037617093,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      431.8540626121796,
+      1123.3811567603807
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      452.43336978445666,
+      1102.8053474787644
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    35,
+    42
+   ],
+   "ratio": 0.00047525227233193344,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 2,
+   "point_cell_hits": [
+    {
+     "point": [
+      431.8540626121796,
+      1123.3811567603807
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      452.43336978445666,
+      1102.8053474787644
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    36,
+    38
+   ],
+   "ratio": 0.00010645039532367145,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      452.38192371264194,
+      1102.7909669084713
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    36,
+    42
+   ],
+   "ratio": 0.0001259642768283146,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 1,
+   "point_cell_hits": [
+    {
+     "point": [
+      452.38192371264194,
+      1102.7909669084713
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    39
+   ],
+   "ratio": 0.0002545166658971887,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.93424163738973,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    41
+   ],
+   "ratio": 0.0002545249555707248,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.9342416373898,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    43
+   ],
+   "ratio": 0.00030093936339128767,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.93424163738973,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    38,
+    44
+   ],
+   "ratio": 0.0003009393633893832,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.9342416373898,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    39,
+    42
+   ],
+   "ratio": 0.00030092831051981776,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.93424163738973,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    41,
+    42
+   ],
+   "ratio": 0.00030092854798858995,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.9342416373898,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    42,
+    43
+   ],
+   "ratio": 0.000300939377420891,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.93424163738973,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Origami_flat_crane.fold",
+   "pair": [
+    42,
+    44
+   ],
+   "ratio": 0.0003009393774208904,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      424.0661595037604,
+      1131.185569311895
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      425.6397759304863,
+      1129.6074683793922
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      427.2133923572122,
+      1128.0293674468896
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      428.787008783938,
+      1126.4512665143868
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      430.3606252106639,
+      1124.873165581884
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      431.9342416373898,
+      1123.2950646493814
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      433.5078580641156,
+      1121.7169637168786
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    },
+    {
+     "point": [
+      435.0814744908415,
+      1120.1388627843758
+     ],
+     "cells": [
+      {
+       "cell": 24,
+       "hasA": false,
+       "hasB": true,
+       "CF_card": 24
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    5,
+    94
+   ],
+   "ratio": 0.0002168039416651936,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 16,
+   "point_cell_hits": [
+    {
+     "point": [
+      55.11028718948364,
+      135.79480361938477
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      56.24678564071655,
+      134.65842819213867
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      57.38328409194946,
+      133.52205276489258
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      58.51978254318237,
+      132.38567733764648
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      59.65628099441528,
+      131.2493019104004
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      60.79277944564819,
+      130.1129264831543
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      61.9292778968811,
+      128.9765510559082
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    },
+    {
+     "point": [
+      63.065776348114014,
+      127.84017562866211
+     ],
+     "cells": [
+      {
+       "cell": 89,
+       "hasA": true,
+       "hasB": false,
+       "CF_card": 20
+      }
+     ]
+    }
+   ],
+   "classification": "cell_covers_point_but_CF_misses_one_face"
+  },
+  {
+   "file": "Polygami_polygamiCross.fold",
+   "pair": [
+    107,
+    110
+   ],
+   "ratio": 0.00010825349400243775,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  },
+  {
+   "file": "Tessellations_FTpoly7.fold",
+   "pair": [
+    183,
+    233
+   ],
+   "ratio": 0.00032796667188826953,
+   "relation": "positive-area-overlap",
+   "shared_cells": [],
+   "in_BF_BFS": false,
+   "in_CF2": false,
+   "sampled_points": 0,
+   "point_cell_hits": [],
+   "classification": "new_exact_positive_missed_by_legacy_and_no_cell (candidate omission?)"
+  }
+ ]
+}

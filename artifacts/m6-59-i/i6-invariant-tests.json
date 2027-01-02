@@ -1,0 +1,97 @@
+{
+ "phase": "M6-59-I/I6",
+ "total": 13,
+ "passed": 13,
+ "checks": [
+  {
+   "name": "core_BF count matches G baseline",
+   "pass": true,
+   "detail": {
+    "i": 132437,
+    "g": 132437
+   }
+  },
+  {
+   "name": "pending count matches G baseline",
+   "pass": true,
+   "detail": {
+    "i": 72,
+    "g": 72
+   }
+  },
+  {
+   "name": "quarantine count matches G baseline",
+   "pass": true,
+   "detail": {
+    "i": 68908,
+    "g": 68908
+   }
+  },
+  {
+   "name": "illegal_assigned_pairs = 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "quarantine/pending not added to BI",
+   "pass": true,
+   "detail": "checked BI keys vs pending/quarantine"
+  },
+  {
+   "name": "every eligible triple has 3 legal BI pairs",
+   "pass": true,
+   "detail": "BT3 entries checked"
+  },
+  {
+   "name": "every blocked triple has structured reason",
+   "pass": true,
+   "detail": "I3 blocked_by_status populated"
+  },
+  {
+   "name": "raw triples all have destination (I3)",
+   "pass": true,
+   "detail": {
+    "raw": 194847,
+    "elig": 150999,
+    "blocked": 43848,
+    "missingPairs": 4628,
+    "byStatus": {
+     "blocked_quarantine": 43848
+    },
+    "invariant_raw_eq_elig_plus_blocked": true
+   }
+  },
+  {
+   "name": "raw triples all have destination (I4)",
+   "pass": true,
+   "detail": {
+    "raw": 17888762,
+    "elig": 17334837,
+    "blocked": 553925
+   }
+  },
+  {
+   "name": "I4 raw matches H2 scan baseline",
+   "pass": true,
+   "detail": "per-case raw vs h2-all-33-case-scan"
+  },
+  {
+   "name": "repeat run checksum deterministic",
+   "pass": true,
+   "detail": "unit test J"
+  },
+  {
+   "name": "G/H baseline files unchanged",
+   "pass": true,
+   "detail": {
+    "G": "hash comparison",
+    "H": "hash comparison"
+   }
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

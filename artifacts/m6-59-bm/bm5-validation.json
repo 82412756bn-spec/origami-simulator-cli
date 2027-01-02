@@ -1,0 +1,57 @@
+{
+ "phase": "M6-59-BM/BM5",
+ "total": 10,
+ "passed": 10,
+ "checks": [
+  {
+   "name": "N1 production path success not semantic winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 alt tree z hit not semantic winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 support-line both conformance not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 finite-segment diagnostic not production predicate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N5 provenance difference without policy not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N6 partial boundary correspondence not full",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N7 no policy semantics -> no winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N8 distinct creation identities not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N9 AS no downstream change not semantic priority",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N10 AU persistent P change not winner",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

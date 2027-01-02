@@ -1,0 +1,6 @@
+{
+ "phase": "M6-59-BB/BB1",
+ "method": "Production-equivalent sweep replay with provenance logging for every retained vertex: creation_seq, phase (line_endpoint vs intersection), line_id/endpoint or left/right source line IDs and exact_x/current_vertex, creation_coord. Survivor and z IDs from AF2 are looked up by exact node ID.",
+ "provenance_instrumentation": "sweep-provenance.js adds log.vertex_provenance on qInsert when res === undefined (retained vertex), and passes line_endpoint context plus intersection source context.",
+ "target_join": "AF2 survivor/z node ids joined to provenance entries and AY3 target source_line_ids; final P mapping by exact coordinate key in replay P."
+}

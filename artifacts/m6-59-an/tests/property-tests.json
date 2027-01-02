@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AN/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 174/175 shared vertex and collinear",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 174/175 same EF faces",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 175 intersection beyond line175 endpoint",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 174 intersection inside line174 segment",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 exact intersection point distance tiny",
+   "pass": true,
+   "detail": 2.24996563280965e-11
+  },
+  {
+   "name": "P6 raw events split P targets",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 P11006/P11007 lines174,214",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 line175 still present in 16 SP segments",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 overlap SE[174,175] exists",
+   "pass": true,
+   "detail": 21669
+  },
+  {
+   "name": "P10 no true alias map",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 global alias forbidden",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 raw events count 7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 incidence semantics proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 survivor remains unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 G-AM frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

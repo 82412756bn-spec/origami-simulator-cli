@@ -1,0 +1,72 @@
+{
+ "phase": "A1D-U06/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "status-alias-evidence.md",
+   "exists": true
+  },
+  {
+   "file": "status-field-usage-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "adapter-status-consumer-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "status-alias-option-comparison.json",
+   "exists": true
+  },
+  {
+   "file": "unresolved-status-alias-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "a1d-u06-decision-evidence.json",
+   "exists": true
+  }
+ ],
+ "usage_inventory": {
+  "source_status_hits": 29,
+  "source_ok_hits": 190,
+  "no_operation_status_in_source_tests_docs": true,
+  "multiple_status_semantics": true,
+  "all_source_hits_marked_non_commandresult": true,
+  "design_evidence_only": true
+ },
+ "consumer_matrix": {
+  "four_adapters": true,
+  "none_consumes_commandresult_status": true,
+  "none_has_operation_status": true,
+  "rest_legacy_conflict_recorded": true,
+  "mcp_iserror_recorded": true,
+  "ws_done_error_recorded": true
+ },
+ "option_comparison": {
+  "three_options": true,
+  "all_design_only": true,
+  "all_evaluated_fields": true,
+  "no_option_adopted": true,
+  "alias_necessity_insufficient": true
+ },
+ "decision_evidence": {
+  "status_open_approved_false": true,
+  "recommendation_defer": true,
+  "current_status_not_unique": true,
+  "ok_invariant_not_observable": true,
+  "no_adapter_consumers": true,
+  "dual_alias_necessity_false": true,
+  "fb02_blocked": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "decision_open_preserved": true,
+  "dependency_open_preserved": true,
+  "freeze_blocked_preserved": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

@@ -1,0 +1,1351 @@
+{
+ "phase": "M6-59-CB/CB1",
+ "schema_version": "CB-CONTRACT-V1",
+ "status_enum": [
+  "VERIFIED",
+  "PARTIALLY_VERIFIED",
+  "NOT_VERIFIED",
+  "OWNER_DECISION_REQUIRED",
+  "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+  "ENGINEERING_IMPLEMENTATION_REQUIRED",
+  "NOT_TESTED",
+  "NOT_APPLICABLE"
+ ],
+ "requirement_fields": [
+  "requirement_id",
+  "domain",
+  "description",
+  "source_stage",
+  "requirement_type",
+  "owner_role",
+  "blocking_scope",
+  "acceptance_criteria",
+  "required_evidence",
+  "current_status",
+  "dependency_ids",
+  "verification_method",
+  "out_of_scope_conditions"
+ ],
+ "domain_definitions": {
+  "R-A": "Policy Owner Decisions",
+  "R-B": "Rejected Decision Governance",
+  "R-C": "Identity & Authentication",
+  "R-D": "Signature & Key Lifecycle",
+  "R-E": "Authorization",
+  "R-F": "External Import Trust",
+  "R-G": "Persistence & Recovery",
+  "R-H": "Gate & Audit Operations"
+ },
+ "requirements": [
+  {
+   "requirement_id": "RA-01",
+   "domain": "R-A",
+   "description": "Formal owner decisions for D01–D11 with complete rationale, scope, policy version, effective date, exceptions, and evidence refs",
+   "source_stage": "BT/BU/CA0",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "All 11 decisions have accepted owner records with metadata completing BU schema and no pending state",
+   "required_evidence": [
+    "accepted owner decisions D01-D11",
+    "decision metadata fields",
+    "policy version and effective date",
+    "exceptions and evidence refs"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "readiness evaluator + owner approval record check",
+   "out_of_scope_conditions": [
+    "no agent-generated defaults",
+    "no inferred owner choice"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RA-02",
+   "domain": "R-A",
+   "description": "Decision metadata completeness: owner, rationale, scope, policy version, effective date, exceptions, evidence references",
+   "source_stage": "BT/BU/CA3",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "Every accepted decision field is populated per schema and passes V2.1 validation",
+   "required_evidence": [
+    "accepted decision records",
+    "schema compliance report",
+    "owner approval reference"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "verification_method": "schema validation + owner signoff",
+   "out_of_scope_conditions": [
+    "do not fill real identity with mock"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RA-03",
+   "domain": "R-A",
+   "description": "D01–D11 conflict and dependency adjudication including 6 hard conflicts and evidence dependencies",
+   "source_stage": "BU/BT/BO",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "Conflict rules and dependency branches are explicitly resolved or retained as fail-closed policy",
+   "required_evidence": [
+    "conflict adjudication matrix",
+    "owner decisions on CF-01..CF-06 and ED-01"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "verification_method": "policy review + evaluator conflict check",
+   "out_of_scope_conditions": [
+    "do not pick option automatically"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RA-04",
+   "domain": "R-A",
+   "description": "Representative selection, tie-break, equivalence, grouping, ambiguity, and fail-closed semantics",
+   "source_stage": "BO/BP/BT/CA0",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "Owner defines equivalence relation, grouping scope, representative identity, tie-break, and ambiguity handling",
+   "required_evidence": [
+    "semantic requirement decisions RS-01..RS-12",
+    "approved rule contract",
+    "fail-closed rule table"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "verification_method": "policy owner contract approval",
+   "out_of_scope_conditions": [
+    "no semantic oracle before approval"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RA-05",
+   "domain": "R-A",
+   "description": "Explicit semantic exclusions and out-of-scope scope boundaries for policy decisions",
+   "source_stage": "BT/BO",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "Out-of-scope conditions and non-goals are stated and approved",
+   "required_evidence": [
+    "out-of-scope register",
+    "owner signoff"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RA-01"
+   ],
+   "verification_method": "policy review",
+   "out_of_scope_conditions": [
+    "no implicit scope expansion"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RA-06",
+   "domain": "R-A",
+   "description": "Policy versioning, change management, and re-approval process",
+   "source_stage": "BT/BU/BV/BW",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_POLICY_SEMANTICS_READY"
+   ],
+   "acceptance_criteria": "Policy version increments, change approval flow, re-evaluation rules, and supersession are defined",
+   "required_evidence": [
+    "policy version policy document",
+    "change workflow",
+    "re-approval evidence"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RA-01",
+    "RA-02"
+   ],
+   "verification_method": "governance review + evaluator dependency check",
+   "out_of_scope_conditions": [
+    "no silent policy mutation"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RB-01",
+   "domain": "R-B",
+   "description": "Formal approval of R1 independent append-only rejected-decision log (candidate from CA3)",
+   "source_stage": "CA3/CA0",
+   "requirement_type": "GOVERNANCE_APPROVAL",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "acceptance_criteria": "R1 isolated log is formally approved or rejected by governance owner; candidate is not a contract until approved",
+   "required_evidence": [
+    "signed approval of R1 candidate",
+    "approved contract version",
+    "approval reference"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "governance approval + evaluator approval check",
+   "out_of_scope_conditions": [
+    "do not treat CA3 prototype as approved contract"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RB-02",
+   "domain": "R-B",
+   "description": "Rejected record field schema: 14 fields with required/optional/nullable and versioning",
+   "source_stage": "CA3",
+   "requirement_type": "SCHEMA",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "acceptance_criteria": "Final schema version fixes all 14 fields and validation rules; no mock identity or fixture reference accepted as real evidence",
+   "required_evidence": [
+    "approved rejection schema JSON",
+    "schema validator",
+    "evidence dependency resolution"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RB-01"
+   ],
+   "verification_method": "schema conformance + governance approval",
+   "out_of_scope_conditions": [
+    "no production contract before approval"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RB-03",
+   "domain": "R-B",
+   "description": "Rejection authority, reason taxonomy, and evidence requirements",
+   "source_stage": "CA3",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "acceptance_criteria": "Authority roles, reason codes, and minimum evidence for rejection are defined",
+   "required_evidence": [
+    "authority matrix",
+    "reason taxonomy",
+    "evidence rules"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RB-01"
+   ],
+   "verification_method": "policy review + approval",
+   "out_of_scope_conditions": [
+    "no inferred reason codes"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RB-04",
+   "domain": "R-B",
+   "description": "Rejected lifecycle: resubmit, withdraw, correction, supersede, and audit rules",
+   "source_stage": "CA3/CB3",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "acceptance_criteria": "Formal states versus events, immutability, correction append-only rules, and resubmission linkage are approved",
+   "required_evidence": [
+    "lifecycle state machine",
+    "transition/event contract",
+    "audit rules"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RB-01",
+    "RB-02"
+   ],
+   "verification_method": "governance contract review",
+   "out_of_scope_conditions": [
+    "no editing/rewriting rejected history"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RB-05",
+   "domain": "R-B",
+   "description": "Rejected log linkage to accepted ledger, retention, and missing-log gate behavior",
+   "source_stage": "CA3/CA6",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_REJECTED_AUDIT_CONTRACT_READY"
+   ],
+   "acceptance_criteria": "Cross-ledger reference, retention policy, deletion/rollback detection, and fail-closed gate behavior are approved",
+   "required_evidence": [
+    "linkage contract",
+    "retention schedule",
+    "gate behavior rule"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RB-01",
+    "RB-02"
+   ],
+   "verification_method": "governance signoff + evaluator check",
+   "out_of_scope_conditions": [
+    "no auto-recovery of accepted state"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RC-01",
+   "domain": "R-C",
+   "description": "Signer identity provider, principal issuance, and verification evidence",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_IDENTITY_READY"
+   ],
+   "acceptance_criteria": "Real identity provider verifies signer principal with issuer, version, authentication context, and verification reference",
+   "required_evidence": [
+    "provider interface spec",
+    "identity verification evidence",
+    "issuer trust policy"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "provider integration test + audit",
+   "out_of_scope_conditions": [
+    "no mock identity as real evidence"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RC-02",
+   "domain": "R-C",
+   "description": "Owner, reviewer, and service identity registry with registration and verification",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_IDENTITY_READY"
+   ],
+   "acceptance_criteria": "All governance principals are registered, typed, and verifiable; service identities are separated from human identities",
+   "required_evidence": [
+    "identity registry export",
+    "principal type mapping",
+    "verification evidence"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "identity registry audit",
+   "out_of_scope_conditions": [
+    "no real names in fixtures"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RC-03",
+   "domain": "R-C",
+   "description": "Identity revocation, lifecycle change, and historical identity verification",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_IDENTITY_READY"
+   ],
+   "acceptance_criteria": "Revoked/changed identities are blocked for new actions while historical verification uses archived lifecycle evidence",
+   "required_evidence": [
+    "revocation records",
+    "identity history",
+    "historical verification policy"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [
+    "RC-01",
+    "RC-02"
+   ],
+   "verification_method": "provider audit + failure tests",
+   "out_of_scope_conditions": [
+    "no retroactive silently-trusted identity"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RC-04",
+   "domain": "R-C",
+   "description": "Binding between organization identity and decision owner/reviewer fields",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_IDENTITY_READY"
+   ],
+   "acceptance_criteria": "Organization policy defines how owner/reviewer fields bind to authenticated identities and detects mismatch",
+   "required_evidence": [
+    "owner identity binding policy",
+    "reviewer mapping",
+    "mismatch handling rule"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RC-01",
+    "RC-02"
+   ],
+   "verification_method": "policy review + interface test",
+   "out_of_scope_conditions": [
+    "do not let signer field self-assert owner"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RC-05",
+   "domain": "R-C",
+   "description": "Identity provider unavailable fail-closed behavior and evidence",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_IDENTITY_READY"
+   ],
+   "acceptance_criteria": "Identity unverification closes protected gates and never falls back to cached identity",
+   "required_evidence": [
+    "failure mode design",
+    "negative tests",
+    "audit log evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RC-01"
+   ],
+   "verification_method": "contract tests + fault injection",
+   "out_of_scope_conditions": [
+    "do not silently downgrade to anonymous"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-01",
+   "domain": "R-D",
+   "description": "Canonical signing payload and signature envelope specification",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Spec fixes ledger domain, envelope, payload, sequence, previous hash, signer, and canonicalization fields",
+   "required_evidence": [
+    "canonicalization spec",
+    "signature envelope schema",
+    "test vectors"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "independent verifier cross-check",
+   "out_of_scope_conditions": [
+    "no algorithm/provider selected here"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-02",
+   "domain": "R-D",
+   "description": "Key generation, storage, and KMS/H SM provider integration",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Real key generation/storage provider manages fixture-free keys with access controls and audit",
+   "required_evidence": [
+    "KMS/HSM interface",
+    "key creation audit",
+    "access control evidence"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "security audit",
+   "out_of_scope_conditions": [
+    "no keys in fixtures or source"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-03",
+   "domain": "R-D",
+   "description": "Key rotation, revocation, and historical signature verification policy",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Key lifecycle records validity windows; rotation/revocation behavior for historical records is defined",
+   "required_evidence": [
+    "key lifecycle registry",
+    "rotation/revocation policy",
+    "historical verification evidence"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [
+    "RD-02"
+   ],
+   "verification_method": "security review + verification test",
+   "out_of_scope_conditions": [
+    "no trust of revoked key by default"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-04",
+   "domain": "R-D",
+   "description": "Compromised key handling and fail-closed signature failure behavior",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Compromised/unknown/revoked keys close affected gates and trigger audit workflow",
+   "required_evidence": [
+    "incident runbook",
+    "gate-closing tests",
+    "audit evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RD-02",
+    "RD-03"
+   ],
+   "verification_method": "fault injection + security review",
+   "out_of_scope_conditions": [
+    "no silent re-signing of history"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-05",
+   "domain": "R-D",
+   "description": "Signature algorithm and version migration policy",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Approved algorithm identifiers, migration window, dual-verification, and retirement rules exist",
+   "required_evidence": [
+    "algorithm policy",
+    "migration plan",
+    "approval reference"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RD-01",
+    "RD-03"
+   ],
+   "verification_method": "security/governance approval",
+   "out_of_scope_conditions": [
+    "no algorithm chosen without security/owner decision"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RD-06",
+   "domain": "R-D",
+   "description": "Signature verification integration with gate fail-closed contract",
+   "source_stage": "CA2/CA7/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_SIGNATURE_AND_KEY_READY"
+   ],
+   "acceptance_criteria": "Signature state is a required gate input; invalid/unavailable/revoked signatures close real gates",
+   "required_evidence": [
+    "integration spec",
+    "negative tests",
+    "gate evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RD-01",
+    "RD-03"
+   ],
+   "verification_method": "interface tests + gate isolation audit",
+   "out_of_scope_conditions": [
+    "signature valid does not imply source trusted"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-01",
+   "domain": "R-E",
+   "description": "Authorization roles for proposal create, approval, rejection, and supersession",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Role matrix defines who can create, approve, reject, and supersede decisions",
+   "required_evidence": [
+    "approved role matrix",
+    "operation-role mapping",
+    "authorization policy version"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "policy approval",
+   "out_of_scope_conditions": [
+    "no role inferred from engineering"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-02",
+   "domain": "R-E",
+   "description": "Authorization roles for external import, recovery, schema publish, and gate evaluation",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "GOVERNANCE_APPROVAL",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Role matrix defines who can import, recover, publish schema, and evaluate/manual gate actions",
+   "required_evidence": [
+    "approved role matrix",
+    "separation constraints",
+    "authorization policy version"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "governance approval",
+   "out_of_scope_conditions": [
+    "no blanket admin role by default"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-03",
+   "domain": "R-E",
+   "description": "Separation of duties, conflict-of-interest rules, and same-person multi-role approval",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Conflicting roles cannot self-approve; multi-role exceptions require explicit organization approval",
+   "required_evidence": [
+    "separation-of-duties matrix",
+    "multi-role exception policy",
+    "approval evidence"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RE-01",
+    "RE-02"
+   ],
+   "verification_method": "governance review",
+   "out_of_scope_conditions": [
+    "no implicit role aggregation"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-04",
+   "domain": "R-E",
+   "description": "Authorization registry, policy versioning, and evaluation API",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Registry evaluates principal/operation/resource/policy version and returns authorization evidence",
+   "required_evidence": [
+    "registry schema",
+    "policy version records",
+    "API contract"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "integration test + audit",
+   "out_of_scope_conditions": [
+    "identity verified does not imply authorization granted"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-05",
+   "domain": "R-E",
+   "description": "Permission change, revocation, and authorization evidence retention",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Permission changes/revocations are auditable and historical decisions retain evaluation evidence",
+   "required_evidence": [
+    "change log",
+    "revocation records",
+    "retention evidence"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [
+    "RE-04"
+   ],
+   "verification_method": "audit + registry test",
+   "out_of_scope_conditions": [
+    "no silent permission mutation"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RE-06",
+   "domain": "R-E",
+   "description": "Authorization interface binding principal, operation, resource, policy version, evidence, and timestamp",
+   "source_stage": "CA2/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_AUTHORIZATION_READY"
+   ],
+   "acceptance_criteria": "Every authorization request/result binds all six fields and fails closed when registry/policy version unavailable",
+   "required_evidence": [
+    "interface spec",
+    "contract tests",
+    "negative evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RE-01",
+    "RE-04"
+   ],
+   "verification_method": "contract tests + audit",
+   "out_of_scope_conditions": [
+    "no authorization cache bypass"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-01",
+   "domain": "R-F",
+   "description": "Trusted source registry, source identity, and source revocation",
+   "source_stage": "CA4/CB5",
+   "requirement_type": "EXTERNAL_INFRASTRUCTURE",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "External sources are registered, authenticated, trusted by explicit policy, and revocable",
+   "required_evidence": [
+    "source registry",
+    "source identity proof",
+    "trust/revocation policy"
+   ],
+   "current_status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "security audit + import tests",
+   "out_of_scope_conditions": [
+    "chain valid does not imply source trusted"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-02",
+   "domain": "R-F",
+   "description": "Import authorization and dispatcher role",
+   "source_stage": "CA4/CB5",
+   "requirement_type": "GOVERNANCE_APPROVAL",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "Only authorized principals may request/accept external historical imports",
+   "required_evidence": [
+    "approved import authorization policy",
+    "role assignment evidence",
+    "audit trail"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "governance approval",
+   "out_of_scope_conditions": [
+    "no engineering self-import approval"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-03",
+   "domain": "R-F",
+   "description": "External ledger identity, domain separation, and genesis/root context",
+   "source_stage": "CA4/CB5",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "Imported ledger binds ledger identity, genesis/root context, and domain separation to prevent cross-ledger replay",
+   "required_evidence": [
+    "ledger domain ID spec",
+    "genesis context format",
+    "replay tests"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "contract tests",
+   "out_of_scope_conditions": [
+    "no cross-ledger signature acceptance"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-04",
+   "domain": "R-F",
+   "description": "Policy for duplicate import, conflicting history, old snapshot, unknown schema, and quarantine disposition",
+   "source_stage": "CA4/CB5",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "Explicit policy defines reject/quarantine/reconcile disposition for each conflict class",
+   "required_evidence": [
+    "approved disposition matrix",
+    "exception handling policy",
+    "reconciliation authority"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "policy approval",
+   "out_of_scope_conditions": [
+    "do not accept valid conflicting histories silently"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-05",
+   "domain": "R-F",
+   "description": "External import validator and disposition mechanics",
+   "source_stage": "CA4/CA5/CB5",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "Validator independently reports schema, chain, source, signature, authorization, duplicate/conflict, dependency, and lineage status",
+   "required_evidence": [
+    "CA4 fixture results",
+    "import validator code",
+    "independent replay evidence"
+   ],
+   "current_status": "PARTIALLY_VERIFIED",
+   "dependency_ids": [],
+   "verification_method": "CA4/CB5 evidence + real-source tests",
+   "out_of_scope_conditions": [
+    "fixture-level verification only; not real source trust"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RF-06",
+   "domain": "R-F",
+   "description": "Source revocation, quarantine reconciliation, and cross-ledger lineage",
+   "source_stage": "CA4/CB5",
+   "requirement_type": "OPERATIONAL_POLICY",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_EXTERNAL_IMPORT_TRUST_READY"
+   ],
+   "acceptance_criteria": "Revoked sources cannot import; quarantined records require authorized reconciliation with lineage retained",
+   "required_evidence": [
+    "revocation test evidence",
+    "quarantine reconciliation procedure",
+    "lineage records"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RF-01",
+    "RF-04"
+   ],
+   "verification_method": "governance approval + audit",
+   "out_of_scope_conditions": [
+    "no quarantine auto-promotion"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-01",
+   "domain": "R-G",
+   "description": "Durable append and atomic commit specification for governance ledger",
+   "source_stage": "CA5/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_DURABLE_PERSISTENCE_READY"
+   ],
+   "acceptance_criteria": "Append protocol defines validation, serialization, temp write, flush, fsync, rename, directory fsync, and recovery states",
+   "required_evidence": [
+    "durability design",
+    "atomic commit spec",
+    "crash matrix"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "design review + real test plan",
+   "out_of_scope_conditions": [
+    "no claim from in-memory simulation"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-02",
+   "domain": "R-G",
+   "description": "Real local/process crash, fsync, disk-full, and storage failure test execution and evidence",
+   "source_stage": "CA5/CB6",
+   "requirement_type": "TEST_EVIDENCE",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "blocking_scope": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Real isolated environment tests prove durable committed vs not committed states with no undetected half-commit",
+   "required_evidence": [
+    "real crash test logs",
+    "fsync/rename evidence",
+    "disk-full/partial-write results",
+    "rollback proof"
+   ],
+   "current_status": "NOT_TESTED",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "verification_method": "isolated real filesystem/process tests",
+   "out_of_scope_conditions": [
+    "production environment out of scope"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": true,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-03",
+   "domain": "R-G",
+   "description": "Recovery journal, replay checkpoint, and snapshot consistency design",
+   "source_stage": "CA5/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Recovery journal/checkpoint can reconstruct replay state and invalidate stale snapshot/cache",
+   "required_evidence": [
+    "journal schema",
+    "checkpoint procedure",
+    "recovery test evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "verification_method": "fault injection + design review",
+   "out_of_scope_conditions": [
+    "no stale snapshot acceptance"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-04",
+   "domain": "R-G",
+   "description": "Quarantine retention, backup, restore, and disaster recovery",
+   "source_stage": "CA6/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "blocking_scope": [
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Quarantine records and recovery artifacts are retained, backed up, restorable, and lineage-preserving",
+   "required_evidence": [
+    "retention policy implementation",
+    "backup/restore drill",
+    "DR plan evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "verification_method": "restore drill + audit",
+   "out_of_scope_conditions": [
+    "no overwrite of original evidence"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-05",
+   "domain": "R-G",
+   "description": "Recovery operator authorization and audit trail",
+   "source_stage": "CA6/CB6",
+   "requirement_type": "GOVERNANCE_APPROVAL",
+   "owner_role": "GOVERNANCE_OWNER",
+   "blocking_scope": [
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Only authorized roles can execute recovery; every recovery action records operator evidence and lineage",
+   "required_evidence": [
+    "recovery authorization policy",
+    "operator audit records",
+    "lineage descriptors"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [
+    "RE-02"
+   ],
+   "verification_method": "governance approval + audit",
+   "out_of_scope_conditions": [
+    "no anonymous recovery"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-06",
+   "domain": "R-G",
+   "description": "Recovery provenance lineage completeness",
+   "source_stage": "CA6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Recovery descriptors preserve original hash/count, prefix boundary, quarantine source positions, recovered hash, replay hash, gate, and operator evidence",
+   "required_evidence": [
+    "CA6 lineage artifacts",
+    "real recovery lineage evidence"
+   ],
+   "current_status": "PARTIALLY_VERIFIED",
+   "dependency_ids": [
+    "RG-03"
+   ],
+   "verification_method": "CA6 fixture verification + real recovery test",
+   "out_of_scope_conditions": [
+    "recovered gate eligible does not prove original history complete"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RG-07",
+   "domain": "R-G",
+   "description": "Concurrent append, disk full, partial write, and storage failure handling",
+   "source_stage": "CA5/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_DURABLE_PERSISTENCE_READY",
+    "GATE_RECOVERY_READY"
+   ],
+   "acceptance_criteria": "Concurrent append and storage failure cases result in COMMITTED, NOT_COMMITTED, RECOVERY_REQUIRED, or CORRUPT with gate closed on uncertainty",
+   "required_evidence": [
+    "concurrency test plan",
+    "partial write tests",
+    "storage failure evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RG-01"
+   ],
+   "verification_method": "fault injection + audit",
+   "out_of_scope_conditions": [
+    "no success report for uncertain commit"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-01",
+   "domain": "R-H",
+   "description": "Policy, oracle, and production gate provenance and versioning",
+   "source_stage": "CA7/CB4",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Gate evaluation records input provenance, evaluator version, policy version, and separates fixture vs real readiness",
+   "required_evidence": [
+    "CA7 matrix",
+    "gate provenance schema",
+    "versioned evaluator evidence"
+   ],
+   "current_status": "PARTIALLY_VERIFIED",
+   "dependency_ids": [],
+   "verification_method": "gate isolation tests + design review",
+   "out_of_scope_conditions": [
+    "mock gate passing is not real gate opening"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-02",
+   "domain": "R-H",
+   "description": "Audit log, monitoring, alerting, and evidence collection operations",
+   "source_stage": "CA7/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Audit events, monitoring, alerting, and retention are operational with access controls",
+   "required_evidence": [
+    "audit log schema",
+    "monitoring/alert config",
+    "retention evidence"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "operations audit",
+   "out_of_scope_conditions": [
+    "no log viewed as signature authenticity guarantee"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-03",
+   "domain": "R-H",
+   "description": "Emergency closure and manual override authorization policy",
+   "source_stage": "CA7/CB8",
+   "requirement_type": "POLICY_DECISION",
+   "owner_role": "POLICY_OWNER",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Who may close gates, override, or reopen them is explicitly authorized with evidence and two-person rule if required",
+   "required_evidence": [
+    "approved emergency policy",
+    "override audit procedure",
+    "approval references"
+   ],
+   "current_status": "OWNER_DECISION_REQUIRED",
+   "dependency_ids": [],
+   "verification_method": "policy approval",
+   "out_of_scope_conditions": [
+    "no implicit manual override"
+   ],
+   "requires_owner_approval": true,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-04",
+   "domain": "R-H",
+   "description": "Gate input provenance including trust, import, transaction, and recovery lineage layers",
+   "source_stage": "CA7",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Gate inputs explicitly include authenticity, external source, transaction state, and recovery lineage; unverified inputs close gate",
+   "required_evidence": [
+    "CA7 cross-layer matrix",
+    "gate input contract",
+    "negative test evidence"
+   ],
+   "current_status": "PARTIALLY_VERIFIED",
+   "dependency_ids": [],
+   "verification_method": "gate isolation audit + integration tests",
+   "out_of_scope_conditions": [
+    "no out-of-band memory bypass"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-05",
+   "domain": "R-H",
+   "description": "Audit record retention, immutability, and backup",
+   "source_stage": "CA6/CB6",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Audit records are immutable/append-only, retained per policy, backed up, and verifiable",
+   "required_evidence": [
+    "retention implementation",
+    "immutability/backup evidence",
+    "restore test"
+   ],
+   "current_status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "dependency_ids": [
+    "RH-02"
+   ],
+   "verification_method": "audit + restore test",
+   "out_of_scope_conditions": [
+    "no silent deletion/rollback"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  },
+  {
+   "requirement_id": "RH-06",
+   "domain": "R-H",
+   "description": "Gate evaluation versioning, cache invalidation, and stale-cache fail-closed behavior",
+   "source_stage": "CA7/CB8",
+   "requirement_type": "ENGINEERING_IMPLEMENTATION",
+   "owner_role": "ENGINEERING_TEAM",
+   "blocking_scope": [
+    "GATE_AUDIT_OPERATIONS_READY"
+   ],
+   "acceptance_criteria": "Gate cache is versioned and recomputed; stale cache never opens a gate",
+   "required_evidence": [
+    "CA7/CA8 cache evidence",
+    "cache invalidation tests",
+    "gate version records"
+   ],
+   "current_status": "PARTIALLY_VERIFIED",
+   "dependency_ids": [
+    "RH-01"
+   ],
+   "verification_method": "evaluator cache-stale fixtures + audit",
+   "out_of_scope_conditions": [
+    "no cached OPEN trust"
+   ],
+   "requires_owner_approval": false,
+   "requires_real_infrastructure": false,
+   "required_schema_version": "CB-CONTRACT-V1"
+  }
+ ],
+ "summary": {
+  "total_requirements": 47,
+  "status_counts": {
+   "OWNER_DECISION_REQUIRED": 21,
+   "EXTERNAL_INFRASTRUCTURE_REQUIRED": 8,
+   "ENGINEERING_IMPLEMENTATION_REQUIRED": 12,
+   "PARTIALLY_VERIFIED": 5,
+   "NOT_TESTED": 1
+  },
+  "owner_role_counts": {
+   "POLICY_OWNER": 10,
+   "GOVERNANCE_OWNER": 10,
+   "SECURITY_IDENTITY_TEAM": 9,
+   "ENGINEERING_TEAM": 15,
+   "PLATFORM_INFRA_TEAM": 3
+  },
+  "domains_covered": 8
+ }
+}

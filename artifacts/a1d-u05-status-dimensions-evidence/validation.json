@@ -1,0 +1,75 @@
+{
+ "phase": "A1D-U05/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "status-dimensions-evidence.md",
+   "exists": true
+  },
+  {
+   "file": "adapter-status-mapping-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "status-enum-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "status-combination-audit.json",
+   "exists": true
+  },
+  {
+   "file": "unresolved-status-semantics.md",
+   "exists": true
+  },
+  {
+   "file": "a1d-u05-decision-evidence.json",
+   "exists": true
+  }
+ ],
+ "adapter_matrix": {
+  "four_adapters": true,
+  "all_no_unified_mapping": true,
+  "all_have_source_evidence": true,
+  "cli_exit_and_deliver_partial_observed": true,
+  "rest_200_ok_nonzero_observed": true,
+  "mcp_iserror_and_protocol_version_observed": true,
+  "ws_done_error_observed": true
+ },
+ "enum_inventory": {
+  "dimensions": 4,
+  "all_candidate_only": true,
+  "no_current_normalized_status": true,
+  "covers_transport_execution_operation_alias": true
+ },
+ "combination_audit": {
+  "all_63_combinations": true,
+  "status_counts": {
+   "INVALID": 20,
+   "VALID": 8,
+   "CONDITIONAL": 28,
+   "NOT_APPLICABLE": 7
+  },
+  "all_key_checks_match": true,
+  "conditions_present": true,
+  "unresolved_enum_questions_present": true
+ },
+ "decision_evidence": {
+  "current_status_open": true,
+  "recommendation_defer": true,
+  "separation_supported_but_fields_not_frozen": true,
+  "preliminary_top_level_not_adopted": true,
+  "meta_not_preferred_hybrid_not_supported": true,
+  "dependency_a1d_u01_preserved": true,
+  "fb02_blocked": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "decision_open_preserved": true,
+  "freeze_blocked_preserved": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

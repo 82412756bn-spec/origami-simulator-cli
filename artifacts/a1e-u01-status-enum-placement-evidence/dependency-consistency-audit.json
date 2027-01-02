@@ -1,0 +1,103 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "READ_ONLY_DEPENDENCY_AUDIT",
+ "decision_id": "A1E-U01",
+ "open_entry": {
+  "decision_id": "A1E-U01",
+  "source_stage": "A1-E",
+  "decision_question": "Approve transport_status/execution_status/operation_status enum values and placement (top-level vs meta)",
+  "owner_role": "ARCHITECTURE_OWNER",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "TOP_LEVEL_ENUMS_AS_PROPOSED",
+   "META_PLACEMENT",
+   "ALTERNATE_ENUM_SET_REQUIRES_OWNER_DEFINITION"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Result"
+  ],
+  "dependency_ids": [
+   "A1D-U05"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "three status separation principle"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "status enum/placement normative table"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "A1D-U05",
+   "status": "OPEN",
+   "decision_question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values",
+   "constraint": "U05 supports three status dimensions as principle but field placement/enum not frozen; U01 depends on it."
+  },
+  {
+   "id": "A1D-U06",
+   "status": "OPEN",
+   "decision_question": "Approve status/operation_status alias/rename policy (keep status required or deprecate)",
+   "constraint": "status vs operation_status alias/rename OPEN; affects whether top-level operation_status is duplicate authority."
+  },
+  {
+   "id": "A1D-U07",
+   "status": "OPEN",
+   "decision_question": "Approve partial-result business rules per command and per-artifact generation separation",
+   "constraint": "per-command partial business rules OPEN/DEFER; operation_status=partial cannot be validated against verified business paths."
+  },
+  {
+   "id": "A1E-U02",
+   "status": "OPEN",
+   "decision_question": "Approve revised partial/error invariant: partial may have null error with localized error/warning diagnostics, or non-null for primary sub-operation failure",
+   "constraint": "partial/error invariant OPEN/DEFER; U01 must not freeze partial/error relationship."
+  }
+ ],
+ "checks": {
+  "dependencies_open": true,
+  "u01_original_open": true,
+  "can_freeze_u01_alone": false,
+  "separation_principle_supported": true,
+  "partial_dependency_u07": true,
+  "partial_error_dependency_u02": true,
+  "source_facts_can_stand_alone": [
+   "U07/U02 source behavior facts: adapters lack normalized statuses; REST 200+ok+nonzero; WS done != success; diagnostic gaps"
+  ],
+  "normative_conclusions_blocked": [
+   "field placement freeze",
+   "exact enum table freeze",
+   "operation_status=partial semantics",
+   "status/operation alias freeze",
+   "FB-02 schema freeze"
+  ]
+ },
+ "summary": {
+  "dependencies_open": 4,
+  "U01_open": true,
+  "freeze_blocked_by": [
+   "A1D-U05",
+   "A1D-U06",
+   "A1D-U07",
+   "A1E-U02",
+   "A1E-U01",
+   "FB-02"
+  ],
+  "conclusion": "U01 can record source evidence but cannot adopt/freeze enums/placement; DEFER."
+ }
+}

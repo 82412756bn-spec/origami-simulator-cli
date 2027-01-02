@@ -1,0 +1,32 @@
+{
+ "phase": "M6-59-T/T4-compare",
+ "oracle": {
+  "production_dispatch_health_dependent": 170,
+  "candidate_dispatch_health_dependent": 0,
+  "source_relation_match": 170,
+  "source_method_match": 170,
+  "candidate_fail_closed": 0
+ },
+ "cf_fc": {
+  "production_parity_violations": {
+   "edges": 22448,
+   "violating_edges": 110,
+   "violating_face_edges": 157
+  },
+  "candidate_consistent_face_violations": {
+   "edges": 22448,
+   "violating_edges": 0,
+   "violating_face_edges": 0
+  },
+  "consistent_faces": 301,
+  "conflict_faces": 8,
+  "production_true_omissions": 149,
+  "candidate_true_misses": 0,
+  "centroid_candidates_s5": 213,
+  "centroid_false_positives": 64,
+  "r4_real_overlap_cells": 20,
+  "r4_real_overlap_fixed": 20,
+  "r4_noise_cells": 8
+ },
+ "production_status": "unchanged; prototype only; not production-approved"
+}

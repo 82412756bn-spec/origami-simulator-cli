@@ -1,0 +1,127 @@
+{
+ "phase": "M6-59-AR/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 exact active set preserved for all 1978 alt trees",
+   "pass": true,
+   "detail": {
+    "valid_exact_set": 1978,
+    "valid_different_tree": 1978,
+    "z_hit": 868,
+    "nonbase_z_hit": 850,
+    "changed_target": 877,
+    "survivor": 1101,
+    "new_vertex": 9,
+    "other_existing": 0,
+    "collision_orders": 0
+   }
+  },
+  {
+   "name": "P2 86/86 events non-base z reachable",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "P3 same comparator and same AVL class",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 pending event same vertex/coord",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 alt trees differ from production hash",
+   "pass": true,
+   "detail": 1978
+  },
+  {
+   "name": "P6 witness exact-set z hit all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 witness result != production survivor all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no downstream semantic claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 result distribution totals sum 1978",
+   "pass": true,
+   "detail": {
+    "valid_exact_set": 1978,
+    "valid_different_tree": 1978,
+    "z_hit": 868,
+    "nonbase_z_hit": 850,
+    "changed_target": 877,
+    "survivor": 1101,
+    "new_vertex": 9,
+    "other_existing": 0,
+    "collision_orders": 0
+   }
+  },
+  {
+   "name": "P11 production fixed-order replay still exact",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 G-AQ frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 witness order IDs nonbase all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 all qualified alt tree hashes distinct from prod",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 summary says no semantic correctness",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AO/AO4",
+ "answered": [
+  "why 11261/11503 split: raw numeric scatter > eps in x among 175/214 occurrences, plus point_comp non-transitive epsilon-box and AVL path attaching event4/5 to 11503",
+  "canonical IDs 11261/11503 are deterministic under fixed replay but discovery-order ids are not provenance-stable",
+  "P11006/P11007 incidence signatures distinct; topology equivalence unproven"
+ ],
+ "remaining_unresolved": [
+  "no proven topological equivalence between P11006 and P11007",
+  "no survivor selection rule approved",
+  "point_comp non-transitivity operational risk remains (AF/AG)",
+  "source pair 175/214 and174/214 occurrences mix at P11007 due path attachment",
+  "multi-P mapping remains fail-closed"
+ ],
+ "approval_status": "CANONICAL_VERTEX_SPLIT_MECHANISM_EXPLAINED_TOPOLOGY_UNRESOLVED_FAIL_CLOSED",
+ "conclusion": "AO explains canonical split mechanism but does not approve a survivor or merge; topology remains unresolved."
+}

@@ -1,0 +1,70 @@
+{
+ "phase": "M6-59-AG/AG5",
+ "proposed_responsibility_boundary": {
+  "layer_1_order_relation": {
+   "contract": "strict total order on canonical point identity, e.g. exact coordinate tuple plus stable provenance canonical ID",
+   "allowed_properties": [
+    "reflexive",
+    "antisymmetric",
+    "transitive",
+    "total"
+   ],
+   "forbidden": [
+    "epsilon tolerance equivalence inside comparator",
+    "returning 0 for distinct geometric points",
+    "vertex-id tie-break over non-transitive epsilon chains"
+   ],
+   "avl_consequence": "AVL/Q ordering, search and rebalancing become permutation-invariant and tree-shape independent"
+  },
+  "layer_2_geometric_merge_relation": {
+   "contract": "explicit geometric merge/equivalence operator separate from comparator",
+   "requirements": [
+    "symmetric",
+    "either transitive equivalence or explicit ambiguity resolution",
+    "bounded chain policy",
+    "provenance completeness",
+    "fail-closed on ambiguous chain/grid boundary"
+   ],
+   "options_to_review": [
+    "pairwise eps with explicit ambiguity queue",
+    "transitive closure with chain guard",
+    "grid quantization with boundary exception",
+    "no automatic merge fail-closed"
+   ],
+   "forbidden": [
+    "implicit merge via comparator==0",
+    "unbounded transitive closure without chain evidence"
+   ]
+  },
+  "layer_3_representative_selection": {
+   "contract": "deterministic provenance-based survivor selector independent of insertion/tree order",
+   "requirements": [
+    "candidate priority defined from original geometry/provenance",
+    "canonical id fallback",
+    "record selected representative and rejected candidates",
+    "permutation invariance"
+   ],
+   "forbidden": [
+    "first node encountered on AVL search path",
+    "vertex discovery order as sole priority"
+   ]
+  }
+ },
+ "candidate_assessments": {
+  "O3_exact_total_order": "valid ordering candidate; requires separate merge layer",
+  "O4_grid_total_order": "valid total order but changes merge boundary if conflated",
+  "M2_closure": "transitive but overmerge cost; not approved",
+  "M3_grid_merge": "transitive but non-equivalent boundary; not approved",
+  "M4_fail_closed": "safe semantic reference; not an algorithm fix",
+  "R2_min_coordinate": "deterministic candidate but provenance priority undefined",
+  "R3_min_vertex_id": "rejected as sole provenance rule because ids are construction-order assigned"
+ },
+ "approval_status": "SEMANTICS_UNRESOLVED_FIX_NOT_APPROVED",
+ "next_required_work": [
+  "define canonical point identity/provenance IDs",
+  "choose merge ambiguity policy with formal properties",
+  "define representative priority proof",
+  "then design and test a separate production candidate; no change in AG"
+ ],
+ "conclusion": "Three responsibilities are separated; several candidates exist but none is approved as production fix. Any fix requires a joint ordering+merge+representative architectural contract."
+}

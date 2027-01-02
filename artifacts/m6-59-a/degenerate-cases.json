@@ -1,0 +1,303 @@
+[
+ {
+  "file": "Bases_birdBase.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Bases_boatBase.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Bases_openSinkBase.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Bases_pinwheelBase.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Bases_squareBase.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "Bistable_curvedPleatSimple.fold",
+  "flags": [
+   "sliver-cell",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Curved_Improvisation-62.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "sliver-cell",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Curved_curvedcrease2.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "sliver-cell",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Curved_shell14.fold",
+  "flags": [
+   "cf-duality-violation",
+   "sliver-cell",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Curved_shell6.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Kirigami_honeycombKiri.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "Kirigami_miyamotoTower.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_6ptHypar-anti.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "bfs-path-dependence",
+   "bf-missed-true-overlap",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_MoosersTrainRigid-Gardner.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "bfs-path-dependence",
+   "bf-missed-true-overlap",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_airplane.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_flappingBird.fold",
+  "flags": [
+   "cf-duality-violation",
+   "sliver-cell",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_flat_crane.fold",
+  "flags": [
+   "cf-duality-violation",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_hypar.fold",
+  "flags": [
+   "sliver-cell",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Origami_singlesquaretwist.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Polygami_polygamiCross.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "PolygonUnfolding_cubeunwrapping.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "Popup_castlePopup.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "sliver-cell",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Popup_geometricPopup.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Popup_popupSimple.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "SimpleFolds_brochurefold.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "SimpleFolds_mapfold.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "SimpleFolds_russianTriangle.fold",
+  "flags": [
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "SimpleFolds_simpleVertex.fold",
+  "flags": [],
+  "stage": "ok"
+ },
+ {
+  "file": "Tessellations_FTpoly7.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "bfs-path-dependence",
+   "bf-missed-true-overlap",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Tessellations_langOvalTessellation.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "sliver-cell",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Tessellations_langWedgeDoubleFaced.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Tessellations_miura-ori.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex"
+  ],
+  "stage": "ok"
+ },
+ {
+  "file": "Tessellations_miura_sharpangle.fold",
+  "flags": [
+   "self-intersecting-faces",
+   "cf-duality-violation",
+   "sliver-cell",
+   "exf-missing-pair",
+   "bfs-path-dependence",
+   "near-collinear-at-vertex",
+   "endpoint-contact"
+  ],
+  "stage": "ok"
+ }
+]

@@ -1,0 +1,45 @@
+{
+ "phase": "M6-59-BZ/BZ2",
+ "history_revert_via_new_version": {
+  "entries": 13,
+  "active_D04_version": "FIXTURE-D04-V3",
+  "active_D04_option": "STABLE_COORDINATE_KEY",
+  "superseded_D04_versions": [
+   "FIXTURE-D04-V1",
+   "FIXTURE-D04-V2"
+  ],
+  "oracle_equal": true,
+  "restore_old_hash_rejected": true,
+  "note": "history restore is implemented only as a new version superseding active; reusing old hash is rejected"
+ },
+ "illegal_order_and_partial_commit": {
+  "rejected_attempts": [
+   {
+    "name": "duplicate_version_supersedes_null",
+    "threw": true,
+    "error": "Error: DUPLICATE_DECISION_VERSION"
+   },
+   {
+    "name": "wrong_supersedes_hash",
+    "threw": true,
+    "error": "Error: SUPERSEDES_MUST_EQUAL_ACTIVE_RECORD_HASH"
+   },
+   {
+    "name": "missing_approval_reference",
+    "threw": true,
+    "error": "Error: PAYLOAD_SCHEMA_ERROR: missing_approval_reference"
+   },
+   {
+    "name": "stale_dependency_target",
+    "threw": true,
+    "error": "Error: DEPENDENCY_TARGET_STALE: D06"
+   }
+  ],
+  "failed_attempts_no_state_mutation": true,
+  "note": "all append validation occurs before record insertion; rejected attempts do not create partial ledger records"
+ },
+ "boundary_rejected_status": {
+  "rejected_status_rejected_in_accepted_ledger": true,
+  "note": "no accepted-ledger record can represent rejected decision; separate rejected log not specified"
+ }
+}

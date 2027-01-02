@@ -1,0 +1,58 @@
+{
+ "phase": "A1E-U01-VERIFICATION",
+ "status": "DESIGN_ONLY_PLACEMENT_COMPARISON",
+ "note": "Comparison is based on design artifacts and adapter source observations; no schema change or approval.",
+ "options": [
+  {
+   "option": "TOP_LEVEL_ENUMS_AS_PROPOSED",
+   "evidence_status": "DESIGN_ONLY_BEST_SEMANTIC_ALIGNMENT",
+   "schema_expression": "transport_status, execution_status, operation_status (and status alias pending U06) as Result top-level fields; enum candidate as A1-E",
+   "readability": "HIGH: first-class Result semantics next to status/data/artifacts/error",
+   "machine_consumption": "HIGH: Adapter/evaluator can inspect each dimension independently; matrix cross-product directly map",
+   "version_evolution": "Clear additive fields/version boundary; but 1.1 schema delta not applied (A1D-U01)",
+   "missing_field_interpretation": "Required fields in candidate; missing field = schema/version invalid rather than inferred default",
+   "legacy_compatibility": "Compatible only via adapter mapping; protocol wire shapes unchanged; legacy status/ok/exitCode still separate",
+   "duplicate_state_source_risk": "MEDIUM if status remains alias; must enforce single runtime source or omit duplicate (U06)",
+   "top_meta_inconsistency_risk": "LOW if top-level is authoritative; adapters may map legacy fields but not duplicate authoritative status",
+   "evidence_support": "A1-C/A1-D/A1-E/A1-F all discuss statuses at Result level; A1-E matrix uses them as top-level columns; current source has no normalized fields so no migration compatibility data",
+   "conclusion": "Preliminary tendency; not adopted/frozen; requires U05/U06/U01 decisions and schema version approval."
+  },
+  {
+   "option": "META_PLACEMENT",
+   "evidence_status": "DESIGN_ONLY_WEAKER_SEMANTIC_ALIGNMENT",
+   "schema_expression": "transport/execution/operation enums under meta; top-level status/ok remain legacy",
+   "readability": "LOWER: core semantics hidden in meta/misc metadata",
+   "machine_consumption": "Possible but consumers must know meta schema; easier to treat as auxiliary and miss status",
+   "version_evolution": "Meta is often extension bag; versioning/enforcement weaker; risk schema drift",
+   "missing_field_interpretation": "Meta missing often treated as optional/default, bad for required status semantics",
+   "legacy_compatibility": "Lower top-level shape change, but semantic authority split between top-level status and meta statuses",
+   "duplicate_state_source_risk": "HIGH: top-level status/ok plus meta statuses can disagree",
+   "top_meta_inconsistency_risk": "HIGH unless meta is sole authority; conflicts with candidate Result contract where status is top-level",
+   "evidence_support": "No source/adapter evidence requires meta placement; A1-E matrix treats statuses as first-class dimensions; A1-F conditions warn core semantics not auxiliary",
+   "conclusion": "Not preferred; no evidence supports as normative default."
+  },
+  {
+   "option": "ALTERNATE_ENUM_SET_REQUIRES_OWNER_DEFINITION",
+   "evidence_status": "UNVERIFIED",
+   "schema_expression": "unknown alternative enum set/placement; no definition provided",
+   "readability": "UNKNOWN",
+   "machine_consumption": "UNKNOWN",
+   "version_evolution": "UNKNOWN",
+   "missing_field_interpretation": "UNKNOWN",
+   "legacy_compatibility": "UNKNOWN",
+   "duplicate_state_source_risk": "UNKNOWN",
+   "top_meta_inconsistency_risk": "UNKNOWN",
+   "evidence_support": "No alternative enum set is specified in A1-C/A1-D/A1-E; cannot compare/evaluate, cannot adopt.",
+   "conclusion": "UNVERIFIED; no basis to invent alternate enums."
+  }
+ ],
+ "summary": {
+  "preliminary_tendency": "TOP_LEVEL_ENUMS_AS_PROPOSED",
+  "adopted": false,
+  "meta_evidence_support": "NOT_SUPPORTED_AS_NORMATIVE_DEFAULT",
+  "alternate_enum_defined": false,
+  "top_level_field_approval_status": "OPEN A1E-U01",
+  "placement_approval_status": "OPEN; FB-02 BLOCKED",
+  "recommendation": "DEFER"
+ }
+}

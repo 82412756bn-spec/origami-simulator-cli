@@ -1,0 +1,136 @@
+{
+ "phase": "M6-59-BV/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BV0 BU freeze: pending11/no accepted/gates closed",
+   "pass": true,
+   "detail": {
+    "bu_11_pending": true,
+    "bu_no_accepted": true,
+    "bu_gates_closed": true,
+    "bu_schema_required_fields": true
+   }
+  },
+  {
+   "name": "U2 BV0 required fields list 11",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "U3 BV1 missing governance fields7",
+   "pass": true,
+   "detail": [
+    "reviewer",
+    "approval_reference",
+    "supersedes",
+    "dependent_decisions",
+    "candidate_impact",
+    "oracle_impact",
+    "production_gate_impact"
+   ]
+  },
+  {
+   "name": "U4 BV1 existing fixture accepted without governance fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 BV2 actual ledger empty/pending",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BV2 writer hash chain present",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 BV3 old fixture accepted validator no errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U8 BV4 evaluator governance checks missing",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 BV5 v2 old fixture rejected missing governance",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U10 BV5 v2 complete fixture accepted",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U11 BV5 v2 missing fixture rejected",
+   "pass": true,
+   "detail": 8
+  },
+  {
+   "name": "U12 BV5 supersedes duplicate rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 BV5 hash chain two records valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 BV7 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U15 BV6 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BU frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 prototype not applied to BU",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 governance fields list exact7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 current gates closed",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

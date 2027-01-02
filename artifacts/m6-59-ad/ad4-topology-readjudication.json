@@ -1,0 +1,156 @@
+{
+ "phase": "M6-59-AD/AD4",
+ "micro_segments_present": "11/11",
+ "micro_segment_leaf_pairs_classification": {
+  "same_cell_pair_boundary_identity_unknown": 29
+ },
+ "same_boundary_proven_count": 0,
+ "calibrated_parity_oracle": {
+  "constraints": 22445,
+  "conflict_faces": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "conflict_face_count": 8,
+  "consistent_faces": 301,
+  "essential_conflict_faces_production": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "original_8_reproduced": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "x_20_representation_duplicates": [
+   7,
+   8,
+   15,
+   24,
+   26,
+   27,
+   28,
+   29,
+   34,
+   36,
+   37,
+   39,
+   40,
+   47,
+   51,
+   55,
+   57,
+   93,
+   101,
+   102
+  ],
+  "y_model_B_extra_4_representation_duplicates": [
+   10,
+   13,
+   18,
+   19
+  ],
+  "ambiguous_cell_pair_count": 2,
+  "independent_topological_contradiction_count": 0
+ },
+ "original_8_adjudication": [
+  {
+   "face": 1,
+   "reproduced": true,
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 45,
+   "reproduced": true,
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 46,
+   "reproduced": true,
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 48,
+   "reproduced": true,
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 58,
+   "reproduced": true,
+   "classification": "production_representation_duplicate",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 61,
+   "reproduced": true,
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 64,
+   "reproduced": true,
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  },
+  {
+   "face": 104,
+   "reproduced": true,
+   "classification": "production_boundary_aggregation_ambiguous",
+   "secondary": [
+    "independent_boundary_identity_unresolved"
+   ],
+   "mathematical_xor_contradiction": true,
+   "topology_interpretation_established": false
+  }
+ ],
+ "conclusion": "Calibrated arrangement reproduces production SP/SE/cell structure and the same 8 parity conflicts, but boundary identity remains unresolved (same_boundary_proven=0); calibrated matching does NOT prove these conflicts are true geometric contradictions."
+}

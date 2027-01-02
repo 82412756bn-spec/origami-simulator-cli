@@ -1,0 +1,330 @@
+{
+ "phase": "M6-59-BC/BC2",
+ "events_total": 86,
+ "unique_identities": 22,
+ "survivor_role_ids": 14,
+ "z_role_ids": 13,
+ "both_role_ids_count": 5,
+ "both_role_ids": [
+  {
+   "id": 50,
+   "survivor_events": 3,
+   "z_events": 4,
+   "creation_seq": 114,
+   "phase": "line_endpoint",
+   "final_P": 8712,
+   "component_index": 4
+  },
+  {
+   "id": 682,
+   "survivor_events": 4,
+   "z_events": 3,
+   "creation_seq": 1854,
+   "phase": "intersection",
+   "final_P": 8711,
+   "component_index": 4
+  },
+  {
+   "id": 2272,
+   "survivor_events": 7,
+   "z_events": 10,
+   "creation_seq": 4139,
+   "phase": "intersection",
+   "final_P": null,
+   "component_index": 1
+  },
+  {
+   "id": 3034,
+   "survivor_events": 10,
+   "z_events": 9,
+   "creation_seq": 5245,
+   "phase": "intersection",
+   "final_P": null,
+   "component_index": 2
+  },
+  {
+   "id": 3775,
+   "survivor_events": 4,
+   "z_events": 10,
+   "creation_seq": 6351,
+   "phase": "intersection",
+   "final_P": null,
+   "component_index": 2
+  }
+ ],
+ "identity_reuse_distribution": {
+  "1": 5,
+  "2": 2,
+  "5": 1,
+  "6": 1,
+  "7": 5,
+  "10": 3,
+  "14": 1,
+  "15": 1,
+  "17": 1,
+  "19": 1,
+  "22": 1
+ },
+ "max_events_per_identity": 22,
+ "identities_reused_multi_event": 17,
+ "identities_single_event": 5,
+ "distinct_unordered_event_pairs": 13,
+ "repeated_pair_count": 10,
+ "repeated_pairs": [
+  {
+   "pair": "50|682",
+   "event_count": 7,
+   "events": [
+    1858,
+    2054,
+    2746,
+    4225,
+    14575,
+    14597,
+    14707
+   ]
+  },
+  {
+   "pair": "602|1789",
+   "event_count": 6,
+   "events": [
+    3446,
+    3451,
+    3516,
+    3537,
+    4365,
+    4434
+   ]
+  },
+  {
+   "pair": "2599|3034",
+   "event_count": 5,
+   "events": [
+    5294,
+    17750,
+    17832,
+    17912,
+    17971
+   ]
+  },
+  {
+   "pair": "2272|3456",
+   "event_count": 10,
+   "events": [
+    6382,
+    6954,
+    7087,
+    7786,
+    7871,
+    7924,
+    7930,
+    8113,
+    8649,
+    8849
+   ]
+  },
+  {
+   "pair": "3034|3775",
+   "event_count": 14,
+   "events": [
+    6728,
+    6769,
+    6807,
+    7356,
+    7447,
+    8535,
+    9042,
+    9134,
+    9328,
+    9535,
+    10547,
+    12921,
+    14590,
+    16896
+   ]
+  },
+  {
+   "pair": "2627|5097",
+   "event_count": 2,
+   "events": [
+    8445,
+    11851
+   ]
+  },
+  {
+   "pair": "427|6011",
+   "event_count": 10,
+   "events": [
+    10094,
+    10174,
+    10341,
+    10498,
+    10622,
+    11100,
+    11118,
+    11132,
+    11176,
+    11279
+   ]
+  },
+  {
+   "pair": "62|7628",
+   "event_count": 15,
+   "events": [
+    13203,
+    13258,
+    13980,
+    14041,
+    14111,
+    14276,
+    16424,
+    16549,
+    16805,
+    16992,
+    17189,
+    17437,
+    17536,
+    18345,
+    18460
+   ]
+  },
+  {
+   "pair": "2272|7628",
+   "event_count": 7,
+   "events": [
+    14326,
+    15706,
+    16221,
+    17967,
+    17985,
+    18041,
+    18133
+   ]
+  },
+  {
+   "pair": "2742|3836",
+   "event_count": 7,
+   "events": [
+    16697,
+    17154,
+    17339,
+    17704,
+    17846,
+    17876,
+    18637
+   ]
+  }
+ ],
+ "singleton_pairs": [
+  "850|1839",
+  "1789|2372",
+  "97|11764"
+ ],
+ "component_count": 9,
+ "component_sizes": [
+  {
+   "component": 1,
+   "node_count": 4,
+   "event_count": 32,
+   "nodes": [
+    62,
+    2272,
+    3456,
+    7628
+   ]
+  },
+  {
+   "component": 2,
+   "node_count": 3,
+   "event_count": 19,
+   "nodes": [
+    2599,
+    3034,
+    3775
+   ]
+  },
+  {
+   "component": 3,
+   "node_count": 2,
+   "event_count": 10,
+   "nodes": [
+    427,
+    6011
+   ]
+  },
+  {
+   "component": 4,
+   "node_count": 2,
+   "event_count": 7,
+   "nodes": [
+    50,
+    682
+   ]
+  },
+  {
+   "component": 5,
+   "node_count": 3,
+   "event_count": 7,
+   "nodes": [
+    602,
+    1789,
+    2372
+   ]
+  },
+  {
+   "component": 6,
+   "node_count": 2,
+   "event_count": 7,
+   "nodes": [
+    2742,
+    3836
+   ]
+  },
+  {
+   "component": 7,
+   "node_count": 2,
+   "event_count": 2,
+   "nodes": [
+    2627,
+    5097
+   ]
+  },
+  {
+   "component": 8,
+   "node_count": 2,
+   "event_count": 1,
+   "nodes": [
+    850,
+    1839
+   ]
+  },
+  {
+   "component": 9,
+   "node_count": 2,
+   "event_count": 1,
+   "nodes": [
+    97,
+    11764
+   ]
+  }
+ ],
+ "largest_component_event_count": 32,
+ "top2_component_event_coverage": 51,
+ "identity_final_P_present": 8,
+ "unique_final_P": 8,
+ "multiple_identity_same_P_groups": 0,
+ "identity_to_P_is_one_to_one": true,
+ "distinct_creation_coords": 22,
+ "duplicate_creation_coord_identities": 0,
+ "cross_role_P_overlap_identities": [
+  {
+   "id": 50,
+   "final_P": 8712
+  },
+  {
+   "id": 682,
+   "final_P": 8711
+  }
+ ],
+ "conclusion": "86 events collapse into 22 identity nodes, 13 distinct unordered survivor/z identity pairs, and 9 connected components. Reuse is high (17/22 identities appear in >1 event; largest identity node 7628 appears in 22 events as z; largest component covers 32/86 events). Final P mapping is one-to-one per identity: 8 identities map to 8 distinct P indices; no final P is shared by multiple identities."
+}

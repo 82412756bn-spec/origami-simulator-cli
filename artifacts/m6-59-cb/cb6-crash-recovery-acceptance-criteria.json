@@ -1,0 +1,89 @@
+{
+ "phase": "M6-59-CB/CB6",
+ "criteria": [
+  {
+   "id": "CR-01",
+   "level": "LOCAL_REAL_FS",
+   "statement": "Every fault point resolves to COMMITTED or NOT_COMMITTED; no undetected half-commit",
+   "required_evidence": [
+    "fault log",
+    "ledger hash",
+    "restart replay report"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-02",
+   "level": "LOCAL_REAL_FS",
+   "statement": "fsync and directory-fsync failures never report success and gate remains closed until recovery check",
+   "required_evidence": [
+    "syscall/error logs",
+    "gate result"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-03",
+   "level": "ISOLATED_PROCESS_CRASH",
+   "statement": "SIGKILL at every logical step leaves old or full new durable ledger; restart replays same state",
+   "required_evidence": [
+    "SIGKILL step matrix",
+    "restart hashes",
+    "replay snapshot"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-04",
+   "level": "ISOLATED_PROCESS_CRASH",
+   "statement": "disk-full/partial-write/storage failure yields NOT_COMMITTED or RECOVERY_REQUIRED with gate closed",
+   "required_evidence": [
+    "ENOSPC/IO error logs",
+    "temp/main hashes",
+    "gate result"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-05",
+   "level": "LOCAL_REAL_FS",
+   "statement": "stale snapshot/cache is detected after restart and never opens gate",
+   "required_evidence": [
+    "snapshot/cache version logs",
+    "gate result"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-06",
+   "level": "ISOLATED_PROCESS_CRASH",
+   "statement": "concurrent append is linearizable and no accepted record lost",
+   "required_evidence": [
+    "writer logs",
+    "commit sequence",
+    "replay result"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-07",
+   "level": "LOCAL_REAL_FS",
+   "statement": "recovery journal and backup/restore preserve lineage and originals",
+   "required_evidence": [
+    "journal/backup manifest",
+    "lineage hashes",
+    "restore test"
+   ],
+   "status": "NOT_TESTED"
+  },
+  {
+   "id": "CR-08",
+   "level": "PRODUCTION",
+   "statement": "production environment test is out of scope for CB and requires separate production review",
+   "required_evidence": [],
+   "status": "OUT_OF_SCOPE"
+  }
+ ],
+ "overall_status": "NOT_TESTED",
+ "no_claim_of_real_crash_consistency": true
+}

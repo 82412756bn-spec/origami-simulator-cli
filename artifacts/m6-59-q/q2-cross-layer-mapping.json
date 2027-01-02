@@ -1,0 +1,20 @@
+{
+ "phase": "M6-59-Q/Q2",
+ "mapping_key_format": "<q1_classification>|<facehealth_primary>|<baseline_policy_action>",
+ "mapping": {
+  "geometry_derived_from_health|degenerate_sliver|quarantine": 12,
+  "causal_relation_unknown|self_intersect|reject": 1,
+  "geometry_derived_from_health|degenerate_sliver|reject": 2,
+  "geometry_health_shared_cause|zero_area|quarantine": 33,
+  "geometry_health_shared_cause|zero_area|reject": 15,
+  "causal_relation_unknown|self_intersect|quarantine": 107
+ },
+ "counts": {
+  "geometry_derived_from_health|degenerate_sliver|quarantine": 12,
+  "causal_relation_unknown|self_intersect|reject": 1,
+  "geometry_derived_from_health|degenerate_sliver|reject": 2,
+  "geometry_health_shared_cause|zero_area|quarantine": 33,
+  "geometry_health_shared_cause|zero_area|reject": 15,
+  "causal_relation_unknown|self_intersect|quarantine": 107
+ }
+}

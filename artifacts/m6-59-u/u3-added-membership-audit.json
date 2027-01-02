@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-U/U3",
+ "total_added": 1350,
+ "category_counts": {
+  "geometry_supported_full_containment": 1248,
+  "invalid_face_not_geometry_adjudicable": 87,
+  "geometry_partial_ambiguous": 15
+ },
+ "geometry_supported": 1248,
+ "geometry_refuted": 0,
+ "partial_ambiguous": 15,
+ "invalid_face_not_adjudicable": 87,
+ "boundary_sf_has_face_count": 184,
+ "needs_followup": 102,
+ "conclusion": "Added memberships are judged by independent cell∩face full containment; invalid/partial cases fail-closed and are not counted as proven."
+}

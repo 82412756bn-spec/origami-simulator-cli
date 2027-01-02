@@ -1,0 +1,181 @@
+{
+ "phase": "A1D-U05-VERIFICATION",
+ "status": "READ_ONLY_SOURCE_OBSERVED",
+ "note": "All current adapter facts are source-observed; no runtime/production tests were run and no normalized mapping exists in current code.",
+ "adapters": [
+  {
+   "protocol": "CLI",
+   "current_success_failure_signals": [
+    "exit code 0 vs non-zero",
+    "stdout/stderr text or command-specific --json print",
+    "process.exit(1) on many explicit errors",
+    "process.exitCode=1 on pipeline FAIL and deliver videoError"
+   ],
+   "current_status_fields": "none standardized",
+   "transport_status_current": "not represented as a status field; process launch/IO and shell exit behavior are external",
+   "execution_status_current": "not represented; process completion/crash only observable via OS exit/signal",
+   "operation_status_current": "not represented; inferred only from exit code/output text (non-lossless)",
+   "unified_mapping": false,
+   "source_evidence": [
+    {
+     "path": "src/index.js",
+     "lines": "145-159,214-216,352-354,403-405,593-595,756-766,938-975",
+     "observation": "explicit errors print message and process.exit(1)"
+    },
+    {
+     "path": "src/commands/pipeline.js",
+     "lines": "199-221,284-286",
+     "observation": "verdict PASS/FAIL; non-PASS sets process.exitCode=1"
+    },
+    {
+     "path": "src/commands/deliver.js",
+     "lines": "695-703,766-767,918-928",
+     "observation": "video failure records videoError while retaining SVG artifacts; CLI sets process.exitCode=1"
+    }
+   ],
+   "legacy_gaps": [
+    "exit code conflates operation failure/partial and process failure",
+    "no structured transport/execution/operation statuses",
+    "deliver videoError with retained artifacts is a concrete exitCode=1 + artifacts case that normalized partial semantics cannot derive from exit code alone"
+   ]
+  },
+  {
+   "protocol": "REST",
+   "current_success_failure_signals": [
+    "HTTP 400 invalid JSON",
+    "HTTP 404 unknown command",
+    "HTTP 500 thrown validation/dispatch error",
+    "HTTP 200 for completed CLI result with ok:true and exitCode (exitCode may be nonzero; spawn error can resolve exitCode -1)",
+    "GET /health 200 with package version"
+   ],
+   "current_status_fields": "response {ok, command, args, exitCode, stdout, stderr, outputFile?, outputFilename?, sizeBytes?}",
+   "transport_status_current": "HTTP response delivery is implicit; no transport_status field",
+   "execution_status_current": "CLI process exitCode only (including -1 on spawn error); no completed/timed_out/cancelled/crashed enum",
+   "operation_status_current": "not represented; legacy ok:true reflects handler completion, not business success; no partial status",
+   "unified_mapping": false,
+   "source_evidence": [
+    {
+     "path": "src/api/server.js",
+     "lines": "271-305",
+     "observation": "JSON parse 400, unknown command 404, runCommand throw 500 ok:false, completed result 200 ok:true + result spread"
+    },
+    {
+     "path": "src/api/server.js",
+     "lines": "395-420",
+     "observation": "spawn resolves exitCode on close or -1 on proc error; raw stdout/stderr"
+    },
+    {
+     "path": "src/api/server.js",
+     "lines": "40-60,346-366",
+     "observation": "FILE_OUTPUT_COMMANDS / temp output path; dieline-export/dieline-parse in FILE_OUTPUT_COMMANDS but not COMMAND_FLAGS"
+    }
+   ],
+   "legacy_gaps": [
+    "HTTP 200 + ok:true + exitCode!=0 conflates transport success with operation failure",
+    "spawn exitCode -1 under HTTP 200 ok:true is non-lossless",
+    "outputFile absolute temp path exceeds target external_access_reference model",
+    "no transport/execution/operation three-way mapping"
+   ]
+  },
+  {
+   "protocol": "MCP",
+   "current_success_failure_signals": [
+    "initialize returns protocolVersion 2024-11-05 + serverInfo.version",
+    "tools/call returns content text JSON of {stdout,stderr,exitCode,args,...} and isError=(exitCode!==0)",
+    "unknown tool / missing required arg => JSON-RPC -32602",
+    "parse error => -32700",
+    "method not found => -32601",
+    "handler throw => content Error + isError:true"
+   ],
+   "current_status_fields": "JSON-RPC error or content[].text + isError; no transport/execution/operation status fields",
+   "transport_status_current": "JSON-RPC response/error; no transport_status field",
+   "execution_status_current": "CLI subprocess exitCode inside text JSON; no execution enum",
+   "operation_status_current": "isError from exitCode heuristic; no partial status",
+   "unified_mapping": false,
+   "source_evidence": [
+    {
+     "path": "src/mcp/server.js",
+     "lines": "315-320,331-370",
+     "observation": "initialize protocolVersion fixed 2024-11-05; tools/call result text JSON + isError from exitCode"
+    },
+    {
+     "path": "src/mcp/server.js",
+     "lines": "271-285",
+     "observation": "runCli spawns CLI and returns {stdout,stderr,exitCode,args}"
+    }
+   ],
+   "legacy_gaps": [
+    "isError only captures nonzero exitCode, not operation partial/transport/execution",
+    "MCP protocolVersion is not Command Contract version",
+    "tool result is serialized CLI envelope, no normalized status mapping"
+   ]
+  },
+  {
+   "protocol": "WebSocket",
+   "current_success_failure_signals": [
+    "first frame must contain fold; else error event + close",
+    "ack then frame* then done",
+    "invalid JSON / session exception => {type:error,message} + close",
+    "client close/error aborts loop; no terminal done"
+   ],
+   "current_status_fields": "messages {type: ack|frame|done|error, ...}; no code/status triple",
+   "transport_status_current": "connection open/close/frame delivery; no transport_status field",
+   "execution_status_current": "session loop completion yields done; cancellation yields no done; no enum",
+   "operation_status_current": "no business operation status; done only means simulation frame loop finished",
+   "unified_mapping": false,
+   "source_evidence": [
+    {
+     "path": "src/api/ws-fold.js",
+     "lines": "13-20,33-90,93-150",
+     "observation": "path /api/v1/ws/fold; first frame fold/options; ack/frame/done/error; aborted flag on socket close; no status/code fields"
+    }
+   ],
+   "legacy_gaps": [
+    "done does not mean business validation success",
+    "error event has no code/category",
+    "no contract_version or transport/execution/operation statuses",
+    "high-frequency frame protocol cannot directly host one-shot CommandResult"
+   ]
+  }
+ ],
+ "cross_adapter_findings": [
+  {
+   "id": "ASM-01",
+   "status": "VERIFIED",
+   "finding": "None of the four adapters emits normalized transport_status / execution_status / operation_status fields."
+  },
+  {
+   "id": "ASM-02",
+   "status": "VERIFIED",
+   "finding": "REST legacy ok:true can coexist with CLI nonzero exitCode and even spawn exitCode -1; operation success cannot be derived from legacy ok."
+  },
+  {
+   "id": "ASM-03",
+   "status": "VERIFIED",
+   "finding": "MCP isError derives only from exitCode; no partial/transport/execution split."
+  },
+  {
+   "id": "ASM-04",
+   "status": "VERIFIED",
+   "finding": "CLI exitCode conflates failure and partial examples (deliver videoError retains SVG but exitCode=1); no structured status."
+  },
+  {
+   "id": "ASM-05",
+   "status": "VERIFIED",
+   "finding": "WS done means frame loop completion, not business operation success; error has no code or status enum."
+  },
+  {
+   "id": "ASM-06",
+   "status": "DESIGN_ONLY",
+   "finding": "A1-C/D/E candidate status model is not mapped to current adapters; no current code implements unified state mapping."
+  }
+ ],
+ "sources": [
+  "src/index.js",
+  "src/commands/pipeline.js",
+  "src/commands/deliver.js",
+  "src/api/server.js",
+  "src/mcp/server.js",
+  "src/api/ws-fold.js"
+ ]
+}

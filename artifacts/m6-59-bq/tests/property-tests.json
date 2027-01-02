@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BQ/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 fixtures full source completeness",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 support/finite raw 86/86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 exact_x raw mismatch found",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 fixture independent only partially",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 C4 non-independent identified",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 no winner/correct fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no circular winner validation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 remediation explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 G-BP frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 source completeness includes line ids valid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 exact_x dependency tags recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no undeclared input except C4",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BP winner baseline retained",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

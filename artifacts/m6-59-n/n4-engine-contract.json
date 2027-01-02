@@ -1,0 +1,38 @@
+{
+ "phase": "M6-59-N/N4",
+ "engine": "shadow-policy-engine-v2.js",
+ "pure": true,
+ "deterministic": true,
+ "engine_version": "shadow-policy-engine-v2",
+ "rule_catalog_version": "rule-catalog-v2",
+ "outputs": [
+  "admit_candidate",
+  "reject",
+  "quarantine",
+  "review_required",
+  "defer"
+ ],
+ "required_fields": [
+  "decision_id",
+  "constraint_id",
+  "decision",
+  "policy_rule_id",
+  "policy_version",
+  "engine_version",
+  "reason",
+  "proof_level",
+  "provenance",
+  "input_fingerprint",
+  "eps_context",
+  "matched_rules",
+  "rejected_rules",
+  "conflict_resolution",
+  "unresolved_semantics",
+  "formal_production_admission"
+ ],
+ "preserve_fields": [
+  "original_labels",
+  "primary_semantic",
+  "admission_class"
+ ]
+}

@@ -1,0 +1,8873 @@
+{
+ "phase": "M6-59-R/R1",
+ "graph_version": "evidence-dependency-v1",
+ "constraints": [
+  {
+   "constraint_id": "Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+   "nodes": [
+    {
+     "id": "constraint:Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+     "type": "constraint",
+     "file": "Origami_6ptHypar-anti.fold",
+     "source": "ExE",
+     "F": [
+      133,
+      127,
+      144,
+      141
+     ]
+    },
+    {
+     "id": "pair:127-144",
+     "type": "geometry_pair",
+     "pair": [
+      144,
+      127
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:144",
+     "type": "face",
+     "face": 144,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:127",
+     "type": "face",
+     "face": 127,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:141-144",
+     "type": "facehealth_pair",
+     "pair": [
+      144,
+      141
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:133-141",
+     "type": "facehealth_pair",
+     "pair": [
+      133,
+      141
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:127-141",
+     "type": "facehealth_pair",
+     "pair": [
+      127,
+      141
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+     "to": "pair:127-144",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:127-144",
+     "to": "face:144",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:127-144",
+     "to": "face:127",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+     "to": "health_pair:141-144",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:141-144",
+     "to": "face:141",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+     "to": "health_pair:133-141",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:133-141",
+     "to": "face:141",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Origami_6ptHypar-anti.fold|ExE|0|133,127,144,141",
+     "to": "health_pair:127-141",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:127-141",
+     "to": "face:141",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+   "nodes": [
+    {
+     "id": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+     "type": "constraint",
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "source": "ExE",
+     "F": [
+      170,
+      82,
+      188,
+      403
+     ]
+    },
+    {
+     "id": "pair:188-403",
+     "type": "geometry_pair",
+     "pair": [
+      188,
+      403
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:188",
+     "type": "face",
+     "face": 188,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:403",
+     "type": "face",
+     "face": 403,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:82-170",
+     "type": "facehealth_pair",
+     "pair": [
+      170,
+      82
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:170-403",
+     "type": "facehealth_pair",
+     "pair": [
+      170,
+      403
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:170-188",
+     "type": "facehealth_pair",
+     "pair": [
+      170,
+      188
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+     "to": "pair:188-403",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:188-403",
+     "to": "face:188",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:188-403",
+     "to": "face:403",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+     "to": "health_pair:82-170",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:82-170",
+     "to": "face:170",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+     "to": "health_pair:170-403",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:170-403",
+     "to": "face:170",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|0|170,82,188,403",
+     "to": "health_pair:170-188",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:170-188",
+     "to": "face:170",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|145,58,108",
+   "nodes": [
+    {
+     "id": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|145,58,108",
+     "type": "constraint",
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "source": "ExE",
+     "F": [
+      145,
+      58,
+      108
+     ]
+    },
+    {
+     "id": "pair:108-145",
+     "type": "geometry_pair",
+     "pair": [
+      145,
+      108
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:145",
+     "type": "face",
+     "face": 145,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:108",
+     "type": "face",
+     "face": 108,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:58-108",
+     "type": "facehealth_pair",
+     "pair": [
+      108,
+      58
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|145,58,108",
+     "to": "pair:108-145",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:108-145",
+     "to": "face:145",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:108-145",
+     "to": "face:108",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|145,58,108",
+     "to": "health_pair:58-108",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:58-108",
+     "to": "face:58",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,108",
+   "nodes": [
+    {
+     "id": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,108",
+     "type": "constraint",
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "source": "ExE",
+     "F": [
+      68,
+      152,
+      108
+     ]
+    },
+    {
+     "id": "pair:108-152",
+     "type": "geometry_pair",
+     "pair": [
+      108,
+      152
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:108",
+     "type": "face",
+     "face": 108,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:152",
+     "type": "face",
+     "face": 152,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:68-108",
+     "type": "facehealth_pair",
+     "pair": [
+      68,
+      108
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,108",
+     "to": "pair:108-152",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:108-152",
+     "to": "face:108",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:108-152",
+     "to": "face:152",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,108",
+     "to": "health_pair:68-108",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:68-108",
+     "to": "face:68",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,4",
+   "nodes": [
+    {
+     "id": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,4",
+     "type": "constraint",
+     "file": "Origami_MoosersTrainRigid-Gardner.fold",
+     "source": "ExE",
+     "F": [
+      68,
+      152,
+      4
+     ]
+    },
+    {
+     "id": "pair:4-152",
+     "type": "geometry_pair",
+     "pair": [
+      4,
+      152
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:4",
+     "type": "face",
+     "face": 4,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:152",
+     "type": "face",
+     "face": 152,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:4-68",
+     "type": "facehealth_pair",
+     "pair": [
+      68,
+      4
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,4",
+     "to": "pair:4-152",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:4-152",
+     "to": "face:4",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:4-152",
+     "to": "face:152",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Origami_MoosersTrainRigid-Gardner.fold|ExE|1|68,152,4",
+     "to": "health_pair:4-68",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:4-68",
+     "to": "face:68",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExE",
+     "F": [
+      115,
+      54,
+      28,
+      154
+     ]
+    },
+    {
+     "id": "pair:28-54",
+     "type": "geometry_pair",
+     "pair": [
+      28,
+      54
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:28",
+     "type": "face",
+     "face": 28,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:54",
+     "type": "face",
+     "face": 54,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:54-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      54
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:115-154",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      154
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:28-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      28
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+     "to": "pair:28-54",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:28-54",
+     "to": "face:28",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:28-54",
+     "to": "face:54",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+     "to": "health_pair:54-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:54-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+     "to": "health_pair:115-154",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:115-154",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,28,154",
+     "to": "health_pair:28-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:28-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExE",
+     "F": [
+      115,
+      54,
+      326,
+      28
+     ]
+    },
+    {
+     "id": "pair:54-326",
+     "type": "geometry_pair",
+     "pair": [
+      326,
+      54
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:326",
+     "type": "face",
+     "face": 326,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:54",
+     "type": "face",
+     "face": 54,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:54-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      54
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:28-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      28
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:115-326",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      326
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+     "to": "pair:54-326",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:54-326",
+     "to": "face:326",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:54-326",
+     "to": "face:54",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+     "to": "health_pair:54-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:54-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+     "to": "health_pair:28-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:28-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|115,54,326,28",
+     "to": "health_pair:115-326",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:115-326",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExE",
+     "F": [
+      143,
+      286,
+      187,
+      148
+     ]
+    },
+    {
+     "id": "pair:148-187",
+     "type": "geometry_pair",
+     "pair": [
+      187,
+      148
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:187",
+     "type": "face",
+     "face": 187,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:148",
+     "type": "face",
+     "face": 148,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:143-286",
+     "type": "facehealth_pair",
+     "pair": [
+      143,
+      286
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:143-148",
+     "type": "facehealth_pair",
+     "pair": [
+      143,
+      148
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:143-187",
+     "type": "facehealth_pair",
+     "pair": [
+      143,
+      187
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+     "to": "pair:148-187",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:148-187",
+     "to": "face:187",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:148-187",
+     "to": "face:148",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+     "to": "health_pair:143-286",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:143-286",
+     "to": "face:143",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+     "to": "health_pair:143-148",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:143-148",
+     "to": "face:143",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|143,286,187,148",
+     "to": "health_pair:143-187",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:143-187",
+     "to": "face:143",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExE",
+     "F": [
+      271,
+      280,
+      187,
+      148
+     ]
+    },
+    {
+     "id": "pair:148-187",
+     "type": "geometry_pair",
+     "pair": [
+      187,
+      148
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:187",
+     "type": "face",
+     "face": 187,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:148",
+     "type": "face",
+     "face": 148,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:271-280",
+     "type": "facehealth_pair",
+     "pair": [
+      271,
+      280
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:148-271",
+     "type": "facehealth_pair",
+     "pair": [
+      271,
+      148
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:187-271",
+     "type": "facehealth_pair",
+     "pair": [
+      271,
+      187
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+     "to": "pair:148-187",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:148-187",
+     "to": "face:187",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:148-187",
+     "to": "face:148",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+     "to": "health_pair:271-280",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:271-280",
+     "to": "face:271",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+     "to": "health_pair:148-271",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:148-271",
+     "to": "face:271",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|271,280,187,148",
+     "to": "health_pair:187-271",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:187-271",
+     "to": "face:271",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExE",
+     "F": [
+      48,
+      121,
+      83,
+      71
+     ]
+    },
+    {
+     "id": "pair:71-83",
+     "type": "geometry_pair",
+     "pair": [
+      83,
+      71
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:83",
+     "type": "face",
+     "face": 83,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:71",
+     "type": "face",
+     "face": 71,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:48-121",
+     "type": "facehealth_pair",
+     "pair": [
+      48,
+      121
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:48-71",
+     "type": "facehealth_pair",
+     "pair": [
+      48,
+      71
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    },
+    {
+     "id": "health_pair:48-83",
+     "type": "facehealth_pair",
+     "pair": [
+      48,
+      83
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+     "to": "pair:71-83",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:71-83",
+     "to": "face:83",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:71-83",
+     "to": "face:71",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+     "to": "health_pair:48-121",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:48-121",
+     "to": "face:48",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+     "to": "health_pair:48-71",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:48-71",
+     "to": "face:48",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExE|0|48,121,83,71",
+     "to": "health_pair:48-83",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:48-83",
+     "to": "face:48",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Popup_geometricPopup.fold|ExF|1|41,112,285",
+   "nodes": [
+    {
+     "id": "constraint:Popup_geometricPopup.fold|ExF|1|41,112,285",
+     "type": "constraint",
+     "file": "Popup_geometricPopup.fold",
+     "source": "ExF",
+     "F": [
+      41,
+      112,
+      285
+     ]
+    },
+    {
+     "id": "pair:112-285",
+     "type": "geometry_pair",
+     "pair": [
+      285,
+      112
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "convex-clip"
+    },
+    {
+     "id": "face:285",
+     "type": "face",
+     "face": 285,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:112",
+     "type": "face",
+     "face": 112,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:41-285",
+     "type": "facehealth_pair",
+     "pair": [
+      41,
+      285
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExF|1|41,112,285",
+     "to": "pair:112-285",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:112-285",
+     "to": "face:285",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:112-285",
+     "to": "face:112",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Popup_geometricPopup.fold|ExF|1|41,112,285",
+     "to": "health_pair:41-285",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:41-285",
+     "to": "face:41",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|115,136,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,136,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      115,
+      136,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-136",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      136
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:136",
+     "type": "face",
+     "face": 136,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,136,14",
+     "to": "pair:14-136",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:136",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,136,14",
+     "to": "health_pair:14-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|115,192,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,192,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      115,
+      192,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-192",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      192
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:192",
+     "type": "face",
+     "face": 192,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-115",
+     "type": "facehealth_pair",
+     "pair": [
+      115,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,192,14",
+     "to": "pair:14-192",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-192",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-192",
+     "to": "face:192",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|115,192,14",
+     "to": "health_pair:14-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|117,152,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,152,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      117,
+      152,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-152",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      152
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:152",
+     "type": "face",
+     "face": 152,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-117",
+     "type": "facehealth_pair",
+     "pair": [
+      117,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,152,14",
+     "to": "pair:14-152",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-152",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-152",
+     "to": "face:152",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,152,14",
+     "to": "health_pair:14-117",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-117",
+     "to": "face:117",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|117,199,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,199,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      117,
+      199,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-199",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      199
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:199",
+     "type": "face",
+     "face": 199,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-117",
+     "type": "facehealth_pair",
+     "pair": [
+      117,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,199,14",
+     "to": "pair:14-199",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-199",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-199",
+     "to": "face:199",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|117,199,14",
+     "to": "health_pair:14-117",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-117",
+     "to": "face:117",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,129,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,129,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      119,
+      129,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-129",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      129
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:129",
+     "type": "face",
+     "face": 129,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-119",
+     "type": "facehealth_pair",
+     "pair": [
+      119,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,129,14",
+     "to": "pair:14-129",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-129",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-129",
+     "to": "face:129",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,129,14",
+     "to": "health_pair:14-119",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-119",
+     "to": "face:119",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,151,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,151,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      119,
+      151,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-151",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      151
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:151",
+     "type": "face",
+     "face": 151,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-119",
+     "type": "facehealth_pair",
+     "pair": [
+      119,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,151,14",
+     "to": "pair:14-151",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-151",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-151",
+     "to": "face:151",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,151,14",
+     "to": "health_pair:14-119",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-119",
+     "to": "face:119",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|119,202,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,202,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      119,
+      202,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-202",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      202
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:202",
+     "type": "face",
+     "face": 202,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-119",
+     "type": "facehealth_pair",
+     "pair": [
+      119,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,202,14",
+     "to": "pair:14-202",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-202",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-202",
+     "to": "face:202",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|119,202,14",
+     "to": "health_pair:14-119",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-119",
+     "to": "face:119",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|122,157,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|122,157,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      122,
+      157,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-157",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      157
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:157",
+     "type": "face",
+     "face": 157,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-122",
+     "type": "facehealth_pair",
+     "pair": [
+      122,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|122,157,14",
+     "to": "pair:14-157",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-157",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-157",
+     "to": "face:157",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|122,157,14",
+     "to": "health_pair:14-122",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-122",
+     "to": "face:122",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|123,158,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,158,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      123,
+      158,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-158",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      158
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:158",
+     "type": "face",
+     "face": 158,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-123",
+     "type": "facehealth_pair",
+     "pair": [
+      123,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,158,14",
+     "to": "pair:14-158",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-158",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-158",
+     "to": "face:158",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,158,14",
+     "to": "health_pair:14-123",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-123",
+     "to": "face:123",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|123,208,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,208,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      123,
+      208,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-208",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      208
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:208",
+     "type": "face",
+     "face": 208,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-123",
+     "type": "facehealth_pair",
+     "pair": [
+      123,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,208,14",
+     "to": "pair:14-208",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-208",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-208",
+     "to": "face:208",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|123,208,14",
+     "to": "health_pair:14-123",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-123",
+     "to": "face:123",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|125,204,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|125,204,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      125,
+      204,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-125",
+     "type": "geometry_pair",
+     "pair": [
+      125,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:125",
+     "type": "face",
+     "face": 125,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-204",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      204
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|125,204,14",
+     "to": "pair:14-125",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-125",
+     "to": "face:125",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-125",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|125,204,14",
+     "to": "health_pair:14-204",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-204",
+     "to": "face:204",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|126,160,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|126,160,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      126,
+      160,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-160",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      160
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:160",
+     "type": "face",
+     "face": 160,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-126",
+     "type": "facehealth_pair",
+     "pair": [
+      126,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|126,160,14",
+     "to": "pair:14-160",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-160",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-160",
+     "to": "face:160",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|126,160,14",
+     "to": "health_pair:14-126",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-126",
+     "to": "face:126",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|129,123,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|129,123,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      129,
+      123,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-129",
+     "type": "geometry_pair",
+     "pair": [
+      129,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:129",
+     "type": "face",
+     "face": 129,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-123",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      123
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|129,123,14",
+     "to": "pair:14-129",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-129",
+     "to": "face:129",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-129",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|129,123,14",
+     "to": "health_pair:14-123",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-123",
+     "to": "face:123",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|130,122,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|130,122,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      130,
+      122,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-130",
+     "type": "geometry_pair",
+     "pair": [
+      130,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:130",
+     "type": "face",
+     "face": 130,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-122",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      122
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|130,122,14",
+     "to": "pair:14-130",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-130",
+     "to": "face:130",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-130",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|130,122,14",
+     "to": "health_pair:14-122",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-122",
+     "to": "face:122",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|134,119,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|134,119,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      134,
+      119,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-134",
+     "type": "geometry_pair",
+     "pair": [
+      134,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:134",
+     "type": "face",
+     "face": 134,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-119",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      119
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|134,119,14",
+     "to": "pair:14-134",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-134",
+     "to": "face:134",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-134",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|134,119,14",
+     "to": "health_pair:14-119",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-119",
+     "to": "face:119",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|136,117,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|136,117,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      136,
+      117,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-136",
+     "type": "geometry_pair",
+     "pair": [
+      136,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:136",
+     "type": "face",
+     "face": 136,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-117",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      117
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|136,117,14",
+     "to": "pair:14-136",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:136",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|136,117,14",
+     "to": "health_pair:14-117",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-117",
+     "to": "face:117",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|141,80,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|141,80,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      141,
+      80,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-141",
+     "type": "geometry_pair",
+     "pair": [
+      141,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:141",
+     "type": "face",
+     "face": 141,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-80",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      80
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|141,80,14",
+     "to": "pair:14-141",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-141",
+     "to": "face:141",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-141",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|141,80,14",
+     "to": "health_pair:14-80",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-80",
+     "to": "face:80",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|162,115,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|162,115,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      162,
+      115,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-162",
+     "type": "geometry_pair",
+     "pair": [
+      162,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:162",
+     "type": "face",
+     "face": 162,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-115",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      115
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|162,115,14",
+     "to": "pair:14-162",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-162",
+     "to": "face:162",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-162",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|162,115,14",
+     "to": "health_pair:14-115",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-115",
+     "to": "face:115",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|166,135,209",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|166,135,209",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      166,
+      135,
+      209
+     ]
+    },
+    {
+     "id": "pair:166-209",
+     "type": "geometry_pair",
+     "pair": [
+      166,
+      209
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:166",
+     "type": "face",
+     "face": 166,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:209",
+     "type": "face",
+     "face": 209,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:135-209",
+     "type": "facehealth_pair",
+     "pair": [
+      209,
+      135
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|166,135,209",
+     "to": "pair:166-209",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:166-209",
+     "to": "face:166",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:166-209",
+     "to": "face:209",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|166,135,209",
+     "to": "health_pair:135-209",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:135-209",
+     "to": "face:135",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,136,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,136,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      167,
+      136,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-136",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      136
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:136",
+     "type": "face",
+     "face": 136,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-167",
+     "type": "facehealth_pair",
+     "pair": [
+      167,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,136,14",
+     "to": "pair:14-136",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-136",
+     "to": "face:136",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,136,14",
+     "to": "health_pair:14-167",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-167",
+     "to": "face:167",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,182,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,182,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      167,
+      182,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-182",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      182
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:182",
+     "type": "face",
+     "face": 182,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-167",
+     "type": "facehealth_pair",
+     "pair": [
+      167,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,182,14",
+     "to": "pair:14-182",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-182",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-182",
+     "to": "face:182",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,182,14",
+     "to": "health_pair:14-167",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-167",
+     "to": "face:167",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|167,256,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,256,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      167,
+      256,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-256",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      256
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:256",
+     "type": "face",
+     "face": 256,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-167",
+     "type": "facehealth_pair",
+     "pair": [
+      167,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,256,14",
+     "to": "pair:14-256",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-256",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-256",
+     "to": "face:256",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|167,256,14",
+     "to": "health_pair:14-167",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-167",
+     "to": "face:167",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|170,179,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|170,179,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      170,
+      179,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-170",
+     "type": "geometry_pair",
+     "pair": [
+      170,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:170",
+     "type": "face",
+     "face": 170,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-179",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      179
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|170,179,14",
+     "to": "pair:14-170",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-170",
+     "to": "face:170",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-170",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|170,179,14",
+     "to": "health_pair:14-179",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-179",
+     "to": "face:179",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|175,187,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|175,187,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      175,
+      187,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-175",
+     "type": "geometry_pair",
+     "pair": [
+      175,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:175",
+     "type": "face",
+     "face": 175,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-187",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      187
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|175,187,14",
+     "to": "pair:14-175",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-175",
+     "to": "face:175",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-175",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|175,187,14",
+     "to": "health_pair:14-187",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-187",
+     "to": "face:187",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|178,167,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,167,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      178,
+      167,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-178",
+     "type": "geometry_pair",
+     "pair": [
+      178,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:178",
+     "type": "face",
+     "face": 178,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-167",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      167
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,167,14",
+     "to": "pair:14-178",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-178",
+     "to": "face:178",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-178",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,167,14",
+     "to": "health_pair:14-167",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-167",
+     "to": "face:167",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|178,238,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,238,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      178,
+      238,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-178",
+     "type": "geometry_pair",
+     "pair": [
+      178,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:178",
+     "type": "face",
+     "face": 178,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-238",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      238
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,238,14",
+     "to": "pair:14-178",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-178",
+     "to": "face:178",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-178",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|178,238,14",
+     "to": "health_pair:14-238",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-238",
+     "to": "face:238",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|179,213,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|179,213,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      179,
+      213,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-213",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      213
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:213",
+     "type": "face",
+     "face": 213,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-179",
+     "type": "facehealth_pair",
+     "pair": [
+      179,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|179,213,14",
+     "to": "pair:14-213",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-213",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-213",
+     "to": "face:213",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|179,213,14",
+     "to": "health_pair:14-179",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-179",
+     "to": "face:179",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|181,239,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|181,239,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      181,
+      239,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-181",
+     "type": "geometry_pair",
+     "pair": [
+      181,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:181",
+     "type": "face",
+     "face": 181,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-239",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      239
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|181,239,14",
+     "to": "pair:14-181",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-181",
+     "to": "face:181",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-181",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|181,239,14",
+     "to": "health_pair:14-239",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-239",
+     "to": "face:239",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|183,171,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|183,171,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      183,
+      171,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-183",
+     "type": "geometry_pair",
+     "pair": [
+      183,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:183",
+     "type": "face",
+     "face": 183,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-171",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      171
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|183,171,14",
+     "to": "pair:14-183",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-183",
+     "to": "face:183",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-183",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|183,171,14",
+     "to": "health_pair:14-171",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-171",
+     "to": "face:171",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|187,206,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|187,206,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      187,
+      206,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-206",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      206
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:206",
+     "type": "face",
+     "face": 206,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-187",
+     "type": "facehealth_pair",
+     "pair": [
+      187,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|187,206,14",
+     "to": "pair:14-206",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-206",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-206",
+     "to": "face:206",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|187,206,14",
+     "to": "health_pair:14-187",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-187",
+     "to": "face:187",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|195,204,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|195,204,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      195,
+      204,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-195",
+     "type": "geometry_pair",
+     "pair": [
+      195,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:195",
+     "type": "face",
+     "face": 195,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-204",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      204
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|195,204,14",
+     "to": "pair:14-195",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-195",
+     "to": "face:195",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-195",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|195,204,14",
+     "to": "health_pair:14-204",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-204",
+     "to": "face:204",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|196,205,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|196,205,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      196,
+      205,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-196",
+     "type": "geometry_pair",
+     "pair": [
+      196,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:196",
+     "type": "face",
+     "face": 196,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-205",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      205
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|196,205,14",
+     "to": "pair:14-196",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-196",
+     "to": "face:196",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-196",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|196,205,14",
+     "to": "health_pair:14-205",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-205",
+     "to": "face:205",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|197,203,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|197,203,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      197,
+      203,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-197",
+     "type": "geometry_pair",
+     "pair": [
+      197,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:197",
+     "type": "face",
+     "face": 197,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-203",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      203
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|197,203,14",
+     "to": "pair:14-197",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-197",
+     "to": "face:197",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-197",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|197,203,14",
+     "to": "health_pair:14-203",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-203",
+     "to": "face:203",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|199,167,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|199,167,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      199,
+      167,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-199",
+     "type": "geometry_pair",
+     "pair": [
+      199,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:199",
+     "type": "face",
+     "face": 199,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-167",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      167
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|199,167,14",
+     "to": "pair:14-199",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-199",
+     "to": "face:199",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-199",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|199,167,14",
+     "to": "health_pair:14-167",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-167",
+     "to": "face:167",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|204,125,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|204,125,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      204,
+      125,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-125",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      125
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:125",
+     "type": "face",
+     "face": 125,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-204",
+     "type": "facehealth_pair",
+     "pair": [
+      204,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|204,125,14",
+     "to": "pair:14-125",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-125",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-125",
+     "to": "face:125",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|204,125,14",
+     "to": "health_pair:14-204",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-204",
+     "to": "face:204",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|205,168,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|205,168,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      205,
+      168,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-168",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      168
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:168",
+     "type": "face",
+     "face": 168,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-205",
+     "type": "facehealth_pair",
+     "pair": [
+      205,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|205,168,14",
+     "to": "pair:14-168",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-168",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-168",
+     "to": "face:168",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|205,168,14",
+     "to": "health_pair:14-205",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-205",
+     "to": "face:205",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|208,123,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|208,123,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      208,
+      123,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-208",
+     "type": "geometry_pair",
+     "pair": [
+      208,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:208",
+     "type": "face",
+     "face": 208,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-123",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      123
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|208,123,14",
+     "to": "pair:14-208",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-208",
+     "to": "face:208",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-208",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|208,123,14",
+     "to": "health_pair:14-123",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-123",
+     "to": "face:123",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|21,12,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|21,12,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      21,
+      12,
+      14
+     ]
+    },
+    {
+     "id": "pair:12-14",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      12
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:12",
+     "type": "face",
+     "face": 12,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-21",
+     "type": "facehealth_pair",
+     "pair": [
+      21,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|21,12,14",
+     "to": "pair:12-14",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:12-14",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:12-14",
+     "to": "face:12",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|21,12,14",
+     "to": "health_pair:14-21",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-21",
+     "to": "face:21",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,263,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,263,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      210,
+      263,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-210",
+     "type": "geometry_pair",
+     "pair": [
+      210,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:210",
+     "type": "face",
+     "face": 210,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-263",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      263
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,263,14",
+     "to": "pair:14-210",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:210",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,263,14",
+     "to": "health_pair:14-263",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-263",
+     "to": "face:263",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,265,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,265,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      210,
+      265,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-210",
+     "type": "geometry_pair",
+     "pair": [
+      210,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:210",
+     "type": "face",
+     "face": 210,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-265",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      265
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,265,14",
+     "to": "pair:14-210",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:210",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,265,14",
+     "to": "health_pair:14-265",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-265",
+     "to": "face:265",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,267,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,267,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      210,
+      267,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-210",
+     "type": "geometry_pair",
+     "pair": [
+      210,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:210",
+     "type": "face",
+     "face": 210,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-267",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      267
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,267,14",
+     "to": "pair:14-210",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:210",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,267,14",
+     "to": "health_pair:14-267",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-267",
+     "to": "face:267",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|210,270,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,270,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      210,
+      270,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-210",
+     "type": "geometry_pair",
+     "pair": [
+      210,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:210",
+     "type": "face",
+     "face": 210,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-270",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      270
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,270,14",
+     "to": "pair:14-210",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:210",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|210,270,14",
+     "to": "health_pair:14-270",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-270",
+     "to": "face:270",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|214,229,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,229,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      214,
+      229,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-229",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      229
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:229",
+     "type": "face",
+     "face": 229,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-214",
+     "type": "facehealth_pair",
+     "pair": [
+      214,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,229,14",
+     "to": "pair:14-229",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-229",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-229",
+     "to": "face:229",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,229,14",
+     "to": "health_pair:14-214",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-214",
+     "to": "face:214",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|214,252,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,252,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      214,
+      252,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-252",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      252
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:252",
+     "type": "face",
+     "face": 252,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-214",
+     "type": "facehealth_pair",
+     "pair": [
+      214,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,252,14",
+     "to": "pair:14-252",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-252",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-252",
+     "to": "face:252",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|214,252,14",
+     "to": "health_pair:14-214",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-214",
+     "to": "face:214",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|215,223,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|215,223,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      215,
+      223,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-215",
+     "type": "geometry_pair",
+     "pair": [
+      215,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:215",
+     "type": "face",
+     "face": 215,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-223",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      223
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|215,223,14",
+     "to": "pair:14-215",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-215",
+     "to": "face:215",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-215",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|215,223,14",
+     "to": "health_pair:14-223",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-223",
+     "to": "face:223",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      222,
+      231,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-231",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      231
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:231",
+     "type": "face",
+     "face": 231,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-222",
+     "type": "facehealth_pair",
+     "pair": [
+      222,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,14",
+     "to": "pair:14-231",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-231",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-231",
+     "to": "face:231",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,14",
+     "to": "health_pair:14-222",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-222",
+     "to": "face:222",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,221",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,221",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      222,
+      231,
+      221
+     ]
+    },
+    {
+     "id": "pair:221-231",
+     "type": "geometry_pair",
+     "pair": [
+      221,
+      231
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:221",
+     "type": "face",
+     "face": 221,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:231",
+     "type": "face",
+     "face": 231,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:221-222",
+     "type": "facehealth_pair",
+     "pair": [
+      222,
+      221
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,221",
+     "to": "pair:221-231",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:221-231",
+     "to": "face:221",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:221-231",
+     "to": "face:231",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,221",
+     "to": "health_pair:221-222",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:221-222",
+     "to": "face:222",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,231,233",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,233",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      222,
+      231,
+      233
+     ]
+    },
+    {
+     "id": "pair:231-233",
+     "type": "geometry_pair",
+     "pair": [
+      233,
+      231
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:233",
+     "type": "face",
+     "face": 233,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:231",
+     "type": "face",
+     "face": 231,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:222-233",
+     "type": "facehealth_pair",
+     "pair": [
+      222,
+      233
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,233",
+     "to": "pair:231-233",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:231-233",
+     "to": "face:233",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:231-233",
+     "to": "face:231",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,231,233",
+     "to": "health_pair:222-233",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:222-233",
+     "to": "face:222",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|222,258,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,258,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      222,
+      258,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-258",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      258
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:258",
+     "type": "face",
+     "face": 258,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-222",
+     "type": "facehealth_pair",
+     "pair": [
+      222,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,258,14",
+     "to": "pair:14-258",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-258",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-258",
+     "to": "face:258",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|222,258,14",
+     "to": "health_pair:14-222",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-222",
+     "to": "face:222",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|235,223,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|235,223,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      235,
+      223,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-235",
+     "type": "geometry_pair",
+     "pair": [
+      235,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:235",
+     "type": "face",
+     "face": 235,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-223",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      223
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|235,223,14",
+     "to": "pair:14-235",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-235",
+     "to": "face:235",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-235",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|235,223,14",
+     "to": "health_pair:14-223",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-223",
+     "to": "face:223",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|238,227,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|238,227,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      238,
+      227,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-227",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      227
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:227",
+     "type": "face",
+     "face": 227,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-238",
+     "type": "facehealth_pair",
+     "pair": [
+      238,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|238,227,14",
+     "to": "pair:14-227",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-227",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-227",
+     "to": "face:227",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|238,227,14",
+     "to": "health_pair:14-238",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-238",
+     "to": "face:238",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|239,181,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|239,181,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      239,
+      181,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-181",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      181
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:181",
+     "type": "face",
+     "face": 181,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-239",
+     "type": "facehealth_pair",
+     "pair": [
+      239,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|239,181,14",
+     "to": "pair:14-181",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-181",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-181",
+     "to": "face:181",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|239,181,14",
+     "to": "health_pair:14-239",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-239",
+     "to": "face:239",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|256,238,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|256,238,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      256,
+      238,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-256",
+     "type": "geometry_pair",
+     "pair": [
+      256,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:256",
+     "type": "face",
+     "face": 256,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-238",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      238
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|256,238,14",
+     "to": "pair:14-256",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-256",
+     "to": "face:256",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-256",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|256,238,14",
+     "to": "health_pair:14-238",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-238",
+     "to": "face:238",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|258,239,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|258,239,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      258,
+      239,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-258",
+     "type": "geometry_pair",
+     "pair": [
+      258,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:258",
+     "type": "face",
+     "face": 258,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-239",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      239
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|258,239,14",
+     "to": "pair:14-258",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-258",
+     "to": "face:258",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-258",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|258,239,14",
+     "to": "health_pair:14-239",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-239",
+     "to": "face:239",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|261,281,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|261,281,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      261,
+      281,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-261",
+     "type": "geometry_pair",
+     "pair": [
+      261,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:261",
+     "type": "face",
+     "face": 261,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-281",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      281
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|261,281,14",
+     "to": "pair:14-261",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:261",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|261,281,14",
+     "to": "health_pair:14-281",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-281",
+     "to": "face:281",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|262,283,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|262,283,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      262,
+      283,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-262",
+     "type": "geometry_pair",
+     "pair": [
+      262,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:262",
+     "type": "face",
+     "face": 262,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-283",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      283
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|262,283,14",
+     "to": "pair:14-262",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-262",
+     "to": "face:262",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-262",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|262,283,14",
+     "to": "health_pair:14-283",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-283",
+     "to": "face:283",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|263,290,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|263,290,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      263,
+      290,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-290",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      290
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:290",
+     "type": "face",
+     "face": 290,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-263",
+     "type": "facehealth_pair",
+     "pair": [
+      263,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|263,290,14",
+     "to": "pair:14-290",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-290",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-290",
+     "to": "face:290",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|263,290,14",
+     "to": "health_pair:14-263",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-263",
+     "to": "face:263",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|264,289,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      264,
+      289,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-289",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      289
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:289",
+     "type": "face",
+     "face": 289,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-264",
+     "type": "facehealth_pair",
+     "pair": [
+      264,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,14",
+     "to": "pair:14-289",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-289",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-289",
+     "to": "face:289",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,14",
+     "to": "health_pair:14-264",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-264",
+     "to": "face:264",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|264,289,221",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,221",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      264,
+      289,
+      221
+     ]
+    },
+    {
+     "id": "pair:221-289",
+     "type": "geometry_pair",
+     "pair": [
+      221,
+      289
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:221",
+     "type": "face",
+     "face": 221,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:289",
+     "type": "face",
+     "face": 289,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:221-264",
+     "type": "facehealth_pair",
+     "pair": [
+      264,
+      221
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,221",
+     "to": "pair:221-289",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:221-289",
+     "to": "face:221",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:221-289",
+     "to": "face:289",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|264,289,221",
+     "to": "health_pair:221-264",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:221-264",
+     "to": "face:264",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|266,274,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|266,274,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      266,
+      274,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-266",
+     "type": "geometry_pair",
+     "pair": [
+      266,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:266",
+     "type": "face",
+     "face": 266,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-274",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      274
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|266,274,14",
+     "to": "pair:14-266",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-266",
+     "to": "face:266",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-266",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|266,274,14",
+     "to": "health_pair:14-274",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-274",
+     "to": "face:274",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|267,286,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|267,286,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      267,
+      286,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-286",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      286
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:286",
+     "type": "face",
+     "face": 286,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-267",
+     "type": "facehealth_pair",
+     "pair": [
+      267,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|267,286,14",
+     "to": "pair:14-286",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-286",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-286",
+     "to": "face:286",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|267,286,14",
+     "to": "health_pair:14-267",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-267",
+     "to": "face:267",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|268,285,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|268,285,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      268,
+      285,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-285",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      285
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:285",
+     "type": "face",
+     "face": 285,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-268",
+     "type": "facehealth_pair",
+     "pair": [
+      268,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|268,285,14",
+     "to": "pair:14-285",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-285",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-285",
+     "to": "face:285",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|268,285,14",
+     "to": "health_pair:14-268",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-268",
+     "to": "face:268",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|269,294,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|269,294,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      269,
+      294,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-269",
+     "type": "geometry_pair",
+     "pair": [
+      269,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:269",
+     "type": "face",
+     "face": 269,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-294",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      294
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|269,294,14",
+     "to": "pair:14-269",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-269",
+     "to": "face:269",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-269",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|269,294,14",
+     "to": "health_pair:14-294",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-294",
+     "to": "face:294",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|270,210,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|270,210,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      270,
+      210,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-210",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      210
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:210",
+     "type": "face",
+     "face": 210,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-270",
+     "type": "facehealth_pair",
+     "pair": [
+      270,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|270,210,14",
+     "to": "pair:14-210",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-210",
+     "to": "face:210",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|270,210,14",
+     "to": "health_pair:14-270",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-270",
+     "to": "face:270",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|272,232,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,232,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      272,
+      232,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-232",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      232
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:232",
+     "type": "face",
+     "face": 232,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-272",
+     "type": "facehealth_pair",
+     "pair": [
+      272,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,232,14",
+     "to": "pair:14-232",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-232",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-232",
+     "to": "face:232",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,232,14",
+     "to": "health_pair:14-272",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-272",
+     "to": "face:272",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|272,269,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,269,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      272,
+      269,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-269",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      269
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:269",
+     "type": "face",
+     "face": 269,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-272",
+     "type": "facehealth_pair",
+     "pair": [
+      272,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,269,14",
+     "to": "pair:14-269",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-269",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-269",
+     "to": "face:269",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|272,269,14",
+     "to": "health_pair:14-272",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-272",
+     "to": "face:272",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,234,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,234,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      274,
+      234,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-234",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      234
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:234",
+     "type": "face",
+     "face": 234,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-274",
+     "type": "facehealth_pair",
+     "pair": [
+      274,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,234,14",
+     "to": "pair:14-234",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-234",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-234",
+     "to": "face:234",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,234,14",
+     "to": "health_pair:14-274",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-274",
+     "to": "face:274",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,261,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,261,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      274,
+      261,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-261",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      261
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:261",
+     "type": "face",
+     "face": 261,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-274",
+     "type": "facehealth_pair",
+     "pair": [
+      274,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,261,14",
+     "to": "pair:14-261",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:261",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,261,14",
+     "to": "health_pair:14-274",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-274",
+     "to": "face:274",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|274,266,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,266,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      274,
+      266,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-266",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      266
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:266",
+     "type": "face",
+     "face": 266,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-274",
+     "type": "facehealth_pair",
+     "pair": [
+      274,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,266,14",
+     "to": "pair:14-266",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-266",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-266",
+     "to": "face:266",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|274,266,14",
+     "to": "health_pair:14-274",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-274",
+     "to": "face:274",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|276,259,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|276,259,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      276,
+      259,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-259",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      259
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:259",
+     "type": "face",
+     "face": 259,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-276",
+     "type": "facehealth_pair",
+     "pair": [
+      276,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|276,259,14",
+     "to": "pair:14-259",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-259",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-259",
+     "to": "face:259",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|276,259,14",
+     "to": "health_pair:14-276",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-276",
+     "to": "face:276",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|280,265,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|280,265,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      280,
+      265,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-280",
+     "type": "geometry_pair",
+     "pair": [
+      280,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:280",
+     "type": "face",
+     "face": 280,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-265",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      265
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|280,265,14",
+     "to": "pair:14-280",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-280",
+     "to": "face:280",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-280",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|280,265,14",
+     "to": "health_pair:14-265",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-265",
+     "to": "face:265",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|281,261,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|281,261,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      281,
+      261,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-261",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      261
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:261",
+     "type": "face",
+     "face": 261,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-281",
+     "type": "facehealth_pair",
+     "pair": [
+      281,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|281,261,14",
+     "to": "pair:14-261",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-261",
+     "to": "face:261",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|281,261,14",
+     "to": "health_pair:14-281",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-281",
+     "to": "face:281",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|282,264,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      282,
+      264,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-282",
+     "type": "geometry_pair",
+     "pair": [
+      282,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:282",
+     "type": "face",
+     "face": 282,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-264",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      264
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,14",
+     "to": "pair:14-282",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-282",
+     "to": "face:282",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-282",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,14",
+     "to": "health_pair:14-264",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-264",
+     "to": "face:264",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|282,264,221",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,221",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      282,
+      264,
+      221
+     ]
+    },
+    {
+     "id": "pair:221-282",
+     "type": "geometry_pair",
+     "pair": [
+      282,
+      221
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:282",
+     "type": "face",
+     "face": 282,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:221",
+     "type": "face",
+     "face": 221,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:221-264",
+     "type": "facehealth_pair",
+     "pair": [
+      221,
+      264
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,221",
+     "to": "pair:221-282",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:221-282",
+     "to": "face:282",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:221-282",
+     "to": "face:221",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|282,264,221",
+     "to": "health_pair:221-264",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:221-264",
+     "to": "face:264",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|283,224,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,224,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      283,
+      224,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-224",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      224
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:224",
+     "type": "face",
+     "face": 224,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-283",
+     "type": "facehealth_pair",
+     "pair": [
+      283,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,224,14",
+     "to": "pair:14-224",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-224",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-224",
+     "to": "face:224",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,224,14",
+     "to": "health_pair:14-283",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-283",
+     "to": "face:283",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|283,306,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,306,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      283,
+      306,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-306",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      306
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:306",
+     "type": "face",
+     "face": 306,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-283",
+     "type": "facehealth_pair",
+     "pair": [
+      283,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,306,14",
+     "to": "pair:14-306",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-306",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-306",
+     "to": "face:306",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|283,306,14",
+     "to": "health_pair:14-283",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-283",
+     "to": "face:283",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|290,301,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|290,301,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      290,
+      301,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-290",
+     "type": "geometry_pair",
+     "pair": [
+      290,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:290",
+     "type": "face",
+     "face": 290,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-301",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      301
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|290,301,14",
+     "to": "pair:14-290",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-290",
+     "to": "face:290",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-290",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|290,301,14",
+     "to": "health_pair:14-301",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-301",
+     "to": "face:301",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|295,276,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|295,276,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      295,
+      276,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-295",
+     "type": "geometry_pair",
+     "pair": [
+      295,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:295",
+     "type": "face",
+     "face": 295,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-276",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      276
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|295,276,14",
+     "to": "pair:14-295",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-295",
+     "to": "face:295",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-295",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|295,276,14",
+     "to": "health_pair:14-276",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-276",
+     "to": "face:276",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|297,277,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      297,
+      277,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-297",
+     "type": "geometry_pair",
+     "pair": [
+      297,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:297",
+     "type": "face",
+     "face": 297,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-277",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      277
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,14",
+     "to": "pair:14-297",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-297",
+     "to": "face:297",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-297",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,14",
+     "to": "health_pair:14-277",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-277",
+     "to": "face:277",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|297,277,221",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,221",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      297,
+      277,
+      221
+     ]
+    },
+    {
+     "id": "pair:221-297",
+     "type": "geometry_pair",
+     "pair": [
+      297,
+      221
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:297",
+     "type": "face",
+     "face": 297,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:221",
+     "type": "face",
+     "face": 221,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:221-277",
+     "type": "facehealth_pair",
+     "pair": [
+      221,
+      277
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,221",
+     "to": "pair:221-297",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:221-297",
+     "to": "face:297",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:221-297",
+     "to": "face:221",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|297,277,221",
+     "to": "health_pair:221-277",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:221-277",
+     "to": "face:277",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|298,278,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|298,278,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      298,
+      278,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-298",
+     "type": "geometry_pair",
+     "pair": [
+      298,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:298",
+     "type": "face",
+     "face": 298,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-278",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      278
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|298,278,14",
+     "to": "pair:14-298",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-298",
+     "to": "face:298",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-298",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|298,278,14",
+     "to": "health_pair:14-278",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-278",
+     "to": "face:278",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|303,272,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|303,272,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      303,
+      272,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-303",
+     "type": "geometry_pair",
+     "pair": [
+      303,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:303",
+     "type": "face",
+     "face": 303,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-272",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      272
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|303,272,14",
+     "to": "pair:14-303",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-303",
+     "to": "face:303",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-303",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|303,272,14",
+     "to": "health_pair:14-272",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-272",
+     "to": "face:272",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|304,273,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|304,273,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      304,
+      273,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-304",
+     "type": "geometry_pair",
+     "pair": [
+      304,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:304",
+     "type": "face",
+     "face": 304,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-273",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      273
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|304,273,14",
+     "to": "pair:14-304",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-304",
+     "to": "face:304",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-304",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|304,273,14",
+     "to": "health_pair:14-273",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-273",
+     "to": "face:273",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|305,274,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|305,274,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      305,
+      274,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-305",
+     "type": "geometry_pair",
+     "pair": [
+      305,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:305",
+     "type": "face",
+     "face": 305,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-274",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      274
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|305,274,14",
+     "to": "pair:14-305",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-305",
+     "to": "face:305",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-305",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|305,274,14",
+     "to": "health_pair:14-274",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-274",
+     "to": "face:274",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|37,30,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|37,30,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      37,
+      30,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-30",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      30
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:30",
+     "type": "face",
+     "face": 30,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-37",
+     "type": "facehealth_pair",
+     "pair": [
+      37,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|37,30,14",
+     "to": "pair:14-30",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-30",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-30",
+     "to": "face:30",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|37,30,14",
+     "to": "health_pair:14-37",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-37",
+     "to": "face:37",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|44,37,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|44,37,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      44,
+      37,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-44",
+     "type": "geometry_pair",
+     "pair": [
+      44,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:44",
+     "type": "face",
+     "face": 44,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-37",
+     "type": "facehealth_pair",
+     "pair": [
+      14,
+      37
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|44,37,14",
+     "to": "pair:14-44",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-44",
+     "to": "face:44",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-44",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|44,37,14",
+     "to": "health_pair:14-37",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-37",
+     "to": "face:37",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|80,141,124",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,124",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      80,
+      141,
+      124
+     ]
+    },
+    {
+     "id": "pair:124-141",
+     "type": "geometry_pair",
+     "pair": [
+      124,
+      141
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:124",
+     "type": "face",
+     "face": 124,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:141",
+     "type": "face",
+     "face": 141,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:80-124",
+     "type": "facehealth_pair",
+     "pair": [
+      80,
+      124
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,124",
+     "to": "pair:124-141",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:124-141",
+     "to": "face:124",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:124-141",
+     "to": "face:141",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,124",
+     "to": "health_pair:80-124",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:80-124",
+     "to": "face:80",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|80,141,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      80,
+      141,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-141",
+     "type": "geometry_pair",
+     "pair": [
+      14,
+      141
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:141",
+     "type": "face",
+     "face": 141,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-80",
+     "type": "facehealth_pair",
+     "pair": [
+      80,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,14",
+     "to": "pair:14-141",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-141",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-141",
+     "to": "face:141",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|1|80,141,14",
+     "to": "health_pair:14-80",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-80",
+     "to": "face:80",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|203,162,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|203,162,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      203,
+      162,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-162",
+     "type": "geometry_pair",
+     "pair": [
+      162,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:162",
+     "type": "face",
+     "face": 162,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-203",
+     "type": "facehealth_pair",
+     "pair": [
+      203,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|203,162,14,14",
+     "to": "pair:14-162",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-162",
+     "to": "face:162",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-162",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|203,162,14,14",
+     "to": "health_pair:14-203",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-203",
+     "to": "face:203",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|204,169,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|204,169,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      204,
+      169,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-169",
+     "type": "geometry_pair",
+     "pair": [
+      169,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:169",
+     "type": "face",
+     "face": 169,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-204",
+     "type": "facehealth_pair",
+     "pair": [
+      204,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|204,169,14,14",
+     "to": "pair:14-169",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-169",
+     "to": "face:169",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-169",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|204,169,14,14",
+     "to": "health_pair:14-204",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-204",
+     "to": "face:204",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|207,171,124,124",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|207,171,124,124",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      207,
+      171,
+      124,
+      124
+     ]
+    },
+    {
+     "id": "pair:124-207",
+     "type": "geometry_pair",
+     "pair": [
+      207,
+      124
+     ],
+     "relation": "boundary-touch",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:207",
+     "type": "face",
+     "face": 207,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:124",
+     "type": "face",
+     "face": 124,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:124-171",
+     "type": "facehealth_pair",
+     "pair": [
+      171,
+      124
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|207,171,124,124",
+     "to": "pair:124-207",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:124-207",
+     "to": "face:207",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:124-207",
+     "to": "face:124",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|207,171,124,124",
+     "to": "health_pair:124-171",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:124-171",
+     "to": "face:171",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|223,217,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,217,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      223,
+      217,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-217",
+     "type": "geometry_pair",
+     "pair": [
+      217,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:217",
+     "type": "face",
+     "face": 217,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-223",
+     "type": "facehealth_pair",
+     "pair": [
+      223,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,217,14,14",
+     "to": "pair:14-217",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-217",
+     "to": "face:217",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-217",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,217,14,14",
+     "to": "health_pair:14-223",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-223",
+     "to": "face:223",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|223,284,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,284,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      223,
+      284,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-284",
+     "type": "geometry_pair",
+     "pair": [
+      284,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:284",
+     "type": "face",
+     "face": 284,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-223",
+     "type": "facehealth_pair",
+     "pair": [
+      223,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,284,14,14",
+     "to": "pair:14-284",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-284",
+     "to": "face:284",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-284",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|223,284,14,14",
+     "to": "health_pair:14-223",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-223",
+     "to": "face:223",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|265,288,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|265,288,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      265,
+      288,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-288",
+     "type": "geometry_pair",
+     "pair": [
+      288,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:288",
+     "type": "face",
+     "face": 288,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-265",
+     "type": "facehealth_pair",
+     "pair": [
+      265,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|265,288,14,14",
+     "to": "pair:14-288",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-288",
+     "to": "face:288",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-288",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|265,288,14,14",
+     "to": "health_pair:14-265",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-265",
+     "to": "face:265",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|284,223,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|284,223,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      284,
+      223,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-284",
+     "type": "geometry_pair",
+     "pair": [
+      284,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:284",
+     "type": "face",
+     "face": 284,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-223",
+     "type": "facehealth_pair",
+     "pair": [
+      223,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|284,223,14,14",
+     "to": "pair:14-284",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-284",
+     "to": "face:284",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-284",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|284,223,14,14",
+     "to": "health_pair:14-223",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-223",
+     "to": "face:223",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|293,304,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|293,304,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      293,
+      304,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-304",
+     "type": "geometry_pair",
+     "pair": [
+      304,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:304",
+     "type": "face",
+     "face": 304,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-293",
+     "type": "facehealth_pair",
+     "pair": [
+      293,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|293,304,14,14",
+     "to": "pair:14-304",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-304",
+     "to": "face:304",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-304",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|293,304,14,14",
+     "to": "health_pair:14-293",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-293",
+     "to": "face:293",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|2|294,303,14,14",
+   "nodes": [
+    {
+     "id": "constraint:Tessellations_FTpoly7.fold|ExF|2|294,303,14,14",
+     "type": "constraint",
+     "file": "Tessellations_FTpoly7.fold",
+     "source": "ExF",
+     "F": [
+      294,
+      303,
+      14,
+      14
+     ]
+    },
+    {
+     "id": "pair:14-303",
+     "type": "geometry_pair",
+     "pair": [
+      303,
+      14
+     ],
+     "relation": "disjoint",
+     "proof": "exact",
+     "method": "triangulation+clip"
+    },
+    {
+     "id": "face:303",
+     "type": "face",
+     "face": 303,
+     "facehealth": "valid"
+    },
+    {
+     "id": "face:14",
+     "type": "face",
+     "face": 14,
+     "facehealth": "valid"
+    },
+    {
+     "id": "health_pair:14-294",
+     "type": "facehealth_pair",
+     "pair": [
+      294,
+      14
+     ],
+     "relation": "ambiguous",
+     "proof": "health-shortcut",
+     "reason": "face-health-invalid:self-intersecting (relation=ambiguous)"
+    }
+   ],
+   "edges": [
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|294,303,14,14",
+     "to": "pair:14-303",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "pair:14-303",
+     "to": "face:303",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "pair:14-303",
+     "to": "face:14",
+     "type": "USES_FACE"
+    },
+    {
+     "from": "constraint:Tessellations_FTpoly7.fold|ExF|2|294,303,14,14",
+     "to": "health_pair:14-294",
+     "type": "REQUIRES"
+    },
+    {
+     "from": "health_pair:14-294",
+     "to": "face:294",
+     "type": "EXPOSES_INVALID_FACE",
+     "status": "self-intersecting"
+    }
+   ],
+   "invalid_face_in_independent_pair": false
+  }
+ ],
+ "aggregate_nodes": {
+  "constraint": 108,
+  "geometry_pair": 108,
+  "face": 216,
+  "facehealth_pair": 122
+ },
+ "aggregate_edges": {
+  "REQUIRES": 230,
+  "USES_FACE": 216,
+  "EXPOSES_INVALID_FACE": 122
+ }
+}

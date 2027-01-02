@@ -1,0 +1,72 @@
+{
+ "phase": "M6-59-BP/BP5",
+ "comparison_matrix": [
+  {
+   "candidate_id": "C1",
+   "name": "FIXED_PATH_SURVIVOR_BEHAVIOR",
+   "status": "OBSERVED_BEHAVIOR_ONLY",
+   "selection_counts": {
+    "SURVIVOR": 86
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C2",
+   "name": "TRANSITIVE_CLUSTER_CANONICAL",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER",
+   "selection_counts": {
+    "NULL": 86
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C3",
+   "name": "PROVENANCE_PRIORITY",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER",
+   "selection_counts": {
+    "NULL": 86
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C4",
+   "name": "NEAREST_EXACT_INTERSECTION",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT",
+   "selection_counts": {
+    "Z": 39,
+    "SURVIVOR": 47
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C5",
+   "name": "CANONICAL_COORDINATE_KEY",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT",
+   "selection_counts": {
+    "SURVIVOR": 59,
+    "Z": 27
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C6",
+   "name": "FAIL_CLOSED_AMBIGUOUS",
+   "status": "AMBIGUOUS_RETAIN_BOTH",
+   "selection_counts": {
+    "AMBIGUOUS": 86
+   },
+   "winner_or_correct_labeled": false
+  },
+  {
+   "candidate_id": "C7",
+   "name": "TOPOLOGY_BOUNDARY_PRESERVING",
+   "status": "UNAVAILABLE",
+   "selection_counts": {
+    "NULL": 86
+   },
+   "winner_or_correct_labeled": false
+  }
+ ],
+ "winner_candidate": null,
+ "conclusion": "Hypothetical candidate comparison infrastructure works for recorded, policy-neutral outputs, but provides no winner and no correctness oracle. C2/C3 require policy parameters; C7 unavailable; C6 remains ambiguity-preserving."
+}

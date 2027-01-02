@@ -1,0 +1,79 @@
+{
+ "phase": "A1E-U02-VERIFICATION",
+ "status": "READ_ONLY_CANDIDATE_COMPARISON",
+ "source_rules": {
+  "a1c_blanket": "A1-C result invariants: error non-null iff status != ok (see artifacts/a1-command-contract-supplement/result-contract-invariants.md).",
+  "a1e_revised": "A1-E partial-and-error-semantics: ok=>error null; failed=>error non-null; partial may have null error with localized error/warning diagnostic identifying unfinished work, or non-null for primary sub-operation failure; primary failure=>failed; generic warning alone insufficient (candidate, pending A1E-U02)."
+ },
+ "candidates": [
+  {
+   "candidate": "A1E_REVISED_PARTIAL_ERROR_RULE",
+   "evidence_status": "DESIGN_ONLY_WITH_SOURCE_SUPPORT",
+   "explains_cases": [
+    "SB-01 (deliver video failure with retained artifacts can be partial + localized failure if command contract declares video secondary)",
+    "SB-04 (informational validation warning can coexist with successful deliver)",
+    "SB-05 (generate verification warning and artifacts can be diagnostics, not necessarily error)"
+   ],
+   "cannot_explain_or_requires_extra_rule": [
+    "SB-02: pipeline drops deliver.videoError, so revised rule cannot be verified from current output; requires diagnostic propagation fix/contract",
+    "SB-03: pipeline failed verdict with artifacts conflicts with A1-E failed=no usable artifact wording unless pipeline artifacts are non-primary/diagnostic",
+    "SB-09: WS abort/error has no structured diagnostics or status; adapter mapping needed"
+   ],
+   "semantic_contradictions": [
+    "requires command-level definition of primary vs localized sub-operation; current source has no such declaration",
+    "requires structured diagnostic severity/scope; current videoError/validation fields are ad hoc"
+   ],
+   "new_fields_or_changes": [
+    "candidate diagnostic severity/code/scope/related_operation (design only)",
+    "per-command partial/required-suboperation contract (A1D-U07/A1E-U03)"
+   ],
+   "adapter_impact": "REST/MCP/CLI/WS legacy signals cannot expose partial/error distinction without Adapter mapping; legacy protocol behavior must remain unchanged.",
+   "conclusion": "Some real source cases support localized/partial semantics, but no decisive proof yet; DEFER."
+  },
+  {
+   "candidate": "REVERT_TO_A1C_BLANKET_RULE",
+   "evidence_status": "CONFLICT_WITH_A1E_AND_SOURCE_BEHAVIOR",
+   "explains_cases": [
+    "SB-06 overall failure with error/nonzero",
+    "SB-03 failed verdict if artifacts are treated non-usable diagnostics"
+   ],
+   "cannot_explain_or_requires_extra_rule": [
+    "SB-01/SB-04/SB-05: localized/warning/informational diagnostics coexist with usable artifacts/exit0; blanket error!=null iff status!=ok has no structured error object in current outputs and conflicts with A1-E revised design",
+    "partial with null error is explicitly allowed by A1-E candidate"
+   ],
+   "semantic_contradictions": [
+    "conflicts with A1-E revised candidate (CF-01) and A1-F condition; A1-C remains historical only"
+   ],
+   "new_fields_or_changes": [
+    "would require mapping every localized warning into top-level error, losing distinction"
+   ],
+   "adapter_impact": "would require changing/overloading legacy error/exit signals; incompatible with no-silent-change principle.",
+   "conclusion": "Not supported by current design direction or source examples; do not adopt."
+  },
+  {
+   "candidate": "OWNER_DEFINED_THIRD_RULE",
+   "evidence_status": "UNVERIFIED",
+   "explains_cases": [],
+   "cannot_explain_or_requires_extra_rule": [
+    "No third rule is specified in artifacts; no minimal replacement is proved. Only gaps are: per-command required/primary sub-operation definition, structured diagnostic scope/severity, propagation of localized failures (pipeline videoError)."
+   ],
+   "semantic_contradictions": [],
+   "new_fields_or_changes": [
+    "could require explicit primary_sub_operation/partial policy fields; not designed/approved"
+   ],
+   "adapter_impact": "unknown; cannot evaluate without rule definition",
+   "conclusion": "No basis to invent a third rule; record gaps and keep A1E-U02 OPEN."
+  }
+ ],
+ "summary": {
+  "support_for_revised_rule": "PARTIAL_SOURCE_SUPPORT_NOT_DECISIVE",
+  "support_for_blanket_rule": "CONFLICT_WITH_A1E_AND_CURRENT_WARNING/PARTIAL CASES",
+  "third_rule_specified": false,
+  "counterexamples_found": [
+   "SB-02 diagnostics lost in pipeline",
+   "SB-03 failed verdict with artifacts",
+   "SB-01/SB-04/SB-05 no structured warning/error distinction"
+  ],
+  "recommendation": "DEFER"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "phase": "M6-59-BX",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BW_LIFECYCLE_GAPS_CONFIRMED",
+  "V21_VERSION_PINNED_TRANSITIVE_STALE_VALIDATED",
+  "LEDGER_REPLAY_STATE_CONSISTENCY_VALIDATED",
+  "REAL_OWNER_DECISIONS_UNTOUCHED_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BX0/BX1 BW gaps confirmed: no depends_on/replay; direct-only stale; mutable state divergence",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BX/BX1",
+    "bw_schema_gaps": {
+     "has_depends_on_payload_field": false,
+     "has_pinned_dependency_resolution": false,
+     "has_replay_api": false,
+     "has_transitive_stale_propagation": false
+    },
+    "behavioral_gap_evidence": {
+     "direct_only_review_after_d04_supersede": [
+      "D06"
+     ],
+     "d09_stale_immediately_after_d04_supersede": false,
+     "transitive_d09_stale_bw_after_d06_reapprove": true,
+     "bw_after_d06_reapprove": {
+      "reviewRequired": [
+       "D09"
+      ],
+      "d09Stale": true,
+      "chainValid": true
+     },
+     "memory_mutation_vs_chain": {
+      "chainValidBefore": true,
+      "after": {
+       "reviewRequired": [],
+       "d01Active": false,
+       "chainValid": true
+      }
+     }
+    },
+    "conclusion": "BW lifecycle has three confirmed gaps: no version-pinned depends_on field, direct-only stale propagation (D09 is not stale immediately after D04 supersede; it only becomes stale when D06 itself is reapproved because D06 lists D09 as dependent), and mutable in-memory state not derivable/verified against immutable ledger (memory can be mutated while hash chain remains valid)."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BX2 V2.1 payload adds depends_on version pin schema; replay invariant defined",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-BX/BX2",
+    "contract": "GOVERNANCE_V2_1_VERSION_PINNED_LIFECYCLE",
+    "payload_additions": [
+     "depends_on"
+    ],
+    "depends_on_schema": [
+     {
+      "decision_id": "Dxx",
+      "record_hash": "<active record_hash>",
+      "decision_version": "<active decision_version>"
+     }
+    ],
+    "invariants": [
+     "depends_on entries unique and no self-dependency",
+     "target decision must exist and be ACTIVE",
+     "pinned record_hash and decision_version must equal current ACTIVE target",
+     "target decision must not be REVIEW_REQUIRED/stale at approval time",
+     "on supersession, dependents pinned to old hash become stale",
+     "stale propagates transitively through dependency graph",
+     "stale/reviewRequired is deterministically derived by replaying immutable ledger entries",
+     "gate evaluator uses replayed state only"
+    ],
+    "lifecycle_replay": "replayLedger(entries) validates hash chain + payload schema, reconstructs ACTIVE/SUPERSEDED and stale fixed point; no mutable authoritative state"
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BX3 V2.1 complete fixture chain valid/gate eligible/replay equals state",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BX3 V2.1 supersede D04 stales D06,D07,D09; old pin reapproval rejected",
+   "pass": true,
+   "detail": {
+    "rr": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "oldPinRejected": true
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "BX3 full reapproval clears stale, gate eligible, replay equals state",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BX3 shared dependency and repeated supersession propagation correct",
+   "pass": true,
+   "detail": {
+    "shared": [
+     "D06",
+     "D09"
+    ],
+    "repeatedOldPinRejected": true
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BX3 tamper/replay invalid; BX4 production gates closed; no real owner decisions",
+   "pass": true,
+   "detail": {
+    "valid": false,
+    "at": 0,
+    "reason": "RECORD_HASH_MISMATCH"
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "BX6 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G9",
+   "criterion": "BX7 regression + G..BW frozen baseline unchanged; BU untouched; no fix",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  }
+ ]
+}

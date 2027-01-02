@@ -1,0 +1,68 @@
+{
+ "phase": "A1D-U07-VERIFICATION",
+ "status": "READ_ONLY_COMPOSITE_PROPAGATION_AUDIT",
+ "note": "Pipeline is the only audited composite command; source-observed, no runtime reproduction.",
+ "pipeline": {
+  "calls_deliver": {
+   "source": "src/commands/pipeline.js:136-147",
+   "behavior": "deliverFold called unconditionally with video option if requested; deliverError caught",
+   "conditional": false
+  },
+  "gates_and_verdict": {
+   "source": "src/commands/pipeline.js:194-229,286",
+   "behavior": "deliverOk checks non-empty animation/steps/stepsMd/preview; verdict PASS iff all gates ok; exit1 iff verdict != PASS"
+  },
+  "propagation_findings": [
+   {
+    "id": "PROP-01",
+    "finding": "deliver videoError is included in deliver report but pipeline does not copy it into returned pipeline report or gate detail; deliverOk ignores video artifact.",
+    "source": "pipeline.js:136-147,194-196,216-229 vs deliver.js:693-705,766-767",
+    "evidence_status": "VERIFIED",
+    "impact": "requested video sub-operation failure can be lost/silent if other gates pass; not a verified runtime result in U07"
+   },
+   {
+    "id": "PROP-02",
+    "finding": "pipeline calls deliver unconditionally before gates; returns artifacts even if verdict FAIL.",
+    "source": "pipeline.js:136-147,216-229",
+    "evidence_status": "VERIFIED",
+    "impact": "FAIL may carry artifacts; whether primary/auxiliary/diagnostic unknown; unresolved semantic conflict"
+   },
+   {
+    "id": "PROP-03",
+    "finding": "--three optional 3D error is returned as threeError in report but not included in gates/verdict; human output prints only gates/verdict.",
+    "source": "pipeline.js:149-163,223-224,279-285",
+    "evidence_status": "VERIFIED",
+    "impact": "optional artifact failure can remain report field without affecting verdict/exit"
+   },
+   {
+    "id": "PROP-04",
+    "finding": "--auto-solve/--search optional preprocessing failures are recorded in autoSolve report; not independent gate conditions unless downstream gates fail.",
+    "source": "pipeline.js:86-121,198-229",
+    "evidence_status": "VERIFIED",
+    "impact": "optional preprocessing failure may not alone determine verdict/partial"
+   },
+   {
+    "id": "PROP-05",
+    "finding": "deliverError thrown path sets deliverError and likely G6 deliver gate false; returned deliverError field; exit1 on verdict FAIL.",
+    "source": "pipeline.js:136-147,195-196,212,227,286",
+    "evidence_status": "VERIFIED",
+    "impact": "fatal deliver failure propagates more clearly than optional videoError"
+   }
+  ]
+ },
+ "summary": {
+  "composite_commands_audited": [
+   "pipeline"
+  ],
+  "subcommand_failure_propagated_completely": false,
+  "findings": [
+   "PROP-01",
+   "PROP-02",
+   "PROP-03",
+   "PROP-04",
+   "PROP-05"
+  ],
+  "critical_gap": "videoError lost; FAIL+artifacts semantics unresolved; optional artifacts not in gates",
+  "recommendation": "DEFER U07; do not define per-command policy until artifact roles and propagation are specified"
+ }
+}

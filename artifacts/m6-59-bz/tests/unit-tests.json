@@ -1,0 +1,203 @@
+{
+ "phase": "M6-59-BZ/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BZ0 freeze checks all",
+   "pass": true,
+   "detail": {
+    "by_oracle_agreement": true,
+    "by_stage_status": true,
+    "bu_ledger_empty": true,
+    "bu_gates_closed": true
+   }
+  },
+  {
+   "name": "U2 BZ1 14 conformance items, >=12 conforms",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "U3 BZ1 rejected decision fail-closed boundary",
+   "pass": true,
+   "detail": [
+    {
+     "id": "C10",
+     "rule": "rejected decision status handled in accepted ledger",
+     "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+    },
+    {
+     "id": "C14",
+     "rule": "hash chain authenticity not claimed",
+     "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+    }
+   ]
+  },
+  {
+   "name": "U4 BZ2 history revert as new version",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 BZ2 restore old hash rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 BZ2 failed attempts no mutation",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 BZ2 rejected attempts count4",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "U8 BZ3 gate stable repeated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 BZ3 out-of-band props ignored",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 BZ3 tampered gate closed both",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 BZ4 tail prefix N-1 quarantine1",
+   "pass": true,
+   "detail": {
+    "best_prefix_length": 10,
+    "failure": {
+     "at": 11,
+     "reason": "record_hash_mismatch"
+    },
+    "quarantined_suffix_length": 1
+   }
+  },
+  {
+   "name": "U12 BZ4 tail recovery gate eligible/oracle equal",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "U13 BZ4 middle prefix index6 quarantine rest",
+   "pass": true,
+   "detail": {
+    "d06Idx": 5,
+    "midPrefix": {
+     "best_prefix_length": 5,
+     "failure": {
+      "at": 6,
+      "reason": "record_hash_mismatch"
+     },
+     "quarantined_suffix_length": 6
+    }
+   }
+  },
+  {
+   "name": "U14 BZ4 middle recovery gate eligible/oracle equal",
+   "pass": true,
+   "detail": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  {
+   "name": "U15 BZ4 malformed rehashed payload invalid",
+   "pass": true,
+   "detail": {
+    "ok": false,
+    "reason": "payload_invalid",
+    "at": 6,
+    "errors": [
+     "bad_reviewer"
+    ]
+   }
+  },
+  {
+   "name": "U16 BZ4 broken prev/reorder rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 BZ4 cross-version pin stale gate closed",
+   "pass": true,
+   "detail": {
+    "stale": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    }
+   }
+  },
+  {
+   "name": "U18 BZ5 recovery safety all true",
+   "pass": true,
+   "detail": {
+    "tail_prefix_incomplete_gate_closed": true,
+    "middle_prefix_incomplete_gate_closed": true,
+    "damaged_suffix_quarantined_not_accepted": true,
+    "only_rebuilt_complete_records_reopen_gate": true,
+    "malformed_payload_replay_rejected": true,
+    "broken_prev_rejected": true,
+    "reorder_rejected": true,
+    "cross_version_pin_gate_closed": true,
+    "production_gate_never_opens": true,
+    "actual_bu_ledger_untouched": true
+   }
+  },
+  {
+   "name": "U19 BZ6 validation all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U20 actual BU ledger untouched",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U22 G-BY frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  }
+ ]
+}

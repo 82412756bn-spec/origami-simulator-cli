@@ -1,0 +1,86 @@
+{
+ "phase": "A1D-U06-VERIFICATION",
+ "status": "READ_ONLY_SOURCE_OBSERVED",
+ "note": "No current adapter consumes CommandResult.status/operation_status; observed fields are legacy/protocol-local. No runtime test performed.",
+ "adapters": [
+  {
+   "protocol": "CLI",
+   "consumes_commandresult_status": false,
+   "observes_status_field": "No CommandResult.status/operation_status. CLI --json command outputs use some local ok flags (e.g. cp-edit/fold-import/likeness); CLI process exit code is the primary legacy signal.",
+   "current_success_signal": "exitCode 0/nonzero; process.exit(1); process.exitCode=1; command-specific text/JSON",
+   "status_like_uses": [
+    "commands --json ok flags are local command output, not normalized CommandResult",
+    "pipeline verdict PASS/FAIL + exitCode",
+    "deliver videoError + exitCode=1 with retained artifacts"
+   ],
+   "external_compat_risk": "Renaming/removing normalized status is not visible in current CLI (no normalized envelope), but changing existing CLI --json ok/exit behavior would be breaking.",
+   "source_evidence": [
+    "src/commands/cp-edit.js:52,72,91,104",
+    "src/commands/fold-import.js:37",
+    "src/commands/likeness.js:114",
+    "src/commands/pipeline.js:199-221,284-286",
+    "src/commands/deliver.js:695-703,918-928"
+   ]
+  },
+  {
+   "protocol": "REST",
+   "consumes_commandresult_status": false,
+   "observes_status_field": "No response body status or operation_status. Response body has ok:true/false and exitCode; HTTP status is separate. `res.status` only in tests/mocks or HTTP client code, not normalized Result.",
+   "current_success_signal": "HTTP status + body {ok, command, args, exitCode, stdout, stderr, outputFile...}; ok:true can coexist with nonzero exitCode; spawn error resolves exitCode -1 under 200 ok:true.",
+   "status_like_uses": [
+    "HTTP response status",
+    "body ok boolean",
+    "CLI exitCode field",
+    "stream request logs in serve command"
+   ],
+   "external_compat_risk": "Adding/renaming normalized fields cannot change existing REST ok/exitCode/HTTP behavior; legacy ok is not operation success.",
+   "source_evidence": [
+    "src/api/server.js:155-158,271-305,395-420",
+    "src/commands/serve.js:94-102",
+    "tests/unit/api-server.test.js:49,83-237"
+   ]
+  },
+  {
+   "protocol": "MCP",
+   "consumes_commandresult_status": false,
+   "observes_status_field": "No status/operation_status; JSON-RPC error or content text {stdout,stderr,exitCode} + isError based on exitCode; logToolCall has auxiliary ok boolean.",
+   "current_success_signal": "isError=(exitCode!==0), JSON-RPC -32602/-32700/-32601 errors; tool result text JSON",
+   "status_like_uses": [
+    "MCP protocolVersion 2024-11-05 (protocol handshake, not CommandResult)",
+    "content text exitCode",
+    "logToolCall ok log field"
+   ],
+   "external_compat_risk": "Renaming normalized field does not affect current MCP wire; future mapping must preserve isError/text and not conflate MCP protocolVersion with CommandResult status.",
+   "source_evidence": [
+    "src/mcp/server.js:97-103,271-285,315-370"
+   ]
+  },
+  {
+   "protocol": "WebSocket",
+   "consumes_commandresult_status": false,
+   "observes_status_field": "No status/ok/operation_status; message type ack/frame/done/error only; window.status in commercial-renderer is a browser helper unrelated to WS.",
+   "current_success_signal": "ack/frame/done/error; done=frame loop finished; socket close aborts without terminal done",
+   "status_like_uses": [
+    "message type field",
+    "browser window.status (unrelated)"
+   ],
+   "external_compat_risk": "Renaming normalized field does not affect WS; future mapping cannot replace message type or treat done as operation ok.",
+   "source_evidence": [
+    "src/api/ws-fold.js:13-20,53-150",
+    "src/utils/commercial-renderer.js:213,409"
+   ]
+  }
+ ],
+ "cross_adapter": {
+  "any_adapter_consumes_commandresult_status": false,
+  "any_adapter_has_operation_status": false,
+  "any_adapter_has_body_status_field": false,
+  "legacy_status_is_not_unique_semantic": true,
+  "single_authority_currently_absent": true,
+  "key_conflicts": [
+   "REST body ok:true + exitCode!=0 vs CLI exitCode!=0 vs MCP isError vs WS done are different success/signals",
+   "source `status` spans sweep data structure, HTTP status, process exit status, UI display, preset action, browser page state, perf-test enum",
+   "no source/tests/docs `operation_status` field exists"
+  ]
+ }
+}

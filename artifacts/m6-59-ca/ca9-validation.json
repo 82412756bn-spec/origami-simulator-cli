@@ -1,0 +1,338 @@
+{
+ "phase": "M6-59-CA/CA9",
+ "total": 26,
+ "passed": 26,
+ "checks": [
+  {
+   "name": "CA0 7 boundaries with valid status labels",
+   "pass": true,
+   "detail": [
+    [
+     "Hash-chain integrity",
+     "VERIFIED"
+    ],
+    [
+     "Signer identity",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Source authenticity",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Rejected decision",
+     "NOT_VERIFIED"
+    ],
+    [
+     "External replay",
+     "NOT_VERIFIED"
+    ],
+    [
+     "Atomic persistence",
+     "PARTIALLY_VERIFIED"
+    ],
+    [
+     "Recovery provenance",
+     "PARTIALLY_VERIFIED"
+    ]
+   ]
+  },
+  {
+   "name": "CA0 BZ evidence says conformance 12/14 and 2 boundaries",
+   "pass": true,
+   "detail": [
+    {
+     "id": "C10",
+     "rule": "rejected decision status handled in accepted ledger",
+     "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+    },
+    {
+     "id": "C14",
+     "rule": "hash chain authenticity not claimed",
+     "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+    }
+   ]
+  },
+  {
+   "name": "CA2 base integrity valid; mock trust verified all; real authenticity not claimed",
+   "pass": true,
+   "detail": {
+    "chain": true,
+    "oracle": true,
+    "trust": true
+   }
+  },
+  {
+   "name": "CA2 5 trust models T0-T4",
+   "pass": true,
+   "detail": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ]
+  },
+  {
+   "name": "CA2 12 authenticity fixtures all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CA2 rehashed payload chain valid but sig invalid",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CA3 field contract 14 fields and evidence dependencies",
+   "pass": true,
+   "detail": {
+    "field_count": 14
+   }
+  },
+  {
+   "name": "CA3 10 lifecycle scenarios all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CA3 independence checks all true",
+   "pass": true,
+   "detail": {
+    "rejected_not_in_accepted_ledger": true,
+    "rejected_not_active_decision_set": true,
+    "rejected_does_not_change_v21_policy_gate": true,
+    "rejected_does_not_trigger_supersede": true,
+    "rejected_does_not_recover_stale_dependents": true,
+    "rejected_cannot_disguise_as_accepted": true,
+    "missing_or_corrupt_rejected_history_not_claimed_complete": true
+   }
+  },
+  {
+   "name": "CA3 3 candidates and R1 recommendation",
+   "pass": true,
+   "detail": {
+    "recommended_candidate": "R1",
+    "rationale": "minimum contract with strict isolation; keeps rejected records out of accepted replay/gate and can carry source_record_hash for later R3 linkage",
+    "not_selected_now": [
+     "R2 because unified event type risks accepted-lifecycle coupling",
+     "R3 because cross-ledger contract and verification are heavier; can be layered on R1 later"
+    ],
+    "requires_owner_approval": [
+     "rejection schema fields and statuses",
+     "rejection reason taxonomy",
+     "submitter/review attribution source",
+     "retention/immutability policy",
+     "accepted/rejected conflict semantics",
+     "cross-ledger linkage policy"
+    ],
+    "formal_contract_change": false,
+    "bu_written": false,
+    "accepted_ledger_modified": false
+   }
+  },
+  {
+   "name": "CA4 18 scenarios all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CA4 guarantees separated; 1 accepted; duplicate quarantined; unverified source quarantined",
+   "pass": true,
+   "detail": {
+    "total": 18,
+    "passed": 18,
+    "accepted": 1,
+    "quarantined": 4,
+    "rejected": 13,
+    "chain_valid_but_not_trusted_or_quarantined": 12
+   }
+  },
+  {
+   "name": "CA4 chain-valid but untrusted/unaccepted scenarios remain non-accepted",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "name": "CA5 simulation-only flags honest",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "CA5 all 36 fault rows + normal pass",
+   "pass": true,
+   "detail": {
+    "total_rows": 37,
+    "fault_rows": 36,
+    "pre_commit_fault_rows": 27,
+    "post_commit_fault_rows": 9,
+    "pre_restart_recovery_required_count": 9,
+    "not_committed_count": 27,
+    "committed_after_restart_count": 9,
+    "corrupt_count": 0,
+    "half_commit_reported_as_success_count": 0,
+    "stage6_write_interrupt_temp_exists": true,
+    "no_undetected_half_commit": true,
+    "all_fault_rows_pass": true
+   }
+  },
+  {
+   "name": "CA5 stage6 write interrupt leaves temp but NOT_COMMITTED",
+   "pass": true,
+   "detail": {
+    "fault_injected": true,
+    "stage": 6,
+    "stage_name": "temporary_write",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_temporary_write_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   }
+  },
+  {
+   "name": "CA5 post-rename faults pre-gate RECOVERY_REQUIRED and restart committed",
+   "pass": true,
+   "detail": [
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART",
+    "COMMITTED_AFTER_RESTART"
+   ]
+  },
+  {
+   "name": "CA6 5 lineage cases verifiable + not complete + recovered gate eligible",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "CA6 tail 10/11 quarantine1 and middle 5/11 quarantine6",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "CA6 quarantine raw reintro rejected and original not overwritten",
+   "pass": true,
+   "detail": {
+    "total": 5,
+    "all_lineage_verifiable": true,
+    "all_original_history_complete_false": true,
+    "tail_prefix": 10,
+    "tail_quarantine": 1,
+    "middle_prefix": 5,
+    "middle_quarantine": 6,
+    "all_recovered_gate_eligible": true,
+    "all_quarantine_reintro_rejected": true,
+    "all_original_evidence_not_overwritten": true
+   }
+  },
+  {
+   "name": "CA7 16 rows pass; all real gates closed; no bypass",
+   "pass": true,
+   "detail": {
+    "total_rows": 16,
+    "passed": 16,
+    "real_gate_closed_all_rows": true,
+    "unverified_or_uncertain_rows_blocked_in_fixture_gate": true,
+    "any_bypass_to_open_real_gate": false,
+    "production_gate_closed_all_rows": true
+   }
+  },
+  {
+   "name": "CA7 unverified/uncertain rows blocked in fixture gate",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "CA8 >=30 fixtures with required category minimums",
+   "pass": true,
+   "detail": {
+    "authenticity_trust": 10,
+    "rejected_decision": 6,
+    "external_import_replay": 6,
+    "crash_atomicity": 5,
+    "recovery_lineage": 3
+   }
+  },
+  {
+   "name": "CA8 all fixture pass and determinism 100 identical",
+   "pass": true,
+   "detail": {
+    "passed": 30,
+    "failed": 0,
+    "not_tested_environment_limits": 4
+   }
+  },
+  {
+   "name": "CA8 NOT_TESTED environment limits separated",
+   "pass": true,
+   "detail": [
+    {
+     "property": "real_process_kill_crash_consistency",
+     "status": "NOT_TESTED",
+     "reason": "all crash tests are in-process exception + temp-file simulation"
+    },
+    {
+     "property": "real_fsync_durability_power_loss",
+     "status": "NOT_TESTED",
+     "reason": "no power-loss/real filesystem fault injection"
+    },
+    {
+     "property": "real_signature_authenticity",
+     "status": "NOT_TESTED",
+     "reason": "mock verifier/HMAC fixtures only; no real keys or identity provider"
+    },
+    {
+     "property": "real_authorization_identity_lifecycle",
+     "status": "NOT_TESTED",
+     "reason": "authorization registry and key lifecycle are mock fixture tables"
+    }
+   ]
+  },
+  {
+   "name": "actual BU ledger untouched/empty and owner decisions 0",
+   "pass": true,
+   "detail": {
+    "bu_entries": 0
+   }
+  }
+ ]
+}

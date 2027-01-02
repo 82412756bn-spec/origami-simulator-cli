@@ -1,0 +1,138 @@
+{
+ "phase": "M6-59-AM",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "INTERSECTION_EVENT_IDENTITY_RETAINED",
+  "OCCURRENCE_TO_P_MAPPING_PARTIAL_ONE_TO_MANY",
+  "MULTI_P_INCIDENCE_NONEQUIVALENT",
+  "SOURCE_LINE_ALIAS_SUBSTITUTION_CONFIRMED",
+  "NO_SURVIVOR_RULE_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AM1 18 events/50 clusters/405 occurrences mapped; 15 mapped/35 unmapped",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-AM/AM1",
+    "events": 18,
+    "total_clusters": 50,
+    "total_occurrences": 405,
+    "mapped_clusters": 15,
+    "mapped_occurrences": 198,
+    "unmapped_clusters": 35,
+    "unmapped_occurrences": 207,
+    "event_status_counts": {
+     "zero_P": 9,
+     "one_P": 4,
+     "multiple_P": 5
+    },
+    "event_mapping_status_counts": {
+     "event_multiple_P_vertices_mapping_ambiguous": 5,
+     "event_single_P_with_unused_occurrences": 4,
+     "event_occurrences_unmapped_zero_P": 9
+    },
+    "occurrence_mapping_rate": 0.4888888888888889,
+    "conclusion": "All 18 events and 50 clusters were mapped from occurrence → cluster → production P; 15 clusters/occurrences map to production P, 35 clusters remain without production P mapping."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AM1 event status partition 0P9/1P4/multiP5",
+   "pass": true,
+   "detail": {
+    "event_multiple_P_vertices_mapping_ambiguous": 5,
+    "event_single_P_with_unused_occurrences": 4,
+    "event_occurrences_unmapped_zero_P": 9
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AM2 occurrence→cluster→P registry covers 50 clusters",
+   "pass": true,
+   "detail": {
+    "rows": 50,
+    "layers": {
+     "event_identity_layer": "18 unique source line-pair event identities (AI same_event tokens)",
+     "cluster_identity_layer": "50 snap clusters; multiple clusters per event are numerical occurrences split beyond eps",
+     "production_P_identity_layer": "15 production P vertices across 18 events; 9 events have 0 P, 4 have 1 P, 5 have multiple P",
+     "occurrence_to_P_mapping": "mapped occurrences are those in clusters with finalP non-null; unmapped occurrences have no production vertex identity"
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "AM3 5 multi-P events pairwise distinct incidence signatures",
+   "pass": true,
+   "detail": {
+    "not_equivalent_distinct_incidence_signature": 7
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AM4 source-line presence/alias evaluated; I:175|214 alias recorded",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "both_source_lines_incident": 13,
+     "one_source_line_incident_alias_or_substitution": 2
+    },
+    "alias": [
+     "I:175|214"
+    ]
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AM4 multiple clusters explained as numeric scatter of unique source line-pair event",
+   "pass": true,
+   "detail": "For each same-event token there is one unique non-parallel source line pair; multiple clusters arise from repeated numerical intersection computations with near-parallel line scatter > eps, not from distinct source line-pair branch identities."
+  },
+  {
+   "id": "G7",
+   "criterion": "AM5 mapping unresolved/fail-closed; no survivor rule approved",
+   "pass": true,
+   "detail": [
+    "no rule to choose one production P among multiple non-equivalent P vertices for same event",
+    "events with zero P have no production vertex mapping (occurrences unused)",
+    "source line alias/substitution exists (I:175|214: source line 175 absent in P incidence, line 174 present)",
+    "topological equivalence between distinct P incidence signatures not proven",
+    "survivor policy remains unapproved"
+   ]
+  },
+  {
+   "id": "G8",
+   "criterion": "AM6 regression 149/R4/V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8,
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..AL frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "17/17"
+   }
+  }
+ ]
+}

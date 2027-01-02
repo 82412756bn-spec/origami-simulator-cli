@@ -1,0 +1,80 @@
+{
+ "phase": "M6-59-BW/BW4",
+ "gate_integration": {
+  "empty_ledger_gate": {
+   "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "reviewRequired": []
+  },
+  "complete_policy_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "after_supersede_gate": {
+   "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [
+    "D06",
+    "D07"
+   ]
+  },
+  "after_reapproval_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "oracle_blocks_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_CLOSED_POLICY_BLOCKS",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "production_review_requires_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED_REVIEW_REQUIRED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "topology_evidence_dependency_gate": {
+   "policyGate": "GATE_CLOSED_EVIDENCE_DEPENDENCY",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": [],
+   "evidenceDependency": "ED-01"
+  }
+ },
+ "expected_transitions": {
+  "policy_completeness_required": true,
+  "supersede_dependents_close_policy_gate": true,
+  "reapproval_reopens_policy_gate": true,
+  "oracle_impact_blocks_oracle": true,
+  "production_impact_requires_review": true,
+  "topology_evidence_dependency_closes_policy_gate": true,
+  "production_gate_never_auto_opens": true
+ },
+ "authenticity_boundary": "Hash chain and lifecycle checks do not verify real owner/reviewer identity or approval authenticity; external attestation required."
+}

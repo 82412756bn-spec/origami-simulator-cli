@@ -1,0 +1,312 @@
+{
+ "phase": "M6-59-I/I5-comparison",
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "g_status": "contradiction",
+   "i_status": "contradiction",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 110,
+   "i_accepted": 110
+  },
+  "Bases_boatBase.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 21,
+   "i_accepted": 21
+  },
+  "Bases_openSinkBase.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 41,
+   "i_accepted": 41
+  },
+  "Bases_pinwheelBase.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 9,
+   "i_accepted": 9
+  },
+  "Bases_squareBase.fold": {
+   "g_status": "no_constraints",
+   "i_status": "no_constraints",
+   "changed": false,
+   "reason": "no accepted constraints and no eligible transitivity triples",
+   "g_accepted": 0,
+   "i_accepted": 0
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 6,
+   "i_accepted": 6
+  },
+  "Curved_Improvisation-62.fold": {
+   "g_status": "no_constraints",
+   "i_status": "no_constraints",
+   "changed": false,
+   "reason": "no accepted constraints and no eligible transitivity triples",
+   "g_accepted": 0,
+   "i_accepted": 0
+  },
+  "Curved_curvedcrease2.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 365,
+   "i_accepted": 365
+  },
+  "Curved_shell14.fold": {
+   "g_status": "no_constraints",
+   "i_status": "no_constraints",
+   "changed": false,
+   "reason": "no accepted constraints and no eligible transitivity triples",
+   "g_accepted": 0,
+   "i_accepted": 0
+  },
+  "Curved_shell6.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 1846,
+   "i_accepted": 1846
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 1141,
+   "i_accepted": 1141
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Origami_airplane.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 6,
+   "i_accepted": 6
+  },
+  "Origami_flappingBird.fold": {
+   "g_status": "contradiction",
+   "i_status": "contradiction",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 210,
+   "i_accepted": 210
+  },
+  "Origami_flat_crane.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 1203,
+   "i_accepted": 1203
+  },
+  "Origami_hypar.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Origami_singlesquaretwist.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 28,
+   "i_accepted": 28
+  },
+  "Polygami_polygamiCross.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 2195,
+   "i_accepted": 2195
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 1,
+   "i_accepted": 1
+  },
+  "Popup_castlePopup.fold": {
+   "g_status": "incomplete",
+   "i_status": "solved",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 1844,
+   "i_accepted": 1844
+  },
+  "Popup_geometricPopup.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Popup_popupSimple.fold": {
+   "g_status": "incomplete",
+   "i_status": "solved",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 888,
+   "i_accepted": 888
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 13,
+   "i_accepted": 13
+  },
+  "SimpleFolds_mapfold.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 13,
+   "i_accepted": 13
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "g_status": "solved",
+   "i_status": "solved",
+   "changed": false,
+   "reason": null,
+   "g_accepted": 6,
+   "i_accepted": 6
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "g_status": "no_constraints",
+   "i_status": "no_constraints",
+   "changed": false,
+   "reason": "no accepted constraints and no eligible transitivity triples",
+   "g_accepted": 0,
+   "i_accepted": 0
+  },
+  "Tessellations_FTpoly7.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "g_status": "incomplete",
+   "i_status": "contradiction",
+   "changed": true,
+   "reason": null,
+   "g_accepted": 1173,
+   "i_accepted": 1173
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Tessellations_miura-ori.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "g_status": "complexity_exceeded",
+   "i_status": "complexity_exceeded",
+   "changed": false,
+   "note": "complexity budget kept"
+  }
+ },
+ "summary": {
+  "total_cases": 33,
+  "g_status_counts": {
+   "contradiction": 2,
+   "solved": 10,
+   "no_constraints": 4,
+   "incomplete": 8,
+   "complexity_exceeded": 9
+  },
+  "i_status_counts": {
+   "contradiction": 8,
+   "solved": 12,
+   "no_constraints": 4,
+   "complexity_exceeded": 9
+  },
+  "illegal_assigned_pairs": 0,
+  "g_solved_preserved": true,
+  "g_incomplete_cases_status": {
+   "Curved_curvedcrease2.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   },
+   "Curved_shell6.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   },
+   "Kirigami_miyamotoTower.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   },
+   "Origami_flat_crane.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   },
+   "Polygami_polygamiCross.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   },
+   "Popup_castlePopup.fold": {
+    "g": "incomplete",
+    "i": "solved",
+    "reason": null
+   },
+   "Popup_popupSimple.fold": {
+    "g": "incomplete",
+    "i": "solved",
+    "reason": null
+   },
+   "Tessellations_langOvalTessellation.fold": {
+    "g": "incomplete",
+    "i": "contradiction",
+    "reason": null
+   }
+  },
+  "any_I_is_not_iterable": false
+ }
+}

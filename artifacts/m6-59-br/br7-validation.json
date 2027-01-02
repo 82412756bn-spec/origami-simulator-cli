@@ -1,0 +1,79 @@
+{
+ "phase": "M6-59-BR/BR7",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "V1 independent replay contexts86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V2 reconstructed exact_x86 and unresolved0",
+   "pass": true,
+   "detail": {
+    "recon": 86,
+    "unresolved": 0
+   }
+  },
+  {
+   "name": "V3 match AY source_x86 maxdiff0",
+   "pass": true,
+   "detail": {
+    "match": 86,
+    "max": 0
+   }
+  },
+  {
+   "name": "V4 match fixture source_x86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V5 source left/right grouping match86",
+   "pass": true,
+   "detail": {
+    "left": 86,
+    "right": 86
+   }
+  },
+  {
+   "name": "V6 C4 fixture-only matches BP 86",
+   "pass": true,
+   "detail": {
+    "bp": 86,
+    "tie": 0
+   }
+  },
+  {
+   "name": "V7 C4 matches AY flags86",
+   "pass": true,
+   "detail": 86
+  },
+  {
+   "name": "V8 C4 declared inputs only/no AY flag",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N1 missing support context yields unresolved not label fill",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 parallel support lines yield unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 C4 output has no winner/correct/approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N4 raw L mismatch explained by support context",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

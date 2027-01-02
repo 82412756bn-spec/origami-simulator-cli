@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-P/P3-determinism",
+ "total": 94571,
+ "checksum_1": "d0ca829a41e056f0a00d474af046a28426990123b426cd2cda35c94337f61d9b",
+ "checksum_2": "d0ca829a41e056f0a00d474af046a28426990123b426cd2cda35c94337f61d9b",
+ "deterministic": true,
+ "repeat_equal": true
+}

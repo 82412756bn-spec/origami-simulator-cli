@@ -1,0 +1,62 @@
+{
+ "phase": "M6-59-L/L5-K3",
+ "total_contradiction_cases": 6,
+ "decision_counts": {
+  "contradiction_verified_under_admitted_policy": 3,
+  "contradiction_verified_semantics_valid": 2,
+  "review_required": 1
+ },
+ "summaries": {
+  "verified_under_admitted": 3,
+  "verified_semantics_valid": 2,
+  "review_required": 1,
+  "total_verified_excluding_flat": 5
+ },
+ "single_core_tuples_ok": true,
+ "eps_flat_crane_ok": true,
+ "eps_categories_flat_crane": {
+  "0.0001": "proper-crossing",
+  "0.001": "proper-crossing",
+  "0.01": "proper-crossing",
+  "0.1": "endpoint-touch"
+ },
+ "flat_crane_engine_decision_not_admit": true,
+ "cases": [
+  {
+   "fn": "Curved_curvedcrease2.fold",
+   "decision": "contradiction_verified_under_admitted_policy",
+   "eps": false,
+   "core": 16
+  },
+  {
+   "fn": "Curved_shell6.fold",
+   "decision": "contradiction_verified_under_admitted_policy",
+   "eps": false,
+   "core": 72
+  },
+  {
+   "fn": "Kirigami_miyamotoTower.fold",
+   "decision": "contradiction_verified_semantics_valid",
+   "eps": false,
+   "core": 1
+  },
+  {
+   "fn": "Origami_flat_crane.fold",
+   "decision": "review_required",
+   "eps": true,
+   "core": 2
+  },
+  {
+   "fn": "Polygami_polygamiCross.fold",
+   "decision": "contradiction_verified_under_admitted_policy",
+   "eps": false,
+   "core": 2
+  },
+  {
+   "fn": "Tessellations_langOvalTessellation.fold",
+   "decision": "contradiction_verified_semantics_valid",
+   "eps": false,
+   "core": 1
+  }
+ ]
+}

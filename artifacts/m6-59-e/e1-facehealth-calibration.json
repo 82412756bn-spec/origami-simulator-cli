@@ -1,0 +1,2116 @@
+{
+ "phase": "M6-59-E/E1",
+ "thresholds": [
+  0.00001,
+  0.0001,
+  0.001
+ ],
+ "per_threshold": {
+  "0.00001": {
+   "validity_counts": {
+    "valid": 5323,
+    "self-intersecting": 406,
+    "degenerate-sliver": 396,
+    "collapsed-zero-area": 31
+   },
+   "shadow_BF": 133034,
+   "quarantine_by_reason": {
+    "degenerate-contact": 1248,
+    "boundary-touch": 18772,
+    "face-health-invalid:self-intersecting (relation=ambiguous)": 37827,
+    "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 4873,
+    "CF/BF pseudo-variable (geometry disjoint)": 406,
+    "ambiguous": 1898,
+    "zero-area-face": 2951
+   },
+   "oracle_relation_counts": {
+    "positive-area-overlap": 133034,
+    "degenerate-contact": 6121,
+    "boundary-touch": 18772,
+    "disjoint": 36699,
+    "ambiguous": 39725,
+    "zero-area-face": 2951
+   },
+   "cases": 33
+  },
+  "0.0001": {
+   "validity_counts": {
+    "valid": 5308,
+    "self-intersecting": 406,
+    "degenerate-sliver": 411,
+    "collapsed-zero-area": 31
+   },
+   "shadow_BF": 132509,
+   "quarantine_by_reason": {
+    "degenerate-contact": 1235,
+    "boundary-touch": 18731,
+    "face-health-invalid:self-intersecting (relation=ambiguous)": 37819,
+    "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 5886,
+    "CF/BF pseudo-variable (geometry disjoint)": 406,
+    "ambiguous": 1884,
+    "zero-area-face": 2947
+   },
+   "oracle_relation_counts": {
+    "positive-area-overlap": 132509,
+    "degenerate-contact": 7121,
+    "boundary-touch": 18731,
+    "disjoint": 36291,
+    "ambiguous": 39703,
+    "zero-area-face": 2947
+   },
+   "cases": 33
+  },
+  "0.001": {
+   "validity_counts": {
+    "valid": 5292,
+    "self-intersecting": 406,
+    "degenerate-sliver": 427,
+    "collapsed-zero-area": 31
+   },
+   "shadow_BF": 132122,
+   "quarantine_by_reason": {
+    "degenerate-contact": 1224,
+    "boundary-touch": 18673,
+    "face-health-invalid:self-intersecting (relation=ambiguous)": 37792,
+    "face-health-invalid:degenerate-sliver (relation=degenerate-contact)": 6681,
+    "CF/BF pseudo-variable (geometry disjoint)": 406,
+    "ambiguous": 1876,
+    "zero-area-face": 2947
+   },
+   "oracle_relation_counts": {
+    "positive-area-overlap": 132122,
+    "degenerate-contact": 7905,
+    "boundary-touch": 18673,
+    "disjoint": 35987,
+    "ambiguous": 39668,
+    "zero-area-face": 2947
+   },
+   "cases": 33
+  }
+ },
+ "per_case": {
+  "Bases_birdBase.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 16
+    },
+    "shadow_BF": 120,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 120
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 16
+    },
+    "shadow_BF": 120,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 120
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 16
+    },
+    "shadow_BF": 120,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 120
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Bases_boatBase.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 50
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 50
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 50
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Bases_openSinkBase.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 50,
+     "degenerate-contact": 12,
+     "boundary-touch": 4
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 50,
+     "degenerate-contact": 12,
+     "boundary-touch": 4
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 12
+    },
+    "shadow_BF": 50,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 50,
+     "degenerate-contact": 12,
+     "boundary-touch": 4
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Bases_pinwheelBase.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 20,
+    "quarantine": 8,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 5,
+     "boundary-touch": 3
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 20,
+    "quarantine": 8,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 5,
+     "boundary-touch": 3
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 20,
+    "quarantine": 8,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 5,
+     "boundary-touch": 3
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Bases_squareBase.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 2
+    },
+    "shadow_BF": 1,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 1
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 2
+    },
+    "shadow_BF": 1,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 1
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 2
+    },
+    "shadow_BF": 1,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 1
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Bistable_curvedPleatSimple.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 33
+    },
+    "shadow_BF": 34,
+    "quarantine": 109,
+    "relCounts": {
+     "boundary-touch": 106,
+     "disjoint": 16,
+     "degenerate-contact": 3,
+     "positive-area-overlap": 34
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 33
+    },
+    "shadow_BF": 34,
+    "quarantine": 109,
+    "relCounts": {
+     "boundary-touch": 106,
+     "disjoint": 16,
+     "degenerate-contact": 3,
+     "positive-area-overlap": 34
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 33
+    },
+    "shadow_BF": 34,
+    "quarantine": 109,
+    "relCounts": {
+     "boundary-touch": 106,
+     "disjoint": 16,
+     "degenerate-contact": 3,
+     "positive-area-overlap": 34
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Curved_Improvisation-62.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 1,
+     "self-intersecting": 24
+    },
+    "shadow_BF": 0,
+    "quarantine": 300,
+    "relCounts": {
+     "ambiguous": 300
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 1,
+     "self-intersecting": 24
+    },
+    "shadow_BF": 0,
+    "quarantine": 300,
+    "relCounts": {
+     "ambiguous": 300
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 1,
+     "self-intersecting": 24
+    },
+    "shadow_BF": 0,
+    "quarantine": 300,
+    "relCounts": {
+     "ambiguous": 300
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Curved_curvedcrease2.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 46,
+     "self-intersecting": 4
+    },
+    "shadow_BF": 231,
+    "quarantine": 209,
+    "relCounts": {
+     "boundary-touch": 140,
+     "positive-area-overlap": 231,
+     "disjoint": 103,
+     "ambiguous": 69
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 46,
+     "self-intersecting": 4
+    },
+    "shadow_BF": 231,
+    "quarantine": 209,
+    "relCounts": {
+     "boundary-touch": 140,
+     "positive-area-overlap": 231,
+     "disjoint": 103,
+     "ambiguous": 69
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 44,
+     "self-intersecting": 4,
+     "degenerate-sliver": 2
+    },
+    "shadow_BF": 207,
+    "quarantine": 238,
+    "relCounts": {
+     "boundary-touch": 124,
+     "positive-area-overlap": 207,
+     "degenerate-contact": 46,
+     "disjoint": 98,
+     "ambiguous": 68
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 24,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Curved_shell14.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 1125,
+     "degenerate-sliver": 201
+    },
+    "shadow_BF": 0,
+    "quarantine": 5639,
+    "relCounts": {
+     "disjoint": 521,
+     "boundary-touch": 4181,
+     "degenerate-contact": 1418
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 1125,
+     "degenerate-sliver": 201
+    },
+    "shadow_BF": 0,
+    "quarantine": 5639,
+    "relCounts": {
+     "disjoint": 521,
+     "boundary-touch": 4181,
+     "degenerate-contact": 1418
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 1123,
+     "degenerate-sliver": 203
+    },
+    "shadow_BF": 0,
+    "quarantine": 5639,
+    "relCounts": {
+     "disjoint": 521,
+     "boundary-touch": 4174,
+     "degenerate-contact": 1425
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Curved_shell6.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 951,
+     "self-intersecting": 11,
+     "degenerate-sliver": 181
+    },
+    "shadow_BF": 1154,
+    "quarantine": 7316,
+    "relCounts": {
+     "ambiguous": 1136,
+     "disjoint": 4144,
+     "boundary-touch": 3391,
+     "degenerate-contact": 2789,
+     "positive-area-overlap": 1154
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 951,
+     "self-intersecting": 11,
+     "degenerate-sliver": 181
+    },
+    "shadow_BF": 1154,
+    "quarantine": 7316,
+    "relCounts": {
+     "ambiguous": 1136,
+     "disjoint": 4144,
+     "boundary-touch": 3391,
+     "degenerate-contact": 2789,
+     "positive-area-overlap": 1154
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 948,
+     "self-intersecting": 11,
+     "degenerate-sliver": 184
+    },
+    "shadow_BF": 1124,
+    "quarantine": 7353,
+    "relCounts": {
+     "ambiguous": 1135,
+     "disjoint": 4137,
+     "boundary-touch": 3382,
+     "degenerate-contact": 2836,
+     "positive-area-overlap": 1124
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 30,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Kirigami_honeycombKiri.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 276
+    },
+    "shadow_BF": 37950,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 37950
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 276
+    },
+    "shadow_BF": 37950,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 37950
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 276
+    },
+    "shadow_BF": 37950,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 37950
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Kirigami_miyamotoTower.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 132,
+     "self-intersecting": 15
+    },
+    "shadow_BF": 1004,
+    "quarantine": 838,
+    "relCounts": {
+     "boundary-touch": 333,
+     "positive-area-overlap": 1004,
+     "disjoint": 608,
+     "ambiguous": 472,
+     "degenerate-contact": 33
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 129,
+     "self-intersecting": 15,
+     "degenerate-sliver": 3
+    },
+    "shadow_BF": 976,
+    "quarantine": 882,
+    "relCounts": {
+     "boundary-touch": 326,
+     "positive-area-overlap": 976,
+     "disjoint": 592,
+     "ambiguous": 469,
+     "degenerate-contact": 87
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 128,
+     "self-intersecting": 15,
+     "degenerate-sliver": 4
+    },
+    "shadow_BF": 956,
+    "quarantine": 921,
+    "relCounts": {
+     "boundary-touch": 320,
+     "positive-area-overlap": 956,
+     "disjoint": 573,
+     "ambiguous": 467,
+     "degenerate-contact": 134
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 28,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 20,
+     "only_1e3": 0
+    },
+    "gain_samples": [
+     [
+      2,
+      121
+     ],
+     [
+      2,
+      146
+     ],
+     [
+      3,
+      121
+     ],
+     [
+      3,
+      141
+     ],
+     [
+      4,
+      121
+     ],
+     [
+      4,
+      146
+     ],
+     [
+      6,
+      121
+     ],
+     [
+      6,
+      141
+     ],
+     [
+      9,
+      141
+     ],
+     [
+      11,
+      121
+     ]
+    ]
+   }
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 330,
+     "self-intersecting": 5,
+     "degenerate-sliver": 3
+    },
+    "shadow_BF": 20495,
+    "quarantine": 2879,
+    "relCounts": {
+     "positive-area-overlap": 20495,
+     "ambiguous": 1685,
+     "degenerate-contact": 497,
+     "disjoint": 13083,
+     "boundary-touch": 697
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 326,
+     "self-intersecting": 5,
+     "degenerate-sliver": 7
+    },
+    "shadow_BF": 20274,
+    "quarantine": 3357,
+    "relCounts": {
+     "positive-area-overlap": 20274,
+     "ambiguous": 1684,
+     "degenerate-contact": 984,
+     "disjoint": 12826,
+     "boundary-touch": 689
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 323,
+     "self-intersecting": 5,
+     "degenerate-sliver": 10
+    },
+    "shadow_BF": 20153,
+    "quarantine": 3663,
+    "relCounts": {
+     "positive-area-overlap": 20153,
+     "ambiguous": 1683,
+     "degenerate-contact": 1303,
+     "disjoint": 12641,
+     "boundary-touch": 677
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 221,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 121,
+     "only_1e3": 0
+    },
+    "gain_samples": [
+     [
+      0,
+      319
+     ],
+     [
+      0,
+      333
+     ],
+     [
+      1,
+      319
+     ],
+     [
+      4,
+      319
+     ],
+     [
+      5,
+      333
+     ],
+     [
+      6,
+      333
+     ],
+     [
+      7,
+      319
+     ],
+     [
+      10,
+      333
+     ],
+     [
+      11,
+      333
+     ],
+     [
+      12,
+      333
+     ]
+    ]
+   }
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 435,
+     "collapsed-zero-area": 23,
+     "self-intersecting": 25,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "relCounts": {
+     "positive-area-overlap": 11033,
+     "boundary-touch": 7644,
+     "ambiguous": 4410,
+     "zero-area-face": 2600,
+     "disjoint": 3268,
+     "degenerate-contact": 65
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 435,
+     "collapsed-zero-area": 23,
+     "self-intersecting": 25,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "relCounts": {
+     "positive-area-overlap": 11033,
+     "boundary-touch": 7644,
+     "ambiguous": 4410,
+     "zero-area-face": 2600,
+     "disjoint": 3268,
+     "degenerate-contact": 65
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 435,
+     "collapsed-zero-area": 23,
+     "self-intersecting": 25,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "relCounts": {
+     "positive-area-overlap": 11033,
+     "boundary-touch": 7644,
+     "ambiguous": 4410,
+     "zero-area-face": 2600,
+     "disjoint": 3268,
+     "degenerate-contact": 65
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Origami_airplane.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 21,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 21
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 21,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 21
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 21,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 21
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Origami_flappingBird.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 24
+    },
+    "shadow_BF": 196,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 196,
+     "disjoint": 24,
+     "boundary-touch": 16
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 24
+    },
+    "shadow_BF": 196,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 196,
+     "disjoint": 24,
+     "boundary-touch": 16
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 24
+    },
+    "shadow_BF": 196,
+    "quarantine": 16,
+    "relCounts": {
+     "positive-area-overlap": 196,
+     "disjoint": 24,
+     "boundary-touch": 16
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Origami_flat_crane.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 70
+    },
+    "shadow_BF": 1220,
+    "quarantine": 474,
+    "relCounts": {
+     "positive-area-overlap": 1220,
+     "degenerate-contact": 171,
+     "disjoint": 366,
+     "boundary-touch": 42,
+     "ambiguous": 34
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 70
+    },
+    "shadow_BF": 1220,
+    "quarantine": 474,
+    "relCounts": {
+     "positive-area-overlap": 1220,
+     "degenerate-contact": 171,
+     "disjoint": 366,
+     "boundary-touch": 42,
+     "ambiguous": 34
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 70
+    },
+    "shadow_BF": 1220,
+    "quarantine": 474,
+    "relCounts": {
+     "positive-area-overlap": 1220,
+     "degenerate-contact": 171,
+     "disjoint": 366,
+     "boundary-touch": 42,
+     "ambiguous": 34
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Origami_hypar.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 187
+    },
+    "shadow_BF": 15244,
+    "quarantine": 35,
+    "relCounts": {
+     "positive-area-overlap": 15244,
+     "disjoint": 800,
+     "ambiguous": 16,
+     "boundary-touch": 13,
+     "degenerate-contact": 6
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 187
+    },
+    "shadow_BF": 15244,
+    "quarantine": 35,
+    "relCounts": {
+     "positive-area-overlap": 15244,
+     "disjoint": 800,
+     "ambiguous": 16,
+     "boundary-touch": 13,
+     "degenerate-contact": 6
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 187
+    },
+    "shadow_BF": 15244,
+    "quarantine": 35,
+    "relCounts": {
+     "positive-area-overlap": 15244,
+     "disjoint": 800,
+     "ambiguous": 16,
+     "boundary-touch": 13,
+     "degenerate-contact": 6
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Origami_singlesquaretwist.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 9
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Polygami_polygamiCross.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 121,
+     "self-intersecting": 11,
+     "collapsed-zero-area": 3
+    },
+    "shadow_BF": 2227,
+    "quarantine": 1093,
+    "relCounts": {
+     "ambiguous": 767,
+     "positive-area-overlap": 2227,
+     "degenerate-contact": 52,
+     "disjoint": 182,
+     "boundary-touch": 147,
+     "zero-area-face": 127
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 116,
+     "self-intersecting": 11,
+     "degenerate-sliver": 5,
+     "collapsed-zero-area": 3
+    },
+    "shadow_BF": 2054,
+    "quarantine": 1297,
+    "relCounts": {
+     "ambiguous": 751,
+     "positive-area-overlap": 2054,
+     "degenerate-contact": 296,
+     "disjoint": 151,
+     "boundary-touch": 127,
+     "zero-area-face": 123
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 116,
+     "self-intersecting": 11,
+     "degenerate-sliver": 5,
+     "collapsed-zero-area": 3
+    },
+    "shadow_BF": 2054,
+    "quarantine": 1297,
+    "relCounts": {
+     "ambiguous": 751,
+     "positive-area-overlap": 2054,
+     "degenerate-contact": 296,
+     "disjoint": 151,
+     "boundary-touch": 127,
+     "zero-area-face": 123
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 173,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": [
+     [
+      1,
+      31
+     ],
+     [
+      4,
+      40
+     ],
+     [
+      5,
+      31
+     ],
+     [
+      5,
+      40
+     ],
+     [
+      5,
+      121
+     ],
+     [
+      5,
+      122
+     ],
+     [
+      5,
+      133
+     ],
+     [
+      7,
+      31
+     ],
+     [
+      7,
+      121
+     ],
+     [
+      7,
+      122
+     ]
+    ]
+   }
+  },
+  "PolygonUnfolding_cubeunwrapping.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 6
+    },
+    "shadow_BF": 15,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 15
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 6
+    },
+    "shadow_BF": 15,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 15
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 6
+    },
+    "shadow_BF": 15,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 15
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Popup_castlePopup.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 206,
+     "self-intersecting": 39,
+     "collapsed-zero-area": 1
+    },
+    "shadow_BF": 1489,
+    "quarantine": 2455,
+    "relCounts": {
+     "boundary-touch": 528,
+     "positive-area-overlap": 1489,
+     "degenerate-contact": 26,
+     "disjoint": 1103,
+     "ambiguous": 1883,
+     "zero-area-face": 18
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 206,
+     "self-intersecting": 39,
+     "collapsed-zero-area": 1
+    },
+    "shadow_BF": 1489,
+    "quarantine": 2455,
+    "relCounts": {
+     "boundary-touch": 528,
+     "positive-area-overlap": 1489,
+     "degenerate-contact": 26,
+     "disjoint": 1103,
+     "ambiguous": 1883,
+     "zero-area-face": 18
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 205,
+     "self-intersecting": 39,
+     "collapsed-zero-area": 1,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 1487,
+    "quarantine": 2462,
+    "relCounts": {
+     "boundary-touch": 525,
+     "positive-area-overlap": 1487,
+     "degenerate-contact": 36,
+     "disjoint": 1098,
+     "ambiguous": 1883,
+     "zero-area-face": 18
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 2,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Popup_geometricPopup.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 311,
+     "self-intersecting": 35,
+     "degenerate-sliver": 8
+    },
+    "shadow_BF": 3942,
+    "quarantine": 4055,
+    "relCounts": {
+     "positive-area-overlap": 3942,
+     "boundary-touch": 920,
+     "disjoint": 2149,
+     "ambiguous": 2588,
+     "degenerate-contact": 546
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 308,
+     "self-intersecting": 35,
+     "degenerate-sliver": 11
+    },
+    "shadow_BF": 3839,
+    "quarantine": 4262,
+    "relCounts": {
+     "positive-area-overlap": 3839,
+     "boundary-touch": 914,
+     "disjoint": 2045,
+     "ambiguous": 2586,
+     "degenerate-contact": 761
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 307,
+     "self-intersecting": 35,
+     "degenerate-sliver": 12
+    },
+    "shadow_BF": 3804,
+    "quarantine": 4326,
+    "relCounts": {
+     "positive-area-overlap": 3804,
+     "boundary-touch": 912,
+     "disjoint": 2016,
+     "ambiguous": 2584,
+     "degenerate-contact": 829
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 103,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 35,
+     "only_1e3": 0
+    },
+    "gain_samples": [
+     [
+      0,
+      339
+     ],
+     [
+      3,
+      339
+     ],
+     [
+      8,
+      339
+     ],
+     [
+      9,
+      339
+     ],
+     [
+      12,
+      350
+     ],
+     [
+      23,
+      350
+     ],
+     [
+      28,
+      339
+     ],
+     [
+      29,
+      338
+     ],
+     [
+      30,
+      338
+     ],
+     [
+      31,
+      339
+     ]
+    ]
+   }
+  },
+  "Popup_popupSimple.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 56,
+     "collapsed-zero-area": 4,
+     "self-intersecting": 12
+    },
+    "shadow_BF": 1189,
+    "quarantine": 1143,
+    "relCounts": {
+     "positive-area-overlap": 1189,
+     "zero-area-face": 206,
+     "ambiguous": 761,
+     "boundary-touch": 176,
+     "disjoint": 8
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 56,
+     "collapsed-zero-area": 4,
+     "self-intersecting": 12
+    },
+    "shadow_BF": 1189,
+    "quarantine": 1143,
+    "relCounts": {
+     "positive-area-overlap": 1189,
+     "zero-area-face": 206,
+     "ambiguous": 761,
+     "boundary-touch": 176,
+     "disjoint": 8
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 56,
+     "collapsed-zero-area": 4,
+     "self-intersecting": 12
+    },
+    "shadow_BF": 1189,
+    "quarantine": 1143,
+    "relCounts": {
+     "positive-area-overlap": 1189,
+     "zero-area-face": 206,
+     "ambiguous": 761,
+     "boundary-touch": 176,
+     "disjoint": 8
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "SimpleFolds_brochurefold.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "SimpleFolds_mapfold.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 8
+    },
+    "shadow_BF": 28,
+    "quarantine": 0,
+    "relCounts": {
+     "positive-area-overlap": 28
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "SimpleFolds_russianTriangle.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 20,
+    "quarantine": 1,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 1
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 20,
+    "quarantine": 1,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 1
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 7
+    },
+    "shadow_BF": 20,
+    "quarantine": 1,
+    "relCounts": {
+     "positive-area-overlap": 20,
+     "degenerate-contact": 1
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "SimpleFolds_simpleVertex.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 1
+    },
+    "shadow_BF": 0,
+    "quarantine": 0,
+    "relCounts": {}
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 1
+    },
+    "shadow_BF": 0,
+    "quarantine": 0,
+    "relCounts": {}
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 1
+    },
+    "shadow_BF": 0,
+    "quarantine": 0,
+    "relCounts": {}
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Tessellations_FTpoly7.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 239,
+     "self-intersecting": 70
+    },
+    "shadow_BF": 8867,
+    "quarantine": 10643,
+    "relCounts": {
+     "ambiguous": 10125,
+     "positive-area-overlap": 8867,
+     "degenerate-contact": 290,
+     "disjoint": 4456,
+     "boundary-touch": 90
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 239,
+     "self-intersecting": 70
+    },
+    "shadow_BF": 8867,
+    "quarantine": 10643,
+    "relCounts": {
+     "ambiguous": 10125,
+     "positive-area-overlap": 8867,
+     "degenerate-contact": 290,
+     "disjoint": 4456,
+     "boundary-touch": 90
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 238,
+     "self-intersecting": 70,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 8792,
+    "quarantine": 10734,
+    "relCounts": {
+     "ambiguous": 10101,
+     "positive-area-overlap": 8792,
+     "degenerate-contact": 405,
+     "disjoint": 4440,
+     "boundary-touch": 90
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 75,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Tessellations_langOvalTessellation.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 72,
+     "self-intersecting": 52,
+     "degenerate-sliver": 2
+    },
+    "shadow_BF": 976,
+    "quarantine": 3274,
+    "relCounts": {
+     "positive-area-overlap": 976,
+     "disjoint": 457,
+     "ambiguous": 3158,
+     "boundary-touch": 38,
+     "degenerate-contact": 78
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 72,
+     "self-intersecting": 52,
+     "degenerate-sliver": 2
+    },
+    "shadow_BF": 976,
+    "quarantine": 3274,
+    "relCounts": {
+     "positive-area-overlap": 976,
+     "disjoint": 457,
+     "ambiguous": 3158,
+     "boundary-touch": 38,
+     "degenerate-contact": 78
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 71,
+     "self-intersecting": 52,
+     "degenerate-sliver": 3
+    },
+    "shadow_BF": 972,
+    "quarantine": 3284,
+    "relCounts": {
+     "positive-area-overlap": 972,
+     "disjoint": 451,
+     "ambiguous": 3158,
+     "degenerate-contact": 88,
+     "boundary-touch": 38
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 4,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Tessellations_langWedgeDoubleFaced.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 267,
+     "self-intersecting": 30
+    },
+    "shadow_BF": 7500,
+    "quarantine": 3446,
+    "relCounts": {
+     "positive-area-overlap": 7500,
+     "disjoint": 2753,
+     "ambiguous": 3214,
+     "degenerate-contact": 48,
+     "boundary-touch": 184
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 267,
+     "self-intersecting": 30
+    },
+    "shadow_BF": 7500,
+    "quarantine": 3446,
+    "relCounts": {
+     "positive-area-overlap": 7500,
+     "disjoint": 2753,
+     "ambiguous": 3214,
+     "degenerate-contact": 48,
+     "boundary-touch": 184
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 266,
+     "self-intersecting": 30,
+     "degenerate-sliver": 1
+    },
+    "shadow_BF": 7424,
+    "quarantine": 3554,
+    "relCounts": {
+     "positive-area-overlap": 7424,
+     "disjoint": 2721,
+     "ambiguous": 3210,
+     "degenerate-contact": 163,
+     "boundary-touch": 181
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 76,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Tessellations_miura-ori.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 150,
+     "self-intersecting": 2
+    },
+    "shadow_BF": 11175,
+    "quarantine": 301,
+    "relCounts": {
+     "positive-area-overlap": 11175,
+     "ambiguous": 301
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 150,
+     "self-intersecting": 2
+    },
+    "shadow_BF": 11175,
+    "quarantine": 301,
+    "relCounts": {
+     "positive-area-overlap": 11175,
+     "ambiguous": 301
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 150,
+     "self-intersecting": 2
+    },
+    "shadow_BF": 11175,
+    "quarantine": 301,
+    "relCounts": {
+     "positive-area-overlap": 11175,
+     "ambiguous": 301
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  },
+  "Tessellations_miura_sharpangle.fold": {
+   "0.00001": {
+    "validity_counts": {
+     "valid": 194,
+     "self-intersecting": 71
+    },
+    "shadow_BF": 6727,
+    "quarantine": 9006,
+    "relCounts": {
+     "positive-area-overlap": 6727,
+     "ambiguous": 8806,
+     "disjoint": 2658,
+     "boundary-touch": 119,
+     "degenerate-contact": 81
+    }
+   },
+   "0.0001": {
+    "validity_counts": {
+     "valid": 194,
+     "self-intersecting": 71
+    },
+    "shadow_BF": 6727,
+    "quarantine": 9006,
+    "relCounts": {
+     "positive-area-overlap": 6727,
+     "ambiguous": 8806,
+     "disjoint": 2658,
+     "boundary-touch": 119,
+     "degenerate-contact": 81
+    }
+   },
+   "0.001": {
+    "validity_counts": {
+     "valid": 194,
+     "self-intersecting": 71
+    },
+    "shadow_BF": 6727,
+    "quarantine": 9006,
+    "relCounts": {
+     "positive-area-overlap": 6727,
+     "ambiguous": 8806,
+     "disjoint": 2658,
+     "boundary-touch": 119,
+     "degenerate-contact": 81
+    }
+   },
+   "volume_delta": {
+    "shadow_1e5_vs_1e4": {
+     "only_1e5": 0,
+     "only_1e4": 0
+    },
+    "shadow_1e4_vs_1e3": {
+     "only_1e4": 0,
+     "only_1e3": 0
+    },
+    "gain_samples": []
+   }
+  }
+ },
+ "transitions": {
+  "from_1e4_to_1e5": {
+   "valid->valid": 5308,
+   "self-intersecting->self-intersecting": 406,
+   "degenerate-sliver->degenerate-sliver": 396,
+   "valid->degenerate-sliver": 15,
+   "collapsed-zero-area->collapsed-zero-area": 31
+  },
+  "from_1e4_to_1e3": {
+   "valid->valid": 5292,
+   "self-intersecting->self-intersecting": 406,
+   "valid->degenerate-sliver": 16,
+   "degenerate-sliver->degenerate-sliver": 411,
+   "collapsed-zero-area->collapsed-zero-area": 31
+  },
+  "faces_1e4_sliver": 411,
+  "faces_1e5_sliver": 396,
+  "faces_1e3_sliver": 427
+ },
+ "regression": {
+  "Kirigami_miyamotoTower.fold": {
+   "0.00001": {
+    "shadow_BF": 1004,
+    "quarantine": 838,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 472
+   },
+   "0.0001": {
+    "shadow_BF": 976,
+    "quarantine": 882,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 469
+   },
+   "0.001": {
+    "shadow_BF": 956,
+    "quarantine": 921,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 467
+   }
+  },
+  "Origami_6ptHypar-anti.fold": {
+   "0.00001": {
+    "shadow_BF": 20495,
+    "quarantine": 2879,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 1685
+   },
+   "0.0001": {
+    "shadow_BF": 20274,
+    "quarantine": 3357,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 1684
+   },
+   "0.001": {
+    "shadow_BF": 20153,
+    "quarantine": 3663,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 1683
+   }
+  },
+  "Origami_MoosersTrainRigid-Gardner.fold": {
+   "0.00001": {
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 4410
+   },
+   "0.0001": {
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 4410
+   },
+   "0.001": {
+    "shadow_BF": 11033,
+    "quarantine": 14719,
+    "b1_recognized": 3,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 4410
+   }
+  },
+  "Polygami_polygamiCross.fold": {
+   "0.00001": {
+    "shadow_BF": 2227,
+    "quarantine": 1093,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 33,
+    "ambiguous_rel": 767
+   },
+   "0.0001": {
+    "shadow_BF": 2054,
+    "quarantine": 1297,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 751
+   },
+   "0.001": {
+    "shadow_BF": 2054,
+    "quarantine": 1297,
+    "b1_recognized": 0,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 751
+   }
+  },
+  "Tessellations_FTpoly7.fold": {
+   "0.00001": {
+    "shadow_BF": 8867,
+    "quarantine": 10643,
+    "b1_recognized": 2,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 10125
+   },
+   "0.0001": {
+    "shadow_BF": 8867,
+    "quarantine": 10643,
+    "b1_recognized": 2,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 10125
+   },
+   "0.001": {
+    "shadow_BF": 8792,
+    "quarantine": 10734,
+    "b1_recognized": 2,
+    "polygami_36_in_shadow_BF": 0,
+    "ambiguous_rel": 10101
+   }
+  }
+ },
+ "note": "FaceHealth recomputed from isoperimetric ratio at each threshold; collapsed/self-intersect unchanged; no production change."
+}

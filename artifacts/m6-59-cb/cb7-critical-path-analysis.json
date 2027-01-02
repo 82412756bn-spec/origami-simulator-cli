@@ -1,0 +1,257 @@
+{
+ "phase": "M6-59-CB/CB7",
+ "graph_version": "CB7-READINESS-GRAPH-V1",
+ "cycle_detected": false,
+ "topological_order": [
+  "GATE_DURABLE_PERSISTENCE_READY",
+  "GATE_IDENTITY_READY",
+  "GATE_POLICY_SEMANTICS_READY",
+  "GATE_REJECTED_AUDIT_CONTRACT_READY",
+  "RA-01",
+  "RB-01",
+  "RC-01",
+  "RC-02",
+  "RD-01",
+  "RD-02",
+  "RE-01",
+  "RE-02",
+  "RE-04",
+  "RF-01",
+  "RF-02",
+  "RF-03",
+  "RF-04",
+  "RF-05",
+  "RG-01",
+  "RH-01",
+  "RH-02",
+  "RH-03",
+  "RH-04",
+  "GATE_SIGNATURE_AND_KEY_READY",
+  "GATE_AUTHORIZATION_READY",
+  "RA-02",
+  "RA-03",
+  "RA-04",
+  "RA-05",
+  "RB-02",
+  "RB-03",
+  "RC-05",
+  "RC-03",
+  "RC-04",
+  "RD-03",
+  "RE-03",
+  "RG-05",
+  "RE-05",
+  "RE-06",
+  "RF-06",
+  "RG-02",
+  "RG-03",
+  "RG-04",
+  "RG-07",
+  "RH-06",
+  "RH-05",
+  "GATE_EXTERNAL_IMPORT_TRUST_READY",
+  "GATE_RECOVERY_READY",
+  "GATE_AUDIT_OPERATIONS_READY",
+  "RA-06",
+  "RB-04",
+  "RB-05",
+  "RD-04",
+  "RD-05",
+  "RD-06",
+  "RG-06",
+  "GATE_OWNER_DECISION_INTAKE_READY"
+ ],
+ "longest_dependency_chain": [
+  "GATE_IDENTITY_READY",
+  "GATE_SIGNATURE_AND_KEY_READY",
+  "GATE_EXTERNAL_IMPORT_TRUST_READY",
+  "GATE_OWNER_DECISION_INTAKE_READY"
+ ],
+ "longest_chain_length": 4,
+ "parallelizable_workstreams": {
+  "R-A": [
+   "RA-01",
+   "RA-02",
+   "RA-03",
+   "RA-04",
+   "RA-05",
+   "RA-06"
+  ],
+  "R-B": [
+   "RB-01",
+   "RB-02",
+   "RB-03",
+   "RB-04",
+   "RB-05"
+  ],
+  "R-C": [
+   "RC-01",
+   "RC-02",
+   "RC-03",
+   "RC-04",
+   "RC-05"
+  ],
+  "R-D": [
+   "RD-01",
+   "RD-02",
+   "RD-03",
+   "RD-04",
+   "RD-05",
+   "RD-06"
+  ],
+  "R-E": [
+   "RE-01",
+   "RE-02",
+   "RE-03",
+   "RE-04",
+   "RE-05",
+   "RE-06"
+  ],
+  "R-F": [
+   "RF-01",
+   "RF-02",
+   "RF-03",
+   "RF-04",
+   "RF-05",
+   "RF-06"
+  ],
+  "R-G": [
+   "RG-01",
+   "RG-02",
+   "RG-03",
+   "RG-04",
+   "RG-05",
+   "RG-06",
+   "RG-07"
+  ],
+  "R-H": [
+   "RH-01",
+   "RH-02",
+   "RH-03",
+   "RH-04",
+   "RH-05",
+   "RH-06"
+  ]
+ },
+ "prerequisites_must_finish_first": [
+  "RA-01",
+  "RB-01",
+  "RC-01",
+  "RC-02",
+  "RD-01",
+  "RD-02",
+  "RE-01",
+  "RE-02",
+  "RE-04",
+  "RF-01",
+  "RF-02",
+  "RF-03",
+  "RF-04",
+  "RF-05",
+  "RG-01",
+  "RH-01",
+  "RH-02",
+  "RH-03",
+  "RH-04"
+ ],
+ "unresolved_external_providers_or_org_owners": [
+  {
+   "requirement_id": "RC-01",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RC-02",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RC-03",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RD-02",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RD-03",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RD-05",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "OWNER_DECISION_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RE-04",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RE-05",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RF-01",
+   "owner_role": "SECURITY_IDENTITY_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "EXTERNAL_INFRASTRUCTURE_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RG-02",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "NOT_TESTED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RG-04",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  },
+  {
+   "requirement_id": "RH-02",
+   "owner_role": "PLATFORM_INFRA_TEAM",
+   "organization_owner_assigned": false,
+   "provider_assigned": false,
+   "status": "ENGINEERING_IMPLEMENTATION_REQUIRED",
+   "note": "role category assigned; real organization owner/vendor/provider not named"
+  }
+ ],
+ "no_completion_dates_or_personnel_assigned": true,
+ "note": "critical path ordering is dependency-depth only; no calendar schedule or staffing plan is invented"
+}

@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AN/AN5",
+ "resolved": [
+  "175 vs174 distinction is collinear consecutive original edge geometry + sweep line-set vs final SE allocation mismatch",
+  "line174/175 EV identity preserved; no alias map",
+  "raw 175/214 and 174/214 events target distinct canonical vertices/P11006/P11007",
+  "line175 remains present in 16 SP segments and overlap segment SE[174,175]"
+ ],
+ "remaining_unresolved": [
+  "why raw 175/214 occurrences split across canonical vertices 11261/11503 while 174/214 merges into 11503 (sweep epsilon/numerical occurrence issue; AM multi-P mapping unresolved)",
+  "survivor selection among P11006/P11007 remains unresolved",
+  "intersection event identity vs production P identity semantic bridge still partial",
+  "multi-P topological equivalence unproven"
+ ],
+ "approval_status": "LINE_ALIAS_RESOLVED_AS_SWEEP_TOKEN_INCIDENCE_MISMATCH_NO_ALIAS_MAP_FAIL_CLOSED_FOR_SURVIVOR",
+ "conclusion": "AN resolves the alias question without introducing an alias map; survivor/multi-P identity issues remain fail-closed."
+}

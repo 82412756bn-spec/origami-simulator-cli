@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-L/L4-rule-coverage",
+ "total": 94571,
+ "selected_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 7259,
+  "PE-QUA-01": 20658,
+  "PE-REV-01": 1939,
+  "PE-REJ-02": 5431,
+  "PE-DEF-01": 1
+ },
+ "matched_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 9953,
+  "PE-QUA-01": 72953,
+  "PE-REV-01": 70132,
+  "PE-REJ-02": 9218,
+  "PE-DEF-01": 2
+ },
+ "coverage_ratio_by_rule": {
+  "PE-REJ-01": 0.6268623573822842,
+  "PE-REJ-02": 0.0974717408084931,
+  "PE-QUA-01": 0.771409840225862,
+  "PE-DEF-01": 0.00002114813209123304,
+  "PE-REV-01": 0.7415803999111779,
+  "PE-REV-02": 0.10524367935202124,
+  "PE-REV-99": 0,
+  "PE-ADM-01": 0
+ }
+}

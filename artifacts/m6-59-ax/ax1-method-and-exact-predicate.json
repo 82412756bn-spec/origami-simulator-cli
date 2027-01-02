@@ -1,0 +1,17 @@
+{
+ "phase": "M6-59-AX/AX1",
+ "population": "33 AW cell-runs (11 AV runs × 3 cells) = 143 turn predicates",
+ "production_predicate": "oracle.isConvex (oracle.js:41-49) uses o > 1e-12 / o < -1e-12, dropping zero, then s.size <= 1",
+ "exact_predicate": "Exact IEEE-754 rational orientation using BigInt mantissa/exponent decode; sign exact, no threshold",
+ "thresholds_tested": [
+  1e-12,
+  1e-11,
+  2.4e-11,
+  5e-11,
+  1e-10,
+  4e-10,
+  4.5e-10,
+  1e-9
+ ],
+ "normalized_margin": "orientation / (|edge_prev| * |edge_next|)"
+}

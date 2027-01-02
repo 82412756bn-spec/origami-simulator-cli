@@ -1,0 +1,165 @@
+{
+ "phase": "M6-59-BJ/BJ7",
+ "component_classes": [
+  {
+   "component": 1,
+   "coherence_class": "MIXED_PROVENANCE_CLUSTERS",
+   "p_signature_count": 2,
+   "identity_pair_count": 6,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "BOUNDARY_COMPARISON_AVAILABLE_BUT_NOT_EQUIVALENT",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 2,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_signature_count": 0,
+   "identity_pair_count": 3,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 3,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_signature_count": 1,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 4,
+   "coherence_class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+   "p_signature_count": 2,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "BOUNDARY_COMPARISON_AVAILABLE_BUT_NOT_EQUIVALENT",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 5,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_signature_count": 1,
+   "identity_pair_count": 3,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 6,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_signature_count": 1,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 7,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_signature_count": 0,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 8,
+   "coherence_class": "COHERENT_SHARED_SOURCE_LINES",
+   "p_signature_count": 0,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  },
+  {
+   "component": 9,
+   "coherence_class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+   "p_signature_count": 1,
+   "identity_pair_count": 1,
+   "classes": [
+    "IDENTITY_DISTINGUISHABLE_WITH_DIRECT_PROVENANCE",
+    "PARTIAL_IDENTITY_EVIDENCE",
+    "MISSING_P_BOUNDARY_SIGNATURE",
+    "TOPOLOGY_EQUIVALENCE_UNRESOLVED"
+   ]
+  }
+ ],
+ "evidence_levels": {
+  "IDENTITY_DISCRIMINABILITY_ESTABLISHED": true,
+  "SOURCE_PROVENANCE_RELATION_ESTABLISHED": "ESTABLISHED_FOR_SHARED_SOURCE_PAIRS_ONLY",
+  "STRUCTURAL_INCIDENCE_RELATION_ESTABLISHED": "ESTABLISHED_FOR_SP_CP_LOCAL_ADJACENCY_ONLY",
+  "LOCAL_ORDERED_BOUNDARY_COMPARISON_AVAILABLE": true,
+  "BOUNDARY_CORRESPONDENCE_ESTABLISHED": false,
+  "TOPOLOGY_EQUIVALENCE_ESTABLISHED": false,
+  "SURVIVOR_Z_WINNER_ESTABLISHED": false
+ },
+ "answers": {
+  "identity_distinguishable_components": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "only_creation_or_source_provenance_components": [
+   2,
+   5,
+   6,
+   7,
+   8
+  ],
+  "both_P_boundary_but_not_equivalent_components": [
+   1,
+   4
+  ],
+  "missing_second_P_boundary_components": [
+   1,
+   3,
+   9
+  ],
+  "topology_equivalence_established_components": [],
+  "survivor_z_winner_evidence": "NONE"
+ },
+ "final_conclusions": [
+  "IDENTITY_DISCRIMINABILITY_ESTABLISHED",
+  "SOURCE_PROVENANCE_RELATION_ESTABLISHED_FOR_SHARED_SOURCE_PAIRS",
+  "STRUCTURAL_INCIDENCE_RELATION_ESTABLISHED_FOR_SP_CP_ADJACENCY",
+  "LOCAL_ORDERED_BOUNDARY_COMPARISON_AVAILABLE_NOT_EQUIVALENT",
+  "BOUNDARY_CORRESPONDENCE_NOT_ESTABLISHED",
+  "TOPOLOGY_EQUIVALENCE_NOT_ESTABLISHED",
+  "SURVIVOR_Z_WINNER_NOT_ESTABLISHED",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "approval_status": "IDENTITY_DISCRIMINABILITY_ESTABLISHED_BOUNDARY_CORRESPONDENCE_AND_WINNER_NOT_ESTABLISHED_NO_PRODUCTION_FIX_APPROVED"
+}

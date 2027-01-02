@@ -1,0 +1,71 @@
+{
+ "phase": "A1-D/VALIDATION",
+ "files_required_present": [
+  {
+   "file": "request-schema-delta.json",
+   "exists": true
+  },
+  {
+   "file": "result-schema-delta.json",
+   "exists": true
+  },
+  {
+   "file": "artifact-schema-delta.json",
+   "exists": true
+  },
+  {
+   "file": "legacy-to-normalized-field-mapping.json",
+   "exists": true
+  },
+  {
+   "file": "schema-versioning-and-compatibility.md",
+   "exists": true
+  },
+  {
+   "file": "unresolved-contract-decisions.json",
+   "exists": true
+  },
+  {
+   "file": "review-report.md",
+   "exists": true
+  }
+ ],
+ "request_delta": {
+  "covers_context_split": true,
+  "covers_abort_removal": true,
+  "covers_timeout_policy": true,
+  "covers_inputs_options": true,
+  "all_fields_have_delta_compatibility_approval": true
+ },
+ "result_delta": {
+  "covers_three_statuses": true,
+  "covers_partial_rule": true,
+  "covers_error_invariant_sanitization": true,
+  "covers_artifacts_item_delta": true,
+  "covers_meta": true
+ },
+ "artifact_delta": {
+  "covers_location_split": true,
+  "covers_generation_status": true,
+  "covers_cleanup_retention": true,
+  "covers_path_security_invariants": true
+ },
+ "mapping": {
+  "request_mapping_count": 11,
+  "result_mapping_count": 11,
+  "protocol_mapping_count": 4,
+  "covers_legacy_protocol_fields": true,
+  "no_silent_wire_change_rule": true
+ },
+ "unresolved_decisions_count": 14,
+ "all_decisions_open": true,
+ "boundary": {
+  "original_a1_unchanged": true,
+  "original_a1c_unchanged": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

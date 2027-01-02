@@ -1,0 +1,185 @@
+{
+ "phase": "A1-D",
+ "status": "PROPOSED_MAPPING_NOT_APPLIED",
+ "request_mappings": [
+  {
+   "legacy": "CLI argv positional/file",
+   "normalized": "CommandRequest.inputs.* (per-command schema)",
+   "action": "MAP",
+   "compatibility": "preserve positional names/types"
+  },
+  {
+   "legacy": "CLI flags --json/--all/-o/--output/--solver/...",
+   "normalized": "CommandRequest.options.*",
+   "action": "MAP",
+   "compatibility": "preserve flag names & aliases"
+  },
+  {
+   "legacy": "REST body fold/foldA/foldB/inputs[]",
+   "normalized": "CommandRequest.inputs.fold/foldA/foldB/files",
+   "action": "MAP",
+   "compatibility": "legacy REST body preserved"
+  },
+  {
+   "legacy": "REST body options",
+   "normalized": "CommandRequest.options",
+   "action": "MAP",
+   "compatibility": "legacy request body preserved"
+  },
+  {
+   "legacy": "MCP tool file_path/file_path_a/file_path_b",
+   "normalized": "CommandRequest.inputs.file/file_a/file_b or per-tool schema",
+   "action": "MAP",
+   "compatibility": "existing tool inputSchema preserved"
+  },
+  {
+   "legacy": "MCP tool options json/all/solver/angle/output_path",
+   "normalized": "CommandRequest.options",
+   "action": "MAP",
+   "compatibility": "existing tool schema preserved"
+  },
+  {
+   "legacy": "WS first-frame fold/options",
+   "normalized": "CommandRequest.inputs.fold/options (session request)",
+   "action": "MAP_STREAM_SESSION",
+   "compatibility": "WS first-frame shape preserved; streaming session separate"
+  },
+  {
+   "legacy": "context.protocol/request_id",
+   "normalized": "request_metadata.protocol/request_id",
+   "action": "MOVE_CANDIDATE",
+   "compatibility": "legacy context accepted by compatibility adapter"
+  },
+  {
+   "legacy": "context.cwd/temp_dir",
+   "normalized": "execution_context.cwd/temp_dir (server-controlled)",
+   "action": "SPLIT_REJECT_REMOTE_INPUT",
+   "compatibility": "not trusted from remote; legacy CLI local may inherit"
+  },
+  {
+   "legacy": "context.timeout_ms",
+   "normalized": "execution_context.timeout_ms (cap) + optional requested_timeout_ms",
+   "action": "MOVE_POLICY_CANDIDATE",
+   "compatibility": "legacy field retained only if <= server cap"
+  },
+  {
+   "legacy": "context.abort",
+   "normalized": "cancellation_handle (out-of-band)",
+   "action": "REMOVE_FROM_JSON",
+   "compatibility": "protocol adapter cancellation; legacy JSON abort deprecated"
+  }
+ ],
+ "result_mappings": [
+  {
+   "legacy": "CLI exit code 0/1",
+   "normalized": "meta.legacy_exit_code + operation_status/execution_status/transport_status derived separately",
+   "action": "ADAPTER_ONLY_COMPAT",
+   "compatibility": "CLI exit code preserved"
+  },
+  {
+   "legacy": "REST {ok,command,args,exitCode,stdout,stderr}",
+   "normalized": "CommandResult + legacy compatibility fields; REST operation success must not equal legacy ok alone",
+   "action": "VERSIONED_ADAPTER_MAP",
+   "compatibility": "existing REST fields preserved; known 200+ok:true+nonzero risk documented"
+  },
+  {
+   "legacy": "REST outputFile/outputFilename/sizeBytes",
+   "normalized": "artifacts[].external_access_reference (target) + legacy outputFile optional compatibility",
+   "action": "MIGRATE_CANDIDATE",
+   "compatibility": "legacy path retained only compatibility; target opaque ref"
+  },
+  {
+   "legacy": "MCP result {stdout,stderr,exitCode,args} + isError",
+   "normalized": "CommandResult + MCP content text / optional structuredContent later",
+   "action": "ADAPTER_MAP",
+   "compatibility": "existing tool names/isError/text preserved"
+  },
+  {
+   "legacy": "WS ack/frame/done/error",
+   "normalized": "session events (separate from one-shot CommandResult); terminal status mapping later",
+   "action": "SEPARATE_STREAM_CONTRACT",
+   "compatibility": "message types/fields preserved"
+  },
+  {
+   "legacy": "CLI/REST/MCP error text+exitCode/isError",
+   "normalized": "normalized error code/category/retriable + diagnostics",
+   "action": "ERROR_MAPPING_MATRIX",
+   "compatibility": "existing protocol behavior unchanged; mapping proposals only"
+  },
+  {
+   "legacy": "status/ok",
+   "normalized": "operation_status + ok invariant; transport_status/execution_status separate",
+   "action": "ADD_CANDIDATE_STATUS_FIELDS",
+   "compatibility": "status/ok retained"
+  },
+  {
+   "legacy": "artifacts[].location",
+   "normalized": "artifacts[].internal_location + artifacts[].external_access_reference",
+   "action": "SPLIT",
+   "compatibility": "legacy location compatibility-only"
+  },
+  {
+   "legacy": "artifacts[].bytes/sha256",
+   "normalized": "bytes/sha256 conditional on generation_status=complete",
+   "action": "RETAIN_TIGHTEN_CANDIDATE",
+   "compatibility": "fields retained"
+  },
+  {
+   "legacy": "artifacts[].generation_status (absent)",
+   "normalized": "complete/partial/failed",
+   "action": "ADD_CANDIDATE",
+   "compatibility": "new required field pending approval"
+  },
+  {
+   "legacy": "error.details/cause",
+   "normalized": "sanitized details/cause boundary; cause internal/redacted",
+   "action": "SANITIZE_POLICY_CANDIDATE",
+   "compatibility": "legacy error text not copied raw"
+  }
+ ],
+ "protocols": [
+  {
+   "protocol": "CLI",
+   "legacy_fields": [
+    "stdout",
+    "stderr",
+    "exitCode"
+   ],
+   "target_adapter_rule": "legacy CLI output preserved; internal CommandResult not exposed by default"
+  },
+  {
+   "protocol": "REST",
+   "legacy_fields": [
+    "ok",
+    "command",
+    "args",
+    "exitCode",
+    "stdout",
+    "stderr",
+    "outputFile",
+    "outputFilename",
+    "sizeBytes"
+   ],
+   "target_adapter_rule": "compatibility mode preserves fields; normalized fields require API version/opt-in"
+  },
+  {
+   "protocol": "MCP",
+   "legacy_fields": [
+    "content[].text",
+    "isError"
+   ],
+   "target_adapter_rule": "existing tool names/schemas/text/isError preserved; structuredContent only future approval"
+  },
+  {
+   "protocol": "WS",
+   "legacy_fields": [
+    "ack",
+    "frame",
+    "done",
+    "error"
+   ],
+   "target_adapter_rule": "streaming event contract separate; preserve frame schema in transition"
+  }
+ ],
+ "no_current_behavior_changed": true
+}

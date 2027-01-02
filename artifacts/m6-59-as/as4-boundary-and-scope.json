@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-AS/AS4",
+ "proven": [
+  "86/86 single-point target substitutions at AF events applied with exact node identity z != survivor",
+  "86/86 interventions reproduce P/SP/SE exactly equal to production",
+  "all 86 events occur in intersection-candidate insertion callsite conversion.js:194-201 where returned vj is discarded",
+  "no single-point target substitution changes P/SP/SE, and therefore no downstream face/cell/geometry/topology change propagates"
+ ],
+ "not_proven": [
+  "behavior under persistent alternative AVL tree shape across later decisions (different multi-step scenario)",
+  "behavior of merge decisions at line-endpoint qInsert callsite where returned vi is used (not part of AF 86 population)",
+  "semantic correctness of survivor vs z",
+  "whether a combination of multiple target changes could alter downstream outputs",
+  "any production fix or comparator/survivor rule"
+ ],
+ "boundary": "AS proves single-decision target substitution at the AF 86 intersection-candidate call sites does not propagate beyond the AVL insert return node because the return id is discarded. It does not prove safety of comparator/merge semantics generally, does not test persistent alternative tree shapes, and does not approve any fix.",
+ "approval_status": "SINGLE_TARGET_SUBSTITUTION_NO_DOWNSTREAM_CHANGE_AT_86_INTERSECTION_CALLSITE_NO_PRODUCTION_FIX_APPROVED"
+}

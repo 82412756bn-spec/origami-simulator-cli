@@ -1,0 +1,16 @@
+{
+ "phase": "M6-59-V/V2",
+ "total": 42,
+ "all_unresolved": true,
+ "primary_classification_counts": {
+  "unresolved_remove_partial_near_zero_boundary_supported": 2,
+  "unresolved_remove_invalid_face_boundary_absent": 28,
+  "unresolved_remove_invalid_face_boundary_supported": 12
+ },
+ "geometry_categories": {
+  "geometry_partial_ambiguous": 2,
+  "invalid_face_not_geometry_adjudicable": 40
+ },
+ "boundary_supported": 14,
+ "conclusion": "All 42 uncertain removals are adjudicated into one explicit unresolved identity category each; none are promoted to safe deletion beyond the U criterion."
+}

@@ -1,0 +1,82 @@
+{
+ "phase": "A1E-U02/VALIDATION",
+ "required_files_present": [
+  {
+   "file": "source-behavior-inventory.json",
+   "exists": true
+  },
+  {
+   "file": "diagnostic-semantics-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "candidate-rule-comparison.json",
+   "exists": true
+  },
+  {
+   "file": "dependency-consistency-audit.json",
+   "exists": true
+  },
+  {
+   "file": "adapter-compatibility-matrix.json",
+   "exists": true
+  },
+  {
+   "file": "counterexamples-and-gaps.md",
+   "exists": true
+  },
+  {
+   "file": "internal-engineering-assessment.md",
+   "exists": true
+  }
+ ],
+ "source_behavior": {
+  "cases_count": 9,
+  "has_partial_like_source_case": true,
+  "has_artifacts_on_nonzero_cases": true,
+  "has_failed_with_artifacts_conflict": true,
+  "no_structured_diagnostics_identified": true,
+  "runtime_not_executed_marked": true
+ },
+ "diagnostic_matrix": {
+  "categories_defined": true,
+  "case_classifications_count": true,
+  "no_structured_warning_error_distinction": true,
+  "no_localized_primary_boundary": true,
+  "no_current_partial_representation": true
+ },
+ "candidate_comparison": {
+  "three_candidates": true,
+  "revised_partial_support_not_decisive": true,
+  "blanket_conflict_recorded": true,
+  "third_unspecified": true,
+  "recommendation_defer": true
+ },
+ "dependencies": {
+  "both_dependencies_open": true,
+  "U07_constraint_recorded": true,
+  "U01_constraint_recorded": true,
+  "cannot_freeze_u02_alone": true
+ },
+ "adapter_compat": {
+  "four_protocols": true,
+  "no_protocol_losslessly_represents_partial_without_change": true,
+  "adapter_mapping_required": true,
+  "no_protocol_changes": true
+ },
+ "decision_scope": {
+  "original_u02_open_approved_false": true,
+  "u02_unchanged_in_boundary": true,
+  "u07_u01_open": true,
+  "fb02_blocked": true,
+  "no_implementation": true
+ },
+ "boundary": {
+  "originals_unchanged_all": true,
+  "src_docs_clean": true,
+  "src_dirs_absent_empty": true,
+  "m6_gates_closed": true,
+  "bu_accepted_0": true
+ },
+ "overall_pass": true
+}

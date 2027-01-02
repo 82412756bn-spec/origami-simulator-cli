@@ -1,0 +1,94 @@
+{
+ "phase": "M6-59-BY/BY4",
+ "rejected_append_attempts": [
+  {
+   "name": "duplicate_version_without_supersedes",
+   "error": "Error: DUPLICATE_DECISION_VERSION"
+  },
+  {
+   "name": "supersedes_wrong_hash",
+   "error": "Error: SUPERSEDES_MUST_EQUAL_ACTIVE_RECORD_HASH"
+  },
+  {
+   "name": "missing_governance",
+   "error": "Error: PAYLOAD_SCHEMA_ERROR: missing_approval_reference"
+  },
+  {
+   "name": "stale_dependency_target",
+   "error": "Error: DEPENDENCY_TARGET_STALE: D06"
+  },
+  {
+   "name": "first_version_supersedes_nonnull",
+   "error": "Error: FIRST_VERSION_SUPERSEDES_MUST_BE_NULL"
+  }
+ ],
+ "failed_attempts_no_state_mutation": true,
+ "truncated_ledger": {
+  "entries": 5,
+  "v21_snapshot": {
+   "ok": true,
+   "active": [
+    [
+     "D01",
+     "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+     "FIXTURE-D01-V1"
+    ],
+    [
+     "D02",
+     "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+     "FIXTURE-D02-V1"
+    ],
+    [
+     "D03",
+     "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+     "FIXTURE-D03-V1"
+    ],
+    [
+     "D04",
+     "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+     "FIXTURE-D04-V1"
+    ],
+    [
+     "D05",
+     "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+     "FIXTURE-D05-V1"
+    ]
+   ],
+   "superseded": [],
+   "reviewRequired": [],
+   "gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D06",
+     "D07",
+     "D08",
+     "D09",
+     "D10",
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "cycleDetected": false
+  },
+  "oracle_equal": true,
+  "gate": {
+   "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11"
+   ],
+   "reviewRequired": []
+  }
+ },
+ "parallel_active_version_rejected": true,
+ "repeated_replay_deterministic": true,
+ "notes": "Rejected records never enter ledger; lifecycle only supports one active version per decision; supersession is the only path to a new version."
+}

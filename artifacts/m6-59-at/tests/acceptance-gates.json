@@ -1,0 +1,119 @@
+{
+ "phase": "M6-59-AT",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "NEW_VERTEX_CATEGORY_INTERVENTION_9_OF_9_NO_P_SP_SE_CHANGE",
+  "LINE_ENDPOINT_RETURN_ID_CONSUMED_1127_MERGES_0_ALTERNATIVE_EQUIV_ACTIVE",
+  "LINE_ENDPOINT_ALT_TREES_7889_VALID_0_TARGET_CHANGE",
+  "NO_SINGLE_POINT_CATEGORY_DOWNSTREAM_CHANGE_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "AT1 8 events / 9 NEW_VERTEX outcomes, all 9 interventions applied ok, alt precheck NEW_VERTEX",
+   "pass": true,
+   "detail": {
+    "events": 8,
+    "outcomes": 9,
+    "applied": 9,
+    "ok": 9
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "AT1 9/9 NEW_VERTEX interventions P/SP/SE exact equal production",
+   "pass": true,
+   "detail": {
+    "P": 9,
+    "SP": 9,
+    "SE": 9,
+    "all": 9
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "AT3 line endpoint return ID consumed (conversion.js:59-75)",
+   "pass": true,
+   "detail": "const j=Q.insert(vn); if (j==undefined) return vn; V.pop(); VL.pop(); return j; returned vi/vj stored in LV and used in M.sub(V[vj],V[vi]), LU/LA/LD, VL[vi].push(li). Unlike conversion.js:196, line-endpoint return ID is consumed."
+  },
+  {
+   "id": "G4",
+   "criterion": "AT3 line endpoint 1630 inserts / 1127 merges / 503 new / 0 alternative equivalents",
+   "pass": true,
+   "detail": {
+    "inserts": 1630,
+    "merges": 1127,
+    "news": 503,
+    "altEquiv": 0
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "AT3 1127 events × 7 alt orders = 7889 qualified exact-set trees all same survivor",
+   "pass": true,
+   "detail": {
+    "events_tested": 1127,
+    "valid_events": 1127,
+    "events_changed_target": 0,
+    "events_new_vertex": 0,
+    "events_same": 1127,
+    "result_counts": {
+     "same_survivor": 7889
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "AT3 line endpoint 0 target change / 0 NEW_VERTEX",
+   "pass": true,
+   "detail": {
+    "events_tested": 1127,
+    "valid_events": 1127,
+    "events_changed_target": 0,
+    "events_new_vertex": 0,
+    "events_same": 1127,
+    "result_counts": {
+     "same_survivor": 7889
+    }
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "AT4 separate streams + boundary + no fix",
+   "pass": true,
+   "detail": "NEW_VERTEX_CATEGORY_NO_P_SP_SE_CHANGE_LINE_ENDPOINT_CONSUMED_NO_OBSERVED_TARGET_CHANGE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "AT5 next work explicit: chained simulation, ordering/survivor contract, cell diff only if P/SP/SE changes",
+   "pass": true,
+   "detail": [
+    "if pursuing further, candidate-only chained/persistent-tree simulation for multiple decisions",
+    "explicit ordering/equivalence and survivor contract before code changes",
+    "cell/face semantic diff only if P/SP/SE actually changes in a future scenario"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "AT6 regression + G..AS frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "15/15"
+   }
+  }
+ ]
+}

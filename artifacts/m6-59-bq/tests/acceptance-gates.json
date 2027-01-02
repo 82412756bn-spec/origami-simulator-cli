@@ -1,0 +1,211 @@
+{
+ "phase": "M6-59-BQ",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "FIXTURE_INDEPENDENCE_PARTIAL",
+  "RAW_SUPPORT_LINE_AND_FINITE_SEGMENT_REPRODUCIBLE_86_OF_86",
+  "EXACT_X_SWEEP_CONTEXT_DEPENDENCY_FOUND",
+  "C4_UNDECLARED_AY_DERIVED_INPUT_FOUND",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BQ0 86 fixture rows complete source geometry/line ids; no winner/correct/approved fields",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G2",
+   "criterion": "BQ1 support-line and finite-segment classes independently reproducible 86/86",
+   "pass": true,
+   "detail": {
+    "support": 86,
+    "finite": 86
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "BQ1 exact_x not raw-line-pair reproducible: ref0/86 class4/86 maxdiff>5e-6",
+   "pass": true,
+   "detail": {
+    "ref": 0,
+    "cls": 4,
+    "maxDiff": 0.000005575515385084204
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "BQ2 feature provenance classifies support/finite raw-reproducible, exact_x sweep-derived, rest frozen refs",
+   "pass": true,
+   "detail": [
+    {
+     "feature": "support_line_primary",
+     "source": "BP copied AY3",
+     "independently_recomputed_in_bq": true,
+     "match": 86,
+     "classification": "FROZEN_LABEL_BUT_RAW_REPRODUCIBLE"
+    },
+    {
+     "feature": "finite_segment_per_side",
+     "source": "BP copied AZ3",
+     "independently_recomputed_in_bq": true,
+     "match": 86,
+     "classification": "FROZEN_LABEL_BUT_RAW_REPRODUCIBLE"
+    },
+    {
+     "feature": "source_exact_x + exact_x_secondary",
+     "source": "BP copied AY3",
+     "independently_recomputed_in_bq": true,
+     "match": 0,
+     "match_class": 4,
+     "classification": "SWEEP_SUPPORT_CONTEXT_DERIVED_NOT_RAW_L_RECOMPUTABLE"
+    },
+    {
+     "feature": "fixed_path_avoids_z",
+     "source": "AQ frozen execution replay",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+    },
+    {
+     "feature": "alt_tree_returns_z",
+     "source": "AR frozen counterfactual replay",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+    },
+    {
+     "feature": "single_target_p_sp_se_equal",
+     "source": "AS frozen intervention",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+    },
+    {
+     "feature": "persistent_p_equal",
+     "source": "AU frozen persistent-tree replay",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_EXECUTION_EVIDENCE_REFERENCE"
+    },
+    {
+     "feature": "phase_pair,z_target_lines_equal,survivor_lines_subset_target",
+     "source": "BB frozen provenance replay",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_PROVENANCE_REFERENCE"
+    },
+    {
+     "feature": "boundary_status,closure_status",
+     "source": "BJ/BL frozen boundary audit",
+     "independently_recomputed_in_bq": false,
+     "classification": "FROZEN_BOUNDARY_REFERENCE"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BQ3 adapter dependency audit: C4 reads undeclared AY derived flags; no winner/correct reads",
+   "pass": true,
+   "detail": [
+    {
+     "candidate": "C1",
+     "declared_input": "event fixture",
+     "actual_input": "constant 'SURVIVOR'",
+     "hidden_dependency": "production survivor behavior label; not semantic truth",
+     "independent": "OBSERVED_BEHAVIOR_ONLY",
+     "verdict": "OBSERVER_NOT_ORACLE"
+    },
+    {
+     "candidate": "C2",
+     "declared_input": "event fixture + policy params",
+     "actual_input": "none -> NULL",
+     "hidden_dependency": "none; policy params missing",
+     "independent": true,
+     "verdict": "NOT_EVALUABLE"
+    },
+    {
+     "candidate": "C3",
+     "declared_input": "event fixture + policy params",
+     "actual_input": "none -> NULL",
+     "hidden_dependency": "none; provenance-priority policy missing",
+     "independent": true,
+     "verdict": "NOT_EVALUABLE"
+    },
+    {
+     "candidate": "C4",
+     "declared_input": "event fixture",
+     "actual_input": "AY3 survivor_closer_to_exact_x/z_closer_to_exact_x",
+     "hidden_dependency": "UNDECLARED_FROZEN_AY_DERIVED_FIELD; source_x itself sweep-context derived",
+     "independent": false,
+     "verdict": "FAILS_STRICT_INDEPENDENCE"
+    },
+    {
+     "candidate": "C5",
+     "declared_input": "event fixture",
+     "actual_input": "AF2 survivor_coord/z_coord via coordSurv/coordZ",
+     "hidden_dependency": "raw coordinates are fixture-equivalent; no label dependency",
+     "independent": true,
+     "verdict": "RAW_COORDINATE_KEY_HYPOTHETICAL"
+    },
+    {
+     "candidate": "C6",
+     "declared_input": "event fixture",
+     "actual_input": "none -> AMBIGUOUS",
+     "hidden_dependency": "none",
+     "independent": true,
+     "verdict": "FAIL_CLOSED_CONSTANT"
+    },
+    {
+     "candidate": "C7",
+     "declared_input": "event fixture + boundary evidence",
+     "actual_input": "none -> NULL/UNAVAILABLE",
+     "hidden_dependency": "none; boundary evidence not read",
+     "independent": true,
+     "verdict": "UNAVAILABLE_CONSTANT"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BQ4 circular validation checks all pass; findings/remediation explicit; no production fix",
+   "pass": true,
+   "detail": [
+    "recompute exact intersection x from sweep support context using raw sweep V/SU/SA/SD state, or explicitly tag it as a derived input rather than raw geometry",
+    "recompute exact-x distances/classes independently from that exact intersection context and compare against AY",
+    "refactor C4 adapter to accept only declared fixture fields (no direct AY3 boolean reads) or declare AY3 as an explicit input with dependency tag",
+    "tag execution/provenance/boundary features as frozen evidence references in every fixture, with source artifact/hash",
+    "add fixture schema validation gate preventing undeclared input reads and winner/correct/approved fields"
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BQ7 validation all checks pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G8",
+   "criterion": "BQ6 regression + G..BP frozen unchanged; BM/BN/BO baselines preserved",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "independence boundary explicitly partial, not full oracle",
+   "pass": true,
+   "detail": "FIXTURE_INDEPENDENCE_PARTIAL_RAW_GEOMETRY_REPRODUCIBLE_EXACT_X_DEPENDENCY_AND_C4_DERIVED_INPUT_FOUND_NO_PRODUCTION_FIX_APPROVED"
+  }
+ ]
+}

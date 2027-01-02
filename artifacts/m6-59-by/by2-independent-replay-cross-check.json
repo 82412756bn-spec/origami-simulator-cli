@@ -1,0 +1,695 @@
+{
+ "phase": "M6-59-BY/BY2",
+ "cross_checks": {
+  "complete_fixture": {
+   "equal": true,
+   "diffs": [],
+   "v21": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [],
+    "reviewRequired": [],
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "cycleDetected": false
+   },
+   "oracle": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [],
+    "reviewRequired": [],
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "cycleDetected": false
+   },
+   "oracleCycleDetected": false
+  },
+  "after_D04_supersede": {
+   "equal": true,
+   "diffs": [],
+   "v21": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "FIXTURE-D04-V2"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ]
+    ],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    },
+    "cycleDetected": false
+   },
+   "oracle": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "FIXTURE-D04-V2"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ]
+    ],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    },
+    "cycleDetected": false
+   },
+   "oracleCycleDetected": false
+  },
+  "after_D06_D07_D09_reapprove": {
+   "equal": true,
+   "diffs": [],
+   "v21": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "FIXTURE-D04-V2"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "33eb6ccfe3927f89660ed92dfd43f8e3204620a64293bdf4e88f40d1f1757c70",
+      "FIXTURE-D06-V2"
+     ],
+     [
+      "D07",
+      "9058cd1f5e45d5feb63cf0d211c4fc06790c3094564c9dc252e8492cc12b99e4",
+      "FIXTURE-D07-V2"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "20842d5d9b71a6b89ec68e7d1db287e5b565bf3e485ca0b62c50dadce411c7eb",
+      "FIXTURE-D09-V2"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "D06",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "D07",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "D09",
+      "FIXTURE-D09-V1"
+     ]
+    ],
+    "reviewRequired": [],
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "cycleDetected": false
+   },
+   "oracle": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "FIXTURE-D04-V2"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "33eb6ccfe3927f89660ed92dfd43f8e3204620a64293bdf4e88f40d1f1757c70",
+      "FIXTURE-D06-V2"
+     ],
+     [
+      "D07",
+      "9058cd1f5e45d5feb63cf0d211c4fc06790c3094564c9dc252e8492cc12b99e4",
+      "FIXTURE-D07-V2"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "20842d5d9b71a6b89ec68e7d1db287e5b565bf3e485ca0b62c50dadce411c7eb",
+      "FIXTURE-D09-V2"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "D06",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "D07",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "D09",
+      "FIXTURE-D09-V1"
+     ]
+    ],
+    "reviewRequired": [],
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "cycleDetected": false
+   },
+   "oracleCycleDetected": false
+  },
+  "repeated_supersession_D04_v2_v3": {
+   "equal": true,
+   "diffs": [],
+   "v21": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "9e876dc47ffbee4262af51eb4db9ac57fce01fbc248d212a11a94c9dc1541bcd",
+      "FIXTURE-D04-V3"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "D04",
+      "FIXTURE-D04-V2"
+     ]
+    ],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    },
+    "cycleDetected": false
+   },
+   "oracle": {
+    "ok": true,
+    "active": [
+     [
+      "D01",
+      "0cacb1b3c4f3d396d905ce18fc0f3b7863fb0605594ed9cd71506dc3984f7c0b",
+      "FIXTURE-D01-V1"
+     ],
+     [
+      "D02",
+      "8f36db113db09ea07701f0c0776c55699687c459f89452058a63563b415d88c5",
+      "FIXTURE-D02-V1"
+     ],
+     [
+      "D03",
+      "2589ee9b23b71a76570f7905dbf59e22d1bc88114732d7247db3242d5e450bd7",
+      "FIXTURE-D03-V1"
+     ],
+     [
+      "D04",
+      "9e876dc47ffbee4262af51eb4db9ac57fce01fbc248d212a11a94c9dc1541bcd",
+      "FIXTURE-D04-V3"
+     ],
+     [
+      "D05",
+      "de4c907ce397581cd2787fd6890de9a29beeef938fd21996588f88cb5a081cda",
+      "FIXTURE-D05-V1"
+     ],
+     [
+      "D06",
+      "0d6b7fda2ed381b426eec4a40aa7ccf9308b0698ae9405d199c238658d2a33c3",
+      "FIXTURE-D06-V1"
+     ],
+     [
+      "D07",
+      "77d1ff4705b85907f396971e33c66b99c27a485f70c6d27cdddc73c0ab8f52ef",
+      "FIXTURE-D07-V1"
+     ],
+     [
+      "D08",
+      "f1f49ff9f23112e65d207370dab393396abf11f3e70603143170740a223528c3",
+      "FIXTURE-D08-V1"
+     ],
+     [
+      "D09",
+      "c1f1cdafb9b43729b02a2b54ea728e98895e3cbd3f53950c32276d02b080f4bc",
+      "FIXTURE-D09-V1"
+     ],
+     [
+      "D10",
+      "02dfc61ef4aabcab14bf5017529be6dc5b3757f1ffc980e57ba5cff166cc85af",
+      "FIXTURE-D10-V1"
+     ],
+     [
+      "D11",
+      "0b2f508c655dd9d7149cfbd439ca6c99bc01417eea66e3b6ab1de8054172d8f3",
+      "FIXTURE-D11-V1"
+     ]
+    ],
+    "superseded": [
+     [
+      "adcfdbd63d5773ed1ab6c8d46cdb48cd90c0f4e13204147e7958998c9c108659",
+      "D04",
+      "FIXTURE-D04-V1"
+     ],
+     [
+      "d9341af3cf6f4350679b20f6c6ac86dea6709cadf7ecdd982bedcaf1f3c0240e",
+      "D04",
+      "FIXTURE-D04-V2"
+     ]
+    ],
+    "reviewRequired": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "gate": {
+     "policyGate": "GATE_CLOSED_DEPENDENT_REVIEW_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": [
+      "D06",
+      "D07",
+      "D09"
+     ]
+    },
+    "cycleDetected": false
+   },
+   "oracleCycleDetected": false
+  }
+ },
+ "all_equal": true,
+ "conclusion": "Independent oracle reproduces V2.1 active/superseded/stale/gate for complete, supersede, reapprove, repeated-supersession scenarios without sharing replay code."
+}

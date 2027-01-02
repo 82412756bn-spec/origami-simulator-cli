@@ -1,0 +1,14 @@
+{
+ "phase": "M6-59-F/F2",
+ "total": 40,
+ "by_file": {
+  "Curved_shell14.fold": 40
+ },
+ "by_class": {
+  "CF_contains_geometry_disjoint_faces_causing_XOR_mismatch": 34,
+  "CF_contains_boundary_touch_faces_causing_XOR_mismatch": 5,
+  "SF_map_toggle_mismatch_CF_face_stuck_or_absent": 1
+ },
+ "unresolved": [],
+ "unresolved_count": 0
+}

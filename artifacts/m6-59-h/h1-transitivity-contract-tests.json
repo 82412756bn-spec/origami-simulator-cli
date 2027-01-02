@@ -1,0 +1,50 @@
+{
+ "phase": "M6-59-H/H1-tests",
+ "checks": [
+  {
+   "name": "pair_maps[3] pairs exact",
+   "pass": true,
+   "detail": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "infer missing BI pair returns undefined (not array/state)",
+   "pass": true
+  },
+  {
+   "name": "initial_assignment throws on missing transitivity BI pair",
+   "pass": true,
+   "detail": "I is not iterable"
+  },
+  {
+   "name": "infer with all 3 pairs in BI returns defined state/array",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "unpack_cons type3 produces [f1,f2,f3] without BI check",
+   "pass": true,
+   "detail": [
+    [
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "passed": 5,
+ "total": 5
+}

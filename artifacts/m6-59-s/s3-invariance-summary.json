@@ -1,0 +1,112 @@
+{
+ "phase": "M6-59-S/S3",
+ "total_pairs": 170,
+ "scenario_counts": {
+  "S0": {
+   "scenario": "S0",
+   "name": "original",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  },
+  "S1": {
+   "scenario": "S1",
+   "name": "both_valid",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  },
+  "S2": {
+   "scenario": "S2",
+   "name": "both_invalid",
+   "tested": 170,
+   "method_diff": 170,
+   "relation_diff": 0,
+   "proof_diff": 170,
+   "geometry_result_diff": 170,
+   "invariant": 0
+  },
+  "S3": {
+   "scenario": "S3",
+   "name": "one_valid_one_invalid",
+   "tested": 170,
+   "method_diff": 170,
+   "relation_diff": 0,
+   "proof_diff": 170,
+   "geometry_result_diff": 170,
+   "invariant": 0
+  },
+  "S4": {
+   "scenario": "S4",
+   "name": "health_unknown",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  },
+  "S5": {
+   "scenario": "S5",
+   "name": "delete_facehealth",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  },
+  "S6": {
+   "scenario": "S6",
+   "name": "simple_false",
+   "tested": 170,
+   "method_diff": 170,
+   "relation_diff": 0,
+   "proof_diff": 170,
+   "geometry_result_diff": 170,
+   "invariant": 0
+  },
+  "S7": {
+   "scenario": "S7",
+   "name": "convex_false",
+   "tested": 170,
+   "method_diff": 65,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 1,
+   "invariant": 105
+  },
+  "S8": {
+   "scenario": "S8",
+   "name": "label_order_swap",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  },
+  "S9": {
+   "scenario": "S9",
+   "name": "metadata_only_noop",
+   "tested": 170,
+   "method_diff": 0,
+   "relation_diff": 0,
+   "proof_diff": 0,
+   "geometry_result_diff": 0,
+   "invariant": 170
+  }
+ },
+ "pairs_any_method_diff": 170,
+ "pairs_any_relation_diff": 170,
+ "pairs_any_proof_diff": 170,
+ "pairs_delete_facehealth_invariant": 170,
+ "pairs_geometry_only_oracle_invariant": 170,
+ "conclusion": "Changing health.simple/validity changes method dispatch and often relation/proof on the source faceRelation path; deleting FaceHealth (null) leaves source geometry result invariant for all 170; independent geometry-only oracle is invariant by construction."
+}

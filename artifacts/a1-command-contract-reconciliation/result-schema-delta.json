@@ -1,0 +1,284 @@
+{
+ "phase": "A1-D",
+ "schema_id": "https://origami-simulator-cli.local/contracts/a1-command-result.schema.json",
+ "original_schema_version": "1.0-draft",
+ "proposed_schema_version": "1.1-draft-candidate",
+ "status": "PROPOSED_DELTA_NOT_APPLIED_NOT_APPROVED",
+ "source_schema": "artifacts/a1-command-contract-design/a1-command-result-contract.schema.json",
+ "source_semantics": "artifacts/a1-command-contract-supplement/result-contract-invariants.md",
+ "summary": "Retain status/ok/data/artifacts/diagnostics/error/meta; define status as operation_status invariant, add candidate transport_status/execution_status, tighten artifact location/generation and error sanitization invariants.",
+ "fields": [
+  {
+   "field": "contract_version",
+   "original": {
+    "const": "1.0-draft"
+   },
+   "semantics": "Version identification",
+   "delta_action": "CHANGE_CANDIDATE",
+   "candidate": {
+    "const": "1.1-draft-candidate"
+   },
+   "compatibility": "original 1.0-draft retained",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "command",
+   "original": {
+    "type": "string",
+    "enum_count": 49
+   },
+   "semantics": "Echo canonical command",
+   "delta_action": "RETAIN",
+   "candidate": "unchanged",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  },
+  {
+   "field": "status",
+   "original": {
+    "enum": [
+     "ok",
+     "partial",
+     "failed"
+    ]
+   },
+   "semantics": "Corresponds to operation_status; partial is business-defined not exitCode!=0",
+   "delta_action": "RETAIN_AS_OPERATION_STATUS_ALIAS_CANDIDATE",
+   "candidate": {
+    "operation_status": {
+     "enum": [
+      "ok",
+      "partial",
+      "failed"
+     ]
+    },
+    "status": "compatibility alias of operation_status"
+   },
+   "compatibility": "status remains required in 1.1 candidate; operation_status candidate field requires approval",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "ok",
+   "original": {
+    "type": "boolean",
+    "description": "true iff status==ok; partial/failed are not ok"
+   },
+   "semantics": "Strictly status === \"ok\"; partial/failed false",
+   "delta_action": "RETAIN_ADD_CONDITIONAL_INVARIANT",
+   "candidate": {
+    "invariant": "ok === (status === \"ok\")",
+    "json_schema_conditional_candidate": true
+   },
+   "compatibility": "legacy response mapping separate",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "data",
+   "original": {
+    "type": [
+     "object",
+     "array",
+     "null"
+    ]
+   },
+   "semantics": "Business output only; no diagnostics/paths/transport",
+   "delta_action": "RETAIN_SEMANTIC_CONSTRAINT",
+   "candidate": "same type; per-command schema",
+   "compatibility": "preserved",
+   "approval": "REQUIRED (per-command data schema)"
+  },
+  {
+   "field": "artifacts",
+   "original": {
+    "type": "array",
+    "item_required": [
+     "id",
+     "kind",
+     "location"
+    ],
+    "item_properties": [
+     "id",
+     "kind",
+     "location",
+     "media_type",
+     "bytes",
+     "sha256",
+     "role",
+     "metadata"
+    ]
+   },
+   "semantics": "Split internal/external location; generation_status and retention required; partial artifact behavior explicit",
+   "delta_action": "CHANGE_ITEM_SCHEMA_CANDIDATE",
+   "candidate_items": {
+    "required": [
+     "id",
+     "kind",
+     "internal_location",
+     "external_access_reference",
+     "generation_status"
+    ],
+    "deprecated": [
+     "location"
+    ],
+    "added": [
+     "generation_status",
+     "cleanup_retention"
+    ]
+   },
+   "compatibility": "legacy location accepted only in compatibility adapter/internal mapping; never remote-exposed by target",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "diagnostics",
+   "original": {
+    "type": "array",
+    "item_required": [
+     "severity",
+     "code",
+     "message"
+    ],
+    "severity": [
+     "info",
+     "warning",
+     "error"
+    ]
+   },
+   "semantics": "Non-fatal info/warning/error; any severity=error => status != ok",
+   "delta_action": "RETAIN_ADD_INVARIANT",
+   "candidate": {
+    "invariant": "any(diagnostics.severity==error) => status != ok",
+    "details_sanitized": true
+   },
+   "compatibility": "field shape unchanged; legacy text not copied into details",
+   "approval": "REQUIRED (sanitization/invariant)"
+  },
+  {
+   "field": "error",
+   "original": {
+    "anyOf": [
+     null,
+     {
+      "required": [
+       "code",
+       "category",
+       "message",
+       "retriable"
+      ],
+      "properties": [
+       "code",
+       "category",
+       "message",
+       "retriable",
+       "details",
+       "cause"
+      ]
+     }
+    ]
+   },
+   "semantics": "Non-null iff status!=ok; detailed/cause sanitized; cause not exposed by default",
+   "delta_action": "RETAIN_ADD_CONDITIONAL_INVARIANT",
+   "candidate": {
+    "invariant": "error != null iff status != \"ok\"",
+    "cause_exposure": "internal/redacted pending",
+    "details_allowlist": true
+   },
+   "compatibility": "legacy error text/HTTP bodies preserved separately",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "meta",
+   "original": {
+    "required": [
+     "protocol",
+     "adapter",
+     "request_id",
+     "duration_ms"
+    ],
+    "properties": [
+     "protocol",
+     "adapter",
+     "request_id",
+     "duration_ms",
+     "command_version",
+     "legacy_exit_code",
+     "protocol_meta"
+    ],
+    "additionalProperties": true
+   },
+   "semantics": "Runtime/compatibility metadata; transport/execution statuses currently undefined; must be safe/loggable",
+   "delta_action": "RETAIN_ADD_STATUS_CANDIDATES",
+   "candidate": {
+    "added_candidate_fields": [
+     "transport_status?",
+     "execution_status?",
+     "operation_status?"
+    ],
+    "no_secrets_or_abs_paths": true
+   },
+   "compatibility": "legacy_exit_code/protocol_meta retained in compatibility mode",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "transport_status",
+   "original": "UNDEFINED",
+   "semantics": "Protocol exchange success/failure dimension",
+   "delta_action": "ADD_CANDIDATE_TOP_LEVEL",
+   "candidate": {
+    "enum": [
+     "ok",
+     "error",
+     "unknown"
+    ],
+    "note": "enum values require approval"
+   },
+   "compatibility": "new field, absent in 1.0; adapters derive only in new contract",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "execution_status",
+   "original": "UNDEFINED",
+   "semantics": "Execution lifecycle dimension",
+   "delta_action": "ADD_CANDIDATE_TOP_LEVEL",
+   "candidate": {
+    "enum": [
+     "not_started",
+     "running",
+     "completed",
+     "timed_out",
+     "cancelled",
+     "crashed",
+     "not_applicable"
+    ],
+    "note": "running is session/live state; one-shot result likely excludes running; approval required"
+   },
+   "compatibility": "new field; legacy exitCode remains adapter compatibility",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "operation_status",
+   "original": "UNDEFINED (status holds this semantic)",
+   "semantics": "Business result dimension",
+   "delta_action": "ADD_CANDIDATE_ALIAS_OR_RENAME",
+   "candidate": {
+    "enum": [
+     "ok",
+     "partial",
+     "failed"
+    ],
+    "alias_rule": "equals status in 1.1 candidate"
+   },
+   "compatibility": "status retained; rename/alias policy pending",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "partial_result_rule",
+   "original": "enum value only",
+   "semantics": "Business-defined per command; usable artifact/result plus incomplete/failed step; not exitCode inference",
+   "delta_action": "ADD_SEMANTIC_RULE_PENDING",
+   "candidate": "per-command partial contract registry required",
+   "compatibility": "legacy exit code untouched",
+   "approval": "REQUIRED"
+  }
+ ],
+ "not_applied": true
+}

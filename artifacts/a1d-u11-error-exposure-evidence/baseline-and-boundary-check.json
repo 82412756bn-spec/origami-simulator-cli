@@ -1,0 +1,71 @@
+{
+ "phase": "A1D-U11/INITIAL_BASELINE",
+ "decision_id": "A1D-U11",
+ "original_open_entry": {
+  "decision_id": "A1D-U11",
+  "source_stage": "A1-D",
+  "decision_question": "Approve error.details/cause exposure and redaction policy (stack/path/secret)",
+  "owner_role": "SECURITY_OWNER",
+  "owner_identity": null,
+  "owner_identity_named": false,
+  "candidate_options": [
+   "DETAILS_ALLOWLIST_CAUSE_REDACTED",
+   "REMOVE_CAUSE_FROM_NORMALIZED_RESULT",
+   "INTERNAL_ONLY_CAUSE_REFERENCE"
+  ],
+  "engineering_option_selected": false,
+  "affected_scopes": [
+   "Error",
+   "Result"
+  ],
+  "dependency_ids": [
+   "A1D-U05"
+  ],
+  "status": "OPEN",
+  "approved": false,
+  "approval_evidence_ref": null,
+  "approval_evidence_present": false,
+  "open_reason": "No real owner identity or formal approval evidence supplied; decision remains OPEN.",
+  "allowed_to_freeze_while_open": [
+   "error/details sanitization principle"
+  ],
+  "forbidden_to_freeze_or_implement_while_open": [
+   "error sanitization field policy freeze"
+  ],
+  "required_formal_evidence": [
+   "authenticated owner/role identity",
+   "selected option/decision record",
+   "rationale/scope/effective contract version",
+   "approval reference/audit record",
+   "explicit schema/protocol/implementation scope (no implicit grant)"
+  ],
+  "blocks_freeze_boundaries": [
+   "FB-02"
+  ]
+ },
+ "original_formal_dependency_ids": [
+  "A1D-U05"
+ ],
+ "formal_dependency_only_u05": true,
+ "dependencies_status": {
+  "A1D-U05": {
+   "status": "OPEN",
+   "internal_conclusion": "DEFER",
+   "question": "Approve top-level transport_status/execution_status/operation_status fields vs meta placement and exact enum values"
+  },
+  "semantic_links_not_formal": [
+   "A1E-U01",
+   "A1E-U02",
+   "A1D-U07"
+  ]
+ },
+ "baseline_checks": {
+  "u11_status_open": true,
+  "u11_approved_false": true,
+  "u11_approval_evidence_absent": true,
+  "fb02_status": "BLOCKED_PENDING_OWNER_DECISION",
+  "m6_59_state": "External Handoff Pending",
+  "a1g_decision": "PARTIALLY_READY_WITH_OWNER_DECISIONS_OPEN"
+ },
+ "note": "U01/U02/U07 are semantic links via audit context, not formal dependency_ids for A1D-U11; dependency map untouched."
+}

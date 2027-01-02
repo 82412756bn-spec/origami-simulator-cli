@@ -1,0 +1,125 @@
+{
+ "phase": "M6-59-O/O6-catalog",
+ "total": 19,
+ "families": [
+  "conflict",
+  "geometry",
+  "eps"
+ ],
+ "cases": [
+  {
+   "id": "A1",
+   "family": "conflict",
+   "name": "generic premise invalid + FaceHealth invalid",
+   "expected": "quarantine"
+  },
+  {
+   "id": "A2",
+   "family": "conflict",
+   "name": "independent premise invalid + FaceHealth valid",
+   "expected": "reject"
+  },
+  {
+   "id": "A3",
+   "family": "conflict",
+   "name": "FaceHealth invalid + geometry exact positive",
+   "expected": "quarantine"
+  },
+  {
+   "id": "A4",
+   "family": "conflict",
+   "name": "FaceHealth invalid + geometry ambiguous",
+   "expected": "quarantine"
+  },
+  {
+   "id": "A5",
+   "family": "conflict",
+   "name": "geometry exact non-positive + FaceHealth valid",
+   "expected": "reject"
+  },
+  {
+   "id": "A6",
+   "family": "conflict",
+   "name": "geometry-derived + shared cause",
+   "expected": "quarantine"
+  },
+  {
+   "id": "A7",
+   "family": "conflict",
+   "name": "causal unknown + ambiguous",
+   "expected": "quarantine"
+  },
+  {
+   "id": "G1",
+   "family": "geometry",
+   "name": "proper-crossing / all exact",
+   "expected": "admit_candidate"
+  },
+  {
+   "id": "G2",
+   "family": "geometry",
+   "name": "strict-inside",
+   "expected": "review_required"
+  },
+  {
+   "id": "G3",
+   "family": "geometry",
+   "name": "boundary-touch",
+   "expected": "reject"
+  },
+  {
+   "id": "G4",
+   "family": "geometry",
+   "name": "endpoint-touch/premise invalid",
+   "expected": "reject"
+  },
+  {
+   "id": "G5",
+   "family": "geometry",
+   "name": "collinear-overlap/non-collinear ExE",
+   "expected": "reject"
+  },
+  {
+   "id": "G6",
+   "family": "geometry",
+   "name": "zero-area",
+   "expected": "quarantine"
+  },
+  {
+   "id": "G7",
+   "family": "geometry",
+   "name": "degenerate-contact independent",
+   "expected": "reject"
+  },
+  {
+   "id": "G8",
+   "family": "geometry",
+   "name": "disjoint",
+   "expected": "reject"
+  },
+  {
+   "id": "G9",
+   "family": "geometry",
+   "name": "ambiguous",
+   "expected": "review_required"
+  },
+  {
+   "id": "G10",
+   "family": "geometry",
+   "name": "sampling-estimate",
+   "expected": "review_required"
+  },
+  {
+   "id": "G11",
+   "family": "geometry",
+   "name": "unknown",
+   "expected": "review_required"
+  },
+  {
+   "id": "E1",
+   "family": "eps",
+   "name": "flat_crane eps-sensitive review",
+   "expected": "review_required"
+  }
+ ]
+}

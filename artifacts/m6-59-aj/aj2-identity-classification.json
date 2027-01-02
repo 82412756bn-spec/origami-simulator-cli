@@ -1,0 +1,69 @@
+{
+ "phase": "M6-59-AJ/AJ2",
+ "total_multi_token_clusters": 525,
+ "primary_class_semantics": {
+  "same_event_repeated_records": "multiple endpoint records resolve to the same original EV vertex id and exact coordinate",
+  "multiple_independent_events_coincident": "distinct original endpoint vertex ids and/or distinct single source-line-pair intersection events coincide at the exact same point",
+  "evidence_insufficient_to_distinguish": "multi-line-set intersection token, non-exact point spread, or unresolved original endpoint vertex mapping; cannot prove same nor distinct"
+ },
+ "classification_counts": {
+  "same_event_repeated_records": 289,
+  "evidence_insufficient_to_distinguish": 40,
+  "multiple_independent_events_coincident": 196
+ },
+ "composition_x_classification": {
+  "endpoint_only|same_event_repeated_records": 289,
+  "mixed|evidence_insufficient_to_distinguish": 23,
+  "mixed|multiple_independent_events_coincident": 191,
+  "intersection_only|evidence_insufficient_to_distinguish": 17,
+  "intersection_only|multiple_independent_events_coincident": 5
+ },
+ "examples": {
+  "same_event_repeated_records": {
+   "cluster": 1,
+   "finalP": 15,
+   "tokens": [
+    "E:0:0",
+    "E:1:0",
+    "E:28:0"
+   ],
+   "spread": 0,
+   "reason": "multiple endpoint tokens resolve to the same original EV vertex and exact coordinate",
+   "merge_eligibility": "identity_merge_candidate_proven_downstream_policy_unapproved"
+  },
+  "evidence_insufficient_to_distinguish": {
+   "cluster": 2,
+   "finalP": 1961,
+   "tokens": [
+    "E:0:1",
+    "E:191:0",
+    "E:192:1",
+    "E:197:0",
+    "E:198:1",
+    "E:26:1",
+    "E:30:1",
+    "E:31:1",
+    "E:33:1",
+    "E:35:1"
+   ],
+   "spread": 1.7618647230058973e-9,
+   "reason": "multi-line-set intersection token cannot identify a unique source line-pair event",
+   "merge_eligibility": "fail_closed_not_merge_eligible"
+  },
+  "multiple_independent_events_coincident": {
+   "cluster": 7,
+   "finalP": 11318,
+   "tokens": [
+    "E:5:1",
+    "E:69:1",
+    "E:6:1",
+    "I:69|6",
+    "I:6|5"
+   ],
+   "spread": 0,
+   "reason": "different source event identities (original vertex ids and/or distinct source line pairs) coincide at the exact same geometric point",
+   "merge_eligibility": "not_merge_eligible_topology_proof_required"
+  }
+ },
+ "conclusion": "Same-event repeated records are limited to endpoint-token clusters sharing one original EV vertex; most multi-source clusters are coincident independent source events or identity-insufficient cases; no blanket merge eligibility follows."
+}

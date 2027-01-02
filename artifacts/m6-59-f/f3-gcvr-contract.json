@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-F/F3",
+ "version": "gcvr-contract-v1",
+ "sets": {
+  "G": "GeometryRelation oracle: positive-area-overlap + proof exact (or ambiguous etc as evidence). G does not require cell support.",
+  "C": "Cell topological support/co-occurrence (CF/FC intersection, cell geometry); C is evidence/index, not geometry truth.",
+  "V": "Layer-order variable states: core_BF (G positive + FaceHealth valid + cell support valid) | V_topology_pending (G positive + health valid but no cell support) | quarantine_* (ambiguous/invalid/contact). V is not G, not G∩C; uses topology-support state.",
+  "R": "Constraint reference: allowed only to core_BF; references to V_topology_pending/quarantine are blocked and recorded; nonexistent pair is hard contract violation."
+ },
+ "state_taxonomy": [
+  "core_BF",
+  "V_topology_pending",
+  "quarantine_ambiguity",
+  "quarantine_health_invalid",
+  "not_variable"
+ ],
+ "rule_table": [
+  {
+   "case": "1 G positive + C covered",
+   "in_G": true,
+   "in_C": true,
+   "V_state": "core_BF",
+   "R_allowed": true,
+   "blocks_BT": false,
+   "diagnostic": "ok"
+  },
+  {
+   "case": "2 G positive + C uncovered",
+   "in_G": true,
+   "in_C": false,
+   "V_state": "V_topology_pending",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "topology_pending / cell coverage gap"
+  },
+  {
+   "case": "3 G ambiguous + C covered",
+   "in_G": true,
+   "in_C": true,
+   "V_state": "quarantine_ambiguous",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "ambiguous"
+  },
+  {
+   "case": "4 G disjoint + C co-occurrence",
+   "in_G": false,
+   "in_C": true,
+   "V_state": "not_variable",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "CF_pseudo_relation"
+  },
+  {
+   "case": "5 G degenerate-contact + C co-occurrence",
+   "in_G": false,
+   "in_C": true,
+   "V_state": "not_variable",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "degenerate_contact_not_variable"
+  },
+  {
+   "case": "6 G positive + FaceHealth invalid",
+   "in_G": true,
+   "in_C": "n/a",
+   "V_state": "quarantine_health_invalid",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "face_health_invalid"
+  },
+  {
+   "case": "7 G positive + health valid + no usable cell",
+   "in_G": true,
+   "in_C": false,
+   "V_state": "V_topology_pending",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "topology_pending"
+  },
+  {
+   "case": "8 R references normal V",
+   "in_G": true,
+   "in_C": true,
+   "V_state": "core_BF",
+   "R_allowed": true,
+   "blocks_BT": false,
+   "diagnostic": "ok"
+  },
+  {
+   "case": "9 R references quarantine V",
+   "in_G": "n/a",
+   "in_C": "n/a",
+   "V_state": "quarantine_*",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "quarantine_reference_blocked"
+  },
+  {
+   "case": "10 R references nonexistent V",
+   "in_G": false,
+   "in_C": false,
+   "V_state": "none",
+   "R_allowed": false,
+   "blocks_BT": true,
+   "diagnostic": "hard_contract_violation"
+  }
+ ],
+ "witness_sources": {
+  "1": "B1 e.g. 6ptHypar [132,264] / FTpoly7 [183,221]",
+  "2": "R4 34 no-cell exact positive pairs (e.g. Origami_flat_crane [0,24])",
+  "3": "FTpoly7 [221,285] threshold_sensitive / self-intersect sampling ambiguous",
+  "4": "Curved_shell14 51 BF pairs geometry ratio 0; R5 CF disjoint memberships",
+  "5": "miyamotoTower [71,112] degenerate-contact (cell694 co-occurrence)",
+  "6": "Moosers [28,312] (decomposed exact positive but FaceHealth self-intersecting)",
+  "7": "R4 class B gaps with health valid",
+  "8": "4 core BF pairs such as [132,264]",
+  "9": "miyamoto [71,112] or Moosers [28,312] quarantine",
+  "10": "any pair absent from BI/quarantine e.g. synthetic [999999,999998]"
+ },
+ "rationale_for_cell_support": "F1 shows 34 exact positive pairs have no cell support; setting V=G∩C would drop them (regression to under-coverage), setting V=G would let unsupported pairs into solver. Hence V keeps core_BF separate from V_topology_pending; R only accepts core_BF; topology support is an explicit state."
+}

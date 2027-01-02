@@ -1,0 +1,92 @@
+{
+ "phase": "M6-59-BT/BT5",
+ "total": 12,
+ "passed": 12,
+ "checks": [
+  {
+   "name": "V1 BT0 frozen baseline checks all",
+   "pass": true,
+   "detail": {
+    "bm_winner_none": true,
+    "bn_policy_absent": true,
+    "bo_requirements_missing9_partial3": true,
+    "bo_candidates7_none_approved": true,
+    "bo_readiness0": true,
+    "bl_boundary_closed_v1": true,
+    "bj_topology_unresolved": true,
+    "bs_independence_geometry_closed": true,
+    "bs_manifest49": true,
+    "bs_no_semantic_oracle": true,
+    "bp_no_winner_candidate": true,
+    "br_exact_x86": true
+   }
+  },
+  {
+   "name": "V2 policy decision package 11 decisions pending owner",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "V3 no candidate approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V4 oracle geometry layer ready but semantic oracle false",
+   "pass": true,
+   "detail": {
+    "geometry_fixture_layer_ready": true,
+    "policy_layer_ready": false,
+    "expected_label_layer_ready": false,
+    "topology_layer_ready": false,
+    "semantic_oracle_ready": false,
+    "production_gate_ready": false
+   }
+  },
+  {
+   "name": "V5 topology layer blocked",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V6 current infrastructure not semantic oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V7 policy gate open, oracle/production gates closed",
+   "pass": true,
+   "detail": {
+    "policy_owner_decision_gate": "OPEN_REQUIRES_OWNER_DECISION",
+    "semantic_oracle_construction_gate": "CLOSED_PENDING_POLICY_AND_LABELS",
+    "topology_equivalence_gate": "CLOSED_UNRESOLVED_V1",
+    "production_change_gate": "CLOSED_NO_PRODUCTION_FIX_APPROVED"
+   }
+  },
+  {
+   "name": "V8 evidence package ready for owner review not approval",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V9 no agent decides policy",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N1 behavioral fixture cannot be semantic oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N2 boundary closed does not establish topology",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "N3 C4/C5 hypothetical outputs not approved",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

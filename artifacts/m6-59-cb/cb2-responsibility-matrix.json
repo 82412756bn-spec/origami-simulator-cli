@@ -1,0 +1,921 @@
+{
+ "phase": "M6-59-CB/CB2",
+ "role_categories": [
+  "POLICY_OWNER",
+  "GOVERNANCE_OWNER",
+  "SECURITY_IDENTITY_TEAM",
+  "PLATFORM_INFRA_TEAM",
+  "ENGINEERING_TEAM",
+  "AUDIT_COMPLIANCE_ROLE",
+  "JOINT_RESPONSIBILITY"
+ ],
+ "responsibility_principles": [
+  "POLICY_OWNER owns D01–D11 policy semantics and rejection/authorization policy decisions",
+  "GOVERNANCE_OWNER owns governance contract approval and lifecycle rules; not automatically policy owner",
+  "SECURITY_IDENTITY_TEAM provides identity/signature/key/authorization infrastructure; does not decide policy semantics",
+  "PLATFORM_INFRA_TEAM provides durable storage/runtime/audit operations; does not approve policy",
+  "ENGINEERING_TEAM implements interfaces/evaluator/validators; cannot approve policy semantics or owner decisions",
+  "AUDIT_COMPLIANCE_ROLE verifies evidence/retention; viewing logs is not signature authenticity proof",
+  "JOINT_RESPONSIBILITY requires explicit organization approval and documented decision owner"
+ ],
+ "raci_matrix": [
+  {
+   "requirement_id": "RA-01",
+   "domain": "R-A",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RA-02",
+   "domain": "R-A",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RA-03",
+   "domain": "R-A",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RA-04",
+   "domain": "R-A",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RA-05",
+   "domain": "R-A",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RA-06",
+   "domain": "R-A",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RB-01",
+   "domain": "R-B",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RB-02",
+   "domain": "R-B",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RB-03",
+   "domain": "R-B",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RB-04",
+   "domain": "R-B",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RB-05",
+   "domain": "R-B",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER"
+   ],
+   "informed_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RC-01",
+   "domain": "R-C",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RC-02",
+   "domain": "R-C",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RC-03",
+   "domain": "R-C",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RC-04",
+   "domain": "R-C",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RC-05",
+   "domain": "R-C",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-01",
+   "domain": "R-D",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-02",
+   "domain": "R-D",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-03",
+   "domain": "R-D",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-04",
+   "domain": "R-D",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-05",
+   "domain": "R-D",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RD-06",
+   "domain": "R-D",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-01",
+   "domain": "R-E",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-02",
+   "domain": "R-E",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-03",
+   "domain": "R-E",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-04",
+   "domain": "R-E",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-05",
+   "domain": "R-E",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RE-06",
+   "domain": "R-E",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-01",
+   "domain": "R-F",
+   "responsible_roles": [
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "accountable_role": "SECURITY_IDENTITY_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-02",
+   "domain": "R-F",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-03",
+   "domain": "R-F",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-04",
+   "domain": "R-F",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-05",
+   "domain": "R-F",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RF-06",
+   "domain": "R-F",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "SECURITY_IDENTITY_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-01",
+   "domain": "R-G",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-02",
+   "domain": "R-G",
+   "responsible_roles": [
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-03",
+   "domain": "R-G",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-04",
+   "domain": "R-G",
+   "responsible_roles": [
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-05",
+   "domain": "R-G",
+   "responsible_roles": [
+    "GOVERNANCE_OWNER"
+   ],
+   "accountable_role": "GOVERNANCE_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "ENGINEERING_TEAM",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-06",
+   "domain": "R-G",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RG-07",
+   "domain": "R-G",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-01",
+   "domain": "R-H",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-02",
+   "domain": "R-H",
+   "responsible_roles": [
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "accountable_role": "PLATFORM_INFRA_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-03",
+   "domain": "R-H",
+   "responsible_roles": [
+    "POLICY_OWNER"
+   ],
+   "accountable_role": "POLICY_OWNER",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "GOVERNANCE_OWNER",
+    "ENGINEERING_TEAM",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-04",
+   "domain": "R-H",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-05",
+   "domain": "R-H",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  },
+  {
+   "requirement_id": "RH-06",
+   "domain": "R-H",
+   "responsible_roles": [
+    "ENGINEERING_TEAM"
+   ],
+   "accountable_role": "ENGINEERING_TEAM",
+   "consulted_roles": [
+    "AUDIT_COMPLIANCE_ROLE",
+    "POLICY_OWNER",
+    "GOVERNANCE_OWNER",
+    "PLATFORM_INFRA_TEAM"
+   ],
+   "informed_roles": [],
+   "notes": [
+    "role categories only; no named person or organization assigned",
+    "owner_role is accountable unless joint responsibility is explicitly approved"
+   ]
+  }
+ ],
+ "unresolved_organization_policy": [
+  "same-person multi-role combination policy must be approved by organization governance",
+  "no named individuals or vendors assigned in CB"
+ ]
+}

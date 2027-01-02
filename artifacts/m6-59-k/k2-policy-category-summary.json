@@ -1,0 +1,78 @@
+{
+ "phase": "M6-59-K/K2",
+ "unique_constraints": 94571,
+ "decisions": {
+  "reject": 62565,
+  "review_required": 29856,
+  "defer": 2150
+ },
+ "primary_semantic": {
+  "determinate_invalid_constraint_premise_or_structure": 59283,
+  "policy_undecided_strict_inside_or_review": 7259,
+  "evidence_insufficient_or_ambiguous": 22597,
+  "geometry_fact_false": 3282,
+  "facehealth_or_zero_area_disallowed": 2149,
+  "variable_not_admitted_topology_pending": 1
+ },
+ "by_source": {
+  "ExF": {
+   "decisions": {
+    "reject": 62053,
+    "review_required": 29165,
+    "defer": 1851
+   }
+  },
+  "ExE": {
+   "decisions": {
+    "reject": 512,
+    "review_required": 691,
+    "defer": 299
+   }
+  }
+ },
+ "source_type_decision": {
+  "ExF_type1": {
+   "reject": 57488,
+   "review_required": 17821,
+   "defer": 158
+  },
+  "ExF_type2": {
+   "reject": 4565,
+   "review_required": 11344,
+   "defer": 1693
+  },
+  "ExE_type0": {
+   "reject": 249,
+   "review_required": 439,
+   "defer": 125
+  },
+  "ExE_type1": {
+   "reject": 238,
+   "review_required": 203,
+   "defer": 129
+  },
+  "ExE_type2": {
+   "review_required": 49,
+   "reject": 25,
+   "defer": 45
+  }
+ },
+ "rule_counts": {
+  "K2-REJ-01": 59283,
+  "K2-REV-02": 7259,
+  "K2-REV-01": 22597,
+  "K2-REJ-02": 3282,
+  "K2-DEF-01": 2149,
+  "K2-DEF-02": 1
+ },
+ "note": "decision is policy adjudication (not production admission); admit_candidate=0 because no blocked constraint has sufficient evidence without unresolved prerequisite",
+ "matches_H3_unique": true,
+ "H3_primary_counts": {
+  "determinate_invalid_constraint_premise_or_structure": 59283,
+  "policy_undecided_strict_inside_or_review": 7259,
+  "evidence_insufficient_or_ambiguous": 22597,
+  "geometry_fact_false": 3282,
+  "facehealth_or_zero_area_disallowed": 2149,
+  "variable_not_admitted_topology_pending": 1
+ }
+}

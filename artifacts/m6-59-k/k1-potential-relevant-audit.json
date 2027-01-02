@@ -1,0 +1,60 @@
+{
+ "phase": "M6-59-K/K1",
+ "total_potentially_relevant": 16308,
+ "target": 16308,
+ "by_conclusion": {
+  "provably_irrelevant": 1082,
+  "semantics_unresolved": 15226
+ },
+ "by_case": {
+  "Popup_castlePopup.fold": {
+   "provably_irrelevant": 54,
+   "semantics_unresolved": 4754
+  },
+  "Popup_popupSimple.fold": {
+   "provably_irrelevant": 1028,
+   "semantics_unresolved": 10472
+  }
+ },
+ "conclusion_rules": {
+  "provably_irrelevant": "all blocked pairs have definitive non-positive exact relation (zero-area-face/degenerate-contact/disjoint/boundary-touch); no ambiguous pair; proof certificate stored",
+  "potentially_solution_relevant": "blocked pair could be valid variable under an unresolved policy",
+  "semantics_unresolved": "any blocked pair relation ambiguous/sampling-estimate/self-intersect or strict-inside semantics undecided",
+  "insufficient_evidence": "other / insufficient info"
+ },
+ "multiple_solution_context": {
+  "Popup_castlePopup": {
+   "uniqueness_proven": false,
+   "uniqueness_on_constrained_variables": false,
+   "solutions_per_component": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    5
+   ],
+   "exhaustive_within_lim": false,
+   "solution_count_lower_bound": 2560,
+   "unconstrained_vars": 2,
+   "lim": 5
+  },
+  "Popup_popupSimple": {
+   "uniqueness_proven": false,
+   "uniqueness_on_constrained_variables": false,
+   "solutions_per_component": [
+    1,
+    5
+   ],
+   "exhaustive_within_lim": false,
+   "solution_count_lower_bound": 5,
+   "unconstrained_vars": 0,
+   "lim": 5
+  }
+ },
+ "total_conclusion_lines": 16308,
+ "all_have_conclusion": true
+}

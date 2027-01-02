@@ -1,0 +1,171 @@
+{
+ "phase": "M6-59-AG/AG4",
+ "representative_candidates": {
+  "events": 86,
+  "current_survivor_rule": "existing AVL node on search path",
+  "candidates": {
+   "R1_current_path_survivor": {
+    "changed_vs_current": 0,
+    "deterministic_for_fixed_tree": true,
+    "permutation_invariant": false
+   },
+   "R2_min_coordinate_lex": {
+    "changed_vs_current": 42,
+    "deterministic": true,
+    "permutation_invariant": true,
+    "depends_on_vertex_id": false
+   },
+   "R3_min_vertex_id": {
+    "changed_vs_current": 24,
+    "deterministic": true,
+    "permutation_invariant": false,
+    "note": "vertex id is assigned by discovery/insertion order, so min_id can still be construction-order dependent unless ids are canonical provenance ids"
+   }
+  },
+  "downstream_impact": {
+   "changed_events_min_coord": 18,
+   "changed_events_min_id": 4,
+   "current_survivor_used_events": 33,
+   "changed_downstream_survivors": 2
+  }
+ },
+ "changed_downstream_examples": [
+  {
+   "seq": 1858,
+   "current_survivor": 50,
+   "current_coord": [
+    6916.17700156759,
+    9087.172829538036
+   ],
+   "alt_survivor": 682,
+   "alt_coord": [
+    6916.177001583965,
+    9087.172829505755
+   ]
+  },
+  {
+   "seq": 2054,
+   "current_survivor": 50,
+   "current_coord": [
+    6916.17700156759,
+    9087.172829538036
+   ],
+   "alt_survivor": 682,
+   "alt_coord": [
+    6916.177001583965,
+    9087.172829505755
+   ]
+  },
+  {
+   "seq": 2746,
+   "current_survivor": 50,
+   "current_coord": [
+    6916.17700156759,
+    9087.172829538036
+   ],
+   "alt_survivor": 682,
+   "alt_coord": [
+    6916.177001583965,
+    9087.172829505755
+   ]
+  },
+  {
+   "seq": 13203,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 13258,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 13980,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 14041,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 14111,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 14276,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  },
+  {
+   "seq": 16424,
+   "current_survivor": 62,
+   "current_coord": [
+    7320.273684847093,
+    9433.525953337581
+   ],
+   "alt_survivor": 7628,
+   "alt_coord": [
+    7320.273684847107,
+    9433.525953306045
+   ]
+  }
+ ],
+ "evaluation": {
+  "current": "survivor is path/insertion dependent; downstream coordinates differ by up to 3.598e-8",
+  "min_coordinate": "deterministic and permutation-invariant but may select non-endpoint/intersection arbitrarily without provenance priority",
+  "min_vertex_id": "not truly provenance-stable because vertex ids are construction-order assigned; min_id can still change with discovery order",
+  "provenance_priority_rule": "needed candidate: prioritize explicit original endpoint provenance, then canonical source edge id/interval, then coordinate/id fallback; requires provenance-aware representative contract"
+ },
+ "conclusion": "Representative selection is a separate decision from ordering and merge: current is path-dependent; coordinate/id alternatives change 42/24 of 86 events respectively and affect downstream exposed survivor events."
+}

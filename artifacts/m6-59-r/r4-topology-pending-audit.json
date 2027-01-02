@@ -1,0 +1,119 @@
+{
+ "phase": "M6-59-R/R4",
+ "topology_pending_records": 2,
+ "records": [
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|221,233,183",
+   "original_decision": "defer",
+   "original_labels": [
+    "required_pair_V_topology_pending:cell_support_absent"
+   ],
+   "pending_pairs": [
+    [
+     183,
+     233
+    ]
+   ],
+   "pending_reason": "cell_support_absent",
+   "other_required_pairs": [
+    {
+     "pair": [
+      221,
+      183
+     ],
+     "status": "core_BF",
+     "relation": "positive-area-overlap",
+     "proof": "exact",
+     "reason": null
+    }
+   ],
+   "certificate_id": "R4-CERT-183-233",
+   "missing_support_cause": "mapping_omission_in_FC",
+   "support_certificate_available": true,
+   "status_unchanged": true,
+   "production_pending_retained": true
+  },
+  {
+   "constraint_id": "Tessellations_FTpoly7.fold|ExF|1|286,233,183",
+   "original_decision": "defer",
+   "original_labels": [
+    "required_pair_V_topology_pending:cell_support_absent",
+    "required_pair_quarantine:degenerate-contact"
+   ],
+   "pending_pairs": [
+    [
+     183,
+     233
+    ]
+   ],
+   "pending_reason": "cell_support_absent",
+   "other_required_pairs": [
+    {
+     "pair": [
+      286,
+      183
+     ],
+     "status": "quarantine",
+     "relation": "degenerate-contact",
+     "proof": "exact",
+     "reason": "degenerate-contact"
+    }
+   ],
+   "certificate_id": "R4-CERT-183-233",
+   "missing_support_cause": "mapping_omission_in_FC",
+   "support_certificate_available": true,
+   "status_unchanged": true,
+   "production_pending_retained": true
+  }
+ ],
+ "pair_183_233_certificate": {
+  "certificate_id": "R4-CERT-183-233",
+  "pair": [
+   183,
+   233
+  ],
+  "file": "Tessellations_FTpoly7.fold",
+  "oracle_relation": {
+   "relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "intersection_area": 1.9249102212488651,
+   "ratio_to_min_area": 0.00032796667188826953,
+   "threshold_sensitive": false,
+   "health_a": "valid",
+   "health_b": "valid"
+  },
+  "geometry_intersection_area": 1.9249102212488651,
+  "pieces": 1,
+  "covered_cells": 28,
+  "covered_area": 1.9249102585017681,
+  "coverage_ratio": 1.00000001935306,
+  "all_cells_positive": true,
+  "cells_in_FC_183": 27,
+  "cells_in_FC_233": 0,
+  "cells_in_both": 0,
+  "cells_in_neither": 1,
+  "shared_FC": 0,
+  "BF_has_pair": false,
+  "BF_cell_has_pair": false,
+  "missing_support_cause": "mapping_omission_in_FC",
+  "support_certificate_status": "independent_support_certificate_available_read_only",
+  "production_status": "V_topology_pending",
+  "status_unchanged": true,
+  "production_pending_retained": true
+ },
+ "oracle_other_pairs": {
+  "286-183": {
+   "relation": "degenerate-contact",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "ratio": 0.000006990106592055351
+  },
+  "221-183": {
+   "relation": "positive-area-overlap",
+   "proof": "exact",
+   "method": "triangulation+clip",
+   "ratio": 0.00040012525974282505
+  }
+ }
+}

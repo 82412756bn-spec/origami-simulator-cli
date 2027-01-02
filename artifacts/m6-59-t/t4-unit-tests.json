@@ -1,0 +1,124 @@
+{
+ "phase": "M6-59-T/T4-unit",
+ "total": 14,
+ "passed": 14,
+ "tests": [
+  {
+   "name": "T4-U1 oracle candidate 170 relation match",
+   "pass": true,
+   "detail": 170
+  },
+  {
+   "name": "T4-U2 oracle candidate 170 method match",
+   "pass": true,
+   "detail": 170
+  },
+  {
+   "name": "T4-U3 oracle candidate has no FaceHealth input",
+   "pass": true,
+   "detail": "health_input=absent"
+  },
+  {
+   "name": "T4-U4 oracle candidate 0 fail-closed on 170",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "T4-U5 topology pair geometry-only exact positive",
+   "pass": true,
+   "detail": {
+    "relation": "positive-area-overlap",
+    "proof": "exact",
+    "method": "triangulation+clip",
+    "area": 1.9249102212488651,
+    "raw_intersection_area": 1.9249102212488651,
+    "ratio": 0.00032796667188826953,
+    "zero_area_snapped": false,
+    "triangles_a": 4,
+    "triangles_b": 4,
+    "health_input": "absent",
+    "dispatch_basis": {
+     "simple_a": true,
+     "simple_b": true,
+     "convex_a": false,
+     "convex_b": false,
+     "source": "raw_geometry_only"
+    },
+    "eps_context": {
+     "positiveRel": 0.0001,
+     "degenerateRel": 0.00001,
+     "boundaryEps": 0.001,
+     "zeroAreaTol": 1e-7
+    },
+    "fail_closed": false,
+    "fingerprint": "d1c0bce401963fc2"
+   }
+  },
+  {
+   "name": "T4-U6 non-simple raw geometry fails closed",
+   "pass": true,
+   "detail": "raw geometry triangulation failed (non-simple or unsupported polygon)"
+  },
+  {
+   "name": "T4-U7 CF candidate consistent faces parity violations 0",
+   "pass": true,
+   "detail": {
+    "edges": 22448,
+    "violating_edges": 0,
+    "violating_face_edges": 0
+   }
+  },
+  {
+   "name": "T4-U8 CF candidate conflict faces fail-closed count 8",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "T4-U9 CF candidate fixes all true omissions",
+   "pass": true,
+   "detail": {
+    "fixed": 149,
+    "total": 149
+   }
+  },
+  {
+   "name": "T4-U10 CF candidate introduces no new true omissions",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "T4-U11 R4 real overlap cells all fixed",
+   "pass": true,
+   "detail": {
+    "real": 20
+   }
+  },
+  {
+   "name": "T4-U12 production CF unchanged by prototype",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "T4-U13 CF candidate deterministic",
+   "pass": true,
+   "detail": {
+    "cf_hash": "9772c3268863141ba7d4dee346c04316539bcb105d3cd44024f17ee67956c3eb",
+    "repeat_hash": "9772c3268863141ba7d4dee346c04316539bcb105d3cd44024f17ee67956c3eb"
+   }
+  },
+  {
+   "name": "T4-U14 candidate FC reciprocal with candidate CF",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

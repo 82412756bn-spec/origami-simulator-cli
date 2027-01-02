@@ -1,0 +1,226 @@
+{
+ "phase": "M6-59-T/T2-parity",
+ "production": {
+  "edges": 22448,
+  "violating_edges": 110,
+  "violating_face_edges": 157
+ },
+ "candidate_consistent_faces": {
+  "edges": 22448,
+  "violating_edges": 0,
+  "violating_face_edges": 0
+ },
+ "candidate_kept_conflicts": {
+  "edges": 22448,
+  "violating_edges": 34,
+  "violating_face_edges": 38
+ },
+ "consistent_faces": 301,
+ "conflict_faces": 8,
+ "conflict_face_list": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "conflict_details": [
+  {
+   "face": 1,
+   "conflict_edges": 132,
+   "samples": [
+    {
+     "seg": 3455,
+     "u": 203,
+     "v": 3516,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 3455,
+     "u": 3516,
+     "v": 203,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 3533,
+     "u": 9634,
+     "v": 2574,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 45,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 17403,
+     "u": 8923,
+     "v": 5764,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 17403,
+     "u": 5764,
+     "v": 8923,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 46,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 17403,
+     "u": 8923,
+     "v": 5764,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 17403,
+     "u": 5764,
+     "v": 8923,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 48,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 22225,
+     "u": 1485,
+     "v": 9709,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 22225,
+     "u": 9709,
+     "v": 1485,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 58,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 22225,
+     "u": 1485,
+     "v": 9709,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 22225,
+     "u": 9709,
+     "v": 1485,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 61,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 17403,
+     "u": 8923,
+     "v": 5764,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 17403,
+     "u": 5764,
+     "v": 8923,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 64,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 17403,
+     "u": 8923,
+     "v": 5764,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 17403,
+     "u": 5764,
+     "v": 8923,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  },
+  {
+   "face": 104,
+   "conflict_edges": 2,
+   "samples": [
+    {
+     "seg": 22217,
+     "u": 6259,
+     "v": 10483,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    },
+    {
+     "seg": 22217,
+     "u": 10483,
+     "v": 6259,
+     "val_u": 0,
+     "val_v": 0,
+     "toggle": true
+    }
+   ],
+   "action": "fail_closed_keep_production_flag_unresolved"
+  }
+ ],
+ "fail_closed_action": "keep production membership for conflict faces, flag unresolved, never claim parity closure",
+ "candidate_violations_zero_on_consistent_faces": true
+}

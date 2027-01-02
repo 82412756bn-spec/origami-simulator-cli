@@ -1,0 +1,141 @@
+{
+ "phase": "M6-59-AY/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 86 source contexts, all intersection, x matches inserted",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U2 source line id counts 2/3",
+   "pass": true,
+   "detail": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "U3 primary BOTH_CONFORMANT 86",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 86
+   }
+  },
+  {
+   "name": "U4 survivor max line dist 3.2229e-9",
+   "pass": true,
+   "detail": 3.2229107789061895e-9
+  },
+  {
+   "name": "U5 z max line dist 4.7563e-9",
+   "pass": true,
+   "detail": 4.756309606799522e-9
+  },
+  {
+   "name": "U6 both line max << eps",
+   "pass": true,
+   "detail": {
+    "s": 0.10465462965554381,
+    "z": 0.1544472852567285
+   }
+  },
+  {
+   "name": "U7 secondary nearX counts BOTH65/SURV11/Z10/NEITHER0",
+   "pass": true,
+   "detail": {
+    "Z_ONLY": 10,
+    "SURVIVOR_ONLY": 11,
+    "BOTH": 65
+   }
+  },
+  {
+   "name": "U8 closer exact-x 47/39",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 line distance smaller 55/31",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 exact x max s/z",
+   "pass": true,
+   "detail": {
+    "s": 3.598172715660254e-8,
+    "z": 3.428762660064556e-8
+   }
+  },
+  {
+   "name": "U11 exact x > eps events s10 z11",
+   "pass": true,
+   "detail": {
+    "s": 10,
+    "z": 11
+   }
+  },
+  {
+   "name": "U12 AY4 no unique winner under primary",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 AY5 status no fix",
+   "pass": true,
+   "detail": "BOTH_CONFORMANT_86_OF_86_SOURCE_LINE_CONSTRAINT_NO_SURVIVOR_Z_WINNER_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U14 no corruption/fix claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U16 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 G-AX frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U18 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U19 all events line conformance within eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 no line gt eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 nearX no NEITHER",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U22 source line ids 2 or3 all",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

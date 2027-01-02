@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AY/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 all 86 BOTH_CONFORMANT primary",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 line distances both << eps",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 secondary exact-x split balanced",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 closer counts balanced 47/39",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 no primary winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 exact x matches inserted 86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no semantic winner claim",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 G-AX frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 source line counts recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 survivor max line distance smaller than z",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 near exact x classes 65+11+10=86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 line comparison counts 55+31=86",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no NEITHER nearX",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 all source line ids nonempty",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

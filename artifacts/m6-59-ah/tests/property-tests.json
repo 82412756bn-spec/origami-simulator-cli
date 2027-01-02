@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AH/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 endpoint token identity conditionally stable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 intersection token identity unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 multi-token clusters require merge proof",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 mixed clusters recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 spread>eps chain clusters recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 token set collisions recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 pairwise epsilon merge insufficiency recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 endpoint identity is candidate not approved production rule",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 intersection identity unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 cluster identity unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 production survivor distribution recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 production survivor path-dependent",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 candidate survivor rules deterministic but unapproved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 contract requires branch/occurrence identity for intersections",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 contract forbids production vertex id as stable identity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 G-AG frozen unchanged",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

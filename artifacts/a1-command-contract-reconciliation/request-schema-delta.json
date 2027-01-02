@@ -1,0 +1,241 @@
+{
+ "phase": "A1-D",
+ "schema_id": "https://origami-simulator-cli.local/contracts/a1-command-request.schema.json",
+ "original_schema_version": "1.0-draft",
+ "proposed_schema_version": "1.1-draft-candidate",
+ "status": "PROPOSED_DELTA_NOT_APPLIED_NOT_APPROVED",
+ "source_schema": "artifacts/a1-command-contract-design/a1-command-request-contract.schema.json",
+ "source_semantics": "artifacts/a1-command-contract-supplement/request-contract-semantics.md",
+ "summary": "Keep command/inputs/options shape; split serialized request metadata from server execution context and move cancellation out of JSON; per-command schema refs remain required for precise inputs/options normalization.",
+ "fields": [
+  {
+   "field": "contract_version",
+   "original": {
+    "const": "1.0-draft"
+   },
+   "semantics": "Version identifies contract; original 1.0-draft preserved",
+   "delta_action": "CHANGE_CANDIDATE",
+   "candidate": {
+    "const": "1.1-draft-candidate"
+   },
+   "compatibility": "1.0-draft remains readable; 1.1 candidate only opt-in/version-negotiated",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "command",
+   "original": {
+    "type": "string",
+    "enum_count": 49
+   },
+   "semantics": "Command identity remains CLI command name in 1.0; aliases remain identities",
+   "delta_action": "RETAIN",
+   "candidate": "unchanged enum 49",
+   "compatibility": "preserved",
+   "approval": "NOT_REQUIRED_FOR_RETAIN"
+  },
+  {
+   "field": "inputs",
+   "original": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": [
+     "file",
+     "files",
+     "fold",
+     "foldA",
+     "foldB",
+     "pattern"
+    ]
+   },
+   "semantics": "Positional resources/inline data; per-command schema required for precise mapping",
+   "delta_action": "RETAIN_TIGHTEN_PENDING",
+   "candidate": "keep object; resolve exact shape via per-command schema registry",
+   "compatibility": "existing fields retained",
+   "approval": "REQUIRED (per-command schema ownership)"
+  },
+  {
+   "field": "options",
+   "original": {
+    "type": "object",
+    "additionalProperties": true
+   },
+   "semantics": "Named behavior modifiers; canonical CLI long flag keys; per-command schema required",
+   "delta_action": "RETAIN_TIGHTEN_PENDING",
+   "candidate": "keep object; per-command option schema",
+   "compatibility": "existing options/aliases preserved",
+   "approval": "REQUIRED (normalization/alias precedence)"
+  },
+  {
+   "field": "context",
+   "original": {
+    "type": "object",
+    "required": [
+     "protocol",
+     "request_id"
+    ],
+    "properties": [
+     "protocol",
+     "request_id",
+     "cwd",
+     "temp_dir",
+     "timeout_ms",
+     "abort"
+    ],
+    "additionalProperties": false
+   },
+   "semantics": "A1-C separates request_metadata, execution_context, cancellation_handle; context is overloaded in 1.0",
+   "delta_action": "SPLIT_DEPRECATE_CANDIDATE",
+   "candidate": {
+    "request_metadata": {
+     "protocol": "required",
+     "request_id": "required"
+    },
+    "execution_context": {
+     "server_controlled": true,
+     "fields": [
+      "cwd?",
+      "temp_dir?",
+      "timeout_ms?",
+      "resource_limits?"
+     ]
+    },
+    "cancellation_handle": "NOT_IN_SERIALIZED_JSON"
+   },
+   "compatibility": "1.0 context retained as legacy adapter view during compatibility window; 1.1 must not silently reinterpret fields",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.protocol",
+   "original": {
+    "enum": [
+     "cli",
+     "rest",
+     "mcp",
+     "websocket",
+     "internal"
+    ]
+   },
+   "semantics": "Protocol metadata; safe serializable",
+   "delta_action": "MOVE_CANDIDATE_TO_REQUEST_METADATA",
+   "candidate": {
+    "request_metadata": {
+     "protocol": {
+      "required": true,
+      "enum": "same"
+     }
+    }
+   },
+   "compatibility": "adapter maps 1.0 -> request_metadata.protocol",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.request_id",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "Request metadata; safe serializable",
+   "delta_action": "MOVE_CANDIDATE_TO_REQUEST_METADATA",
+   "candidate": {
+    "request_metadata": {
+     "request_id": {
+      "required": true
+     }
+    }
+   },
+   "compatibility": "adapter maps 1.0 -> request_metadata.request_id",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.cwd",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "Server-controlled execution environment; remote clients must not choose arbitrary paths",
+   "delta_action": "MOVE_TO_SERVER_EXECUTION_CONTEXT_NOT_CLIENT_WIRE",
+   "candidate": {
+    "execution_context": {
+     "cwd": {
+      "server_controlled": true,
+      "client_settable": false
+     }
+    }
+   },
+   "compatibility": "1.0 cwd field must not be trusted for remote; CLI local may inherit caller cwd via server policy",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.temp_dir",
+   "original": {
+    "type": "string"
+   },
+   "semantics": "Server-controlled workspace/temp; no arbitrary remote path",
+   "delta_action": "MOVE_TO_SERVER_EXECUTION_CONTEXT_NOT_CLIENT_WIRE",
+   "candidate": {
+    "execution_context": {
+     "temp_dir": {
+      "server_controlled": true,
+      "client_settable": false
+     }
+    }
+   },
+   "compatibility": "1.0 temp_dir must not be accepted as trusted remote input",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.timeout_ms",
+   "original": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "semantics": "Server-enforced limit with policy maximum; client may request lower within cap (exact wire field unresolved)",
+   "delta_action": "MOVE_TO_EXECUTION_CONTEXT_POLICY",
+   "candidate": {
+    "execution_context": {
+     "timeout_ms": {
+      "server_controlled": true,
+      "cap_required": true
+     },
+     "requested_timeout_ms": {
+      "optional_candidate": true,
+      "open_question": "A1C-Q04"
+     }
+    }
+   },
+   "compatibility": "legacy timeout_ms preserved as input only if <= server cap; exact mapping unresolved",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "context.abort",
+   "original": {
+    "type": "object",
+    "description": "transport-level cancellation token/handle"
+   },
+   "semantics": "Cancellation is not ordinary JSON; protocol-layer/local cancellation injected out-of-band",
+   "delta_action": "REMOVE_FROM_SERIALIZED_SCHEMA_CANDIDATE",
+   "candidate": {
+    "cancellation_handle": "OUT_OF_BAND_ONLY",
+    "protocol_mapping": [
+     "CLI signal",
+     "REST disconnect/future token",
+     "MCP cancellation notification if supported",
+     "WS close frame",
+     "internal AbortSignal"
+    ]
+   },
+   "compatibility": "1.0 abort must not be serialized as business JSON in 1.1; legacy adapters may ignore/reject",
+   "approval": "REQUIRED"
+  },
+  {
+   "field": "schema_version_negotiation",
+   "original": "none",
+   "semantics": "1.1 additions need explicit version/negotiation; no silent upgrade",
+   "delta_action": "ADD_CANDIDATE",
+   "candidate": "request metadata/adapter header carries contract_version; unsupported version fails validation",
+   "compatibility": "1.0 and 1.1 compatibility adapter; no silent downgrade",
+   "approval": "REQUIRED"
+  }
+ ],
+ "field_count_original_context": 6,
+ "proposed_changes_count": 11,
+ "not_applied": true
+}

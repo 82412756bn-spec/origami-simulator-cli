@@ -1,0 +1,257 @@
+{
+ "phase": "M6-59-BD/BD4",
+ "final_P_identities_total": 8,
+ "identity_to_P_unique": 8,
+ "P_records": [
+  {
+   "component": 1,
+   "id": 62,
+   "final_P": 11182,
+   "phase": "line_endpoint",
+   "role_events": 15,
+   "incidence": {
+    "incident_SP_count": 2,
+    "incident_SE_line_ids": [
+     73,
+     74,
+     77,
+     78
+    ],
+    "incident_faces": [
+     1,
+     7,
+     48,
+     58
+    ],
+    "incident_face_count": 4,
+    "cells_via_FC_count": 3180
+   }
+  },
+  {
+   "component": 1,
+   "id": 7628,
+   "final_P": 11181,
+   "phase": "intersection",
+   "role_events": 22,
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_SE_line_ids": [
+     73,
+     77,
+     78
+    ],
+    "incident_faces": [
+     1,
+     7,
+     48,
+     58
+    ],
+    "incident_face_count": 4,
+    "cells_via_FC_count": 3180
+   }
+  },
+  {
+   "component": 3,
+   "id": 427,
+   "final_P": 6372,
+   "phase": "line_endpoint",
+   "role_events": 10,
+   "incidence": {
+    "incident_SP_count": 4,
+    "incident_SE_line_ids": [
+     670,
+     673,
+     782,
+     783
+    ],
+    "incident_faces": [
+     260,
+     275,
+     292,
+     296
+    ],
+    "incident_face_count": 4,
+    "cells_via_FC_count": 2552
+   }
+  },
+  {
+   "component": 4,
+   "id": 50,
+   "final_P": 8712,
+   "phase": "line_endpoint",
+   "role_events": 7,
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_SE_line_ids": [
+     56,
+     58,
+     60,
+     62,
+     153,
+     154,
+     159,
+     160
+    ],
+    "incident_faces": [
+     24,
+     27,
+     36,
+     40,
+     45,
+     46,
+     61,
+     64
+    ],
+    "incident_face_count": 8,
+    "cells_via_FC_count": 1228
+   }
+  },
+  {
+   "component": 4,
+   "id": 682,
+   "final_P": 8711,
+   "phase": "intersection",
+   "role_events": 7,
+   "incidence": {
+    "incident_SP_count": 7,
+    "incident_SE_line_ids": [
+     56,
+     58,
+     60,
+     62,
+     154,
+     160
+    ],
+    "incident_faces": [
+     24,
+     27,
+     36,
+     40,
+     45,
+     46,
+     61,
+     64
+    ],
+    "incident_face_count": 8,
+    "cells_via_FC_count": 1228
+   }
+  },
+  {
+   "component": 5,
+   "id": 602,
+   "final_P": 1959,
+   "phase": "intersection",
+   "role_events": 6,
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_SE_line_ids": [
+     26,
+     35
+    ],
+    "incident_faces": [
+     8,
+     47,
+     57
+    ],
+    "incident_face_count": 3,
+    "cells_via_FC_count": 550
+   }
+  },
+  {
+   "component": 6,
+   "id": 3836,
+   "final_P": 11308,
+   "phase": "intersection",
+   "role_events": 7,
+   "incidence": {
+    "incident_SP_count": 3,
+    "incident_SE_line_ids": [
+     2,
+     3
+    ],
+    "incident_faces": [
+     1,
+     7
+    ],
+    "incident_face_count": 2,
+    "cells_via_FC_count": 3166
+   }
+  },
+  {
+   "component": 9,
+   "id": 97,
+   "final_P": 11165,
+   "phase": "line_endpoint",
+   "role_events": 1,
+   "incidence": {
+    "incident_SP_count": 4,
+    "incident_SE_line_ids": [
+     135,
+     136,
+     246,
+     247
+    ],
+    "incident_faces": [
+     23,
+     35,
+     95,
+     110
+    ],
+    "incident_face_count": 4,
+    "cells_via_FC_count": 2385
+   }
+  }
+ ],
+ "components_with_P": [
+  {
+   "component": 1,
+   "p_count": 2,
+   "Ps": [
+    11182,
+    11181
+   ]
+  },
+  {
+   "component": 3,
+   "p_count": 1,
+   "Ps": [
+    6372
+   ]
+  },
+  {
+   "component": 4,
+   "p_count": 2,
+   "Ps": [
+    8712,
+    8711
+   ]
+  },
+  {
+   "component": 5,
+   "p_count": 1,
+   "Ps": [
+    1959
+   ]
+  },
+  {
+   "component": 6,
+   "p_count": 1,
+   "Ps": [
+    11308
+   ]
+  },
+  {
+   "component": 9,
+   "p_count": 1,
+   "Ps": [
+    11165
+   ]
+  }
+ ],
+ "components_without_P": [
+  2,
+  7,
+  8
+ ],
+ "reachability_notes": "P reachability is per identity exact-coordinate mapping; all 8 P are distinct, no P shared by multiple identities. P incidence counts are production SP/SE/face/cell-via-FC references, not proof of semantic correctness."
+}

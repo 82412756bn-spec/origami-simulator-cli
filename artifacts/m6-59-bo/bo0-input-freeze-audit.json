@@ -1,0 +1,24 @@
+{
+ "phase": "M6-59-BO/BO0",
+ "freeze_checks": {
+  "bn_policy_absent": true,
+  "bn_behavior_defined": true,
+  "bn_implicit_consumption": true,
+  "bm_winner_none": true,
+  "bl_boundary_closed": true,
+  "boundary_full_not_established": true
+ },
+ "inputs": {
+  "bn1_files": 13,
+  "bn3_other_candidates": 5,
+  "bm_decisions": 86,
+  "bm_winner_none": 86,
+  "bm_phase_pairs": {
+   "line_endpoint->intersection": 29,
+   "intersection->intersection": 53,
+   "intersection->line_endpoint": 4
+  },
+  "bm_boundary_available_events": 22,
+  "bm_boundary_missing_events": 64
+ }
+}

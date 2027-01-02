@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-P/P4-rule-reason",
+ "total": 94571,
+ "rule_family_changes": 0,
+ "reason_changes": 0,
+ "decision_changes": 0,
+ "basis": "canonicalization metadata-only; no rule/decision change; P1 unresolved"
+}

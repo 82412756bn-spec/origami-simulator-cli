@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-BD/BD1",
+ "population": "9 BC components / 22 identity nodes / 86 events",
+ "method": "Per component: compare creation source_lines, phase, creation_seq, role events; build provenance graph edge if source_lines intersect; classify coherence; map identities to final P and compute production incidence (SP/SE/faces/cells via FC).",
+ "definitions": {
+  "COHERENT_SHARED_SOURCE_LINES": "all node pairs in component share exactly same source_line set and phase",
+  "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE": "source-line provenance connected via partial overlap, but source sets/phases differ",
+  "MIXED_PROVENANCE_CLUSTERS": "component has >1 provenance cluster, at least one node cluster carries source overlap",
+  "GRAPH_ONLY_NO_SHARED_SOURCE": "provenance graph splits; nodes are connected only through event role pairs"
+ }
+}

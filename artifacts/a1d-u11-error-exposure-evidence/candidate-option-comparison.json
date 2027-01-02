@@ -1,0 +1,97 @@
+{
+ "phase": "A1D-U11-VERIFICATION",
+ "status": "READ_ONLY_OPTION_COMPARISON_NOT_SELECTED",
+ "note": "No option is selected/adopted; all remain evidence comparisons. A1D-U11 stays OPEN and SECURITY_OWNER formal approval is not produced.",
+ "options": [
+  {
+   "option": "DETAILS_ALLOWLIST_CAUSE_REDACTED",
+   "evidence_status": "DESIGN_ONLY",
+   "support_level": "PARTIAL_SOURCE_SUPPORT",
+   "supporting_evidence": [
+    "REST/MCP/CLI routinely pass error.message; a details allowlist could separate safe user-facing fields from internal context",
+    "No normalized CommandResult details/cause exists today, so allowlist would be a new boundary",
+    "Tests depend on error.message text but not on stack; allowlist could preserve messages while redacting stack/path"
+   ],
+   "counter_evidence": [
+    "No current structured error.details schema/allowlist exists; fold-batch/fold-analyzer details are data, not error contract",
+    "No cause field in source; no redaction implementation exists",
+    "DEFOX error object contains stack directly; layer-order --json would require redaction/wrapper",
+    "REST raw stderr propagation cannot be redacted by result-field allowlist alone without changing legacy flow"
+   ],
+   "unverified_assumptions": [
+    "That allowlist can be defined across 49 commands without losing needed diagnostics",
+    "That legacy clients do not depend on debug stack (no tests but potential)"
+   ],
+   "compatibility_risk": "MEDIUM: keeping message text/stderr preserves tests; changing/redacting stack/path may affect debug workflows but no test dependency found.",
+   "security_risk": "Allows residual path/secret risk if allowlist incomplete or raw stderr passed through; requires centralized enforcement.",
+   "missing_evidence": [
+    "field allowlist contract",
+    "redaction policy for stack/path/secret",
+    "legacy compatibility window",
+    "test coverage for redaction"
+   ]
+  },
+  {
+   "option": "REMOVE_CAUSE_FROM_NORMALIZED_RESULT",
+   "evidence_status": "DESIGN_ONLY",
+   "support_level": "NO_CURRENT_CONSUMER_EVIDENCE",
+   "supporting_evidence": [
+    "No normalized CommandResult/cause field exists in current source; removing cause from future normalized result has no current protocol break",
+    "Current legacy errors are strings/objects with stage/error/stack; no cause consumer found",
+    "Would reduce future normalized secret exposure surface"
+   ],
+   "counter_evidence": [
+    "No cause field exists to remove from current code; implementing requires new normalized contract",
+    "Internal diagnostic context might be needed (DEFOX stack currently in internal object and layer-order --json)",
+    "Removing cause from normalized result does not address current legacy stack/path exposure (CLI debug, layer-order JSON, REST raw stderr)"
+   ],
+   "unverified_assumptions": [
+    "Future normalized Result will even have cause; no design decision on cause semantics",
+    "No external normalized consumers exist to assess"
+   ],
+   "compatibility_risk": "LOW for current legacy protocols because no cause field; UNKNOWN for future normalized clients.",
+   "security_risk": "Low direct effect on current exposures; may leave legacy paths/raw stderr leak unchanged.",
+   "missing_evidence": [
+    "normalized schema existence/approval",
+    "consumer inventory for cause",
+    "decision whether internal cause reference is needed"
+   ]
+  },
+  {
+   "option": "INTERNAL_ONLY_CAUSE_REFERENCE",
+   "evidence_status": "UNVERIFIED",
+   "support_level": "REQUIRES_INFRASTRUCTURE",
+   "supporting_evidence": [
+    "MCP signals log deliberately stores metadata only (args_len) not values; serve log excludes body/query; internal metadata logging pattern exists",
+    "DEFOX error object already carries stack for locating errors, but no stable reference id",
+    "A stable internal error reference could separate user-facing message from internal diagnostic context"
+   ],
+   "counter_evidence": [
+    "No stable error reference/id generation found in source",
+    "No correlation between CLI stderr/REST response/MCP content and internal logs beyond timestamps/args_len",
+    "No access control/lifecycle/retention mechanism for cause records",
+    "Internal logs currently only metadata, not error details/stack; creating cause store needs new infrastructure"
+   ],
+   "unverified_assumptions": [
+    "That internal cause storage can be secured/accessed under policy",
+    "That reference can correlate across CLI/REST/MCP/WS without protocol changes"
+   ],
+   "compatibility_risk": "LOW if legacy fields unchanged; requires new internal store and mapping.",
+   "security_risk": "Could reduce public exposure if implemented, but without access control/retention may create new sensitive store; requires infrastructure.",
+   "missing_evidence": [
+    "error reference id schema",
+    "storage/lifecycle/access control",
+    "correlation with logs/protocols",
+    "security owner approval"
+   ]
+  }
+ ],
+ "summary": {
+  "option_a_evidence": "PARTIAL_SOURCE_SUPPORT; no current allowlist/cause schema; raw stderr bypass",
+  "option_b_evidence": "NO_CURRENT_CAUSE_CONSUMER; no current cause field; does not address legacy exposures",
+  "option_c_evidence": "NO_EXISTING_REFERENCE_INFRASTRUCTURE; requires new design",
+  "selected_option": null,
+  "recommendation": "DEFER",
+  "note": "Evidence supports sanitization principle but not any candidate selection; all options require formal security policy and compatibility decision."
+ }
+}

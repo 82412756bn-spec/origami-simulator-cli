@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-AP/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 AVL contract requires strict weak ordering",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 point_comp fails equivalence transitivity",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 point_comp fails strict order transitivity/cycle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 AVL path sensitivity synthetic inorder 3 outcomes",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 AVL path sensitivity actual 6 points",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 AVL path sensitivity actual 7 points 5 outcomes",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 production grouping is subset of permutations",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 alternative grouping changes membership",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 fixed order deterministic production match",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 historical P wrong not claimed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 per-decision topology impact not yet proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no production fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 equality/strict properties explicit",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-AO frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 deterministic permutation analysis",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

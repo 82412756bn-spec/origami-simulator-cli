@@ -1,0 +1,173 @@
+{
+ "phase": "M6-59-BK/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 BK0 input freeze checks all",
+   "pass": true,
+   "detail": {
+    "profiles_22": true,
+    "pairs_18": true,
+    "bi4_reproduced": true,
+    "bi6_conserved": true,
+    "bh0_present": true,
+    "bj7_unresolved": true
+   }
+  },
+  {
+   "name": "U2 BK2 two comparable pairs",
+   "pass": true,
+   "detail": [
+    1,
+    4
+   ]
+  },
+  {
+   "name": "U3 comp1 shared SP22225 / SE3 / SF4 / cells2",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U4 comp4 shared SP17403 / SE6 / SF8 / cells2",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U5 both pairs shared neighbor verts0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U6 both pairs full correspondence false, cycle iso false",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 cycle lengths comp1 2/3 comp4 3/7",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U8 shared SP positions comp1 0/1, comp4 1/0",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U9 wedge triples equal false all mapped cells",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 shared SF multiset equal on shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U11 shared SE line sources all from shared SP",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U12 missing-P pairs include comp3/comp9",
+   "pass": true,
+   "detail": 16
+  },
+  {
+   "name": "U13 BK5 partial true full false",
+   "pass": true,
+   "detail": {
+    "IDENTITY_DISCRIMINABILITY_ESTABLISHED": true,
+    "PARTIAL_CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_ESTABLISHED": true,
+    "FULL_CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_ESTABLISHED": false,
+    "TOPOLOGY_EQUIVALENCE_ESTABLISHED": false,
+    "SURVIVOR_Z_WINNER_ESTABLISHED": false
+   }
+  },
+  {
+   "name": "U14 negative tests all pass",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "U15 BK4 controls no two P signatures",
+   "pass": true,
+   "detail": [
+    {
+     "component": 2,
+     "p_signature_count": 0,
+     "ordered_boundary_comparison_available": false,
+     "status": "NOT_APPLICABLE_NO_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 5,
+     "p_signature_count": 1,
+     "ordered_boundary_comparison_available": false,
+     "status": "NOT_APPLICABLE_NO_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 6,
+     "p_signature_count": 1,
+     "ordered_boundary_comparison_available": false,
+     "status": "NOT_APPLICABLE_NO_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 7,
+     "p_signature_count": 0,
+     "ordered_boundary_comparison_available": false,
+     "status": "NOT_APPLICABLE_NO_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 8,
+     "p_signature_count": 0,
+     "ordered_boundary_comparison_available": false,
+     "status": "NOT_APPLICABLE_NO_TWO_P_SIGNATURES"
+    }
+   ]
+  },
+  {
+   "name": "U16 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U17 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 G-BJ frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U19 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U20 BK2 rows include all element types",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 BK5 approval no production fix",
+   "pass": true,
+   "detail": "CROSS_IDENTITY_BOUNDARY_CORRESPONDENCE_PARTIAL_SHARED_SP_EDGE_ONLY_COMP1_COMP4_FULL_NOT_ESTABLISHED_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U22 comp1/comp4 only partial no full",
+   "pass": true,
+   "detail": [
+    "PARTIAL_SHARED_SP_EDGE_AND_TWO_INCIDENT_CP_CELLS",
+    "PARTIAL_SHARED_SP_EDGE_AND_TWO_INCIDENT_CP_CELLS"
+   ]
+  }
+ ]
+}

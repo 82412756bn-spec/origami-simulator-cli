@@ -1,0 +1,150 @@
+{
+ "phase": "M6-59-Y/unit",
+ "total": 19,
+ "passed": 19,
+ "tests": [
+  {
+   "name": "Y-U1 replay P/SP/SE and eps match production",
+   "pass": true,
+   "detail": {
+    "P": true,
+    "SP": true,
+    "SE": true,
+    "eps": true
+   }
+  },
+  {
+   "name": "Y-U2 endpoint snap events complete",
+   "pass": true,
+   "detail": 1630
+  },
+  {
+   "name": "Y-U3 snap cluster identity complete",
+   "pass": true,
+   "detail": 11906
+  },
+  {
+   "name": "Y-U4 clipped intervals traceable for all SE leaves",
+   "pass": true,
+   "detail": {
+    "leavesWithInterval": 22560,
+    "totalLeaves": 22560
+   }
+  },
+  {
+   "name": "Y-U5 raw intersection provenance traceable",
+   "pass": true,
+   "detail": 22628
+  },
+  {
+   "name": "Y-U6 SP↔SE bidirectional map complete",
+   "pass": true,
+   "detail": {
+    "spSeComplete": true,
+    "seReverseComplete": true
+   }
+  },
+  {
+   "name": "Y-U7 SE→EF and SF union consistent",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "Y-U8 raw SE multiplicity differs from unique incidence",
+   "pass": true,
+   "detail": {
+    "B": 22517,
+    "D": 22290
+   }
+  },
+  {
+   "name": "Y-U9 different EF incidence retained in D",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "name": "Y-U10 parallel-edge parity detected (face 1 conflict)",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "Y-U11 3-edge cycle parity detected (face 45 conflict)",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "Y-U12 full BFS detection catches face 104 cycle",
+   "pass": true,
+   "detail": [
+    1,
+    45,
+    46,
+    48,
+    58,
+    61,
+    64,
+    104
+   ]
+  },
+  {
+   "name": "Y-U13 provenance loss fail-closed (no unsnapped reversibility claim)",
+   "pass": true,
+   "detail": "Candidate records every observed snap/clip/intersection decision, but unsnapped geometry is not claimed reversible; original pre-snap topology is represented only by recorded provenance."
+  },
+  {
+   "name": "Y-U14 deterministic fixed-eps replay",
+   "pass": true,
+   "detail": 3.0795682804611245e-8
+  },
+  {
+   "name": "Y-U15 aggregated/leaf views consistent",
+   "pass": true,
+   "detail": 22489
+  },
+  {
+   "name": "Y-U16 geometry/topology invariants unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "Y-U17 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8
+   }
+  },
+  {
+   "name": "Y-U18 144 V unresolved not auto-resolved",
+   "pass": true,
+   "detail": 144
+  },
+  {
+   "name": "Y-U19 G–X frozen hash unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  }
+ ]
+}

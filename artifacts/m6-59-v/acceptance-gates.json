@@ -1,0 +1,124 @@
+{
+ "phase": "M6-59-V",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusion": "AMBIGUOUS_MEMBERSHIP_AND_CONFLICT_ROOT_CAUSE_PARTIALLY_CLOSED",
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "102 added uncertain memberships adjudicated exactly once",
+   "pass": true,
+   "detail": {
+    "unresolved_add_invalid_face_boundary_supported": 21,
+    "unresolved_add_invalid_face_boundary_absent": 66,
+    "unresolved_add_partial_near_full_boundary_supported": 5,
+    "unresolved_add_partial_overlap_boundary_supported": 9,
+    "unresolved_add_partial_boundary_absent": 1
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "42 removed uncertain memberships adjudicated exactly once",
+   "pass": true,
+   "detail": {
+    "unresolved_remove_partial_near_zero_boundary_supported": 2,
+    "unresolved_remove_invalid_face_boundary_absent": 28,
+    "unresolved_remove_invalid_face_boundary_supported": 12
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "8 conflict cores traced to original segment/SF_map and root cause localized",
+   "pass": true,
+   "detail": [
+    {
+     "face": 1,
+     "root": "near_degenerate_micro_segment_parallel_boundary_conflict"
+    },
+    {
+     "face": 45,
+     "root": "near_degenerate_micro_segment_triangle_cycle_conflict"
+    },
+    {
+     "face": 46,
+     "root": "near_degenerate_micro_segment_triangle_cycle_conflict"
+    },
+    {
+     "face": 48,
+     "root": "near_degenerate_micro_segment_parallel_boundary_conflict"
+    },
+    {
+     "face": 58,
+     "root": "near_degenerate_micro_segment_parallel_boundary_conflict"
+    },
+    {
+     "face": 61,
+     "root": "near_degenerate_micro_segment_triangle_cycle_conflict"
+    },
+    {
+     "face": 64,
+     "root": "near_degenerate_micro_segment_triangle_cycle_conflict"
+    },
+    {
+     "face": 104,
+     "root": "near_degenerate_micro_segment_triangle_cycle_conflict"
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "301 consistent faces anchor credibility audited",
+   "pass": true,
+   "detail": {
+    "anchor_supported_by_independent_geometry": 233,
+    "anchor_not_geometry_adjudicable_invalid_face": 68
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "no anchor contradicted evidence",
+   "pass": true,
+   "detail": {
+    "anchor_supported_by_independent_geometry": 233,
+    "anchor_not_geometry_adjudicable_invalid_face": 68
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "144 unresolved membership identity registry unique, no duplicates/omissions",
+   "pass": true,
+   "detail": {
+    "total": 144,
+    "unique": 144
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "invalid face not automatically judged wrong mapping",
+   "pass": true,
+   "detail": "invalid face rows keep boundary/parity evidence and unresolved status"
+  },
+  {
+   "id": "G8",
+   "criterion": "partial overlap not automatically judged safe/supported",
+   "pass": true,
+   "detail": "partial rows remain unresolved"
+  },
+  {
+   "id": "G9",
+   "criterion": "G..U frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hash_changes": [],
+    "frozen_files": 380
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

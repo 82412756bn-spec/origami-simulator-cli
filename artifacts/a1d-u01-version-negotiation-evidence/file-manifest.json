@@ -1,0 +1,41 @@
+{
+ "directory": "artifacts/a1d-u01-version-negotiation-evidence/",
+ "files": [
+  {
+   "file": "a1d-u01-decision-evidence.json",
+   "sha256": "340883f21d4f5517e248f4b9fca33d751028744b5b19b5f2e92b130182a72767",
+   "bytes": 5159
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "7f5b8d8f91f7c3f1dfc763e1e6ba71974b74aa1138d6c3b0d1f56935967ad2ef",
+   "bytes": 703
+  },
+  {
+   "file": "build-a1d-u01.js",
+   "sha256": "648e77ca6cb1ebdf7edeed44f7991ccd83986fac2981c5c24fe0a76260bfe28f",
+   "bytes": 30234
+  },
+  {
+   "file": "unresolved-version-semantics.md",
+   "sha256": "27ea4ecd9a0f8a70b40f31d5a0084d201655ec6d5b904856568073b86df62fab",
+   "bytes": 3162
+  },
+  {
+   "file": "validation.json",
+   "sha256": "1e0ab660add302e2b2dc5c5c33b3981d31b5f323279a1f69f058d36d5e3907c2",
+   "bytes": 1508
+  },
+  {
+   "file": "version-compatibility-matrix.json",
+   "sha256": "3a84db4d7b5fd10dccb9d48c8b6afc1659f54724dbb29842166f6f82cff65b86",
+   "bytes": 11420
+  },
+  {
+   "file": "version-negotiation-evidence.md",
+   "sha256": "4521004e4a97004a6e67cad67689861fc18cf741b8d0a3d110fc7da53f457a3f",
+   "bytes": 6261
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

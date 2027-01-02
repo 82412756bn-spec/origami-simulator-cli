@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-BY/BY0",
+ "input_freeze": {
+  "bx_v21_validated": true,
+  "bx_v21_module_present": true,
+  "bu_ledger_empty": true,
+  "bu_gates_closed": true
+ },
+ "bx_gaps_documented": true,
+ "oracle_shares_v21_code": false
+}

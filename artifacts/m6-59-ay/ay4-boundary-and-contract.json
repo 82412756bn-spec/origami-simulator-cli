@@ -1,0 +1,18 @@
+{
+ "phase": "M6-59-AY/AY4",
+ "proven": [
+  "86/86 events mapped to source segment line IDs and exact intersection x; x matches inserted event coord",
+  "86/86 primary BOTH_CONFORMANT: survivor and z both within eps of all source lines (max 3.22e-9 / 4.76e-9 vs eps 3.08e-8)",
+  "exact-x secondary class mixed: BOTH 65, SURVIVOR_ONLY 11, Z_ONLY 10, NEITHER 0",
+  "closer-to-exact-x split 47 survivor / 39 z; line-distance smaller split 55 survivor / 31 z",
+  "no SURVIVOR_ONLY_CONFORMANT or Z_ONLY_CONFORMANT under primary source-line constraint"
+ ],
+ "not_proven": [
+  "which representative is semantically correct",
+  "whether exact-x proximity mix has semantic meaning beyond line incidence",
+  "canonical/topological identity or survivor policy",
+  "production fix"
+ ],
+ "boundary": "AY proves both survivor and z satisfy the original source-line geometric constraints for all 86 events; primary classification is BOTH_CONFORMANT. Exact-intersection proximity is split and not a winner criterion. No production output corruption or fix is claimed.",
+ "approval_status": "BOTH_CONFORMANT_86_OF_86_SOURCE_LINE_CONSTRAINT_NO_SURVIVOR_Z_WINNER_NO_PRODUCTION_FIX_APPROVED"
+}

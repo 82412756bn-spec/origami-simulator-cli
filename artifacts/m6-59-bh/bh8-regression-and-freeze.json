@@ -1,0 +1,51 @@
+{
+ "phase": "M6-59-BH/BH8",
+ "sf_duplicate_records": 12,
+ "cp_wedges": 29,
+ "crosswalk": {
+  "direct_sf": 12,
+  "only_indirect": 0,
+  "only_context": 0,
+  "unresolved": 0,
+  "pair_B": 48,
+  "pair_C": 22,
+  "pair_D": 15,
+  "pair_E": 263
+ },
+ "unresolved_components": [
+  1,
+  3,
+  4,
+  9
+ ],
+ "topology_equivalence": "TOPOLOGY_EQUIVALENCE_UNRESOLVED",
+ "approval_status": "SF_CP_DIRECT_STRUCTURAL_CROSSWALK_12_OF_12_SF_VIA_SHARED_SP_OCCURRENCE_IDS_ABSENT_TOPOLOGY_UNRESOLVED_NO_PRODUCTION_FIX_APPROVED",
+ "preserved_149": 149,
+ "r4_real_overlap": 20,
+ "r4_real_preserved": 20,
+ "r4_noise": 8,
+ "r4_noise_false_positive": 0,
+ "v_unresolved_identity_count": 144,
+ "v_unresolved_all_preserved": true,
+ "topology_pending_retained": 2,
+ "original_8_conflicts": 8,
+ "x_20_conflicts": 20,
+ "y_model_B_extra_4": 4,
+ "consistent_faces": 301,
+ "core_BF": 132437,
+ "pending": 72,
+ "quarantine": 68908,
+ "p3_total": 94571,
+ "p3_decision_counts": {
+  "reject": 12534,
+  "review_required": 9198,
+  "quarantine": 72837,
+  "defer": 2
+ },
+ "p3_decisions_unchanged": true,
+ "G_to_BG_hashes_unchanged": true,
+ "frozen_evidence_files_unchanged": true,
+ "v2_hash_unchanged": true,
+ "src_clean": true,
+ "no_production_changes": true
+}

@@ -1,0 +1,48 @@
+{
+ "phase": "A0",
+ "target_file": "docs/MODULE-MAP.md",
+ "applied": false,
+ "generated_for_review_only": true,
+ "suggestions": [
+  {
+   "id": "MM-01",
+   "change": "Update header baseline from v2.137.5 / 169 js / 44,166 lines to current package 2.181.0 / 175 js / 46,208 split-lines (or state date/commit explicitly)",
+   "reason": "current header is stale relative to repository"
+  },
+  {
+   "id": "MM-02",
+   "change": "Add layer map section: Input, Interface Adapter, Solver, Output with current directories and missing/empty directories called out",
+   "reason": "A0 ADR boundary requires explicit module ownership"
+  },
+  {
+   "id": "MM-03",
+   "change": "Document src/input and src/output as MISSING today; annotate current input/output files living under src/commands and src/utils",
+   "reason": "avoid readers assuming directories exist"
+  },
+  {
+   "id": "MM-04",
+   "change": "Document src/adapters as EMPTY and list actual adapters: CLI src/index.js, REST/WS src/api, MCP src/mcp, commands wrapper",
+   "reason": "protocol adapter boundary is currently implicit"
+  },
+  {
+   "id": "MM-05",
+   "change": "Add note that pipeline.js directly orchestrates solver and output modules; future adapter/service boundary is design-only in A0",
+   "reason": "identify coupling without changing code"
+  },
+  {
+   "id": "MM-06",
+   "change": "Update status prose: v2.137.5 header and typecheck-green claim are stale; record known TS2339 baseline failure separately",
+   "reason": "docs/STATUS P1 contradicts current typecheck observation"
+  },
+  {
+   "id": "MM-07",
+   "change": "Keep version/count values machine-checkable via docs:check; do not edit docs in A0 without explicit docs authorization",
+   "reason": "A0 is analysis/ADR only"
+  }
+ ],
+ "current_counts": {
+  "commands": 49,
+  "js_files": 175,
+  "js_lines": 46208
+ }
+}

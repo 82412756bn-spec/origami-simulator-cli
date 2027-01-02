@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-BC/BC1",
+ "population": "86 BB events with provenance registry",
+ "graph_model": {
+  "identity_nodes": "unique sweep creation node IDs (22)",
+  "event_edges": "each event connects its survivor identity and competing z identity (unordered pair); repeated pairs represent multiple events with same identity pair",
+  "final_P_link": "identity node -> final P index if exact coordinate key exists in final P",
+  "components": "connected components of identity graph using event edges"
+ },
+ "frozen_input": "artifacts/m6-59-bb/bb3-provenance-registry.jsonl"
+}

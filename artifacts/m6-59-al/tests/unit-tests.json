@@ -1,0 +1,165 @@
+{
+ "phase": "M6-59-AL/unit",
+ "total": 25,
+ "passed": 25,
+ "tests": [
+  {
+   "name": "U1 domains endpoint289 / events18 / excluded196+40",
+   "pass": true,
+   "detail": {
+    "e": 289,
+    "i": 18,
+    "c": 196,
+    "u": 40
+   }
+  },
+  {
+   "name": "U2 endpoint exact coord spread zero all",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U3 endpoint snapped equals raw all",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U4 endpoint unique EV vertices 289",
+   "pass": true,
+   "detail": 289
+  },
+  {
+   "name": "U5 endpoint finalP candidates 269",
+   "pass": true,
+   "detail": 269
+  },
+  {
+   "name": "U6 event clusters 50 / log",
+   "pass": true,
+   "detail": 50
+  },
+  {
+   "name": "U7 production finalP vertices 15",
+   "pass": true,
+   "detail": 15
+  },
+  {
+   "name": "U8 events multi production P 5",
+   "pass": true,
+   "detail": 5
+  },
+  {
+   "name": "U9 events zero production P / one recorded",
+   "pass": true,
+   "detail": {
+    "events": 18,
+    "total_clusters": 50,
+    "total_production_finalP_vertices": 15,
+    "events_with_zero_production_finalP": 9,
+    "events_with_one_production_finalP": 4,
+    "events_with_multiple_production_finalP": 5,
+    "min_all_selected_finalP_null": 10,
+    "min_all_changes_production_representation": 10,
+    "min_all_tie_ambiguous": 0,
+    "min_prod_tie_ambiguous": 0
+   }
+  },
+  {
+   "name": "U10 min-all selected finalP null 10",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "U11 min-all changes production rep 10",
+   "pass": true,
+   "detail": 10
+  },
+  {
+   "name": "U12 min-all tie ambiguous 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "U13 endpoint stability findings all true",
+   "pass": true,
+   "detail": {
+    "exact_coordinate_equality_all": true,
+    "snapped_coord_equals_endpoint_raw_all": true,
+    "unique_original_EV_vertices": 289,
+    "finalP_used": 269,
+    "survivor_rule": "original EV vertex identity + exact endpoint raw coordinate; all endpoint tokens in candidate cluster agree exactly",
+    "permutation_invariance": true,
+    "downstream_change_required": false
+   }
+  },
+  {
+   "name": "U14 5 events multi P affected SP/faces recorded",
+   "pass": true,
+   "detail": {
+    "sp": 36,
+    "faces": 27
+   }
+  },
+  {
+   "name": "U15 S1 current survivor rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 S2 endpoint rule proven only endpoint domain",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 S3 exact intersection not production approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 S4 min-distance cluster not approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U19 S5 preserve-all fail-closed reference",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 S6 provenance priority unresolved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 AL5 approval fail-closed",
+   "pass": true,
+   "detail": "SURVIVOR_SELECTION_PARTIALLY_PROVEN_FAIL_CLOSED"
+  },
+  {
+   "name": "U22 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U23 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U24 G-AK frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U25 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "phase": "M6-59-BZ/BZ0",
+ "input_freeze": {
+  "by_oracle_agreement": true,
+  "by_stage_status": true,
+  "bu_ledger_empty": true,
+  "bu_gates_closed": true
+ },
+ "oracle_contract_source": "BY independent replay oracle imported read-only",
+ "v21_contract_source": "BX governance-v21 prototype imported read-only"
+}

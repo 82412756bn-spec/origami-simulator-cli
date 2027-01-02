@@ -1,0 +1,40 @@
+{
+ "phase": "M6-59-S/S5-minimal",
+ "minimal_counterexamples": [
+  {
+   "id": "S5-M1",
+   "case_file": "Tessellations_FTpoly7.fold",
+   "cell": 7414,
+   "face": 233,
+   "cell_area": 0.38356950879096985,
+   "centroid": [
+    7231.746810423272,
+    9134.266508197878
+   ],
+   "centroid_inside_face_233": true,
+   "CF_7414_contains_233": false,
+   "FC_233_contains_7414": false,
+   "boundary_sf_contains_233": true,
+   "boundary_segment_example": null,
+   "diagnosis": "CF[7414] lacks 233 although boundary SF_map includes 233 and centroid is inside face 233; FC[233] therefore lacks cell 7414"
+  },
+  {
+   "id": "S5-M2",
+   "case_file": "Tessellations_FTpoly7.fold",
+   "cell": 7414,
+   "face": 183,
+   "control": true,
+   "centroid_inside_face_183": true,
+   "CF_7414_contains_183": true,
+   "FC_183_contains_7414": true,
+   "boundary_sf_contains_183": true,
+   "diagnosis": "control: CF/FC include face 183 for the same cell"
+  }
+ ],
+ "reproduction": [
+  "loadCase(\"Tessellations_FTpoly7.fold\") read-only via artifacts/m6-59-d/pipeline.js",
+  "inspect c.CF[7414] -> lacks 233; c.FC[233] lacks 7414",
+  "inspect cell 7414 boundary segment SF_map -> contains 233",
+  "inspect centroid inside c.facePoly[233] -> true"
+ ]
+}

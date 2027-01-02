@@ -1,0 +1,6 @@
+{"id":"S4-X1","input":"health.simple=false on valid raw polygon","effect":"source faceRelation method changes exact clip -> sampling-estimate","proves":"method dispatch health dependency prevents unconditional reject precedence"}
+{"id":"S4-X2","input":"degenerate-sliver FaceHealth pair","effect":"E-lib health-shortcut bypasses geometry; D3 oracle exact then downgraded","proves":"derived geometry cannot support independent reject"}
+{"id":"S4-X3","input":"zero-area shared label","effect":"FaceHealth root cause does not belong to exact pair faces","proves":"shared face is association not shared root cause"}
+{"id":"S4-X4","input":"delete FaceHealth (null)","effect":"source geometry-only fallback gives same exact relation 170/170","proves":"geometry-only path exists but is not current production dispatch"}
+{"id":"S4-X5","input":"eps_context class change","effect":"eps_sensitive flagged; no exact promotion","proves":"eps stability condition required"}
+{"id":"S4-X6","input":"topology pending + FaceHealth invalid (synthetic only)","effect":"defer/quarantine dual status, zero real samples","proves":"P1-A remains unresolved"}

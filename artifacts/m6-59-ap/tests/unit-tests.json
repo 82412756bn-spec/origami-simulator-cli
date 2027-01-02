@@ -1,0 +1,549 @@
+{
+ "phase": "M6-59-AP/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 AVL source uses comparator at 7 functions",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U2 AVL contract strict weak ordering required",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U3 point_comp equality nontransitive counterexample",
+   "pass": true,
+   "detail": {
+    "A": [
+     -7.698920701152813e-8,
+     -7.698920701152813e-8
+    ],
+    "B": [
+     -7.698920701152813e-8,
+     -4.619352420691688e-8
+    ],
+    "C": [
+     -7.698920701152813e-8,
+     -1.5397841402305626e-8
+    ],
+    "cmp_AB": 0,
+    "cmp_BC": 0,
+    "cmp_AC": -1,
+    "violated": true
+   }
+  },
+  {
+   "name": "U4 point_comp ordering cycle counterexample",
+   "pass": true,
+   "detail": {
+    "A": [
+     -7.698920701152813e-8,
+     -1.5397841402305626e-8
+    ],
+    "B": [
+     -1.5397841402305626e-8,
+     -4.619352420691688e-8
+    ],
+    "C": [
+     4.619352420691688e-8,
+     -7.698920701152813e-8
+    ],
+    "cmp_AB": -1,
+    "cmp_BC": -1,
+    "cmp_CA": -1,
+    "cycle": true,
+    "violated": true
+   }
+  },
+  {
+   "name": "U5 normalized eps1 witnesses both violated",
+   "pass": true,
+   "detail": {
+    "eps": 1,
+    "equality_nontransitive": {
+     "A": [
+      -2.5,
+      -2.5
+     ],
+     "B": [
+      -2.5,
+      -1.5
+     ],
+     "C": [
+      -2.5,
+      -0.5
+     ],
+     "cmp_AB": 0,
+     "cmp_BC": 0,
+     "cmp_AC": -1,
+     "violated": true
+    },
+    "ordering_cycle_nontransitive": {
+     "A": [
+      -2.5,
+      -0.5
+     ],
+     "B": [
+      -0.5,
+      -1.5
+     ],
+     "C": [
+      1.5,
+      -2.5
+     ],
+     "cmp_AB": -1,
+     "cmp_BC": -1,
+     "cmp_CA": -1,
+     "cycle": true,
+     "violated": true
+    }
+   }
+  },
+  {
+   "name": "U6 point_comp fails strict weak order",
+   "pass": true,
+   "detail": {
+    "irreflexivity": "passes: point_comp(x,x)=0 for identical point",
+    "antisymmetry": "passes on sampled pairs (sign symmetric)",
+    "transitivity_of_equivalence": "FAILS: A~B and B~C but A≁C",
+    "transitivity_of_less": "FAILS: A<B, B<C, C<A ordering cycle",
+    "strict_weak_order": "FAILS"
+   }
+  },
+  {
+   "name": "U7 antisymmetry sampled pass",
+   "pass": true,
+   "detail": {
+    "checked": 21,
+    "antisymmetry_violations": 0
+   }
+  },
+  {
+   "name": "U8 actual 6 inserted points",
+   "pass": true,
+   "detail": 6
+  },
+  {
+   "name": "U9 actual 7 raw event points",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U10 actual6 permutations 720 / distinct outcomes >1",
+   "pass": true,
+   "detail": {
+    "permutations": 720,
+    "distinct_outcome_count": 5,
+    "outcomes": [
+     {
+      "group_key": "e0,e1,e2|e3,e4,e5",
+      "count": 240,
+      "sample_order": [
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e0",
+        "e1",
+        "e2"
+       ],
+       [
+        "e3",
+        "e4",
+        "e5"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4,e5|e3",
+      "count": 120,
+      "sample_order": [
+       "e1",
+       "e0",
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e1",
+        "e0",
+        "e2",
+        "e4",
+        "e5"
+       ],
+       [
+        "e3"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4|e3,e5",
+      "count": 120,
+      "sample_order": [
+       "e2",
+       "e0",
+       "e1",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e2",
+        "e0",
+        "e1",
+        "e4"
+       ],
+       [
+        "e3",
+        "e5"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0|e1,e2,e3,e4,e5",
+      "count": 120,
+      "sample_order": [
+       "e4",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e5"
+      ],
+      "groups": [
+       [
+        "e4",
+        "e1",
+        "e2",
+        "e3",
+        "e5"
+       ],
+       [
+        "e0"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e2|e1,e3,e4,e5",
+      "count": 120,
+      "sample_order": [
+       "e5",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "groups": [
+       [
+        "e5",
+        "e1",
+        "e3",
+        "e4"
+       ],
+       [
+        "e0",
+        "e2"
+       ]
+      ],
+      "size": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "U11 actual7 permutations 5040 / distinct outcomes 5",
+   "pass": true,
+   "detail": {
+    "permutations": 5040,
+    "distinct_outcome_count": 5,
+    "outcomes": [
+     {
+      "group_key": "e0,e1,e2|e3,e4,e5,e6",
+      "count": 2160,
+      "sample_order": [
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "groups": [
+       [
+        "e0",
+        "e1",
+        "e2"
+       ],
+       [
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4,e5|e3,e6",
+      "count": 720,
+      "sample_order": [
+       "e1",
+       "e0",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "groups": [
+       [
+        "e1",
+        "e0",
+        "e2",
+        "e4",
+        "e5"
+       ],
+       [
+        "e3",
+        "e6"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e1,e2,e4|e3,e5,e6",
+      "count": 720,
+      "sample_order": [
+       "e2",
+       "e0",
+       "e1",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "groups": [
+       [
+        "e2",
+        "e0",
+        "e1",
+        "e4"
+       ],
+       [
+        "e3",
+        "e5",
+        "e6"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0|e1,e2,e3,e4,e5,e6",
+      "count": 720,
+      "sample_order": [
+       "e4",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e5",
+       "e6"
+      ],
+      "groups": [
+       [
+        "e4",
+        "e1",
+        "e2",
+        "e3",
+        "e5",
+        "e6"
+       ],
+       [
+        "e0"
+       ]
+      ],
+      "size": 2
+     },
+     {
+      "group_key": "e0,e2|e1,e3,e4,e5,e6",
+      "count": 720,
+      "sample_order": [
+       "e5",
+       "e0",
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e6"
+      ],
+      "groups": [
+       [
+        "e5",
+        "e1",
+        "e3",
+        "e4",
+        "e6"
+       ],
+       [
+        "e0",
+        "e2"
+       ]
+      ],
+      "size": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "U12 production order grouping e0,e1,e2|e3,e4,e5",
+   "pass": true,
+   "detail": "e0,e1,e2|e3,e4,e5"
+  },
+  {
+   "name": "U13 production grouping count recorded <720",
+   "pass": true,
+   "detail": 240
+  },
+  {
+   "name": "U14 alternative grouping differs",
+   "pass": true,
+   "detail": {
+    "group_key": "e0,e1,e2,e4,e5|e3",
+    "count": 120,
+    "sample_order": [
+     "e1",
+     "e0",
+     "e2",
+     "e3",
+     "e4",
+     "e5"
+    ],
+    "groups": [
+     [
+      "e1",
+      "e0",
+      "e2",
+      "e4",
+      "e5"
+     ],
+     [
+      "e3"
+     ]
+    ],
+    "size": 2
+   }
+  },
+  {
+   "name": "U15 fixed order replay matches production",
+   "pass": true,
+   "detail": {
+    "actual_sweep_Q_inserted_events": 6,
+    "actual_sweep_skipped_events": 1,
+    "production_insertion_grouping": [
+     [
+      "e0",
+      "e1",
+      "e2"
+     ],
+     [
+      "e3",
+      "e4",
+      "e5"
+     ]
+    ],
+    "production_group_key": "e0,e1,e2|e3,e4,e5",
+    "permutation_count": 720,
+    "distinct_permutation_outcomes": 5,
+    "production_grouping_occurrences": 240,
+    "alternative_grouping_sample": {
+     "group_key": "e0,e1,e2,e4,e5|e3",
+     "count": 120,
+     "sample_order": [
+      "e1",
+      "e0",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "groups": [
+      [
+       "e1",
+       "e0",
+       "e2",
+       "e4",
+       "e5"
+      ],
+      [
+       "e3"
+      ]
+     ],
+     "size": 2
+    },
+    "fixed_order_reproduces_production": true
+   }
+  },
+  {
+   "name": "U16 historical P wrong not proven",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 AP5 no production fix approved",
+   "pass": true,
+   "detail": "AVL_COMPARATOR_CONTRACT_VIOLATED_PATH_SENSITIVITY_PROVEN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U18 synthetic cycle inorder outcomes 3 across permutations",
+   "pass": true,
+   "detail": [
+    "C,A,B",
+    "A,B,C",
+    "B,C,A"
+   ]
+  },
+  {
+   "name": "U19 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AO frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "v21_gate_uses_state_from_entries": true,
+ "oracle_gate_pure_from_entries": true,
+ "repeated_gate_stable": true,
+ "ignores_out_of_band_properties": true,
+ "tampered_entries_closed": true,
+ "tampered_gate": {
+  "policyGate": "GATE_CLOSED_LEDGER_INVALID",
+  "oracleGate": "CLOSED",
+  "productionGate": "PRODUCTION_GATE_CLOSED",
+  "ledgerValid": false
+ },
+ "oracle_tamper_reason": "record_hash_mismatch",
+ "gate_inputs_enumerated": [
+  "active records",
+  "superseded states",
+  "reviewRequired/stale",
+  "missing decisions",
+  "conflict rules",
+  "evidence dependencies",
+  "oracle/production impact fields"
+ ],
+ "conclusion": "Gate state is derived from ledger entries/state only; out-of-band mutable properties do not affect it; tampering closes gate."
+}

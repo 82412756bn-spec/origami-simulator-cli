@@ -1,0 +1,156 @@
+{
+ "phase": "M6-59-AH/invariants",
+ "total": 20,
+ "passed": 20,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AG frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 521,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AH1 identity candidates evaluated",
+   "pass": true,
+   "detail": [
+    "I1_production_vertex_id",
+    "I2_snap_cluster_canonical_id",
+    "I3_raw_exact_coordinate_key",
+    "I4_endpoint_token_E_line_side",
+    "I5_intersection_token_I_left_right_lines",
+    "I6_cluster_token_set_identity"
+   ]
+  },
+  {
+   "name": "AH2 endpoint token collisions 0",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "AH2 intersection token cross-cluster collisions 19",
+   "pass": true,
+   "detail": 19
+  },
+  {
+   "name": "AH2 multi-token 525 / mixed 214 / spread>eps 14",
+   "pass": true,
+   "detail": {
+    "multi": 525,
+    "mixed": 214,
+    "spread": 14
+   }
+  },
+  {
+   "name": "AH3 merge evidence matrix explicit",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "AH4 production survivor endpoint483/intersection10850",
+   "pass": true,
+   "detail": {
+    "finalPClusters": 11333,
+    "productionSurvivorEndpoint": 483,
+    "productionSurvivorIntersection": 10850,
+    "productionSurvivorUnmatched": 0
+   }
+  },
+  {
+   "name": "AH4 candidate survivor impact recorded",
+   "pass": true,
+   "detail": {
+    "endpoint_first_token": {
+     "changed_finalP_clusters": 900,
+     "affected_unique_SP_segments": 3432,
+     "affected_unique_faces": 304
+    },
+    "min_token": {
+     "changed_finalP_clusters": 900,
+     "affected_unique_SP_segments": 3432,
+     "affected_unique_faces": 304
+    },
+    "min_coordinate": {
+     "changed_finalP_clusters": 1043,
+     "affected_unique_SP_segments": 3935,
+     "affected_unique_faces": 308
+    }
+   }
+  },
+  {
+   "name": "AH5 status partial/fail-closed and no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AH6 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "AH6 V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "23/23",
+    "property": "20/20"
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "phase": "M6-59-BW/BW2",
+ "lifecycle_rules": [
+  "first accepted record for decision_id must have supersedes=null",
+  "subsequent record for same decision_id must have new decision_version and supersedes == current ACTIVE record_hash",
+  "old ACTIVE record moves to SUPERSEDED in lifecycle state; ledger remains immutable append-only",
+  "dependent_decisions from old and new payloads become REVIEW_REQUIRED if currently active",
+  "re-approving a REVIEW_REQUIRED decision requires a new version superseding its active record; clears its review_required only after append",
+  "gate evaluator uses ACTIVE records only; superseded records remain audit history",
+  "oracle_impact BLOCKS_ORACLE closes oracle gate; production_gate_impact REQUIRES_PRODUCTION_REVIEW closes production gate",
+  "production gate never auto-opens from policy contract completion"
+ ],
+ "envelope_payload_separation": "prev_hash/record_hash/sequence_no/record_id/ledger_version are envelope fields; not duplicated in payload schema"
+}

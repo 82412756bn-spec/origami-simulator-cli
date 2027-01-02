@@ -1,0 +1,214 @@
+{
+ "phase": "M6-59-BJ/BJ5",
+ "unresolved_components": [
+  {
+   "component": 1,
+   "targets": {
+    "creation_identity_distinction": {
+     "status": "ESTABLISHED",
+     "supporting_evidence": "distinct creation id + creation_seq per identity/pair",
+     "missing_evidence": []
+    },
+    "source_provenance_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "shared source-line intersections observed; not all pairs share",
+     "missing_evidence": [
+      "complete source construction equivalence not established for all pairs"
+     ]
+    },
+    "structural_incidence_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "shared SP local adjacency observed; single-side evidence does not span component",
+     "missing_evidence": [
+      "cross-identity incidence mapping for all identities"
+     ]
+    },
+    "local_ordered_boundary_comparison": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "both-side P signatures available for at least one pair; cycles compared",
+     "missing_evidence": [
+      "all identities in component do not have P boundary signatures"
+     ]
+    },
+    "boundary_correspondence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no topology-preserving identity mapping across P signatures"
+     ]
+    },
+    "topology_equivalence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "complete topology-preserving correspondence not established"
+     ]
+    },
+    "survivor_z_winner": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no policy semantics / independent winner criterion"
+     ]
+    }
+   }
+  },
+  {
+   "component": 3,
+   "targets": {
+    "creation_identity_distinction": {
+     "status": "ESTABLISHED",
+     "supporting_evidence": "distinct creation id + creation_seq per identity/pair",
+     "missing_evidence": []
+    },
+    "source_provenance_relation": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": "no shared source line",
+     "missing_evidence": [
+      "no source-line relation"
+     ]
+    },
+    "structural_incidence_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "only single-side/no P incidence available",
+     "missing_evidence": [
+      "cross-identity incidence mapping for all identities"
+     ]
+    },
+    "local_ordered_boundary_comparison": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": "fewer than two P signatures",
+     "missing_evidence": [
+      "second-side P boundary signature missing"
+     ]
+    },
+    "boundary_correspondence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no topology-preserving identity mapping across P signatures"
+     ]
+    },
+    "topology_equivalence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "complete topology-preserving correspondence not established"
+     ]
+    },
+    "survivor_z_winner": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no policy semantics / independent winner criterion"
+     ]
+    }
+   }
+  },
+  {
+   "component": 4,
+   "targets": {
+    "creation_identity_distinction": {
+     "status": "ESTABLISHED",
+     "supporting_evidence": "distinct creation id + creation_seq per identity/pair",
+     "missing_evidence": []
+    },
+    "source_provenance_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "shared source-line intersections observed; not all pairs share",
+     "missing_evidence": [
+      "complete source construction equivalence not established for all pairs"
+     ]
+    },
+    "structural_incidence_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "shared SP local adjacency observed; single-side evidence does not span component",
+     "missing_evidence": [
+      "cross-identity incidence mapping for all identities"
+     ]
+    },
+    "local_ordered_boundary_comparison": {
+     "status": "ESTABLISHED",
+     "supporting_evidence": "both-side P signatures available for at least one pair; cycles compared",
+     "missing_evidence": [
+      "all identities in component do not have P boundary signatures"
+     ]
+    },
+    "boundary_correspondence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no topology-preserving identity mapping across P signatures"
+     ]
+    },
+    "topology_equivalence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "complete topology-preserving correspondence not established"
+     ]
+    },
+    "survivor_z_winner": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no policy semantics / independent winner criterion"
+     ]
+    }
+   }
+  },
+  {
+   "component": 9,
+   "targets": {
+    "creation_identity_distinction": {
+     "status": "ESTABLISHED",
+     "supporting_evidence": "distinct creation id + creation_seq per identity/pair",
+     "missing_evidence": []
+    },
+    "source_provenance_relation": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": "no shared source line",
+     "missing_evidence": [
+      "no source-line relation"
+     ]
+    },
+    "structural_incidence_relation": {
+     "status": "PARTIALLY_ESTABLISHED",
+     "supporting_evidence": "only single-side/no P incidence available",
+     "missing_evidence": [
+      "cross-identity incidence mapping for all identities"
+     ]
+    },
+    "local_ordered_boundary_comparison": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": "fewer than two P signatures",
+     "missing_evidence": [
+      "second-side P boundary signature missing"
+     ]
+    },
+    "boundary_correspondence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no topology-preserving identity mapping across P signatures"
+     ]
+    },
+    "topology_equivalence": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "complete topology-preserving correspondence not established"
+     ]
+    },
+    "survivor_z_winner": {
+     "status": "NOT_ESTABLISHED",
+     "supporting_evidence": [],
+     "missing_evidence": [
+      "no policy semantics / independent winner criterion"
+     ]
+    }
+   }
+  }
+ ],
+ "note": "Identity discriminability does not imply topology equivalence or winner determination."
+}

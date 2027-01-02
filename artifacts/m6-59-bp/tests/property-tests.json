@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BP/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 fixtures86 complete derivatives",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 boundary classes preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 persistent P11 / boundary22/64",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 candidate count7 no approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 C1 behavior only",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 C2/C3 require policy parameter",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 C4/C5 hypothetical non-approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 C6 ambiguous not winner",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 C7 unavailable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no winner/correct/approved fields",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 BP6 semantic oracle not ready",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 no production fix",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 validation negative checks pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 G-BO frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 BP5 conclusion no correctness oracle",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

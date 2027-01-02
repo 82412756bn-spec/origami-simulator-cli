@@ -1,0 +1,42 @@
+{
+ "phase": "M6-59-L/L7-coverage",
+ "total_k2_unique": 94571,
+ "shadow_decisions": {
+  "reject": 64714,
+  "review_required": 9198,
+  "quarantine": 20658,
+  "defer": 1
+ },
+ "selected_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 7259,
+  "PE-QUA-01": 20658,
+  "PE-REV-01": 1939,
+  "PE-REJ-02": 5431,
+  "PE-DEF-01": 1
+ },
+ "matched_rule_counts": {
+  "PE-REJ-01": 59283,
+  "PE-REV-02": 9953,
+  "PE-QUA-01": 72953,
+  "PE-REV-01": 70132,
+  "PE-REJ-02": 9218,
+  "PE-DEF-01": 2
+ },
+ "conflicts": 74543,
+ "fail_closed": 0,
+ "provenance_missing": 0,
+ "spec_gaps": 72953,
+ "decision_diff_count": 22807,
+ "decision_diff_by_reason": {
+  "K2_review_vs_K5_quarantine_facehealth_ambiguous_priority": 20658,
+  "K2_defer_vs_K5_rule_catalog_decision(quarantine/reject)": 2149
+ },
+ "replay_checksum": "0099cffb5a3bdf954f4b41c4ff45905bcd469ae30a95137645c03b209856e23c",
+ "traceability_rate": 1,
+ "unresolved_preservation": {
+  "semantics_unresolved_k1": 15226,
+  "provably_irrelevant_k1": 1082,
+  "k1_failures": 0
+ }
+}

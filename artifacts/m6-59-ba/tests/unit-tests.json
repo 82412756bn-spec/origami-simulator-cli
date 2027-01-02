@@ -1,0 +1,225 @@
+{
+ "phase": "M6-59-BA/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 conversion sha/revision recorded",
+   "pass": true,
+   "detail": {
+    "rev": "1b1dd328c7720790f50d4b4b08f946920e0d7dd6",
+    "sha": "aa005fa9ec0d8bd777b6405f7bb1d106276fb4ae432a8da8e35be8518ffc9085"
+   }
+  },
+  {
+   "name": "U2 line84 SL comment lines overlapping segment",
+   "pass": true,
+   "detail": "const SL = [[]];                        // lines overlapping segment"
+  },
+  {
+   "name": "U3 intersection block no finite segment membership check",
+   "pass": true,
+   "detail": false
+  },
+  {
+   "name": "U4 line188-189 support line intersection",
+   "pass": true,
+   "detail": {
+    "l188": "const x = line_intersect(V[vl], M.add(V[vl], M.mul(SU[l], SCALE)),",
+    "l189": "V[vr], M.add(V[vr], M.mul(SU[r], SCALE)));"
+   }
+  },
+  {
+   "name": "U5 line191-193 only point_comp/behind filters",
+   "pass": true,
+   "detail": {
+    "l191": "const c = point_comp(x, v);",
+    "l193": "if ((c < 0) && ((x[1] - v[1]) < eps)) { continue; } // x is behind p"
+   }
+  },
+  {
+   "name": "U6 endpoint propagation checks at line121/153",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U7 SL merge sites line143/174",
+   "pass": true,
+   "detail": {
+    "l143": "SL[s0].push(ll);",
+    "l174": "SL[sj].push(li);"
+   }
+  },
+  {
+   "name": "U8 multi-line events8 all [78]/[77,76]",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 6382,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 6954,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 7087,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 7786,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 7871,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 7924,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 7930,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    },
+    {
+     "seq": 8113,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "name": "U9 multi8 per-side BOTH all-line NEITHER",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U10 AZ per-side counts 53/11/22/0",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 53,
+    "NEITHER_CONFORMANT": 22,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U11 AZ all-line counts 45/11/30/0",
+   "pass": true,
+   "detail": {
+    "BOTH_CONFORMANT": 45,
+    "NEITHER_CONFORMANT": 30,
+    "SURVIVOR_ONLY_CONFORMANT": 11
+   }
+  },
+  {
+   "name": "U12 BA conclusion support-line semantics",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 left/right line ids not independent constraints",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U14 all-line strict overconstraint consequence recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U15 per-side union not production predicate",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 22 NEITHER not automatically violations",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 11 SURV_ONLY not survivor priority",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U18 no production fix",
+   "pass": true,
+   "detail": "PRODUCTION_SWEEP_SUPPORT_LINE_SEMANTICS_SL_BUNDLES_NOT_INDEPENDENT_CONSTRAINTS_FINITE_SEGMENT_NOT_EVENT_PREDICATE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "name": "U19 149/R4 noise preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U20 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U21 G-AZ frozen unchanged + src clean",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "src": "(clean)"
+   }
+  },
+  {
+   "name": "U22 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

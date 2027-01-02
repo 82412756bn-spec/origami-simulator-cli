@@ -1,0 +1,423 @@
+{
+ "phase": "M6-59-AE/AE1",
+ "formal_counterexample": {
+  "points": {
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    2.7716114524150127e-8,
+    0
+   ],
+   "C": [
+    5.5432229048300254e-8,
+    0
+   ]
+  },
+  "eps": 3.079568280461125e-8,
+  "point_comp_AB": 0,
+  "point_comp_BC": 0,
+  "point_comp_AC": -1,
+  "transitivity_violated": true
+ },
+ "avl_operational_audit": {
+  "source": "src/solver/defox/avl.js",
+  "comparator_usage": [
+   "#path",
+   "insert",
+   "remove",
+   "next/remove_next",
+   "#adj"
+  ],
+  "strict_weak_order_required_for_order_invariance": true,
+  "synthetic_order_sensitivity": {
+   "A": {
+    "id": "A",
+    "c": [
+     0,
+     0
+    ]
+   },
+   "B": {
+    "id": "B",
+    "c": [
+     2.7716114524150127e-8,
+     0
+    ]
+   },
+   "C": {
+    "id": "C",
+    "c": [
+     5.5432229048300254e-8,
+     0
+    ]
+   },
+   "cmp_AB": 0,
+   "cmp_BC": 0,
+   "cmp_AC": -1,
+   "order_A_B_C": {
+    "final_size": 2,
+    "final_items": [
+     "A",
+     "C"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": null,
+      "size": 2,
+      "iter": [
+       "A",
+       "C"
+      ]
+     }
+    ]
+   },
+   "order_B_A_C": {
+    "final_size": 1,
+    "final_items": [
+     "B"
+    ],
+    "steps": [
+     {
+      "insert": "B",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "A",
+      "merged_into": "B",
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": "B",
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     }
+    ]
+   },
+   "order_A_C_B": {
+    "final_size": 2,
+    "final_items": [
+     "A",
+     "C"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": null,
+      "size": 2,
+      "iter": [
+       "A",
+       "C"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 2,
+      "iter": [
+       "A",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "order_sensitivity_confirmed": true,
+  "note": "Production AVL returns comparator-equivalent node immediately; with non-transitive point_comp, insertion order changes merge/insert outcome (synthetic A,B,C gives tree size 2 vs 1)."
+ },
+ "actual_data_audit": {
+  "final_P_vertices": {
+   "point_count": 11333,
+   "pair_count": 0,
+   "non_transitive_triple_count": 0,
+   "samples": []
+  },
+  "raw_snap_candidate_points": {
+   "point_count": 18690,
+   "pair_count": 46318,
+   "non_transitive_triple_count": 75193,
+   "samples": [
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3225,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001585138,
+       9087.172829503153
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3226,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001586367,
+       9087.172829500696
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3227,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001586422,
+       9087.172829503297
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3228,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001588034,
+       9087.17282950057
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3229,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001587595,
+       9087.172829498237
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3230,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.17700158675,
+       9087.172829500427
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3231,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001586039,
+       9087.172829503566
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3221,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001583965,
+       9087.172829505755
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3222,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001584811,
+       9087.172829506024
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    },
+    {
+     "A": 283,
+     "B": 293,
+     "C": 3223,
+     "coords": [
+      [
+       6916.17700156759,
+       9087.172829538036
+      ],
+      [
+       6916.1770015806605,
+       9087.17282951286
+      ],
+      [
+       6916.177001584811,
+       9087.172829506024
+      ]
+     ],
+     "clusters": [
+      50,
+      50,
+      682
+     ]
+    }
+   ]
+  },
+  "final_P_non_transitive_exercised": false,
+  "raw_candidate_non_transitive_triples_present": true,
+  "note": "Final P vertices contain no epsilon-box pairs/triples (all distinct beyond eps box). Raw sweep candidates contain 46318 epsilon-box pairs and 75193 non-transitive triples; therefore non-transitivity is not purely theoretical, though production fixed input order remains deterministic and calibrated replay matches production."
+ },
+ "conclusion": "point_comp violates strict weak ordering; production AVL is insertion-order sensitive in synthetic non-transitive triple; actual raw candidates contain many non-transitive triples while final P vertices do not. No observed wrong production output in this case; risk requires explicit contract/tie-break or comparator fix before reuse."
+}

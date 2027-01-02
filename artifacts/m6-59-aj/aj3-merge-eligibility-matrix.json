@@ -1,0 +1,37 @@
+{
+ "phase": "M6-59-AJ/AJ3",
+ "merge_eligibility_counts": {
+  "identity_merge_candidate_proven_downstream_policy_unapproved": 289,
+  "fail_closed_not_merge_eligible": 40,
+  "not_merge_eligible_topology_proof_required": 196
+ },
+ "matrix": {
+  "same_event_repeated_records": {
+   "merge_eligibility": "identity_merge_candidate_proven_downstream_policy_unapproved",
+   "proven_condition": "all tokens endpoint, same original EV vertex id, exact coordinate equality, no unresolved endpoint vid",
+   "allowed_scope": "identity-layer equivalence only; production cluster merge still requires downstream SP/SE/SF/face/survivor policy approval",
+   "count": 289
+  },
+  "multiple_independent_events_coincident": {
+   "merge_eligibility": "not_merge_eligible_topology_proof_required",
+   "proven_condition": "distinct source event identities have exact coordinate equality; geometric coincidence only",
+   "missing_proof": [
+    "topological vertex/incidence equivalence",
+    "local face/cell incidence equivalence",
+    "boundary identity proof"
+   ],
+   "count": 196
+  },
+  "evidence_insufficient_to_distinguish": {
+   "merge_eligibility": "fail_closed_not_merge_eligible",
+   "proven_condition": "multi-line token or non-exact spread/unresolved vertex mapping",
+   "missing_proof": [
+    "unique line-pair event identity",
+    "exact geometric coincidence proof",
+    "provenance completeness"
+   ],
+   "count": 40
+  }
+ },
+ "conclusion": "Only endpoint same-original-vertex clusters can be called identity-merge candidates; coincident independent events need topology proof; insufficient evidence must fail-closed. No production cluster merge approved."
+}

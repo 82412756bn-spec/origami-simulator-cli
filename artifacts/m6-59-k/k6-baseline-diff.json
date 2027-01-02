@@ -1,0 +1,15 @@
+{
+ "phase": "M6-59-K/K6-baseline-diff",
+ "G_baseline": {
+  "core": 132437,
+  "pending": 72,
+  "quarantine": 68908
+ },
+ "recomputed": {
+  "core": 132437,
+  "pending": 72,
+  "quar": 68908
+ },
+ "G_H_I_J_hashes_unchanged": true,
+ "differences": []
+}

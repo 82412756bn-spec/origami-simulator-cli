@@ -1,0 +1,370 @@
+{
+ "phase": "M6-59-CC/CC5",
+ "interfaces": [
+  {
+   "interface_id": "IF-01",
+   "name": "governance decision payload",
+   "schema_version": "V2.1",
+   "status": "CURRENT_AUDIT_BASELINE_NOT_PRODUCTION_APPROVED",
+   "required_fields": [
+    "decision_id",
+    "requirement_id",
+    "selected_option_id",
+    "decision_status",
+    "owner",
+    "rationale",
+    "scope",
+    "policy_version",
+    "effective_date",
+    "exceptions",
+    "evidence_refs",
+    "reviewer",
+    "approval_reference",
+    "supersedes",
+    "dependent_decisions",
+    "candidate_impact",
+    "oracle_impact",
+    "production_gate_impact",
+    "decision_version",
+    "depends_on"
+   ],
+   "optional_fields": [
+    "decision (descriptive)"
+   ],
+   "canonicalization_rules": "deterministic sorted-key JSON canonicalization; no whitespace ambiguity",
+   "source_of_truth": "governance accepted ledger",
+   "validation_owner": "ENGINEERING_TEAM + GOVERNANCE_OWNER",
+   "trust_requirement": "integrity + authenticity + authorization",
+   "failure_behavior": "fail closed on schema/chain/owner/signature/authorization failure",
+   "compatibility_policy": "V2.1 frozen for audit; any V2.2/V3 change requires migration approval",
+   "migration_requirement": "none approved"
+  },
+  {
+   "interface_id": "IF-02",
+   "name": "ledger envelope",
+   "schema_version": "V2.1",
+   "status": "CURRENT_AUDIT_BASELINE_NOT_PRODUCTION_APPROVED",
+   "required_fields": [
+    "record_id",
+    "sequence_no",
+    "prev_hash",
+    "ledger_version",
+    "payload",
+    "record_hash"
+   ],
+   "optional_fields": [],
+   "canonicalization_rules": "envelope subset + payload canonicalized; record_hash binds both",
+   "source_of_truth": "append-only governance ledger",
+   "validation_owner": "ENGINEERING_TEAM",
+   "trust_requirement": "integrity; authenticity via external signature envelope",
+   "failure_behavior": "GATE_CLOSED_LEDGER_INVALID on mismatch",
+   "compatibility_policy": "backward compatible only via approved migration",
+   "migration_requirement": "none approved"
+  },
+  {
+   "interface_id": "IF-03",
+   "name": "signature envelope candidate",
+   "schema_version": "CANDIDATE_CC5-SIG-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "canonical_payload_hash",
+    "envelope_hash",
+    "signer_identity",
+    "key_identifier",
+    "signature_algorithm_identifier",
+    "signature_bytes_or_reference",
+    "signing_timestamp",
+    "key_lifecycle_metadata",
+    "ledger_domain_id"
+   ],
+   "optional_fields": [
+    "signature_metadata_note"
+   ],
+   "canonicalization_rules": "canonical payload + envelope + domain id",
+   "source_of_truth": "external signature service",
+   "validation_owner": "SECURITY_IDENTITY_TEAM + ENGINEERING_TEAM",
+   "trust_requirement": "signature valid does not equal source trusted",
+   "failure_behavior": "SIGNATURE_INVALID/UNAVAILABLE/KEY_REVOKED closes gate",
+   "compatibility_policy": "candidate only; algorithm migration unapproved",
+   "migration_requirement": "RD-05 pending"
+  },
+  {
+   "interface_id": "IF-04",
+   "name": "identity assertion",
+   "schema_version": "CANDIDATE_CC5-ID-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "principal_identity",
+    "principal_type",
+    "identity_issuer",
+    "identity_version",
+    "authentication_context",
+    "identity_verification_reference",
+    "revocation_status"
+   ],
+   "optional_fields": [],
+   "canonicalization_rules": "canonical JSON",
+   "source_of_truth": "external identity provider",
+   "validation_owner": "SECURITY_IDENTITY_TEAM",
+   "trust_requirement": "identity verified does not equal authorization",
+   "failure_behavior": "IDENTITY_UNVERIFIED closes gate",
+   "compatibility_policy": "provider-agnostic candidate",
+   "migration_requirement": "provider interface pending"
+  },
+  {
+   "interface_id": "IF-05",
+   "name": "authorization assertion",
+   "schema_version": "CANDIDATE_CC5-AUTHZ-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "principal",
+    "operation",
+    "resource",
+    "policy_version",
+    "authorization_evidence",
+    "evaluation_timestamp",
+    "result"
+   ],
+   "optional_fields": [
+    "reason"
+   ],
+   "canonicalization_rules": "canonical JSON; operation enum fixed",
+   "source_of_truth": "authorization registry",
+   "validation_owner": "SECURITY_IDENTITY_TEAM",
+   "trust_requirement": "authorization granted does not equal policy correctness",
+   "failure_behavior": "AUTHORIZATION_DENIED/UNVERIFIED closes gate",
+   "compatibility_policy": "candidate; role policy unapproved",
+   "migration_requirement": "RE-01/02/03 roles pending"
+  },
+  {
+   "interface_id": "IF-06",
+   "name": "rejected-decision record",
+   "schema_version": "CANDIDATE_CC5-REJ-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "rejection_record_id",
+    "decision_id",
+    "requirement_id",
+    "proposed_option_id",
+    "proposed_decision_status",
+    "submitted_by",
+    "submitted_at",
+    "rejected_at",
+    "rejection_reason",
+    "rejection_scope",
+    "evidence_refs",
+    "review_reference",
+    "source_record_hash",
+    "rejection_schema_version"
+   ],
+   "optional_fields": [
+    "source_record_hash nullable"
+   ],
+   "canonicalization_rules": "append-only rejected log hash chain; canonical JSON",
+   "source_of_truth": "independent R1 rejected log",
+   "validation_owner": "GOVERNANCE_OWNER + ENGINEERING_TEAM",
+   "trust_requirement": "rejected record authenticity/authority; never accepted decision",
+   "failure_behavior": "missing/corrupt rejected log reports history unavailable; gate policy pending",
+   "compatibility_policy": "candidate only; R1 not approved",
+   "migration_requirement": "RB-01/RB-02 pending"
+  },
+  {
+   "interface_id": "IF-07",
+   "name": "external import manifest",
+   "schema_version": "CANDIDATE_CC5-IMPORT-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "import_request_id",
+    "source_identity",
+    "source_reference",
+    "external_schema_version",
+    "root_context_hash",
+    "raw_artifact_hash",
+    "chain_result",
+    "source_trust_result",
+    "signature_result",
+    "authorization_result",
+    "disposition",
+    "lineage_refs"
+   ],
+   "optional_fields": [
+    "quarantine_reason"
+   ],
+   "canonicalization_rules": "manifest canonical JSON; raw artifact hash preserved",
+   "source_of_truth": "import harness + source registry",
+   "validation_owner": "ENGINEERING_TEAM + SECURITY_IDENTITY_TEAM",
+   "trust_requirement": "chain valid != source trusted != import accepted",
+   "failure_behavior": "quarantine/reject per disposition matrix; fail closed on missing trust",
+   "compatibility_policy": "candidate; real source trust policy pending",
+   "migration_requirement": "RF-01/RF-02/RF-04 pending"
+  },
+  {
+   "interface_id": "IF-08",
+   "name": "recovery journal",
+   "schema_version": "CANDIDATE_CC5-JOURNAL-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "journal_id",
+    "ledger_id",
+    "append_intent_hash",
+    "previous_commit_hash",
+    "new_commit_hash",
+    "state",
+    "timestamp_or_sequence",
+    "operator_role_ref"
+   ],
+   "optional_fields": [
+    "diagnostic_note"
+   ],
+   "canonicalization_rules": "append-only journal entries; hash chain",
+   "source_of_truth": "platform durable store",
+   "validation_owner": "PLATFORM_INFRA_TEAM + ENGINEERING_TEAM",
+   "trust_requirement": "recovery success != original history restoration",
+   "failure_behavior": "incomplete journal -> RECOVERY_REQUIRED/gate closed",
+   "compatibility_policy": "candidate; real crash testing pending",
+   "migration_requirement": "RG-02/RG-03 pending"
+  },
+  {
+   "interface_id": "IF-09",
+   "name": "replay snapshot",
+   "schema_version": "CANDIDATE_CC5-SNAPSHOT-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "snapshot_version",
+    "ledger_head_hash",
+    "active_records",
+    "superseded_records",
+    "stale_set",
+    "gate_version",
+    "created_from_sequence"
+   ],
+   "optional_fields": [
+    "cache_generation"
+   ],
+   "canonicalization_rules": "canonical deterministic map ordering",
+   "source_of_truth": "independent replay",
+   "validation_owner": "ENGINEERING_TEAM",
+   "trust_requirement": "replay success != history completeness",
+   "failure_behavior": "stale snapshot/cache closes gate",
+   "compatibility_policy": "candidate; versioned rebuild from immutable entries",
+   "migration_requirement": "RG-03 pending"
+  },
+  {
+   "interface_id": "IF-10",
+   "name": "gate input manifest",
+   "schema_version": "CANDIDATE_CC5-GATEINPUT-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "gate_id",
+    "evaluator_version",
+    "inventory_version",
+    "dependency_graph_version",
+    "work_packages_version",
+    "evidence_refs",
+    "owner_approval_refs",
+    "provider_status_refs",
+    "replay_snapshot_ref",
+    "integration_status",
+    "cache_generation",
+    "evaluation_timestamp"
+   ],
+   "optional_fields": [
+    "limitations"
+   ],
+   "canonicalization_rules": "canonical JSON manifest",
+   "source_of_truth": "readiness evaluator extension",
+   "validation_owner": "ENGINEERING_TEAM + AUDIT_COMPLIANCE_ROLE",
+   "trust_requirement": "mock/partial/fixture never satisfies real gate",
+   "failure_behavior": "any missing/stale/mock/revoked input closes gate",
+   "compatibility_policy": "candidate V2 extension; CB evaluator unchanged",
+   "migration_requirement": "CC8 extension approval pending"
+  },
+  {
+   "interface_id": "IF-11",
+   "name": "audit event",
+   "schema_version": "CANDIDATE_CC5-AUDIT-V0",
+   "status": "CANDIDATE_NOT_APPROVED",
+   "required_fields": [
+    "event_id",
+    "event_type",
+    "actor_role_ref",
+    "subject_ref",
+    "evidence_refs",
+    "gate_reason",
+    "schema_version",
+    "sequence_or_timestamp"
+   ],
+   "optional_fields": [
+    "monitoring_labels"
+   ],
+   "canonicalization_rules": "append-only audit record; hash/reference",
+   "source_of_truth": "audit log store",
+   "validation_owner": "AUDIT_COMPLIANCE_ROLE + PLATFORM_INFRA_TEAM",
+   "trust_requirement": "audit record existence does not prove signature authenticity",
+   "failure_behavior": "missing audit evidence blocks acceptance",
+   "compatibility_policy": "candidate; retention/immutability pending",
+   "migration_requirement": "RH-02/RH-05 pending"
+  }
+ ],
+ "compatibility_matrix": [
+  {
+   "surface": "governance V1/V2",
+   "current_status": "historical versions; not production-approved",
+   "compatibility": "V2.1 accepted as audit baseline only; V1/V2 not migrated without approval",
+   "migration_required": true,
+   "candidate": false
+  },
+  {
+   "surface": "governance V2.1",
+   "current_status": "CURRENT_AUDIT_BASELINE_NOT_PRODUCTION_APPROVED",
+   "compatibility": "current fixture baseline; V2.2/V3 requires migration contract",
+   "migration_required": false,
+   "candidate": false
+  },
+  {
+   "surface": "rejected log R1 candidate",
+   "current_status": "CANDIDATE_NOT_APPROVED",
+   "compatibility": "independent append-only; linkage optional via source_record_hash",
+   "migration_required": true,
+   "candidate": true
+  },
+  {
+   "surface": "external import manifest",
+   "current_status": "CANDIDATE_NOT_APPROVED",
+   "compatibility": "requires source trust/authorization policy before real use",
+   "migration_required": true,
+   "candidate": true
+  },
+  {
+   "surface": "signature envelope candidate",
+   "current_status": "CANDIDATE_NOT_APPROVED",
+   "compatibility": "v0 interface; algorithm/migration policy pending",
+   "migration_required": true,
+   "candidate": true
+  },
+  {
+   "surface": "replay snapshot candidate",
+   "current_status": "CANDIDATE_NOT_APPROVED",
+   "compatibility": "rebuildable from immutable ledger; cache stale closes gate",
+   "migration_required": true,
+   "candidate": true
+  },
+  {
+   "surface": "recovery journal candidate",
+   "current_status": "CANDIDATE_NOT_APPROVED",
+   "compatibility": "v0 journal; real crash/fsync acceptance pending",
+   "migration_required": true,
+   "candidate": true
+  }
+ ],
+ "no_candidate_treated_as_approved": true,
+ "boundaries_not_conflated": [
+  "payload integrity ≠ authenticity",
+  "authenticity ≠ authorization",
+  "authorization ≠ policy correctness",
+  "external chain validity ≠ source trust",
+  "replay success ≠ history completeness",
+  "recovery success ≠ original history restoration",
+  "mock provider success ≠ real infrastructure readiness"
+ ]
+}

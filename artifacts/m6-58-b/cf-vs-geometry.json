@@ -1,0 +1,1112 @@
+{
+ "phase": "M6-58-B",
+ "summary": {
+  "cells": 782,
+  "BF_EF_SP_SE_count": 1244,
+  "BF_CF_2_BF_count": 1245,
+  "BF_only_in_EF_SP_SE": [],
+  "BF_only_in_CF_2_BF": [
+   [
+    71,
+    112
+   ]
+  ],
+  "dual_segments_total": 1553,
+  "dual_violation_count": 14,
+  "cf_path_dependence_cells_diff": 213,
+  "cf_path_dependence_cells_compared": 782,
+  "exf_constraints_total": 2310,
+  "exf_missing_pair_refs": [
+   {
+    "edge": 138,
+    "EF": [
+     71,
+     113
+    ],
+    "f3": 112,
+    "cons": [
+     2,
+     [
+      71,
+      113,
+      112,
+      112
+     ]
+    ]
+   },
+   {
+    "edge": 227,
+    "EF": [
+     112,
+     46
+    ],
+    "f3": 71,
+    "cons": [
+     2,
+     [
+      112,
+      46,
+      71,
+      71
+     ]
+    ]
+   }
+  ]
+ },
+ "cell_694": {
+  "CF": [
+   2,
+   4,
+   11,
+   13,
+   25,
+   27,
+   47,
+   71,
+   112
+  ],
+  "CP_points": [
+   16,
+   40,
+   47,
+   48,
+   39
+  ],
+  "polygon": [
+   [
+    245.72277233870665,
+    247.69120901029262
+   ],
+   [
+    245.72235424362233,
+    257.4082089896411
+   ],
+   [
+    245.72228143413983,
+    259.1003832495535
+   ],
+   [
+    245.6945207757646,
+    259.1038439800565
+   ],
+   [
+    245.72214518596292,
+    257.4082089900538
+   ]
+  ],
+  "area": 0.024680759153852705,
+  "centroid": [
+   245.71681479563927,
+   256.14237084391954
+  ],
+  "centroid_in_71": false,
+  "centroid_in_112": true,
+  "centroid_in_113": true,
+  "cell_polygon_convex": false,
+  "area_inter_71": 0.0010157066353713162,
+  "area_inter_112": 0.024680759153852705,
+  "area_inter_113": 0,
+  "shared_cells_71_112": [
+   694
+  ],
+  "CF_735": [
+   2,
+   4,
+   11,
+   16,
+   25,
+   27,
+   47,
+   112,
+   127
+  ],
+  "CF_diff_735_694": [
+   13,
+   16,
+   71,
+   127
+  ],
+  "seg113_SF_map": [
+   16,
+   13
+  ],
+  "seg113_SE": [
+   105
+  ],
+  "seg113_SC": [
+   735,
+   694
+  ],
+  "seg113_SP": [
+   47,
+   48
+  ]
+ },
+ "dual_violations": [
+  {
+   "seg": 87,
+   "SP": [
+    35,
+    36
+   ],
+   "SE": [
+    225
+   ],
+   "SC": [
+    610,
+    683
+   ],
+   "CF_XOR_diff": [],
+   "SF_map": [
+    71,
+    127
+   ]
+  },
+  {
+   "seg": 88,
+   "SP": [
+    35,
+    46
+   ],
+   "SE": [
+    244
+   ],
+   "SC": [
+    292,
+    610
+   ],
+   "CF_XOR_diff": [
+    47,
+    51,
+    71,
+    127
+   ],
+   "SF_map": [
+    47,
+    51
+   ]
+  },
+  {
+   "seg": 89,
+   "SP": [
+    36,
+    37
+   ],
+   "SE": [
+    225
+   ],
+   "SC": [
+    598,
+    659
+   ],
+   "CF_XOR_diff": [],
+   "SF_map": [
+    71,
+    127
+   ]
+  },
+  {
+   "seg": 91,
+   "SP": [
+    37,
+    38
+   ],
+   "SE": [
+    225
+   ],
+   "SC": [
+    519,
+    278
+   ],
+   "CF_XOR_diff": [],
+   "SF_map": [
+    71,
+    127
+   ]
+  },
+  {
+   "seg": 93,
+   "SP": [
+    38,
+    40
+   ],
+   "SE": [
+    225
+   ],
+   "SC": [
+    388,
+    108
+   ],
+   "CF_XOR_diff": [],
+   "SF_map": [
+    71,
+    127
+   ]
+  },
+  {
+   "seg": 95,
+   "SP": [
+    39,
+    48
+   ],
+   "SE": [
+    251
+   ],
+   "SC": [
+    694,
+    534
+   ],
+   "CF_XOR_diff": [
+    71,
+    138
+   ],
+   "SF_map": [
+    127,
+    138
+   ]
+  },
+  {
+   "seg": 112,
+   "SP": [
+    46,
+    60
+   ],
+   "SE": [
+    158
+   ],
+   "SC": [
+    292,
+    464
+   ],
+   "CF_XOR_diff": [
+    71,
+    132
+   ],
+   "SF_map": [
+    127,
+    132
+   ]
+  },
+  {
+   "seg": 113,
+   "SP": [
+    47,
+    48
+   ],
+   "SE": [
+    105
+   ],
+   "SC": [
+    735,
+    694
+   ],
+   "CF_XOR_diff": [
+    13,
+    16,
+    71,
+    127
+   ],
+   "SF_map": [
+    13,
+    16
+   ]
+  },
+  {
+   "seg": 114,
+   "SP": [
+    47,
+    49
+   ],
+   "SE": [
+    227
+   ],
+   "SC": [
+    585,
+    735
+   ],
+   "CF_XOR_diff": [
+    46,
+    71,
+    112,
+    127
+   ],
+   "SF_map": [
+    46,
+    112
+   ]
+  },
+  {
+   "seg": 118,
+   "SP": [
+    49,
+    59
+   ],
+   "SE": [
+    227
+   ],
+   "SC": [
+    600,
+    742
+   ],
+   "CF_XOR_diff": [
+    46,
+    71,
+    112,
+    127
+   ],
+   "SF_map": [
+    46,
+    112
+   ]
+  },
+  {
+   "seg": 138,
+   "SP": [
+    58,
+    59
+   ],
+   "SE": [
+    228
+   ],
+   "SC": [
+    742,
+    329
+   ],
+   "CF_XOR_diff": [
+    47,
+    71,
+    112,
+    127
+   ],
+   "SF_map": [
+    47,
+    112
+   ]
+  },
+  {
+   "seg": 139,
+   "SP": [
+    58,
+    91
+   ],
+   "SE": [
+    251
+   ],
+   "SC": [
+    329,
+    422
+   ],
+   "CF_XOR_diff": [
+    71,
+    138
+   ],
+   "SF_map": [
+    127,
+    138
+   ]
+  },
+  {
+   "seg": 142,
+   "SP": [
+    60,
+    92
+   ],
+   "SE": [
+    158
+   ],
+   "SC": [
+    236,
+    329
+   ],
+   "CF_XOR_diff": [
+    71,
+    132
+   ],
+   "SF_map": [
+    127,
+    132
+   ]
+  },
+  {
+   "seg": 205,
+   "SP": [
+    91,
+    92
+   ],
+   "SE": [
+    21,
+    193
+   ],
+   "SC": [
+    329,
+    353
+   ],
+   "CF_XOR_diff": [
+    25,
+    35,
+    71,
+    127
+   ],
+   "SF_map": [
+    25,
+    35
+   ]
+  }
+ ],
+ "cf_path_dependence": {
+  "start_cell": 694,
+  "cells_diff": 213,
+  "CF_694_start0": [
+   2,
+   4,
+   11,
+   13,
+   25,
+   27,
+   47,
+   71,
+   112
+  ],
+  "CF_694_start694": [
+   2,
+   4,
+   11,
+   13,
+   25,
+   27,
+   47,
+   71,
+   112
+  ],
+  "CF_735_start0": [
+   2,
+   4,
+   11,
+   16,
+   25,
+   27,
+   47,
+   112,
+   127
+  ],
+  "CF_735_start694": [
+   2,
+   4,
+   11,
+   16,
+   25,
+   27,
+   47,
+   71,
+   112
+  ]
+ },
+ "exf_premise_checks": [
+  {
+   "edge": 138,
+   "EF": [
+    71,
+    113
+   ],
+   "f3": 112,
+   "constraint": [
+    2,
+    [
+     71,
+     113,
+     112,
+     112
+    ]
+   ],
+   "seg": 45,
+   "SP": [
+    16,
+    39
+   ],
+   "SC": [
+    694,
+    119
+   ],
+   "cells": [
+    694,
+    119
+   ],
+   "CF_shared_has_f3": true,
+   "segment_endpoints": [
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72214518596292,
+     257.4082089900538
+    ]
+   ],
+   "segment_endpoint_boundary_distance": [
+    0,
+    0.0002090576592140921
+   ],
+   "segment_midpoint_strictly_inside_f3": true,
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 1,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.01": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.1": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    }
+   },
+   "required_pairs": [
+    [
+     71,
+     112
+    ],
+    [
+     113,
+     112
+    ]
+   ],
+   "required_pairs_in_BI": [
+    {
+     "pair": [
+      71,
+      112
+     ],
+     "in_BI": false
+    },
+    {
+     "pair": [
+      113,
+      112
+     ],
+     "in_BI": true
+    }
+   ]
+  },
+  {
+   "edge": 227,
+   "EF": [
+    112,
+    46
+   ],
+   "f3": 71,
+   "constraint": [
+    2,
+    [
+     112,
+     46,
+     71,
+     71
+    ]
+   ],
+   "seg": 46,
+   "SP": [
+    16,
+    40
+   ],
+   "SC": [
+    108,
+    694
+   ],
+   "cells": [
+    108,
+    694
+   ],
+   "CF_shared_has_f3": true,
+   "segment_endpoints": [
+    [
+     245.72277233870665,
+     247.69120901029262
+    ],
+    [
+     245.72235424362233,
+     257.4082089896411
+    ]
+   ],
+   "segment_endpoint_boundary_distance": [
+    0,
+    5.684341886080802e-14
+   ],
+   "segment_midpoint_strictly_inside_f3": true,
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.01": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.1": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 6,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    }
+   },
+   "required_pairs": [
+    [
+     112,
+     71
+    ],
+    [
+     46,
+     71
+    ]
+   ],
+   "required_pairs_in_BI": [
+    {
+     "pair": [
+      112,
+      71
+     ],
+     "in_BI": false
+    },
+    {
+     "pair": [
+      46,
+      71
+     ],
+     "in_BI": true
+    }
+   ]
+  },
+  {
+   "edge": 227,
+   "EF": [
+    112,
+    46
+   ],
+   "f3": 71,
+   "constraint": [
+    2,
+    [
+     112,
+     46,
+     71,
+     71
+    ]
+   ],
+   "seg": 99,
+   "SP": [
+    40,
+    47
+   ],
+   "SC": [
+    388,
+    694
+   ],
+   "cells": [
+    388,
+    694
+   ],
+   "CF_shared_has_f3": true,
+   "segment_endpoints": [
+    [
+     245.72235424362233,
+     257.4082089896411
+    ],
+    [
+     245.72228143413983,
+     259.1003832495535
+    ]
+   ],
+   "segment_endpoint_boundary_distance": [
+    5.684341886080802e-14,
+    1.6921742597653522
+   ],
+   "segment_midpoint_strictly_inside_f3": false,
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 0,
+     "endpoint_touches": 2,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ],
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ]
+    },
+    "0.001": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ],
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ]
+    },
+    "0.01": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ],
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ]
+    },
+    "0.1": {
+     "raw_proper_crossings": 2,
+     "proper_crossings": 0,
+     "endpoint_touches": 4,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": [
+      [
+       245.72235424362233,
+       257.40820898964114
+      ],
+      [
+       245.72235424362233,
+       257.40820898964114
+      ]
+     ]
+    }
+   },
+   "required_pairs": [
+    [
+     112,
+     71
+    ],
+    [
+     46,
+     71
+    ]
+   ],
+   "required_pairs_in_BI": [
+    {
+     "pair": [
+      112,
+      71
+     ],
+     "in_BI": false
+    },
+    {
+     "pair": [
+      46,
+      71
+     ],
+     "in_BI": true
+    }
+   ]
+  },
+  {
+   "edge": 227,
+   "EF": [
+    112,
+    46
+   ],
+   "f3": 71,
+   "constraint": [
+    2,
+    [
+     112,
+     46,
+     71,
+     71
+    ]
+   ],
+   "seg": 114,
+   "SP": [
+    47,
+    49
+   ],
+   "SC": [
+    585,
+    735
+   ],
+   "cells": [
+    585,
+    735
+   ],
+   "CF_shared_has_f3": false,
+   "segment_endpoints": [
+    [
+     245.72228143413983,
+     259.1003832495535
+    ],
+    [
+     245.72227802107238,
+     259.1797067764093
+    ]
+   ],
+   "segment_endpoint_boundary_distance": [
+    1.6921742597653522,
+    1.7714977866142887
+   ],
+   "segment_midpoint_strictly_inside_f3": false,
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.01": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.1": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    }
+   },
+   "required_pairs": [
+    [
+     112,
+     71
+    ],
+    [
+     46,
+     71
+    ]
+   ],
+   "required_pairs_in_BI": [
+    {
+     "pair": [
+      112,
+      71
+     ],
+     "in_BI": false
+    },
+    {
+     "pair": [
+      46,
+      71
+     ],
+     "in_BI": true
+    }
+   ]
+  },
+  {
+   "edge": 227,
+   "EF": [
+    112,
+    46
+   ],
+   "f3": 71,
+   "constraint": [
+    2,
+    [
+     112,
+     46,
+     71,
+     71
+    ]
+   ],
+   "seg": 118,
+   "SP": [
+    49,
+    59
+   ],
+   "SC": [
+    600,
+    742
+   ],
+   "cells": [
+    600,
+    742
+   ],
+   "CF_shared_has_f3": false,
+   "segment_endpoints": [
+    [
+     245.72227802107238,
+     259.1797067764093
+    ],
+    [
+     245.7222755038868,
+     259.23820899960396
+    ]
+   ],
+   "segment_endpoint_boundary_distance": [
+    1.7714977866142887,
+    1.8300000098038098
+   ],
+   "segment_midpoint_strictly_inside_f3": false,
+   "boundary_classification_by_eps": {
+    "0.0001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.001": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.01": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    },
+    "0.1": {
+     "raw_proper_crossings": 0,
+     "proper_crossings": 0,
+     "endpoint_touches": 0,
+     "collinear_overlaps": 0,
+     "collinear_overlap_max_len": 0,
+     "strict_vertices_A_in_B": 0,
+     "strict_vertices_B_in_A": 0,
+     "raw_proper_crossing_points": []
+    }
+   },
+   "required_pairs": [
+    [
+     112,
+     71
+    ],
+    [
+     46,
+     71
+    ]
+   ],
+   "required_pairs_in_BI": [
+    {
+     "pair": [
+      112,
+      71
+     ],
+     "in_BI": false
+    },
+    {
+     "pair": [
+      46,
+      71
+     ],
+     "in_BI": true
+    }
+   ]
+  }
+ ]
+}

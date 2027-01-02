@@ -1,0 +1,14 @@
+{
+ "phase": "M6-59-P/P4-proof-unresolved",
+ "total": 94571,
+ "proof_canonical_equal": 20763,
+ "proof_canonical_changes": 73808,
+ "unresolved_canonical_equal": 24439,
+ "unresolved_canonical_changes": 70132,
+ "canonical_diff_category": {
+  "equivalent": 20763,
+  "proof_and_unresolved_diff": 70132,
+  "proof_diff": 3676
+ },
+ "note": "canonical metadata differences retained; no semantic decisions changed"
+}

@@ -1,0 +1,30 @@
+{
+ "phase": "M6-59-Q/Q2",
+ "contract_version": "q2-policy-action-v1",
+ "layer": "Policy Action",
+ "allowed_values": [
+  "reject",
+  "quarantine",
+  "review_required",
+  "defer",
+  "admit_candidate"
+ ],
+ "required_fields": [
+  "action",
+  "rule_family",
+  "reason",
+  "precedence_status",
+  "primary_action",
+  "secondary_action",
+  "dual_status",
+  "conflict_evidence",
+  "conditions",
+  "unresolved_semantics"
+ ],
+ "invariants": [
+  "policy action never overwrites underlying evidence layers",
+  "unapproved precedence cannot force a fixed priority",
+  "admit_candidate is candidate-only",
+  "unknown/missing evidence fails closed to review_required"
+ ]
+}

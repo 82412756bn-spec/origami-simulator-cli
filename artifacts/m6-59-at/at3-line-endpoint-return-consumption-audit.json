@@ -1,0 +1,23 @@
+{
+ "phase": "M6-59-AT/AT3",
+ "stream": "line-endpoint qInsert return-ID consumption audit",
+ "source_lines": "src/solver/defox/conversion.js:59-75",
+ "return_usage": "const j=Q.insert(vn); if (j==undefined) return vn; V.pop(); VL.pop(); return j; returned vi/vj stored in LV and used in M.sub(V[vj],V[vi]), LU/LA/LD, VL[vi].push(li). Unlike conversion.js:196, line-endpoint return ID is consumed.",
+ "line_endpoint_inserts": 1630,
+ "line_endpoint_merges": 1127,
+ "line_endpoint_new_vertices": 503,
+ "non_transitive_merge_events_in_line_endpoint_phase": 0,
+ "events_with_alternative_equivalent_active_node": 0,
+ "alternative_equivalent_nodes_total": 0,
+ "alternative_construction_order_audit": {
+  "events_tested": 1127,
+  "valid_events": 1127,
+  "events_changed_target": 0,
+  "events_new_vertex": 0,
+  "events_same": 1127,
+  "result_counts": {
+   "same_survivor": 7889
+  }
+ },
+ "conclusion": "Line-endpoint return ID is stored and used, unlike intersection callsite. In fixed production line-endpoint phase, 1127/1630 inserts return existing nodes, but 0 have any alternative active point_comp-equivalent node. Across 1127 events × 7 alternative construction orders = 7889 qualified exact-active-set trees, all returned the same survivor (0 target change, 0 NEW_VERTEX). No line-endpoint sensitivity observed under tested orders."
+}

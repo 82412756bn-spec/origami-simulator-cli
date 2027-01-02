@@ -1,0 +1,141 @@
+{
+ "phase": "M6-59-Z",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "PARITY_CONSTRAINT_CONTRACT_PARTIALLY_ESTABLISHED",
+  "PARITY_CONSTRAINT_EQUIVALENCE_VERIFIED_WITH_LIMITATIONS",
+  "INDEPENDENT_PARITY_ORACLE_VERIFIED",
+  "PARITY_SEMANTICS_UNRESOLVED_FAIL_CLOSED",
+  "PRODUCTION_PARITY_MODEL_NOT_PROVEN"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "Z1 formal constraint contract with 9 objects and XOR definition",
+   "pass": true,
+   "detail": {
+    "equation": "For every face f and cell pair (u,v): CF_v(f) = CF_u(f) XOR tau_e(f).",
+    "cycle_condition": "Along any closed cycle of parity constraints, XOR of tau_e(f) must equal 0 for satisfiability; XOR=1 is an odd-cycle contradiction.",
+    "caveat": "An odd cycle proves mathematical contradiction only if every constraint in the cycle is semantically valid and boundary-equivalent conditions are established. Parity consistency never proves geometric or topological correctness."
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "Z2 20 minimal fixtures expected outcomes all match independent oracle",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "id": "G3",
+   "criterion": "Z3 equivalence matrix marks boundary/topology unknown without proof",
+   "pass": true,
+   "detail": "unresolved_pending_upstream_proof"
+  },
+  {
+   "id": "G4",
+   "criterion": "Z4 independent oracle detects 2/3/4/6 odd and even cycles, full BFS",
+   "pass": true,
+   "detail": [
+    {
+     "name": "2-edge parallel conflict",
+     "pass": true,
+     "len": 2
+    },
+    {
+     "name": "3-edge odd cycle",
+     "pass": true,
+     "len": 3
+    },
+    {
+     "name": "4-edge odd cycle",
+     "pass": true,
+     "len": 4
+    },
+    {
+     "name": "6-edge odd cycle",
+     "pass": true,
+     "len": 6
+    },
+    {
+     "name": "3-edge even cycle",
+     "pass": true,
+     "len": null
+    },
+    {
+     "name": "parallel identical toggles consistent",
+     "pass": true,
+     "len": null
+    },
+    {
+     "name": "unresolved constraint fail-closed",
+     "pass": true,
+     "len": null
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "Z5 production original8/X20/B4/301/ambiguous adjudicated",
+   "pass": true,
+   "detail": {
+    "original_8": {
+     "duplicate_representation_suspected": 3,
+     "aggregation_semantics_ambiguous": 5
+    },
+    "x_20": {
+     "duplicate_representation_suspected": 20
+    },
+    "y_model_B_extra_4": {
+     "duplicate_representation_suspected": 4
+    }
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "Z5 math contradictions established but topology interpretation not established",
+   "pass": true,
+   "detail": "8 original conflicts mathematical XOR=1, topology=false"
+  },
+  {
+   "id": "G7",
+   "criterion": "Z6 A-E re-evaluation: no model approved; PARITY_SEMANTICS_UNRESOLVED_FAIL_CLOSED",
+   "pass": true,
+   "detail": "reference_fail_closed_not_production"
+  },
+  {
+   "id": "G8",
+   "criterion": "Z6/Z7 unresolved and regression preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2,
+    "fix149": 149,
+    "r4": 20,
+    "noise": 8
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "G..Y frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": [],
+    "frozenFiles": 454
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production modification; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "28/28",
+    "property": "24/24",
+    "invariants": "19/19"
+   }
+  }
+ ]
+}

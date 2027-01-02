@@ -1,0 +1,8 @@
+{
+ "phase": "M6-59-N/N2-dedup",
+ "shared_underlying_cause": 3746,
+ "geometry_derived_from_facehealth": 2814,
+ "causal_unknown": 467,
+ "dedup_rule": "derived/shared geometry counts as one causal source tied to FaceHealth, not two independent geometry counterexamples; causal unknown not inferred or double counted",
+ "double_counting_prevented": true
+}

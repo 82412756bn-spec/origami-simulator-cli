@@ -1,0 +1,82 @@
+{
+ "phase": "M6-59-BP/BP2",
+ "event_fixtures": 86,
+ "candidate_definitions": [
+  {
+   "id": "C1",
+   "name": "FIXED_PATH_SURVIVOR_BEHAVIOR",
+   "status": "OBSERVED_BEHAVIOR_ONLY"
+  },
+  {
+   "id": "C2",
+   "name": "TRANSITIVE_CLUSTER_CANONICAL",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+  },
+  {
+   "id": "C3",
+   "name": "PROVENANCE_PRIORITY",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+  },
+  {
+   "id": "C4",
+   "name": "NEAREST_EXACT_INTERSECTION",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+  },
+  {
+   "id": "C5",
+   "name": "CANONICAL_COORDINATE_KEY",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+  },
+  {
+   "id": "C6",
+   "name": "FAIL_CLOSED_AMBIGUOUS",
+   "status": "AMBIGUOUS_RETAIN_BOTH"
+  },
+  {
+   "id": "C7",
+   "name": "TOPOLOGY_BOUNDARY_PRESERVING",
+   "status": "UNAVAILABLE"
+  }
+ ],
+ "candidate_selection_counts": {
+  "C1": {
+   "SURVIVOR": 86
+  },
+  "C2": {
+   "NULL": 86
+  },
+  "C3": {
+   "NULL": 86
+  },
+  "C4": {
+   "Z": 39,
+   "SURVIVOR": 47
+  },
+  "C5": {
+   "SURVIVOR": 59,
+   "Z": 27
+  },
+  "C6": {
+   "AMBIGUOUS": 86
+  },
+  "C7": {
+   "NULL": 86
+  }
+ },
+ "fixture_completeness": {
+  "all_86_fixed_path": true,
+  "all_86_alt_tree_z": true,
+  "support_line_both": 86,
+  "finite_per_side": {
+   "BOTH_CONFORMANT": 53,
+   "NEITHER_CONFORMANT": 22,
+   "SURVIVOR_ONLY_CONFORMANT": 11
+  },
+  "exact_x_secondary": {
+   "Z_ONLY": 10,
+   "SURVIVOR_ONLY": 11,
+   "BOTH": 65
+  },
+  "boundary_available_not_equiv": 22
+ }
+}

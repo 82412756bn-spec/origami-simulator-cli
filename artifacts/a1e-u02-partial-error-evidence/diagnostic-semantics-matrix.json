@@ -1,0 +1,131 @@
+{
+ "phase": "A1E-U02-VERIFICATION",
+ "status": "READ_ONLY_SEMANTIC_CLASSIFICATION",
+ "note": "Classification is based on source behavior, not variable names alone. \"Current distinction\" means explicit structured distinction in source; display warnings are not structured diagnostics.",
+ "categories": {
+  "WARNING": "提示/非致命信息，不表示操作失败",
+  "LOCALIZED_ERROR": "局部子操作失败，不必然使主操作失败",
+  "PRIMARY_SUBOPERATION_FAILURE": "关键子操作失败，整体业务操作不能视为完整成功",
+  "OVERALL_FAILURE": "主操作本身失败",
+  "PARTIAL_COMPLETION": "业务结果已产生但未达到完整成功条件"
+ },
+ "case_classifications": [
+  {
+   "case_id": "SB-01",
+   "current_representations": [
+    "report.videoError string",
+    "CLI stderr warning line",
+    "exitCode=1"
+   ],
+   "classified_as": "LOCALIZED_ERROR_OR_PRIMARY_SUBOPERATION_FAILURE_AMBIGUOUS",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "video is optional CLI flag, but requested video failure sets exitCode=1; whether video is primary sub-operation is per-command contract, not explicitly declared."
+  },
+  {
+   "case_id": "SB-02",
+   "current_representations": [
+    "deliver internal videoError not returned by pipeline",
+    "pipeline verdict may be PASS/exit0",
+    "no pipeline diagnostic"
+   ],
+   "classified_as": "LOCALIZED_FAILURE_LOST_OR_SILENT",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "source path drops deliver.videoError from pipeline report; runtime condition depends on gates."
+  },
+  {
+   "case_id": "SB-03",
+   "current_representations": [
+    "gates[].ok=false",
+    "verdict FAIL",
+    "exitCode=1",
+    "artifacts non-null"
+   ],
+   "classified_as": "OVERALL_FAILURE_WITH_ARTIFACTS",
+   "current_distinguishes_warning_vs_error": true,
+   "current_structured_diagnostic": false,
+   "note": "gate pass/fail exists, but failed result may carry artifacts; conflicts with blanket failed=>no usable artifact assumption."
+  },
+  {
+   "case_id": "SB-04",
+   "current_representations": [
+    "report.validation failCount/error",
+    "human info line",
+    "exitCode usually 0"
+   ],
+   "classified_as": "WARNING_INFORMATIONAL_DIAGNOSTIC",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "comment explicitly says validation report is informational—not a gate."
+  },
+  {
+   "case_id": "SB-05",
+   "current_representations": [
+    "verification criteria pass booleans",
+    "human warning emoji/text",
+    "exitCode 0"
+   ],
+   "classified_as": "WARNING_DISPLAY_ONLY_CRITERIA",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "criteria failure prints ⚠️ but CLI does not set exitCode from criteria."
+  },
+  {
+   "case_id": "SB-06",
+   "current_representations": [
+    "stderr error",
+    "exitCode=1",
+    "throw"
+   ],
+   "classified_as": "OVERALL_FAILURE",
+   "current_distinguishes_warning_vs_error": true,
+   "current_structured_diagnostic": false,
+   "note": "no structured error object/code."
+  },
+  {
+   "case_id": "SB-07",
+   "current_representations": [
+    "HTTP 200 ok:true + exitCode!=0/-1",
+    "400/404/500 error bodies"
+   ],
+   "classified_as": "TRANSPORT_OR_HANDLER_SUCCESS_VS_OPERATION_FAILURE_CONFLATED",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "legacy ok means handler/HTTP completion, not operation success."
+  },
+  {
+   "case_id": "SB-08",
+   "current_representations": [
+    "MCP isError=(exitCode!==0)",
+    "content text JSON"
+   ],
+   "classified_as": "SINGLE_BOOLEAN_FAILURE_SIGNAL",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "cannot distinguish partial vs failed vs dependency failure."
+  },
+  {
+   "case_id": "SB-09",
+   "current_representations": [
+    "ack/frame/done/error",
+    "error message only",
+    "client abort no terminal done"
+   ],
+   "classified_as": "SESSION_LIFECYCLE_ONLY_NO_BUSINESS_STATUS",
+   "current_distinguishes_warning_vs_error": false,
+   "current_structured_diagnostic": false,
+   "note": "done is frame loop completion, not operation success."
+  }
+ ],
+ "summary": {
+  "categories_with_explicit_structured_distinction": [
+   "OVERALL_FAILURE_IN_PIPELINE_GATES_ONLY"
+  ],
+  "warning_vs_error_structurally_distinguished": false,
+  "localized_vs_primary_suboperation_boundary_defined": false,
+  "partial_completion_represented_in_current_protocols": false,
+  "diagnostic_fields_have_source_scope_or_severity": false,
+  "note": "No current source emits a normalized {severity, code, scope, related_operation} diagnostic object."
+ }
+}

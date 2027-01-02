@@ -1,0 +1,56 @@
+{
+ "directory": "artifacts/a1-command-contract-reconciliation/",
+ "files": [
+  {
+   "file": "artifact-schema-delta.json",
+   "sha256": "25f0dca933bbe893111758b70cecf5217e163b9215e455b917d1257483c74287",
+   "bytes": 5796
+  },
+  {
+   "file": "boundary-check.json",
+   "sha256": "986598d59c53da62284c3059bdfa7de8fdc32397c7c8586a3c723bc8d2126cb8",
+   "bytes": 607
+  },
+  {
+   "file": "build-a1-d.js",
+   "sha256": "d93252ca825c4747a62bcc76b78de60b6938f545aeeddd70ec8b02a49fecd4c2",
+   "bytes": 42269
+  },
+  {
+   "file": "legacy-to-normalized-field-mapping.json",
+   "sha256": "73848bb6e6cccb06d866c74fde48d6f766ad19749521b23d3054f219956b7a78",
+   "bytes": 6056
+  },
+  {
+   "file": "request-schema-delta.json",
+   "sha256": "f03e876d42cce772641548116cf5a170590f4f7b29723bd03073b0ee2e201e5f",
+   "bytes": 7194
+  },
+  {
+   "file": "result-schema-delta.json",
+   "sha256": "b6d9de520511c7657efb5cc94fa7d21995426c178b20f82e0832a1d4220c5b41",
+   "bytes": 7589
+  },
+  {
+   "file": "review-report.md",
+   "sha256": "babf13ea4f0365bcf352a452c9e3f080447c234633c7653a3816b6d089f0890f",
+   "bytes": 2008
+  },
+  {
+   "file": "schema-versioning-and-compatibility.md",
+   "sha256": "961650122ea3f65905ceb949dfb89d4efb9996ad79b915b8dd260913d70dd8eb",
+   "bytes": 4231
+  },
+  {
+   "file": "unresolved-contract-decisions.json",
+   "sha256": "c615df6ebaaf83aa150c30b9e1d6fbe1007898ee5b4ebe0712a335659e4eff7d",
+   "bytes": 4060
+  },
+  {
+   "file": "validation.json",
+   "sha256": "8cfd46d04f2b391081d96891782ed8bd92570bc369f23f00231ad869a0a421a9",
+   "bytes": 1607
+  }
+ ],
+ "note": "file-manifest.json and SHA256SUMS.txt are not self-hashed."
+}

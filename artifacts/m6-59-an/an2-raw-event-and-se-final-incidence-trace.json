@@ -1,0 +1,772 @@
+{
+ "phase": "M6-59-AN/AN2",
+ "raw_intersection_events_involving_174_175_214": [
+  {
+   "index": 0,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "point_comp_to_curr": 1,
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11261,
+   "target_final_P_index": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ]
+  },
+  {
+   "index": 1,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655570181,
+    9344.141043070184
+   ],
+   "point_comp_to_curr": 1,
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_final_P_index": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ]
+  },
+  {
+   "index": 2,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655565741,
+    9344.141043070924
+   ],
+   "point_comp_to_curr": 1,
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11261,
+   "target_final_P_index": 11006,
+   "target_snapped_coord": [
+    8787.675655562782,
+    9344.141043071293
+   ]
+  },
+  {
+   "index": 3,
+   "left_lines": [
+    175
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "point_comp_to_curr": 1,
+   "action": "new_intersection_vertex",
+   "target_canonical_vertex": 11503,
+   "target_final_P_index": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ]
+  },
+  {
+   "index": 4,
+   "left_lines": [
+    174
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655596346,
+    9344.141043062566
+   ],
+   "point_comp_to_curr": 1,
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_final_P_index": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ]
+  },
+  {
+   "index": 5,
+   "left_lines": [
+    174
+   ],
+   "right_lines": [
+    214
+   ],
+   "raw_point": [
+    8787.675655599305,
+    9344.141043062566
+   ],
+   "point_comp_to_curr": 1,
+   "action": "merged_into_existing_vertex",
+   "target_canonical_vertex": 11503,
+   "target_final_P_index": 11007,
+   "target_snapped_coord": [
+    8787.675655601257,
+    9344.141043061674
+   ]
+  },
+  {
+   "index": 6,
+   "left_lines": [
+    214
+   ],
+   "right_lines": [
+    174
+   ],
+   "raw_point": [
+    8787.675655602265,
+    9344.141043061085
+   ],
+   "point_comp_to_curr": -1,
+   "action": "skip_behind_within_eps",
+   "target_canonical_vertex": null,
+   "target_final_P_index": null,
+   "target_snapped_coord": null
+  }
+ ],
+ "raw_event_counts": {
+  "total": 7,
+  "line175_line214_events": 4,
+  "line174_line214_events": 3,
+  "line175_line174_events": 0
+ },
+ "canonical_vertex_targets": [
+  {
+   "canonical": 11261,
+   "finalP": 11006,
+   "snapped": [
+    8787.675655562782,
+    9344.141043071293
+   ]
+  },
+  {
+   "canonical": 11503,
+   "finalP": 11007,
+   "snapped": [
+    8787.675655601257,
+    9344.141043061674
+   ]
+  }
+ ],
+ "p_incidence_11006_11007": [
+  {
+   "P_index": 11006,
+   "coord": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "incident_segments": [
+    {
+     "sp": 21808,
+     "seg": [
+      10960,
+      11006
+     ],
+     "SE": [
+      174
+     ],
+     "SF": [
+      28,
+      37
+     ]
+    },
+    {
+     "sp": 21810,
+     "seg": [
+      10962,
+      11006
+     ],
+     "SE": [
+      214
+     ],
+     "SF": [
+      34,
+      101
+     ]
+    },
+    {
+     "sp": 21897,
+     "seg": [
+      11006,
+      11007
+     ],
+     "SE": [
+      174,
+      214
+     ],
+     "SF": [
+      28,
+      37,
+      34,
+      101
+     ]
+    }
+   ],
+   "incident_lines": [
+    174,
+    214
+   ]
+  },
+  {
+   "P_index": 11007,
+   "coord": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "incident_segments": [
+    {
+     "sp": 21897,
+     "seg": [
+      11006,
+      11007
+     ],
+     "SE": [
+      174,
+      214
+     ],
+     "SF": [
+      28,
+      37,
+      34,
+      101
+     ]
+    },
+    {
+     "sp": 21898,
+     "seg": [
+      11007,
+      11078
+     ],
+     "SE": [
+      214
+     ],
+     "SF": [
+      34,
+      101
+     ]
+    },
+    {
+     "sp": 21899,
+     "seg": [
+      11007,
+      11080
+     ],
+     "SE": [
+      174
+     ],
+     "SF": [
+      28,
+      37
+     ]
+    }
+   ],
+   "incident_lines": [
+    174,
+    214
+   ]
+  }
+ ],
+ "line175_segments": [
+  {
+   "sp": 9020,
+   "seg": [
+    4501,
+    4504
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 9026,
+   "seg": [
+    4504,
+    4505
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 9029,
+   "seg": [
+    4505,
+    7132
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 14274,
+   "seg": [
+    7132,
+    10109
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 20161,
+   "seg": [
+    10109,
+    10187
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 20309,
+   "seg": [
+    10187,
+    10640
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21185,
+   "seg": [
+    10640,
+    10643
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21191,
+   "seg": [
+    10643,
+    10644
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21194,
+   "seg": [
+    10644,
+    10789
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21476,
+   "seg": [
+    10789,
+    10797
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21492,
+   "seg": [
+    10797,
+    10804
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21506,
+   "seg": [
+    10804,
+    10806
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21510,
+   "seg": [
+    10806,
+    10807
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21513,
+   "seg": [
+    10807,
+    10827
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21552,
+   "seg": [
+    10827,
+    10887
+   ],
+   "SE": [
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21669,
+   "seg": [
+    10887,
+    10956
+   ],
+   "SE": [
+    174,
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  }
+ ],
+ "line174_segments": [
+  {
+   "sp": 21669,
+   "seg": [
+    10887,
+    10956
+   ],
+   "SE": [
+    174,
+    175
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21800,
+   "seg": [
+    10956,
+    10960
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21808,
+   "seg": [
+    10960,
+    11006
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 21897,
+   "seg": [
+    11006,
+    11007
+   ],
+   "SE": [
+    174,
+    214
+   ],
+   "SF": [
+    28,
+    37,
+    34,
+    101
+   ]
+  },
+  {
+   "sp": 21899,
+   "seg": [
+    11007,
+    11080
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 22043,
+   "seg": [
+    11080,
+    11081
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 22045,
+   "seg": [
+    11081,
+    11086
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 22053,
+   "seg": [
+    11086,
+    11127
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  },
+  {
+   "sp": 22133,
+   "seg": [
+    11127,
+    11185
+   ],
+   "SE": [
+    174
+   ],
+   "SF": [
+    28,
+    37
+   ]
+  }
+ ],
+ "line174_line175_overlap_segment": {
+  "sp_index": 21669,
+  "seg": [
+   10887,
+   10956
+  ],
+  "SE": [
+   174,
+   175
+  ],
+  "SF": [
+   28,
+   37
+  ]
+ },
+ "token_I_175_214_from_AI": {
+  "token": "I:175|214",
+  "cluster_count": 2,
+  "clusters": [
+   {
+    "cluster": 11261,
+    "finalP": 11006,
+    "snapped_coord": [
+     8787.675655562782,
+     9344.141043071293
+    ],
+    "event_count": 3
+   },
+   {
+    "cluster": 11503,
+    "finalP": 11007,
+    "snapped_coord": [
+     8787.675655601257,
+     9344.141043061674
+    ],
+    "event_count": 1
+   }
+  ],
+  "line_pairs": [
+   {
+    "pair": [
+     175,
+     214
+    ],
+    "ok": true,
+    "parallel_or_collinear": false,
+    "relative_det": 0.0010014361719467941,
+    "point": [
+     8787.675655565523,
+     9344.14104307156
+    ],
+    "t": 1.0464722382882101,
+    "u": 0.22353310935285148
+   }
+  ],
+  "classification": "same_event_duplicate_occurrences_source_pair_proven"
+ },
+ "SL_merge_events_relevant": [
+  {
+   "reason": "all_parallel_vertex_unused",
+   "existing_segment": 21671,
+   "line": 174,
+   "vertex": 124
+  }
+ ],
+ "AM_mapping_rows_for_token": [
+  {
+   "cluster": 11261,
+   "finalP": 11006,
+   "snapped": [
+    8787.675655562782,
+    9344.141043071293
+   ],
+   "distance": 2.754227477035693e-9,
+   "linePresence": {
+    "source_pair": [
+     175,
+     214
+    ],
+    "line_a_present": false,
+    "line_b_present": true,
+    "both_present": false,
+    "mode": "one_source_line_incident_alias_or_substitution",
+    "incident_lines": [
+     174,
+     214
+    ]
+   },
+   "P_incidence_lines": [
+    174,
+    214
+   ]
+  },
+  {
+   "cluster": 11503,
+   "finalP": 11007,
+   "snapped": [
+    8787.675655601257,
+    9344.141043061674
+   ],
+   "distance": 3.707639680386954e-8,
+   "linePresence": {
+    "source_pair": [
+     175,
+     214
+    ],
+    "line_a_present": false,
+    "line_b_present": true,
+    "both_present": false,
+    "mode": "one_source_line_incident_alias_or_substitution",
+    "incident_lines": [
+     174,
+     214
+    ]
+   },
+   "P_incidence_lines": [
+    174,
+    214
+   ]
+  }
+ ],
+ "conclusion": "Raw 175/214 events produce 3 occurrences at canonical vertex 11261 (final P11006) and 1 occurrence at canonical vertex 11503 (final P11007); raw 174/214 events merge into canonical vertex 11503 (P11007) and one 214/174 event is skipped behind within eps. Thus P11007 is shared by both source line-set tokens 175|214 and 174|214. Final SP segments incident to P11006/P11007 use SE line 174 and 214, not 175. Line175 remains in its own 16 SP segments plus overlap segment 21669 with SE [174,175], so line175 identity is not lost globally."
+}

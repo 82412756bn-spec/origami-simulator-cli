@@ -1,0 +1,112 @@
+{
+ "phase": "M6-59-AL/property",
+ "total": 21,
+ "passed": 21,
+ "properties": [
+  {
+   "name": "P1 survivor domains separated",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 endpoint survivor coordinate stable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 endpoint survivor identity stable",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 multi-cluster events have production P exposure",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 multiple P per event 5",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 min-distance-all not production representation 10/18",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 no tie ambiguity in min-distance-all",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 exact intersection coordinate not production vertex rule approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 current path survivor rejected",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 preserve-all occurrences safe reference",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 coincident events excluded from survivor competition",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 unresolved excluded fail-closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 no production survivor rule approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 endpoint rule proven only endpoint domain",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 downstream multi-P SP/faces recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 G-AK frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P21 no production modification",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

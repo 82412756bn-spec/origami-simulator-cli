@@ -1,0 +1,105 @@
+{
+ "phase": "M6-59-P/P2-mapping",
+ "proof_legacy_mapping": {
+  "exact": {
+   "canonical": "exact",
+   "granularity": "exact",
+   "status": "mapped",
+   "basis": "explicit exact proof"
+  },
+  "structural": {
+   "canonical": "structural",
+   "granularity": "structural",
+   "status": "mapped",
+   "basis": "independent structural premise proof"
+  },
+  "sampling-estimate": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "sampling estimate only"
+  },
+  "sampling-or-ambiguous": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "reference sampling-or-ambiguous taxonomy"
+  },
+  "artifact-level": {
+   "canonical": "artifact_summary",
+   "granularity": "summary",
+   "status": "mapped",
+   "basis": "artifact-level summary proof (no exact claim)"
+  },
+  "artifact-level-or-exact-label": {
+   "canonical": "unresolved_granularity",
+   "granularity": "ambiguous",
+   "status": "unresolved",
+   "basis": "legacy label conflates artifact-level and exact; cannot safely map to exact"
+  },
+  "review-or-insufficient": {
+   "canonical": "inconclusive",
+   "granularity": "inconclusive",
+   "status": "mapped",
+   "basis": "review/insufficient proof level"
+  },
+  "inconclusive": {
+   "canonical": "inconclusive",
+   "granularity": "inconclusive",
+   "status": "mapped",
+   "basis": "inconclusive"
+  },
+  "unknown": {
+   "canonical": "unknown",
+   "granularity": "unknown",
+   "status": "unresolved",
+   "basis": "unknown proof level"
+  },
+  "sampling_or_ambiguous": {
+   "canonical": "sampling_or_ambiguous",
+   "granularity": "sampling_estimate",
+   "status": "mapped",
+   "basis": "canonical idempotent"
+  },
+  "artifact_summary": {
+   "canonical": "artifact_summary",
+   "granularity": "summary",
+   "status": "mapped",
+   "basis": "canonical idempotent"
+  },
+  "unresolved_granularity": {
+   "canonical": "unresolved_granularity",
+   "granularity": "ambiguous",
+   "status": "unresolved",
+   "basis": "canonical idempotent"
+  }
+ },
+ "unresolved_legacy_mapping": {
+  "self_intersect_geometry_unresolved": "SELF_INTERSECT_GEOMETRY_UNRESOLVED",
+  "premise_invalid_cooccurrence_not_independent": "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED",
+  "geometry_derived_or_shared_from_facehealth": "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH",
+  "causal_unknown_geometry_health": "CAUSAL_UNKNOWN_GEOMETRY_HEALTH",
+  "eps_sensitive_context_preserved": "EPS_SENSITIVE_CONTEXT_PRESERVED",
+  "strict_inside_semantics_unresolved": "STRICT_INSIDE_SEMANTICS_UNRESOLVED",
+  "topology_pending": "TOPOLOGY_PENDING",
+  "folded_area_inconsistent_policy_pending": "FOLDED_AREA_INCONSISTENT_POLICY_PENDING",
+  "fail_closed_unknown_or_missing_evidence": "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE",
+  "ambiguous_geometry_preserved": "AMBIGUOUS_GEOMETRY_PRESERVED",
+  "SELF_INTERSECT_GEOMETRY_UNRESOLVED": "SELF_INTERSECT_GEOMETRY_UNRESOLVED",
+  "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED": "PREMISE_INVALID_COOCCURRENCE_UNRESOLVED",
+  "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH": "GEOMETRY_DERIVED_OR_SHARED_FROM_FACEHEALTH",
+  "CAUSAL_UNKNOWN_GEOMETRY_HEALTH": "CAUSAL_UNKNOWN_GEOMETRY_HEALTH",
+  "EPS_SENSITIVE_CONTEXT_PRESERVED": "EPS_SENSITIVE_CONTEXT_PRESERVED",
+  "STRICT_INSIDE_SEMANTICS_UNRESOLVED": "STRICT_INSIDE_SEMANTICS_UNRESOLVED",
+  "TOPOLOGY_PENDING": "TOPOLOGY_PENDING",
+  "FOLDED_AREA_INCONSISTENT_POLICY_PENDING": "FOLDED_AREA_INCONSISTENT_POLICY_PENDING",
+  "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE": "FAIL_CLOSED_UNKNOWN_OR_MISSING_EVIDENCE",
+  "AMBIGUOUS_GEOMETRY_PRESERVED": "AMBIGUOUS_GEOMETRY_PRESERVED"
+ },
+ "policy": {
+  "mapped": "safe direct mapping",
+  "unresolved": "raw retained; canonical unresolved; cannot be read as exact",
+  "missing": "missing retained; fail-closed; never upgraded",
+  "ambiguous": "unknown tag preserved as unmapped:<raw>"
+ }
+}

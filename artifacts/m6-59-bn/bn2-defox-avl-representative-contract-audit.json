@@ -1,0 +1,75 @@
+{
+ "phase": "M6-59-BN/BN2",
+ "defox_conversion": {
+  "file": "src/solver/defox/conversion.js",
+  "sha256": "aa005fa9ec0d8bd777b6405f7bb1d106276fb4ae432a8da8e35be8518ffc9085",
+  "point_comp_anchor": {
+   "line": 34,
+   "text": "const point_comp = ([x1, y1], [x2, y2]) => {    // point comparator",
+   "semantics": "epsilon-box comparator: returns 0 whenever |dx|<=eps and |dy|<=eps"
+  },
+  "Q_anchor": {
+   "line": 55,
+   "text": "const Q = new AVL((vi, vj) => point_comp(V[vi], V[vj]));"
+  },
+  "endpoint_insert_anchor": {
+   "lines": "63-68",
+   "text_63": "const j = Q.insert(vn);",
+   "text_64": "if (j == undefined) { return vn; }",
+   "text_67": "return j;",
+   "semantics": "Q.insert(vn) returns existing vertex id or undefined; if existing, V.pop/VL.pop and return j"
+  },
+  "intersection_insert_anchor": {
+   "lines": "194-201",
+   "text_196": "const vj = Q.insert(vx);",
+   "text_197": "if (vj != undefined) {      // point near existing point",
+   "semantics": "Q.insert(vx); if vj != undefined then V.pop else VL.push; target id discarded at this callsite"
+  },
+  "contract_observations": [
+   "No comparison rule for survivor vs competing z beyond first comp0 node hit by AVL #path",
+   "No tie-break / provenance priority / canonical coordinate / deterministic representative key",
+   "Comment only says point near existing point; not a normative policy",
+   "Non-transitive epsilon point_comp can make equivalently reachable nodes path-dependent (AQ/AR/BB)"
+  ]
+ },
+ "avl": {
+  "file": "src/solver/defox/avl.js",
+  "sha256": "e0f73ded6acb31178ad8203491e1e971d062c71aa018fd50a5cdb250f056e1d1",
+  "path_anchor": {
+   "line": 75,
+   "text": "#path(x) { // returns root path to x equiv, or possible parent, O(lg n)"
+  },
+  "insert_anchor": {
+   "line": 128,
+   "text": "insert(x) { // adds x, or returns x equiv if already in set, O(lg n)",
+   "line_136": "return x_;"
+  },
+  "contract_observations": [
+   "insert comment: adds x, or returns x equiv if already in set",
+   "return x_ is the first equivalent node found on tree path",
+   "No tie-break or canonical representative policy in AVL"
+  ]
+ },
+ "defox_readme": {
+  "file": "src/solver/defox/README.md",
+  "sha256": "b3cb2a8a970659cc0a01c694d5304af8d8161f555d91a01df5ed09018e5cce01",
+  "mentions_representative_policy": false,
+  "relevant_patch_notes": "seg_comp self-reflexivity patch only; no point representative selection contract"
+ },
+ "index_consumer": {
+  "file": "src/solver/defox/index.js",
+  "sha256": "61dd07c0cb196ea8d3e5c29e94225c1db12072962e69f37b328332a473d754dd",
+  "anchors": {
+   "line_132": "const [P, SP, SE, eps_i] = X.L_2_V_EV_EL(L);",
+   "line_134": "const [, CP] = X.V_EV_2_VV_FV(P, SP);",
+   "line_136": "const [CF, FC] = X.EF_FV_P_SP_SE_CP_SC_2_CF_FC(EF, FV, P, SP, SE, CP, SC);"
+  },
+  "implicit_assumption": "index.js consumes P/SP/SE from X.L_2_V_EV_EL directly; no validation/canonicalization of which equivalent vertex id was chosen"
+ },
+ "upstream_reference": {
+  "path": "~/文档/defox-source/src/flatfolder/conversion.js",
+  "comment_exists": true,
+  "note": "upstream vendor copy has same point comparator / AVL insert comments; no representative policy"
+ },
+ "conclusion": "Defox/AVL contains implementation behavior only: return the existing equivalent node encountered on the AVL path. There is no explicit normative representative-selection contract for survivor vs competing z."
+}

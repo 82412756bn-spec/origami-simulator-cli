@@ -1,0 +1,210 @@
+{
+ "phase": "M6-59-BZ/BZ6",
+ "total": 13,
+ "passed": 13,
+ "checks": [
+  {
+   "name": "V1 BZ0/BY/BU freeze all",
+   "pass": true,
+   "detail": {
+    "by_oracle_agreement": true,
+    "by_stage_status": true,
+    "bu_ledger_empty": true,
+    "bu_gates_closed": true
+   }
+  },
+  {
+   "name": "V2 BZ1 conformance 14 items and conforming count>=12",
+   "pass": true,
+   "detail": {
+    "conforming": 12,
+    "boundaries": [
+     {
+      "id": "C10",
+      "rule": "rejected decision status handled in accepted ledger",
+      "status": "FAIL_CLOSED_NOT_SUPPORTED_IN_ACCEPTED_LEDGER"
+     },
+     {
+      "id": "C14",
+      "rule": "hash chain authenticity not claimed",
+      "status": "BOUNDARY_DOCUMENTED_NOT_AUTHENTICITY"
+     }
+    ]
+   }
+  },
+  {
+   "name": "V3 rejected status fail-closed not accepted ledger",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "V4 history revert as new version works; old hash restore rejected",
+   "pass": true,
+   "detail": {
+    "ver": "FIXTURE-D04-V3",
+    "oldRejected": true
+   }
+  },
+  {
+   "name": "V5 illegal order/failed append no state mutation",
+   "pass": true,
+   "detail": {
+    "failedUnchanged": true,
+    "failures": [
+     {
+      "n": "duplicate_version_supersedes_null",
+      "threw": true
+     },
+     {
+      "n": "wrong_supersedes_hash",
+      "threw": true
+     },
+     {
+      "n": "missing_approval_reference",
+      "threw": true
+     },
+     {
+      "n": "stale_dependency_target",
+      "threw": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "V6 gate input audit stable/out-of-band ignored/tamper closed",
+   "pass": true,
+   "detail": {
+    "v21_gate_uses_state_from_entries": true,
+    "oracle_gate_pure_from_entries": true,
+    "repeated_gate_stable": true,
+    "ignores_out_of_band_properties": true,
+    "tampered_entries_closed": true,
+    "tampered_gate": {
+     "policyGate": "GATE_CLOSED_LEDGER_INVALID",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "ledgerValid": false
+    },
+    "oracle_tamper_reason": "record_hash_mismatch",
+    "gate_inputs_enumerated": [
+     "active records",
+     "superseded states",
+     "reviewRequired/stale",
+     "missing decisions",
+     "conflict rules",
+     "evidence dependencies",
+     "oracle/production impact fields"
+    ],
+    "conclusion": "Gate state is derived from ledger entries/state only; out-of-band mutable properties do not affect it; tampering closes gate."
+   }
+  },
+  {
+   "name": "V7 tail corruption prefix/quarantine/recovery",
+   "pass": true,
+   "detail": {
+    "prefix_length": 10,
+    "failure": {
+     "at": 11,
+     "reason": "record_hash_mismatch"
+    },
+    "quarantined_suffix_length": 1,
+    "recovered_entries": 11,
+    "recovered_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "recovered_oracle_equal": true,
+    "recovered_active_D11": true
+   }
+  },
+  {
+   "name": "V8 middle corruption prefix/quarantine/recovery",
+   "pass": true,
+   "detail": {
+    "prefix_length": 5,
+    "failure": {
+     "at": 6,
+     "reason": "record_hash_mismatch"
+    },
+    "quarantined_suffix_length": 6,
+    "recovered_entries": 11,
+    "recovered_gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    },
+    "recovered_oracle_equal": true,
+    "recovered_active_count": 11
+   }
+  },
+  {
+   "name": "V9 malformed rehashed payload rejected",
+   "pass": true,
+   "detail": {
+    "ok": false,
+    "reason": "payload_invalid",
+    "at": 6,
+    "errors": [
+     "bad_reviewer"
+    ]
+   }
+  },
+  {
+   "name": "V10 broken prev/reorder rejected",
+   "pass": true,
+   "detail": {
+    "broken": {
+     "at": 6,
+     "reason": "chain_prev_mismatch"
+    },
+    "reordered": {
+     "at": 4,
+     "reason": "chain_prev_mismatch"
+    }
+   }
+  },
+  {
+   "name": "V11 cross-version pin stale/closed & oracle equal",
+   "pass": true,
+   "detail": {
+    "stale": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "v21": [
+     "D06",
+     "D07",
+     "D09"
+    ],
+    "equal": true
+   }
+  },
+  {
+   "name": "V12 recovery safety checks all pass",
+   "pass": true,
+   "detail": {
+    "tail_prefix_incomplete_gate_closed": true,
+    "middle_prefix_incomplete_gate_closed": true,
+    "damaged_suffix_quarantined_not_accepted": true,
+    "only_rebuilt_complete_records_reopen_gate": true,
+    "malformed_payload_replay_rejected": true,
+    "broken_prev_rejected": true,
+    "reorder_rejected": true,
+    "cross_version_pin_gate_closed": true,
+    "production_gate_never_opens": true,
+    "actual_bu_ledger_untouched": true
+   }
+  },
+  {
+   "name": "V13 actual BU ledger untouched/no fix",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

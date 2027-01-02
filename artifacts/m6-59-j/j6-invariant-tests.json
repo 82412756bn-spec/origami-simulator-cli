@@ -1,0 +1,85 @@
+{
+ "phase": "M6-59-J/J6",
+ "total": 10,
+ "passed": 10,
+ "checks": [
+  {
+   "name": "core_BF matches G baseline",
+   "pass": true,
+   "detail": {
+    "got": 132437,
+    "expected": 132437
+   }
+  },
+  {
+   "name": "pending matches G baseline",
+   "pass": true,
+   "detail": {
+    "got": 72,
+    "expected": 72
+   }
+  },
+  {
+   "name": "quarantine matches G baseline",
+   "pass": true,
+   "detail": {
+    "got": 68908,
+    "expected": 68908
+   }
+  },
+  {
+   "name": "adapter checksum stable",
+   "pass": true,
+   "detail": "I2 unit test J checksum stability"
+  },
+  {
+   "name": "raw triples all have destination (I4)",
+   "pass": true,
+   "detail": {
+    "raw": 17888762,
+    "eligible": 17334837,
+    "blocked": 553925
+   }
+  },
+  {
+   "name": "blocked triples provenance retained (J4 registry)",
+   "pass": true,
+   "detail": {
+    "unique": 529711,
+    "occurrences": 553925
+   }
+  },
+  {
+   "name": "contradiction reproducible",
+   "pass": true,
+   "detail": {
+    "contradiction_cases": 6,
+    "all_repeat_contradiction": true,
+    "all_cores_verified": true,
+    "any_policy_dependency": true,
+    "any_eps_sensitive": true
+   }
+  },
+  {
+   "name": "solved not bypassing variable admission",
+   "pass": true,
+   "detail": {
+    "solved_cases": 2,
+    "both_solved_under_admitted": true,
+    "all_accepted_constraints_satisfied": true,
+    "any_uniqueness_proven": false,
+    "all_have_blocked_triples": true
+   }
+  },
+  {
+   "name": "G/H/I baseline files unchanged",
+   "pass": true,
+   "detail": "G/H/I hashes compared"
+  },
+  {
+   "name": "git status src clean",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

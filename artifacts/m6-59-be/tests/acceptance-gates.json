@@ -1,0 +1,560 @@
+{
+ "phase": "M6-59-BE",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "BOUNDARY_SIGNATURES_8_OF_22_IDENTITIES_PRESENT",
+  "ROLE_TRANSITIONS_5_BOTH_ROLE_PAIR_DIRECTIONS_2_MIXED",
+  "P_SIGNATURE_COMPARISONS_DISTINCT_COMP1_COMP4",
+  "UNRESOLVED_4_REMAIN_NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BE3 22 identity boundary signatures: 8 present /14 missing; 8 full SP/SE/SF/face/cell arrays",
+   "pass": true,
+   "detail": {
+    "identities_total": 22,
+    "boundary_signature_present": 8,
+    "boundary_signature_missing": 14,
+    "both_role_identity_count": 5,
+    "both_role_details": [
+     {
+      "node_id": 50,
+      "component": 4,
+      "event_count": 7,
+      "survivor_count": 3,
+      "z_count": 4,
+      "both_roles": true,
+      "role_switch_count": 1,
+      "first_role": "S",
+      "last_role": "Z",
+      "role_sequence": "S@1858,S@2054,S@2746,Z@4225,Z@14575,Z@14597,Z@14707"
+     },
+     {
+      "node_id": 682,
+      "component": 4,
+      "event_count": 7,
+      "survivor_count": 4,
+      "z_count": 3,
+      "both_roles": true,
+      "role_switch_count": 1,
+      "first_role": "Z",
+      "last_role": "S",
+      "role_sequence": "Z@1858,Z@2054,Z@2746,S@4225,S@14575,S@14597,S@14707"
+     },
+     {
+      "node_id": 2272,
+      "component": 1,
+      "event_count": 17,
+      "survivor_count": 7,
+      "z_count": 10,
+      "both_roles": true,
+      "role_switch_count": 1,
+      "first_role": "Z",
+      "last_role": "S",
+      "role_sequence": "Z@6382,Z@6954,Z@7087,Z@7786,Z@7871,Z@7924,Z@7930,Z@8113,Z@8649,Z@8849,S@14326,S@15706,S@16221,S@17967,S@17985,S@18041,S@18133"
+     },
+     {
+      "node_id": 3034,
+      "component": 2,
+      "event_count": 19,
+      "survivor_count": 10,
+      "z_count": 9,
+      "both_roles": true,
+      "role_switch_count": 6,
+      "first_role": "Z",
+      "last_role": "Z",
+      "role_sequence": "Z@5294,S@6728,S@6769,S@6807,S@7356,Z@7447,Z@8535,S@9042,S@9134,S@9328,Z@9535,Z@10547,S@12921,S@14590,S@16896,Z@17750,Z@17832,Z@17912,Z@17971"
+     },
+     {
+      "node_id": 3775,
+      "component": 2,
+      "event_count": 14,
+      "survivor_count": 4,
+      "z_count": 10,
+      "both_roles": true,
+      "role_switch_count": 4,
+      "first_role": "Z",
+      "last_role": "Z",
+      "role_sequence": "Z@6728,Z@6769,Z@6807,Z@7356,S@7447,S@8535,Z@9042,Z@9134,Z@9328,S@9535,S@10547,Z@12921,Z@14590,Z@16896"
+     }
+    ],
+    "role_switch_distribution": {
+     "1": 3,
+     "4": 1,
+     "6": 1
+    },
+    "pair_count": 13,
+    "mixed_direction_pair_count": 2,
+    "fixed_direction_pair_count": 11,
+    "mixed_pairs": [
+     {
+      "pair": "50|682",
+      "component": 4,
+      "a_s_b_z": 3,
+      "b_s_a_z": 4,
+      "events": 7
+     },
+     {
+      "pair": "3034|3775",
+      "component": 2,
+      "a_s_b_z": 10,
+      "b_s_a_z": 4,
+      "events": 14
+     }
+    ],
+    "fixed_pairs": [
+     {
+      "pair": "602|1789",
+      "component": 5,
+      "survivor_identity": 1789,
+      "z_identity": 602,
+      "event_count": 6
+     },
+     {
+      "pair": "850|1839",
+      "component": 8,
+      "survivor_identity": 850,
+      "z_identity": 1839,
+      "event_count": 1
+     },
+     {
+      "pair": "1789|2372",
+      "component": 5,
+      "survivor_identity": 1789,
+      "z_identity": 2372,
+      "event_count": 1
+     },
+     {
+      "pair": "2599|3034",
+      "component": 2,
+      "survivor_identity": 2599,
+      "z_identity": 3034,
+      "event_count": 5
+     },
+     {
+      "pair": "2272|3456",
+      "component": 1,
+      "survivor_identity": 3456,
+      "z_identity": 2272,
+      "event_count": 10
+     },
+     {
+      "pair": "2627|5097",
+      "component": 7,
+      "survivor_identity": 2627,
+      "z_identity": 5097,
+      "event_count": 2
+     },
+     {
+      "pair": "427|6011",
+      "component": 3,
+      "survivor_identity": 427,
+      "z_identity": 6011,
+      "event_count": 10
+     },
+     {
+      "pair": "62|7628",
+      "component": 1,
+      "survivor_identity": 62,
+      "z_identity": 7628,
+      "event_count": 15
+     },
+     {
+      "pair": "2272|7628",
+      "component": 1,
+      "survivor_identity": 2272,
+      "z_identity": 7628,
+      "event_count": 7
+     },
+     {
+      "pair": "2742|3836",
+      "component": 6,
+      "survivor_identity": 2742,
+      "z_identity": 3836,
+      "event_count": 7
+     },
+     {
+      "pair": "97|11764",
+      "component": 9,
+      "survivor_identity": 97,
+      "z_identity": 11764,
+      "event_count": 1
+     }
+    ],
+    "component_boundary_status": [
+     {
+      "component": 1,
+      "class": "MIXED_PROVENANCE_CLUSTERS",
+      "p_present": 2,
+      "p_missing": 2,
+      "status": "P_SIGNATURES_DISTINCT"
+     },
+     {
+      "component": 2,
+      "class": "COHERENT_SHARED_SOURCE_LINES",
+      "p_present": 0,
+      "p_missing": 3,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 3,
+      "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+      "p_present": 1,
+      "p_missing": 1,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 4,
+      "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+      "p_present": 2,
+      "p_missing": 0,
+      "status": "P_SIGNATURES_DISTINCT"
+     },
+     {
+      "component": 5,
+      "class": "COHERENT_SHARED_SOURCE_LINES",
+      "p_present": 1,
+      "p_missing": 2,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 6,
+      "class": "COHERENT_SHARED_SOURCE_LINES",
+      "p_present": 1,
+      "p_missing": 1,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 7,
+      "class": "COHERENT_SHARED_SOURCE_LINES",
+      "p_present": 0,
+      "p_missing": 2,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 8,
+      "class": "COHERENT_SHARED_SOURCE_LINES",
+      "p_present": 0,
+      "p_missing": 2,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     },
+     {
+      "component": 9,
+      "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+      "p_present": 1,
+      "p_missing": 1,
+      "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BE2 role transitions 5 both-role; switches [1,1,1,6,4]",
+   "pass": true,
+   "detail": [
+    {
+     "id": 50,
+     "sw": 1,
+     "seq": "S@1858,S@2054,S@2746,Z@4225,Z@14575,Z@14597,Z@14707"
+    },
+    {
+     "id": 682,
+     "sw": 1,
+     "seq": "Z@1858,Z@2054,Z@2746,S@4225,S@14575,S@14597,S@14707"
+    },
+    {
+     "id": 2272,
+     "sw": 1,
+     "seq": "Z@6382,Z@6954,Z@7087,Z@7786,Z@7871,Z@7924,Z@7930,Z@8113,Z@8649,Z@8849,S@14326,S@15706,S@16221,S@17967,S@17985,S@18041,S@18133"
+    },
+    {
+     "id": 3034,
+     "sw": 6,
+     "seq": "Z@5294,S@6728,S@6769,S@6807,S@7356,Z@7447,Z@8535,S@9042,S@9134,S@9328,Z@9535,Z@10547,S@12921,S@14590,S@16896,Z@17750,Z@17832,Z@17912,Z@17971"
+    },
+    {
+     "id": 3775,
+     "sw": 4,
+     "seq": "Z@6728,Z@6769,Z@6807,Z@7356,S@7447,S@8535,Z@9042,Z@9134,Z@9328,S@9535,S@10547,Z@12921,Z@14590,Z@16896"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "criterion": "BE2 pair directions13; mixed2 fixed11; mixed pairs 50|682,3034|3775",
+   "pass": true,
+   "detail": [
+    {
+     "pair": "50|682",
+     "a": 50,
+     "b": 682,
+     "component": 4,
+     "a_survivor_b_z": 3,
+     "b_survivor_a_z": 4,
+     "event_count": 7,
+     "events": [
+      1858,
+      2054,
+      2746,
+      4225,
+      14575,
+      14597,
+      14707
+     ],
+     "mixed_direction": true
+    },
+    {
+     "pair": "3034|3775",
+     "a": 3034,
+     "b": 3775,
+     "component": 2,
+     "a_survivor_b_z": 10,
+     "b_survivor_a_z": 4,
+     "event_count": 14,
+     "events": [
+      6728,
+      6769,
+      6807,
+      7356,
+      7447,
+      8535,
+      9042,
+      9134,
+      9328,
+      9535,
+      10547,
+      12921,
+      14590,
+      16896
+     ],
+     "mixed_direction": true
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "criterion": "BE4 comp1+comp4 P signatures distinct with shared faces/cells and different SP/SF counts",
+   "pass": true,
+   "detail": [
+    [
+     {
+      "a_id": 62,
+      "b_id": 7628,
+      "a_P": 11182,
+      "b_P": 11181,
+      "shared_SP_count": 1,
+      "shared_SE_count": 3,
+      "shared_SF_count": 4,
+      "shared_face_count": 4,
+      "shared_cell_count": 3180,
+      "signature_equal": false,
+      "SP_distinct": true,
+      "SF_distinct": true
+     }
+    ],
+    [
+     {
+      "a_id": 50,
+      "b_id": 682,
+      "a_P": 8712,
+      "b_P": 8711,
+      "shared_SP_count": 1,
+      "shared_SE_count": 6,
+      "shared_SF_count": 8,
+      "shared_face_count": 8,
+      "shared_cell_count": 1228,
+      "signature_equal": false,
+      "SP_distinct": true,
+      "SF_distinct": true
+     }
+    ]
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BE4 comp3/9 boundary comparison incomplete; comp2/7/8 zero P signature",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "class": "MIXED_PROVENANCE_CLUSTERS",
+     "p_present": 2,
+     "p_missing": 2,
+     "status": "P_SIGNATURES_DISTINCT"
+    },
+    {
+     "component": 2,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_present": 0,
+     "p_missing": 3,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 3,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "p_present": 1,
+     "p_missing": 1,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 4,
+     "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+     "p_present": 2,
+     "p_missing": 0,
+     "status": "P_SIGNATURES_DISTINCT"
+    },
+    {
+     "component": 5,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_present": 1,
+     "p_missing": 2,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 6,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_present": 1,
+     "p_missing": 1,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 7,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_present": 0,
+     "p_missing": 2,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 8,
+     "class": "COHERENT_SHARED_SOURCE_LINES",
+     "p_present": 0,
+     "p_missing": 2,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    },
+    {
+     "component": 9,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "p_present": 1,
+     "p_missing": 1,
+     "status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "criterion": "BE5 unresolved4 evidence gaps explicit; coherent controls not topology proof",
+   "pass": true,
+   "detail": [
+    {
+     "component": 1,
+     "class": "MIXED_PROVENANCE_CLUSTERS",
+     "events": 32,
+     "nodes": 4,
+     "boundary_present": 2,
+     "boundary_missing": 2,
+     "boundary_status": "P_SIGNATURES_DISTINCT",
+     "comparison": [
+      {
+       "a_id": 62,
+       "b_id": 7628,
+       "a_P": 11182,
+       "b_P": 11181,
+       "shared_SP_count": 1,
+       "shared_SE_count": 3,
+       "shared_SF_count": 4,
+       "shared_face_count": 4,
+       "shared_cell_count": 3180,
+       "signature_equal": false,
+       "SP_distinct": true,
+       "SF_distinct": true
+      }
+     ],
+     "missing_evidence": "P boundary signatures are distinct (shared faces/cells possible) and remaining identities lack final-P signatures; no topological equivalence proof"
+    },
+    {
+     "component": 3,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "events": 10,
+     "nodes": 2,
+     "boundary_present": 1,
+     "boundary_missing": 1,
+     "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES",
+     "comparison": [],
+     "missing_evidence": "fewer than two final-P boundary signatures; other identities have no P boundary signature; graph/source relation alone cannot establish boundary order correspondence"
+    },
+    {
+     "component": 4,
+     "class": "PARTIAL_SHARED_SOURCE_LINES_DIFFERENT_PHASE",
+     "events": 7,
+     "nodes": 2,
+     "boundary_present": 2,
+     "boundary_missing": 0,
+     "boundary_status": "P_SIGNATURES_DISTINCT",
+     "comparison": [
+      {
+       "a_id": 50,
+       "b_id": 682,
+       "a_P": 8712,
+       "b_P": 8711,
+       "shared_SP_count": 1,
+       "shared_SE_count": 6,
+       "shared_SF_count": 8,
+       "shared_face_count": 8,
+       "shared_cell_count": 1228,
+       "signature_equal": false,
+       "SP_distinct": true,
+       "SF_distinct": true
+      }
+     ],
+     "missing_evidence": "P boundary signatures are distinct (shared faces/cells possible) and remaining identities lack final-P signatures; no topological equivalence proof"
+    },
+    {
+     "component": 9,
+     "class": "GRAPH_ONLY_NO_SHARED_SOURCE",
+     "events": 1,
+     "nodes": 2,
+     "boundary_present": 1,
+     "boundary_missing": 1,
+     "boundary_status": "INCOMPLETE_LESS_THAN_TWO_P_SIGNATURES",
+     "comparison": [],
+     "missing_evidence": "fewer than two final-P boundary signatures; other identities have no P boundary signature; graph/source relation alone cannot establish boundary order correspondence"
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "criterion": "BE6 approval no fix",
+   "pass": true,
+   "detail": "BOUNDARY_SIGNATURES_8_IDENTITIES_ROLE_TRANSITIONS_5_PAIR_DIRECTIONS_2_MIXED_UNRESOLVED_4_REMAIN_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "BE6 regression + G..BD frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G9",
+   "criterion": "no production change; tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "16/16"
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "all 13 pair directions sum86 events; all 22 role sequences recorded",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "phase": "M6-59-AF/AF3",
+ "operation_level_risk_confirmed": true,
+ "merge_events": 86,
+ "active_triple_patterns": {
+  "ab=true,bc=false,ac=true": 86
+ },
+ "downstream_exposure": {
+  "survivor_coord_in_final_P_events": 33,
+  "z_coord_in_final_P_events": 42,
+  "inserted_merged_away_in_final_P_events": 0,
+  "downstream_used_survivors": 5,
+  "incident_SP_segments": 19,
+  "incident_faces": 20,
+  "max_coordinate_delta": 3.598172715660254e-8
+ },
+ "local_actual_event_trial": {
+  "event_seq": 1858,
+  "points": {
+   "A_inserted": [
+    6916.177001583965,
+    9087.172829508212
+   ],
+   "B_survivor": [
+    6916.17700156759,
+    9087.172829538036
+   ],
+   "C_active_z": [
+    6916.177001583965,
+    9087.172829505755
+   ]
+  },
+  "trial": {
+   "A": {
+    "id": "A",
+    "c": [
+     6916.177001583965,
+     9087.172829508212
+    ]
+   },
+   "B": {
+    "id": "B",
+    "c": [
+     6916.17700156759,
+     9087.172829538036
+    ]
+   },
+   "C": {
+    "id": "C",
+    "c": [
+     6916.177001583965,
+     9087.172829505755
+    ]
+   },
+   "cmp_AB": 0,
+   "cmp_BC": 1,
+   "cmp_AC": 0,
+   "order_A_B_C": {
+    "final_size": 1,
+    "final_items": [
+     "A"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     }
+    ]
+   },
+   "order_B_A_C": {
+    "final_size": 2,
+    "final_items": [
+     "C",
+     "B"
+    ],
+    "steps": [
+     {
+      "insert": "B",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "A",
+      "merged_into": "B",
+      "size": 1,
+      "iter": [
+       "B"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": null,
+      "size": 2,
+      "iter": [
+       "C",
+       "B"
+      ]
+     }
+    ]
+   },
+   "order_A_C_B": {
+    "final_size": 1,
+    "final_items": [
+     "A"
+    ],
+    "steps": [
+     {
+      "insert": "A",
+      "merged_into": null,
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "C",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     },
+     {
+      "insert": "B",
+      "merged_into": "A",
+      "size": 1,
+      "iter": [
+       "A"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "interpretation": {
+  "fixed_input_order_deterministic": true,
+  "permutation_invariance_not_guaranteed": true,
+  "actual_output_error_observed": false,
+  "risk": "non-transitive merge decisions enter production Q and their survivor coordinates are used downstream; different insertion/tree order can select a different representative and change downstream vertex identity/coordinate and incident segment geometry. Production is deterministic for the fixed production order, but comparator lacks strict weak order guarantee."
+ },
+ "required_review": "explicit comparator contract or safe tie-break/equivalence fix is required before assuming order invariance; not approved as production fix in AF."
+}

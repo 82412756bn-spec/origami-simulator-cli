@@ -1,0 +1,76 @@
+{
+ "phase": "M6-59-BP/BP4",
+ "candidate_harness_version": "1.0",
+ "policy_neutrality": "No candidate output includes winner/correct/approved; candidate outputs are descriptive/hypothetical only.",
+ "candidate_defs": [
+  {
+   "id": "C1",
+   "name": "FIXED_PATH_SURVIVOR_BEHAVIOR",
+   "status": "OBSERVED_BEHAVIOR_ONLY"
+  },
+  {
+   "id": "C2",
+   "name": "TRANSITIVE_CLUSTER_CANONICAL",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+  },
+  {
+   "id": "C3",
+   "name": "PROVENANCE_PRIORITY",
+   "status": "NOT_EVALUABLE_REQUIRES_POLICY_PARAMETER"
+  },
+  {
+   "id": "C4",
+   "name": "NEAREST_EXACT_INTERSECTION",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+  },
+  {
+   "id": "C5",
+   "name": "CANONICAL_COORDINATE_KEY",
+   "status": "HYPOTHETICAL_CANDIDATE_OUTPUT"
+  },
+  {
+   "id": "C6",
+   "name": "FAIL_CLOSED_AMBIGUOUS",
+   "status": "AMBIGUOUS_RETAIN_BOTH"
+  },
+  {
+   "id": "C7",
+   "name": "TOPOLOGY_BOUNDARY_PRESERVING",
+   "status": "UNAVAILABLE"
+  }
+ ],
+ "results": {
+  "C1": {
+   "SURVIVOR": 86
+  },
+  "C2": {
+   "NULL": 86
+  },
+  "C3": {
+   "NULL": 86
+  },
+  "C4": {
+   "Z": 39,
+   "SURVIVOR": 47
+  },
+  "C5": {
+   "SURVIVOR": 59,
+   "Z": 27
+  },
+  "C6": {
+   "AMBIGUOUS": 86
+  },
+  "C7": {
+   "NULL": 86
+  }
+ },
+ "no_candidate_approved": true,
+ "equivalent_to_winner_oracle": false,
+ "notes": [
+  "C1 is observed fixed-path behavior only",
+  "C2 and C3 are not evaluable without policy parameter decisions",
+  "C4/C5 are arbitrary hypothetical candidate rules, not approved semantics",
+  "C6 fail-closed retains ambiguity and is not a winner",
+  "C7 cannot evaluate because boundary correspondence is not established"
+ ]
+}

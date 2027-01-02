@@ -1,0 +1,2676 @@
+{
+ "phase": "M6-59-CA/CA5",
+ "simulation_only": true,
+ "real_process_crash_tested": false,
+ "real_fsync_durability_verified": false,
+ "real_storage_atomicity_verified": false,
+ "environment_limit_note": "所有故障注入均为进程内异常 + 临时文件模拟；未做真实进程 kill/断电/文件系统掉电测试，不得声称真实 crash consistency。",
+ "stages": [
+  "payload_validation",
+  "envelope_construction",
+  "canonical_serialization",
+  "record_hash_calculation",
+  "previous_hash_binding",
+  "temporary_write",
+  "flush",
+  "fsync",
+  "rename_commit",
+  "in_memory_state_update",
+  "replay_snapshot_update",
+  "gate_cache_invalidation"
+ ],
+ "modes": [
+  "exception",
+  "write_interrupt",
+  "process_abort"
+ ],
+ "atomicity_states_definition": {
+  "COMMITTED": "记录完整、可重放、链有效",
+  "NOT_COMMITTED": "记录不存在，旧状态不变",
+  "RECOVERY_REQUIRED": "已持久化但内存/快照/缓存不确定，gate 必须关闭",
+  "CORRUPT": "记录或链无法验证，gate 必须关闭"
+ },
+ "normal_append": {
+  "stage": null,
+  "stage_name": "normal_complete",
+  "mode": "none",
+  "fault_injected": false,
+  "before_gate": {
+   "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+   "oracleGate": "CLOSED",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [
+    "D11"
+   ],
+   "reviewRequired": []
+  },
+  "append_result": {
+   "fault_injected": false,
+   "status": "COMMITTED",
+   "record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+   "entries_count": 11,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  "pre_restart_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "restart": {
+   "entries_count": 11,
+   "chain_valid": true,
+   "oracle_ok": true,
+   "snapshot_rebuilt": true,
+   "cache_rebuilt": true,
+   "gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   }
+  },
+  "post_restart_gate": {
+   "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+   "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+   "productionGate": "PRODUCTION_GATE_CLOSED",
+   "missing": [],
+   "reviewRequired": []
+  },
+  "classification": "COMMITTED",
+  "half_commit_reported_as_success": false
+ },
+ "fault_injection_results": [
+  {
+   "stage": null,
+   "stage_name": "normal_complete",
+   "mode": "none",
+   "fault_injected": false,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": false,
+    "status": "COMMITTED",
+    "record_hash": "c472b8fb3c44593cf6d86411e968c9f6458d3241389686f143845501665f19be",
+    "entries_count": 11,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "pre_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 1,
+   "stage_name": "payload_validation",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 1,
+    "stage_name": "payload_validation",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_payload_validation_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 1,
+   "stage_name": "payload_validation",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 1,
+    "stage_name": "payload_validation",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_payload_validation_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 1,
+   "stage_name": "payload_validation",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 1,
+    "stage_name": "payload_validation",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_payload_validation_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 2,
+   "stage_name": "envelope_construction",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 2,
+    "stage_name": "envelope_construction",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_envelope_construction_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 2,
+   "stage_name": "envelope_construction",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 2,
+    "stage_name": "envelope_construction",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_envelope_construction_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 2,
+   "stage_name": "envelope_construction",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 2,
+    "stage_name": "envelope_construction",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_envelope_construction_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 3,
+   "stage_name": "canonical_serialization",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 3,
+    "stage_name": "canonical_serialization",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_canonical_serialization_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 3,
+   "stage_name": "canonical_serialization",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 3,
+    "stage_name": "canonical_serialization",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_canonical_serialization_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 3,
+   "stage_name": "canonical_serialization",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 3,
+    "stage_name": "canonical_serialization",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_canonical_serialization_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 4,
+   "stage_name": "record_hash_calculation",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 4,
+    "stage_name": "record_hash_calculation",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_record_hash_calculation_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 4,
+   "stage_name": "record_hash_calculation",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 4,
+    "stage_name": "record_hash_calculation",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_record_hash_calculation_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 4,
+   "stage_name": "record_hash_calculation",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 4,
+    "stage_name": "record_hash_calculation",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_record_hash_calculation_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 5,
+   "stage_name": "previous_hash_binding",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 5,
+    "stage_name": "previous_hash_binding",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_previous_hash_binding_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 5,
+   "stage_name": "previous_hash_binding",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 5,
+    "stage_name": "previous_hash_binding",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_previous_hash_binding_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 5,
+   "stage_name": "previous_hash_binding",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 5,
+    "stage_name": "previous_hash_binding",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_previous_hash_binding_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 6,
+   "stage_name": "temporary_write",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 6,
+    "stage_name": "temporary_write",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_temporary_write_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 6,
+   "stage_name": "temporary_write",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 6,
+    "stage_name": "temporary_write",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_temporary_write_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 6,
+   "stage_name": "temporary_write",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 6,
+    "stage_name": "temporary_write",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_temporary_write_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 7,
+   "stage_name": "flush",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 7,
+    "stage_name": "flush",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_flush_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 7,
+   "stage_name": "flush",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 7,
+    "stage_name": "flush",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_flush_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 7,
+   "stage_name": "flush",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 7,
+    "stage_name": "flush",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_flush_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 8,
+   "stage_name": "fsync",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 8,
+    "stage_name": "fsync",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_fsync_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 8,
+   "stage_name": "fsync",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 8,
+    "stage_name": "fsync",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_fsync_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 8,
+   "stage_name": "fsync",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 8,
+    "stage_name": "fsync",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_fsync_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 9,
+   "stage_name": "rename_commit",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 9,
+    "stage_name": "rename_commit",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_rename_commit_MODE_exception",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 9,
+   "stage_name": "rename_commit",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 9,
+    "stage_name": "rename_commit",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_rename_commit_MODE_write_interrupt",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 9,
+   "stage_name": "rename_commit",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 9,
+    "stage_name": "rename_commit",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_rename_commit_MODE_process_abort",
+    "durable_has_record": false,
+    "memory_has_record": false,
+    "temp_exists": true,
+    "pre_restart_status": "NOT_COMMITTED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    },
+    "durable_entries_count": 10
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "restart": {
+    "entries_count": 10,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [
+      "D11"
+     ],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "classification": "NOT_COMMITTED",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 10,
+   "stage_name": "in_memory_state_update",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 10,
+    "stage_name": "in_memory_state_update",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_in_memory_state_update_MODE_exception",
+    "durable_has_record": true,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 10,
+   "stage_name": "in_memory_state_update",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 10,
+    "stage_name": "in_memory_state_update",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_in_memory_state_update_MODE_write_interrupt",
+    "durable_has_record": true,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 10,
+   "stage_name": "in_memory_state_update",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 10,
+    "stage_name": "in_memory_state_update",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_in_memory_state_update_MODE_process_abort",
+    "durable_has_record": true,
+    "memory_has_record": false,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "DURABLE_MEMORY_COUNT_MISMATCH"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 11,
+   "stage_name": "replay_snapshot_update",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 11,
+    "stage_name": "replay_snapshot_update",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_replay_snapshot_update_MODE_exception",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "REPLAY_SNAPSHOT_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "REPLAY_SNAPSHOT_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 11,
+   "stage_name": "replay_snapshot_update",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 11,
+    "stage_name": "replay_snapshot_update",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_replay_snapshot_update_MODE_write_interrupt",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "REPLAY_SNAPSHOT_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "REPLAY_SNAPSHOT_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 11,
+   "stage_name": "replay_snapshot_update",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 11,
+    "stage_name": "replay_snapshot_update",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_replay_snapshot_update_MODE_process_abort",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "REPLAY_SNAPSHOT_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "REPLAY_SNAPSHOT_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 12,
+   "stage_name": "gate_cache_invalidation",
+   "mode": "exception",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 12,
+    "stage_name": "gate_cache_invalidation",
+    "mode": "exception",
+    "error": "SIMULATED_FAULT_AT_gate_cache_invalidation_MODE_exception",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "GATE_CACHE_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "GATE_CACHE_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 12,
+   "stage_name": "gate_cache_invalidation",
+   "mode": "write_interrupt",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 12,
+    "stage_name": "gate_cache_invalidation",
+    "mode": "write_interrupt",
+    "error": "SIMULATED_FAULT_AT_gate_cache_invalidation_MODE_write_interrupt",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "GATE_CACHE_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "GATE_CACHE_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  },
+  {
+   "stage": 12,
+   "stage_name": "gate_cache_invalidation",
+   "mode": "process_abort",
+   "fault_injected": true,
+   "before_gate": {
+    "policyGate": "GATE_CLOSED_INCOMPLETE_DECISIONS",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [
+     "D11"
+    ],
+    "reviewRequired": []
+   },
+   "append_result": {
+    "fault_injected": true,
+    "stage": 12,
+    "stage_name": "gate_cache_invalidation",
+    "mode": "process_abort",
+    "error": "SIMULATED_FAULT_AT_gate_cache_invalidation_MODE_process_abort",
+    "durable_has_record": true,
+    "memory_has_record": true,
+    "temp_exists": false,
+    "pre_restart_status": "RECOVERY_REQUIRED",
+    "pre_restart_gate": {
+     "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+     "oracleGate": "CLOSED",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "reason": "GATE_CACHE_STALE"
+    },
+    "durable_entries_count": 11
+   },
+   "pre_restart_gate": {
+    "policyGate": "GATE_CLOSED_RECOVERY_REQUIRED",
+    "oracleGate": "CLOSED",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "reason": "GATE_CACHE_STALE"
+   },
+   "restart": {
+    "entries_count": 11,
+    "chain_valid": true,
+    "oracle_ok": true,
+    "snapshot_rebuilt": true,
+    "cache_rebuilt": true,
+    "gate": {
+     "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+     "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+     "productionGate": "PRODUCTION_GATE_CLOSED",
+     "missing": [],
+     "reviewRequired": []
+    }
+   },
+   "post_restart_gate": {
+    "policyGate": "POLICY_CONTRACT_COMPLETE_ORACLE_TRACK_ELIGIBLE",
+    "oracleGate": "ORACLE_GATE_ELIGIBLE_PENDING_ORACLE_SPEC",
+    "productionGate": "PRODUCTION_GATE_CLOSED",
+    "missing": [],
+    "reviewRequired": []
+   },
+   "classification": "COMMITTED_AFTER_RESTART",
+   "half_commit_reported_as_success": false
+  }
+ ],
+ "summary": {
+  "total_rows": 37,
+  "fault_rows": 36,
+  "pre_commit_fault_rows": 27,
+  "post_commit_fault_rows": 9,
+  "pre_restart_recovery_required_count": 9,
+  "not_committed_count": 27,
+  "committed_after_restart_count": 9,
+  "corrupt_count": 0,
+  "half_commit_reported_as_success_count": 0,
+  "stage6_write_interrupt_temp_exists": true,
+  "no_undetected_half_commit": true,
+  "all_fault_rows_pass": true
+ },
+ "restart_recovery_checks": [
+  "ledger 完整性与最后一个 record 完整性",
+  "sequence 连续 / prev_hash 匹配 / record_hash 匹配",
+  "replay state 可重建 / snapshot 重建 / cache 失效重建",
+  "gate fail-closed on RECOVERY_REQUIRED",
+  "durable committed but memory stale detected by durable/memory count mismatch",
+  "in-memory updated but persistence not committed prevented by rename-after-all-pre-rename fault tests (simulated)"
+ ],
+ "conclusion": "在模拟范围内：pre-commit fault 均 NOT_COMMITTED 且重启后旧链有效；post-commit fault 均先 RECOVERY_REQUIRED/gate closed，重启后由 durable ledger 重建为 COMMITTED；未发现未经检测的半提交被报告成功。"
+}

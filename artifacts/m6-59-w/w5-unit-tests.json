@@ -1,0 +1,121 @@
+{
+ "phase": "M6-59-W/W5-unit",
+ "total": 10,
+ "passed": 10,
+ "tests": [
+  {
+   "name": "W5-U1 micro candidates detected 11",
+   "pass": true,
+   "detail": 11
+  },
+  {
+   "name": "W5-U2 zero safe merges",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "W5-U3 all 8 conflicts linked to unsafe micro-segment",
+   "pass": true,
+   "detail": [
+    {
+     "face": 1,
+     "micro": [
+      3455
+     ]
+    },
+    {
+     "face": 45,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 46,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 48,
+     "micro": [
+      22225
+     ]
+    },
+    {
+     "face": 58,
+     "micro": [
+      22225
+     ]
+    },
+    {
+     "face": 61,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 64,
+     "micro": [
+      17403
+     ]
+    },
+    {
+     "face": 104,
+     "micro": [
+      22217
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W5-U4 SP/SE/SF structure unchanged",
+   "pass": true,
+   "detail": {
+    "sp_sha256": "f656e6ca817a31652a554728e6ae91e810ef17232715e0b6bb038fa34a5662ff",
+    "se_sha256": "4efefec2271361e05542a960e4d10f11d0a0067a770e0ca0485aa6734f862ba6",
+    "sf_sha256": "2778598ecd28122c2587c534fa6d1cf559f4e811019383e873a060b7465f7b5e",
+    "sp_count": 22489,
+    "se_count": 22489
+   }
+  },
+  {
+   "name": "W5-U5 face boundary signature unchanged",
+   "pass": true,
+   "detail": "c6c8ffc3c700528bd516d6963172cbfa120086c91a8c12f81aa8d65716d89878"
+  },
+  {
+   "name": "W5-U6 conflict count remains 8 and consistent faces 301",
+   "pass": true,
+   "detail": {
+    "conflict": 8,
+    "consistent": 301
+   }
+  },
+  {
+   "name": "W5-U7 149 omission fixes preserved",
+   "pass": true,
+   "detail": {
+    "preserved": 149,
+    "total": 149
+   }
+  },
+  {
+   "name": "W5-U8 R4 20 real-overlap preserved and noise excluded",
+   "pass": true,
+   "detail": {
+    "real": 20,
+    "noise": 8
+   }
+  },
+  {
+   "name": "W5-U9 conflict faces include valid simple faces (not FaceHealth-only)",
+   "pass": true,
+   "detail": "6 valid simple + 2 self-intersect"
+  },
+  {
+   "name": "W5-U10 production case unchanged",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

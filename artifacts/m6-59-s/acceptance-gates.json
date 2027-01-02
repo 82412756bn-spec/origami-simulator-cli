@@ -1,0 +1,122 @@
+{
+ "phase": "M6-59-S",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusion": "ORACLE_INDEPENDENCE_PARTIALLY_CLOSED",
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "Oracle source dependency chain traceable",
+   "pass": true,
+   "detail": {
+    "deps": 9,
+    "categories": [
+     "health_affects_method_selection",
+     "health_affects_result_filtering",
+     "dependency_unknown_not_isolated",
+     "health_affects_geometry_input",
+     "no_health_dependency_confirmed"
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "170 real pairs fully revalidated",
+   "pass": true,
+   "detail": {
+    "phase": "M6-59-S/S2",
+    "total": 170,
+    "classification_counts": {
+     "exact_but_health_dependent_dispatch": 170
+    },
+    "independent_geometry_only_revalidated": 170,
+    "independent_method_matches_source": 170,
+    "source_dispatch_health_dependent": 170,
+    "relation_counts": {
+     "boundary-touch": 67,
+     "disjoint": 103
+    },
+    "method_counts": {
+     "triangulation+clip": 105,
+     "convex-clip": 65
+    },
+    "zero_area_snapped_count": 9,
+    "threshold_sensitive_count": 0,
+    "note": "Independent geometry-only oracle ignores FaceHealth and revalidates all 170 exact non-positive relations. Source faceRelation dispatch remains health.simple/health.convex dependent, so primary classification is exact_but_health_dependent_dispatch.",
+    "counterfactual_method_dispatch_affected_pairs": 170,
+    "counterfactual_relation_changed_pairs": 170,
+    "counterfactual_delete_facehealth_invariant_pairs": 170,
+    "geometry_only_oracle_invariant_pairs": 170
+   }
+  },
+  {
+   "id": "G3",
+   "criterion": "FaceHealth counterfactual invariance tests executed",
+   "pass": true,
+   "detail": {
+    "scenarios": 10,
+    "any_method_diff": 170,
+    "delete_health_invariant": 170
+   }
+  },
+  {
+   "id": "G4",
+   "criterion": "P1-B independent precedence conclusion recorded",
+   "pass": true,
+   "detail": {
+    "status": "unresolved",
+    "candidates": 4
+   }
+  },
+  {
+   "id": "G5",
+   "criterion": "P1-A not forced approved by zero samples",
+   "pass": true,
+   "detail": "topology pending + FaceHealth invalid still has 0 real samples; no precedence approved"
+  },
+  {
+   "id": "G6",
+   "criterion": "FC mapping omission has root cause and repair proposal",
+   "pass": true,
+   "detail": {
+    "omissions": 213,
+    "faces": 54
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "Auditor independent and deterministic",
+   "pass": true,
+   "detail": {
+    "unit": 10,
+    "property": 12
+   }
+  },
+  {
+   "id": "G8",
+   "criterion": "All unresolved items retained",
+   "pass": true,
+   "detail": [
+    "P1-B unresolved",
+    "P1-A unresolved",
+    "2 topology pending retained"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "G-R frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hash_changes": [],
+    "frozen_files": 300
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "No production modification",
+   "pass": true,
+   "detail": "(clean)"
+  }
+ ]
+}

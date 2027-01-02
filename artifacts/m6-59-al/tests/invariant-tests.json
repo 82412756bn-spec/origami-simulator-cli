@@ -1,0 +1,127 @@
+{
+ "phase": "M6-59-AL/invariants",
+ "total": 17,
+ "passed": 17,
+ "checks": [
+  {
+   "name": "core_BF=132437",
+   "pass": true,
+   "detail": 132437
+  },
+  {
+   "name": "pending=72",
+   "pass": true,
+   "detail": 72
+  },
+  {
+   "name": "quarantine=68908",
+   "pass": true,
+   "detail": 68908
+  },
+  {
+   "name": "G..AK frozen hashes unchanged",
+   "pass": true,
+   "detail": {
+    "files": 554,
+    "changed": []
+   }
+  },
+  {
+   "name": "frozen evidence files unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "v2 hash unchanged and matches P baseline",
+   "pass": true,
+   "detail": "794815567db688228fdb9b87fbf65429ac91f8a1b1ed25069e09fbbc36cd2fca"
+  },
+  {
+   "name": "P3 94,571 decisions unchanged",
+   "pass": true,
+   "detail": {
+    "reject": 12534,
+    "review_required": 9198,
+    "quarantine": 72837,
+    "defer": 2
+   }
+  },
+  {
+   "name": "O3 diff unchanged",
+   "pass": true,
+   "detail": "62561e61df29029e2eadd0baf9cd82a849222289d470ad3ae4f3c3157181842d"
+  },
+  {
+   "name": "production src clean",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "AL1 domains 289/18/196/40",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AL2 endpoint survivor stable",
+   "pass": true,
+   "detail": {
+    "candidates": 289,
+    "finalP_candidates": 269,
+    "exact_coord_spread_zero": 289,
+    "snapped_equals_raw": 289,
+    "distinct_original_EV_vertices": 289,
+    "snap_diff_samples": []
+   }
+  },
+  {
+   "name": "AL3 event stats clusters50/finalP15/multiP5/changed10",
+   "pass": true,
+   "detail": {
+    "events": 18,
+    "total_clusters": 50,
+    "total_production_finalP_vertices": 15,
+    "events_with_zero_production_finalP": 9,
+    "events_with_one_production_finalP": 4,
+    "events_with_multiple_production_finalP": 5,
+    "min_all_selected_finalP_null": 10,
+    "min_all_changes_production_representation": 10,
+    "min_all_tie_ambiguous": 0,
+    "min_prod_tie_ambiguous": 0
+   }
+  },
+  {
+   "name": "AL4 rule matrix separates proven endpoint / unapproved intersection / fail-closed reference",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "AL5 approval fail-closed",
+   "pass": true,
+   "detail": "SURVIVOR_SELECTION_PARTIALLY_PROVEN_FAIL_CLOSED"
+  },
+  {
+   "name": "149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "V144/pending2 preserved",
+   "pass": true,
+   "detail": {
+    "v": 144,
+    "pending": 2
+   }
+  },
+  {
+   "name": "tests pass",
+   "pass": true,
+   "detail": {
+    "unit": "25/25",
+    "property": "21/21"
+   }
+  }
+ ]
+}

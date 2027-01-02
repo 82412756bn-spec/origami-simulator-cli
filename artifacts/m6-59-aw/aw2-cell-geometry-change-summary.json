@@ -1,0 +1,140 @@
+{
+ "phase": "M6-59-AW/AW2",
+ "runs": 11,
+ "cell_runs": 33,
+ "affected_cells": [
+  9319,
+  10470,
+  11144
+ ],
+ "polygon_change_type": "vertex coordinate substitution only: boundary order / vertex index sequence unchanged; P[1959] appears exactly once in each affected cell polygon; edges incident to that vertex change",
+ "boundary_order_identical_all": true,
+ "p1959_reference_counts": [
+  1
+ ],
+ "p1959_positions_by_cell": {
+  "9319": [
+   "[4]"
+  ],
+  "10470": [
+   "[2]"
+  ],
+  "11144": [
+   "[2]"
+  ]
+ },
+ "vertex_displacement_max": 7.667352498812746e-8,
+ "vertex_displacement_over_eps_max": 2.4897491468072466,
+ "area_delta_max": 7.450580596923828e-9,
+ "area_relative_delta_max": 0.007407407407407408,
+ "area_delta_over_bboxArea_max": 4.273387695740302e-16,
+ "edge_length_delta_max": 7.667280037034573e-8,
+ "min_isoperimetric_ratio_base": 0.0002455868167290862,
+ "min_isoperimetric_ratio_candidate": 0.00024376784781521776,
+ "sliver_threshold_margin_candidate": 0.00014376784781521776,
+ "by_cell": {
+  "9319": {
+   "baseline_area": 0.03686007112264633,
+   "baseline_health": {
+    "area": 0.03686007112264633,
+    "unfolded_area": null,
+    "convex": false,
+    "simple": true,
+    "self_intersection_pairs": [],
+    "perim": 0.8211571637425807,
+    "isoperimetric_ratio": 0.6869315458678263,
+    "unique_coords": 5,
+    "repeated_coords": 0,
+    "validity": "valid"
+   },
+   "max_area_delta": 7.450580596923828e-9,
+   "max_area_relative_delta": 2.0213147641883662e-7,
+   "max_edge_length_delta": 7.667280037034573e-8,
+   "min_candidate_isoperimetric_ratio": 0.6869314070196537,
+   "max_iso_ratio_delta": 1.3884817262610483e-7,
+   "convex_changed_runs": [
+    2746,
+    4334
+   ],
+   "validity_changed_runs": 0,
+   "simple_changed_runs": 0,
+   "p1959_positions": [
+    "[4]"
+   ]
+  },
+  "10470": {
+   "baseline_area": 0.002780213952064514,
+   "baseline_health": {
+    "area": 0.002780213952064514,
+    "unfolded_area": null,
+    "convex": true,
+    "simple": true,
+    "self_intersection_pairs": [],
+    "perim": 0.26822974298599656,
+    "isoperimetric_ratio": 0.4855950103129069,
+    "unique_coords": 5,
+    "repeated_coords": 0,
+    "validity": "valid"
+   },
+   "max_area_delta": 7.450580596923828e-9,
+   "max_area_relative_delta": 0.000002679858717848395,
+   "max_edge_length_delta": 7.667280037034573e-8,
+   "min_candidate_isoperimetric_ratio": 0.4855950103117118,
+   "max_iso_ratio_delta": 0.000001301333353964651,
+   "convex_changed_runs": [],
+   "validity_changed_runs": 0,
+   "simple_changed_runs": 0,
+   "p1959_positions": [
+    "[2]"
+   ]
+  },
+  "11144": {
+   "baseline_area": 0.0000010058283805847168,
+   "baseline_health": {
+    "area": 0.0000010058283805847168,
+    "unfolded_area": null,
+    "convex": true,
+    "simple": true,
+    "self_intersection_pairs": [],
+    "perim": 0.22686335470988916,
+    "isoperimetric_ratio": 0.0002455868167290862,
+    "unique_coords": 3,
+    "repeated_coords": 0,
+    "validity": "valid"
+   },
+   "max_area_delta": 7.450580596923828e-9,
+   "max_area_relative_delta": 0.007407407407407408,
+   "max_edge_length_delta": 7.66725320594519e-8,
+   "min_candidate_isoperimetric_ratio": 0.00024376784781521776,
+   "max_iso_ratio_delta": 0.0000018189689138684646,
+   "convex_changed_runs": [],
+   "validity_changed_runs": 0,
+   "simple_changed_runs": 0,
+   "p1959_positions": [
+    "[2]"
+   ]
+  }
+ },
+ "cell_health_changes": {
+  "validity_changes": 0,
+  "simple_changes": 0,
+  "convex_changes": 2,
+  "convex_change_events": [
+   {
+    "seq": 2746,
+    "cell": 9319,
+    "baseline": false,
+    "candidate": true
+   },
+   {
+    "seq": 4334,
+    "cell": 9319,
+    "baseline": false,
+    "candidate": true
+   }
+  ],
+  "self_intersection_changes": 0,
+  "max_isoperimetric_ratio_delta": 0.0000018189689138684646
+ },
+ "conclusion": "Cell geometry change is a one-vertex coordinate substitution per affected polygon with unchanged boundary order. Area relative change is up to 0.7407407% for tiny cell 11144 but only ~2e-7 for cell9319; all cells remain simple/valid, while convex flag changes in 2 cell-runs (cell9319 baseline false -> candidate true)."
+}

@@ -1,0 +1,107 @@
+{
+ "phase": "M6-59-BS/property",
+ "total": 20,
+ "passed": 20,
+ "properties": [
+  {
+   "name": "P1 exact-x class recomputed86 equals AY",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P2 manifest full fields no unclassified",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P3 evidence-only fields not adapter input",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P4 all7 adapters audited",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P5 C4 fixture-only contract closed",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P6 C5 metamorphic checks",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P7 frozen BP C4 dependency distinguished from closed contract",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P8 no winner labels",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P9 closure conclusion auditable not semantic oracle",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P10 no fix approved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P11 validation all pass",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P12 149/R4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P13 V144 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P14 pending2 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P15 original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P16 G-BR frozen unchanged",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P17 no production modification",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P18 manifest category counts recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P19 BM winner baseline preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "P20 no unresolved exact-x gaps",
+   "pass": true,
+   "detail": true
+  }
+ ]
+}

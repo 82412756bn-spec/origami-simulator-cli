@@ -1,0 +1,205 @@
+{
+ "phase": "M6-59-BA",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "stage_conclusions": [
+  "PRODUCTION_SWEEP_USES_INFINITE_SUPPORT_LINES",
+  "SL_IS_OVERLAPPING_LINE_BUNDLE_NOT_INDEPENDENT_CONSTRAINTS",
+  "FINITE_SEGMENT_NOT_EVENT_PREDICATE_AZ_DIAGNOSTIC_ONLY",
+  "NO_PRODUCTION_FIX_APPROVED"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "criterion": "BA1 source anchors: support-line intersection, no finite-segment membership check in intersection block",
+   "pass": true,
+   "detail": {
+    "l188": "const x = line_intersect(V[vl], M.add(V[vl], M.mul(SU[l], SCALE)),",
+    "l189": "V[vr], M.add(V[vr], M.mul(SU[r], SCALE)));",
+    "finiteCheck": false
+   }
+  },
+  {
+   "id": "G2",
+   "criterion": "BA1 candidate filter only point_comp/behind (lines191-193); no SL/LV loops in intersection block",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G3",
+   "criterion": "BA2 SL is overlapping line bundle; SL merge sites line143/174; multi-ID not independent constraints",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "id": "G4",
+   "criterion": "BA2 8 multi-line AZ events [78]/[77,76] all per-side BOTH / all-line NEITHER -> all-line overconstraint",
+   "pass": true,
+   "detail": [
+    {
+     "seq": 6382,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 6954,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 7087,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 7786,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 7871,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 7924,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 7930,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    },
+    {
+     "seq": 8113,
+     "left": [
+      78
+     ],
+     "right": [
+      77,
+      76
+     ],
+     "per_side_class": "BOTH_CONFORMANT",
+     "all_lines_class": "NEITHER_CONFORMANT"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "criterion": "BA3 resolution: support-line generation domain; finite segment not event predicate; per-side union diagnostic only",
+   "pass": true,
+   "detail": {
+    "is_generation_based_on_infinite_support_lines": true,
+    "is_finite_segment_membership_enforced_at_candidate_creation": false,
+    "are_left_right_line_id_lists_independent_constraints": false,
+    "are_multiple_ids_same_side_overlapping_line_bundles": true,
+    "does_production_require_per_side_union_finite_containment": false,
+    "is_per_side_union_closer_than_all_line_strict": true,
+    "are_22_az_NEITHER_events_automatically_production_violations": false,
+    "do_11_az_SURVIVOR_ONLY_events_prove_survivor_priority": false
+   }
+  },
+  {
+   "id": "G6",
+   "criterion": "BA3 AZ reinterpretation: 22 NEITHER not auto violation; 11 SURV_ONLY not survivor priority; Z_ONLY0",
+   "pass": true,
+   "detail": {
+    "is_generation_based_on_infinite_support_lines": true,
+    "is_finite_segment_membership_enforced_at_candidate_creation": false,
+    "are_left_right_line_id_lists_independent_constraints": false,
+    "are_multiple_ids_same_side_overlapping_line_bundles": true,
+    "does_production_require_per_side_union_finite_containment": false,
+    "is_per_side_union_closer_than_all_line_strict": true,
+    "are_22_az_NEITHER_events_automatically_production_violations": false,
+    "do_11_az_SURVIVOR_ONLY_events_prove_survivor_priority": false
+   }
+  },
+  {
+   "id": "G7",
+   "criterion": "BA4 boundary: no survivor/z winner, no production fix",
+   "pass": true,
+   "detail": "PRODUCTION_SWEEP_SUPPORT_LINE_SEMANTICS_SL_BUNDLES_NOT_INDEPENDENT_CONSTRAINTS_FINITE_SEGMENT_NOT_EVENT_PREDICATE_NO_PRODUCTION_FIX_APPROVED"
+  },
+  {
+   "id": "G8",
+   "criterion": "BA5 next work provenance/topology identity, explicit representative policy, no production change from AZ counts",
+   "pass": true,
+   "detail": [
+    "if continuing, separate provenance/topology identity audit from finite-segment diagnostic",
+    "explicit survivor/representative policy contract",
+    "no production change based on AZ finite-segment counts alone"
+   ]
+  },
+  {
+   "id": "G9",
+   "criterion": "BA6 regression + G..AZ frozen baseline unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "id": "G10",
+   "criterion": "no production change; tests/gates/invariants pass",
+   "pass": true,
+   "detail": {
+    "src": "(clean)",
+    "unit": "22/22",
+    "property": "20/20",
+    "invariants": "14/14"
+   }
+  }
+ ]
+}

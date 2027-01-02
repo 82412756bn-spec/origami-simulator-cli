@@ -1,0 +1,280 @@
+{
+ "phase": "M6-59-AN/unit",
+ "total": 22,
+ "passed": 22,
+ "tests": [
+  {
+   "name": "U1 line174/175 share EV vertex91",
+   "pass": true,
+   "detail": [
+    91
+   ]
+  },
+  {
+   "name": "U2 line174/175 same EF faces [28,37]",
+   "pass": true,
+   "detail": {
+    "a": [
+     28,
+     37
+    ],
+    "b": [
+     28,
+     37
+    ]
+   }
+  },
+  {
+   "name": "U3 line174/175 collinear rel det <1e-12",
+   "pass": true,
+   "detail": 3.9367640576685275e-16
+  },
+  {
+   "name": "U4 i174 inside seg / i175 t>1",
+   "pass": true,
+   "detail": {
+    "t174": 0.1394167148646835,
+    "t175": 1.0464722382882101
+   }
+  },
+  {
+   "name": "U5 intersection points coincide 2.25e-11",
+   "pass": true,
+   "detail": 2.24996563280965e-11
+  },
+  {
+   "name": "U6 relevant raw events 7",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "name": "U7 raw 175/214 events 4 / 174/214 events3",
+   "pass": true,
+   "detail": [
+    [
+     [
+      175
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      175
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      175
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      175
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      174
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      174
+     ],
+     [
+      214
+     ]
+    ],
+    [
+     [
+      214
+     ],
+     [
+      174
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "U8 175/214 targets P11006×3 + P11007×1; 174/214 targets P11007×2 + 1 skipped",
+   "pass": true,
+   "detail": [
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "p": 11006
+    },
+    {
+     "l": [
+      175
+     ],
+     "r": [
+      214
+     ],
+     "p": 11007
+    },
+    {
+     "l": [
+      174
+     ],
+     "r": [
+      214
+     ],
+     "p": 11007
+    },
+    {
+     "l": [
+      174
+     ],
+     "r": [
+      214
+     ],
+     "p": 11007
+    },
+    {
+     "l": [
+      214
+     ],
+     "r": [
+      174
+     ],
+     "p": null
+    }
+   ]
+  },
+  {
+   "name": "U9 P11006/P11007 incident lines 174,214",
+   "pass": true,
+   "detail": [
+    [
+     174,
+     214
+    ],
+    [
+     174,
+     214
+    ]
+   ]
+  },
+  {
+   "name": "U10 line175 segments 16 / line174 9",
+   "pass": true,
+   "detail": {
+    "l175": 16,
+    "l174": 9
+   }
+  },
+  {
+   "name": "U11 overlap segment 21669 SE [174,175]",
+   "pass": true,
+   "detail": {
+    "overlapSegment": 21669,
+    "SE": [
+     174,
+     175
+    ]
+   }
+  },
+  {
+   "name": "U12 token I:175|214 exists in AI",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U13 SL merge event line174 recorded",
+   "pass": true,
+   "detail": 1
+  },
+  {
+   "name": "U14 cause classification explicit",
+   "pass": true,
+   "detail": "collinear_consecutive_original_edges_plus_infinite_line_on_line_sweep_token_mismatch"
+  },
+  {
+   "name": "U15 forbidden global alias map recorded",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U16 incidence semantics no identity loss",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U17 AN5 status fail-closed survivor",
+   "pass": true,
+   "detail": "LINE_ALIAS_RESOLVED_AS_SWEEP_TOKEN_INCIDENCE_MISMATCH_NO_ALIAS_MAP_FAIL_CLOSED_FOR_SURVIVOR"
+  },
+  {
+   "name": "U18 149/R4 preserved",
+   "pass": true,
+   "detail": {
+    "fix149": 149,
+    "r4": 20
+   }
+  },
+  {
+   "name": "U19 V144/pending2/original8/X20/B4 preserved",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "name": "U20 G-AM frozen unchanged",
+   "pass": true,
+   "detail": {
+    "hashChanges": [],
+    "frozenHashChanges": []
+   }
+  },
+  {
+   "name": "U21 no production modification",
+   "pass": true,
+   "detail": "(clean)"
+  },
+  {
+   "name": "U22 shared endpoint exact P not found, nearest P10956 distance 0.5066",
+   "pass": true,
+   "detail": {
+    "exact": -1,
+    "nearest": 10956,
+    "dist": 0.5065776987223839
+   }
+  }
+ ]
+}

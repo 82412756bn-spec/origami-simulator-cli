@@ -1,0 +1,2736 @@
+{
+ "phase": "M6-59-U/U2",
+ "consistent_faces": 301,
+ "conflict_faces_excluded": [
+  1,
+  45,
+  46,
+  48,
+  58,
+  61,
+  64,
+  104
+ ],
+ "cell_graph_components": 1,
+ "cell_graph_component_sizes": [
+  11157
+ ],
+ "isolated_cells": 0,
+ "solution_space_size_per_connected_face": 2,
+ "faces_with_multiple_components": 0,
+ "unique_up_to_global_flip": true,
+ "unique_given_anchor": true,
+ "anchored_solution_count_per_face": 1,
+ "faces": [
+  {
+   "face": 0,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 2,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 3,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 4,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 5,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 6,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 7,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 8,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 9,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 10,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 11,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 12,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 13,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 14,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 15,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 16,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 17,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 18,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 19,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 20,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 21,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 22,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 23,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 24,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 25,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 26,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 27,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 28,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 29,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 30,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 31,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 32,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 33,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 34,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 35,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 36,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 37,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 38,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 39,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 40,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 41,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 42,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 43,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 44,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 47,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 49,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 50,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 51,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 52,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 53,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 54,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 55,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 56,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 57,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 59,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 60,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 62,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 63,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 65,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 66,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 67,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 68,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 69,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 70,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 71,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 72,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 73,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 74,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 75,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 76,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 77,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 78,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 79,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 80,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 81,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 82,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 83,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 84,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 85,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 86,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 87,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 88,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 89,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 90,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 91,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 92,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 93,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 94,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 95,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 96,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 97,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 98,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 99,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 100,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 101,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 102,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 103,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 105,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 106,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 107,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 108,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 109,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 110,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 111,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 112,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 113,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 114,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 115,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 116,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 117,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 118,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 119,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 120,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 121,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 122,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 123,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 124,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 125,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 126,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 127,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 128,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 129,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 130,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 131,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 132,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 133,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 134,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 135,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 136,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 137,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 138,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 139,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 140,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 141,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 142,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 143,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 144,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 145,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 146,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 147,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 148,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 149,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 150,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 151,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 152,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 153,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 154,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 155,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 156,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 157,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 158,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 159,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 160,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 161,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 162,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 163,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 164,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 165,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 166,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 167,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 168,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 169,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 170,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 171,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 172,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 173,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 174,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 175,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 176,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 177,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 178,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 179,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 180,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 181,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 182,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 183,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 184,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 185,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 186,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 187,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 188,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 189,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 190,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 191,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 192,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 193,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 194,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 195,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 196,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 197,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 198,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 199,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 200,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 201,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 202,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 203,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 204,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 205,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 206,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 207,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 208,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 209,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 210,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 211,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 212,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 213,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 214,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 215,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 216,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 217,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 218,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 219,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 220,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 221,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 222,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 223,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 224,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 225,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 226,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 227,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 228,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 229,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 230,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 231,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 232,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 233,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 234,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 235,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 236,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 237,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 238,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 239,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 240,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 241,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 242,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 243,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 244,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 245,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 246,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 247,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 248,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 249,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 250,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 251,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 252,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 253,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 254,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 255,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 256,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 257,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 258,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 259,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 260,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 261,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 262,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 263,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 264,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 265,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 266,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 267,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 268,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 269,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 270,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 271,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 272,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 273,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 274,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 275,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 276,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 277,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 278,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 279,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 280,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 281,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 282,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 283,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 284,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 285,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 286,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 287,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 288,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 289,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 290,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 291,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 292,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 293,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 294,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 295,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 296,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 297,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 298,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 299,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 300,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 301,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 302,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 303,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 304,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 305,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 306,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 307,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  },
+  {
+   "face": 308,
+   "graph_components": 1,
+   "solution_space_size": 2,
+   "unique_up_to_global_flip": true,
+   "unique_given_anchor": true,
+   "anchored_solution_count": 1,
+   "candidate_orientation_anchor": "minimum mismatch to production membership (tie deterministic flip=0)"
+  }
+ ],
+ "conclusion": "Cell dual graph is connected (1 component). For each consistent face, parity constraints leave exactly two solutions differing by a global flip; fixing one anchor cell makes the solution unique. Conflict faces are excluded and fail-closed."
+}

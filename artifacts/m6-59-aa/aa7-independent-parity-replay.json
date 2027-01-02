@@ -1,0 +1,181 @@
+{
+ "phase": "M6-59-AA/AA7",
+ "production_A_reference": {
+  "conflict_faces": [
+   1,
+   104,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64
+  ],
+  "consistent_count": 301,
+  "constraints": 22448
+ },
+ "z_A_to_E_reference": {
+  "A_current": {
+   "oracle_conflict_faces": [
+    "1",
+    "104",
+    "45",
+    "46",
+    "48",
+    "58",
+    "61",
+    "64"
+   ],
+   "consistent": 301,
+   "unresolved": 0
+  },
+  "B_raw_se_multiplicity": {
+   "oracle_conflict_faces": [
+    "1",
+    "10",
+    "101",
+    "102",
+    "104",
+    "13",
+    "15",
+    "18",
+    "19",
+    "24",
+    "26",
+    "27",
+    "28",
+    "29",
+    "34",
+    "36",
+    "37",
+    "39",
+    "40",
+    "45",
+    "46",
+    "47",
+    "48",
+    "51",
+    "55",
+    "57",
+    "58",
+    "61",
+    "64",
+    "7",
+    "8",
+    "93"
+   ],
+   "consistent": 277,
+   "unresolved": 0
+  },
+  "C_unique_face_incidence": {
+   "oracle_conflict_faces": [
+    "1",
+    "104",
+    "45",
+    "46",
+    "48",
+    "58",
+    "61",
+    "64"
+   ],
+   "consistent": 301,
+   "unresolved": 0
+  },
+  "D_unique_topological_boundary": {
+   "oracle_conflict_faces": [
+    "1",
+    "104",
+    "45",
+    "46",
+    "61",
+    "64"
+   ],
+   "consistent": 299,
+   "unresolved": 4
+  },
+  "E_fail_closed_ambiguity": {
+   "oracle_conflict_faces": [
+    "1",
+    "104",
+    "45",
+    "46",
+    "61",
+    "64"
+   ],
+   "consistent": 299,
+   "unresolved": 4
+  }
+ },
+ "aa_independent_geometric_candidate": {
+  "constraint_count": 22425,
+  "conflict_faces": [
+   1,
+   14,
+   20,
+   23,
+   24,
+   25,
+   28,
+   35,
+   36,
+   37,
+   38,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104,
+   116,
+   118,
+   120,
+   121,
+   122,
+   124,
+   126,
+   127,
+   128,
+   130,
+   131,
+   133,
+   135,
+   137,
+   169,
+   175,
+   206,
+   207,
+   209,
+   220,
+   221,
+   233,
+   234,
+   262,
+   282
+  ],
+  "conflict_count": 43,
+  "consistent_count": 266,
+  "unresolved_constraint_count": 0,
+  "boundary_dedup_merges": 0,
+  "boundary_identity_proven_constraints": 0,
+  "all_constraints_boundary_proof_unresolved": true,
+  "changed_cell_adjacency": false,
+  "conclusion": "Independent geometric boundary graph reproduces parity conflicts on the subset it reconstructs; no boundary dedup is allowed because no same_boundary_proven relation was established. Conflicts remain fail-closed."
+ },
+ "comparison": {
+  "original8_reproduced": [
+   1,
+   45,
+   46,
+   48,
+   58,
+   61,
+   64,
+   104
+  ],
+  "original8_not_reproduced": [],
+  "original8_count_same_as_A": 8,
+  "no_conflict_count_reduction_as_proof": true
+ },
+ "final_conclusion": "BOUNDARY_EQUIVALENCE_UNRESOLVED_FAIL_CLOSED"
+}
